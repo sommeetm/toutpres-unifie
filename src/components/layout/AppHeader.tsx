@@ -298,11 +298,7 @@ export default function AppHeader({
               aria-label={titreBandeau}
               className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center bg-white/10 ${focusClass}`}
             >
-              <img
-                src={`${BASE_PATH}/logo-toutpres.svg`}
-                alt={titreBandeau}
-                className="w-9 h-9 lg:w-10 lg:h-10 rounded-full object-cover"
-              />
+              <img src="./logo-toutpres.svg" alt={titreBandeau} className="w-9 h-9 lg:w-10 lg:h-10 rounded-full object-cover"/>
             </Link>
 
             <div className="min-w-0">
