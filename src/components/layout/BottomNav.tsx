@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   CalendarDays,
   CloudSun,
@@ -55,13 +57,26 @@ const ITEMS: {
   },
 ];
 
+function detecterUnivers(pathname: string | null, fallback: Univers): Univers {
+  if (!pathname) return fallback;
+  if (pathname.startsWith("/services")) return "services";
+  if (pathname.startsWith("/balades")) return "balades";
+  if (pathname.startsWith("/sortir")) return "agenda";
+  if (pathname.startsWith("/meteo")) return "meteo";
+  if (pathname === "/" || pathname === "") return "accueil";
+  return fallback;
+}
+
 export default function BottomNav({
-  active,
+  active = "accueil",
   nuit = false,
 }: {
-  active: Univers;
+  active?: Univers;
   nuit?: boolean;
 }) {
+  const pathname = usePathname();
+  const current = detecterUnivers(pathname, active);
+
   return (
     <nav
       aria-label="Navigation Tout près"
@@ -69,36 +84,32 @@ export default function BottomNav({
         nuit ? "bg-nuit-surface border-white/15" : "bg-surface border-line"
       }`}
     >
-      {itemsMap()}
+      {ITEMS.map(({ key, label, href, icon: Icon, actif }) => {
+        const on = key === current;
+        const style = on
+          ? nuit
+            ? "bg-nuit-accent text-nuit"
+            : actif
+          : nuit
+          ? "text-nuit-soft hover:bg-white/5"
+          : "text-ink-soft hover:bg-sable";
+
+        return (
+          <Link
+            key={key}
+            href={href}
+            aria-current={on ? "page" : undefined}
+            className={`flex min-h-14 min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-[18px] px-1.5 text-small font-display font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:min-w-[76px] sm:px-2 ${
+              nuit
+                ? "focus-visible:outline-nuit-accent"
+                : "focus-visible:outline-primary"
+            } ${style}`}
+          >
+            <Icon size={22} aria-hidden />
+            {label}
+          </Link>
+        );
+      })}
     </nav>
   );
-
-  function itemsMap() {
-    return ITEMS.map(({ key, label, href, icon: Icon, actif }) => {
-      const on = key === active;
-      const style = on
-        ? nuit
-          ? "bg-nuit-accent text-nuit"
-          : actif
-        : nuit
-        ? "text-nuit-soft hover:bg-white/5"
-        : "text-ink-soft hover:bg-sable";
-
-      return (
-        <a
-          key={key}
-          href={href}
-          aria-current={on ? "page" : undefined}
-          className={`flex min-h-14 min-w-[60px] flex-col items-center justify-center gap-0.5 rounded-[18px] px-1.5 text-small font-display font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:min-w-[76px] sm:px-2 ${
-            nuit
-              ? "focus-visible:outline-nuit-accent"
-              : "focus-visible:outline-primary"
-          } ${style}`}
-        >
-          <Icon size={22} aria-hidden />
-          {label}
-        </a>
-      );
-    });
-  }
 }
