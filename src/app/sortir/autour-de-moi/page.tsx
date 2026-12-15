@@ -12,8 +12,9 @@ import {
   ChevronUp,
   Clock,
   ExternalLink,
-  LocateFixed,
+  MapPin,
   Navigation,
+  RotateCcw,
   Share2,
   Tag,
 } from "lucide-react";
@@ -24,7 +25,6 @@ import {
   downloadEventsIcs,
   estimateDriveMinutes,
   haversineKm,
-  reverseGeocodeFrance,
 } from "@/lib/geo";
 
 interface RadarEvent {
@@ -70,7 +70,6 @@ interface CommuneRow {
 type TimeWindow = "today" | "weekend" | "7days" | "30days";
 type SortMode = "distance" | "date";
 
-const STORAGE_ORIGIN_KEY = "toutpres_radar_origin_v1";
 const STORAGE_BOOKMARKS_KEY = "toutpres_carnet_ids_v1";
 
 const MIN_RADIUS_KM = 5;
@@ -202,24 +201,33 @@ function getCategoryNames(
 export default function SortirAutourDeMoiPage() {
   const { localisation } = useLocalisation();
 
+  const portalOrigin = useMemo<GeoPoint>(
+    () => ({
+      name: localisation?.commune || "Hangest-en-Santerre",
+      lat: Number.isFinite(localisation?.lat) ? localisation.lat : 49.856,
+      lng: Number.isFinite(localisation?.lon) ? localisation.lon : 2.078,
+    }),
+    [localisation]
+  );
+
   const [events, setEvents] = useState<RadarEvent[]>([]);
   const [dbCommunes, setDbCommunes] = useState<CommuneRow[]>([]);
   const [loading, setLoading] = useState(true);
-  const [initializedFromPortal, setInitializedFromPortal] = useState(false);
 
-  const [origin, setOrigin] = useState<GeoPoint>({
-    name: "Hangest-en-Santerre",
-    lat: 49.856,
-    lng: 2.078,
-  });
-  const [communeQuery, setCommuneQuery] = useState("Hangest-en-Santerre");
+  const [customOrigin, setCustomOrigin] = useState<GeoPoint | null>(null);
+  const [overrideInput, setOverrideInput] = useState("");
+  const [showOverrideInput, setShowOverrideInput] = useState(false);
+
+  const origin = customOrigin ?? portalOrigin;
+  const isOverridden = Boolean(
+    customOrigin &&
+      customOrigin.name.toLowerCase() !== portalOrigin.name.toLowerCase()
+  );
+
   const [radiusKm, setRadiusKm] = useState<number>(20);
   const [timeWindow, setTimeWindow] = useState<TimeWindow>("weekend");
   const [sortMode, setSortMode] = useState<SortMode>("distance");
   const [onlyFree, setOnlyFree] = useState(false);
-
-  const [geoLoading, setGeoLoading] = useState(false);
-  const [geoError, setGeoError] = useState<string | null>(null);
 
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [onlySaved, setOnlySaved] = useState(false);
@@ -227,19 +235,6 @@ export default function SortirAutourDeMoiPage() {
 
   useEffect(() => {
     try {
-      const rawOrigin = localStorage.getItem(STORAGE_ORIGIN_KEY);
-      if (rawOrigin) {
-        const parsed = JSON.parse(rawOrigin) as GeoPoint;
-        if (
-          parsed?.name &&
-          Number.isFinite(parsed.lat) &&
-          Number.isFinite(parsed.lng)
-        ) {
-          setOrigin(parsed);
-          setCommuneQuery(parsed.name);
-          setInitializedFromPortal(true);
-        }
-      }
       const rawBookmarks = localStorage.getItem(STORAGE_BOOKMARKS_KEY);
       if (rawBookmarks) {
         const ids = JSON.parse(rawBookmarks);
@@ -249,23 +244,6 @@ export default function SortirAutourDeMoiPage() {
       // Ignorer erreurs de stockage privé
     }
   }, []);
-
-  useEffect(() => {
-    if (
-      !initializedFromPortal &&
-      localisation?.commune &&
-      Number.isFinite(localisation.lat) &&
-      Number.isFinite(localisation.lon)
-    ) {
-      setOrigin({
-        name: localisation.commune,
-        lat: localisation.lat,
-        lng: localisation.lon,
-      });
-      setCommuneQuery(localisation.commune);
-      setInitializedFromPortal(true);
-    }
-  }, [initializedFromPortal, localisation]);
 
   useEffect(() => {
     async function fetchData() {
@@ -364,57 +342,23 @@ export default function SortirAutourDeMoiPage() {
   }, [dbCommunes, events]);
 
   const matchingCommunes = useMemo(() => {
-    const q = communeQuery.trim().toLowerCase();
+    const q = overrideInput.trim().toLowerCase();
     if (!q || q === origin.name.toLowerCase()) return [];
     return allCommunes
       .filter((c) => c.name.toLowerCase().includes(q))
-      .slice(0, 7);
-  }, [communeQuery, origin.name, allCommunes]);
+      .slice(0, 6);
+  }, [overrideInput, origin.name, allCommunes]);
 
-  const selectCommune = (pt: GeoPoint) => {
-    setOrigin(pt);
-    setCommuneQuery(pt.name);
-    setGeoError(null);
-    try {
-      localStorage.setItem(STORAGE_ORIGIN_KEY, JSON.stringify(pt));
-    } catch {
-      // Ignorer
-    }
+  const selectTemporaryOrigin = (pt: GeoPoint) => {
+    setCustomOrigin(pt);
+    setOverrideInput(pt.name);
+    setShowOverrideInput(false);
   };
 
-  const handleGeolocate = () => {
-    if (!("geolocation" in navigator)) {
-      setGeoError("La géolocalisation n'est pas disponible sur ce navigateur.");
-      return;
-    }
-    setGeoLoading(true);
-    setGeoError(null);
-    setCommuneQuery("Recherche de l'adresse...");
-
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const { latitude, longitude } = pos.coords;
-        const resolvedLabel = await reverseGeocodeFrance(latitude, longitude);
-        const finalLabel =
-          resolvedLabel === "Position actuelle"
-            ? "Ma position actuelle"
-            : resolvedLabel;
-        selectCommune({
-          name: finalLabel,
-          lat: latitude,
-          lng: longitude,
-        });
-        setGeoLoading(false);
-      },
-      () => {
-        setGeoLoading(false);
-        setCommuneQuery(origin.name);
-        setGeoError(
-          "Accès à la position refusé. Choisissez simplement votre commune ci-dessous."
-        );
-      },
-      { timeout: 7000 }
-    );
+  const resetToPortalOrigin = () => {
+    setCustomOrigin(null);
+    setOverrideInput("");
+    setShowOverrideInput(false);
   };
 
   const toggleSaveEvent = (id: string) => {
@@ -495,7 +439,7 @@ export default function SortirAutourDeMoiPage() {
         : "";
       return `• ${ev.title} — ${ev.commune_name} • ${dateTxt}${timeTxt}`;
     });
-    const message = `Mes idées de sorties à proximité :\n\n${lines.join(
+    const message = `Mes idées de sorties autour de ${origin.name} :\n\n${lines.join(
       "\n"
     )}\n\nRepéré sur Tout près : ${window.location.href}`;
 
@@ -546,7 +490,7 @@ export default function SortirAutourDeMoiPage() {
             ← Tout l&apos;agenda
           </Link>
           <span className="min-h-10 inline-flex items-center px-3.5 py-2 rounded-full bg-primary text-white font-display text-small font-bold shadow-card">
-            Autour de moi
+            Autour de moi ({origin.name})
           </span>
           <Link
             href="/sortir/ce-week-end/"
@@ -569,60 +513,69 @@ export default function SortirAutourDeMoiPage() {
         </nav>
 
         <div className="bg-surface rounded-card border border-line p-4 sm:p-5 space-y-4 shadow-card">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-            <div className="lg:col-span-6 relative">
-              <label
-                htmlFor="radar-commune-input"
-                className="block text-small font-display font-bold text-ink mb-1.5"
-              >
-                Votre commune de départ
-              </label>
-              <div className="flex gap-2">
-                <input
-                  id="radar-commune-input"
-                  type="text"
-                  value={communeQuery}
-                  onChange={(e) => setCommuneQuery(e.target.value)}
-                  placeholder="Saisir une commune..."
-                  className="flex-1 min-w-0 min-h-[50px] px-4 py-2.5 rounded-control bg-sable border border-line text-body font-medium text-ink placeholder:text-ink-soft focus:bg-surface focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                />
-                <button
-                  type="button"
-                  onClick={handleGeolocate}
-                  disabled={geoLoading}
-                  aria-label="Me géolocaliser"
-                  className="inline-flex items-center justify-center gap-2 min-h-[50px] min-w-[50px] px-4 py-2.5 rounded-control bg-primary text-white font-display text-small font-bold hover:brightness-110 transition shrink-0 cursor-pointer disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  title="Utiliser ma position GPS"
-                >
-                  <LocateFixed className="w-5 h-5" aria-hidden />
-                  <span className="hidden sm:inline">
-                    {geoLoading ? "Localisation..." : "Autour de moi"}
-                  </span>
-                </button>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            {/* Résumé compact synchronisé avec la localisation du portail */}
+            <div className="lg:col-span-5 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-small font-display font-bold text-ink">
+                  <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                  <span>Point de départ : {origin.name}</span>
+                </span>
+
+                {isOverridden ? (
+                  <button
+                    type="button"
+                    onClick={resetToPortalOrigin}
+                    className="inline-flex items-center gap-1 text-xs font-display font-bold text-primary hover:underline cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" aria-hidden />
+                    <span>Revenir à {portalOrigin.name}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowOverrideInput((v) => !v)}
+                    className="text-xs font-display font-bold text-ink-soft hover:text-primary cursor-pointer"
+                  >
+                    {showOverrideInput ? "Masquer" : "Autre commune ponctuelle ?"}
+                  </button>
+                )}
               </div>
 
-              {matchingCommunes.length > 0 && (
-                <div className="absolute z-20 left-0 right-0 mt-1.5 bg-surface rounded-control border border-line shadow-card overflow-hidden">
-                  {matchingCommunes.map((c) => (
-                    <button
-                      key={c.name}
-                      type="button"
-                      onClick={() => selectCommune(c)}
-                      className="w-full min-h-11 text-left px-4 py-2.5 text-body text-ink hover:bg-sable font-medium flex items-center justify-between cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary"
-                    >
-                      <span>{c.name}</span>
-                      <span className="text-small text-ink-soft">Choisir</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+              <p className="text-xs text-ink-soft">
+                Synchronisé avec votre commune active du portail (modifiable à tout moment dans le bandeau supérieur).
+              </p>
 
-              {geoError && (
-                <p className="text-small text-warn font-medium mt-1.5">{geoError}</p>
+              {showOverrideInput && (
+                <div className="relative pt-1">
+                  <input
+                    type="text"
+                    value={overrideInput}
+                    onChange={(e) => setOverrideInput(e.target.value)}
+                    placeholder="Rechercher une autre commune..."
+                    className="w-full min-h-10 px-3.5 py-2 rounded-control bg-sable border border-line text-small text-ink placeholder:text-ink-soft focus:bg-surface focus:border-primary"
+                  />
+                  {matchingCommunes.length > 0 && (
+                    <div className="absolute z-20 left-0 right-0 mt-1 bg-surface rounded-control border border-line shadow-card overflow-hidden">
+                      {matchingCommunes.map((c) => (
+                        <button
+                          key={c.name}
+                          type="button"
+                          onClick={() => selectTemporaryOrigin(c)}
+                          className="w-full min-h-10 text-left px-3.5 py-2 text-small text-ink hover:bg-sable flex items-center justify-between cursor-pointer"
+                        >
+                          <span>{c.name}</span>
+                          <span className="text-xs text-ink-soft">Choisir</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               )}
             </div>
 
-            <div className="lg:col-span-6 rounded-control bg-sable border border-line p-3.5">
+            {/* Jauge à curseur : Rayon autour de la commune active */}
+            <div className="lg:col-span-7 rounded-control bg-sable border border-line p-3.5">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <label
                   htmlFor="radar-radius-slider"
