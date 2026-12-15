@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   ArrowUpRight,
   Calendar,
@@ -126,7 +127,7 @@ export default function PortailHomePage() {
 
                 <div className="mt-3 lg:mt-5">
                   {isActive ? (
-                    <a
+                    <Link
                       href={brique.href}
                       className={`w-full min-h-9 lg:min-h-11 inline-flex items-center justify-center gap-1.5 px-3 lg:px-4 py-1.5 lg:py-2.5 rounded-control text-xs lg:text-sm font-display font-extrabold shadow-xs transition ${style.ctaButton} ${focusClass}`}
                     >
@@ -135,7 +136,7 @@ export default function PortailHomePage() {
                         className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0"
                         aria-hidden
                       />
-                    </a>
+                    </Link>
                   ) : (
                     <span className="block text-center text-xs lg:text-sm font-display font-bold text-ink-soft py-1.5 lg:py-2.5">
                       Bientôt disponible
@@ -153,7 +154,7 @@ export default function PortailHomePage() {
           </p>
           <div className="flex flex-wrap gap-2 lg:gap-3">
             {quickTiles.map((tile, idx) => (
-              <a
+              <Link
                 key={`${tile.href}-${idx}`}
                 href={tile.href}
                 className={`min-h-8 lg:min-h-10 inline-flex items-center gap-1.5 px-3 lg:px-4 py-1 lg:py-2 rounded-full border border-line bg-sable text-xs lg:text-sm font-display font-bold text-ink hover:border-primary hover:bg-primary-tint/50 transition ${focusClass}`}
@@ -163,10 +164,10 @@ export default function PortailHomePage() {
                   className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 text-primary"
                   aria-hidden
                 />
-              </a>
+              </Link>
             ))}
 
-            <a
+            <Link
               href="/balades/?generer-idee=1"
               className={`min-h-8 lg:min-h-10 inline-flex items-center gap-1.5 px-3 lg:px-4 py-1 lg:py-2 rounded-full border border-balades/40 bg-balades-tint/60 text-xs lg:text-sm font-display font-bold text-ink hover:border-balades hover:bg-balades-tint transition ${focusClass}`}
             >
@@ -175,7 +176,7 @@ export default function PortailHomePage() {
                 aria-hidden
               />
               <span>Générer une idée de balade</span>
-            </a>
+            </Link>
           </div>
         </section>
       </div>
