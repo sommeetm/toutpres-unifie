@@ -1,0 +1,40 @@
+name: Backfill Event Images
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test à blanc sans modifier la base (true/false)"
+        required: true
+        default: "true"
+      batch_size:
+        description: "Nombre d'événements par lot"
+        required: true
+        default: "20"
+  schedule:
+    # Exécution automatique toutes les 6 heures (00h, 06h, 12h, 18h UTC)
+    - cron: "0 */6 * * *"
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run backfill script
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          BATCH_SIZE: ${{ inputs.batch_size || '20' }}
+        run: npx --yes tsx scripts/backfill-images.ts
