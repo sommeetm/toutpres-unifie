@@ -12,7 +12,7 @@ on:
         required: true
         default: "20"
   schedule:
-    # Exécution automatique toutes les 6 heures (00h, 06h, 12h, 18h UTC)
+    # Exécution automatique 2 fois par jour (05h30 et 17h30 UTC)
     - cron: "30 5,17 * * *"
 
 jobs:
@@ -32,7 +32,8 @@ jobs:
 
       - name: Run backfill script
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
