@@ -3,14 +3,18 @@ function getEnv(key: string): string {
   return typeof val === "string" ? val.trim() : "";
 }
 
-const SUPABASE_URL = getEnv("SUPABASE_URL").replace(/\/+$/, "");
+const SUPABASE_URL = (
+  getEnv("SUPABASE_URL") || getEnv("NEXT_PUBLIC_SUPABASE_URL")
+).replace(/\/+$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = getEnv("SUPABASE_SERVICE_ROLE_KEY");
 const SERPER_API_KEY = getEnv("SERPER_API_KEY");
 const BATCH_SIZE = Number(getEnv("BATCH_SIZE") || "50");
 const DRY_RUN = getEnv("DRY_RUN") === "true";
 
 if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-  throw new Error("SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont requis.");
+  throw new Error(
+    "SUPABASE_URL (ou NEXT_PUBLIC_SUPABASE_URL) et SUPABASE_SERVICE_ROLE_KEY sont requis."
+  );
 }
 
 interface EventRow {
