@@ -99,6 +99,92 @@ const GEO_ID = "ma-position";
 const SEARCH_ID = "commune-recherche";
 const PORTAL_ID = "commune-portail";
 
+function shuffleArray<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function selectFourCornersRandomly(
+  candidates: SpotTarget[],
+  count = 6
+): SpotTarget[] {
+  if (candidates.length <= count) {
+    return shuffleArray(candidates);
+  }
+
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+  let minLon = Infinity;
+  let maxLon = -Infinity;
+
+  for (const c of candidates) {
+    if (c.lat < minLat) minLat = c.lat;
+    if (c.lat > maxLat) maxLat = c.lat;
+    if (c.lon < minLon) minLon = c.lon;
+    if (c.lon > maxLon) maxLon = c.lon;
+  }
+
+  const midLat = (minLat + maxLat) / 2;
+  const midLon = (minLon + maxLon) / 2;
+
+  // 4 quadrants : NO, NE, SO, SE
+  const quadrants: [SpotTarget[], SpotTarget[], SpotTarget[], SpotTarget[]] = [
+    [],
+    [],
+    [],
+    [],
+  ];
+
+  for (const c of candidates) {
+    const isNorth = c.lat >= midLat;
+    const isWest = c.lon <= midLon;
+    if (isNorth && isWest) quadrants[0].push(c);
+    else if (isNorth && !isWest) quadrants[1].push(c);
+    else if (!isNorth && isWest) quadrants[2].push(c);
+    else quadrants[3].push(c);
+  }
+
+  const shuffledQuadrants = quadrants.map((q) => shuffleArray(q));
+  const picked: SpotTarget[] = [];
+  const usedIds = new Set<string>();
+
+  // 1er tour : 1 commune aléatoire dans chacun des 4 coins
+  for (const q of shuffledQuadrants) {
+    if (picked.length >= count) break;
+    const next = q.pop();
+    if (next && !usedIds.has(next.id)) {
+      usedIds.add(next.id);
+      picked.push(next);
+    }
+  }
+
+  // 2e tour : compléter aléatoirement depuis les 4 coins puis le reste
+  for (const q of shuffleArray(shuffledQuadrants)) {
+    if (picked.length >= count) break;
+    const next = q.pop();
+    if (next && !usedIds.has(next.id)) {
+      usedIds.add(next.id);
+      picked.push(next);
+    }
+  }
+
+  if (picked.length < count) {
+    for (const c of shuffleArray(candidates)) {
+      if (picked.length >= count) break;
+      if (!usedIds.has(c.id)) {
+        usedIds.add(c.id);
+        picked.push(c);
+      }
+    }
+  }
+
+  return shuffleArray(picked);
+}
+
 function formatDayFr(isoDate: string, idx: number): string {
   if (idx === 0) return "Aujourd'hui";
   if (idx === 1) return "Demain";
@@ -466,7 +552,8 @@ export default function MeteoPage() {
     setError(null);
 
     async function loadDynamicSpotsAndWeather() {
-      const targetMap = new Map<string, SpotTarget>();
+      const excludedKeys = new Set<string>();
+      let portalSpot: SpotTarget | null = null;
       let portalSpotId = "";
 
       if (
@@ -478,7 +565,8 @@ export default function MeteoPage() {
         const key = normalizeKey(clean);
         portalSpotId = `${PORTAL_ID}-${slugifySector(clean) || "local"}`;
         if (key) {
-          targetMap.set(key, {
+          excludedKeys.add(key);
+          portalSpot = {
             id: portalSpotId,
             nom: clean,
             zone: `Commune active • ${localisation.lat.toFixed(
@@ -486,9 +574,11 @@ export default function MeteoPage() {
             )}°, ${localisation.lon.toFixed(2)}°`,
             lat: localisation.lat,
             lon: localisation.lon,
-          });
+          };
         }
       }
+
+      const pool: SpotTarget[] = [];
 
       if (supabase) {
         try {
@@ -497,9 +587,10 @@ export default function MeteoPage() {
             .select("name, latitude, longitude, territoire")
             .not("latitude", "is", null)
             .not("longitude", "is", null)
-            .limit(8);
+            .limit(400);
 
           if (!dbErr && Array.isArray(rows)) {
+            const seenKeys = new Set<string>(excludedKeys);
             for (const row of rows as Array<{
               name?: string;
               latitude?: number;
@@ -513,21 +604,22 @@ export default function MeteoPage() {
               ) {
                 const clean = row.name.trim();
                 const key = normalizeKey(clean);
-                if (key && !targetMap.has(key)) {
-                  targetMap.set(key, {
-                    id: slugifySector(clean) || key,
-                    nom: clean,
-                    zone: row.territoire
-                      ? `${row.territoire} • ${row.latitude.toFixed(
-                          2
-                        )}°, ${row.longitude.toFixed(2)}°`
-                      : `${row.latitude.toFixed(2)}°, ${row.longitude.toFixed(
-                          2
-                        )}°`,
-                    lat: row.latitude,
-                    lon: row.longitude,
-                  });
-                }
+                if (!key || seenKeys.has(key)) continue;
+                seenKeys.add(key);
+
+                pool.push({
+                  id: slugifySector(clean) || key,
+                  nom: clean,
+                  zone: row.territoire
+                    ? `${row.territoire} • ${row.latitude.toFixed(
+                        2
+                      )}°, ${row.longitude.toFixed(2)}°`
+                    : `${row.latitude.toFixed(2)}°, ${row.longitude.toFixed(
+                        2
+                      )}°`,
+                  lat: row.latitude,
+                  lon: row.longitude,
+                });
               }
             }
           }
@@ -536,7 +628,12 @@ export default function MeteoPage() {
         }
       }
 
-      const list = Array.from(targetMap.values()).slice(0, 7);
+      const cornerPicks = selectFourCornersRandomly(pool, portalSpot ? 6 : 7);
+      const list: SpotTarget[] = [
+        ...(portalSpot ? [portalSpot] : []),
+        ...cornerPicks,
+      ];
+
       if (cancelled) return;
 
       setSpots(list);
@@ -548,7 +645,10 @@ export default function MeteoPage() {
 
       const defaultId = portalSpotId || list[0].id;
       setSelectedId((prev) =>
-        prev && (list.some((s) => s.id === prev) || prev === GEO_ID || prev === SEARCH_ID)
+        prev &&
+        (list.some((s) => s.id === prev) ||
+          prev === GEO_ID ||
+          prev === SEARCH_ID)
           ? prev
           : defaultId
       );
@@ -806,8 +906,8 @@ export default function MeteoPage() {
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-small font-display font-bold text-ink flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-primary" aria-hidden />{" "}
-                  Choisir une commune, rechercher un lieu ou utiliser votre
-                  position
+                  Choisir une commune repère, rechercher un lieu ou utiliser
+                  votre position
                 </span>
                 <span className="text-small font-semibold text-ink-soft">
                   {secteur.zone}
