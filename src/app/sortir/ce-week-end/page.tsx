@@ -18,11 +18,10 @@ import {
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
 import {
-  SECTORS,
+  type SectorDefinition,
   classifySector,
-  createEmptySectorGroups,
   fetchDynamicCommuneSectorMap,
-} from "@/lib/somme-sectors";
+} from "@/lib/sectors";
 
 interface WeekendEvent {
   id: string;
@@ -214,7 +213,10 @@ export default function SortirCeWeekEndPage() {
   const { localisation } = useLocalisation();
 
   const [events, setEvents] = useState<WeekendEvent[]>([]);
-  const [sectorMap, setSectorMap] = useState<Record<string, string>>({});
+  const [sectors, setSectors] = useState<SectorDefinition[]>([]);
+  const [communeToSector, setCommuneToSector] = useState<Record<string, string>>(
+    {}
+  );
   const [loading, setLoading] = useState(true);
   const [targetRange, setTargetRange] = useState<TargetRange>("this-weekend");
   const [selectedSector, setSelectedSector] = useState<string>("all");
@@ -227,7 +229,10 @@ export default function SortirCeWeekEndPage() {
   );
 
   useEffect(() => {
-    fetchDynamicCommuneSectorMap().then(setSectorMap);
+    fetchDynamicCommuneSectorMap().then((res) => {
+      setSectors(res.sectors);
+      setCommuneToSector(res.communeToSector);
+    });
   }, []);
 
   useEffect(() => {
@@ -280,22 +285,25 @@ export default function SortirCeWeekEndPage() {
     return events.filter((ev) => {
       if (onlyFree && !ev.is_free) return false;
       if (selectedSector !== "all") {
-        const sec = classifySector(ev.commune_name, null, sectorMap);
+        const sec = classifySector(ev.commune_name, communeToSector);
         if (sec !== selectedSector) return false;
       }
       return true;
     });
-  }, [events, onlyFree, selectedSector, sectorMap]);
+  }, [events, onlyFree, selectedSector, communeToSector]);
 
   const groupedBySector = useMemo(() => {
-    const groups = createEmptySectorGroups<WeekendEvent>();
+    const groups: Record<string, WeekendEvent[]> = { autres: [] };
+    for (const s of sectors) {
+      groups[s.id] = [];
+    }
     for (const ev of filteredEvents) {
-      const sec = classifySector(ev.commune_name, null, sectorMap);
+      const sec = classifySector(ev.commune_name, communeToSector);
       const bucket = groups[sec] ?? groups.autres;
       bucket.push(ev);
     }
     return groups;
-  }, [filteredEvents, sectorMap]);
+  }, [filteredEvents, sectors, communeToSector]);
 
   const handleShare = async () => {
     try {
@@ -307,12 +315,8 @@ export default function SortirCeWeekEndPage() {
     }
   };
 
-  const sectionsToRender = [
-    ...SECTORS.map((s) => ({
-      id: s.id,
-      label: s.label,
-      emoji: s.emoji,
-    })),
+  const sectionsToRender: SectorDefinition[] = [
+    ...sectors,
     { id: "autres", label: "Autres communes", emoji: "📌" },
   ];
 
@@ -415,7 +419,7 @@ export default function SortirCeWeekEndPage() {
         <div className="bg-surface rounded-card border border-line p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-card">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-small font-display font-bold text-ink-soft inline-flex items-center gap-1 mr-1">
-              <Filter className="w-4 h-4 text-primary" aria-hidden /> Secteur :
+              <Filter className="w-4 h-4 text-primary" aria-hidden /> Territoire :
             </span>
             <button
               type="button"
@@ -426,9 +430,9 @@ export default function SortirCeWeekEndPage() {
                   : "bg-primary-tint text-primary hover:bg-primary/15"
               }`}
             >
-              Tous les secteurs ({events.length})
+              Tous ({events.length})
             </button>
-            {SECTORS.map((sec) => {
+            {sectors.map((sec) => {
               const active = selectedSector === sec.id;
               return (
                 <button
@@ -472,7 +476,7 @@ export default function SortirCeWeekEndPage() {
               Aucune sortie ne correspond à ces filtres sur ce week-end.
             </p>
             <p className="text-small text-ink-soft">
-              Essayez d&apos;afficher tous les secteurs ou consultez le week-end prochain.
+              Essayez d&apos;afficher tous les territoires ou consultez le week-end prochain.
             </p>
             <div className="pt-2">
               <button
@@ -620,7 +624,7 @@ export default function SortirCeWeekEndPage() {
               Vous organisez un événement local ?
             </h3>
             <p className="text-small sm:text-body text-ink-soft mt-1">
-              Associations, mairies, comités des fêtes : signalez gratuitement vos manifestations locales pour les faire connaître.
+              Associations, mairies, comités des fêtes : signalez gratuitement vos manifestations locales.
             </p>
           </div>
           <Link
