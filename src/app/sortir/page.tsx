@@ -1,420 +1,675 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   Calendar,
-  CalendarPlus,
-  Clock,
-  CloudRain,
-  Compass,
-  ExternalLink,
-  Mail,
   MapPin,
-  Navigation,
-  Phone,
   Search,
   Sparkles,
   Tag,
-  X,
+  Info,
+  ArrowRight,
+  Clock,
+  Plus,
+  Navigation,
+  CloudRain,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
-import type { EventCategory, ToutPresEvent } from "@/types/event";
 
-type PeriodeFiltre =
-  | "tous"
-  | "aujourd-hui"
-  | "demain"
-  | "weekend"
-  | "semaine"
-  | "mois";
-
-const focusClass =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-
-const PAGE_SIZE = 24;
-
-function distanceKm(
-  lat1: number,
-  lon1: number,
-  lat2: number,
-  lon2: number
-): number {
-  const R = 6371;
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLon = ((lon2 - lon1) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+export interface EventCategoryLink {
+  categories?:
+    | { id?: number | string; slug?: string; name?: string }
+    | Array<{ id?: number | string; slug?: string; name?: string }>
+    | null;
 }
 
-function getIsoOffset(daysOffset: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + daysOffset);
-  return d.toISOString().slice(0, 10);
+export interface EventItem {
+  id: string;
+  slug: string;
+  title: string;
+  description?: string | null;
+  start_date: string;
+  end_date?: string | null;
+  start_time?: string | null;
+  end_time?: string | null;
+  commune_name: string;
+  venue_name?: string | null;
+  image_url?: string | null;
+  is_free?: boolean | null;
+  price_details?: string | null;
+  price_info?: string | null;
+  price_min?: number | null;
+  is_featured?: boolean | null;
+  event_categories?: EventCategoryLink[] | null;
 }
 
-function formatBadgeDates(startDate: string, endDate: string): {
-  top: string;
-  bottom: string;
+interface Category {
+  id: number | string;
+  slug: string;
+  name: string;
+}
+
+interface CategoryFamily {
+  id: string;
+  label: string;
+  matchTokens: string[];
+}
+
+type DateFilterType = "all" | "today" | "tomorrow" | "weekend" | "week" | "month";
+type TariffDisplayKind = "price" | "info" | "none";
+
+interface TariffBadgeData {
+  kind: TariffDisplayKind;
+  text: string;
+}
+
+const LONG_EVENT_THRESHOLD_DAYS = 30;
+const INITIAL_VISIBLE_COUNT = 24;
+const LOAD_MORE_STEP = 24;
+
+const CATEGORY_FAMILIES: CategoryFamily[] = [
+  {
+    id: "marches-brocantes",
+    label: "Marchés & brocantes",
+    matchTokens: ["marche", "noel", "brocante", "rederie", "vide-grenier", "vide grenier"],
+  },
+  {
+    id: "concerts-fetes",
+    label: "Concerts & fêtes",
+    matchTokens: ["festival", "fete", "concert", "spectacle"],
+  },
+  {
+    id: "culture-patrimoine",
+    label: "Culture & patrimoine",
+    matchTokens: ["exposition", "expo", "culturel", "patrimoine", "visite", "monument"],
+  },
+  {
+    id: "nature-sport",
+    label: "Nature & sport",
+    matchTokens: ["nature", "randonnee", "plein air", "sport", "sportif"],
+  },
+  {
+    id: "famille",
+    label: "Famille & enfants",
+    matchTokens: ["familial", "famille", "enfant"],
+  },
+  {
+    id: "terroir",
+    label: "Terroir & gastronomie",
+    matchTokens: ["gastronomie", "terroir"],
+  },
+  {
+    id: "vie-locale",
+    label: "Vie locale & salons",
+    matchTokens: ["salon", "professionnel", "associatif", "association", "autre"],
+  },
+];
+
+function getLocalIsoDate(d = new Date()): string {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function getEffectiveEndDate(ev: Pick<EventItem, "start_date" | "end_date">): string {
+  return ev.end_date || ev.start_date;
+}
+
+function parseLocalDate(dateStr: string): Date {
+  const clean = String(dateStr || "").slice(0, 10);
+  const [y, m, d] = clean.split("-").map(Number);
+  return new Date(y || 2026, (m || 1) - 1, d || 1);
+}
+
+function getDurationDays(startStr: string, endStr?: string | null): number {
+  const start = parseLocalDate(startStr);
+  const end = parseLocalDate(endStr || startStr);
+  return Math.max(0, Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)));
+}
+
+function formatEventDateDisplay(
+  startStr: string,
+  endStr?: string | null
+): {
+  label: string;
+  isLongTerm: boolean;
+  isRange: boolean;
+  badgeTop?: string;
+  badgeMain: string;
+  badgeBottom?: string;
+  weekdayShort?: string;
 } {
-  const s = new Date(`${startDate}T12:00:00`);
-  const e = new Date(`${(endDate || startDate)}T12:00:00`);
-  if (Number.isNaN(s.getTime())) {
-    return { top: startDate, bottom: "" };
-  }
-  const sDay = s.getDate();
-  const sMonth = s
-    .toLocaleDateString("fr-FR", { month: "short" })
-    .replace(".", "")
-    .toUpperCase();
+  const effectiveEnd = endStr || startStr;
+  const start = parseLocalDate(startStr);
+  const end = parseLocalDate(effectiveEnd);
+  const diffDays = getDurationDays(startStr, effectiveEnd);
 
-  if (!endDate || endDate === startDate || Number.isNaN(e.getTime())) {
-    const weekday = s
-      .toLocaleDateString("fr-FR", { weekday: "short" })
-      .replace(".", "")
-      .toUpperCase();
-    return { top: `${weekday} ${sDay}`, bottom: sMonth };
+  const fmtFull = new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+  const fmtWeekdayFull = new Intl.DateTimeFormat("fr-FR", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+  const fmtDayMonth = new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "short",
+  });
+
+  const getShortMonth = (d: Date) =>
+    d.toLocaleDateString("fr-FR", { month: "short" }).replace(".", "").toUpperCase();
+
+  const getShortWeekday = (d: Date) =>
+    d.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "").toUpperCase();
+
+  const startDay = String(start.getDate());
+  const startMonth = getShortMonth(start);
+  const startWeekday = getShortWeekday(start);
+
+  const endDay = String(end.getDate());
+  const endMonth = getShortMonth(end);
+
+  if (diffDays === 0) {
+    return {
+      label: fmtWeekdayFull.format(start),
+      isLongTerm: false,
+      isRange: false,
+      badgeMain: startDay,
+      badgeBottom: startMonth,
+      weekdayShort: startWeekday,
+    };
   }
 
-  const eDay = e.getDate();
-  const eMonth = e
-    .toLocaleDateString("fr-FR", { month: "short" })
-    .replace(".", "")
-    .toUpperCase();
+  if (diffDays > LONG_EVENT_THRESHOLD_DAYS) {
+    return {
+      label: `Jusqu'au ${fmtFull.format(end)}`,
+      isLongTerm: true,
+      isRange: true,
+      badgeTop: "JUSQU'",
+      badgeMain: `AU ${endDay}`,
+      badgeBottom: endMonth,
+    };
+  }
+
+  const sameMonthAndYear =
+    start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth();
+
+  if (sameMonthAndYear) {
+    return {
+      label: `Du ${start.getDate()} au ${fmtFull.format(end)}`,
+      isLongTerm: false,
+      isRange: true,
+      badgeTop: `DU ${startDay}`,
+      badgeMain: `AU ${endDay}`,
+      badgeBottom: endMonth,
+    };
+  }
+
+  const startPart =
+    start.getFullYear() === end.getFullYear() ? fmtDayMonth.format(start) : fmtFull.format(start);
 
   return {
-    top: `${sDay} ${sMonth}`,
-    bottom: `AU ${eDay} ${eMonth}`,
+    label: `Du ${startPart} au ${fmtFull.format(end)}`,
+    isLongTerm: false,
+    isRange: true,
+    badgeTop: `${startDay} ${startMonth}`,
+    badgeMain: "AU",
+    badgeBottom: `${endDay} ${endMonth}`,
   };
 }
 
-function formatDateLongue(dateStr: string): string {
-  const d = new Date(`${dateStr}T12:00:00`);
-  if (Number.isNaN(d.getTime())) return dateStr;
-  return d.toLocaleDateString("fr-FR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+function cleanTariffText(raw: string): string {
+  return raw
+    .replace(/^\s*fr\b[:\s-]*/i, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*\|\s*/g, " • ")
+    .trim();
 }
 
-function isPlanBMeteo(ev: ToutPresEvent): boolean {
-  const env = (ev.location_environment || "").toLowerCase();
-  if (env === "indoor" || env === "interieur" || env === "mixed") {
-    return true;
+function extractMinEuroAmount(text: string): string | null {
+  const regex = /(\d+(?:[.,]\d{1,2})?)\s*(?:€|eur|euros?)\b/gi;
+  let minVal: number | null = null;
+  let minRaw: string | null = null;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(text)) !== null) {
+    const num = Number.parseFloat(match[1].replace(",", "."));
+    if (Number.isFinite(num) && num >= 0 && num < 10000) {
+      if (minVal === null || num < minVal) {
+        minVal = num;
+        minRaw = match[1].replace(".", ",");
+      }
+    }
   }
-  const text = [ev.title, ev.description, ev.venue_name]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-  return /(musée|musee|exposition|expo|cinéma|cinema|théâtre|theatre|salle|médiathèque|mediatheque|bibliothèque|bibliotheque|concert|atelier|église|eglise|gymnase|evs|foyer)/.test(
+
+  return minRaw;
+}
+
+function isShortCleanPrice(text: string): boolean {
+  if (!text || text.length > 36) return false;
+  if (
+    /,|enfants|etudiants|eleves|beneficiaires|demandeurs|personnes|groupes|conventionnee|reduit|special|billetterie|en savoir plus|plans des salles|visitez le|production exclusive|venir a/i.test(
+      text
+    )
+  ) {
+    return false;
+  }
+
+  return /(\d+(?:[.,]\d{1,2})?\s*(?:€|eur)|\bgratuit\b|\bentree libre\b|\bentrée libre\b)/i.test(
     text
   );
 }
 
-function slugify(text: string): string {
-  return text
+function resolveTariffDisplay(event: EventItem): TariffBadgeData {
+  const raw =
+    (typeof event.price_info === "string" && event.price_info.trim()) ||
+    (typeof event.price_details === "string" && event.price_details.trim()) ||
+    "";
+
+  const cleaned = cleanTariffText(raw);
+
+  if (cleaned && isShortCleanPrice(cleaned)) {
+    return { kind: "price", text: cleaned };
+  }
+
+  if (event.is_free === true) {
+    return { kind: "price", text: "Entrée libre" };
+  }
+
+  if (
+    typeof event.price_min === "number" &&
+    Number.isFinite(event.price_min) &&
+    event.price_min > 0
+  ) {
+    return { kind: "price", text: `À partir de ${event.price_min} €` };
+  }
+
+  if (cleaned) {
+    const isWebMenuNoise =
+      /billetterie agendas|plans des salles|visitez le|production exclusive|en savoir plus|venir a/i.test(
+        cleaned
+      );
+
+    if (isWebMenuNoise) {
+      return { kind: "info", text: "Voir billetterie / infos" };
+    }
+
+    const minAmount = extractMinEuroAmount(cleaned);
+    if (minAmount) {
+      return { kind: "info", text: `Tarifs dès ${minAmount} € (conditions)` };
+    }
+
+    const shortInfo =
+      cleaned.length > 44 ? `${cleaned.slice(0, 41).trimEnd()}…` : cleaned;
+    return { kind: "info", text: shortInfo };
+  }
+
+  return { kind: "none", text: "Tarif non précisé" };
+}
+
+function normalizeText(value: string): string {
+  return String(value || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .trim();
 }
 
-export default function SortirPage() {
-  const { localisation, attacheTerritoriale } = useLocalisation();
+function getLinkedCategory(
+  ec: unknown
+): { id?: number | string; slug?: string; name?: string } | undefined {
+  if (!ec || typeof ec !== "object") return undefined;
+  const rel = (
+    ec as {
+      categories?:
+        | { id?: number | string; slug?: string; name?: string }
+        | Array<{ id?: number | string; slug?: string; name?: string }>;
+    }
+  ).categories;
+  if (Array.isArray(rel)) return rel[0];
+  return rel;
+}
 
-  const [events, setEvents] = useState<ToutPresEvent[]>([]);
-  const [categories, setCategories] = useState<EventCategory[]>([]);
+function categoryMatchesFamily(
+  catNameOrSlug: string,
+  family: CategoryFamily
+): boolean {
+  const norm = normalizeText(catNameOrSlug);
+  if (!norm) return false;
+  return family.matchTokens.some((tok) => norm.includes(normalizeText(tok)));
+}
+
+const STRICT_CATEGORY_RULES: Array<{
+  matchAny: string[];
+  titleOrLeadRegex: RegExp;
+  excludeRegex?: RegExp;
+}> = [
+  {
+    matchAny: ["sport", "sportif"],
+    titleOrLeadRegex:
+      /\b(trail|marathon|semi-marathon|course a pied|tournoi|match|championnat|competition sportive|judo|karate|tennis|football|rugby|basket|cyclisme|vtt|natation|athlé|athletisme|randonnee pedestre|marche nordique)\b/i,
+    excludeRegex: /\b(noel|feeries|theatre|concert|exposition|musee|chateau)\b/i,
+  },
+  {
+    matchAny: ["concert", "spectacle"],
+    titleOrLeadRegex:
+      /\b(concert|spectacle|theatre|one man|humour|danse|cirque|chorale|opera|recital|musique)\b/i,
+  },
+  {
+    matchAny: ["exposition", "culturel"],
+    titleOrLeadRegex:
+      /\b(exposition|expo|galerie|vernissage|conference|projection|cinema|salon du livre)\b/i,
+  },
+  {
+    matchAny: ["festival", "fete"],
+    titleOrLeadRegex:
+      /\b(festival|fete patronale|fete locale|carnaval|kermesse|corso)\b/i,
+  },
+  {
+    matchAny: ["marche", "noel"],
+    titleOrLeadRegex:
+      /\b(marche de noel|marche artisanal|marche aux fleurs|marche du terroir|feeries de noel)\b/i,
+  },
+  {
+    matchAny: ["nature", "plein air", "randonnee"],
+    titleOrLeadRegex:
+      /\b(randonnee|balade nature|sortie nature|baie de somme|marais|reserve naturelle|observation des oiseaux)\b/i,
+  },
+  {
+    matchAny: ["patrimoine", "monument", "visite"],
+    titleOrLeadRegex:
+      /\b(visite guidee|patrimoine|monument|chateau|abbaye|cathedrale|beffroi|musee)\b/i,
+  },
+  {
+    matchAny: ["gastronomie", "terroir"],
+    titleOrLeadRegex:
+      /\b(gastronomie|terroir|degustation|producteurs|saveurs|biere|cidre)\b/i,
+  },
+  {
+    matchAny: ["associatif", "association"],
+    titleOrLeadRegex:
+      /\b(telethon|loto|bingo|assemblee generale|benevoles|associatif)\b/i,
+  },
+  {
+    matchAny: ["salon", "professionnel"],
+    titleOrLeadRegex:
+      /\b(salon|forum|colloque|seminaire|emploi|congres)\b/i,
+  },
+];
+
+function matchesStrictCategoryFallback(
+  ev: EventItem,
+  categories: Category[]
+): boolean {
+  if (ev.event_categories && ev.event_categories.length > 0) {
+    return false;
+  }
+
+  const titleNorm = normalizeText(ev.title || "");
+  const leadNorm = normalizeText((ev.description || "").slice(0, 220));
+  const combined = `${titleNorm} — ${leadNorm}`;
+
+  return categories.some((category) => {
+    const catNorm = normalizeText(`${category.slug || ""} ${category.name || ""}`);
+    for (const rule of STRICT_CATEGORY_RULES) {
+      if (rule.matchAny.some((token) => catNorm.includes(token))) {
+        if (rule.excludeRegex && rule.excludeRegex.test(titleNorm)) {
+          return false;
+        }
+        if (rule.titleOrLeadRegex.test(combined)) return true;
+      }
+    }
+    return false;
+  });
+}
+
+export default function SortirAgendaPage() {
+  const { localisation } = useLocalisation();
+
+  const [events, setEvents] = useState<EventItem[]>([]);
+  const [dbCategories, setDbCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Raccourcis & filtres
-  const [autourDeMoi, setAutourDeMoi] = useState(false);
-  const [planBMeteo, setPlanBMeteo] = useState(false);
-  const [periode, setPeriode] = useState<PeriodeFiltre>("tous");
-  const [selectedCategory, setSelectedCategory] = useState<string>("tous");
-  const [selectedCommune, setSelectedCommune] = useState<string>("toutes");
-  const [dateExacte, setDateExacte] = useState<string>("");
-  const [gratuitOnly, setGratuitOnly] = useState(false);
-  const [query, setQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCommune, setSelectedCommune] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [dateFilter, setDateFilter] = useState<DateFilterType>("all");
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 
-  // Modales : Détail événement / Sortie surprise / Proposer un événement
-  const [selectedEvent, setSelectedEvent] = useState<ToutPresEvent | null>(
-    null
-  );
-  const [surpriseEvent, setSurpriseEvent] = useState<ToutPresEvent | null>(
-    null
-  );
-  const [showProposer, setShowProposer] = useState(false);
+  const eventsSectionRef = useRef<HTMLElement | null>(null);
 
-  // Formulaire de proposition d'événement
-  const [propTitle, setPropTitle] = useState("");
-  const [propDate, setPropDate] = useState("");
-  const [propEndDate, setPropEndDate] = useState("");
-  const [propTime, setPropTime] = useState("");
-  const [propCommune, setPropCommune] = useState("");
-  const [propVenue, setPropVenue] = useState("");
-  const [propDesc, setPropDesc] = useState("");
-  const [propFree, setPropFree] = useState(true);
-  const [propOrganizer, setPropOrganizer] = useState("");
-  const [propContact, setPropContact] = useState("");
-  const [propSending, setPropSending] = useState(false);
-  const [propFeedback, setPropFeedback] = useState<string | null>(null);
+  const handleSelectCategory = (nextCategory: string) => {
+    setSelectedCategory(nextCategory);
+    requestAnimationFrame(() => {
+      eventsSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  };
 
-  // Lecture des paramètres d'URL éventuels (?periode=weekend, ?q=...)
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
-    const qParam = params.get("q");
-    const pParam = params.get("periode") as PeriodeFiltre | null;
-    if (qParam) setQuery(qParam);
-    if (
-      pParam &&
-      ["tous", "aujourd-hui", "demain", "weekend", "semaine", "mois"].includes(
-        pParam
-      )
-    ) {
-      setPeriode(pParam);
+    const initialQ =
+      params.get("q") || params.get("search") || params.get("recherche") || "";
+    if (initialQ.trim()) {
+      setSearchQuery(initialQ.trim());
     }
   }, []);
 
-  // Chargement des catégories + événements publiés depuis Supabase
   useEffect(() => {
-    if (!supabase) {
-      setErrorMsg(
-        "La connexion Supabase n'est pas configurée (NEXT_PUBLIC_SUPABASE_URL / ANON_KEY)."
-      );
-      setLoading(false);
-      return;
-    }
-
-    let cancelled = false;
-
     async function loadData() {
+      if (!supabase) {
+        setErrorMsg("Configuration Supabase manquante.");
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
       setErrorMsg(null);
-      try {
-        const todayIso = getIsoOffset(0);
+      const todayStr = getLocalIsoDate();
 
+      try {
         const [catRes, evRes] = await Promise.all([
-          supabase!
-            .from("categories")
-            .select("id, slug, name, icon, color, display_order")
-            .order("display_order", { ascending: true }),
-          supabase!
+          supabase.from("categories").select("id, slug, name").order("display_order"),
+          supabase
             .from("events")
-            .select(
-              `
-              id, slug, title, description, start_date, end_date,
-              start_time, end_time, schedule_details,
-              commune_insee, commune_name, venue_name, address,
-              latitude, longitude, is_exact_location,
-              is_free, price_details, price_info, price_min,
-              is_family_friendly, location_environment, is_featured,
-              image_url, image_copyright, official_url,
-              organizer_name, organizer_contact, status,
+            .select(`
+              *,
               event_categories (
-                categories ( id, slug, name, icon, color, display_order )
+                categories ( id, slug, name )
               )
-            `
-            )
-            .gte("end_date", todayIso)
-            .neq("status", "rejected")
-            .neq("status", "archived")
-            .order("start_date", { ascending: true })
-            .limit(400),
+            `)
+            .eq("status", "published")
+            .or(`end_date.gte.${todayStr},and(end_date.is.null,start_date.gte.${todayStr})`)
+            .order("start_date", { ascending: true }),
         ]);
 
-        if (cancelled) return;
-
-        if (!catRes.error && catRes.data) {
-          setCategories(catRes.data as EventCategory[]);
-        }
-
         if (evRes.error) {
-          setErrorMsg("Impossible de charger l'agenda pour le moment.");
-          setEvents([]);
+          setErrorMsg("Impossible de charger les événements pour le moment.");
         } else {
-          const normalized: ToutPresEvent[] = (evRes.data || []).map(
-            (row: Record<string, unknown>) => {
-              const rawLinks = Array.isArray(row.event_categories)
-                ? row.event_categories
-                : [];
-              const cats: EventCategory[] = rawLinks
-                .map((link: Record<string, unknown>) => link.categories)
-                .filter(Boolean) as EventCategory[];
-
-              return {
-                ...(row as unknown as ToutPresEvent),
-                categories: cats,
-              };
-            }
-          );
-          setEvents(normalized);
+          if (catRes.data) setDbCategories(catRes.data);
+          if (evRes.data) setEvents(evRes.data as EventItem[]);
         }
       } catch {
-        if (!cancelled) {
-          setErrorMsg("Erreur réseau lors du chargement des événements.");
-          setEvents([]);
-        }
+        setErrorMsg("Erreur réseau lors du chargement des événements.");
       } finally {
-        if (!cancelled) setLoading(false);
+        setLoading(false);
       }
     }
 
     loadData();
-    return () => {
-      cancelled = true;
-    };
   }, []);
 
-  // Liste des communes distinctes présentes dans l'agenda
-  const communesDisponibles = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const ev of events) {
-      if (!ev.commune_name) continue;
-      const nom = ev.commune_name.trim();
-      map.set(nom, (map.get(nom) || 0) + 1);
+  useEffect(() => {
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  }, [searchQuery, selectedCommune, selectedCategory, dateFilter]);
+
+  const availableCategories = useMemo<Category[]>(() => {
+    const seen = new Set<string>();
+    const list: Category[] = [];
+
+    for (const c of dbCategories) {
+      if (!c?.name) continue;
+      const key = String(c.id ?? c.slug ?? normalizeText(c.name));
+      if (seen.has(key)) continue;
+      seen.add(key);
+      list.push({
+        id: key,
+        slug: c.slug || normalizeText(c.name).replace(/[^a-z0-9]+/g, "-"),
+        name: c.name.trim(),
+      });
     }
-    return Array.from(map.entries()).sort((a, b) =>
-      a[0].localeCompare(b[0], "fr")
+
+    return list;
+  }, [dbCategories]);
+
+  const visibleFamilies = useMemo(() => {
+    return CATEGORY_FAMILIES.filter((fam) =>
+      availableCategories.some((cat) =>
+        categoryMatchesFamily(`${cat.slug} ${cat.name}`, fam)
+      )
     );
+  }, [availableCategories]);
+
+  const availableCommunes = useMemo(() => {
+    const communeSet = new Set(events.map((e) => e.commune_name).filter(Boolean));
+    return Array.from(communeSet).sort((a, b) => a.localeCompare(b, "fr"));
   }, [events]);
 
-  // Filtrage complet
+  const getWeekendBounds = () => {
+    const now = new Date();
+    const day = now.getDay();
+    const diffToSat = day === 0 ? -1 : 6 - day;
+    const sat = new Date(now);
+    sat.setDate(now.getDate() + diffToSat);
+    const sun = new Date(sat);
+    sun.setDate(sat.getDate() + 1);
+    return {
+      satStr: getLocalIsoDate(sat),
+      sunStr: getLocalIsoDate(sun),
+    };
+  };
+
   const filteredEvents = useMemo(() => {
-    const todayIso = getIsoOffset(0);
-    const tomorrowIso = getIsoOffset(1);
-    const in7DaysIso = getIsoOffset(7);
-    const currentMonthPrefix = todayIso.slice(0, 7);
-    const q = query.trim().toLowerCase();
+    const now = new Date();
+    const todayStr = getLocalIsoDate(now);
+    const tomorrow = new Date(now);
+    tomorrow.setDate(now.getDate() + 1);
+    const tomorrowStr = getLocalIsoDate(tomorrow);
+    const nextWeek = new Date(now);
+    nextWeek.setDate(now.getDate() + 7);
+    const nextWeekStr = getLocalIsoDate(nextWeek);
+    const { satStr, sunStr } = getWeekendBounds();
 
-    return events
-      .map((ev) => {
-        const hasCoords =
-          typeof ev.latitude === "number" && typeof ev.longitude === "number";
-        const dist = hasCoords
-          ? distanceKm(
-              localisation.lat,
-              localisation.lon,
-              ev.latitude!,
-              ev.longitude!
-            )
-          : null;
-        return { ...ev, _distKm: dist };
-      })
-      .filter((ev) => {
-        // Raccourci "Autour de moi" : <= 25 km
-        if (autourDeMoi) {
-          if (ev._distKm === null || ev._distKm > 25) return false;
-        }
+    const activeFamily =
+      selectedCategory !== "all"
+        ? CATEGORY_FAMILIES.find((f) => f.id === selectedCategory)
+        : undefined;
 
-        // Raccourci "Plan B météo" : lieux couverts / abrités
-        if (planBMeteo && !isPlanBMeteo(ev)) {
+    const matchingDbCategories = activeFamily
+      ? availableCategories.filter((c) =>
+          categoryMatchesFamily(`${c.slug} ${c.name}`, activeFamily)
+        )
+      : [];
+
+    const matches = events.filter((ev) => {
+      const effectiveEnd = getEffectiveEndDate(ev);
+
+      if (searchQuery.trim()) {
+        const q = normalizeText(searchQuery);
+        const matchText =
+          normalizeText(ev.title || "").includes(q) ||
+          normalizeText(ev.commune_name || "").includes(q) ||
+          normalizeText(ev.description || "").includes(q);
+        if (!matchText) return false;
+      }
+
+      if (selectedCommune && ev.commune_name !== selectedCommune) return false;
+
+      if (selectedCategory !== "all" && activeFamily) {
+        const hasExplicitCat = ev.event_categories?.some((ec) => {
+          const linked = getLinkedCategory(ec);
+          if (!linked) return false;
+          const label = `${linked.slug || ""} ${linked.name || ""}`;
+          return categoryMatchesFamily(label, activeFamily);
+        });
+
+        const hasCategoryLinks = Boolean(
+          ev.event_categories && ev.event_categories.length > 0
+        );
+        if (hasCategoryLinks) {
+          if (!hasExplicitCat) return false;
+        } else if (!matchesStrictCategoryFallback(ev, matchingDbCategories)) {
           return false;
         }
+      }
 
-        // Filtre commune
+      if (
+        dateFilter === "today" &&
+        !(ev.start_date <= todayStr && effectiveEnd >= todayStr)
+      ) {
+        return false;
+      }
+      if (
+        dateFilter === "tomorrow" &&
+        !(ev.start_date <= tomorrowStr && effectiveEnd >= tomorrowStr)
+      ) {
+        return false;
+      }
+      if (
+        dateFilter === "weekend" &&
+        !(ev.start_date <= sunStr && effectiveEnd >= satStr)
+      ) {
+        return false;
+      }
+      if (
+        dateFilter === "week" &&
+        !(ev.start_date <= nextWeekStr && effectiveEnd >= todayStr)
+      ) {
+        return false;
+      }
+      if (dateFilter === "month") {
+        const currentMonth = todayStr.slice(0, 7);
         if (
-          selectedCommune !== "toutes" &&
-          ev.commune_name?.trim().toLowerCase() !==
-            selectedCommune.toLowerCase()
+          !ev.start_date.startsWith(currentMonth) &&
+          !effectiveEnd.startsWith(currentMonth)
         ) {
           return false;
         }
+      }
 
-        // Filtre date exacte
-        if (dateExacte) {
-          const end = ev.end_date || ev.start_date;
-          if (!(ev.start_date <= dateExacte && end >= dateExacte)) return false;
-        }
+      return true;
+    });
 
-        // Pastilles temporelles
-        const end = ev.end_date || ev.start_date;
-        if (periode === "aujourd-hui") {
-          if (!(ev.start_date <= todayIso && end >= todayIso)) return false;
-        } else if (periode === "demain") {
-          if (!(ev.start_date <= tomorrowIso && end >= tomorrowIso))
-            return false;
-        } else if (periode === "weekend") {
-          // Prochain samedi / dimanche dans les 7 jours
-          const now = new Date();
-          const day = now.getDay();
-          const diffSat = day === 0 ? -1 : 6 - day;
-          const satIso = getIsoOffset(diffSat);
-          const sunIso = getIsoOffset(diffSat + 1);
-          const overlapsWeekend = ev.start_date <= sunIso && end >= satIso;
-          if (!overlapsWeekend) return false;
-        } else if (periode === "semaine") {
-          if (!(ev.start_date <= in7DaysIso && end >= todayIso)) return false;
-        } else if (periode === "mois") {
-          if (
-            !ev.start_date.startsWith(currentMonthPrefix) &&
-            !end.startsWith(currentMonthPrefix)
-          ) {
-            return false;
-          }
-        }
+    return [...matches].sort((a, b) => {
+      const aEnd = getEffectiveEndDate(a);
+      const bEnd = getEffectiveEndDate(b);
+      const aLong = getDurationDays(a.start_date, aEnd) > LONG_EVENT_THRESHOLD_DAYS;
+      const bLong = getDurationDays(b.start_date, bEnd) > LONG_EVENT_THRESHOLD_DAYS;
 
-        // Filtre catégorie
-        if (selectedCategory !== "tous") {
-          const matchCat = ev.categories.some(
-            (c) => c.slug === selectedCategory
-          );
-          if (!matchCat) return false;
-        }
-
-        // Filtre gratuit
-        if (gratuitOnly && !ev.is_free) {
-          return false;
-        }
-
-        // Recherche texte
-        if (q) {
-          const hay = [
-            ev.title,
-            ev.description,
-            ev.commune_name,
-            ev.venue_name,
-            ev.organizer_name,
-            ...ev.categories.map((c) => c.name),
-          ]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-
-        return true;
-      })
-      .sort((a, b) => {
-        if (autourDeMoi && a._distKm !== null && b._distKm !== null) {
-          if (Math.abs(a._distKm - b._distKm) > 1) {
-            return a._distKm - b._distKm;
-          }
-        }
-        return a.start_date.localeCompare(b.start_date);
-      });
+      if (aLong !== bLong) return aLong ? 1 : -1;
+      if (!aLong && !bLong) return a.start_date.localeCompare(b.start_date);
+      return aEnd.localeCompare(bEnd);
+    });
   }, [
     events,
-    localisation.lat,
-    localisation.lon,
-    autourDeMoi,
-    planBMeteo,
+    searchQuery,
     selectedCommune,
-    dateExacte,
-    periode,
     selectedCategory,
-    gratuitOnly,
-    query,
+    availableCategories,
+    dateFilter,
   ]);
 
   const visibleEvents = useMemo(
@@ -422,892 +677,482 @@ export default function SortirPage() {
     [filteredEvents, visibleCount]
   );
 
-  function lancerSortieSurprise() {
-    const pool = filteredEvents.length > 0 ? filteredEvents : events;
-    if (pool.length === 0) return;
-    const random = pool[Math.floor(Math.random() * pool.length)];
-    setSurpriseEvent(random);
-  }
+  const featuredEvents = useMemo(
+    () => events.filter((e) => e.is_featured).slice(0, 3),
+    [events]
+  );
 
-  function resetAllFilters() {
-    setAutourDeMoi(false);
-    setPlanBMeteo(false);
-    setPeriode("tous");
-    setSelectedCategory("tous");
-    setSelectedCommune("toutes");
-    setDateExacte("");
-    setGratuitOnly(false);
-    setQuery("");
-    setVisibleCount(PAGE_SIZE);
-  }
+  const hasActiveFilters =
+    selectedCategory !== "all" ||
+    Boolean(selectedCommune) ||
+    Boolean(searchQuery) ||
+    dateFilter !== "all";
 
-  async function handleProposerSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (!supabase || !propTitle.trim() || !propDate || !propCommune.trim())
-      return;
+  const resetFilters = () => {
+    setSearchQuery("");
+    setSelectedCommune("");
+    setSelectedCategory("all");
+    setDateFilter("all");
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  };
 
-    setPropSending(true);
-    setPropFeedback(null);
+  const activeCategoryName = useMemo(() => {
+    if (selectedCategory === "all") return null;
+    return (
+      CATEGORY_FAMILIES.find((f) => f.id === selectedCategory)?.label || null
+    );
+  }, [selectedCategory]);
 
-    try {
-      const slug = `${propDate}-${slugify(propCommune)}-${slugify(
-        propTitle
-      )}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const dateFilterLabels: Record<Exclude<DateFilterType, "all">, string> = {
+    today: "aujourd'hui",
+    tomorrow: "demain",
+    weekend: "ce week-end",
+    week: "cette semaine",
+    month: "ce mois-ci",
+  };
 
-      const { error } = await supabase.from("events").insert({
-        slug,
-        title: propTitle.trim(),
-        description:
-          propDesc.trim() ||
-          `Événement proposé par un habitant à ${propCommune.trim()}.`,
-        start_date: propDate,
-        end_date: propEndDate || propDate,
-        start_time: propTime ? `${propTime}:00` : null,
-        commune_name: propCommune.trim(),
-        venue_name: propVenue.trim() || null,
-        is_free: propFree,
-        price_info: propFree ? "Gratuit" : null,
-        organizer_name: propOrganizer.trim() || null,
-        organizer_contact: propContact.trim() || null,
-        status: "to_verify",
-        manual_override: true,
-      });
+  const resultsContextText = useMemo(() => {
+    const parts: string[] = [];
+    if (activeCategoryName) parts.push(`pour le thème « ${activeCategoryName} »`);
+    if (selectedCommune) parts.push(`à ${selectedCommune}`);
+    if (dateFilter !== "all") parts.push(dateFilterLabels[dateFilter]);
+    if (searchQuery.trim()) parts.push(`contenant « ${searchQuery.trim()} »`);
+    return parts.join(" • ");
+  }, [activeCategoryName, selectedCommune, dateFilter, searchQuery]);
 
-      if (error) {
-        setPropFeedback(
-          "Impossible d'enregistrer votre proposition pour le moment. Vérifiez les champs."
-        );
-      } else {
-        setPropFeedback(
-          "Merci ! Votre événement a bien été transmis et sera publié après vérification."
-        );
-        setPropTitle("");
-        setPropDate("");
-        setPropEndDate("");
-        setPropTime("");
-        setPropVenue("");
-        setPropDesc("");
-        setPropOrganizer("");
-        setPropContact("");
-      }
-    } catch {
-      setPropFeedback("Erreur réseau lors de l'envoi.");
-    } finally {
-      setPropSending(false);
-    }
-  }
+  const subLinks = [
+    {
+      href: "/sortir/autour-de-moi/",
+      label: `Autour de moi (${localisation.commune})`,
+      icon: Navigation,
+    },
+    {
+      href: "/sortir/ce-week-end/",
+      label: "Ce week-end",
+      icon: Calendar,
+    },
+    {
+      href: "/sortir/plan-b-meteo/",
+      label: "Plan B météo",
+      icon: CloudRain,
+    },
+    {
+      href: "/sortir/sortie-surprise/",
+      label: "Sortie surprise",
+      icon: Sparkles,
+    },
+  ];
 
   return (
-    <div className="bg-sable text-ink">
-      {/* En-tête éditorial façon sortir.toutpres.org */}
-      <section className="bg-gradient-to-r from-primary via-meteo to-territoire text-white border-b border-primary/20">
-        <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 py-6 lg:py-8">
-          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+    <div>
+      <section className="bg-gradient-to-br from-primary via-meteo to-territoire text-white border-b border-primary/30 shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 py-5 sm:py-7">
+          <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
             L&apos;agenda des événements
           </h1>
-          <p className="text-xs sm:text-sm lg:text-base text-white/90 mt-1.5">
-            Réderies, marchés, festivals, concerts, expositions, balades … il
-            se passe toujours quelque chose
-            {attacheTerritoriale ? ` (${attacheTerritoriale})` : ""} !
+          <p className="text-white/90 mt-1.5 text-body max-w-3xl leading-relaxed">
+            Réderies, marchés, festivals, concerts, expositions, balades ... il
+            se passe toujours quelque chose !
           </p>
         </div>
+        <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-meteo" />
       </section>
 
-      <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 py-5 space-y-5">
-        {/* Ligne 1 : Raccourcis intelligents + bouton + Proposer un événement */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setAutourDeMoi((v) => !v);
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className={`min-h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-display font-bold border transition cursor-pointer ${focusClass} ${
-                autourDeMoi
-                  ? "bg-primary text-white border-primary shadow-xs"
-                  : "bg-surface text-ink border-line hover:border-primary"
-              }`}
+      <section className="pt-6 pb-2 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <nav
+              aria-label="Sous-rubriques de l'agenda"
+              className="flex flex-wrap items-center gap-2"
             >
-              <Navigation className="w-3.5 h-3.5" aria-hidden />
-              <span>Autour de moi ({localisation.commune})</span>
-            </button>
+              {subLinks.map(({ href, label, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-full bg-surface border border-line text-ink hover:border-primary hover:bg-primary-tint/50 font-display text-small font-bold shadow-card transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <Icon className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                  <span>{label}</span>
+                </Link>
+              ))}
+            </nav>
 
-            <button
-              type="button"
-              onClick={() => {
-                setPeriode((p) => (p === "weekend" ? "tous" : "weekend"));
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className={`min-h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-display font-bold border transition cursor-pointer ${focusClass} ${
-                periode === "weekend"
-                  ? "bg-amber text-white border-amber shadow-xs"
-                  : "bg-surface text-ink border-line hover:border-amber"
-              }`}
+            <Link
+              href="/sortir/proposer/"
+              className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2 rounded-control bg-primary hover:brightness-110 text-white font-display font-bold text-small shadow-card transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <Calendar className="w-3.5 h-3.5 text-amber" aria-hidden />
-              <span>Ce week-end</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setPlanBMeteo((v) => !v);
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className={`min-h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-display font-bold border transition cursor-pointer ${focusClass} ${
-                planBMeteo
-                  ? "bg-meteo text-white border-meteo shadow-xs"
-                  : "bg-surface text-ink border-line hover:border-meteo"
-              }`}
-            >
-              <CloudRain className="w-3.5 h-3.5 text-meteo" aria-hidden />
-              <span>Plan B météo</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={lancerSortieSurprise}
-              disabled={events.length === 0}
-              className={`min-h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-display font-bold border border-line bg-surface text-ink hover:border-amber hover:bg-agenda-tint/50 disabled:opacity-50 transition cursor-pointer ${focusClass}`}
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber" aria-hidden />
-              <span>Sortie surprise</span>
-            </button>
+              <Plus className="w-4 h-4 shrink-0" aria-hidden />
+              Proposer un événement
+            </Link>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setPropCommune(localisation.commune);
-              setPropFeedback(null);
-              setShowProposer(true);
-            }}
-            className={`min-h-10 inline-flex items-center gap-1.5 px-4 rounded-full bg-primary text-white text-xs font-display font-extrabold shadow-xs hover:brightness-95 transition cursor-pointer ${focusClass}`}
-          >
-            <CalendarPlus className="w-4 h-4" aria-hidden />
-            <span>+ Proposer un événement</span>
-          </button>
-        </div>
-
-        {/* Ligne 2 : Barre de recherche + Commune + Date */}
-        <section className="rounded-card border border-line bg-surface p-3.5 sm:p-4 shadow-card">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3">
-            {/* Mot-clé */}
-            <div className="relative flex items-center">
-              <Search
-                className="w-4 h-4 text-ink-soft absolute left-3.5 pointer-events-none"
-                aria-hidden
-              />
+          <div className="mt-5 bg-surface rounded-card p-3 shadow-card border border-line text-ink grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div className="sm:col-span-5 flex items-center gap-2 min-h-12 px-3.5 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
+              <Search className="w-4 h-4 text-primary shrink-0" aria-hidden />
               <input
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setVisibleCount(PAGE_SIZE);
-                }}
+                type="text"
                 placeholder="Mot-clé (ex: réderie, concert, baie...)"
-                aria-label="Mot-clé"
-                className={`w-full min-h-10 pl-10 pr-8 rounded-control bg-sable text-ink placeholder:text-ink-soft text-xs sm:text-small border border-line ${focusClass}`}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="bg-transparent w-full text-body text-ink focus:outline-none placeholder:text-ink-soft"
               />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  aria-label="Effacer le mot-clé"
-                  className="p-1 text-ink-soft hover:text-ink absolute right-2 cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" aria-hidden />
-                </button>
-              )}
             </div>
 
-            {/* Sélecteur de commune */}
-            <div className="relative flex items-center">
-              <MapPin
-                className="w-4 h-4 text-primary absolute left-3.5 pointer-events-none"
-                aria-hidden
-              />
+            <div className="sm:col-span-4 flex items-center gap-2 min-h-12 px-3.5 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
+              <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
               <select
                 value={selectedCommune}
-                onChange={(e) => {
-                  setSelectedCommune(e.target.value);
-                  setVisibleCount(PAGE_SIZE);
-                }}
-                aria-label="Filtrer par commune"
-                className={`w-full min-h-10 pl-10 pr-3 rounded-control bg-sable text-ink text-xs sm:text-small border border-line cursor-pointer ${focusClass}`}
+                onChange={(e) => setSelectedCommune(e.target.value)}
+                className="bg-transparent w-full text-body text-ink focus:outline-none"
               >
-                <option value="toutes">
-                  Toutes les communes ({communesDisponibles.length})
-                </option>
-                {communesDisponibles.map(([nom, count]) => (
-                  <option key={nom} value={nom}>
-                    {nom} ({count})
+                <option value="">Toutes les communes (80)</option>
+                {availableCommunes.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
                   </option>
                 ))}
               </select>
             </div>
 
-            {/* Sélecteur de date */}
-            <div className="relative flex items-center">
-              <Calendar
-                className="w-4 h-4 text-amber absolute left-3.5 pointer-events-none"
-                aria-hidden
-              />
-              <input
-                type="date"
-                value={dateExacte}
-                onChange={(e) => {
-                  setDateExacte(e.target.value);
-                  if (e.target.value) setPeriode("tous");
-                  setVisibleCount(PAGE_SIZE);
-                }}
-                aria-label="Choisir une date"
-                className={`w-full min-h-10 pl-10 pr-3 rounded-control bg-sable text-ink text-xs sm:text-small border border-line ${focusClass}`}
-              />
+            <div className="sm:col-span-3 flex items-center gap-2 min-h-12 px-3.5 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
+              <Calendar className="w-4 h-4 text-amber shrink-0" aria-hidden />
+              <select
+                value={dateFilter}
+                onChange={(e) => setDateFilter(e.target.value as DateFilterType)}
+                className="bg-transparent w-full text-body text-ink focus:outline-none"
+              >
+                <option value="all">Toutes les dates</option>
+                <option value="today">Aujourd’hui</option>
+                <option value="tomorrow">Demain</option>
+                <option value="weekend">Ce week-end</option>
+                <option value="week">Cette semaine</option>
+                <option value="month">Ce mois-ci</option>
+              </select>
             </div>
           </div>
-        </section>
 
-        {/* Ligne 3 : Pastilles temporelles */}
-        <div className="flex flex-wrap items-center gap-2">
-          {(
-            [
-              ["tous", "Tout l'agenda"],
-              ["aujourd-hui", "Aujourd'hui"],
-              ["demain", "Demain"],
-              ["weekend", "Ce week-end"],
-              ["semaine", "Cette semaine"],
-              ["mois", "Ce mois-ci"],
-            ] as [PeriodeFiltre, string][]
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => {
-                setPeriode(key);
-                setDateExacte("");
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className={`min-h-9 px-3.5 rounded-full text-xs font-display font-bold border transition cursor-pointer ${focusClass} ${
-                periode === key && !dateExacte
-                  ? "bg-amber text-white border-amber shadow-xs"
-                  : "bg-surface text-ink border-line hover:border-amber"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-
-          <button
-            type="button"
-            onClick={() => {
-              setGratuitOnly((v) => !v);
-              setVisibleCount(PAGE_SIZE);
-            }}
-            className={`min-h-9 px-3.5 rounded-full text-xs font-display font-bold border transition cursor-pointer ${focusClass} ${
-              gratuitOnly
-                ? "bg-territoire text-white border-territoire shadow-xs"
-                : "bg-surface text-ink border-line hover:border-territoire"
-            }`}
+          <div
+            role="group"
+            aria-label="Raccourcis de dates"
+            className="mt-3.5 flex flex-wrap items-center gap-2"
           >
-            Gratuit uniquement
-          </button>
-        </div>
+            {[
+              { id: "all", label: "Tout l'agenda" },
+              { id: "today", label: "Aujourd'hui" },
+              { id: "tomorrow", label: "Demain" },
+              { id: "weekend", label: "Ce week-end" },
+              { id: "week", label: "Cette semaine" },
+              { id: "month", label: "Ce mois-ci" },
+            ].map((tab) => {
+              const active = dateFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setDateFilter(tab.id as DateFilterType)}
+                  className={`min-h-11 px-4 py-2 rounded-full font-display text-small font-bold transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    active
+                      ? "bg-amber text-white shadow-card"
+                      : "bg-surface text-ink border border-line hover:bg-agenda-tint"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
 
-        {/* Ligne 4 : Pastilles de catégories (dynamiques depuis Supabase) */}
-        {categories.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="Filtrer par type d'événement"
+            className="mt-3 flex flex-wrap items-center gap-2"
+          >
             <button
               type="button"
-              onClick={() => {
-                setSelectedCategory("tous");
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className={`min-h-8 px-3.5 rounded-full text-xs font-display font-bold border transition cursor-pointer ${focusClass} ${
-                selectedCategory === "tous"
-                  ? "bg-primary text-white border-primary shadow-xs"
-                  : "bg-primary-tint/50 text-ink border-line hover:border-primary"
+              onClick={() => handleSelectCategory("all")}
+              aria-pressed={selectedCategory === "all"}
+              className={`min-h-11 px-4 py-2 rounded-full font-display text-small font-bold transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                selectedCategory === "all"
+                  ? "bg-primary text-white shadow-card"
+                  : "bg-primary-tint text-primary hover:bg-primary/15"
               }`}
             >
               Tous
             </button>
 
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => {
-                  setSelectedCategory(
-                    selectedCategory === cat.slug ? "tous" : cat.slug
-                  );
-                  setVisibleCount(PAGE_SIZE);
-                }}
-                className={`min-h-8 px-3.5 rounded-full text-xs font-display font-bold border transition cursor-pointer ${focusClass} ${
-                  selectedCategory === cat.slug
-                    ? "bg-primary text-white border-primary shadow-xs"
-                    : "bg-primary-tint/40 text-ink border-line hover:border-primary"
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
+            {visibleFamilies.map((fam) => {
+              const isSelected = selectedCategory === fam.id;
+              return (
+                <button
+                  key={fam.id}
+                  type="button"
+                  onClick={() => handleSelectCategory(isSelected ? "all" : fam.id)}
+                  aria-pressed={isSelected}
+                  className={`min-h-11 px-4 py-2 rounded-full font-display text-small font-bold transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    isSelected
+                      ? "bg-primary text-white shadow-card"
+                      : "bg-primary-tint text-primary hover:bg-primary/15"
+                  }`}
+                >
+                  {fam.label}
+                </button>
+              );
+            })}
           </div>
+        </div>
+      </section>
+
+      <div className="max-w-6xl mx-auto px-4 mt-8 space-y-11">
+        {featuredEvents.length > 0 && (
+          <section>
+            <div className="flex items-center gap-2 mb-4">
+              <Sparkles className="w-5 h-5 text-amber" aria-hidden />
+              <h2 className="font-display text-h2 font-extrabold text-ink">
+                À ne pas manquer dans la Somme
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {featuredEvents.map((ev) => (
+                <EventCard key={ev.id} event={ev} featured />
+              ))}
+            </div>
+          </section>
         )}
 
-        {/* Compteur d'événements */}
-        {!loading && !errorMsg && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <h2 className="font-display text-lg sm:text-xl font-extrabold text-ink">
-              Prochains événements ({filteredEvents.length})
-            </h2>
+        <section ref={eventsSectionRef} className="scroll-mt-24">
+          <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
+            <div className="flex items-center flex-wrap gap-2">
+              <h2 className="font-display text-h2 font-extrabold text-ink">
+                Prochains événements ({filteredEvents.length})
+                {resultsContextText && (
+                  <span className="font-semibold text-primary"> {resultsContextText}</span>
+                )}
+              </h2>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="text-small font-semibold text-primary hover:text-ink bg-surface border border-line px-3 py-1 rounded-full transition cursor-pointer"
+                >
+                  Effacer les filtres
+                </button>
+              )}
+            </div>
+
             {filteredEvents.length > 0 && (
-              <span className="text-xs text-ink-soft font-medium">
+              <span className="text-small text-ink-soft">
                 {visibleEvents.length} affichés sur {filteredEvents.length}
               </span>
             )}
           </div>
-        )}
 
-        {/* États chargement / erreur / vide */}
-        {loading && (
-          <div className="rounded-card border border-line bg-surface p-8 text-center text-small text-ink-soft shadow-card">
-            Chargement de l&apos;agenda...
-          </div>
-        )}
-
-        {!loading && errorMsg && (
-          <div className="rounded-card border border-danger/30 bg-surface p-6 text-center text-small text-danger shadow-card">
-            {errorMsg}
-          </div>
-        )}
-
-        {!loading && !errorMsg && filteredEvents.length === 0 && (
-          <div className="rounded-card border border-line bg-surface p-8 text-center space-y-3 shadow-card">
-            <p className="font-display text-card font-bold text-ink">
-              Aucun événement ne correspond à ces filtres
-            </p>
-            <button
-              type="button"
-              onClick={resetAllFilters}
-              className={`min-h-9 inline-flex items-center gap-1.5 px-4 rounded-full bg-primary text-white text-xs font-display font-bold cursor-pointer ${focusClass}`}
-            >
-              Réinitialiser tous les filtres
-            </button>
-          </div>
-        )}
-
-        {/* Grille des cartes façon sortir.toutpres.org */}
-        {!loading && !errorMsg && visibleEvents.length > 0 && (
-          <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
-              {visibleEvents.map((ev) => {
-                const badgeDate = formatBadgeDates(ev.start_date, ev.end_date);
-                const mainCat = ev.categories[0]?.name;
-
-                return (
-                  <article
-                    key={ev.id}
-                    onClick={() => setSelectedEvent(ev)}
-                    className="group rounded-card border border-line bg-surface shadow-card hover:border-primary/60 transition overflow-hidden flex flex-col justify-between cursor-pointer"
-                  >
-                    {/* Visuel + badges superposés */}
-                    <div className="relative h-44 w-full bg-gradient-to-br from-primary/15 via-meteo/15 to-amber/15 overflow-hidden border-b border-line">
-                      {ev.image_url ? (
-                        <img
-                          src={ev.image_url}
-                          alt={ev.title}
-                          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-primary/40">
-                          <Compass className="w-10 h-10" aria-hidden />
-                        </div>
-                      )}
-
-                      {/* Badge catégorie en haut à gauche */}
-                      {mainCat && (
-                        <span className="absolute top-2.5 left-2.5 max-w-[68%] truncate rounded-full bg-white/95 text-ink px-2.5 py-1 text-[11px] font-display font-extrabold shadow-xs">
-                          {mainCat}
-                        </span>
-                      )}
-
-                      {/* Badge Gratuit en haut à droite */}
-                      {ev.is_free && (
-                        <span className="absolute top-2.5 right-2.5 rounded-full bg-territoire text-white px-2.5 py-1 text-[11px] font-display font-extrabold shadow-xs">
-                          Gratuit
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Pied de carte avec vignette date à gauche + commune & titre à droite */}
-                    <div className="p-3.5 sm:p-4 flex items-start gap-3 flex-1">
-                      <div className="shrink-0 w-16 rounded-control bg-agenda-tint border border-amber/30 px-1.5 py-2 text-center">
-                        <span className="block text-[10px] font-display font-extrabold text-amber-ink leading-tight">
-                          {badgeDate.top}
-                        </span>
-                        {badgeDate.bottom && (
-                          <span className="block text-[10px] font-display font-bold text-amber-ink/90 leading-tight mt-0.5">
-                            {badgeDate.bottom}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex items-center justify-between gap-2 text-[11px] font-display font-extrabold uppercase tracking-wide text-ink-soft">
-                          <span className="inline-flex items-center gap-1 truncate">
-                            <MapPin
-                              className="w-3.5 h-3.5 text-primary shrink-0"
-                              aria-hidden
-                            />
-                            {ev.commune_name}
-                          </span>
-                          {typeof ev._distKm === "number" && (
-                            <span className="shrink-0 text-primary">
-                              {Math.round(ev._distKm)} km
-                            </span>
-                          )}
-                        </div>
-
-                        <h3 className="font-display text-[15px] font-extrabold text-ink leading-snug line-clamp-2 group-hover:text-primary transition-colors">
-                          {ev.title}
-                        </h3>
-
-                        {ev.venue_name && (
-                          <p className="text-xs text-ink-soft truncate">
-                            {ev.venue_name}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+          {loading ? (
+            <div className="text-center py-16 text-ink-soft text-body">
+              Chargement des événements de la Somme...
             </div>
-
-            {visibleEvents.length < filteredEvents.length && (
-              <div className="pt-2 text-center">
+          ) : errorMsg ? (
+            <div className="bg-surface rounded-card border border-line p-8 text-center shadow-card text-danger text-small">
+              {errorMsg}
+            </div>
+          ) : filteredEvents.length === 0 ? (
+            <div className="bg-surface rounded-card border border-line p-10 text-center shadow-card">
+              <p className="text-ink text-body font-semibold">
+                Aucun événement publié ne correspond à ces critères pour le moment.
+              </p>
+              <p className="text-small text-ink-soft mt-1">
+                Essayez d’élargir vos filtres ou publiez vos premiers événements depuis l’espace administrateur.
+              </p>
+              {hasActiveFilters && (
                 <button
                   type="button"
-                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                  className={`min-h-10 inline-flex items-center gap-2 px-5 rounded-full border border-line bg-surface text-xs font-display font-extrabold text-ink hover:border-primary shadow-card cursor-pointer ${focusClass}`}
+                  onClick={resetFilters}
+                  className="mt-4 inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-control bg-primary text-white font-display text-small font-bold hover:brightness-110 transition cursor-pointer"
                 >
-                  Afficher plus d&apos;événements (
-                  {filteredEvents.length - visibleEvents.length} restants)
+                  Réinitialiser les filtres
                 </button>
+              )}
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {visibleEvents.map((ev) => (
+                  <EventCard key={ev.id} event={ev} />
+                ))}
               </div>
-            )}
-          </>
+
+              {filteredEvents.length > visibleCount && (
+                <div className="mt-8 flex flex-col items-center gap-3">
+                  <p className="text-small text-ink-soft">
+                    Affichage de {visibleEvents.length} sur {filteredEvents.length} événements
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
+                      className="min-h-11 px-5 py-2.5 rounded-control bg-primary text-white font-display text-small font-bold hover:brightness-110 transition shadow-card cursor-pointer"
+                    >
+                      Afficher plus d’événements ({filteredEvents.length - visibleCount} restants)
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(filteredEvents.length)}
+                      className="min-h-11 px-4 py-2.5 rounded-control bg-surface border border-line text-ink text-small font-semibold hover:bg-sable transition cursor-pointer"
+                    >
+                      Tout afficher
+                    </button>
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function EventCard({ event, featured = false }: { event: EventItem; featured?: boolean }) {
+  const dateDisplay = formatEventDateDisplay(event.start_date, event.end_date);
+  const rawCat = event.event_categories?.[0]?.categories;
+  const mainCategory = Array.isArray(rawCat) ? rawCat[0]?.name : rawCat?.name;
+  const tariff = resolveTariffDisplay(event);
+
+  return (
+    <article
+      className={`bg-surface rounded-card overflow-hidden border transition hover:-translate-y-0.5 flex flex-col shadow-card ${
+        featured ? "border-amber ring-2 ring-amber/50" : "border-line"
+      }`}
+    >
+      <div className="relative aspect-video bg-agenda-tint flex items-center justify-center overflow-hidden">
+        {event.image_url ? (
+          <img
+            src={event.image_url}
+            alt={event.title}
+            loading="lazy"
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="text-center p-4">
+            <Calendar className="w-8 h-8 text-primary mx-auto opacity-75" aria-hidden />
+            <span className="text-small text-primary font-display font-bold mt-1 block">
+              {event.commune_name}
+            </span>
+          </div>
+        )}
+
+        {mainCategory && (
+          <span className="absolute top-3 left-3 bg-surface text-ink border border-line text-small font-display font-bold px-3 py-1 rounded-[14px] shadow-card">
+            {mainCategory}
+          </span>
+        )}
+
+        {event.is_free === true && (
+          <span className="absolute top-3 right-3 bg-territoire text-white text-small font-display font-bold px-3 py-1 rounded-[14px] shadow-card">
+            Gratuit
+          </span>
         )}
       </div>
 
-      {/* MODALE : Sortie surprise */}
-      {surpriseEvent && (
-        <div
-          className="fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setSurpriseEvent(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-card bg-surface border border-line shadow-xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="bg-gradient-to-r from-amber to-primary text-white px-5 py-3.5 flex items-center justify-between">
-              <div className="flex items-center gap-2 font-display font-extrabold text-sm">
-                <Sparkles className="w-4 h-4" aria-hidden />
-                <span>Idée de sortie surprise !</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSurpriseEvent(null)}
-                className="p-1 rounded-full hover:bg-white/15 cursor-pointer"
-                aria-label="Fermer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {surpriseEvent.image_url && (
-              <img
-                src={surpriseEvent.image_url}
-                alt={surpriseEvent.title}
-                className="w-full h-48 object-cover border-b border-line"
-              />
+      <div className="p-4 sm:p-5 flex-1 flex flex-col">
+        <div className="flex items-start gap-3">
+          <div className="w-16 shrink-0 overflow-hidden rounded-control bg-amber-tint text-amber-ink text-center py-1.5 px-1 leading-tight flex flex-col justify-center min-h-[58px]">
+            {dateDisplay.isRange ? (
+              <>
+                {dateDisplay.badgeTop && (
+                  <div className="text-[10px] font-display font-extrabold uppercase tracking-tight leading-tight whitespace-nowrap">
+                    {dateDisplay.badgeTop}
+                  </div>
+                )}
+                <div className="text-[11px] font-display font-extrabold uppercase tracking-tight leading-tight mt-0.5 whitespace-nowrap">
+                  {dateDisplay.badgeMain}
+                </div>
+                {dateDisplay.badgeBottom && (
+                  <div className="text-[10px] font-display font-bold uppercase tracking-wider mt-0.5 leading-none whitespace-nowrap">
+                    {dateDisplay.badgeBottom}
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <div className="text-base font-display font-extrabold leading-none whitespace-nowrap">
+                  {dateDisplay.badgeMain}
+                </div>
+                {dateDisplay.badgeBottom && (
+                  <div className="text-[10px] font-display font-bold uppercase tracking-wider mt-0.5 leading-none whitespace-nowrap">
+                    {dateDisplay.badgeBottom}
+                  </div>
+                )}
+                {dateDisplay.weekdayShort && (
+                  <div className="text-[10px] font-display font-bold uppercase tracking-wide mt-0.5 leading-none whitespace-nowrap">
+                    {dateDisplay.weekdayShort}
+                  </div>
+                )}
+              </>
             )}
+          </div>
 
-            <div className="p-5 space-y-3">
-              <p className="text-xs font-display font-bold text-amber-ink">
-                {formatDateLongue(surpriseEvent.start_date)} •{" "}
-                {surpriseEvent.commune_name}
-              </p>
-              <h3 className="font-display text-lg font-extrabold text-ink">
-                {surpriseEvent.title}
-              </h3>
-              <p className="text-xs sm:text-small text-ink-soft line-clamp-4">
-                {surpriseEvent.description}
-              </p>
-
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={lancerSortieSurprise}
-                  className="min-h-9 px-3.5 rounded-full border border-line bg-sable text-xs font-display font-bold text-ink hover:border-amber cursor-pointer"
-                >
-                  Une autre idée
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const ev = surpriseEvent;
-                    setSurpriseEvent(null);
-                    setSelectedEvent(ev);
-                  }}
-                  className="min-h-9 px-4 rounded-full bg-primary text-white text-xs font-display font-extrabold cursor-pointer"
-                >
-                  Voir la fiche complète
-                </button>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1 text-small font-semibold text-primary uppercase tracking-wide truncate">
+                <MapPin className="w-4 h-4 shrink-0" aria-hidden />
+                <span className="truncate">{event.commune_name}</span>
               </div>
+              {dateDisplay.isLongTerm && (
+                <span className="text-small font-semibold bg-amber-tint text-amber-ink px-2.5 py-0.5 rounded-full shrink-0">
+                  Longue durée
+                </span>
+              )}
             </div>
+
+            <h3 className="font-display text-card font-extrabold text-ink mt-1 line-clamp-2">
+              {event.title}
+            </h3>
           </div>
         </div>
-      )}
 
-      {/* MODALE : Fiche détaillée d'un événement */}
-      {selectedEvent && (
-        <div
-          className="fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setSelectedEvent(null)}
-        >
-          <div
-            className="w-full max-w-2xl max-h-[88dvh] overflow-y-auto rounded-card bg-surface border border-line shadow-xl"
-            onClick={(e) => e.stopPropagation()}
+        <div className="mt-3 space-y-1 text-small text-ink-soft">
+          <div className="flex items-center gap-1.5 font-medium text-ink">
+            <Calendar className="w-4 h-4 text-primary shrink-0" aria-hidden />
+            <span>{dateDisplay.label}</span>
+          </div>
+          {event.start_time && (
+            <div className="flex items-center gap-1.5">
+              <Clock className="w-4 h-4 text-ink-soft shrink-0" aria-hidden />
+              <span>À partir de {event.start_time.slice(0, 5)}</span>
+            </div>
+          )}
+        </div>
+
+        <p className="text-small text-ink-soft mt-3 line-clamp-2 flex-1">
+          {event.description || ""}
+        </p>
+
+        <div className="mt-4 pt-3 border-t border-line flex items-center justify-between gap-3">
+          <span
+            className={`text-small flex items-center gap-1.5 min-w-0 flex-1 ${
+              tariff.kind === "price"
+                ? "text-ink font-display font-extrabold"
+                : "text-ink-soft"
+            }`}
+            title={tariff.text}
           >
-            {selectedEvent.image_url && (
-              <div className="relative h-56 w-full bg-sable border-b border-line">
-                <img
-                  src={selectedEvent.image_url}
-                  alt={selectedEvent.title}
-                  className="w-full h-full object-cover"
-                />
-                <button
-                  type="button"
-                  onClick={() => setSelectedEvent(null)}
-                  aria-label="Fermer la fiche"
-                  className="absolute top-3 right-3 w-9 h-9 rounded-full bg-ink/70 text-white flex items-center justify-center hover:bg-ink cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
+            {tariff.kind === "price" ? (
+              <Tag className="w-4 h-4 text-primary shrink-0" aria-hidden />
+            ) : (
+              <Info className="w-4 h-4 text-ink-soft shrink-0" aria-hidden />
             )}
+            <span className="truncate">{tariff.text}</span>
+          </span>
 
-            <div className="p-5 sm:p-6 space-y-4">
-              {!selectedEvent.image_url && (
-                <div className="flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedEvent(null)}
-                    aria-label="Fermer la fiche"
-                    className="w-9 h-9 rounded-full bg-sable text-ink flex items-center justify-center border border-line cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-              )}
-
-              <div className="flex flex-wrap items-center gap-2">
-                {selectedEvent.categories.map((cat) => (
-                  <span
-                    key={cat.id}
-                    className="inline-flex items-center gap-1 rounded-full bg-primary-tint text-primary px-3 py-1 text-xs font-display font-bold"
-                  >
-                    <Tag className="w-3 h-3" aria-hidden />
-                    {cat.name}
-                  </span>
-                ))}
-                {selectedEvent.is_free && (
-                  <span className="rounded-full bg-territoire-tint text-territoire px-3 py-1 text-xs font-display font-extrabold">
-                    Gratuit
-                  </span>
-                )}
-              </div>
-
-              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-ink">
-                {selectedEvent.title}
-              </h2>
-
-              <div className="rounded-control bg-sable border border-line p-3.5 space-y-2 text-xs sm:text-small">
-                <div className="flex items-start gap-2">
-                  <Calendar
-                    className="w-4 h-4 text-amber shrink-0 mt-0.5"
-                    aria-hidden
-                  />
-                  <div>
-                    <span className="font-bold text-ink">
-                      {formatDateLongue(selectedEvent.start_date)}
-                    </span>
-                    {selectedEvent.end_date &&
-                      selectedEvent.end_date !== selectedEvent.start_date && (
-                        <span>
-                          {" "}
-                          au {formatDateLongue(selectedEvent.end_date)}
-                        </span>
-                      )}
-                  </div>
-                </div>
-
-                {(selectedEvent.start_time ||
-                  selectedEvent.schedule_details) && (
-                  <div className="flex items-start gap-2">
-                    <Clock
-                      className="w-4 h-4 text-primary shrink-0 mt-0.5"
-                      aria-hidden
-                    />
-                    <span>
-                      {selectedEvent.schedule_details ||
-                        `${selectedEvent.start_time?.slice(0, 5)}${
-                          selectedEvent.end_time
-                            ? ` - ${selectedEvent.end_time.slice(0, 5)}`
-                            : ""
-                        }`}
-                    </span>
-                  </div>
-                )}
-
-                <div className="flex items-start gap-2">
-                  <MapPin
-                    className="w-4 h-4 text-territoire shrink-0 mt-0.5"
-                    aria-hidden
-                  />
-                  <span>
-                    {[
-                      selectedEvent.venue_name,
-                      selectedEvent.address,
-                      selectedEvent.commune_name,
-                    ]
-                      .filter(Boolean)
-                      .join(" — ")}
-                  </span>
-                </div>
-
-                {(selectedEvent.price_details || selectedEvent.price_info) && (
-                  <div className="text-ink-soft">
-                    <strong>Tarif :</strong>{" "}
-                    {selectedEvent.price_details || selectedEvent.price_info}
-                  </div>
-                )}
-              </div>
-
-              <p className="text-xs sm:text-small text-ink leading-relaxed whitespace-pre-line">
-                {selectedEvent.description}
-              </p>
-
-              {(selectedEvent.organizer_name ||
-                selectedEvent.organizer_contact ||
-                selectedEvent.official_url) && (
-                <div className="pt-2 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs text-ink-soft">
-                  <div className="space-y-1">
-                    {selectedEvent.organizer_name && (
-                      <p>
-                        <strong>Organisateur :</strong>{" "}
-                        {selectedEvent.organizer_name}
-                      </p>
-                    )}
-                    {selectedEvent.organizer_contact && (
-                      <p className="inline-flex items-center gap-1.5">
-                        {selectedEvent.organizer_contact.includes("@") ? (
-                          <Mail className="w-3.5 h-3.5 text-primary" />
-                        ) : (
-                          <Phone className="w-3.5 h-3.5 text-primary" />
-                        )}
-                        <span>{selectedEvent.organizer_contact}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {selectedEvent.official_url && (
-                    <a
-                      href={selectedEvent.official_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-h-9 inline-flex items-center gap-1.5 px-4 rounded-full bg-primary text-white font-display font-bold"
-                    >
-                      <span>Site / Billetterie</span>
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden />
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* MODALE : + Proposer un événement */}
-      {showProposer && (
-        <div
-          className="fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setShowProposer(false)}
-        >
-          <div
-            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-card bg-surface border border-line shadow-xl p-5 sm:p-6 space-y-4"
-            onClick={(e) => e.stopPropagation()}
+          <Link
+            href={`/sortir/evenement?slug=${encodeURIComponent(event.slug)}`}
+            className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3.5 py-2 rounded-control bg-primary text-white font-display text-small font-bold hover:brightness-110 transition shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-extrabold text-ink">
-                Proposer un événement
-              </h2>
-              <button
-                type="button"
-                onClick={() => setShowProposer(false)}
-                className="p-1.5 rounded-full bg-sable text-ink border border-line cursor-pointer"
-                aria-label="Fermer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <form onSubmit={handleProposerSubmit} className="space-y-3 text-xs">
-              <div>
-                <label className="block font-bold mb-1">
-                  Titre de l&apos;événement *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={propTitle}
-                  onChange={(e) => setPropTitle(e.target.value)}
-                  placeholder="Ex. Réderie de printemps, Concert à l'église..."
-                  className="w-full min-h-9 px-3 rounded-control bg-sable border border-line"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block font-bold mb-1">Date début *</label>
-                  <input
-                    type="date"
-                    required
-                    value={propDate}
-                    onChange={(e) => setPropDate(e.target.value)}
-                    className="w-full min-h-9 px-3 rounded-control bg-sable border border-line"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold mb-1">
-                    Date fin (optionnel)
-                  </label>
-                  <input
-                    type="date"
-                    value={propEndDate}
-                    onChange={(e) => setPropEndDate(e.target.value)}
-                    className="w-full min-h-9 px-3 rounded-control bg-sable border border-line"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block font-bold mb-1">Commune *</label>
-                  <input
-                    type="text"
-                    required
-                    value={propCommune}
-                    onChange={(e) => setPropCommune(e.target.value)}
-                    className="w-full min-h-9 px-3 rounded-control bg-sable border border-line"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold mb-1">Heure début</label>
-                  <input
-                    type="time"
-                    value={propTime}
-                    onChange={(e) => setPropTime(e.target.value)}
-                    className="w-full min-h-9 px-3 rounded-control bg-sable border border-line"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-bold mb-1">
-                  Lieu / Salle / Adresse
-                </label>
-                <input
-                  type="text"
-                  value={propVenue}
-                  onChange={(e) => setPropVenue(e.target.value)}
-                  placeholder="Salle des fêtes, place de la mairie..."
-                  className="w-full min-h-9 px-3 rounded-control bg-sable border border-line"
-                />
-              </div>
-
-              <div>
-                <label className="block font-bold mb-1">Description</label>
-                <textarea
-                  rows={3}
-                  value={propDesc}
-                  onChange={(e) => setPropDesc(e.target.value)}
-                  placeholder="Programme, horaires détaillés, tarifs..."
-                  className="w-full p-3 rounded-control bg-sable border border-line"
-                />
-              </div>
-
-              <label className="inline-flex items-center gap-2 font-bold cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={propFree}
-                  onChange={(e) => setPropFree(e.target.checked)}
-                />
-                <span>Entrée gratuite</span>
-              </label>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block font-bold mb-1">Organisateur</label>
-                  <input
-                    type="text"
-                    value={propOrganizer}
-                    onChange={(e) => setPropOrganizer(e.target.value)}
-                    className="w-full min-h-9 px-3 rounded-control bg-sable border border-line"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold mb-1">
-                    Contact (tél ou email)
-                  </label>
-                  <input
-                    type="text"
-                    value={propContact}
-                    onChange={(e) => setPropContact(e.target.value)}
-                    className="w-full min-h-9 px-3 rounded-control bg-sable border border-line"
-                  />
-                </div>
-              </div>
-
-              {propFeedback && (
-                <p className="p-2.5 rounded-control bg-primary-tint text-primary font-bold">
-                  {propFeedback}
-                </p>
-              )}
-
-              <div className="pt-2 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowProposer(false)}
-                  className="min-h-9 px-4 rounded-full border border-line bg-sable font-display font-bold cursor-pointer"
-                >
-                  Fermer
-                </button>
-                <button
-                  type="submit"
-                  disabled={propSending}
-                  className="min-h-9 px-4 rounded-full bg-primary text-white font-display font-extrabold disabled:opacity-50 cursor-pointer"
-                >
-                  {propSending ? "Envoi..." : "Envoyer la proposition"}
-                </button>
-              </div>
-            </form>
-          </div>
+            Détails <ArrowRight className="w-4 h-4" aria-hidden />
+          </Link>
         </div>
-      )}
-    </div>
+      </div>
+    </article>
   );
 }
