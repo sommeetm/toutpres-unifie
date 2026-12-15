@@ -20,13 +20,12 @@ import {
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
 import {
-  CommunePoint,
-  REFERENCE_COMMUNES_80,
+  type GeoPoint,
   downloadEventsIcs,
   estimateDriveMinutes,
   haversineKm,
   reverseGeocodeFrance,
-} from "@/lib/somme-geo";
+} from "@/lib/geo";
 
 interface RadarEvent {
   id: string;
@@ -62,25 +61,22 @@ interface RadarEvent {
   }>;
 }
 
+interface CommuneRow {
+  name: string;
+  latitude: number | null;
+  longitude: number | null;
+}
+
 type TimeWindow = "today" | "weekend" | "7days" | "30days";
 type SortMode = "distance" | "date";
 
-const STORAGE_ORIGIN_KEY = "somme80_radar_origin_v1";
-const STORAGE_BOOKMARKS_KEY = "somme80_carnet_ids_v1";
+const STORAGE_ORIGIN_KEY = "toutpres_radar_origin_v1";
+const STORAGE_BOOKMARKS_KEY = "toutpres_carnet_ids_v1";
 
 const MIN_RADIUS_KM = 5;
 const MAX_RADIUS_KM = 50;
 const STEP_RADIUS_KM = 5;
 const QUICK_RADII = [5, 10, 20, 30];
-
-function formatShortOriginLabel(fullName: string): string {
-  const clean = String(fullName || "").trim();
-  const match = clean.match(/\b80\d{3}\s+(.+)$/);
-  if (match && match[1]) {
-    return match[1].trim();
-  }
-  return clean;
-}
 
 function ExpandableDescription({
   text,
@@ -207,10 +203,11 @@ export default function SortirAutourDeMoiPage() {
   const { localisation } = useLocalisation();
 
   const [events, setEvents] = useState<RadarEvent[]>([]);
+  const [dbCommunes, setDbCommunes] = useState<CommuneRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [initializedFromPortal, setInitializedFromPortal] = useState(false);
 
-  const [origin, setOrigin] = useState<CommunePoint>({
+  const [origin, setOrigin] = useState<GeoPoint>({
     name: "Hangest-en-Santerre",
     lat: 49.856,
     lng: 2.078,
@@ -232,7 +229,7 @@ export default function SortirAutourDeMoiPage() {
     try {
       const rawOrigin = localStorage.getItem(STORAGE_ORIGIN_KEY);
       if (rawOrigin) {
-        const parsed = JSON.parse(rawOrigin) as CommunePoint;
+        const parsed = JSON.parse(rawOrigin) as GeoPoint;
         if (
           parsed?.name &&
           Number.isFinite(parsed.lat) &&
@@ -271,7 +268,7 @@ export default function SortirAutourDeMoiPage() {
   }, [initializedFromPortal, localisation]);
 
   useEffect(() => {
-    async function fetchUpcomingEvents() {
+    async function fetchData() {
       if (!supabase) {
         setLoading(false);
         return;
@@ -281,70 +278,90 @@ export default function SortirAutourDeMoiPage() {
       const today = getLocalIsoDate();
       const maxDate = addDaysIso(new Date(), 45);
 
-      const { data, error } = await supabase
-        .from("events")
-        .select(`
-          id,
-          slug,
-          title,
-          description,
-          start_date,
-          end_date,
-          start_time,
-          end_time,
-          commune_name,
-          venue_name,
-          latitude,
-          longitude,
-          is_free,
-          price_info,
-          image_url,
-          official_url,
-          source_url,
-          event_categories (
-            categories ( id, slug, name )
-          )
-        `)
-        .eq("status", "published")
-        .lte("start_date", maxDate)
-        .or(`end_date.gte.${today},and(end_date.is.null,start_date.gte.${today})`)
-        .order("start_date", { ascending: true });
+      const [evRes, comRes] = await Promise.all([
+        supabase
+          .from("events")
+          .select(`
+            id,
+            slug,
+            title,
+            description,
+            start_date,
+            end_date,
+            start_time,
+            end_time,
+            commune_name,
+            venue_name,
+            latitude,
+            longitude,
+            is_free,
+            price_info,
+            image_url,
+            official_url,
+            source_url,
+            event_categories (
+              categories ( id, slug, name )
+            )
+          `)
+          .eq("status", "published")
+          .lte("start_date", maxDate)
+          .or(`end_date.gte.${today},and(end_date.is.null,start_date.gte.${today})`)
+          .order("start_date", { ascending: true }),
+        supabase
+          .from("communes")
+          .select("name, latitude, longitude")
+          .not("latitude", "is", null)
+          .not("longitude", "is", null)
+          .limit(500),
+      ]);
 
-      if (!error && data) {
-        setEvents(data as unknown as RadarEvent[]);
+      if (!evRes.error && evRes.data) {
+        setEvents(evRes.data as unknown as RadarEvent[]);
+      }
+      if (!comRes.error && comRes.data) {
+        setDbCommunes(comRes.data as CommuneRow[]);
       }
       setLoading(false);
     }
 
-    fetchUpcomingEvents();
+    fetchData();
   }, []);
 
-  const allCommunes = useMemo(() => {
-    const map = new Map<string, CommunePoint>();
-    for (const c of REFERENCE_COMMUNES_80) {
-      map.set(c.name.toLowerCase(), c);
-    }
-    for (const ev of events) {
+  const allCommunes = useMemo<GeoPoint[]>(() => {
+    const map = new Map<string, GeoPoint>();
+
+    for (const c of dbCommunes) {
       if (
-        ev.commune_name &&
-        ev.commune_name !== "Somme" &&
-        typeof ev.latitude === "number" &&
-        typeof ev.longitude === "number"
+        c?.name &&
+        typeof c.latitude === "number" &&
+        typeof c.longitude === "number"
       ) {
-        const key = ev.commune_name.trim().toLowerCase();
+        const clean = c.name.trim();
+        const key = clean.toLowerCase();
         if (!map.has(key)) {
-          map.set(key, {
-            name: ev.commune_name.trim(),
-            lat: ev.latitude,
-            lng: ev.longitude,
-          });
+          map.set(key, { name: clean, lat: c.latitude, lng: c.longitude });
         }
       }
     }
+
+    for (const ev of events) {
+      if (
+        ev.commune_name &&
+        typeof ev.latitude === "number" &&
+        typeof ev.longitude === "number"
+      ) {
+        const clean = ev.commune_name.trim();
+        const key = clean.toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, { name: clean, lat: ev.latitude, lng: ev.longitude });
+        }
+      }
+    }
+
     return Array.from(map.values()).sort((a, b) =>
       a.name.localeCompare(b.name, "fr")
     );
-  }, [events]);
+  }, [dbCommunes, events]);
 
   const matchingCommunes = useMemo(() => {
     const q = communeQuery.trim().toLowerCase();
@@ -354,7 +371,7 @@ export default function SortirAutourDeMoiPage() {
       .slice(0, 7);
   }, [communeQuery, origin.name, allCommunes]);
 
-  const selectCommune = (pt: CommunePoint) => {
+  const selectCommune = (pt: GeoPoint) => {
     setOrigin(pt);
     setCommuneQuery(pt.name);
     setGeoError(null);
@@ -415,7 +432,7 @@ export default function SortirAutourDeMoiPage() {
   };
 
   const communeLookup = useMemo(() => {
-    const m = new Map<string, CommunePoint>();
+    const m = new Map<string, GeoPoint>();
     for (const c of allCommunes) {
       m.set(c.name.toLowerCase(), c);
     }
@@ -478,9 +495,9 @@ export default function SortirAutourDeMoiPage() {
         : "";
       return `• ${ev.title} — ${ev.commune_name} • ${dateTxt}${timeTxt}`;
     });
-    const message = `Mes idées de sorties dans la Somme :\n\n${lines.join(
+    const message = `Mes idées de sorties à proximité :\n\n${lines.join(
       "\n"
-    )}\n\nRepéré sur Sortir : ${window.location.href}`;
+    )}\n\nRepéré sur Tout près : ${window.location.href}`;
 
     try {
       await navigator.clipboard.writeText(message);
@@ -491,7 +508,6 @@ export default function SortirAutourDeMoiPage() {
     }
   };
 
-  const shortOrigin = formatShortOriginLabel(origin.name);
   const radiusPercent = Math.min(
     100,
     Math.max(
@@ -510,7 +526,7 @@ export default function SortirAutourDeMoiPage() {
           <p className="text-body text-white/90 mt-1.5">
             Les sorties à moins de {radiusKm} km de{" "}
             <span className="font-display font-extrabold text-amber-tint">
-              {shortOrigin}
+              {origin.name}
             </span>
             .
           </p>
@@ -559,7 +575,7 @@ export default function SortirAutourDeMoiPage() {
                 htmlFor="radar-commune-input"
                 className="block text-small font-display font-bold text-ink mb-1.5"
               >
-                Votre commune de départ (Somme)
+                Votre commune de départ
               </label>
               <div className="flex gap-2">
                 <input
@@ -567,7 +583,7 @@ export default function SortirAutourDeMoiPage() {
                   type="text"
                   value={communeQuery}
                   onChange={(e) => setCommuneQuery(e.target.value)}
-                  placeholder="Ex. Montdidier, Albert, Abbeville, Corbie..."
+                  placeholder="Saisir une commune..."
                   className="flex-1 min-w-0 min-h-[50px] px-4 py-2.5 rounded-control bg-sable border border-line text-body font-medium text-ink placeholder:text-ink-soft focus:bg-surface focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 />
                 <button
@@ -612,7 +628,7 @@ export default function SortirAutourDeMoiPage() {
                   htmlFor="radar-radius-slider"
                   className="text-small font-display font-bold text-ink"
                 >
-                  Rayon autour de {shortOrigin}
+                  Rayon autour de {origin.name}
                 </label>
                 <span className="px-3 py-1 rounded-full bg-amber text-white font-display text-small font-extrabold shadow-xs">
                   ≤ {radiusKm} km
@@ -761,7 +777,7 @@ export default function SortirAutourDeMoiPage() {
                   {savedIds.length > 1 ? "idées retenues" : "idée retenue"})
                 </p>
                 <p className="text-small text-ink-soft">
-                  Exportez votre sélection dans votre agenda ou partagez-la sur WhatsApp.
+                  Exportez votre sélection dans votre agenda ou partagez-la.
                 </p>
               </div>
             </div>
@@ -820,7 +836,7 @@ export default function SortirAutourDeMoiPage() {
 
         {loading ? (
           <div className="bg-surface rounded-card border border-line p-12 text-center text-body text-ink-soft shadow-card">
-            Calcul des distances autour de {shortOrigin}...
+            Calcul des distances autour de {origin.name}...
           </div>
         ) : nearbyEvents.length === 0 ? (
           <div className="bg-surface rounded-card border border-line p-10 text-center space-y-3 shadow-card">
@@ -968,7 +984,7 @@ export default function SortirAutourDeMoiPage() {
                             onClick={() =>
                               downloadEventsIcs(
                                 [ev],
-                                `${ev.slug || "sortie-somme"}.ics`
+                                `${ev.slug || "sortie"}.ics`
                               )
                             }
                             title="Ajouter cette sortie à mon agenda"
