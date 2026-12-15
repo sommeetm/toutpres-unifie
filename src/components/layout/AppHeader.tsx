@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   Bell,
@@ -41,6 +42,7 @@ interface PortalNotification {
   created_at: string;
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const DISMISSED_STORAGE_KEY = "toutpres_dismissed_notifs_v1";
 
 const DEFAULT_NOTIFICATIONS: PortalNotification[] = [
@@ -64,6 +66,13 @@ const DEFAULT_NOTIFICATIONS: PortalNotification[] = [
 
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
+
+function withBasePath(href: string): string {
+  if (!href) return `${BASE_PATH}/`;
+  if (/^https?:\/\//i.test(href)) return href;
+  if (BASE_PATH && href.startsWith(BASE_PATH)) return href;
+  return `${BASE_PATH}${href.startsWith("/") ? href : `/${href}`}`;
+}
 
 function getBriqueIcon(brique: PortalNotification["source_brique"]) {
   switch (brique) {
@@ -259,7 +268,7 @@ export default function AppHeader({
 
   function handleTriggerNotification(item: PortalNotification) {
     setBellOpen(false);
-    window.location.href = item.action_href || "/?intro=1";
+    window.location.href = withBasePath(item.action_href || "/?intro=1");
   }
 
   function handleSearchSubmit(e: FormEvent) {
@@ -270,9 +279,9 @@ export default function AppHeader({
       setSearchOpen(false);
       return;
     }
-    window.location.href = trimmed
-      ? `/sortir/?q=${encodeURIComponent(trimmed)}`
-      : "/sortir/";
+    window.location.href = withBasePath(
+      trimmed ? `/sortir/?q=${encodeURIComponent(trimmed)}` : "/sortir/"
+    );
   }
 
   const unreadCount = notifications.filter(
@@ -284,25 +293,25 @@ export default function AppHeader({
       <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 py-2.5 lg:py-3">
         <div className="flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <a
+            <Link
               href="/"
               aria-label={titreBandeau}
               className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center bg-white/10 ${focusClass}`}
             >
               <img
-                src="/logo-toutpres.svg"
+                src={`${BASE_PATH}/logo-toutpres.svg`}
                 alt={titreBandeau}
                 className="w-9 h-9 lg:w-10 lg:h-10 rounded-full object-cover"
               />
-            </a>
+            </Link>
 
             <div className="min-w-0">
-              <a
+              <Link
                 href="/"
                 className={`block font-display text-base sm:text-xl lg:text-2xl font-extrabold leading-tight tracking-tight text-white hover:text-amber-tint transition truncate ${focusClass}`}
               >
                 {titreBandeau}
-              </a>
+              </Link>
               {attacheTerritoriale && (
                 <p className="text-[11px] sm:text-xs font-medium text-white/85 truncate leading-snug">
                   {attacheTerritoriale}
@@ -327,7 +336,10 @@ export default function AppHeader({
                 aria-expanded={locOpen}
                 className={`min-h-10 lg:min-h-11 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-control bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs font-display font-bold transition cursor-pointer ${focusClass}`}
               >
-                <MapPin className="w-4 h-4 shrink-0 text-amber-tint" aria-hidden />
+                <MapPin
+                  className="w-4 h-4 shrink-0 text-amber-tint"
+                  aria-hidden
+                />
                 <span className="hidden md:inline max-w-[130px] truncate">
                   {localisation.commune}
                 </span>
@@ -596,7 +608,10 @@ export default function AppHeader({
                                         ? "Découvrir Tout près"
                                         : "Ouvrir")}
                                   </span>
-                                  <ExternalLink className="w-3 h-3" aria-hidden />
+                                  <ExternalLink
+                                    className="w-3 h-3"
+                                    aria-hidden
+                                  />
                                 </button>
                               </div>
                             )}
