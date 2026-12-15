@@ -35,6 +35,7 @@ export interface EventItem {
   start_time?: string | null;
   end_time?: string | null;
   commune_name: string;
+  code_departement?: string | null;
   venue_name?: string | null;
   image_url?: string | null;
   is_free?: boolean | null;
@@ -68,6 +69,19 @@ interface TariffBadgeData {
 const LONG_EVENT_THRESHOLD_DAYS = 30;
 const INITIAL_VISIBLE_COUNT = 24;
 const LOAD_MORE_STEP = 24;
+
+const DEPT_ORDER = ["80", "60", "02"] as const;
+const DEPT_NAMES: Record<string, string> = {
+  "02": "Aisne",
+  "60": "Oise",
+  "80": "Somme",
+};
+
+function normalizeDept(code?: string | null): string {
+  const clean = String(code ?? "").trim();
+  if (!clean) return "";
+  return clean.length === 1 ? `0${clean}` : clean;
+}
 
 const CATEGORY_FAMILIES: CategoryFamily[] = [
   {
@@ -441,6 +455,7 @@ export default function SortirAgendaPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedDept, setSelectedDept] = useState<string>("all");
   const [selectedCommune, setSelectedCommune] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [dateFilter, setDateFilter] = useState<DateFilterType>("all");
@@ -514,7 +529,7 @@ export default function SortirAgendaPage() {
 
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_COUNT);
-  }, [searchQuery, selectedCommune, selectedCategory, dateFilter]);
+  }, [searchQuery, selectedDept, selectedCommune, selectedCategory, dateFilter]);
 
   const availableCategories = useMemo<Category[]>(() => {
     const seen = new Set<string>();
@@ -543,10 +558,38 @@ export default function SortirAgendaPage() {
     );
   }, [availableCategories]);
 
-  const availableCommunes = useMemo(() => {
-    const communeSet = new Set(events.map((e) => e.commune_name).filter(Boolean));
-    return Array.from(communeSet).sort((a, b) => a.localeCompare(b, "fr"));
-  }, [events]);
+  const communeGroups = useMemo(() => {
+    const map = new Map<string, Set<string>>();
+
+    for (const ev of events) {
+      if (!ev.commune_name) continue;
+      const dept = normalizeDept(ev.code_departement);
+      if (selectedDept !== "all" && dept !== selectedDept) continue;
+      const key = dept || "autre";
+      if (!map.has(key)) map.set(key, new Set());
+      map.get(key)!.add(ev.commune_name.trim());
+    }
+
+    const orderedKeys = [
+      ...DEPT_ORDER.filter((d) => map.has(d)),
+      ...Array.from(map.keys()).filter(
+        (k) => !(DEPT_ORDER as readonly string[]).includes(k)
+      ),
+    ];
+
+    return orderedKeys.map((deptCode) => ({
+      deptCode,
+      label: DEPT_NAMES[deptCode]
+        ? `${DEPT_NAMES[deptCode]} (${deptCode})`
+        : "Autres communes",
+      communes: Array.from(map.get(deptCode)!).sort((a, b) => a.localeCompare(b, "fr")),
+    }));
+  }, [events, selectedDept]);
+
+  const totalCommunesCount = useMemo(
+    () => communeGroups.reduce((acc, g) => acc + g.communes.length, 0),
+    [communeGroups]
+  );
 
   const getWeekendBounds = () => {
     const now = new Date();
@@ -596,7 +639,16 @@ export default function SortirAgendaPage() {
         if (!matchText) return false;
       }
 
-      if (selectedCommune && ev.commune_name !== selectedCommune) return false;
+      if (
+        selectedDept !== "all" &&
+        normalizeDept(ev.code_departement) !== selectedDept
+      ) {
+        return false;
+      }
+
+      if (selectedCommune && ev.commune_name?.trim() !== selectedCommune) {
+        return false;
+      }
 
       if (selectedCategory !== "all" && activeFamily) {
         const hasExplicitCat = ev.event_categories?.some((ec) => {
@@ -666,6 +718,7 @@ export default function SortirAgendaPage() {
   }, [
     events,
     searchQuery,
+    selectedDept,
     selectedCommune,
     selectedCategory,
     availableCategories,
@@ -684,12 +737,14 @@ export default function SortirAgendaPage() {
 
   const hasActiveFilters =
     selectedCategory !== "all" ||
+    selectedDept !== "all" ||
     Boolean(selectedCommune) ||
     Boolean(searchQuery) ||
     dateFilter !== "all";
 
   const resetFilters = () => {
     setSearchQuery("");
+    setSelectedDept("all");
     setSelectedCommune("");
     setSelectedCategory("all");
     setDateFilter("all");
@@ -714,11 +769,15 @@ export default function SortirAgendaPage() {
   const resultsContextText = useMemo(() => {
     const parts: string[] = [];
     if (activeCategoryName) parts.push(`pour le thème « ${activeCategoryName} »`);
-    if (selectedCommune) parts.push(`à ${selectedCommune}`);
+    if (selectedCommune) {
+      parts.push(`à ${selectedCommune}`);
+    } else if (selectedDept !== "all" && DEPT_NAMES[selectedDept]) {
+      parts.push(`dans le ${selectedDept} (${DEPT_NAMES[selectedDept]})`);
+    }
     if (dateFilter !== "all") parts.push(dateFilterLabels[dateFilter]);
     if (searchQuery.trim()) parts.push(`contenant « ${searchQuery.trim()} »`);
     return parts.join(" • ");
-  }, [activeCategoryName, selectedCommune, dateFilter, searchQuery]);
+  }, [activeCategoryName, selectedCommune, selectedDept, dateFilter, searchQuery]);
 
   const subLinks = [
     {
@@ -787,7 +846,7 @@ export default function SortirAgendaPage() {
           </div>
 
           <div className="mt-5 bg-surface rounded-card p-3 shadow-card border border-line text-ink grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <div className="sm:col-span-5 flex items-center gap-2 min-h-12 px-3.5 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
+            <div className="sm:col-span-4 flex items-center gap-2 min-h-12 px-3.5 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
               <Search className="w-4 h-4 text-primary shrink-0" aria-hidden />
               <input
                 type="text"
@@ -798,19 +857,55 @@ export default function SortirAgendaPage() {
               />
             </div>
 
-            <div className="sm:col-span-4 flex items-center gap-2 min-h-12 px-3.5 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
+            <div className="sm:col-span-2 flex items-center gap-2 min-h-12 px-3 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
+              <select
+                aria-label="Filtrer par département"
+                value={selectedDept}
+                onChange={(e) => {
+                  setSelectedDept(e.target.value);
+                  setSelectedCommune("");
+                }}
+                className="bg-transparent w-full text-body text-ink focus:outline-none"
+              >
+                <option value="all">Tous dép.</option>
+                <option value="80">Somme (80)</option>
+                <option value="60">Oise (60)</option>
+                <option value="02">Aisne (02)</option>
+              </select>
+            </div>
+
+            <div className="sm:col-span-3 flex items-center gap-2 min-h-12 px-3.5 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
               <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
               <select
+                aria-label="Filtrer par commune"
                 value={selectedCommune}
                 onChange={(e) => setSelectedCommune(e.target.value)}
                 className="bg-transparent w-full text-body text-ink focus:outline-none"
               >
-                <option value="">Toutes les communes (80)</option>
-                {availableCommunes.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
+                <option value="">
+                  {selectedDept === "all"
+                    ? `Toutes les communes (${totalCommunesCount})`
+                    : `Toutes les communes (${selectedDept})`}
+                </option>
+                {communeGroups.map((group) =>
+                  selectedDept === "all" ? (
+                    <optgroup key={group.deptCode} label={group.label}>
+                      {group.communes.map((c) => (
+                        <option key={`${group.deptCode}-${c}`} value={c}>
+                          {DEPT_NAMES[group.deptCode]
+                            ? `${c} (${group.deptCode})`
+                            : c}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ) : (
+                    group.communes.map((c) => (
+                      <option key={`${group.deptCode}-${c}`} value={c}>
+                        {c}
+                      </option>
+                    ))
+                  )
+                )}
               </select>
             </div>
 
@@ -908,7 +1003,7 @@ export default function SortirAgendaPage() {
             <div className="flex items-center gap-2 mb-4">
               <Sparkles className="w-5 h-5 text-amber" aria-hidden />
               <h2 className="font-display text-h2 font-extrabold text-ink">
-                À ne pas manquer dans la Somme
+                À ne pas manquer
               </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -948,7 +1043,7 @@ export default function SortirAgendaPage() {
 
           {loading ? (
             <div className="text-center py-16 text-ink-soft text-body">
-              Chargement des événements de la Somme...
+              Chargement des événements...
             </div>
           ) : errorMsg ? (
             <div className="bg-surface rounded-card border border-line p-8 text-center shadow-card text-danger text-small">
@@ -1017,6 +1112,7 @@ function EventCard({ event, featured = false }: { event: EventItem; featured?: b
   const rawCat = event.event_categories?.[0]?.categories;
   const mainCategory = Array.isArray(rawCat) ? rawCat[0]?.name : rawCat?.name;
   const tariff = resolveTariffDisplay(event);
+  const dept = normalizeDept(event.code_departement);
 
   return (
     <article
@@ -1096,7 +1192,10 @@ function EventCard({ event, featured = false }: { event: EventItem; featured?: b
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1 text-small font-semibold text-primary uppercase tracking-wide truncate">
                 <MapPin className="w-4 h-4 shrink-0" aria-hidden />
-                <span className="truncate">{event.commune_name}</span>
+                <span className="truncate">
+                  {event.commune_name}
+                  {dept ? ` (${dept})` : ""}
+                </span>
               </div>
               {dateDisplay.isLongTerm && (
                 <span className="text-small font-semibold bg-amber-tint text-amber-ink px-2.5 py-0.5 rounded-full shrink-0">
