@@ -2,10 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { ExternalLink, MapPin } from "lucide-react";
-import type { EventItem } from "@/lib/supabase";
+
+interface MapEventItem {
+  title: string;
+  commune_name: string;
+  venue_name?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+}
 
 interface EventMapProps {
-  events: EventItem[];
+  events: MapEventItem[];
   singleEventMode?: boolean;
 }
 
@@ -59,7 +66,12 @@ export default function EventMap({
     )
       .then((res) => (res.ok ? res.json() : []))
       .then((items: Array<{ lat?: string; lon?: string }>) => {
-        if (cancelled || !Array.isArray(items) || !items[0]?.lat || !items[0]?.lon) {
+        if (
+          cancelled ||
+          !Array.isArray(items) ||
+          !items[0]?.lat ||
+          !items[0]?.lon
+        ) {
           return;
         }
         const lat = Number(items[0].lat);
