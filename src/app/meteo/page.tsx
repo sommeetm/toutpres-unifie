@@ -3,68 +3,471 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowUpRight,
+  CloudRain,
   Compass,
   Droplets,
+  LocateFixed,
   MapPin,
-  Thermometer,
+  Search,
+  ShieldAlert,
+  Sparkles,
+  Sun,
+  Sunrise,
+  Sunset,
   Wind,
+  X,
 } from "lucide-react";
+import { WeatherIcon } from "@/components/WeatherIcon";
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
-import { describeWmoCode, type WeatherCity } from "@/lib/weather";
 import { normalizeKey, slugifySector } from "@/lib/sectors";
-import WeatherIcon from "@/components/WeatherIcon";
 
-interface DailyWeatherItem {
+interface WeatherInfo {
+  label: string;
+  icon: string;
+}
+
+interface DailyItem {
   date: string;
-  weatherCode: number;
+  weather: WeatherInfo;
   tempMin: number;
   tempMax: number;
-  precipProbMax: number;
-  windMaxKmh: number;
+  pluieMm: number;
+  pluieProb: number;
+  ventMax: number;
+  rafalesMax: number;
+  uvMax: number;
+  leverSoleil: string;
+  coucherSoleil: string;
 }
 
-interface CurrentWeatherItem {
-  temperature: number;
-  apparentTemp: number;
-  weatherCode: number;
-  windSpeedKmh: number;
-  humidity: number;
+interface HourlyItem {
+  heure: string;
+  temp: number;
+  pluieProb: number;
+  pluieMm: number;
+  rafales: number;
+  weather: WeatherInfo;
 }
 
-interface SpotForecast {
-  city: WeatherCity;
-  current: CurrentWeatherItem | null;
-  daily: DailyWeatherItem[];
+interface SecteurMeteo {
+  id: string;
+  nom: string;
+  zone: string;
+  littoral: boolean;
+  actuel: {
+    temp: number;
+    ressenti: number;
+    pluieMm: number;
+    ventKmh: number;
+    rafalesKmh: number;
+    direction: string;
+    weather: WeatherInfo;
+  };
+  air: {
+    aqi: number;
+    niveau: string;
+    couleur: string;
+    pm10: number;
+    pm25: number;
+  };
+  creneauxSecs: string[];
+  hourly: HourlyItem[];
+  daily: DailyItem[];
 }
 
-function formatDayLabel(isoDate: string, index: number): string {
-  if (index === 0) return "Aujourd'hui";
-  if (index === 1) return "Demain";
-  const [y, m, d] = isoDate.split("-").map(Number);
-  const dt = new Date(y || 2026, (m || 1) - 1, d || 1);
-  return dt.toLocaleDateString("fr-FR", {
+interface SpotTarget {
+  id: string;
+  nom: string;
+  zone: string;
+  lat: number;
+  lon: number;
+}
+
+interface CommuneSuggestion {
+  id: number;
+  name: string;
+  admin1?: string;
+  admin2?: string;
+  postcode?: string;
+  latitude: number;
+  longitude: number;
+}
+
+const GEO_ID = "ma-position";
+const SEARCH_ID = "commune-recherche";
+const PORTAL_ID = "commune-portail";
+
+function formatDayFr(isoDate: string, idx: number): string {
+  if (idx === 0) return "Aujourd'hui";
+  if (idx === 1) return "Demain";
+  const d = new Date(`${isoDate}T12:00:00`);
+  return d.toLocaleDateString("fr-FR", {
     weekday: "short",
     day: "numeric",
     month: "short",
   });
 }
 
+function isNightAtTime(
+  timeHHMM: string,
+  sunriseHHMM?: string,
+  sunsetHHMM?: string
+): boolean {
+  const toMinutes = (hhmm?: string) => {
+    if (!hhmm || !hhmm.includes(":")) return null;
+    const [h, m] = hhmm.split(":").map(Number);
+    if (Number.isNaN(h) || Number.isNaN(m)) return null;
+    return h * 60 + m;
+  };
+
+  const current = toMinutes(timeHHMM);
+  const sunrise = toMinutes(sunriseHHMM);
+  const sunset = toMinutes(sunsetHHMM);
+
+  if (current === null) return false;
+  if (sunrise !== null && sunset !== null) {
+    return current < sunrise || current >= sunset;
+  }
+  return current < 7 * 60 + 30 || current >= 18 * 60;
+}
+
+function degToCardinal(deg: number): string {
+  const dirs = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+  return dirs[Math.round((deg % 360) / 45) % 8];
+}
+
+function wmoToWeatherInfo(code: number): WeatherInfo {
+  if (code === 0) return { label: "Ensoleillé", icon: "clear" };
+  if (code === 1 || code === 2) return { label: "Variable", icon: "partly" };
+  if (code === 3) return { label: "Couvert", icon: "cloud" };
+  if (code === 45 || code === 48) return { label: "Brouillard", icon: "fog" };
+  if (code >= 51 && code <= 57) return { label: "Bruine", icon: "drizzle" };
+  if (code >= 61 && code <= 67) return { label: "Pluie", icon: "rain" };
+  if (code >= 71 && code <= 77) return { label: "Neige", icon: "snow" };
+  if (code >= 80 && code <= 82) return { label: "Averses", icon: "rain" };
+  if (code >= 85 && code <= 86) return { label: "Averses de neige", icon: "snow" };
+  if (code >= 95) return { label: "Orage", icon: "thunder" };
+  return { label: "Variable", icon: "partly" };
+}
+
+function computeCreneauxSecs(
+  times: string[],
+  precipProb: number[],
+  precipMm: number[]
+): string[] {
+  const todayStr = times[0]?.slice(0, 10) ?? "";
+  const dryHours: number[] = [];
+
+  times.forEach((iso, i) => {
+    if (!iso.startsWith(todayStr)) return;
+    const hour = Number(iso.slice(11, 13));
+    if (hour >= 7 && hour <= 22) {
+      const prob = precipProb[i] ?? 0;
+      const mm = precipMm[i] ?? 0;
+      if (prob < 35 && mm < 0.2) {
+        dryHours.push(hour);
+      }
+    }
+  });
+
+  if (dryHours.length === 0) return [];
+
+  const slots: string[] = [];
+  let start = dryHours[0];
+  let prev = dryHours[0];
+
+  for (let i = 1; i <= dryHours.length; i++) {
+    const curr = dryHours[i];
+    if (curr === prev + 1) {
+      prev = curr;
+    } else {
+      const endHour = Math.min(prev + 1, 23);
+      slots.push(
+        `${String(start).padStart(2, "0")}h–${String(endHour).padStart(2, "0")}h`
+      );
+      start = curr;
+      prev = curr;
+    }
+  }
+
+  return slots;
+}
+
+function getUpcomingHourly(hourly: HourlyItem[], count = 16): HourlyItem[] {
+  if (!hourly || hourly.length === 0) return [];
+
+  const now = new Date();
+  const nextHour = new Date(now);
+  nextHour.setMinutes(0, 0, 0);
+  nextHour.setHours(nextHour.getHours() + 1);
+
+  const targetMinutes = nextHour.getHours() * 60;
+
+  const firstMatch = String(hourly[0]?.heure || "").match(/^(\d{1,2}):(\d{2})/);
+  if (firstMatch && Number(firstMatch[1]) * 60 === targetMinutes) {
+    return hourly.slice(0, count);
+  }
+
+  const filtered = hourly.filter((item) => {
+    const match = String(item.heure || "").match(/^(\d{1,2}):(\d{2})/);
+    if (!match) return false;
+    const h = Number(match[1]);
+    const m = Number(match[2]);
+    return h * 60 + m >= targetMinutes;
+  });
+
+  if (filtered.length < count) {
+    const remaining = count - filtered.length;
+    return [...filtered, ...hourly.slice(0, remaining)];
+  }
+
+  return filtered.slice(0, count);
+}
+
+function buildDynamicVigilances(
+  secteur: SecteurMeteo,
+  maxRafaleZone: number,
+  secteurMaxRafale: string
+): Array<{ titre: string; conseil: string }> {
+  const items: Array<{ titre: string; conseil: string }> = [];
+
+  if (maxRafaleZone >= 65 || secteur.actuel.rafalesKmh >= 55) {
+    items.push({
+      titre: `Vent et rafales (${maxRafaleZone} km/h max repérés — ${secteurMaxRafale})`,
+      conseil:
+        "Prudence sur les zones exposées, en bord de mer, sur les ponts ou lors de déplacements en extérieur.",
+    });
+  } else {
+    items.push({
+      titre: `Vent modéré à ${secteur.nom} (${secteur.actuel.rafalesKmh} km/h en rafales)`,
+      conseil:
+        "Conditions de vent globalement maîtrisées ; restez attentif aux variations locales en cours de journée.",
+    });
+  }
+
+  const minTemp = Math.min(
+    secteur.daily[0]?.tempMin ?? secteur.actuel.temp,
+    secteur.actuel.temp
+  );
+  if (minTemp <= 1) {
+    items.push({
+      titre: `Risque de fraîcheur marquée ou gel (${minTemp}°C min)`,
+      conseil:
+        "Vigilance sur les chaussées humides ou abritées tôt le matin et en soirée.",
+    });
+  }
+
+  const maxPluie = Math.max(
+    ...(secteur.daily.map((d) => d.pluieMm) || [0]),
+    secteur.actuel.pluieMm
+  );
+  if (maxPluie >= 3 || secteur.actuel.pluieMm > 0) {
+    items.push({
+      titre: `Précipitations prévues (jusqu'à ${maxPluie.toFixed(1)} mm)`,
+      conseil:
+        "Anticipez vos déplacements et privilégiez un repli couvert si une sortie en plein air est prévue.",
+    });
+  }
+
+  items.push({
+    titre: `Qualité de l'air : ${secteur.air.niveau} (IQA ${secteur.air.aqi})`,
+    conseil: `Concentrations mesurées : PM2.5 ${secteur.air.pm25} µg/m³ • PM10 ${secteur.air.pm10} µg/m³.`,
+  });
+
+  return items;
+}
+
+async function resolveCityName(lat: number, lon: number): Promise<string> {
+  try {
+    const res = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10`,
+      { headers: { Accept: "application/json" } }
+    );
+    if (!res.ok) return "Ma position";
+    const json = await res.json();
+    return (
+      json?.address?.city ||
+      json?.address?.town ||
+      json?.address?.village ||
+      json?.address?.municipality ||
+      "Ma position"
+    );
+  } catch {
+    return "Ma position";
+  }
+}
+
+async function fetchWeatherAtCoords(
+  id: string,
+  nom: string,
+  zone: string,
+  lat: number,
+  lon: number
+): Promise<SecteurMeteo> {
+  const [weatherRes, airRes] = await Promise.all([
+    fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=7`
+    ),
+    fetch(
+      `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5`
+    ),
+  ]);
+
+  if (!weatherRes.ok) {
+    throw new Error("Impossible de récupérer la météo pour ce lieu.");
+  }
+
+  const wJson = await weatherRes.json();
+  const aJson = airRes.ok ? await airRes.json() : null;
+
+  const nextHour = new Date();
+  nextHour.setMinutes(0, 0, 0);
+  nextHour.setHours(nextHour.getHours() + 1);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const nextHourLocalPrefix = `${nextHour.getFullYear()}-${pad(
+    nextHour.getMonth() + 1
+  )}-${pad(nextHour.getDate())}T${pad(nextHour.getHours())}`;
+
+  const hTimes: string[] = wJson.hourly?.time ?? [];
+  const startIdx = Math.max(
+    0,
+    hTimes.findIndex((t) => t.slice(0, 13) >= nextHourLocalPrefix)
+  );
+
+  const hourly: HourlyItem[] = hTimes
+    .slice(startIdx, startIdx + 24)
+    .map((iso, offset) => {
+      const idx = startIdx + offset;
+      const code = wJson.hourly.weather_code?.[idx] ?? 0;
+      return {
+        heure: iso.slice(11, 16),
+        temp: Math.round(wJson.hourly.temperature_2m?.[idx] ?? 0),
+        pluieProb: Math.round(wJson.hourly.precipitation_probability?.[idx] ?? 0),
+        pluieMm: Number((wJson.hourly.precipitation?.[idx] ?? 0).toFixed(1)),
+        rafales: Math.round(wJson.hourly.wind_gusts_10m?.[idx] ?? 0),
+        weather: wmoToWeatherInfo(code),
+      };
+    });
+
+  const dDates: string[] = wJson.daily?.time ?? [];
+  const daily: DailyItem[] = dDates.map((date, idx) => ({
+    date,
+    weather: wmoToWeatherInfo(wJson.daily.weather_code?.[idx] ?? 0),
+    tempMin: Math.round(wJson.daily.temperature_2m_min?.[idx] ?? 0),
+    tempMax: Math.round(wJson.daily.temperature_2m_max?.[idx] ?? 0),
+    pluieMm: Number((wJson.daily.precipitation_sum?.[idx] ?? 0).toFixed(1)),
+    pluieProb: Math.round(wJson.daily.precipitation_probability_max?.[idx] ?? 0),
+    ventMax: Math.round(wJson.daily.wind_speed_10m_max?.[idx] ?? 0),
+    rafalesMax: Math.round(wJson.daily.wind_gusts_10m_max?.[idx] ?? 0),
+    uvMax: Math.round(wJson.daily.uv_index_max?.[idx] ?? 0),
+    leverSoleil: (wJson.daily.sunrise?.[idx] ?? "").slice(11, 16) || "--:--",
+    coucherSoleil: (wJson.daily.sunset?.[idx] ?? "").slice(11, 16) || "--:--",
+  }));
+
+  const aqi = Math.round(aJson?.current?.european_aqi ?? 30);
+  const niveau =
+    aqi <= 20 ? "Bon" : aqi <= 40 ? "Correct" : aqi <= 60 ? "Moyen" : "Dégradé";
+
+  const currentCode = wJson.current?.weather_code ?? 0;
+  const windDeg = wJson.current?.wind_direction_10m ?? 0;
+
+  return {
+    id,
+    nom,
+    zone,
+    littoral: false,
+    actuel: {
+      temp: Math.round(wJson.current?.temperature_2m ?? 0),
+      ressenti: Math.round(wJson.current?.apparent_temperature ?? 0),
+      pluieMm: Number((wJson.current?.precipitation ?? 0).toFixed(1)),
+      ventKmh: Math.round(wJson.current?.wind_speed_10m ?? 0),
+      rafalesKmh: Math.round(wJson.current?.wind_gusts_10m ?? 0),
+      direction: degToCardinal(windDeg),
+      weather: wmoToWeatherInfo(currentCode),
+    },
+    air: {
+      aqi,
+      niveau,
+      couleur: "emerald",
+      pm10: Math.round(aJson?.current?.pm10 ?? 12),
+      pm25: Math.round(aJson?.current?.pm2_5 ?? 8),
+    },
+    creneauxSecs: computeCreneauxSecs(
+      hTimes,
+      wJson.hourly?.precipitation_probability ?? [],
+      wJson.hourly?.precipitation ?? []
+    ),
+    hourly,
+    daily,
+  };
+}
+
+async function fetchGeolocSecteur(lat: number, lon: number): Promise<SecteurMeteo> {
+  const cityName = await resolveCityName(lat, lon);
+  return fetchWeatherAtCoords(
+    GEO_ID,
+    cityName,
+    `Géolocalisation (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`,
+    lat,
+    lon
+  );
+}
+
+async function searchCommunesFr(query: string): Promise<CommuneSuggestion[]> {
+  const trimmed = query.trim();
+  if (trimmed.length < 2) return [];
+
+  const res = await fetch(
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
+      trimmed
+    )}&count=6&language=fr&countryCode=FR`
+  );
+  if (!res.ok) return [];
+  const json = await res.json();
+  return Array.isArray(json?.results) ? json.results : [];
+}
+
+function formatSuggestionMeta(item: CommuneSuggestion): string {
+  const parts: string[] = [];
+  if (item.admin2) parts.push(item.admin2);
+  else if (item.admin1) parts.push(item.admin1);
+  if (item.postcode) parts.push(item.postcode);
+  return parts.join(" • ") || "France";
+}
+
 export default function MeteoPage() {
   const { localisation } = useLocalisation();
 
-  const [spots, setSpots] = useState<WeatherCity[]>([]);
-  const [selectedSpotId, setSelectedSpotId] = useState<string>("");
-  const [forecasts, setForecasts] = useState<Record<string, SpotForecast>>({});
-  const [loadingSpots, setLoadingSpots] = useState(true);
-  const [loadingForecast, setLoadingForecast] = useState(false);
+  const [spots, setSpots] = useState<SpotTarget[]>([]);
+  const [secteurs, setSecteurs] = useState<SecteurMeteo[]>([]);
+  const [selectedId, setSelectedId] = useState<string>("");
+  const [loadingInitial, setLoadingInitial] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const [geoSecteur, setGeoSecteur] = useState<SecteurMeteo | null>(null);
+  const [geoLoading, setGeoLoading] = useState<boolean>(false);
+  const [geoError, setGeoError] = useState<string | null>(null);
+
+  const [cityQuery, setCityQuery] = useState<string>("");
+  const [suggestions, setSuggestions] = useState<CommuneSuggestion[]>([]);
+  const [searchOpen, setSearchOpen] = useState<boolean>(false);
+  const [searchLoading, setSearchLoading] = useState<boolean>(false);
+  const [cityLoading, setCityLoading] = useState<boolean>(false);
+  const [cityError, setCityError] = useState<string | null>(null);
+  const [searchedSecteur, setSearchedSecteur] = useState<SecteurMeteo | null>(
+    null
+  );
 
   useEffect(() => {
     let cancelled = false;
-    setLoadingSpots(true);
+    setLoadingInitial(true);
+    setError(null);
 
-    async function loadSpots() {
-      const map = new Map<string, WeatherCity>();
+    async function loadDynamicSpotsAndWeather() {
+      const targetMap = new Map<string, SpotTarget>();
+      let portalSpotId = "";
 
       if (
         localisation?.commune &&
@@ -73,28 +476,31 @@ export default function MeteoPage() {
       ) {
         const clean = localisation.commune.trim();
         const key = normalizeKey(clean);
+        portalSpotId = `${PORTAL_ID}-${slugifySector(clean) || "local"}`;
         if (key) {
-          map.set(key, {
-            id: slugifySector(clean) || "active",
-            name: clean,
+          targetMap.set(key, {
+            id: portalSpotId,
+            nom: clean,
+            zone: `Commune active • ${localisation.lat.toFixed(
+              2
+            )}°, ${localisation.lon.toFixed(2)}°`,
             lat: localisation.lat,
             lon: localisation.lon,
-            sectorId: "active",
           });
         }
       }
 
       if (supabase) {
         try {
-          const { data, error } = await supabase
+          const { data: rows, error: dbErr } = await supabase
             .from("communes")
             .select("name, latitude, longitude, territoire")
             .not("latitude", "is", null)
             .not("longitude", "is", null)
-            .limit(12);
+            .limit(8);
 
-          if (!error && Array.isArray(data)) {
-            for (const row of data as Array<{
+          if (!dbErr && Array.isArray(rows)) {
+            for (const row of rows as Array<{
               name?: string;
               latitude?: number;
               longitude?: number;
@@ -107,332 +513,711 @@ export default function MeteoPage() {
               ) {
                 const clean = row.name.trim();
                 const key = normalizeKey(clean);
-                if (key && !map.has(key)) {
-                  map.set(key, {
+                if (key && !targetMap.has(key)) {
+                  targetMap.set(key, {
                     id: slugifySector(clean) || key,
-                    name: clean,
+                    nom: clean,
+                    zone: row.territoire
+                      ? `${row.territoire} • ${row.latitude.toFixed(
+                          2
+                        )}°, ${row.longitude.toFixed(2)}°`
+                      : `${row.latitude.toFixed(2)}°, ${row.longitude.toFixed(
+                          2
+                        )}°`,
                     lat: row.latitude,
                     lon: row.longitude,
-                    sectorId: row.territoire
-                      ? slugifySector(row.territoire)
-                      : "autres",
                   });
                 }
               }
             }
           }
         } catch {
-          // Repli silencieux
+          // Repli silencieux si la table n'est pas accessible
         }
       }
 
-      const list = Array.from(map.values()).slice(0, 8);
+      const list = Array.from(targetMap.values()).slice(0, 7);
       if (cancelled) return;
 
       setSpots(list);
-      if (list.length > 0) {
-        const activeKey = localisation?.commune
-          ? normalizeKey(localisation.commune)
-          : "";
-        const matchedActive = activeKey
-          ? list.find((s) => normalizeKey(s.name) === activeKey)
-          : undefined;
-        setSelectedSpotId(matchedActive?.id ?? list[0].id);
+
+      if (list.length === 0) {
+        setLoadingInitial(false);
+        return;
       }
-      setLoadingSpots(false);
+
+      const defaultId = portalSpotId || list[0].id;
+      setSelectedId((prev) =>
+        prev && (list.some((s) => s.id === prev) || prev === GEO_ID || prev === SEARCH_ID)
+          ? prev
+          : defaultId
+      );
+
+      try {
+        const fetched = await Promise.all(
+          list.map((sp) =>
+            fetchWeatherAtCoords(sp.id, sp.nom, sp.zone, sp.lat, sp.lon)
+          )
+        );
+        if (!cancelled) {
+          setSecteurs(fetched);
+        }
+      } catch (e) {
+        if (!cancelled) {
+          setError(
+            e instanceof Error
+              ? e.message
+              : "Données météo indisponibles pour le moment."
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setLoadingInitial(false);
+        }
+      }
     }
 
-    loadSpots();
+    loadDynamicSpotsAndWeather();
     return () => {
       cancelled = true;
     };
   }, [localisation?.commune, localisation?.lat, localisation?.lon]);
 
-  const activeSpot = useMemo<WeatherCity | null>(() => {
-    if (spots.length > 0) {
-      return spots.find((s) => s.id === selectedSpotId) ?? spots[0];
-    }
-    if (
-      localisation?.commune &&
-      typeof localisation.lat === "number" &&
-      typeof localisation.lon === "number"
-    ) {
-      const clean = localisation.commune.trim();
-      return {
-        id: slugifySector(clean) || "active",
-        name: clean,
-        lat: localisation.lat,
-        lon: localisation.lon,
-        sectorId: "active",
-      };
-    }
-    return null;
-  }, [spots, selectedSpotId, localisation]);
-
   useEffect(() => {
-    if (!activeSpot) return;
-    if (forecasts[activeSpot.id]) return;
+    const q = cityQuery.trim();
+    if (q.length < 2) {
+      setSuggestions([]);
+      setSearchLoading(false);
+      return;
+    }
 
     let cancelled = false;
-    setLoadingForecast(true);
+    setSearchLoading(true);
+    setCityError(null);
 
-    const url =
-      `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(
-        activeSpot.lat
-      )}&longitude=${encodeURIComponent(
-        activeSpot.lon
-      )}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m` +
-      `&daily=weather_code,temperature_2m_min,temperature_2m_max,precipitation_probability_max,wind_speed_10m_max` +
-      `&timezone=Europe%2FParis&forecast_days=7`;
-
-    fetch(url)
-      .then((res) => (res.ok ? res.json() : null))
-      .then(
-        (
-          data: {
-            current?: {
-              temperature_2m?: number;
-              apparent_temperature?: number;
-              relative_humidity_2m?: number;
-              weather_code?: number;
-              wind_speed_10m?: number;
-            };
-            daily?: {
-              time?: string[];
-              weather_code?: number[];
-              temperature_2m_min?: number[];
-              temperature_2m_max?: number[];
-              precipitation_probability_max?: number[];
-              wind_speed_10m_max?: number[];
-            };
-          } | null
-        ) => {
-          if (cancelled || !data) return;
-
-          const current: CurrentWeatherItem | null = data.current
-            ? {
-                temperature: Math.round(Number(data.current.temperature_2m ?? 0)),
-                apparentTemp: Math.round(
-                  Number(
-                    data.current.apparent_temperature ??
-                      data.current.temperature_2m ??
-                      0
-                  )
-                ),
-                weatherCode: Number(data.current.weather_code ?? 2),
-                windSpeedKmh: Math.round(Number(data.current.wind_speed_10m ?? 0)),
-                humidity: Math.round(
-                  Number(data.current.relative_humidity_2m ?? 0)
-                ),
-              }
-            : null;
-
-          const times = data.daily?.time || [];
-          const codes = data.daily?.weather_code || [];
-          const mins = data.daily?.temperature_2m_min || [];
-          const maxs = data.daily?.temperature_2m_max || [];
-          const probs = data.daily?.precipitation_probability_max || [];
-          const winds = data.daily?.wind_speed_10m_max || [];
-
-          const daily: DailyWeatherItem[] = times.map((date, idx) => ({
-            date,
-            weatherCode: Number(codes[idx] ?? 2),
-            tempMin: Math.round(Number(mins[idx] ?? 0)),
-            tempMax: Math.round(Number(maxs[idx] ?? 0)),
-            precipProbMax: Math.round(Number(probs[idx] ?? 0)),
-            windMaxKmh: Math.round(Number(winds[idx] ?? 0)),
-          }));
-
-          setForecasts((prev) => ({
-            ...prev,
-            [activeSpot.id]: { city: activeSpot, current, daily },
-          }));
+    const timer = setTimeout(async () => {
+      try {
+        const results = await searchCommunesFr(q);
+        if (!cancelled) {
+          setSuggestions(results);
+          setSearchOpen(true);
         }
-      )
-      .catch(() => {
-        // Repli silencieux
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingForecast(false);
-      });
+      } catch {
+        if (!cancelled) {
+          setSuggestions([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setSearchLoading(false);
+        }
+      }
+    }, 280);
 
     return () => {
       cancelled = true;
+      clearTimeout(timer);
     };
-  }, [activeSpot, forecasts]);
+  }, [cityQuery]);
 
-  const activeForecast = activeSpot ? forecasts[activeSpot.id] : undefined;
-  const currentInfo = activeForecast?.current
-    ? describeWmoCode(activeForecast.current.weatherCode)
-    : null;
+  async function handleSelectSuggestion(item: CommuneSuggestion) {
+    setSearchOpen(false);
+    setCityError(null);
+    setCityLoading(true);
+    setCityQuery(item.name);
+
+    const deptLabel = item.admin2 ? ` (${item.admin2})` : "";
+    const zoneLabel = `${formatSuggestionMeta(
+      item
+    )} • ${item.latitude.toFixed(2)}°, ${item.longitude.toFixed(2)}°`;
+
+    try {
+      const built = await fetchWeatherAtCoords(
+        SEARCH_ID,
+        `${item.name}${deptLabel}`,
+        zoneLabel,
+        item.latitude,
+        item.longitude
+      );
+      setSearchedSecteur(built);
+      setSelectedId(SEARCH_ID);
+    } catch (err) {
+      setCityError(
+        err instanceof Error
+          ? err.message
+          : "Impossible de charger la météo de cette commune."
+      );
+    } finally {
+      setCityLoading(false);
+    }
+  }
+
+  async function handleSearchSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const q = cityQuery.trim();
+    if (q.length < 2) return;
+
+    if (suggestions.length > 0) {
+      await handleSelectSuggestion(suggestions[0]);
+      return;
+    }
+
+    setCityLoading(true);
+    setCityError(null);
+    try {
+      const results = await searchCommunesFr(q);
+      if (results.length > 0) {
+        await handleSelectSuggestion(results[0]);
+      } else {
+        setCityError(`Aucune commune trouvée pour « ${q} ».`);
+      }
+    } catch {
+      setCityError("Erreur lors de la recherche de commune.");
+    } finally {
+      setCityLoading(false);
+    }
+  }
+
+  function handleClearSearch() {
+    setCityQuery("");
+    setSuggestions([]);
+    setSearchOpen(false);
+    setCityError(null);
+    if (selectedId === SEARCH_ID) {
+      setSelectedId(spots[0]?.id ?? "");
+    }
+  }
+
+  function handleLocateMe() {
+    setGeoError(null);
+
+    if (typeof window === "undefined" || !("geolocation" in navigator)) {
+      setGeoError(
+        "La géolocalisation n'est pas prise en charge par ce navigateur."
+      );
+      return;
+    }
+
+    setGeoLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const built = await fetchGeolocSecteur(
+            pos.coords.latitude,
+            pos.coords.longitude
+          );
+          setGeoSecteur(built);
+          setSelectedId(GEO_ID);
+        } catch (err) {
+          setGeoError(
+            err instanceof Error
+              ? err.message
+              : "Erreur lors de la récupération de la météo locale."
+          );
+        } finally {
+          setGeoLoading(false);
+        }
+      },
+      (err) => {
+        setGeoLoading(false);
+        if (err.code === err.PERMISSION_DENIED) {
+          setGeoError(
+            "Accès à la position refusé. Autorisez la géolocalisation dans votre navigateur pour utiliser ce mode."
+          );
+        } else {
+          setGeoError("Impossible de déterminer votre position actuelle.");
+        }
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+    );
+  }
+
+  const secteur: SecteurMeteo | null =
+    selectedId === SEARCH_ID && searchedSecteur
+      ? searchedSecteur
+      : selectedId === GEO_ID && geoSecteur
+        ? geoSecteur
+        : secteurs.find((s) => s.id === selectedId) ?? secteurs[0] ?? null;
+
+  const maxRafaleZone = useMemo(() => {
+    const candidates = [
+      ...secteurs.map((s) => ({
+        val: s.actuel.rafalesKmh,
+        nom: s.nom,
+      })),
+      ...(secteur
+        ? [{ val: secteur.actuel.rafalesKmh, nom: secteur.nom }]
+        : []),
+    ];
+    if (candidates.length === 0) return { maxRafale: 0, secteurMax: "" };
+    const top = candidates.reduce((best, cur) =>
+      cur.val > best.val ? cur : best
+    );
+    return { maxRafale: top.val, secteurMax: top.nom };
+  }, [secteurs, secteur]);
+
+  const vigilances = useMemo(() => {
+    if (!secteur) return [];
+    return buildDynamicVigilances(
+      secteur,
+      maxRafaleZone.maxRafale,
+      maxRafaleZone.secteurMax
+    );
+  }, [secteur, maxRafaleZone]);
+
+  const nowHHMM = new Date().toTimeString().slice(0, 5);
+  const isCurrentNight = secteur
+    ? isNightAtTime(
+        nowHHMM,
+        secteur.daily[0]?.leverSoleil,
+        secteur.daily[0]?.coucherSoleil
+      )
+    : false;
+
+  const upcomingHourly = secteur ? getUpcomingHourly(secteur.hourly, 16) : [];
 
   return (
-    <div className="bg-sable min-h-screen">
-      <section className="bg-gradient-to-br from-primary via-meteo to-territoire text-white border-b border-primary/30 shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 py-5 sm:py-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-              Météo locale
-            </h1>
-            <p className="text-body text-white/90 mt-1.5 flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-amber-tint shrink-0" aria-hidden />
-              <span>
-                Prévisions centrées sur{" "}
-                <strong className="text-amber-tint font-extrabold">
-                  {activeSpot?.name || localisation?.commune || "votre commune"}
-                </strong>
-              </span>
-            </p>
-          </div>
-
-          <Link
-            href="/sortir/plan-b-meteo/"
-            className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface/95 hover:bg-surface text-ink text-small font-display font-bold transition shadow-xs self-start sm:self-auto"
-          >
-            <Compass className="w-4 h-4 text-meteo" aria-hidden />
-            <span>Idées sorties selon météo</span>
-          </Link>
+    <div className="bg-sable text-ink font-sans min-h-screen">
+      <main className="max-w-6xl mx-auto px-4 py-7 sm:py-9 space-y-6">
+        <div className="rounded-card bg-surface border border-line p-5 sm:p-6 shadow-card">
+          <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-primary leading-tight">
+            Votre météo locale
+          </h1>
+          <p className="text-body text-ink-soft mt-1.5 max-w-2xl leading-relaxed">
+            Prévisions, créneaux secs, vigilances et conditions au fil de la
+            journée.
+          </p>
         </div>
-        <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-meteo" />
-      </section>
 
-      <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
-        {spots.length > 1 && (
-          <div className="bg-surface rounded-card border border-line p-3.5 shadow-card flex items-center gap-2 flex-wrap">
-            <span className="text-small font-display font-bold text-ink-soft mr-1">
-              Communes :
-            </span>
-            {spots.map((spot) => {
-              const isSelected = activeSpot?.id === spot.id;
-              return (
-                <button
-                  key={spot.id}
-                  type="button"
-                  onClick={() => setSelectedSpotId(spot.id)}
-                  aria-pressed={isSelected}
-                  className={`min-h-10 px-3.5 py-1.5 rounded-full font-display text-small font-bold transition cursor-pointer ${
-                    isSelected
-                      ? "bg-primary text-white shadow-card"
-                      : "bg-sable text-ink border border-line hover:bg-primary-tint"
-                  }`}
-                >
-                  {spot.name}
-                </button>
-              );
-            })}
+        {error && (
+          <div className="rounded-card bg-surface border-2 border-amber p-6 text-body text-ink font-semibold shadow-card">
+            {error}
           </div>
         )}
 
-        {loadingSpots || (loadingForecast && !activeForecast) ? (
-          <div className="bg-surface rounded-card border border-line p-12 text-center text-body text-ink-soft shadow-card">
-            Chargement des prévisions météorologiques...
+        {loadingInitial && !secteur && !error && (
+          <div className="rounded-card bg-surface border border-line p-8 text-body font-semibold text-ink shadow-card">
+            Chargement du bulletin météorologique...
           </div>
-        ) : !activeSpot || !activeForecast ? (
-          <div className="bg-surface rounded-card border border-line p-10 text-center space-y-3 shadow-card">
-            <p className="font-display text-body font-bold text-ink">
-              Aucune donnée météo disponible pour le moment.
-            </p>
-            <p className="text-small text-ink-soft">
-              Sélectionnez ou activez une commune dans le bandeau supérieur pour afficher les prévisions locales.
-            </p>
-          </div>
-        ) : (
+        )}
+
+        {secteur && (
           <>
-            {activeForecast.current && (
-              <div className="bg-surface rounded-card border border-line p-6 shadow-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-6 flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-card bg-meteo-tint flex items-center justify-center shrink-0">
-                    <WeatherIcon
-                      code={activeForecast.current.weatherCode}
-                      className="w-9 h-9 text-meteo"
-                    />
-                  </div>
-                  <div>
-                    <div className="text-small font-display font-bold text-primary">
-                      {activeSpot.name} • Maintenant
-                    </div>
-                    <div className="flex items-baseline gap-3 mt-0.5">
-                      <span className="font-display text-4xl font-extrabold text-ink">
-                        {activeForecast.current.temperature}°C
-                      </span>
-                      <span className="text-body font-display font-bold text-ink-soft">
-                        {currentInfo?.emoji} {currentInfo?.label}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="md:col-span-6 grid grid-cols-3 gap-3 text-small">
-                  <div className="rounded-control bg-sable border border-line p-3">
-                    <div className="flex items-center gap-1.5 text-ink-soft font-medium">
-                      <Thermometer className="w-4 h-4 text-amber" aria-hidden />
-                      <span>Ressenti</span>
-                    </div>
-                    <div className="mt-1 font-display text-lg font-extrabold text-ink">
-                      {activeForecast.current.apparentTemp}°C
-                    </div>
-                  </div>
-
-                  <div className="rounded-control bg-sable border border-line p-3">
-                    <div className="flex items-center gap-1.5 text-ink-soft font-medium">
-                      <Wind className="w-4 h-4 text-primary" aria-hidden />
-                      <span>Vent</span>
-                    </div>
-                    <div className="mt-1 font-display text-lg font-extrabold text-ink">
-                      {activeForecast.current.windSpeedKmh} km/h
-                    </div>
-                  </div>
-
-                  <div className="rounded-control bg-sable border border-line p-3">
-                    <div className="flex items-center gap-1.5 text-ink-soft font-medium">
-                      <Droplets className="w-4 h-4 text-meteo" aria-hidden />
-                      <span>Humidité</span>
-                    </div>
-                    <div className="mt-1 font-display text-lg font-extrabold text-ink">
-                      {activeForecast.current.humidity}%
-                    </div>
-                  </div>
-                </div>
+            <section className="rounded-card bg-surface border border-line p-4 sm:p-5 shadow-card space-y-4">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-small font-display font-bold text-ink flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-primary" aria-hidden />{" "}
+                  Choisir une commune, rechercher un lieu ou utiliser votre
+                  position
+                </span>
+                <span className="text-small font-semibold text-ink-soft">
+                  {secteur.zone}
+                </span>
               </div>
-            )}
 
-            <section className="space-y-3">
-              <h2 className="font-display text-h2 font-extrabold text-primary">
-                Prévisions sur 7 jours
-              </h2>
+              <div className="relative max-w-xl">
+                <form
+                  onSubmit={handleSearchSubmit}
+                  className="flex items-center gap-2"
+                >
+                  <div className="relative flex-1 flex items-center">
+                    <Search
+                      className="w-4 h-4 text-primary absolute left-3.5 pointer-events-none"
+                      aria-hidden
+                    />
+                    <input
+                      type="text"
+                      value={cityQuery}
+                      onFocus={() => {
+                        if (suggestions.length > 0) setSearchOpen(true);
+                      }}
+                      onChange={(e) => setCityQuery(e.target.value)}
+                      placeholder="Rechercher une commune..."
+                      aria-label="Rechercher une commune"
+                      className="w-full min-h-11 pl-10 pr-9 py-2 rounded-control bg-sable border border-line text-small font-semibold text-ink placeholder:text-ink-soft/75 focus:bg-surface focus:border-primary"
+                    />
+                    {cityQuery && (
+                      <button
+                        type="button"
+                        onClick={handleClearSearch}
+                        aria-label="Effacer la recherche de commune"
+                        className="p-1.5 rounded-control text-ink-soft hover:text-ink cursor-pointer absolute right-1.5"
+                      >
+                        <X className="w-4 h-4" aria-hidden />
+                      </button>
+                    )}
+                  </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-                {activeForecast.daily.map((day, idx) => {
-                  const info = describeWmoCode(day.weatherCode);
+                  <button
+                    type="submit"
+                    disabled={cityLoading || cityQuery.trim().length < 2}
+                    className="min-h-11 px-4 py-2 rounded-control bg-sable hover:bg-primary-tint disabled:opacity-50 border border-line text-small font-display font-bold text-ink transition cursor-pointer shrink-0"
+                  >
+                    {cityLoading ? "Chargement..." : "Voir"}
+                  </button>
+                </form>
+
+                {searchOpen && (searchLoading || suggestions.length > 0) && (
+                  <div
+                    role="listbox"
+                    aria-label="Suggestions de communes"
+                    className="mt-1.5 rounded-control bg-surface border border-line shadow-card overflow-hidden z-20"
+                  >
+                    {searchLoading && suggestions.length === 0 ? (
+                      <div className="px-4 py-2.5 text-small text-ink-soft">
+                        Recherche de communes...
+                      </div>
+                    ) : (
+                      suggestions.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => handleSelectSuggestion(item)}
+                          className="w-full px-4 py-2.5 text-left flex items-center justify-between gap-2 text-small hover:bg-sable transition cursor-pointer border-b last:border-b-0 border-line"
+                        >
+                          <span className="font-display font-bold text-ink">
+                            {item.name}
+                          </span>
+                          <span className="text-ink-soft shrink-0">
+                            {formatSuggestionMeta(item)}
+                          </span>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={handleLocateMe}
+                  disabled={geoLoading}
+                  className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                    selectedId === GEO_ID
+                      ? "bg-primary text-white shadow-card"
+                      : "bg-sable hover:bg-primary-tint text-ink border border-line"
+                  }`}
+                >
+                  <LocateFixed className="w-4 h-4" aria-hidden />
+                  {geoLoading
+                    ? "Localisation..."
+                    : geoSecteur
+                      ? `${geoSecteur.nom} • ${geoSecteur.actuel.temp}°`
+                      : "Ma position"}
+                </button>
+
+                {searchedSecteur && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(SEARCH_ID)}
+                    className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                      selectedId === SEARCH_ID
+                        ? "bg-primary text-white shadow-card"
+                        : "bg-sable hover:bg-primary-tint text-ink border border-line"
+                    }`}
+                  >
+                    <Search className="w-4 h-4" aria-hidden />
+                    {searchedSecteur.nom} • {searchedSecteur.actuel.temp}°
+                  </button>
+                )}
+
+                {secteurs.map((s) => {
+                  const active =
+                    s.id === secteur.id &&
+                    selectedId !== GEO_ID &&
+                    selectedId !== SEARCH_ID;
                   return (
-                    <div
-                      key={day.date}
-                      className="bg-surface rounded-card border border-line p-4 shadow-card flex flex-col items-center text-center gap-2"
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setSelectedId(s.id)}
+                      className={`min-h-11 px-4 py-2 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                        active
+                          ? "bg-primary text-white shadow-card"
+                          : "bg-sable hover:bg-primary-tint text-ink border border-line"
+                      }`}
                     >
-                      <span className="text-small font-display font-bold text-ink">
-                        {formatDayLabel(day.date, idx)}
-                      </span>
-                      <WeatherIcon
-                        code={day.weatherCode}
-                        className="w-7 h-7 text-meteo"
-                      />
-                      <span className="text-xs text-ink-soft line-clamp-1">
-                        {info.label}
-                      </span>
-                      <div className="font-display text-small font-extrabold text-ink">
-                        {day.tempMin}° / {day.tempMax}°C
-                      </div>
-                      <div className="text-xs text-meteo font-display font-bold">
-                        Pluie {day.precipProbMax}% • {day.windMaxKmh} km/h
-                      </div>
-                    </div>
+                      {s.nom} • {s.actuel.temp}°
+                    </button>
                   );
                 })}
+              </div>
+
+              {cityError && (
+                <p className="text-small font-semibold text-ink bg-sable border border-amber rounded-control px-3.5 py-2.5">
+                  {cityError}
+                </p>
+              )}
+
+              {geoError && (
+                <p className="text-small font-semibold text-ink bg-sable border border-amber rounded-control px-3.5 py-2.5">
+                  {geoError}
+                </p>
+              )}
+            </section>
+
+            <article className="rounded-card bg-surface border border-line p-6 sm:p-7 shadow-card">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <span className="text-small font-display font-extrabold uppercase tracking-wider text-primary">
+                    En ce moment • {secteur.nom}
+                  </span>
+                  <div className="mt-2 flex flex-wrap items-baseline gap-4">
+                    <span className="font-display text-[56px] leading-none font-extrabold text-ink">
+                      {secteur.actuel.temp}°C
+                    </span>
+                    <span className="text-body font-semibold text-ink-soft">
+                      Ressenti {secteur.actuel.ressenti}°C
+                    </span>
+                  </div>
+                  <p className="text-h2 font-display font-bold text-ink mt-2">
+                    {secteur.actuel.weather.label}
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded-control bg-sable border border-line self-start sm:self-center">
+                  <WeatherIcon
+                    icon={secteur.actuel.weather.icon}
+                    label={secteur.actuel.weather.label}
+                    isNight={isCurrentNight}
+                    className="w-8 h-8"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-small text-ink-soft font-semibold">
+                <span className="inline-flex items-center gap-1.5 text-ink">
+                  <Sunrise className="w-4 h-4 text-amber" aria-hidden />
+                  Lever {secteur.daily[0]?.leverSoleil}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-ink">
+                  <Sunset className="w-4 h-4 text-primary" aria-hidden />
+                  Coucher {secteur.daily[0]?.coucherSoleil}
+                </span>
+                <span className="text-primary font-display font-bold">
+                  UV max {secteur.daily[0]?.uvMax}
+                </span>
+              </div>
+            </article>
+
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <article className="rounded-card bg-surface border border-line p-6 shadow-card flex flex-col justify-between">
+                <div>
+                  <h2 className="font-display text-h2 font-bold text-ink flex items-center gap-2">
+                    <Wind className="w-5 h-5 text-primary shrink-0" aria-hidden />
+                    <span>Vent &amp; rafales</span>
+                  </h2>
+                  <div className="mt-3 flex items-baseline gap-2.5">
+                    <span className="font-display text-3xl font-extrabold text-ink">
+                      {secteur.actuel.rafalesKmh} km/h
+                    </span>
+                    <span className="text-small font-semibold text-ink-soft">
+                      en rafales
+                    </span>
+                  </div>
+                  <p className="text-body text-ink-soft mt-1.5">
+                    Vent moyen{" "}
+                    <strong className="text-ink">
+                      {secteur.actuel.ventKmh} km/h
+                    </strong>{" "}
+                    • Secteur{" "}
+                    <strong className="text-ink">
+                      {secteur.actuel.direction}
+                    </strong>
+                  </p>
+                </div>
+
+                {maxRafaleZone.maxRafale > 0 && (
+                  <div className="mt-5 pt-4 border-t border-line text-small text-ink-soft">
+                    Pointe observée :{" "}
+                    <strong className="text-ink">
+                      {maxRafaleZone.maxRafale} km/h
+                    </strong>{" "}
+                    ({maxRafaleZone.secteurMax})
+                  </div>
+                )}
+              </article>
+
+              <article className="rounded-card bg-territoire border border-line p-6 shadow-card flex flex-col justify-between text-white">
+                <div>
+                  <h2 className="font-display text-h2 font-bold text-white flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-white shrink-0" aria-hidden />
+                    <span>Créneaux secs (7h – 22h)</span>
+                  </h2>
+                  {secteur.creneauxSecs.length > 0 ? (
+                    <div className="mt-3.5 flex flex-wrap gap-2">
+                      {secteur.creneauxSecs.map((slot) => (
+                        <span
+                          key={slot}
+                          className="px-3 py-1.5 rounded-full bg-primary/80 border border-white/20 text-white text-small font-display font-bold"
+                        >
+                          {slot}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="mt-3 text-body font-semibold text-white/90">
+                      Temps humide dominant aujourd&apos;hui sur ce secteur.
+                    </p>
+                  )}
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-white/20">
+                  <Link
+                    href="/sortir/plan-b-meteo/"
+                    className="min-h-11 inline-flex items-center gap-1.5 text-small font-display font-bold text-white hover:underline"
+                  >
+                    Idées de sorties adaptées{" "}
+                    <ArrowUpRight className="w-4 h-4" aria-hidden />
+                  </Link>
+                </div>
+              </article>
+            </section>
+
+            <section className="rounded-card bg-surface border-2 border-amber p-6 shadow-card space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <h2 className="font-display text-h2 font-bold text-ink flex items-center gap-2">
+                  <ShieldAlert
+                    className="w-5 h-5 text-amber shrink-0"
+                    aria-hidden
+                  />
+                  <span>
+                    Vigilance, gel, qualité de l&apos;air &amp; points
+                    d&apos;attention
+                  </span>
+                </h2>
+
+                <div className="inline-flex items-center gap-2 text-small text-ink-soft">
+                  <Compass
+                    className="w-4 h-4 text-primary shrink-0"
+                    aria-hidden
+                  />
+                  <span>
+                    Air <strong className="text-ink">{secteur.air.niveau}</strong>{" "}
+                    (IQA{" "}
+                    <strong className="text-primary">{secteur.air.aqi}</strong> •
+                    PM2.5 {secteur.air.pm25} µg/m³ • PM10 {secteur.air.pm10}{" "}
+                    µg/m³)
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {vigilances.map((v, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-control bg-sable border border-line p-4"
+                  >
+                    <p className="text-body font-display font-bold text-ink">
+                      {v.titre}
+                    </p>
+                    <p className="text-small text-ink-soft mt-1 leading-relaxed">
+                      {v.conseil}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="rounded-card bg-surface border border-line p-6 shadow-card">
+              <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
+                <h2 className="font-display text-h2 font-bold text-ink flex items-center gap-2">
+                  <Sun className="w-5 h-5 text-amber shrink-0" aria-hidden />
+                  <span>Évolution heure par heure — {secteur.nom}</span>
+                </h2>
+                <span className="text-small font-semibold text-ink-soft">
+                  Prochaines 24h
+                </span>
+              </div>
+
+              <div className="flex gap-3 overflow-x-auto pb-2">
+                {upcomingHourly.map((h, idx) => (
+                  <div
+                    key={`${h.heure}-${idx}`}
+                    className="min-w-[112px] shrink-0 rounded-control bg-sable p-3.5 text-center border border-line flex flex-col items-center"
+                  >
+                    <span className="text-small font-display font-bold text-ink">
+                      {h.heure}
+                    </span>
+                    <div className="my-2 p-2 rounded-control bg-surface border border-line">
+                      <WeatherIcon
+                        icon={h.weather.icon}
+                        label={h.weather.label}
+                        isNight={isNightAtTime(
+                          h.heure,
+                          secteur.daily[0]?.leverSoleil,
+                          secteur.daily[0]?.coucherSoleil
+                        )}
+                        className="w-5 h-5"
+                      />
+                    </div>
+                    <span className="font-display text-h2 font-extrabold text-ink leading-tight">
+                      {h.temp}°
+                    </span>
+                    <span className="text-small text-ink-soft truncate w-full mt-0.5">
+                      {h.weather.label}
+                    </span>
+                    <span className="text-small font-display font-bold text-meteo inline-flex items-center gap-1 mt-1">
+                      <Droplets className="w-3.5 h-3.5" aria-hidden />{" "}
+                      {h.pluieProb}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="rounded-card bg-surface border border-line p-6 shadow-card">
+              <h2 className="font-display text-h2 font-bold text-ink mb-4 flex items-center gap-2">
+                <CloudRain
+                  className="w-5 h-5 text-meteo shrink-0"
+                  aria-hidden
+                />
+                <span>Tendance sur 7 jours — {secteur.nom}</span>
+              </h2>
+
+              <div className="divide-y divide-line">
+                {secteur.daily.map((d, idx) => (
+                  <div
+                    key={d.date}
+                    className="py-3.5 flex flex-wrap items-center justify-between gap-3 text-body"
+                  >
+                    <div className="w-32 font-display font-bold text-ink capitalize">
+                      {formatDayFr(d.date, idx)}
+                    </div>
+                    <div className="flex-1 min-w-[150px] text-ink font-semibold flex items-center gap-2.5">
+                      <span className="p-1.5 rounded-control bg-sable border border-line shrink-0">
+                        <WeatherIcon
+                          icon={d.weather.icon}
+                          label={d.weather.label}
+                          className="w-4 h-4"
+                        />
+                      </span>
+                      <span>{d.weather.label}</span>
+                    </div>
+                    <div className="flex items-center gap-4 text-small font-semibold text-ink-soft">
+                      <span className="inline-flex items-center gap-1 text-meteo">
+                        <Droplets className="w-4 h-4" aria-hidden />{" "}
+                        {d.pluieProb}% ({d.pluieMm} mm)
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-ink">
+                        <Wind
+                          className="w-4 h-4 text-primary"
+                          aria-hidden
+                        />{" "}
+                        {d.rafalesMax} km/h
+                      </span>
+                    </div>
+                    <div className="w-24 text-right font-display font-extrabold">
+                      <span className="text-ink-soft mr-2">{d.tempMin}°</span>
+                      <span className="text-ink">{d.tempMax}°</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </section>
           </>
         )}
-      </div>
+      </main>
     </div>
   );
 }
