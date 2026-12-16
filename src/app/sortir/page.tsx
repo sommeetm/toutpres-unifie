@@ -73,6 +73,8 @@ interface TariffBadgeData {
 const LONG_EVENT_THRESHOLD_DAYS = 30;
 const INITIAL_VISIBLE_COUNT = 24;
 const LOAD_MORE_STEP = 24;
+const NEARBY_SPOTLIGHT_RADIUS_KM = 25;
+const NEARBY_SPOTLIGHT_MAX_ITEMS = 6;
 
 const DEPT_ORDER = ["80", "60", "02"] as const;
 const DEPT_NAMES: Record<string, string> = {
@@ -805,7 +807,6 @@ export default function SortirAgendaPage() {
           if (Math.abs(distA - distB) > 0.25) return distA - distB;
           return compareByDateFallback(a, b);
         }
-        // Repli sur la date quand les coordonnées manquent
         if (hasA !== hasB) return hasA ? -1 : 1;
         return compareByDateFallback(a, b);
       }
@@ -825,6 +826,32 @@ export default function SortirAgendaPage() {
     hasAnchorCoords,
     distanceByEventId,
   ]);
+
+  const showNearbySpotlight =
+    hasAnchorCoords &&
+    selectedDept === "all" &&
+    !selectedCommune &&
+    !searchQuery.trim() &&
+    radiusFilter === "all" &&
+    selectedCategory === "all" &&
+    dateFilter === "all";
+
+  const nearbySpotlightEvents = useMemo(() => {
+    if (!showNearbySpotlight) return [];
+
+    return events
+      .filter((ev) => {
+        const dist = distanceByEventId.get(ev.id);
+        return typeof dist === "number" && dist <= NEARBY_SPOTLIGHT_RADIUS_KM;
+      })
+      .sort((a, b) => {
+        const distA = distanceByEventId.get(a.id) ?? Number.POSITIVE_INFINITY;
+        const distB = distanceByEventId.get(b.id) ?? Number.POSITIVE_INFINITY;
+        if (Math.abs(distA - distB) > 0.25) return distA - distB;
+        return compareByDateFallback(a, b);
+      })
+      .slice(0, NEARBY_SPOTLIGHT_MAX_ITEMS);
+  }, [showNearbySpotlight, events, distanceByEventId]);
 
   const visibleEvents = useMemo(
     () => filteredEvents.slice(0, visibleCount),
@@ -894,7 +921,7 @@ export default function SortirAgendaPage() {
       parts.push(
         radiusFilter !== "all"
           ? `≤ ${radiusFilter} km autour de ${localisation.commune}`
-          : `près de ${localisation.commune}`
+          : `triés depuis ${localisation.commune}`
       );
     }
     if (dateFilter !== "all") parts.push(dateFilterLabels[dateFilter]);
@@ -1145,6 +1172,49 @@ export default function SortirAgendaPage() {
                   key={ev.id}
                   event={ev}
                   featured
+                  distanceKm={distanceByEventId.get(ev.id)}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {!loading && !errorMsg && nearbySpotlightEvents.length > 0 && (
+          <section aria-labelledby="nearby-spotlight-heading">
+            <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
+              <div className="flex items-center gap-2 flex-wrap">
+                <Navigation className="w-5 h-5 text-primary" aria-hidden />
+                <h2
+                  id="nearby-spotlight-heading"
+                  className="font-display text-h2 font-extrabold text-ink"
+                >
+                  Près de {localisation.commune}
+                </h2>
+                <span className="text-small font-semibold text-primary bg-primary-tint px-3 py-0.5 rounded-full">
+                  ≤ {NEARBY_SPOTLIGHT_RADIUS_KM} km (02 / 60 / 80)
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setRadiusFilter("30");
+                  eventsSectionRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  });
+                }}
+                className="text-small font-display font-bold text-primary hover:text-ink transition cursor-pointer"
+              >
+                Filtrer ≤ 30 km →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {nearbySpotlightEvents.map((ev) => (
+                <EventCard
+                  key={`nearby-${ev.id}`}
+                  event={ev}
                   distanceKm={distanceByEventId.get(ev.id)}
                 />
               ))}
