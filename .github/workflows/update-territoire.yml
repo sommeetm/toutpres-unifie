@@ -1,0 +1,69 @@
+name: Mise à jour données Territoire
+
+on:
+  workflow_dispatch:
+    inputs:
+      departements:
+        description: "Codes départements séparés par un espace (ex: 80, 62 59) ou 'all'"
+        required: true
+        default: "all"
+        type: string
+  schedule:
+    # Tous les lundis à 03h00 UTC
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  update-territoire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Exécuter la collecte territoire
+        env:
+          DEPARTMENTS_INPUT: ${{ inputs.departements || 'all' }}
+        run: npm run territoire:update -- ${DEPARTMENTS_INPUT}
+
+      - name: Valider les fichiers JSON générés
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const root = path.join(process.cwd(), "public", "data");
+            if (!fs.existsSync(root)) process.exit(0);
+            const dirs = fs.readdirSync(root).filter((d) => d.startsWith("dept-"));
+            for (const d of dirs) {
+              const idx = path.join(root, d, "index.json");
+              if (fs.existsSync(idx)) {
+                const parsed = JSON.parse(fs.readFileSync(idx, "utf8"));
+                if (!Array.isArray(parsed.communes)) {
+                  throw new Error(`Index invalide dans ${idx}`);
+                }
+              }
+            }
+            console.log(`Validation JSON OK (${dirs.length} département(s) vérifié(s)).`);
+          '
+
+      - name: Publier les mises à jour sur le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/
+          if git diff --staged --quiet; then
+            echo "Aucun changement détecté dans public/data/."
+          else
+            git commit -m "chore(territoire): mise à jour données départements (${DEPARTMENTS_INPUT:-all})"
+            git push
+          fi
