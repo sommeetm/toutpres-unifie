@@ -54,6 +54,7 @@ interface HourlyItem {
 interface SecteurMeteo {
   id: string;
   nom: string;
+  dept?: string;
   zone: string;
   littoral: boolean;
   actuel: {
@@ -80,6 +81,7 @@ interface SecteurMeteo {
 interface SpotTarget {
   id: string;
   nom: string;
+  dept: string;
   zone: string;
   lat: number;
   lon: number;
@@ -99,6 +101,32 @@ const GEO_ID = "ma-position";
 const SEARCH_ID = "commune-recherche";
 const PORTAL_ID = "commune-portail";
 
+const COMMUNES_REPERES_PICARDIE: SpotTarget[] = [
+  // Somme (80)
+  { id: "amiens-80", nom: "Amiens", dept: "80", zone: "Somme (80) • Centre & Vallée de Somme", lat: 49.8941, lon: 2.2958 },
+  { id: "abbeville-80", nom: "Abbeville", dept: "80", zone: "Somme (80) • Picardie Maritime", lat: 50.1058, lon: 1.8358 },
+  { id: "saint-valery-80", nom: "Saint-Valery-sur-Somme", dept: "80", zone: "Somme (80) • Baie de Somme", lat: 50.1883, lon: 1.6297 },
+  { id: "peronne-80", nom: "Péronne", dept: "80", zone: "Somme (80) • Haute Somme", lat: 49.9297, lon: 2.9364 },
+  { id: "albert-80", nom: "Albert", dept: "80", zone: "Somme (80) • Pays du Coquelicot", lat: 50.0022, lon: 2.6525 },
+  { id: "montdidier-80", nom: "Montdidier", dept: "80", zone: "Somme (80) • Santerre", lat: 49.6481, lon: 2.5697 },
+
+  // Oise (60)
+  { id: "beauvais-60", nom: "Beauvais", dept: "60", zone: "Oise (60) • Beauvaisis", lat: 49.4295, lon: 2.0807 },
+  { id: "compiegne-60", nom: "Compiègne", dept: "60", zone: "Oise (60) • Compiégnois", lat: 49.4178, lon: 2.8261 },
+  { id: "creil-60", nom: "Creil", dept: "60", zone: "Oise (60) • Bassin Creillois", lat: 49.2583, lon: 2.4833 },
+  { id: "senlis-60", nom: "Senlis", dept: "60", zone: "Oise (60) • Sud Oise", lat: 49.2072, lon: 2.5861 },
+  { id: "noyon-60", nom: "Noyon", dept: "60", zone: "Oise (60) • Noyonnais", lat: 49.5811, lon: 2.9992 },
+  { id: "chantilly-60", nom: "Chantilly", dept: "60", zone: "Oise (60) • Sud Oise", lat: 49.1947, lon: 2.4711 },
+
+  // Aisne (02)
+  { id: "saint-quentin-02", nom: "Saint-Quentin", dept: "02", zone: "Aisne (02) • Vermandois", lat: 49.8489, lon: 3.2876 },
+  { id: "laon-02", nom: "Laon", dept: "02", zone: "Aisne (02) • Laonnois", lat: 49.5641, lon: 3.6248 },
+  { id: "soissons-02", nom: "Soissons", dept: "02", zone: "Aisne (02) • Soissonnais", lat: 49.3817, lon: 3.3236 },
+  { id: "chateau-thierry-02", nom: "Château-Thierry", dept: "02", zone: "Aisne (02) • Sud de l'Aisne", lat: 49.0461, lon: 3.4033 },
+  { id: "chauny-02", nom: "Chauny", dept: "02", zone: "Aisne (02) • Chaunois", lat: 49.6156, lon: 3.2194 },
+  { id: "hirson-02", nom: "Hirson", dept: "02", zone: "Aisne (02) • Thiérache", lat: 49.9214, lon: 4.0842 },
+];
+
 function shuffleArray<T>(items: T[]): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -108,78 +136,76 @@ function shuffleArray<T>(items: T[]): T[] {
   return copy;
 }
 
-function selectFourCornersRandomly(
-  candidates: SpotTarget[],
+function extractDeptCode(raw?: string | null): string {
+  if (!raw) return "";
+  const str = String(raw).trim();
+  const cpMatch = str.match(/\b(02|60|80)\d{3}\b/);
+  if (cpMatch) return cpMatch[1];
+  const codeMatch = str.match(/\b(02|60|80)\b/);
+  if (codeMatch) return codeMatch[1];
+  const lower = normalizeKey(str);
+  if (lower.includes("somme")) return "80";
+  if (lower.includes("oise")) return "60";
+  if (lower.includes("aisne")) return "02";
+  return "";
+}
+
+function formatCommuneWithDept(nom: string, dept?: string): string {
+  if (!dept) return nom;
+  if (nom.includes(`(${dept})`)) return nom;
+  return `${nom} (${dept})`;
+}
+
+function selectBalancedFamousSpots(
+  excludedKeys: Set<string>,
   count = 6
 ): SpotTarget[] {
-  if (candidates.length <= count) {
-    return shuffleArray(candidates);
+  const byDept: Record<string, SpotTarget[]> = {
+    "80": [],
+    "60": [],
+    "02": [],
+  };
+
+  for (const spot of COMMUNES_REPERES_PICARDIE) {
+    const key = normalizeKey(spot.nom);
+    if (excludedKeys.has(key)) continue;
+    if (byDept[spot.dept]) {
+      byDept[spot.dept].push(spot);
+    }
   }
 
-  let minLat = Infinity;
-  let maxLat = -Infinity;
-  let minLon = Infinity;
-  let maxLon = -Infinity;
-
-  for (const c of candidates) {
-    if (c.lat < minLat) minLat = c.lat;
-    if (c.lat > maxLat) maxLat = c.lat;
-    if (c.lon < minLon) minLon = c.lon;
-    if (c.lon > maxLon) maxLon = c.lon;
-  }
-
-  const midLat = (minLat + maxLat) / 2;
-  const midLon = (minLon + maxLon) / 2;
-
-  const quadrants: [SpotTarget[], SpotTarget[], SpotTarget[], SpotTarget[]] = [
-    [],
-    [],
-    [],
-    [],
-  ];
-
-  for (const c of candidates) {
-    const isNorth = c.lat >= midLat;
-    const isWest = c.lon <= midLon;
-    if (isNorth && isWest) quadrants[0].push(c);
-    else if (isNorth && !isWest) quadrants[1].push(c);
-    else if (!isNorth && isWest) quadrants[2].push(c);
-    else quadrants[3].push(c);
-  }
-
-  const shuffledQuadrants = quadrants.map((q) => shuffleArray(q));
+  // On garde les chefs-lieux en tête tout en variant les villes secondaires connues
   const picked: SpotTarget[] = [];
   const usedIds = new Set<string>();
+  const deptOrder = ["80", "60", "02"];
 
-  for (const q of shuffledQuadrants) {
+  // 1er passage : ville majeure de chaque département
+  for (const dept of deptOrder) {
     if (picked.length >= count) break;
-    const next = q.pop();
-    if (next && !usedIds.has(next.id)) {
-      usedIds.add(next.id);
-      picked.push(next);
-    }
-  }
-
-  for (const q of shuffleArray(shuffledQuadrants)) {
-    if (picked.length >= count) break;
-    const next = q.pop();
-    if (next && !usedIds.has(next.id)) {
-      usedIds.add(next.id);
-      picked.push(next);
-    }
-  }
-
-  if (picked.length < count) {
-    for (const c of shuffleArray(candidates)) {
-      if (picked.length >= count) break;
-      if (!usedIds.has(c.id)) {
-        usedIds.add(c.id);
-        picked.push(c);
+    const pool = byDept[dept];
+    if (pool && pool.length > 0) {
+      const topPool = pool.slice(0, 2);
+      const chosen = topPool[Math.floor(Math.random() * topPool.length)];
+      if (chosen && !usedIds.has(chosen.id)) {
+        usedIds.add(chosen.id);
+        picked.push(chosen);
       }
     }
   }
 
-  return shuffleArray(picked);
+  // 2e passage : seconde ville connue par département
+  for (const dept of deptOrder) {
+    if (picked.length >= count) break;
+    const remaining = shuffleArray(
+      (byDept[dept] || []).filter((s) => !usedIds.has(s.id))
+    );
+    if (remaining.length > 0) {
+      usedIds.add(remaining[0].id);
+      picked.push(remaining[0]);
+    }
+  }
+
+  return picked;
 }
 
 function formatDayFr(isoDate: string, idx: number): string {
@@ -362,29 +388,36 @@ function buildDynamicVigilances(
   return items;
 }
 
-async function resolveCityName(lat: number, lon: number): Promise<string> {
+async function resolveCityInfo(
+  lat: number,
+  lon: number
+): Promise<{ name: string; dept: string }> {
   try {
     const res = await fetch(
       `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10`,
       { headers: { Accept: "application/json" } }
     );
-    if (!res.ok) return "Ma position";
+    if (!res.ok) return { name: "Ma position", dept: "" };
     const json = await res.json();
-    return (
+    const name =
       json?.address?.city ||
       json?.address?.town ||
       json?.address?.village ||
       json?.address?.municipality ||
-      "Ma position"
+      "Ma position";
+    const dept = extractDeptCode(
+      json?.address?.postcode || json?.address?.county || ""
     );
+    return { name, dept };
   } catch {
-    return "Ma position";
+    return { name: "Ma position", dept: "" };
   }
 }
 
 async function fetchWeatherAtCoords(
   id: string,
   nom: string,
+  dept: string,
   zone: string,
   lat: number,
   lon: number
@@ -467,6 +500,7 @@ async function fetchWeatherAtCoords(
   return {
     id,
     nom,
+    dept,
     zone,
     littoral: false,
     actuel: {
@@ -496,10 +530,11 @@ async function fetchWeatherAtCoords(
 }
 
 async function fetchGeolocSecteur(lat: number, lon: number): Promise<SecteurMeteo> {
-  const cityName = await resolveCityName(lat, lon);
+  const { name, dept } = await resolveCityInfo(lat, lon);
   return fetchWeatherAtCoords(
     GEO_ID,
-    cityName,
+    name,
+    dept,
     `Géolocalisation (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`,
     lat,
     lon
@@ -517,7 +552,15 @@ async function searchCommunesFr(query: string): Promise<CommuneSuggestion[]> {
   );
   if (!res.ok) return [];
   const json = await res.json();
-  return Array.isArray(json?.results) ? json.results : [];
+  const list: CommuneSuggestion[] = Array.isArray(json?.results) ? json.results : [];
+
+  return [...list].sort((a, b) => {
+    const aDept = extractDeptCode(a.postcode || a.admin2);
+    const bDept = extractDeptCode(b.postcode || b.admin2);
+    const aPic = aDept ? 0 : 1;
+    const bPic = bDept ? 0 : 1;
+    return aPic - bPic;
+  });
 }
 
 function formatSuggestionMeta(item: CommuneSuggestion): string {
@@ -569,11 +612,51 @@ export default function MeteoPage() {
         const clean = localisation.commune.trim();
         const key = normalizeKey(clean);
         portalSpotId = `${PORTAL_ID}-${slugifySector(clean) || "local"}`;
+
+        let portalDept = extractDeptCode(
+          (localisation as { codePostal?: string; departement?: string })
+            .codePostal ||
+            (localisation as { codePostal?: string; departement?: string })
+              .departement
+        );
+
+        const knownMatch = COMMUNES_REPERES_PICARDIE.find(
+          (c) => normalizeKey(c.nom) === key
+        );
+        if (!portalDept && knownMatch) {
+          portalDept = knownMatch.dept;
+        }
+
+        if (!portalDept && supabase) {
+          try {
+            const { data: comRow } = await supabase
+              .from("communes")
+              .select("code_postal, departement, code_insee")
+              .ilike("name", clean)
+              .limit(1)
+              .maybeSingle();
+
+            if (comRow) {
+              portalDept = extractDeptCode(
+                (comRow as { code_postal?: string; departement?: string; code_insee?: string })
+                  .code_postal ||
+                  (comRow as { code_postal?: string; departement?: string; code_insee?: string })
+                    .code_insee ||
+                  (comRow as { code_postal?: string; departement?: string; code_insee?: string })
+                    .departement
+              );
+            }
+          } catch {
+            // Repli silencieux
+          }
+        }
+
         if (key) {
           excludedKeys.add(key);
           portalSpot = {
             id: portalSpotId,
             nom: clean,
+            dept: portalDept,
             zone: `Commune active • ${localisation.lat.toFixed(
               2
             )}°, ${localisation.lon.toFixed(2)}°`,
@@ -583,60 +666,13 @@ export default function MeteoPage() {
         }
       }
 
-      const pool: SpotTarget[] = [];
-
-      if (supabase) {
-        try {
-          const { data: rows, error: dbErr } = await supabase
-            .from("communes")
-            .select("name, latitude, longitude, territoire")
-            .not("latitude", "is", null)
-            .not("longitude", "is", null)
-            .limit(400);
-
-          if (!dbErr && Array.isArray(rows)) {
-            const seenKeys = new Set<string>(excludedKeys);
-            for (const row of rows as Array<{
-              name?: string;
-              latitude?: number;
-              longitude?: number;
-              territoire?: string | null;
-            }>) {
-              if (
-                row.name &&
-                typeof row.latitude === "number" &&
-                typeof row.longitude === "number"
-              ) {
-                const clean = row.name.trim();
-                const key = normalizeKey(clean);
-                if (!key || seenKeys.has(key)) continue;
-                seenKeys.add(key);
-
-                pool.push({
-                  id: slugifySector(clean) || key,
-                  nom: clean,
-                  zone: row.territoire
-                    ? `${row.territoire} • ${row.latitude.toFixed(
-                        2
-                      )}°, ${row.longitude.toFixed(2)}°`
-                    : `${row.latitude.toFixed(2)}°, ${row.longitude.toFixed(
-                        2
-                      )}°`,
-                  lat: row.latitude,
-                  lon: row.longitude,
-                });
-              }
-            }
-          }
-        } catch {
-          // Repli silencieux si la table n'est pas accessible
-        }
-      }
-
-      const cornerPicks = selectFourCornersRandomly(pool, portalSpot ? 6 : 7);
+      const famousPicks = selectBalancedFamousSpots(
+        excludedKeys,
+        portalSpot ? 6 : 6
+      );
       const list: SpotTarget[] = [
         ...(portalSpot ? [portalSpot] : []),
-        ...cornerPicks,
+        ...famousPicks,
       ];
 
       if (cancelled) return;
@@ -661,7 +697,7 @@ export default function MeteoPage() {
       try {
         const fetched = await Promise.all(
           list.map((sp) =>
-            fetchWeatherAtCoords(sp.id, sp.nom, sp.zone, sp.lat, sp.lon)
+            fetchWeatherAtCoords(sp.id, sp.nom, sp.dept, sp.zone, sp.lat, sp.lon)
           )
         );
         if (!cancelled) {
@@ -686,7 +722,7 @@ export default function MeteoPage() {
     return () => {
       cancelled = true;
     };
-  }, [localisation?.commune, localisation?.lat, localisation?.lon]);
+  }, [localisation]);
 
   useEffect(() => {
     const q = cityQuery.trim();
@@ -730,7 +766,7 @@ export default function MeteoPage() {
     setCityLoading(true);
     setCityQuery(item.name);
 
-    const deptLabel = item.admin2 ? ` (${item.admin2})` : "";
+    const dept = extractDeptCode(item.postcode || item.admin2);
     const zoneLabel = `${formatSuggestionMeta(
       item
     )} • ${item.latitude.toFixed(2)}°, ${item.longitude.toFixed(2)}°`;
@@ -738,7 +774,8 @@ export default function MeteoPage() {
     try {
       const built = await fetchWeatherAtCoords(
         SEARCH_ID,
-        `${item.name}${deptLabel}`,
+        item.name,
+        dept,
         zoneLabel,
         item.latitude,
         item.longitude
@@ -847,10 +884,15 @@ export default function MeteoPage() {
     const candidates = [
       ...secteurs.map((s) => ({
         val: s.actuel.rafalesKmh,
-        nom: s.nom,
+        nom: formatCommuneWithDept(s.nom, s.dept),
       })),
       ...(secteur
-        ? [{ val: secteur.actuel.rafalesKmh, nom: secteur.nom }]
+        ? [
+            {
+              val: secteur.actuel.rafalesKmh,
+              nom: formatCommuneWithDept(secteur.nom, secteur.dept),
+            },
+          ]
         : []),
     ];
     if (candidates.length === 0) return { maxRafale: 0, secteurMax: "" };
@@ -1007,7 +1049,10 @@ export default function MeteoPage() {
                   {geoLoading
                     ? "Localisation..."
                     : geoSecteur
-                      ? `${geoSecteur.nom} • ${geoSecteur.actuel.temp}°`
+                      ? `${formatCommuneWithDept(
+                          geoSecteur.nom,
+                          geoSecteur.dept
+                        )} • ${geoSecteur.actuel.temp}°`
                       : "Ma position"}
                 </button>
 
@@ -1022,7 +1067,11 @@ export default function MeteoPage() {
                     }`}
                   >
                     <Search className="w-4 h-4" aria-hidden />
-                    {searchedSecteur.nom} • {searchedSecteur.actuel.temp}°
+                    {formatCommuneWithDept(
+                      searchedSecteur.nom,
+                      searchedSecteur.dept
+                    )}{" "}
+                    • {searchedSecteur.actuel.temp}°
                   </button>
                 )}
 
@@ -1042,7 +1091,7 @@ export default function MeteoPage() {
                           : "bg-sable hover:bg-primary-tint text-ink border border-line"
                       }`}
                     >
-                      {s.nom} • {s.actuel.temp}°
+                      {formatCommuneWithDept(s.nom, s.dept)} • {s.actuel.temp}°
                     </button>
                   );
                 })}
@@ -1065,7 +1114,8 @@ export default function MeteoPage() {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <span className="text-small font-display font-extrabold uppercase tracking-wider text-primary">
-                    En ce moment • {secteur.nom}
+                    En ce moment •{" "}
+                    {formatCommuneWithDept(secteur.nom, secteur.dept)}
                   </span>
                   <div className="mt-2 flex flex-wrap items-baseline gap-4">
                     <span className="font-display text-[56px] leading-none font-extrabold text-ink">
@@ -1228,7 +1278,10 @@ export default function MeteoPage() {
               <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
                 <h2 className="font-display text-h2 font-bold text-ink flex items-center gap-2">
                   <Sun className="w-5 h-5 text-amber shrink-0" aria-hidden />
-                  <span>Évolution heure par heure — {secteur.nom}</span>
+                  <span>
+                    Évolution heure par heure —{" "}
+                    {formatCommuneWithDept(secteur.nom, secteur.dept)}
+                  </span>
                 </h2>
                 <span className="text-small font-semibold text-ink-soft">
                   Prochaines 24h
@@ -1277,7 +1330,10 @@ export default function MeteoPage() {
                   className="w-5 h-5 text-meteo shrink-0"
                   aria-hidden
                 />
-                <span>Tendance sur 7 jours — {secteur.nom}</span>
+                <span>
+                  Tendance sur 7 jours —{" "}
+                  {formatCommuneWithDept(secteur.nom, secteur.dept)}
+                </span>
               </h2>
 
               <div className="divide-y divide-line">
