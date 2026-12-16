@@ -81,7 +81,7 @@ const STORAGE_BOOKMARKS_KEY = "toutpres_carnet_ids_v1";
 const MIN_RADIUS_KM = 5;
 const MAX_RADIUS_KM = 50;
 const STEP_RADIUS_KM = 5;
-const QUICK_RADII = [5, 10, 20, 30];
+const RADIUS_TICKS = [5, 10, 20, 30, 50];
 const DEFAULT_FALLBACK_RADIUS_KM = 10;
 
 function normalizeCommuneName(name: string): string {
@@ -443,7 +443,6 @@ export default function SortirAutourDeMoiPage() {
     setOnlySaved(false);
     setSortMode("distance");
 
-    // Vérifie s'il existe des événements rattachés directement à cette commune
     const targetNorm = normalizeCommuneName(pt.name);
     const hasDirectEventInCommune = events.some(
       (ev) => normalizeCommuneName(ev.commune_name) === targetNorm
@@ -868,14 +867,23 @@ export default function SortirAutourDeMoiPage() {
                 />
                 <div
                   aria-hidden="true"
-                  className="w-5 h-5 rounded-full bg-surface border-[3px] border-amber shadow-card pointer-events-none -ml-2.5 transition-[left] duration-100"
-                  style={{ left: `${radiusPercent}%`, position: "absolute" }}
+                  className="w-5 h-5 rounded-full bg-surface border-[3px] border-amber shadow-card pointer-events-none transition-[left] duration-100"
+                  style={{
+                    left: `calc(${radiusPercent}% - 10px)`,
+                    position: "absolute",
+                  }}
                 />
               </div>
 
-              <div className="mt-1.5 flex items-center justify-between gap-1.5 text-[11px] font-display font-bold text-ink-soft">
-                {QUICK_RADII.map((km) => {
+              <div className="relative mt-1.5 h-7 text-[11px] font-display font-bold text-ink-soft">
+                {RADIUS_TICKS.map((km) => {
+                  const pct =
+                    ((km - MIN_RADIUS_KM) / (MAX_RADIUS_KM - MIN_RADIUS_KM)) *
+                    100;
                   const isCurrent = hasOrigin && radiusKm === km && !onlySaved;
+                  const translateX =
+                    pct === 0 ? "0%" : pct === 100 ? "-100%" : "-50%";
+
                   return (
                     <button
                       key={km}
@@ -885,7 +893,11 @@ export default function SortirAutourDeMoiPage() {
                         setOnlySaved(false);
                         setRadiusKm(km);
                       }}
-                      className={`px-2.5 py-1 rounded-full transition cursor-pointer disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      style={{
+                        left: `${pct}%`,
+                        transform: `translateX(${translateX})`,
+                      }}
+                      className={`absolute top-0 px-2 py-0.5 rounded-full whitespace-nowrap transition cursor-pointer disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                         isCurrent
                           ? "bg-primary text-white"
                           : "hover:bg-surface hover:text-ink"
@@ -895,21 +907,6 @@ export default function SortirAutourDeMoiPage() {
                     </button>
                   );
                 })}
-                <button
-                  type="button"
-                  disabled={!hasOrigin}
-                  onClick={() => {
-                    setOnlySaved(false);
-                    setRadiusKm(MAX_RADIUS_KM);
-                  }}
-                  className={`px-2.5 py-1 rounded-full transition cursor-pointer disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    hasOrigin && radiusKm === MAX_RADIUS_KM && !onlySaved
-                      ? "bg-primary text-white"
-                      : "hover:bg-surface hover:text-ink"
-                  }`}
-                >
-                  {MAX_RADIUS_KM} km
-                </button>
               </div>
             </div>
           </div>
