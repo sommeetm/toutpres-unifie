@@ -68,6 +68,11 @@ interface CommuneRow {
   longitude: number | null;
 }
 
+interface CommuneSuggestion extends GeoPoint {
+  codePostal?: string;
+  departement?: string;
+}
+
 type TimeWindow = "today" | "weekend" | "7days" | "30days";
 type SortMode = "distance" | "date";
 
@@ -77,6 +82,16 @@ const MIN_RADIUS_KM = 5;
 const MAX_RADIUS_KM = 50;
 const STEP_RADIUS_KM = 5;
 const QUICK_RADII = [5, 10, 20, 30];
+const DEFAULT_FALLBACK_RADIUS_KM = 10;
+
+function normalizeCommuneName(name: string): string {
+  return String(name || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
 
 function ExpandableDescription({
   text,
@@ -199,6 +214,49 @@ function getCategoryNames(
   return names;
 }
 
+async function fetchCommunesFromApi(query: string): Promise<CommuneSuggestion[]> {
+  const q = query.trim();
+  if (q.length < 2) return [];
+
+  try {
+    const url = `https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(
+      q
+    )}&type=municipality&limit=10`;
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const json = await res.json();
+    const features = Array.isArray(json?.features) ? json.features : [];
+
+    const items: CommuneSuggestion[] = [];
+    for (const f of features) {
+      const coords = f?.geometry?.coordinates;
+      const props = f?.properties;
+      if (!Array.isArray(coords) || coords.length < 2 || !props) continue;
+
+      const lat = Number(coords[1]);
+      const lng = Number(coords[0]);
+      const name = String(props.city || props.name || "").trim();
+      if (!name || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+
+      const contextParts = String(props.context || "")
+        .split(",")
+        .map((s) => s.trim());
+
+      items.push({
+        name,
+        lat,
+        lng,
+        codePostal: String(props.postcode || "").trim() || undefined,
+        departement: contextParts[1] || contextParts[0] || undefined,
+      });
+    }
+
+    return items;
+  } catch {
+    return [];
+  }
+}
+
 export default function SortirAutourDeMoiPage() {
   const { localisation, chargementGps, demanderGeolocalisation } =
     useLocalisation();
@@ -225,6 +283,8 @@ export default function SortirAutourDeMoiPage() {
   const [customOrigin, setCustomOrigin] = useState<GeoPoint | null>(null);
   const [overrideInput, setOverrideInput] = useState("");
   const [showOverrideInput, setShowOverrideInput] = useState(false);
+  const [apiSuggestions, setApiSuggestions] = useState<CommuneSuggestion[]>([]);
+  const [searchingCommune, setSearchingCommune] = useState(false);
 
   const overrideInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -329,60 +389,75 @@ export default function SortirAutourDeMoiPage() {
     fetchData();
   }, []);
 
-  const allCommunes = useMemo<GeoPoint[]>(() => {
-    const map = new Map<string, GeoPoint>();
-
-    for (const c of dbCommunes) {
-      if (
-        c?.name &&
-        typeof c.latitude === "number" &&
-        typeof c.longitude === "number"
-      ) {
-        const clean = c.name.trim();
-        const key = clean.toLowerCase();
-        if (!map.has(key)) {
-          map.set(key, { name: clean, lat: c.latitude, lng: c.longitude });
-        }
-      }
+  useEffect(() => {
+    const trimmed = overrideInput.trim();
+    if (!showOverrideInput || trimmed.length < 2) {
+      setApiSuggestions([]);
+      setSearchingCommune(false);
+      return;
     }
 
-    for (const ev of events) {
-      if (
-        ev.commune_name &&
-        typeof ev.latitude === "number" &&
-        typeof ev.longitude === "number"
-      ) {
-        const clean = ev.commune_name.trim();
-        const key = clean.toLowerCase();
-        if (!map.has(key)) {
-          map.set(key, { name: clean, lat: ev.latitude, lng: ev.longitude });
-        }
-      }
-    }
+    let cancelled = false;
+    setSearchingCommune(true);
 
-    return Array.from(map.values()).sort((a, b) =>
-      a.name.localeCompare(b.name, "fr")
+    const timer = window.setTimeout(async () => {
+      const results = await fetchCommunesFromApi(trimmed);
+      if (!cancelled) {
+        setApiSuggestions(results);
+        setSearchingCommune(false);
+      }
+    }, 220);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [overrideInput, showOverrideInput]);
+
+  const homonymNames = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of apiSuggestions) {
+      const key = normalizeCommuneName(item.name);
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    const dupes = new Set<string>();
+    for (const [key, count] of counts.entries()) {
+      if (count > 1) dupes.add(key);
+    }
+    return dupes;
+  }, [apiSuggestions]);
+
+  const selectTemporaryOrigin = (pt: CommuneSuggestion) => {
+    const selectedPoint: GeoPoint = {
+      name: pt.name,
+      lat: pt.lat,
+      lng: pt.lng,
+    };
+
+    setCustomOrigin(selectedPoint);
+    setOverrideInput(
+      pt.codePostal ? `${pt.name} (${pt.codePostal})` : pt.name
     );
-  }, [dbCommunes, events]);
-
-  const matchingCommunes = useMemo(() => {
-    const q = overrideInput.trim().toLowerCase();
-    if (!q || (origin && q === origin.name.toLowerCase())) return [];
-    return allCommunes
-      .filter((c) => c.name.toLowerCase().includes(q))
-      .slice(0, 6);
-  }, [overrideInput, origin, allCommunes]);
-
-  const selectTemporaryOrigin = (pt: GeoPoint) => {
-    setCustomOrigin(pt);
-    setOverrideInput(pt.name);
     setShowOverrideInput(false);
+    setApiSuggestions([]);
+    setOnlySaved(false);
     setSortMode("distance");
+
+    // Vérifie s'il existe des événements rattachés directement à cette commune
+    const targetNorm = normalizeCommuneName(pt.name);
+    const hasDirectEventInCommune = events.some(
+      (ev) => normalizeCommuneName(ev.commune_name) === targetNorm
+    );
+
+    if (!hasDirectEventInCommune) {
+      setRadiusKm(DEFAULT_FALLBACK_RADIUS_KM);
+    }
   };
 
   const resetToPortalOrigin = () => {
     setCustomOrigin(null);
     setOverrideInput("");
+    setApiSuggestions([]);
     setShowOverrideInput(false);
   };
 
@@ -402,11 +477,36 @@ export default function SortirAutourDeMoiPage() {
 
   const communeLookup = useMemo(() => {
     const m = new Map<string, GeoPoint>();
-    for (const c of allCommunes) {
-      m.set(c.name.toLowerCase(), c);
+    for (const c of dbCommunes) {
+      if (
+        c?.name &&
+        typeof c.latitude === "number" &&
+        typeof c.longitude === "number"
+      ) {
+        const key = normalizeCommuneName(c.name);
+        if (!m.has(key)) {
+          m.set(key, { name: c.name.trim(), lat: c.latitude, lng: c.longitude });
+        }
+      }
+    }
+    for (const ev of events) {
+      if (
+        ev.commune_name &&
+        typeof ev.latitude === "number" &&
+        typeof ev.longitude === "number"
+      ) {
+        const key = normalizeCommuneName(ev.commune_name);
+        if (!m.has(key)) {
+          m.set(key, {
+            name: ev.commune_name.trim(),
+            lat: ev.latitude,
+            lng: ev.longitude,
+          });
+        }
+      }
     }
     return m;
-  }, [allCommunes]);
+  }, [dbCommunes, events]);
 
   const nearbyEvents = useMemo(() => {
     const bounds = getWindowBounds(timeWindow);
@@ -416,7 +516,7 @@ export default function SortirAutourDeMoiPage() {
         if (!origin) {
           return { ...ev, distanceKm: null as number | null };
         }
-        const fallback = communeLookup.get(ev.commune_name.trim().toLowerCase());
+        const fallback = communeLookup.get(normalizeCommuneName(ev.commune_name));
         const lat = ev.latitude ?? fallback?.lat ?? null;
         const lng = ev.longitude ?? fallback?.lng ?? null;
         const distanceKm =
@@ -663,22 +763,55 @@ export default function SortirAutourDeMoiPage() {
                     type="text"
                     value={overrideInput}
                     onChange={(e) => setOverrideInput(e.target.value)}
-                    placeholder="Rechercher une commune (ex. Beauvais, Amiens, Laon)..."
-                    className="w-full min-h-10 px-3.5 py-2 rounded-control bg-sable border border-line text-small text-ink placeholder:text-ink-soft focus:bg-surface focus:border-primary"
+                    placeholder="Rechercher une commune (ex. Hangest-en-Santerre)..."
+                    className="w-full min-h-10 px-3.5 py-2 rounded-control bg-sable border border-line text-small text-ink placeholder:text-ink-soft focus:bg-surface focus:border-primary scroll-mt-24"
                   />
-                  {matchingCommunes.length > 0 && (
-                    <div className="absolute z-20 left-0 right-0 mt-1 bg-surface rounded-control border border-line shadow-card overflow-hidden">
-                      {matchingCommunes.map((c) => (
-                        <button
-                          key={c.name}
-                          type="button"
-                          onClick={() => selectTemporaryOrigin(c)}
-                          className="w-full min-h-10 text-left px-3.5 py-2 text-small text-ink hover:bg-sable flex items-center justify-between cursor-pointer"
-                        >
-                          <span>{c.name}</span>
-                          <span className="text-xs text-ink-soft">Choisir</span>
-                        </button>
-                      ))}
+
+                  {searchingCommune && (
+                    <p className="mt-1 text-xs text-ink-soft">
+                      Recherche de communes...
+                    </p>
+                  )}
+
+                  {apiSuggestions.length > 0 && (
+                    <div className="absolute z-20 left-0 right-0 mt-1 bg-surface rounded-control border border-line shadow-card overflow-hidden max-h-60 overflow-y-auto">
+                      {apiSuggestions.map((c, idx) => {
+                        const isHomonym = homonymNames.has(
+                          normalizeCommuneName(c.name)
+                        );
+                        const secondaryLabel = [
+                          c.codePostal ? `CP ${c.codePostal}` : null,
+                          c.departement || null,
+                        ]
+                          .filter(Boolean)
+                          .join(" • ");
+
+                        return (
+                          <button
+                            key={`${c.name}-${c.codePostal || "cp"}-${idx}`}
+                            type="button"
+                            onClick={() => selectTemporaryOrigin(c)}
+                            className="w-full min-h-11 text-left px-3.5 py-2 text-small text-ink hover:bg-sable flex items-center justify-between gap-2 cursor-pointer border-b last:border-b-0 border-line/60"
+                          >
+                            <div className="min-w-0">
+                              <span className="font-display font-bold block truncate">
+                                {c.name}
+                                {isHomonym && c.codePostal
+                                  ? ` (${c.codePostal})`
+                                  : ""}
+                              </span>
+                              {secondaryLabel && (
+                                <span className="text-xs text-ink-soft block truncate">
+                                  {secondaryLabel}
+                                </span>
+                              )}
+                            </div>
+                            <span className="text-xs font-display font-bold text-primary shrink-0">
+                              Choisir
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
