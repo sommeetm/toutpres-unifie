@@ -21,6 +21,15 @@ interface CommuneOption {
   lon: number;
 }
 
+interface GeoCommuneApiItem {
+  code: string;
+  nom: string;
+  codesPostaux?: string[];
+  centre?: {
+    coordinates?: [number, number];
+  };
+}
+
 const SERVICE_CATEGORIES = [
   "Artisanat & dépannage",
   "Commerce & alimentation de proximité",
@@ -49,10 +58,24 @@ function normalizeText(value: string): string {
     .trim();
 }
 
+function deriveDepartementCode(insee: string | null, cp: string | null): string | null {
+  const cleanInsee = (insee || "").trim();
+  if (/^(97|98)\d{3}$/.test(cleanInsee)) return cleanInsee.slice(0, 3);
+  if (/^\d{5}$/.test(cleanInsee)) return cleanInsee.slice(0, 2);
+
+  const cleanCp = (cp || "").trim();
+  if (/^(97|98)\d{3}$/.test(cleanCp)) return cleanCp.slice(0, 3);
+  if (/^\d{5}$/.test(cleanCp)) return cleanCp.slice(0, 2);
+
+  return null;
+}
+
 export default function ProposerServicePage() {
   const mountedAtRef = useRef<number>(Date.now());
+  const blurTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [communesList, setCommunesList] = useState<CommuneOption[]>([]);
+  const [remoteSuggestions, setRemoteSuggestions] = useState<CommuneOption[]>([]);
   const [selectedCommune, setSelectedCommune] = useState<CommuneOption | null>(null);
   const [showCommuneDropdown, setShowCommuneDropdown] = useState(false);
 
@@ -81,6 +104,7 @@ export default function ProposerServicePage() {
     mountedAtRef.current = Date.now();
     const basePath = getBasePath();
 
+    // Charge un index local initial si présent (ex. /data/somme/index.json), sans bloquer les autres départements
     fetch(`${basePath}/data/somme/index.json`)
       .then((res) => (res.ok ? res.json() : null))
       .then((json: { communes?: CommuneOption[] } | null) => {
@@ -91,9 +115,13 @@ export default function ProposerServicePage() {
       .catch(() => {
         // Chargement silencieux
       });
+
+    return () => {
+      if (blurTimeoutRef.current) clearTimeout(blurTimeoutRef.current);
+    };
   }, []);
 
-  const communeSuggestions = useMemo(() => {
+  const localSuggestions = useMemo(() => {
     const q = normalizeText(commune);
     if (q.length < 2 || communesList.length === 0) return [];
     return communesList
@@ -105,10 +133,74 @@ export default function ProposerServicePage() {
       .slice(0, 7);
   }, [commune, communesList]);
 
+  useEffect(() => {
+    const q = commune.trim();
+    if (normalizeText(q).length < 2 || selectedCommune) {
+      setRemoteSuggestions([]);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const isPostal = /^\d{2,5}$/.test(q);
+        const params = new URLSearchParams({
+          fields: "code,nom,codesPostaux,centre",
+          limit: "7",
+        });
+        if (isPostal) {
+          params.set("codePostal", q);
+        } else {
+          params.set("nom", q);
+          params.set("boost", "population");
+        }
+
+        const res = await fetch(
+          `https://geo.api.gouv.fr/communes?${params.toString()}`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as GeoCommuneApiItem[];
+        const mapped: CommuneOption[] = (Array.isArray(data) ? data : []).map(
+          (item) => ({
+            insee: item.code,
+            nom: item.nom,
+            codePostal: item.codesPostaux?.[0] || "",
+            lon: item.centre?.coordinates?.[0] ?? 0,
+            lat: item.centre?.coordinates?.[1] ?? 0,
+          })
+        );
+        setRemoteSuggestions(mapped);
+      } catch {
+        // Ignorer les annulations ou erreurs réseau ponctuelles
+      }
+    }, 200);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [commune, selectedCommune]);
+
+  const communeSuggestions = useMemo(() => {
+    const merged = [...localSuggestions, ...remoteSuggestions];
+    const seen = new Set<string>();
+    const out: CommuneOption[] = [];
+    for (const item of merged) {
+      if (seen.has(item.insee)) continue;
+      seen.add(item.insee);
+      out.push(item);
+      if (out.length >= 7) break;
+    }
+    return out;
+  }, [localSuggestions, remoteSuggestions]);
+
   function handlePickCommune(item: CommuneOption) {
     setSelectedCommune(item);
     setCommune(item.nom);
-    setCodePostal(item.codePostal);
+    if (item.codePostal) {
+      setCodePostal(item.codePostal);
+    }
     setShowCommuneDropdown(false);
   }
 
@@ -147,18 +239,35 @@ export default function ProposerServicePage() {
     setSubmitting(true);
 
     try {
+      const cleanCpInput = codePostal.trim() || null;
       const matched =
         selectedCommune ||
         communesList.find(
-          (c) => normalizeText(c.nom) === normalizeText(commune)
+          (c) =>
+            normalizeText(c.nom) === normalizeText(commune) &&
+            (!cleanCpInput || c.codePostal === cleanCpInput)
+        ) ||
+        communeSuggestions.find(
+          (c) =>
+            normalizeText(c.nom) === normalizeText(commune) &&
+            (!cleanCpInput || !c.codePostal || c.codePostal === cleanCpInput)
         ) ||
         null;
 
       const resolvedInsee = matched?.insee ?? null;
       const resolvedNomCommune = matched?.nom ?? commune.trim();
-      const resolvedCp = codePostal.trim() || matched?.codePostal || null;
+      const resolvedCp = cleanCpInput || matched?.codePostal || null;
       const resolvedLat = matched?.lat ?? null;
       const resolvedLon = matched?.lon ?? null;
+      const resolvedDeptCode = deriveDepartementCode(resolvedInsee, resolvedCp);
+
+      if (!resolvedDeptCode) {
+        setErrorMsg(
+          "Veuillez sélectionner une commune dans la liste ou renseigner un code postal valide (ex: 80134, 62000...)."
+        );
+        setSubmitting(false);
+        return;
+      }
 
       const rawUrl = siteWeb.trim();
       const cleanUrl = rawUrl
@@ -170,7 +279,7 @@ export default function ProposerServicePage() {
       const { error: insertError } = await supabase
         .from("territoire_services")
         .insert({
-          departement_code: "80",
+          departement_code: resolvedDeptCode,
           commune_insee: resolvedInsee,
           commune_nom: resolvedNomCommune,
           code_postal: resolvedCp,
@@ -366,7 +475,7 @@ export default function ProposerServicePage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2 relative">
                   <label htmlFor="srv-commune" className="block font-display font-bold text-ink mb-1.5">
-                    Commune principale (80) *
+                    Commune principale *
                   </label>
                   <input
                     id="srv-commune"
@@ -374,10 +483,15 @@ export default function ProposerServicePage() {
                     required
                     maxLength={100}
                     autoComplete="off"
-                    placeholder="ex: Hangest-en-Santerre, Moreuil, Amiens, Abbeville..."
+                    placeholder="ex: Hangest-en-Santerre, Arras, Lille, Beauvais..."
                     value={commune}
                     onFocus={() => setShowCommuneDropdown(true)}
-                    onBlur={() => setTimeout(() => setShowCommuneDropdown(false), 180)}
+                    onBlur={() => {
+                      blurTimeoutRef.current = setTimeout(
+                        () => setShowCommuneDropdown(false),
+                        180
+                      );
+                    }}
                     onChange={(e) => {
                       setCommune(e.target.value);
                       setSelectedCommune(null);
@@ -444,7 +558,7 @@ export default function ProposerServicePage() {
                     id="srv-perimetre"
                     type="text"
                     maxLength={120}
-                    placeholder="ex: Santerre, +20 km"
+                    placeholder="ex: secteur local, +20 km"
                     value={perimetreDesserte}
                     onChange={(e) => setPerimetreDesserte(e.target.value)}
                     className={inputClass}
@@ -551,7 +665,7 @@ export default function ProposerServicePage() {
                     id="srv-siret"
                     type="text"
                     maxLength={20}
-                    placeholder="14 chiffres (entreprise) ou W80..."
+                    placeholder="14 chiffres (entreprise) ou W... (association)"
                     value={siret}
                     onChange={(e) => setSiret(e.target.value)}
                     className={inputClass}
