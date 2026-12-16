@@ -20,10 +20,17 @@ interface SimilarEvent {
   id: string;
   title: string;
   commune_name: string;
+  code_departement?: string | null;
   start_date: string;
   end_date: string | null;
   status: string;
 }
+
+const DEPT_OPTIONS = [
+  { code: "80", label: "Somme (80)" },
+  { code: "60", label: "Oise (60)" },
+  { code: "02", label: "Aisne (02)" },
+] as const;
 
 const STORAGE_BUCKET = "events-images";
 const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5 Mo
@@ -32,6 +39,12 @@ const ALLOWED_IMAGE_TYPES: Record<string, string> = {
   "image/png": "png",
   "image/webp": "webp",
 };
+
+function normalizeDeptCode(raw: string): string {
+  const clean = String(raw || "").trim();
+  if (!clean) return "";
+  return clean.length === 1 ? `0${clean}` : clean;
+}
 
 function formatDateCompact(dateStr: string): string {
   const digits = String(dateStr || "").replace(/\D/g, "").slice(0, 8);
@@ -50,14 +63,16 @@ function sanitizePart(raw: string, maxLen = 60): string {
 function buildPosterFileName(
   startDate: string,
   commune: string,
+  deptCode: string,
   title: string,
   mimeType: string
 ): string {
   const ext = ALLOWED_IMAGE_TYPES[mimeType] || "jpg";
   const yyyymmdd = formatDateCompact(startDate);
-  const cleanCommune = sanitizePart(commune, 40) || "Commune";
-  const cleanTitle = sanitizePart(title, 65) || "Evenement";
-  return `${yyyymmdd}-${cleanCommune}-${cleanTitle}.${ext}`;
+  const deptPart = normalizeDeptCode(deptCode) || "XX";
+  const cleanCommune = sanitizePart(commune, 35) || "Commune";
+  const cleanTitle = sanitizePart(title, 60) || "Evenement";
+  return `${yyyymmdd}-${deptPart}-${cleanCommune}-${cleanTitle}.${ext}`;
 }
 
 function PageHeroHeader({
@@ -91,6 +106,7 @@ export default function ProposerEvenementPage() {
   const [categoryId, setCategoryId] = useState<string>("");
 
   const [title, setTitle] = useState("");
+  const [departement, setDepartement] = useState<string>("80");
   const [commune, setCommune] = useState("");
   const [communePrefilled, setCommunePrefilled] = useState(false);
   const [venueName, setVenueName] = useState("");
@@ -150,7 +166,7 @@ export default function ProposerEvenementPage() {
   useEffect(() => {
     setSimilarEvents([]);
     setConfirmDistinct(false);
-  }, [title, commune, startDate, endDate]);
+  }, [title, departement, commune, startDate, endDate]);
 
   function handlePosterChange(e: React.ChangeEvent<HTMLInputElement>) {
     setErrorMsg("");
@@ -195,13 +211,15 @@ export default function ProposerEvenementPage() {
   }
 
   async function uploadPosterIfNeeded(
-    resolvedCommune: string
+    resolvedCommune: string,
+    resolvedDept: string
   ): Promise<string | null> {
     if (!posterFile || !supabase) return null;
 
     const baseFileName = buildPosterFileName(
       startDate,
       resolvedCommune,
+      resolvedDept,
       title,
       posterFile.type
     );
@@ -258,9 +276,17 @@ export default function ProposerEvenementPage() {
       return;
     }
 
-    if (!title.trim() || !commune.trim() || !startDate || !description.trim()) {
+    const cleanDept = normalizeDeptCode(departement);
+
+    if (
+      !title.trim() ||
+      !cleanDept ||
+      !commune.trim() ||
+      !startDate ||
+      !description.trim()
+    ) {
       setErrorMsg(
-        "Veuillez renseigner le titre, la commune, la date de début et la description."
+        "Veuillez renseigner le titre, le département, la commune, la date de début et la description."
       );
       return;
     }
@@ -297,15 +323,31 @@ export default function ProposerEvenementPage() {
         }
       }
 
-      const { data: communeMatch } = await supabase
+      // Recherche prioritaire sur la commune dans le département choisi
+      let { data: communeMatch } = await supabase
         .from("communes")
-        .select("code_insee, name, latitude, longitude")
+        .select("code_insee, name, code_departement, latitude, longitude")
         .ilike("name", commune.trim())
+        .eq("code_departement", cleanDept)
         .limit(1)
         .maybeSingle();
 
+      // Repli si la colonne code_departement n'existe pas sur communes ou si la saisie est un peu différente
+      if (!communeMatch) {
+        const fallbackRes = await supabase
+          .from("communes")
+          .select("code_insee, name, latitude, longitude")
+          .ilike("name", commune.trim())
+          .limit(1)
+          .maybeSingle();
+        communeMatch = fallbackRes.data ?? null;
+      }
+
       const resolvedCommuneName = communeMatch?.name || commune.trim();
-      const uploadedImageUrl = await uploadPosterIfNeeded(resolvedCommuneName);
+      const uploadedImageUrl = await uploadPosterIfNeeded(
+        resolvedCommuneName,
+        cleanDept
+      );
 
       const eventId = crypto.randomUUID();
 
@@ -331,6 +373,7 @@ export default function ProposerEvenementPage() {
         end_time: endTime ? `${endTime}:00` : null,
         commune_insee: communeMatch?.code_insee || null,
         commune_name: resolvedCommuneName,
+        code_departement: cleanDept,
         venue_name: venueName.trim() || null,
         address: address.trim() || null,
         latitude: communeMatch?.latitude || null,
@@ -369,6 +412,7 @@ export default function ProposerEvenementPage() {
 
   function resetForm() {
     setTitle("");
+    setDepartement("80");
     setCommune(localisation?.commune || "");
     setVenueName("");
     setAddress("");
@@ -396,6 +440,7 @@ export default function ProposerEvenementPage() {
     ? buildPosterFileName(
         startDate || "2026-01-01",
         commune || "Commune",
+        departement,
         title || "Evenement",
         posterFile.type
       )
@@ -445,7 +490,7 @@ export default function ProposerEvenementPage() {
     <div className="bg-sable">
       <PageHeroHeader
         title="Proposer un événement"
-        subtitle="Vous organisez une réderie, un concert, un marché, une expo ou une animation locale ? Partagez votre date en quelques clics : elle sera relue et publiée gratuitement."
+        subtitle="Vous organisez une réderie, un concert, un marché, une expo ou une animation locale dans la Somme, l'Oise ou l'Aisne ? Partagez votre date en quelques clics : elle sera relue et publiée gratuitement."
       />
 
       <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
@@ -527,6 +572,28 @@ export default function ProposerEvenementPage() {
 
               <div>
                 <label
+                  htmlFor="event-departement"
+                  className="block text-small font-display font-bold text-ink mb-1.5"
+                >
+                  Département *
+                </label>
+                <select
+                  id="event-departement"
+                  required
+                  value={departement}
+                  onChange={(e) => setDepartement(e.target.value)}
+                  className={inputClass}
+                >
+                  {DEPT_OPTIONS.map((d) => (
+                    <option key={d.code} value={d.code}>
+                      {d.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
                   htmlFor="event-commune"
                   className="block text-small font-display font-bold text-ink mb-1.5"
                 >
@@ -537,14 +604,14 @@ export default function ProposerEvenementPage() {
                   type="text"
                   required
                   maxLength={100}
-                  placeholder="Saisissez la commune de l'événement..."
+                  placeholder="ex: Amiens, Beauvais, Saint-Quentin..."
                   value={commune}
                   onChange={(e) => setCommune(e.target.value)}
                   className={inputClass}
                 />
               </div>
 
-              <div>
+              <div className="sm:col-span-2">
                 <label
                   htmlFor="event-category"
                   className="block text-small font-display font-bold text-ink mb-1.5"
@@ -853,7 +920,8 @@ export default function ProposerEvenementPage() {
               <ul className="space-y-1 text-small text-amber-ink list-disc pl-5">
                 {similarEvents.map((sim) => (
                   <li key={sim.id}>
-                    <strong>{sim.title}</strong> — {sim.commune_name} (
+                    <strong>{sim.title}</strong> — {sim.commune_name}
+                    {sim.code_departement ? ` (${sim.code_departement})` : ""} (
                     {sim.start_date}
                     {sim.end_date && sim.end_date !== sim.start_date
                       ? ` au ${sim.end_date}`
