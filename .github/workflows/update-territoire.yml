@@ -26,10 +26,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
 
       - name: Installer les dépendances
-        run: npm ci
+        run: npm install
 
       - name: Exécuter la collecte territoire
         env:
@@ -57,6 +56,8 @@ jobs:
           '
 
       - name: Publier les mises à jour sur le dépôt
+        env:
+          DEPARTMENTS_INPUT: ${{ inputs.departements || 'all' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -65,5 +66,6 @@ jobs:
             echo "Aucun changement détecté dans public/data/."
           else
             git commit -m "chore(territoire): mise à jour données départements (${DEPARTMENTS_INPUT:-all})"
-            git push
+            git pull --rebase origin main
+            git push origin main
           fi
