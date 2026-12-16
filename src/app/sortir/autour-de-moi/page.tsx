@@ -510,20 +510,26 @@ export default function SortirAutourDeMoiPage() {
   const nearbyEvents = useMemo(() => {
     const bounds = getWindowBounds(timeWindow);
 
-    return events
-      .map((ev) => {
-        if (!origin) {
-          return { ...ev, distanceKm: null as number | null };
-        }
-        const fallback = communeLookup.get(normalizeCommuneName(ev.commune_name));
-        const lat = ev.latitude ?? fallback?.lat ?? null;
-        const lng = ev.longitude ?? fallback?.lng ?? null;
-        const distanceKm =
-          lat !== null && lng !== null
-            ? haversineKm(origin.lat, origin.lng, lat, lng)
-            : null;
-        return { ...ev, distanceKm };
-      })
+    const mapped = events.map((ev) => {
+      if (!origin) {
+        return { ...ev, distanceKm: null as number | null };
+      }
+      const fallback = communeLookup.get(normalizeCommuneName(ev.commune_name));
+      const lat = ev.latitude ?? fallback?.lat ?? null;
+      const lng = ev.longitude ?? fallback?.lng ?? null;
+      const distanceKm =
+        lat !== null && lng !== null
+          ? haversineKm(origin.lat, origin.lng, lat, lng)
+          : null;
+      return { ...ev, distanceKm };
+    });
+
+    const moreuilCheck = mapped.find((e) =>
+      e.commune_name?.toLowerCase().includes("moreuil")
+    );
+    console.log("DEBUG Moreuil:", moreuilCheck);
+
+    return mapped
       .filter((ev) => {
         if (onlySaved) return savedIds.includes(ev.id);
 
