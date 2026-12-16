@@ -22,6 +22,7 @@ import {
   Route,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { useLocalisation } from "@/lib/useLocalisation";
 import VignetteSatellite from "@/components/VignetteSatellite";
 import type { LieuOuBalade, ModePratique, TypeEntite } from "@/types/balade";
 
@@ -59,6 +60,14 @@ function capFirst(str = ""): string {
   const s = str.trim();
   if (!s) return "";
   return s.charAt(0).toLocaleUpperCase("fr") + s.slice(1);
+}
+
+function normalizeText(str = ""): string {
+  return str
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
 }
 
 function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
@@ -252,6 +261,7 @@ export default function BaladesExplorer({
   initialItems: LieuOuBalade[];
   misAJourLe: string;
 }) {
+  const { localisation } = useLocalisation();
   const [communityItems, setCommunityItems] = useState<LieuOuBalade[]>([]);
   const [query, setQuery] = useState("");
   const [deptFiltre, setDeptFiltre] = useState<string>("tous");
@@ -261,15 +271,8 @@ export default function BaladesExplorer({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailItem, setDetailItem] = useState<LieuOuBalade | null>(null);
   const [openSuggest, setOpenSuggest] = useState(false);
-  const [userCoords, setUserCoords] = useState<{
-    lat: number;
-    lon: number;
-  } | null>(null);
-  const [userAddress, setUserAddress] = useState<string | null>(null);
   const [rayonKm, setRayonKm] = useState<number>(25);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
-  const [geoLoading, setGeoLoading] = useState(false);
-  const [geoError, setGeoError] = useState<string | null>(null);
   const [brokenImages, setBrokenImages] = useState<Record<string, true>>({});
   const [brokenSatellite, setBrokenSatellite] = useState<Record<string, true>>(
     {}
@@ -318,6 +321,73 @@ export default function BaladesExplorer({
       departement: it.departement || inferDeptFromCommune(it.commune),
     }));
   }, [communityItems, initialItems]);
+
+  const activeLocation = useMemo(() => {
+    const rawCommune = (localisation?.commune || "").trim();
+    const cleanCommune = rawCommune.replace(/\(\s*\d{5}\s*\)/g, "").trim();
+    const normCommune = normalizeText(cleanCommune);
+
+    const hasDirectCoords =
+      typeof localisation?.lat === "number" &&
+      typeof localisation?.lon === "number" &&
+      Number.isFinite(localisation.lat) &&
+      Number.isFinite(localisation.lon);
+
+    if (hasDirectCoords) {
+      return {
+        hasLocation: true,
+        lat: localisation.lat as number,
+        lon: localisation.lon as number,
+        label: rawCommune || "Position active",
+        normCommune,
+        fromCoords: true,
+      };
+    }
+
+    if (normCommune) {
+      const matching = allItems.filter((it) => {
+        const itemCommune = normalizeText(
+          (it.commune || "").replace(/\(\s*\d{5}\s*\)/g, "")
+        );
+        return (
+          itemCommune === normCommune || itemCommune.includes(normCommune)
+        );
+      });
+
+      if (matching.length > 0) {
+        const avgLat =
+          matching.reduce((acc, it) => acc + it.lat, 0) / matching.length;
+        const avgLon =
+          matching.reduce((acc, it) => acc + it.lon, 0) / matching.length;
+        return {
+          hasLocation: true,
+          lat: avgLat,
+          lon: avgLon,
+          label: rawCommune,
+          normCommune,
+          fromCoords: true,
+        };
+      }
+
+      return {
+        hasLocation: true,
+        lat: null,
+        lon: null,
+        label: rawCommune,
+        normCommune,
+        fromCoords: false,
+      };
+    }
+
+    return {
+      hasLocation: false,
+      lat: null,
+      lon: null,
+      label: "",
+      normCommune: "",
+      fromCoords: false,
+    };
+  }, [localisation, allItems]);
 
   const availableDepts = useMemo(() => {
     const countsByDept = new Map<string, number>();
@@ -390,14 +460,19 @@ export default function BaladesExplorer({
 
   const enrichedItems = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const hasCoords =
+      activeLocation.fromCoords &&
+      typeof activeLocation.lat === "number" &&
+      typeof activeLocation.lon === "number";
+
     const list = deptScopedItems
       .map((item) => {
         const titre = capFirst(item.titre);
-        if (!userCoords) return { ...item, titre };
+        if (!hasCoords) return { ...item, titre };
         const dist = Number(
           distanceHaversineKm(
-            userCoords.lat,
-            userCoords.lon,
+            activeLocation.lat as number,
+            activeLocation.lon as number,
             item.lat,
             item.lon
           ).toFixed(1)
@@ -413,7 +488,7 @@ export default function BaladesExplorer({
         if (categorieFiltre !== "toutes" && item.categorie !== categorieFiltre)
           return false;
         if (
-          userCoords &&
+          hasCoords &&
           rayonKm > 0 &&
           "distanceFromUserKm" in item &&
           typeof item.distanceFromUserKm === "number"
@@ -429,13 +504,23 @@ export default function BaladesExplorer({
         );
       });
 
-    if (userCoords) {
+    if (hasCoords) {
       return [...list].sort(
         (a, b) =>
           (("distanceFromUserKm" in a ? a.distanceFromUserKm : 999) ?? 999) -
           (("distanceFromUserKm" in b ? b.distanceFromUserKm : 999) ?? 999)
       );
     }
+
+    if (activeLocation.normCommune) {
+      const target = activeLocation.normCommune;
+      return [...list].sort((a, b) => {
+        const aMatch = normalizeText(a.commune).includes(target) ? 0 : 1;
+        const bMatch = normalizeText(b.commune).includes(target) ? 0 : 1;
+        return aMatch - bMatch;
+      });
+    }
+
     return list;
   }, [
     deptScopedItems,
@@ -443,57 +528,21 @@ export default function BaladesExplorer({
     typeFiltre,
     modeFiltre,
     categorieFiltre,
-    userCoords,
+    activeLocation,
     rayonKm,
   ]);
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [query, deptFiltre, typeFiltre, modeFiltre, categorieFiltre, userCoords, rayonKm]);
-
-  const handleGeoloc = () => {
-    if (!navigator.geolocation) {
-      setGeoError("Géolocalisation indisponible sur cet appareil.");
-      return;
-    }
-    setGeoLoading(true);
-    setGeoError(null);
-
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const lat = pos.coords.latitude;
-        const lon = pos.coords.longitude;
-        setUserCoords({ lat, lon });
-        setRayonKm(25);
-
-        try {
-          const res = await fetch(
-            `https://api-adresse.data.gouv.fr/reverse/?lon=${lon}&lat=${lat}`
-          );
-          if (res.ok) {
-            const data = await res.json();
-            const props = data?.features?.[0]?.properties;
-            const label =
-              props?.label ||
-              [props?.postcode, props?.city].filter(Boolean).join(" ") ||
-              `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
-            setUserAddress(label);
-          } else {
-            setUserAddress(`${lat.toFixed(4)}, ${lon.toFixed(4)}`);
-          }
-        } catch {
-          setUserAddress(`${lat.toFixed(4)}, ${lon.toFixed(4)}`);
-        } finally {
-          setGeoLoading(false);
-        }
-      },
-      () => {
-        setGeoLoading(false);
-        setGeoError("Position non autorisée par le navigateur.");
-      },
-      { enableHighAccuracy: false, timeout: 10000 }
-    );
-  };
+  }, [
+    query,
+    deptFiltre,
+    typeFiltre,
+    modeFiltre,
+    categorieFiltre,
+    activeLocation,
+    rayonKm,
+  ]);
 
   const handleSelectFromMap = (id: string) => {
     setSelectedId(id);
@@ -508,7 +557,15 @@ export default function BaladesExplorer({
     mapSectionRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const scrollToTopHeader = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const displayedItems = enrichedItems.slice(0, visibleCount);
+  const hasCoords =
+    activeLocation.fromCoords &&
+    typeof activeLocation.lat === "number" &&
+    typeof activeLocation.lon === "number";
 
   return (
     <div className="space-y-6">
@@ -531,63 +588,63 @@ export default function BaladesExplorer({
               className="min-h-12 w-full rounded-control border border-line bg-sable pl-11 pr-4 text-body text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
             />
           </label>
-
-          <button
-            type="button"
-            onClick={handleGeoloc}
-            disabled={geoLoading}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-control bg-primary px-4 font-bold text-white transition hover:opacity-95 disabled:opacity-60 cursor-pointer"
-          >
-            <Navigation size={18} aria-hidden />
-            {geoLoading ? "Localisation..." : "Me géolocaliser"}
-          </button>
         </div>
 
-        {userCoords && (
+        {activeLocation.hasLocation ? (
           <div className="mt-3 flex flex-col justify-between gap-2.5 rounded-control bg-primary-tint px-3.5 py-2.5 text-small text-primary sm:flex-row sm:items-center">
             <span className="flex items-center gap-2 font-semibold">
               <CheckCircle2 size={16} aria-hidden className="flex-none" />
               <span>
-                Position détectée :{" "}
-                <strong className="font-extrabold">
-                  {userAddress ?? "Position GPS active"}
-                </strong>
+                Localisation du bandeau active :{" "}
+                <strong className="font-extrabold">{activeLocation.label}</strong>
               </span>
             </span>
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              {RAYONS_OPTIONS.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => setRayonKm(r)}
-                  className={`rounded-[12px] px-2.5 py-1 text-xs font-bold cursor-pointer ${
-                    rayonKm === r
-                      ? "bg-primary text-white"
-                      : "bg-surface text-primary hover:bg-white"
-                  }`}
-                >
-                  {r === 0 ? "Tout le territoire" : `≤ ${r} km`}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setUserCoords(null);
-                  setUserAddress(null);
-                }}
-                className="ml-1 text-xs font-bold underline cursor-pointer"
-              >
-                Effacer
-              </button>
-            </div>
+            {hasCoords && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {RAYONS_OPTIONS.map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setRayonKm(r)}
+                    className={`rounded-[12px] px-2.5 py-1 text-xs font-bold cursor-pointer ${
+                      rayonKm === r
+                        ? "bg-primary text-white"
+                        : "bg-surface text-primary hover:bg-white"
+                    }`}
+                  >
+                    {r === 0 ? "Tout le territoire" : `≤ ${r} km`}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
-        )}
-
-        {geoError && (
-          <p className="mt-2 rounded-control bg-cat-sante-tint px-3 py-2 text-small font-semibold text-danger">
-            {geoError}
-          </p>
+        ) : (
+          <div
+            role="status"
+            className="mt-3 flex flex-col justify-between gap-2.5 rounded-control border border-amber/40 bg-amber-tint px-4 py-3 text-small text-ink sm:flex-row sm:items-center"
+          >
+            <div className="flex items-start gap-2.5">
+              <MapPin
+                size={18}
+                aria-hidden
+                className="mt-0.5 flex-none text-amber-ink"
+              />
+              <p className="leading-snug">
+                Aucune position ou commune n&apos;est définie :{" "}
+                <strong>géolocalisez-vous</strong> ou{" "}
+                <strong>saisissez une commune depuis le bandeau du haut</strong>{" "}
+                pour trier et filtrer les balades et sites autour de vous.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={scrollToTopHeader}
+              className="min-h-10 shrink-0 self-start rounded-control bg-surface px-3 py-1.5 text-xs font-bold text-ink ring-1 ring-line hover:bg-white cursor-pointer sm:self-center"
+            >
+              Aller au bandeau du haut
+            </button>
+          </div>
         )}
 
         {/* Filtre par département */}
@@ -750,10 +807,10 @@ export default function BaladesExplorer({
       <section className="flex flex-col justify-between gap-3 rounded-card border border-line bg-surface p-4 shadow-card sm:flex-row sm:items-center">
         <div className="text-small text-ink-soft">
           <span className="font-bold text-ink">
-            {enrichedItems.length} lieu{enrichedItems.length > 1 ? "x" : ""} &amp;
-            itinéraire{enrichedItems.length > 1 ? "s" : ""}
+            {enrichedItems.length} lieu{enrichedItems.length > 1 ? "x" : ""}{" "}
+            &amp; itinéraire{enrichedItems.length > 1 ? "s" : ""}
           </span>
-          {userCoords && rayonKm > 0 ? ` dans un rayon de ${rayonKm} km` : ""} •
+          {hasCoords && rayonKm > 0 ? ` dans un rayon de ${rayonKm} km` : ""} •
           Mis à jour le {new Date(misAJourLe).toLocaleDateString("fr-FR")}
         </div>
 
@@ -796,7 +853,7 @@ export default function BaladesExplorer({
             Essayez d&apos;élargir le rayon de recherche ou de réinitialiser les
             filtres.
           </p>
-          {userCoords && rayonKm > 0 && (
+          {hasCoords && rayonKm > 0 && (
             <button
               type="button"
               onClick={() => setRayonKm(0)}
