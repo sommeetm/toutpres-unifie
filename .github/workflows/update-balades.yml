@@ -1,0 +1,39 @@
+name: Actualiser les balades et le patrimoine (80, 60, 02)
+
+on:
+  schedule:
+    # Tous les lundis et jeudis à 03h30 UTC
+    - cron: "30 3 * * 1,4"
+  workflow_dispatch:
+
+jobs:
+  update-balades:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Collecter les itinéraires et sites (80, 60, 02)
+        env:
+          DEPTS: "80,60,02"
+          DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
+          MAX_ITEMS: "1500"
+          MAX_ROUTES: "450"
+        run: node scripts/fetch-balades-territoire.mjs
+
+      - name: Publier les mises à jour si modifiées
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data/balades-patrimoine-somme.json public/gpx public/maps
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(balades): mise à jour 80, 60, 02"
+            git push
+          fi
