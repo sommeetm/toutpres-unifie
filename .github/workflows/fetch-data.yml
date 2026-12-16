@@ -1,0 +1,41 @@
+name: Fetch Balades & Patrimoine Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run unified fetch & GPX/SVG script
+        env:
+          DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
+          DEPTS: "80,60,02"
+        run: node scripts/fetch-balades-territoire.mjs
+
+      - name: Commit updated JSON and generated assets if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/balades-patrimoine-somme.json public/gpx public/maps
+          if git diff --staged --quiet; then
+            echo "Aucun changement détecté."
+          else
+            git commit -m "chore: mise à jour des données balades & patrimoine"
+            git pull --rebase origin main
+            git push origin main
+          fi
