@@ -33,6 +33,7 @@ let BBOX = { s: 48.8, w: 1.35, n: 50.45, e: 4.25 };
 const MIN_ITEMS = Number(env.MIN_ITEMS || 40);
 const MAX_ITEMS = Number(env.MAX_ITEMS || 1500);
 const MAX_ROUTES = Number(env.MAX_ROUTES || 450);
+const DT_MAX_PAGES = Number(env.DT_MAX_PAGES || 60);
 const TTL = Number(env.CACHE_TTL_H || 144) * 3600e3;
 const UA = `ToutPresTerritoire/3.0 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
 
@@ -189,7 +190,7 @@ function classifyDifficulty(denivelePositifM, distanceKm, categorie) {
 
 let communes = [];
 let communeByName = new Map();
-let polygonsByDept = []; // [{ code, rings }]
+let polygonsByDept = [];
 
 function extractRings(geom) {
   if (!geom) return [];
@@ -260,32 +261,48 @@ function deptAt([x, y]) {
 }
 
 const nearestCommune = (lat, lon) => communes.reduce((best, c) => {
+  if (Math.abs(c.lat - lat) > 0.25 || Math.abs(c.lon - lon) > 0.35) return best;
   const d = km({ lat, lon }, c);
   return d < best.d ? { c, d } : best;
 }, { c: null, d: Infinity });
 
 const labelCommune = (c) => `${c.nom} (${c.cps[0] || c.code})`;
 
-function labelCommuneNear({ lat, lon }) {
+function labelCommuneNear({ lat, lon }, maxKm = 12) {
   const near = nearestCommune(lat, lon);
-  return near.d < 6 ? { label: labelCommune(near.c), dept: near.c.dept } : null;
+  return near.c && near.d < maxKm ? { label: labelCommune(near.c), dept: near.c.dept } : null;
 }
+
+let revGeoFails = 0;
+let revGeoDisabled = false;
 
 async function resolveCommuneAndDept(lat, lon) {
   const near = nearestCommune(lat, lon);
-  if (near.c && near.d < 3.5 && deptAt([lon, lat]) === near.c.dept) {
+  if (near.c && near.d < 6) {
     return { label: labelCommune(near.c), dept: near.c.dept };
   }
-  const url = `https://geo.api.gouv.fr/communes?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&fields=nom,code,codesPostaux,codeDepartement`;
-  const res = await attempt('Géocodage inverse', () => cached(url, { gap: 40, retries: 0, timeout: 12000 }, TTL * 5), null);
-  if (res?.[0]) {
-    const c = res[0];
-    const d = c.codeDepartement || c.code?.slice(0, 2) || '';
-    if (DEPT_CODES.includes(d)) {
-      return { label: labelCommune({ nom: c.nom, code: c.code, cps: c.codesPostaux || [] }), dept: d };
+  if (!revGeoDisabled) {
+    const url = `https://geo.api.gouv.fr/communes?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&fields=nom,code,codesPostaux,codeDepartement`;
+    try {
+      const res = await cached(url, { gap: 80, retries: 0, timeout: 7000 }, TTL * 5);
+      revGeoFails = 0;
+      if (res?.[0]) {
+        const c = res[0];
+        const d = c.codeDepartement || c.code?.slice(0, 2) || '';
+        if (DEPT_CODES.includes(d)) {
+          return { label: labelCommune({ nom: c.nom, code: c.code, cps: c.codesPostaux || [] }), dept: d };
+        }
+      }
+    } catch (e) {
+      revGeoFails++;
+      console.warn(`⚠ Géocodage inverse : ${e.message}`);
+      if (revGeoFails >= 4) {
+        revGeoDisabled = true;
+        console.warn('⚠ Géocodage inverse coupé pour la suite du run (4 échecs consécutifs)');
+      }
     }
   }
-  if (near.c && near.d < 7) {
+  if (near.c && near.d < 15) {
     return { label: labelCommune(near.c), dept: near.c.dept };
   }
   return null;
@@ -296,11 +313,7 @@ async function geocodeName(name) {
   if (!n) return null;
   const local = communeByName.get(n);
   if (local) return [local.lon, local.lat];
-  if (n.length < 4) return null;
-  const url = `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(name)}&fields=nom,centre,codeDepartement&boost=population&limit=5`;
-  const res = await attempt('Géocodage', () => cached(url, { gap: 40, retries: 0, timeout: 12000 }), []);
-  const hit = arr(res).find((c) => norm(c.nom) === n && c.centre && DEPT_CODES.includes(c.codeDepartement || ''));
-  return hit ? hit.centre.coordinates : null;
+  return null;
 }
 
 /* ───────────────────────── Lecture & classification ───────────────────────── */
@@ -462,15 +475,13 @@ async function fromDatatourisme() {
   const key = env.DATATOURISME_API_KEY;
   if (!key) { console.warn('⚠ DATATOURISME_API_KEY absente : source ignorée'); return []; }
   const opts = { headers: { 'X-API-Key': key }, gap: 120, retries: 1 };
-  const inseeFilter = DEPT_CODES.map((d) => `isLocatedAt.address.hasAddressCity.isPartOfDepartment.insee[eq]=${d}`).join(',');
   const filters = [
-    `filters=${encodeURIComponent(inseeFilter)}`,
     `geo_bounding=${BBOX.n},${BBOX.w},${BBOX.s},${BBOX.e}`,
   ];
   let objects = [];
   for (const f of filters) {
     let url = `${DT}/catalog?page_size=100&lang=fr&${f}`;
-    for (let page = 0; url && page < 150; page++) {
+    for (let page = 0; url && page < DT_MAX_PAGES; page++) {
       const res = await attempt('DATAtourisme', () => cached(url, opts), null);
       if (!res) break;
       objects.push(...arr(res.objects ?? res['@graph'] ?? res.results));
@@ -523,7 +534,7 @@ async function fromDatatourisme() {
     });
   }
 
-  const routeItems = items.filter((i) => i.route && i.uuid).slice(0, 220);
+  const routeItems = items.filter((i) => i.route && i.uuid).slice(0, 180);
   await runPool(routeItems, 6, async (item) => {
     const full = await attempt(`Détail ${item.titre}`, () => cached(`${DT}/catalog/${item.uuid}?lang=fr`, { ...opts, retries: 0, timeout: 15000 }), null);
     if (!full) return;
@@ -613,7 +624,7 @@ async function overpass(query) {
     try {
       const res = await cached(url, {
         method: 'POST', body: `data=${encodeURIComponent(`[out:json][timeout:25];${query}`)}`,
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, timeout: 35000, retries: 0, gap: 1200,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, timeout: 30000, retries: 0, gap: 1200,
       });
       if (res.remark && /error|timed out/i.test(res.remark) && !res.elements?.length) throw new Error(res.remark);
       return res.elements || [];
@@ -763,7 +774,7 @@ async function fromCulture() {
       ['musees-de-france-base-museofile', 'Muséofile'],
     ]) {
       for (let offset = 0; offset < 2000; offset += 100) {
-        const url = `https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/${dataset}/records?limit=100&offset=${offset}&where=${encodeURIComponent(`"${deptName}"`)}`;
+        const url = `https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/${dataset}/records?limit=100&offset=${offset}&where=${encodeURIComponent(`search("${deptName}")`)}`;
         const res = await attempt(`${source} ${deptName}`, () => cached(url, { headers, retries: 0, gap: 600, timeout: 15000 }), null);
         for (const r of arr(res?.results)) {
           const titre = cap(r.titre_editorial_de_la_notice || r.appellation_courante || r.nom_officiel || r.denomination_de_l_edifice || r.tico);
@@ -936,7 +947,7 @@ async function main() {
     return { ...c, trace, lon: start[0], lat: start[1], commune: info.label, dept: info.dept, ...elevationMetrics };
   });
 
-  const resolvedPlaces = await runPool(placeCandidates, 10, async (c) => {
+  const resolvedPlaces = await runPool(placeCandidates, 8, async (c) => {
     if (c.lat == null || c.lon == null || !inBox([c.lon, c.lat])) return null;
     const info = await resolveCommuneAndDept(c.lat, c.lon);
     if (!info) return null;
