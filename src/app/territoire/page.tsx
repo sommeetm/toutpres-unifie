@@ -337,7 +337,8 @@ function mapGeoCommune(item: GeoCommuneResponseItem): CommuneIndexItem {
     nom: item.nom,
     codePostal: item.codesPostaux?.[0] || "",
     departementCode: deptCode,
-    departementNom: item.departement?.nom || (deptCode ? `Département ${deptCode}` : ""),
+    departementNom:
+      item.departement?.nom || (deptCode ? `Département ${deptCode}` : ""),
     epciCode: item.epci?.code,
     epciNom: item.epci?.nom,
     population: item.population || 0,
@@ -1035,7 +1036,26 @@ export default function TerritoirePage() {
 
   useEffect(() => {
     setVisibleCount(SERVICES_PAGE_SIZE);
-  }, [selectedCommune?.insee, selectedCategory, serviceQuery, maxDistanceKm, userCoords]);
+  }, [
+    selectedCommune?.insee,
+    selectedCategory,
+    serviceQuery,
+    maxDistanceKm,
+    userCoords,
+  ]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const catParam = new URLSearchParams(window.location.search).get("cat");
+    if (!catParam) return;
+
+    const matched = QUICK_CATEGORIES.find(
+      (cat) => cat.id !== "ALL" && serviceMatchesCategory(cat.id, catParam)
+    );
+    if (matched) {
+      setSelectedCategory(matched.id);
+    }
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -1133,7 +1153,9 @@ export default function TerritoirePage() {
     Promise.all([
       staticUrl
         ? fetch(staticUrl, { cache: "no-store", signal: controller.signal })
-            .then((res) => (res.ok ? (res.json() as Promise<CommuneDetailPayload>) : null))
+            .then((res) =>
+              res.ok ? (res.json() as Promise<CommuneDetailPayload>) : null
+            )
             .catch(() => null)
         : Promise.resolve(null),
       (async (): Promise<SupabaseServiceRow[]> => {
@@ -1483,7 +1505,8 @@ export default function TerritoirePage() {
               Les services près de chez vous
             </h1>
             <p className="text-body text-ink-soft mt-1 max-w-2xl leading-relaxed">
-              Mairies, santé, services, démarches… retrouvez tous les services du quotidien près de chez vous.
+              Mairies, santé, services, démarches… retrouvez tous les services du
+              quotidien près de chez vous.
             </p>
           </div>
 
@@ -1544,7 +1567,8 @@ export default function TerritoirePage() {
                     Aucune commune choisie
                   </p>
                   <p className="text-[13px] text-ink-soft">
-                    Saisissez un nom ou code postal (tous départements), ou géolocalisez-vous
+                    Saisissez un nom ou code postal (tous départements), ou
+                    géolocalisez-vous
                   </p>
                 </div>
               </div>
@@ -1832,7 +1856,7 @@ export default function TerritoirePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {visibleServices.map((srv, idx) => (
                     <ServiceCard
-                      key={`commune-${selectedCommune.insee}-${idx}`}
+                      key={srv.idService || getServiceCanonicalKey(srv, idx)}
                       srv={srv}
                     />
                   ))}
