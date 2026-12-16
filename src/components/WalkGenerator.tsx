@@ -405,8 +405,6 @@ function escapeXml(str: string): string {
 
 function extractMeasuredElevationGainM(item: LieuOuBalade): number | null {
   const ext = item as BaladeJsonExtension;
-  if (ext.traceApproximatif) return null;
-
   const candidates = [
     ext.denivelePositifM,
     ext.dplus,
@@ -534,15 +532,24 @@ function buildCandidates(items: LieuOuBalade[]): Candidate[] {
     const ext = it as BaladeJsonExtension;
     const title = getItemTitle(it);
     const isCircuit = isPrebuiltCircuit(it);
-    const dist = isCircuit ? extractCircuitDistanceKm(it) : null;
+    const dist = extractCircuitDistanceKm(it);
     const rawDiff = normalizeStr(String(ext.difficulte || ""));
+
+    const effectiveLoopKm =
+      ext.type === "balade" &&
+      dist !== null &&
+      dist > 0 &&
+      dist <= MODE_CFG.velo.maxKm
+        ? dist
+        : 0;
+
     out.push({
       item: it,
       uid: `${ext.id ?? title}@${it.lat.toFixed(5)},${it.lon.toFixed(5)}`,
       title,
       lat: it.lat,
       lon: it.lon,
-      loopKm: dist !== null && dist <= MODE_CFG.velo.maxKm ? dist : 0,
+      loopKm: effectiveLoopKm,
       dplus: extractMeasuredElevationGainM(it),
       ficheLevel:
         rawDiff === "facile" || rawDiff === "modere" || rawDiff === "soutenu"
@@ -567,8 +574,6 @@ function modeAllows(
   includeExistingLoops: boolean
 ): boolean {
   if (c.modes.includes(mode)) return true;
-  // Si l'utilisateur souhaite inclure les boucles/sentiers existants à vélo,
-  // les sentiers terrestres balisés sont également éligibles (pratique VTT/gravel).
   if (
     includeExistingLoops &&
     mode === "velo" &&
@@ -620,7 +625,7 @@ function evaluateRouteDifficulty(params: {
 } {
   const { mode, stops, totalDistanceKm } = params;
 
-  const loops = stops.filter((s) => s.loopKm > 0);
+  const loops = stops.filter((s) => s.loopKm > 0 || s.isCircuit);
   const measured = loops.filter((s) => s.dplus !== null);
   const elevationGainM =
     measured.length > 0
@@ -850,8 +855,6 @@ function buildStops(params: {
   const allSeeds = sample.filter((c) => tourKm(start, [c], mode) <= maxKm);
   if (allSeeds.length === 0) return null;
 
-  // Quand "Inclure les boucles & sentiers existants" est coché, on privilégie
-  // au moins une boucle/sentier existant du secteur dans le tirage initial.
   const circuitSeeds = includeExistingLoops
     ? allSeeds.filter((c) => c.loopKm > 0 || c.isCircuit)
     : [];
