@@ -79,9 +79,29 @@ async function runPool(list, concurrency, fn) {
 
 function parseNum(v) {
   if (typeof v === 'number') return Number.isFinite(v) ? v : NaN;
-  if (typeof v === 'string') return Number(v.replace(',', '.').trim());
+  if (typeof v === 'string') {
+    const m = v.replace(',', '.').match(/-?\d+(?:\.\d+)?/);
+    return m ? Number(m[0]) : NaN;
+  }
   if (v && typeof v === 'object') return parseNum(v['@value'] ?? v.value ?? v['#text']);
   return NaN;
+}
+
+function extractTourDistanceKm(node) {
+  let foundKm = null;
+  walk(node, (n) => {
+    if (foundKm !== null || typeof n !== 'object' || Array.isArray(n)) return;
+    for (const [k, v] of Object.entries(n)) {
+      if (/tourdistance|distance/i.test(k)) {
+        const num = parseNum(Array.isArray(v) ? v[0] : v);
+        if (Number.isFinite(num) && num > 0) {
+          foundKm = num > 300 ? num / 1000 : num;
+          return;
+        }
+      }
+    }
+  });
+  return foundKm;
 }
 
 function km(a, b) {
@@ -251,13 +271,6 @@ async function loadGeo() {
     };
   }
   console.log(`Départements : ${DEPT_CODES.join(', ')} · communes : ${communes.length} · bbox : ${JSON.stringify(BBOX)}`);
-}
-
-function deptAt([x, y]) {
-  for (const p of polygonsByDept) {
-    if (p.rings.some((ring) => pointInRing([x, y], ring))) return p.code;
-  }
-  return null;
 }
 
 const nearestCommune = (lat, lon) => communes.reduce((best, c) => {
@@ -521,7 +534,7 @@ async function fromDatatourisme() {
     });
     walk(o, (n) => { if (typeof n === 'string' && /^https?:\/\/.*\.gpx(\?|$)/i.test(n)) gpxUrl ||= n; });
 
-    const meters = parseNum(arr(o.tourDistance)[0]);
+    const longueurKm = extractTourDistanceKm(o);
     items.push({
       key: `dt:${o.uuid ?? o.uri ?? o['@id'] ?? titre}`,
       uuid: o.uuid,
@@ -529,7 +542,7 @@ async function fromDatatourisme() {
       route,
       categorie: route ? routeCategory(`${types} ${titre}`) : placeCategory(titre, types),
       lat: pos.lat, lon: pos.lon, short, long, image: route ? null : image, gpxUrl,
-      longueurKm: meters > 0 ? meters / 1000 : null,
+      longueurKm,
       sources: ['DATAtourisme / Offices de Tourisme'], rank: 80,
     });
   }
@@ -544,8 +557,8 @@ async function fromDatatourisme() {
     if (long) item.long ||= long;
     if (short) item.short ||= short;
     walk(full, (n) => { if (typeof n === 'string' && /^https?:\/\/.*\.gpx(\?|$)/i.test(n)) item.gpxUrl ||= n; });
-    const meters = parseNum(arr(full.tourDistance)[0]);
-    if (meters > 0 && !item.longueurKm) item.longueurKm = meters / 1000;
+    const distKm = extractTourDistanceKm(full);
+    if (distKm && !item.longueurKm) item.longueurKm = distKm;
   });
 
   return items;
@@ -971,14 +984,17 @@ async function main() {
     const long = clean(c.long || c.short);
     const computedTraceKm = c.route ? traceLengthKm(c.trace?.segs) : 0;
     const hasRealGeometry = Boolean(c.route && c.trace && !c.trace.approx && computedTraceKm > 0);
+    const approxRouteKm = c.route && computedTraceKm >= 0.3
+      ? computedTraceKm * (c.categorie === CAT.velo ? 1.2 : 1.25)
+      : null;
     const rawRouteKm = c.route
       ? (typeof c.longueurKm === 'number' && Number.isFinite(c.longueurKm) && c.longueurKm > 0
         ? c.longueurKm
         : hasRealGeometry
           ? computedTraceKm
-          : null)
+          : approxRouteKm)
       : null;
-    const distanceKm = rawRouteKm !== null ? Number(rawRouteKm.toFixed(1)) : null;
+    const distanceKm = rawRouteKm !== null && rawRouteKm > 0 ? Number(rawRouteKm.toFixed(1)) : null;
     const deptLabel = DEPT_LABELS[c.dept] || c.dept || 'Territoire';
     const fallbackText = `${c.categorie} à ${c.commune.replace(/ \(.*/, '')} (${deptLabel})${distanceKm ? `, environ ${Math.round(distanceKm)} km` : ''}.`;
     const description = summarize(clean(c.short) || fallbackText);
