@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Bookmark,
@@ -226,6 +226,8 @@ export default function SortirAutourDeMoiPage() {
   const [overrideInput, setOverrideInput] = useState("");
   const [showOverrideInput, setShowOverrideInput] = useState(false);
 
+  const overrideInputRef = useRef<HTMLInputElement | null>(null);
+
   const origin = customOrigin ?? portalOrigin;
   const hasOrigin = origin !== null;
 
@@ -243,6 +245,17 @@ export default function SortirAutourDeMoiPage() {
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [onlySaved, setOnlySaved] = useState(false);
   const [copiedCarnet, setCopiedCarnet] = useState(false);
+
+  const openOverrideInputWithScroll = () => {
+    setShowOverrideInput(true);
+    window.setTimeout(() => {
+      overrideInputRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      overrideInputRef.current?.focus({ preventScroll: true });
+    }, 80);
+  };
 
   useEffect(() => {
     try {
@@ -582,7 +595,7 @@ export default function SortirAutourDeMoiPage() {
 
               <button
                 type="button"
-                onClick={() => setShowOverrideInput((v) => !v)}
+                onClick={openOverrideInputWithScroll}
                 className="min-h-11 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-control bg-surface border border-line text-ink font-display text-small font-bold hover:border-primary transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span>Saisir une commune</span>
@@ -621,7 +634,11 @@ export default function SortirAutourDeMoiPage() {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setShowOverrideInput((v) => !v)}
+                    onClick={() =>
+                      showOverrideInput
+                        ? setShowOverrideInput(false)
+                        : openOverrideInputWithScroll()
+                    }
                     className="text-xs font-display font-bold text-ink-soft hover:text-primary cursor-pointer"
                   >
                     {showOverrideInput
@@ -642,6 +659,7 @@ export default function SortirAutourDeMoiPage() {
               {showOverrideInput && (
                 <div className="relative pt-1">
                   <input
+                    ref={overrideInputRef}
                     type="text"
                     value={overrideInput}
                     onChange={(e) => setOverrideInput(e.target.value)}
