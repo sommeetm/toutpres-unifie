@@ -141,10 +141,14 @@ const MODE_CFG: Record<
   ModePratique,
   { paceKmh: number; sinuosity: number; maxKm: number }
 > = {
-  pedestre: { paceKmh: 4.0, sinuosity: 1.25, maxKm: 40 },
+  pedestre: { paceKmh: 4.0, sinuosity: 1.25, maxKm: 25 },
   velo: { paceKmh: 20.0, sinuosity: 1.2, maxKm: 100 },
   eau: { paceKmh: 4.5, sinuosity: 1.25, maxKm: 30 },
 };
+
+const MAX_PEDESTRIAN_LEG_KM = 3.5;
+const MAX_PEDESTRIAN_UNTRACKED_KM = 9.0;
+const PEDESTRIAN_CAR_OR_BIKE_ADVICE_KM = 4.5;
 
 const MIN_STOP_SPACING_KM = 0.15;
 const ATTEMPTS = 70;
@@ -624,7 +628,7 @@ const levelLabel = (id: LevelId) =>
 function rankByKm(km: number, mode: ModePratique): number {
   if (mode === "velo") return km >= 40 ? 2 : km >= 18 ? 1 : 0;
   if (mode === "eau") return km >= 18 ? 2 : km >= 8 ? 1 : 0;
-  return km >= 15 ? 2 : km >= 6 ? 1 : 0;
+  return km >= 12 ? 2 : km >= 5 ? 1 : 0;
 }
 
 function rankByDplus(dplus: number, mode: ModePratique): number {
@@ -702,6 +706,15 @@ function legDistanceKm(
   mode: ModePratique
 ): number {
   return haversineKm(aLat, aLon, bLat, bLon) * MODE_CFG[mode].sinuosity;
+}
+
+function isPedestrianLegSafe(
+  km: number,
+  mode: ModePratique,
+  hasCircuit: boolean
+): boolean {
+  if (mode !== "pedestre" || hasCircuit) return true;
+  return km <= MAX_PEDESTRIAN_LEG_KM;
 }
 
 function tourKm(
@@ -803,6 +816,54 @@ function assembleLegs(
   return legs;
 }
 
+function isRouteSafeForMode(
+  start: StartPoint,
+  stops: Candidate[],
+  legs: RouteLegDetail[],
+  mode: ModePratique
+): boolean {
+  if (mode !== "pedestre") return true;
+  const hasCircuit = stops.some((s) => s.loopKm > 0 || s.isCircuit);
+  if (hasCircuit) return true;
+
+  const totalKm = legs.reduce((sum, l) => sum + l.distanceKm, 0);
+  if (totalKm > MAX_PEDESTRIAN_UNTRACKED_KM) return false;
+
+  const firstLeg = legDistanceKm(
+    start.lat,
+    start.lon,
+    stops[0]?.lat ?? start.lat,
+    stops[0]?.lon ?? start.lon,
+    mode
+  );
+  if (!isPedestrianLegSafe(firstLeg, mode, false)) return false;
+
+  for (let i = 1; i < stops.length; i++) {
+    const seg = legDistanceKm(
+      stops[i - 1].lat,
+      stops[i - 1].lon,
+      stops[i].lat,
+      stops[i].lon,
+      mode
+    );
+    if (!isPedestrianLegSafe(seg, mode, false)) return false;
+  }
+
+  const lastStop = stops[stops.length - 1];
+  if (lastStop) {
+    const ret = legDistanceKm(
+      lastStop.lat,
+      lastStop.lon,
+      start.lat,
+      start.lon,
+      mode
+    );
+    if (!isPedestrianLegSafe(ret, mode, false)) return false;
+  }
+
+  return true;
+}
+
 function buildStops(params: {
   start: StartPoint;
   pool: Candidate[];
@@ -812,6 +873,7 @@ function buildStops(params: {
   maxStops: number;
   maxRadiusKm?: number;
   includeExistingLoops: boolean;
+  enforcePedestrianSafety?: boolean;
   rng: () => number;
 }): Candidate[] | null {
   const {
@@ -823,6 +885,7 @@ function buildStops(params: {
     maxStops,
     maxRadiusKm,
     includeExistingLoops,
+    enforcePedestrianSafety = true,
     rng,
   } = params;
 
@@ -878,7 +941,7 @@ function buildStops(params: {
     ? allSeeds.filter((c) => c.loopKm > 0 || c.isCircuit)
     : [];
   const seedPool =
-    circuitSeeds.length > 0 && rng() < 0.8 ? circuitSeeds : allSeeds;
+    circuitSeeds.length > 0 && rng() < 0.85 ? circuitSeeds : allSeeds;
 
   const stops: Candidate[] = [seedPool[Math.floor(rng() * seedPool.length)]];
 
@@ -898,6 +961,13 @@ function buildStops(params: {
       let bestKm = Infinity;
       for (let pos = 0; pos <= stops.length; pos++) {
         const trial = [...stops.slice(0, pos), c, ...stops.slice(pos)];
+        if (
+          enforcePedestrianSafety &&
+          mode === "pedestre" &&
+          !isRouteSafeForMode(start, trial, assembleLegs(start, trial, mode), mode)
+        ) {
+          continue;
+        }
         const km = tourKm(start, trial, mode);
         if (km < bestKm) {
           bestKm = km;
@@ -906,7 +976,7 @@ function buildStops(params: {
       }
       if (bestKm <= maxKm) {
         const bonus =
-          includeExistingLoops && (c.loopKm > 0 || c.isCircuit) ? -1.5 : 0;
+          includeExistingLoops && (c.loopKm > 0 || c.isCircuit) ? -2.0 : 0;
         options.push({ c, pos: bestPos, km: bestKm, bonus });
       }
     }
@@ -1058,9 +1128,14 @@ function generateIdea(p: GenerateParams): WalkIdea {
     });
   }
 
+  const effectiveMaxKm =
+    mode === "pedestre"
+      ? Math.min(cfg.maxKm, MAX_PEDESTRIAN_UNTRACKED_KM + 6)
+      : cfg.maxKm;
+
   const tMin = (dur.minMinutes / 60) * cfg.paceKmh;
-  const tMax = Math.min((dur.maxMinutes / 60) * cfg.paceKmh, cfg.maxKm);
-  const win = { min: Math.min(tMin, tMax), max: tMax };
+  const tMax = Math.min((dur.maxMinutes / 60) * cfg.paceKmh, effectiveMaxKm);
+  const win = { min: Math.min(tMin, tMax), max: Math.max(tMin, tMax) };
   const gap = (km: number) =>
     km < win.min ? win.min - km : km > win.max ? km - win.max : 0;
 
@@ -1078,7 +1153,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
       )
     : modePool;
   const basePool = radiusPool.filter(
-    (c) => tourKm(start, [c], mode) <= win.max
+    (c) => tourKm(start, [c], mode) <= Math.max(win.max, effectiveMaxKm)
   );
   const radiusKm = hasRadiusLimit
     ? radiusPreset.maxRadiusKm
@@ -1111,7 +1186,8 @@ function generateIdea(p: GenerateParams): WalkIdea {
     useAmbiance: boolean,
     strictWindow: boolean,
     capMaxKm: number,
-    maxRadKm?: number
+    maxRadKm?: number,
+    enforcePedestrianSafety = true
   ) => {
     const pool = useAmbiance
       ? sourcePool.filter((c) => matchesAmbiance(c, amb))
@@ -1135,13 +1211,20 @@ function generateIdea(p: GenerateParams): WalkIdea {
         maxStops: dur.maxStops,
         maxRadiusKm: maxRadKm,
         includeExistingLoops,
+        enforcePedestrianSafety,
         rng,
       });
       if (!stops) continue;
       const legs = assembleLegs(start, stops, mode);
+      if (
+        enforcePedestrianSafety &&
+        !isRouteSafeForMode(start, stops, legs, mode)
+      ) {
+        continue;
+      }
       const km = r1(legs.reduce((s, l) => s + l.distanceKm, 0));
       const g = gap(km);
-      if (strictWindow && g > 0.2) continue;
+      if (strictWindow && g > 0.25) continue;
       if (useLevel && difficultyId !== "all") {
         const d = evaluateRouteDifficulty({
           mode,
@@ -1152,7 +1235,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
       }
       const circuitBonus =
         includeExistingLoops && stops.some((s) => s.loopKm > 0 || s.isCircuit)
-          ? -1.5
+          ? -2.0
           : 0;
       found.push({
         stops,
@@ -1187,6 +1270,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
     strict: boolean;
     maxCap: number;
     maxRad?: number;
+    safePedestrian: boolean;
     note: string | null;
   }[] = [
     {
@@ -1196,6 +1280,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
       strict: true,
       maxCap: win.max,
       maxRad: activeMaxRad,
+      safePedestrian: true,
       note: null,
     },
   ];
@@ -1208,6 +1293,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
       strict: true,
       maxCap: win.max,
       maxRad: activeMaxRad,
+      safePedestrian: true,
       note: `Aucun parcours « ${levelText} » dans ce secteur avec ces critères : le niveau n'a pas pu être respecté.`,
     });
   }
@@ -1219,6 +1305,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
       strict: true,
       maxCap: win.max,
       maxRad: activeMaxRad,
+      safePedestrian: true,
       note: `Pas assez de lieux « ${amb.label} » à proximité : l'ambiance n'a pas pu être respectée.`,
     });
   }
@@ -1227,25 +1314,47 @@ function generateIdea(p: GenerateParams): WalkIdea {
     level: false,
     amb: false,
     strict: false,
-    maxCap: basePool.length > 0 ? win.max : cfg.maxKm,
+    maxCap: effectiveMaxKm,
     maxRad: activeMaxRad,
+    safePedestrian: true,
     note: null,
   });
+
+  if (mode === "pedestre") {
+    steps.push({
+      pool: modePool,
+      level: false,
+      amb: false,
+      strict: false,
+      maxCap: cfg.maxKm,
+      maxRad: undefined,
+      safePedestrian: false,
+      note: null,
+    });
+  }
 
   let chosen: ReturnType<typeof attempt> = null;
   for (const s of steps) {
     if (s.pool.length === 0) continue;
     if (s.note) notes.push(s.note);
-    chosen = attempt(s.pool, s.level, s.amb, s.strict, s.maxCap, s.maxRad);
+    chosen = attempt(
+      s.pool,
+      s.level,
+      s.amb,
+      s.strict,
+      s.maxCap,
+      s.maxRad,
+      s.safePedestrian
+    );
     if (chosen) {
       if (!s.strict) {
         if (chosen.km < win.min) {
           notes.push(
-            `Peu de lieux à proximité (${activeSearchPool.length} dans un rayon d'environ ${radiusKm} km) : cette balade est plus courte que « ${dur.label} ». Les distances sont réelles, sans rallonge artificielle.`
+            `Peu de lieux proches adaptés (${activeSearchPool.length} dans un rayon d'environ ${radiusKm} km) : cette proposition est plus courte que « ${dur.label} ». Les distances sont réelles, sans rallonge artificielle.`
           );
         } else if (chosen.km > win.max) {
           notes.push(
-            `Cette balade dépasse un peu la durée demandée (« ${dur.label} »).`
+            `Cette proposition dépasse un peu la durée demandée (« ${dur.label} »).`
           );
         }
       }
@@ -1268,6 +1377,19 @@ function generateIdea(p: GenerateParams): WalkIdea {
   const { stops, legs } = chosen;
   const totalKm = r1(legs.reduce((s, l) => s + l.distanceKm, 0));
   const totalMin = legs.reduce((s, l) => s + l.durationMinutes, 0);
+  const hasCircuitInStops = stops.some((s) => s.loopKm > 0 || s.isCircuit);
+
+  if (
+    mode === "pedestre" &&
+    (!hasCircuitInStops || totalKm > PEDESTRIAN_CAR_OR_BIKE_ADVICE_KM)
+  ) {
+    notes.push(
+      hasCircuitInStops
+        ? `À pied, privilégie le vélo ou la voiture pour rejoindre le départ de la boucle/du sentier si l'approche est longue, afin d'éviter la marche sur routes fréquentées.`
+        : `Aucune boucle ou sentier balisé n'est relié ici : pour préserver ta sécurité et éviter les liaisons routières à pied, privilégie le vélo ou la voiture entre les points éloignés et effectue la marche sur un sentier ou une boucle inscrite.`
+    );
+  }
+
   const diff = evaluateRouteDifficulty({
     mode,
     stops,
@@ -1290,7 +1412,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
       ? loopType === "Boucle"
         ? "Boucle nautique"
         : "Sortie sur l'eau"
-      : loopType === "Boucle"
+      : hasCircuitInStops
       ? "Boucle pédestre"
       : "Balade pédestre";
   const title = singleCircuit
@@ -1307,7 +1429,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
       )} km au total, ${formatDurationLabel(
         totalMin
       )} de déplacement ${modeText}. ${amb.hint}`
-    : `${loopType} ${modeText} au départ de ${start.label} : ${fmtKm(
+    : `${prefix} au départ de ${start.label} : ${fmtKm(
         totalKm
       )} km, ${formatDurationLabel(totalMin)} de déplacement, ${
         stops.length
