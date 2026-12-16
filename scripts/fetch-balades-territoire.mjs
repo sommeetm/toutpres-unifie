@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/fetch-balades-territoire.mjs — Collecte balades & patrimoine (Somme + départements ajoutés)
+// scripts/fetch-balades-territoire.mjs — Collecte unifiée balades & patrimoine + tracés GPX/SVG
 // Node 20+, aucune dépendance externe.
 
 import { mkdir, readFile, writeFile, rename, unlink } from 'node:fs/promises';
@@ -28,14 +28,13 @@ const DEPT_LABELS = {
   '62': 'Pas-de-Calais (62)',
 };
 
-const REF = { lat: Number(env.REF_LAT || 49.8942), lon: Number(env.REF_LON || 2.2957) };
 let BBOX = { s: 48.8, w: 1.35, n: 50.45, e: 4.25 };
 const MIN_ITEMS = Number(env.MIN_ITEMS || 40);
 const MAX_ITEMS = Number(env.MAX_ITEMS || 1500);
 const MAX_ROUTES = Number(env.MAX_ROUTES || 450);
 const DT_MAX_PAGES = Number(env.DT_MAX_PAGES || 60);
 const TTL = Number(env.CACHE_TTL_H || 144) * 3600e3;
-const UA = `ToutPresTerritoire/3.0 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
+const UA = `ToutPresTerritoire/3.1 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
 
 const CAT = {
   unesco: 'Site UNESCO & patrimoine majeur',
@@ -62,6 +61,12 @@ const makeId = (title, key) => `${norm(title).replace(/ /g, '-').slice(0, 60) ||
 const xml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const inBox = ([lon, lat]) => lat >= BBOX.s && lat <= BBOX.n && lon >= BBOX.w && lon <= BBOX.e;
 const summarize = (s) => (s.length <= 220 ? s : `${s.slice(0, 219).replace(/\s+\S*$/, '')}…`);
+
+function hashSeed(str = '') {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  return (h % 360) * (Math.PI / 180);
+}
 
 async function runPool(list, concurrency, fn) {
   const results = new Array(list.length);
@@ -217,15 +222,6 @@ function extractRings(geom) {
   if (geom.type === 'Polygon') return [geom.coordinates[0]];
   if (geom.type === 'MultiPolygon') return geom.coordinates.map((p) => p[0]);
   return [];
-}
-
-function pointInRing([x, y], ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i], [xj, yj] = ring[j];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
 }
 
 async function loadGeo() {
@@ -488,9 +484,7 @@ async function fromDatatourisme() {
   const key = env.DATATOURISME_API_KEY;
   if (!key) { console.warn('⚠ DATATOURISME_API_KEY absente : source ignorée'); return []; }
   const opts = { headers: { 'X-API-Key': key }, gap: 120, retries: 1 };
-  const filters = [
-    `geo_bounding=${BBOX.n},${BBOX.w},${BBOX.s},${BBOX.e}`,
-  ];
+  const filters = [`geo_bounding=${BBOX.n},${BBOX.w},${BBOX.s},${BBOX.e}`];
   let objects = [];
   for (const f of filters) {
     let url = `${DT}/catalog?page_size=100&lang=fr&${f}`;
@@ -810,6 +804,8 @@ async function fromCulture() {
   return items;
 }
 
+/* ───────────────────────── Assemblage & génération OSRM/Overpass des tracés ───────────────────────── */
+
 function stitch(segments) {
   const rest = segments.filter((s) => s.length > 1).map((s) => [...s]);
   const near = (a, b) => km({ lon: a[0], lat: a[1] }, { lon: b[0], lat: b[1] }) < 0.06;
@@ -864,8 +860,50 @@ async function stagesFromText(item) {
   return mentioned.length > points.length ? mentioned : points;
 }
 
+async function fetchWaterwaySegment(lat, lon, distanceKm = 6) {
+  const radiusM = Math.max(2000, Math.min(Math.round((distanceKm || 6) * 700), 7000));
+  const query = `[out:json][timeout:18];(way["waterway"~"river|canal|stream|ditch|drain"](around:${radiusM},${lat},${lon});way["natural"="water"](around:${radiusM},${lat},${lon}););out geom;`;
+  const elements = await attempt('Tracé nautique OSM', () => overpass(query), []);
+  const segs = elements
+    .filter((el) => el.type === 'way' && Array.isArray(el.geometry) && el.geometry.length >= 2)
+    .map((w) => w.geometry.map((pt) => [Number(pt.lon.toFixed(6)), Number(pt.lat.toFixed(6))]));
+  const stitched = stitch(segs);
+  return stitched[0] && stitched[0].length >= 6 ? stitched[0] : null;
+}
+
+async function fetchOsrmLoopSegment(lat, lon, distanceKm = 6, seedAngle = 0, profile = 'foot') {
+  const maxRadius = profile === 'foot' ? 4.5 : 11;
+  const radiusKm = Math.max(0.5, Math.min((distanceKm || 6) / 4.2, maxRadius));
+  const dLat = radiusKm / 111.32;
+  const dLon = radiusKm / (111.32 * Math.cos((lat * Math.PI) / 180));
+
+  const angles = [seedAngle, seedAngle + (2 * Math.PI) / 3, seedAngle + (4 * Math.PI) / 3];
+  const wp0 = [lon, lat];
+  const waypoints = [wp0];
+  for (const a of angles) {
+    waypoints.push([
+      lon + dLon * (Math.cos(a) - Math.cos(seedAngle) * 0.5),
+      lat + dLat * (Math.sin(a) - Math.sin(seedAngle) * 0.5),
+    ]);
+  }
+  waypoints.push(wp0);
+
+  const coordsParam = waypoints.map((p) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`).join(';');
+  const profiles = profile === 'foot' ? ['foot', 'driving'] : ['driving'];
+
+  for (const prof of profiles) {
+    const url = `https://router.project-osrm.org/route/v1/${prof}/${coordsParam}?overview=full&geometries=geojson`;
+    const data = await attempt(`OSRM ${prof}`, () => cached(url, { gap: 450, retries: 1, timeout: 10000 }), null);
+    const geom = data?.routes?.[0]?.geometry?.coordinates;
+    if (Array.isArray(geom) && geom.length >= 6) {
+      return geom.map(([gLon, gLat]) => [Number(gLon.toFixed(6)), Number(gLat.toFixed(6))]);
+    }
+  }
+  return null;
+}
+
 function loopAround([lon, lat], lengthTarget) {
-  const r = Math.min(Math.max((lengthTarget || 9) / (2 * Math.PI), 0.8), 6);
+  const r = Math.min(Math.max((lengthTarget || 6) / (2 * Math.PI), 0.6), 6);
   return Array.from({ length: 25 }, (_, i) => {
     const a = (i / 24) * 2 * Math.PI;
     return [lon + (r * Math.sin(a)) / (111.32 * Math.cos((lat * Math.PI) / 180)), lat + (r * (Math.cos(a) - 1)) / 110.57];
@@ -888,14 +926,54 @@ async function buildTrace(item) {
 
   const points = await stagesFromText(item);
   if (points.length >= 2) return { segs: clip([points]), approx: true };
+
   const start = item.lat != null ? [item.lon, item.lat] : points[0];
-  return start ? { segs: clip([loopAround(start, item.longueurKm)]), approx: true } : { segs: [], approx: true };
+  if (!start) return { segs: [], approx: true };
+
+  const isNautique = item.categorie === CAT.eau;
+  const isPedestre = item.categorie === CAT.rando || item.categorie === CAT.nature;
+  const generated = isNautique
+    ? await fetchWaterwaySegment(start[1], start[0], item.longueurKm || 6)
+    : await fetchOsrmLoopSegment(start[1], start[0], item.longueurKm || (isPedestre ? 6 : 12), hashSeed(item.key || item.titre), isPedestre ? 'foot' : 'driving');
+
+  if (generated && generated.length >= 6) {
+    return { segs: clip([generated]), approx: true };
+  }
+
+  return { segs: clip([loopAround(start, item.longueurKm)]), approx: true };
 }
 
-function svgMap(title, { point = null }) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${xml(title)}">`
-    + `<title>${xml(title)}</title><rect width="640" height="360" fill="#FBF6EC"/>`
-    + (point ? `<circle cx="320" cy="180" r="8" fill="#0F4C5C" stroke="#fff" stroke-width="2"/>` : '')
+function svgMap(title, trace, distanceKm = null) {
+  const pts = trace?.segs?.flat() || [];
+  if (pts.length < 2) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="${xml(title)}">`
+      + `<title>${xml(title)}</title><rect width="640" height="360" fill="#FBF6EC"/>`
+      + `<circle cx="320" cy="180" r="8" fill="#0F4C5C" stroke="#fff" stroke-width="2"/></svg>\n`;
+  }
+  const lons = pts.map((p) => p[0]);
+  const lats = pts.map((p) => p[1]);
+  const minLon = Math.min(...lons), maxLon = Math.max(...lons);
+  const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+  const spanLon = Math.max(maxLon - minLon, 0.004);
+  const spanLat = Math.max(maxLat - minLat, 0.004);
+  const W = 640, H = 360, pad = 44;
+
+  const svgPoints = pts
+    .map(([lon, lat]) => {
+      const x = pad + ((lon - minLon) / spanLon) * (W - pad * 2);
+      const y = H - pad - ((lat - minLat) / spanLat) * (H - pad * 2);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+  const start = svgPoints.split(' ')[0].split(',');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`
+    + `<rect width="${W}" height="${H}" fill="#F6F3EC"/>`
+    + `<polyline fill="none" stroke="#0B6B5D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="${svgPoints}"/>`
+    + `<circle cx="${start[0]}" cy="${start[1]}" r="7" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>`
+    + `<rect x="20" y="20" rx="10" ry="10" width="600" height="44" fill="#FFFFFF" fill-opacity="0.9"/>`
+    + `<text x="34" y="47" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1B2A3A">${xml(title.slice(0, 56))}</text>`
+    + (distanceKm ? `<text x="606" y="47" text-anchor="end" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0B6B5D">${distanceKm} km</text>` : '')
     + `</svg>\n`;
 }
 
@@ -903,7 +981,7 @@ function gpxDoc(title, segs, approx) {
   const pt = (tag, [lon, lat, ele]) => (Number.isFinite(ele)
     ? `<${tag} lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}"><ele>${ele.toFixed(1)}</ele></${tag}>`
     : `<${tag} lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}"/>`);
-  const warning = approx ? 'Tracé indicatif reconstitué à partir des étapes : ne pas utiliser pour la navigation.' : 'Données © contributeurs OpenStreetMap / offices de tourisme.';
+  const warning = approx ? 'Tracé indicatif reconstitué : ne pas utiliser pour la navigation.' : 'Données © contributeurs OpenStreetMap / offices de tourisme.';
   const body = approx
     ? segs.map((s) => `<rte><name>${xml(title)}</name>${s.map((p) => pt('rtept', p)).join('')}</rte>`).join('')
     : `<trk><name>${xml(title)}</name>${segs.map((s) => `<trkseg>${s.map((p) => pt('trkpt', p)).join('')}</trkseg>`).join('')}</trk>`;
@@ -983,16 +1061,12 @@ async function main() {
     const id = makeId(c.titre, c.key);
     const long = clean(c.long || c.short);
     const computedTraceKm = c.route ? traceLengthKm(c.trace?.segs) : 0;
-    const hasRealGeometry = Boolean(c.route && c.trace && !c.trace.approx && computedTraceKm > 0);
-    const approxRouteKm = c.route && computedTraceKm >= 0.3
-      ? computedTraceKm * (c.categorie === CAT.velo ? 1.2 : 1.25)
-      : null;
     const rawRouteKm = c.route
       ? (typeof c.longueurKm === 'number' && Number.isFinite(c.longueurKm) && c.longueurKm > 0
         ? c.longueurKm
-        : hasRealGeometry
+        : computedTraceKm >= 0.3
           ? computedTraceKm
-          : approxRouteKm)
+          : null)
       : null;
     const distanceKm = rawRouteKm !== null && rawRouteKm > 0 ? Number(rawRouteKm.toFixed(1)) : null;
     const deptLabel = DEPT_LABELS[c.dept] || c.dept || 'Territoire';
@@ -1005,7 +1079,7 @@ async function main() {
 
     let image = c.route ? null : c.image;
     if (!image) {
-      files.push([path.join(MAPS, `${id}.svg`), svgMap(c.titre, c.trace || { point: [c.lon, c.lat] })]);
+      files.push([path.join(MAPS, `${id}.svg`), svgMap(c.titre, c.trace, distanceKm)]);
       image = `/maps/${id}.svg`;
     }
     if (c.route) files.push([path.join(GPX, `${id}.gpx`), gpxDoc(c.titre, c.trace.segs, c.trace.approx)]);
