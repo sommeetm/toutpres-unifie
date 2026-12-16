@@ -5,6 +5,16 @@ import { Route, Satellite } from "lucide-react";
 import type { LieuOuBalade } from "@/types/balade";
 
 const TILE_SIZE = 256;
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
+
+function resolveGpxUrl(gpxPath: string): string {
+  if (/^https?:\/\//i.test(gpxPath)) return gpxPath;
+  if (BASE_PATH && (gpxPath === BASE_PATH || gpxPath.startsWith(`${BASE_PATH}/`))) {
+    return gpxPath;
+  }
+  const clean = gpxPath.startsWith("/") ? gpxPath : `/${gpxPath}`;
+  return `${BASE_PATH}${clean}`;
+}
 
 function lonToWorldX(lon: number, z: number): number {
   return ((lon + 180) / 360) * TILE_SIZE * Math.pow(2, z);
@@ -98,9 +108,7 @@ export default function VignetteSatellite({
 
     if (!item.gpx) return;
 
-    const gpxUrl = item.gpx.startsWith("http")
-      ? item.gpx
-      : new URL(item.gpx.replace(/^\//, ""), window.location.href).toString();
+    const gpxUrl = resolveGpxUrl(item.gpx);
 
     fetch(gpxUrl)
       .then((res) => (res.ok ? res.text() : null))
