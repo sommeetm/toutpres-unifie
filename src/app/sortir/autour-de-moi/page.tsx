@@ -278,6 +278,7 @@ export default function SortirAutourDeMoiPage() {
 
   const [events, setEvents] = useState<RadarEvent[]>([]);
   const [dbCommunes, setDbCommunes] = useState<CommuneRow[]>([]);
+  const [geocodedCommunes, setGeocodedCommunes] = useState<Record<string, GeoPoint>>({});
   const [loading, setLoading] = useState(true);
 
   const [customOrigin, setCustomOrigin] = useState<GeoPoint | null>(null);
@@ -287,6 +288,7 @@ export default function SortirAutourDeMoiPage() {
   const [searchingCommune, setSearchingCommune] = useState(false);
 
   const overrideInputRef = useRef<HTMLInputElement | null>(null);
+  const attemptedGeocodeKeysRef = useRef<Set<string>>(new Set());
 
   const origin = customOrigin ?? portalOrigin;
   const hasOrigin = origin !== null;
@@ -377,12 +379,37 @@ export default function SortirAutourDeMoiPage() {
           .limit(500),
       ]);
 
-      if (!evRes.error && evRes.data) {
-        setEvents(evRes.data as unknown as RadarEvent[]);
+      const loadedEvents =
+        !evRes.error && evRes.data ? (evRes.data as unknown as RadarEvent[]) : [];
+      const loadedCommunes =
+        !comRes.error && comRes.data ? (comRes.data as CommuneRow[]) : [];
+
+      const missingCommuneNames = Array.from(
+        new Set(
+          loadedEvents
+            .filter(
+              (ev) =>
+                (ev.latitude == null || ev.longitude == null) &&
+                Boolean(ev.commune_name)
+            )
+            .map((ev) => ev.commune_name.trim())
+        )
+      );
+
+      let mergedCommunes = loadedCommunes;
+      if (missingCommuneNames.length > 0) {
+        const { data: extraCom } = await supabase
+          .from("communes")
+          .select("name, latitude, longitude")
+          .in("name", missingCommuneNames);
+
+        if (Array.isArray(extraCom) && extraCom.length > 0) {
+          mergedCommunes = [...loadedCommunes, ...(extraCom as CommuneRow[])];
+        }
       }
-      if (!comRes.error && comRes.data) {
-        setDbCommunes(comRes.data as CommuneRow[]);
-      }
+
+      setEvents(loadedEvents);
+      setDbCommunes(mergedCommunes);
       setLoading(false);
     }
 
@@ -488,6 +515,11 @@ export default function SortirAutourDeMoiPage() {
         }
       }
     }
+    for (const [key, pt] of Object.entries(geocodedCommunes)) {
+      if (!m.has(key)) {
+        m.set(key, pt);
+      }
+    }
     for (const ev of events) {
       if (
         ev.commune_name &&
@@ -505,31 +537,71 @@ export default function SortirAutourDeMoiPage() {
       }
     }
     return m;
-  }, [dbCommunes, events]);
+  }, [dbCommunes, geocodedCommunes, events]);
+
+  useEffect(() => {
+    if (!origin || events.length === 0) return;
+
+    const unresolvedNames: string[] = [];
+    for (const ev of events) {
+      if (typeof ev.latitude === "number" && typeof ev.longitude === "number") {
+        continue;
+      }
+      const rawName = String(ev.commune_name || "").trim();
+      if (!rawName) continue;
+      const key = normalizeCommuneName(rawName);
+      if (communeLookup.has(key) || attemptedGeocodeKeysRef.current.has(key)) {
+        continue;
+      }
+      attemptedGeocodeKeysRef.current.add(key);
+      unresolvedNames.push(rawName);
+    }
+
+    if (unresolvedNames.length === 0) return;
+
+    let cancelled = false;
+    (async () => {
+      const additions: Record<string, GeoPoint> = {};
+      for (const name of unresolvedNames.slice(0, 25)) {
+        const matches = await fetchCommunesFromApi(name);
+        if (matches.length > 0) {
+          const best =
+            matches.find((m) => normalizeCommuneName(m.name) === normalizeCommuneName(name)) ||
+            matches[0];
+          additions[normalizeCommuneName(name)] = {
+            name: best.name,
+            lat: best.lat,
+            lng: best.lng,
+          };
+        }
+      }
+      if (!cancelled && Object.keys(additions).length > 0) {
+        setGeocodedCommunes((prev) => ({ ...prev, ...additions }));
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [origin, events, communeLookup]);
 
   const nearbyEvents = useMemo(() => {
     const bounds = getWindowBounds(timeWindow);
 
-    const mapped = events.map((ev) => {
-      if (!origin) {
-        return { ...ev, distanceKm: null as number | null };
-      }
-      const fallback = communeLookup.get(normalizeCommuneName(ev.commune_name));
-      const lat = ev.latitude ?? fallback?.lat ?? null;
-      const lng = ev.longitude ?? fallback?.lng ?? null;
-      const distanceKm =
-        lat !== null && lng !== null
-          ? haversineKm(origin.lat, origin.lng, lat, lng)
-          : null;
-      return { ...ev, distanceKm };
-    });
-
-    const moreuilCheck = mapped.find((e) =>
-      e.commune_name?.toLowerCase().includes("moreuil")
-    );
-    console.log("DEBUG Moreuil:", moreuilCheck);
-
-    return mapped
+    return events
+      .map((ev) => {
+        if (!origin) {
+          return { ...ev, distanceKm: null as number | null };
+        }
+        const fallback = communeLookup.get(normalizeCommuneName(ev.commune_name));
+        const lat = ev.latitude ?? fallback?.lat ?? null;
+        const lng = ev.longitude ?? fallback?.lng ?? null;
+        const distanceKm =
+          lat !== null && lng !== null
+            ? haversineKm(origin.lat, origin.lng, lat, lng)
+            : null;
+        return { ...ev, distanceKm };
+      })
       .filter((ev) => {
         if (onlySaved) return savedIds.includes(ev.id);
 
@@ -711,7 +783,6 @@ export default function SortirAutourDeMoiPage() {
 
         <div className="bg-surface rounded-card border border-line p-4 sm:p-5 space-y-4 shadow-card">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-            {/* Résumé compact synchronisé avec la localisation du portail */}
             <div className="lg:col-span-5 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-small font-display font-bold text-ink">
@@ -823,7 +894,6 @@ export default function SortirAutourDeMoiPage() {
               )}
             </div>
 
-            {/* Jauge à curseur : Rayon autour de la commune active */}
             <div
               className={`lg:col-span-7 rounded-control bg-sable border border-line p-3.5 ${
                 !hasOrigin ? "opacity-60" : ""
