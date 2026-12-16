@@ -507,7 +507,7 @@ export default function SortirAgendaPage() {
   const [selectedCommune, setSelectedCommune] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [dateFilter, setDateFilter] = useState<DateFilterType>("all");
-  const [sortMode, setSortMode] = useState<SortModeType>("proximity");
+  const [sortMode, setSortMode] = useState<SortModeType>("date");
   const [radiusFilter, setRadiusFilter] = useState<RadiusFilterType>("all");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 
@@ -515,6 +515,19 @@ export default function SortirAgendaPage() {
 
   const hasAnchorCoords =
     isValidCoord(localisation?.lat) && isValidCoord(localisation?.lon);
+
+  const hasExplicitLocation =
+    hasAnchorCoords &&
+    (localisation?.source === "manuel" || localisation?.source === "gps");
+
+  useEffect(() => {
+    if (hasExplicitLocation) {
+      setSortMode("proximity");
+    } else {
+      setSortMode("date");
+      setRadiusFilter("all");
+    }
+  }, [hasExplicitLocation, localisation?.source, localisation?.commune]);
 
   const handleSelectCategory = (nextCategory: string) => {
     setSelectedCategory(nextCategory);
@@ -592,11 +605,12 @@ export default function SortirAgendaPage() {
     radiusFilter,
     localisation?.lat,
     localisation?.lon,
+    localisation?.source,
   ]);
 
   const distanceByEventId = useMemo(() => {
     const map = new Map<string, number>();
-    if (!hasAnchorCoords) return map;
+    if (!hasExplicitLocation) return map;
 
     for (const ev of events) {
       if (isValidCoord(ev.latitude) && isValidCoord(ev.longitude)) {
@@ -607,7 +621,7 @@ export default function SortirAgendaPage() {
       }
     }
     return map;
-  }, [events, hasAnchorCoords, localisation?.lat, localisation?.lon]);
+  }, [events, hasExplicitLocation, localisation?.lat, localisation?.lon]);
 
   const availableCategories = useMemo<Category[]>(() => {
     const seen = new Set<string>();
@@ -706,7 +720,7 @@ export default function SortirAgendaPage() {
       : [];
 
     const maxRadiusKm =
-      radiusFilter !== "all" && hasAnchorCoords ? Number(radiusFilter) : null;
+      radiusFilter !== "all" && hasExplicitLocation ? Number(radiusFilter) : null;
 
     const matches = events.filter((ev) => {
       const effectiveEnd = getEffectiveEndDate(ev);
@@ -794,7 +808,7 @@ export default function SortirAgendaPage() {
     });
 
     const effectiveSortMode: SortModeType =
-      sortMode === "proximity" && hasAnchorCoords ? "proximity" : "date";
+      sortMode === "proximity" && hasExplicitLocation ? "proximity" : "date";
 
     return [...matches].sort((a, b) => {
       if (effectiveSortMode === "proximity") {
@@ -823,12 +837,12 @@ export default function SortirAgendaPage() {
     dateFilter,
     sortMode,
     radiusFilter,
-    hasAnchorCoords,
+    hasExplicitLocation,
     distanceByEventId,
   ]);
 
   const showNearbySpotlight =
-    hasAnchorCoords &&
+    hasExplicitLocation &&
     selectedDept === "all" &&
     !selectedCommune &&
     !searchQuery.trim() &&
@@ -860,7 +874,7 @@ export default function SortirAgendaPage() {
 
   const featuredEvents = useMemo(() => {
     const base = events.filter((e) => e.is_featured);
-    if (!hasAnchorCoords) return base.slice(0, 3);
+    if (!hasExplicitLocation) return base.slice(0, 3);
 
     return [...base]
       .sort((a, b) => {
@@ -874,7 +888,7 @@ export default function SortirAgendaPage() {
         return compareByDateFallback(a, b);
       })
       .slice(0, 3);
-  }, [events, hasAnchorCoords, distanceByEventId]);
+  }, [events, hasExplicitLocation, distanceByEventId]);
 
   const hasActiveFilters =
     selectedCategory !== "all" ||
@@ -891,7 +905,7 @@ export default function SortirAgendaPage() {
     setSelectedCategory("all");
     setDateFilter("all");
     setRadiusFilter("all");
-    setSortMode("proximity");
+    setSortMode(hasExplicitLocation ? "proximity" : "date");
     setVisibleCount(INITIAL_VISIBLE_COUNT);
   };
 
@@ -917,7 +931,7 @@ export default function SortirAgendaPage() {
       parts.push(`à ${selectedCommune}`);
     } else if (selectedDept !== "all" && DEPT_NAMES[selectedDept]) {
       parts.push(`dans le ${selectedDept} (${DEPT_NAMES[selectedDept]})`);
-    } else if (hasAnchorCoords && localisation?.commune && sortMode === "proximity") {
+    } else if (hasExplicitLocation && localisation?.commune && sortMode === "proximity") {
       parts.push(
         radiusFilter !== "all"
           ? `≤ ${radiusFilter} km autour de ${localisation.commune}`
@@ -931,7 +945,7 @@ export default function SortirAgendaPage() {
     activeCategoryName,
     selectedCommune,
     selectedDept,
-    hasAnchorCoords,
+    hasExplicitLocation,
     localisation?.commune,
     sortMode,
     radiusFilter,
@@ -942,7 +956,9 @@ export default function SortirAgendaPage() {
   const subLinks = [
     {
       href: "/sortir/autour-de-moi/",
-      label: `Autour de moi (${localisation.commune})`,
+      label: hasExplicitLocation
+        ? `Autour de moi (${localisation.commune})`
+        : "Autour de moi",
       icon: Navigation,
     },
     {
@@ -1243,7 +1259,7 @@ export default function SortirAgendaPage() {
             </div>
 
             <div className="flex items-center flex-wrap gap-2.5">
-              {hasAnchorCoords && (
+              {hasExplicitLocation && (
                 <select
                   aria-label="Filtrer par rayon kilométrique"
                   value={radiusFilter}
@@ -1259,11 +1275,11 @@ export default function SortirAgendaPage() {
 
               <select
                 aria-label="Trier les événements"
-                value={hasAnchorCoords ? sortMode : "date"}
+                value={hasExplicitLocation ? sortMode : "date"}
                 onChange={(e) => setSortMode(e.target.value as SortModeType)}
                 className="min-h-10 px-3 py-1.5 rounded-control bg-surface border border-line text-small text-ink focus:outline-none focus:border-primary"
               >
-                {hasAnchorCoords && (
+                {hasExplicitLocation && (
                   <option value="proximity">
                     Plus proches ({localisation.commune})
                   </option>
