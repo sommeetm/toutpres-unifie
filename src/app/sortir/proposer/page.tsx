@@ -26,6 +26,14 @@ interface SimilarEvent {
   status: string;
 }
 
+interface CommuneMatchRow {
+  code_insee: string | null;
+  name: string;
+  code_departement?: string | null;
+  latitude: number | null;
+  longitude: number | null;
+}
+
 const DEPT_OPTIONS = [
   { code: "80", label: "Somme (80)" },
   { code: "60", label: "Oise (60)" },
@@ -324,7 +332,7 @@ export default function ProposerEvenementPage() {
       }
 
       // Recherche prioritaire sur la commune dans le département choisi
-      let { data: communeMatch } = await supabase
+      const { data: deptMatch } = await supabase
         .from("communes")
         .select("code_insee, name, code_departement, latitude, longitude")
         .ilike("name", commune.trim())
@@ -332,15 +340,17 @@ export default function ProposerEvenementPage() {
         .limit(1)
         .maybeSingle();
 
+      let communeMatch: CommuneMatchRow | null = deptMatch ?? null;
+
       // Repli si la colonne code_departement n'existe pas sur communes ou si la saisie est un peu différente
       if (!communeMatch) {
-        const fallbackRes = await supabase
+        const { data: fallbackMatch } = await supabase
           .from("communes")
           .select("code_insee, name, latitude, longitude")
           .ilike("name", commune.trim())
           .limit(1)
           .maybeSingle();
-        communeMatch = fallbackRes.data ?? null;
+        communeMatch = fallbackMatch ?? null;
       }
 
       const resolvedCommuneName = communeMatch?.name || commune.trim();
