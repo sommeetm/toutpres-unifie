@@ -14,6 +14,7 @@ import {
   MapPin,
   RefreshCw,
   Navigation,
+  Route,
   Share2,
   Waves,
 } from "lucide-react";
@@ -560,8 +561,24 @@ function buildCandidates(items: LieuOuBalade[]): Candidate[] {
   return out;
 }
 
-function modeAllows(c: Candidate, mode: ModePratique): boolean {
-  return c.modes.includes(mode);
+function modeAllows(
+  c: Candidate,
+  mode: ModePratique,
+  includeExistingLoops: boolean
+): boolean {
+  if (c.modes.includes(mode)) return true;
+  // Si l'utilisateur souhaite inclure les boucles/sentiers existants à vélo,
+  // les sentiers terrestres balisés sont également éligibles (pratique VTT/gravel).
+  if (
+    includeExistingLoops &&
+    mode === "velo" &&
+    c.isCircuit &&
+    c.modes.includes("pedestre") &&
+    !c.modes.includes("eau")
+  ) {
+    return true;
+  }
+  return false;
 }
 
 function matchesAmbiance(c: Candidate, amb: Ambiance): boolean {
@@ -770,10 +787,20 @@ function buildStops(params: {
   targetKm: number;
   maxStops: number;
   maxRadiusKm?: number;
+  includeExistingLoops: boolean;
   rng: () => number;
 }): Candidate[] | null {
-  const { start, pool, mode, maxKm, targetKm, maxStops, maxRadiusKm, rng } =
-    params;
+  const {
+    start,
+    pool,
+    mode,
+    maxKm,
+    targetKm,
+    maxStops,
+    maxRadiusKm,
+    includeExistingLoops,
+    rng,
+  } = params;
 
   const withinRadius = (c: Candidate) =>
     !maxRadiusKm ||
@@ -792,16 +819,21 @@ function buildStops(params: {
     return copy;
   };
 
-  const circuits = shuffleWithRng(filteredPool.filter((c) => c.loopKm > 0));
+  const circuits = includeExistingLoops
+    ? shuffleWithRng(filteredPool.filter((c) => c.loopKm > 0 || c.isCircuit))
+    : [];
   const patrimoineSpots = shuffleWithRng(
-    filteredPool.filter((c) => c.loopKm === 0 && c.isPatrimoine)
+    filteredPool.filter((c) => c.loopKm === 0 && !c.isCircuit && c.isPatrimoine)
   );
   const natureOrOtherSpots = shuffleWithRng(
-    filteredPool.filter((c) => c.loopKm === 0 && !c.isPatrimoine)
+    filteredPool.filter((c) => c.loopKm === 0 && !c.isCircuit && !c.isPatrimoine)
   );
 
   const sample: Candidate[] = [];
-  const bucketQueues = [circuits, patrimoineSpots, natureOrOtherSpots];
+  const bucketQueues = includeExistingLoops
+    ? [circuits, patrimoineSpots, natureOrOtherSpots]
+    : [patrimoineSpots, natureOrOtherSpots];
+
   let idx = 0;
   while (sample.length < SAMPLE_SIZE) {
     let added = false;
@@ -815,13 +847,22 @@ function buildStops(params: {
     idx += 1;
   }
 
-  const seeds = sample.filter((c) => tourKm(start, [c], mode) <= maxKm);
-  if (seeds.length === 0) return null;
+  const allSeeds = sample.filter((c) => tourKm(start, [c], mode) <= maxKm);
+  if (allSeeds.length === 0) return null;
 
-  const stops: Candidate[] = [seeds[Math.floor(rng() * seeds.length)]];
+  // Quand "Inclure les boucles & sentiers existants" est coché, on privilégie
+  // au moins une boucle/sentier existant du secteur dans le tirage initial.
+  const circuitSeeds = includeExistingLoops
+    ? allSeeds.filter((c) => c.loopKm > 0 || c.isCircuit)
+    : [];
+  const seedPool =
+    circuitSeeds.length > 0 && rng() < 0.8 ? circuitSeeds : allSeeds;
+
+  const stops: Candidate[] = [seedPool[Math.floor(rng() * seedPool.length)]];
 
   while (stops.length < maxStops && tourKm(start, stops, mode) < targetKm) {
-    const options: { c: Candidate; pos: number; km: number }[] = [];
+    const options: { c: Candidate; pos: number; km: number; bonus: number }[] =
+      [];
     for (const c of sample) {
       if (stops.includes(c)) continue;
       if (
@@ -841,10 +882,14 @@ function buildStops(params: {
           bestPos = pos;
         }
       }
-      if (bestKm <= maxKm) options.push({ c, pos: bestPos, km: bestKm });
+      if (bestKm <= maxKm) {
+        const bonus =
+          includeExistingLoops && (c.loopKm > 0 || c.isCircuit) ? -1.5 : 0;
+        options.push({ c, pos: bestPos, km: bestKm, bonus });
+      }
     }
     if (options.length === 0) break;
-    options.sort((a, b) => a.km - b.km);
+    options.sort((a, b) => a.km + a.bonus - (b.km + b.bonus));
     const top = options.slice(0, 5);
     const chosen = top[Math.floor(rng() * top.length)];
     stops.splice(chosen.pos, 0, chosen.c);
@@ -956,11 +1001,12 @@ interface GenerateParams {
   radiusId: RadiusPresetId;
   difficultyId: DifficultyLevelId;
   ambianceId: Ambiance["id"];
+  includeExistingLoops: boolean;
   seed: number;
 }
 
 function generateIdea(p: GenerateParams): WalkIdea {
-  const { candidates, mode, difficultyId, seed } = p;
+  const { candidates, mode, difficultyId, includeExistingLoops, seed } = p;
   const cfg = MODE_CFG[mode];
   const amb = AMBIANCES.find((a) => a.id === p.ambianceId) ?? AMBIANCES[0];
   const dur =
@@ -997,7 +1043,11 @@ function generateIdea(p: GenerateParams): WalkIdea {
     km < win.min ? win.min - km : km > win.max ? km - win.max : 0;
 
   const hasRadiusLimit = Number.isFinite(radiusPreset.maxRadiusKm);
-  const modePool = candidates.filter((c) => modeAllows(c, mode));
+  const modePool = candidates.filter(
+    (c) =>
+      modeAllows(c, mode, includeExistingLoops) &&
+      (includeExistingLoops || (!c.isCircuit && c.loopKm === 0))
+  );
   const radiusPool = hasRadiusLimit
     ? modePool.filter(
         (c) =>
@@ -1029,7 +1079,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
 
   const rng = mulberry32(
     hashString(
-      `${mode}|${start.label}|${p.durationId}|${p.radiusId}|${difficultyId}|${p.ambianceId}`
+      `${mode}|${start.label}|${p.durationId}|${p.radiusId}|${difficultyId}|${p.ambianceId}|${includeExistingLoops}`
     ) ^ Math.imul(seed + 1, 0x9e3779b1)
   );
 
@@ -1062,6 +1112,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
         targetKm: target,
         maxStops: dur.maxStops,
         maxRadiusKm: maxRadKm,
+        includeExistingLoops,
         rng,
       });
       if (!stops) continue;
@@ -1077,7 +1128,16 @@ function generateIdea(p: GenerateParams): WalkIdea {
         });
         if (d.difficultyId !== difficultyId) continue;
       }
-      found.push({ stops, km, legs, score: g * 10 + Math.abs(km - target) });
+      const circuitBonus =
+        includeExistingLoops && stops.some((s) => s.loopKm > 0 || s.isCircuit)
+          ? -1.5
+          : 0;
+      found.push({
+        stops,
+        km,
+        legs,
+        score: g * 10 + Math.abs(km - target) + circuitBonus,
+      });
     }
     if (found.length === 0) return null;
     found.sort((a, b) => a.score - b.score);
@@ -1231,12 +1291,15 @@ function generateIdea(p: GenerateParams): WalkIdea {
         stops.length
       } étape${stops.length > 1 ? "s" : ""}. ${amb.hint}`;
 
-  const gpxUrl = singleCircuit
-    ? (stops[0].item as BaladeJsonExtension).gpx || undefined
+  const circuitStop = stops.find(
+    (s) => typeof (s.item as BaladeJsonExtension).gpx === "string"
+  );
+  const gpxUrl = circuitStop
+    ? (circuitStop.item as BaladeJsonExtension).gpx || undefined
     : undefined;
 
   return {
-    id: `walk-${mode}-${start.label}-${p.durationId}-${p.radiusId}-${difficultyId}-${p.ambianceId}-${seed}`,
+    id: `walk-${mode}-${start.label}-${p.durationId}-${p.radiusId}-${difficultyId}-${p.ambianceId}-${includeExistingLoops}-${seed}`,
     mode,
     title,
     startLabel: start.label,
@@ -1444,6 +1507,8 @@ export default function WalkGenerator({
   const [radiusId, setRadiusId] = useState<RadiusPresetId>("any");
   const [difficultyId, setDifficultyId] = useState<DifficultyLevelId>("all");
   const [ambianceId, setAmbianceId] = useState<Ambiance["id"]>("all");
+  const [includeExistingLoops, setIncludeExistingLoops] =
+    useState<boolean>(true);
   const [seed, setSeed] = useState(0);
 
   const [gpxDownloading, setGpxDownloading] = useState(false);
@@ -1566,6 +1631,7 @@ export default function WalkGenerator({
         radiusId,
         difficultyId,
         ambianceId,
+        includeExistingLoops,
         seed,
       }),
     [
@@ -1579,6 +1645,7 @@ export default function WalkGenerator({
       radiusId,
       difficultyId,
       ambianceId,
+      includeExistingLoops,
       seed,
     ]
   );
@@ -1594,7 +1661,7 @@ export default function WalkGenerator({
     const filename = `${safeSlug}.gpx`;
 
     try {
-      if (currentIdea.gpxUrl) {
+      if (currentIdea.gpxUrl && currentIdea.stops.length === 1) {
         const res = await fetch(withBasePath(currentIdea.gpxUrl));
         if (res.ok) {
           const text = await res.text();
@@ -1964,29 +2031,63 @@ export default function WalkGenerator({
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <span className="text-small font-display font-bold text-ink">
-              Ambiance recherchée
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {AMBIANCES.map((amb) => {
-                const active = ambianceId === amb.id;
-                return (
-                  <button
-                    key={amb.id}
-                    type="button"
-                    onClick={() => setAmbianceId(amb.id)}
-                    aria-pressed={active}
-                    className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
-                      active
-                        ? "bg-primary text-white shadow-card"
-                        : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
-                    }`}
-                  >
-                    {amb.label}
-                  </button>
-                );
-              })}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div className="lg:col-span-7 space-y-1.5">
+              <span className="text-small font-display font-bold text-ink">
+                Ambiance recherchée
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {AMBIANCES.map((amb) => {
+                  const active = ambianceId === amb.id;
+                  return (
+                    <button
+                      key={amb.id}
+                      type="button"
+                      onClick={() => setAmbianceId(amb.id)}
+                      aria-pressed={active}
+                      className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
+                        active
+                          ? "bg-primary text-white shadow-card"
+                          : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
+                      }`}
+                    >
+                      {amb.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <label
+                htmlFor="walk-include-loops"
+                className={`flex items-start gap-3 rounded-control border p-3.5 transition cursor-pointer ${
+                  includeExistingLoops
+                    ? "bg-territoire-tint/65 border-territoire/40 text-ink"
+                    : "bg-sable border-line text-ink-soft hover:text-ink"
+                }`}
+              >
+                <input
+                  id="walk-include-loops"
+                  type="checkbox"
+                  checked={includeExistingLoops}
+                  onChange={(e) => setIncludeExistingLoops(e.target.checked)}
+                  className="mt-0.5 h-5 w-5 shrink-0 rounded border-line accent-primary cursor-pointer"
+                />
+                <span className="space-y-0.5">
+                  <span className="flex items-center gap-1.5 text-small font-display font-bold text-ink">
+                    <Route
+                      className="w-4 h-4 text-territoire shrink-0"
+                      aria-hidden
+                    />
+                    <span>Inclure les boucles &amp; sentiers existants</span>
+                  </span>
+                  <span className="block text-[12px] text-ink-soft leading-snug">
+                    Intègre en priorité les circuits balisés et randonnées GPX
+                    du secteur (à pied, à vélo ou sur l&apos;eau).
+                  </span>
+                </span>
+              </label>
             </div>
           </div>
 
@@ -2084,7 +2185,7 @@ export default function WalkGenerator({
                           <p className="font-display font-bold text-ink break-words">
                             {idx + 1}.{" "}
                             {leg.kind === "circuit"
-                              ? `Boucle balisée à ${leg.fromLabel}`
+                              ? `Boucle balisée : ${leg.fromLabel}`
                               : `${leg.fromLabel} → ${leg.toLabel}`}
                           </p>
                           <p className="text-[12px] text-ink-soft break-words">
