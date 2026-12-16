@@ -45,9 +45,9 @@ const ProposerLieuModal = dynamic(
 );
 
 const DEPT_LABELS: Record<string, string> = {
-  "80": "Somme (80)",
-  "60": "Oise (60)",
-  "02": "Aisne (02)",
+  "80": "Somme",
+  "60": "Oise",
+  "02": "Aisne",
 };
 
 function inferDeptFromCommune(commune = ""): string {
@@ -590,7 +590,7 @@ export default function BaladesExplorer({
           </p>
         )}
 
-        {/* Filtre par département (80 / 60 / 02) */}
+        {/* Filtre par département */}
         {availableDepts.length > 1 && (
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <button
@@ -901,7 +901,6 @@ export default function BaladesExplorer({
                             className="flex-none text-primary"
                           />
                           {item.commune}
-                          {item.departement ? ` • (${item.departement})` : ""}
                         </p>
                         <PratiqueBadge item={item} />
                       </div>
