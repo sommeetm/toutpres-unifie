@@ -131,7 +131,6 @@ function selectFourCornersRandomly(
   const midLat = (minLat + maxLat) / 2;
   const midLon = (minLon + maxLon) / 2;
 
-  // 4 quadrants : NO, NE, SO, SE
   const quadrants: [SpotTarget[], SpotTarget[], SpotTarget[], SpotTarget[]] = [
     [],
     [],
@@ -152,7 +151,6 @@ function selectFourCornersRandomly(
   const picked: SpotTarget[] = [];
   const usedIds = new Set<string>();
 
-  // 1er tour : 1 commune aléatoire dans chacun des 4 coins
   for (const q of shuffledQuadrants) {
     if (picked.length >= count) break;
     const next = q.pop();
@@ -162,7 +160,6 @@ function selectFourCornersRandomly(
     }
   }
 
-  // 2e tour : compléter aléatoirement depuis les 4 coins puis le reste
   for (const q of shuffleArray(shuffledQuadrants)) {
     if (picked.length >= count) break;
     const next = q.pop();
@@ -225,8 +222,8 @@ function degToCardinal(deg: number): string {
 }
 
 function wmoToWeatherInfo(code: number): WeatherInfo {
-  if (code === 0) return { label: "Ensoleillé", icon: "clear" };
-  if (code === 1 || code === 2) return { label: "Variable", icon: "partly" };
+  if (code === 0) return { label: "Ciel dégagé", icon: "clear" };
+  if (code === 1 || code === 2) return { label: "Éclaircies", icon: "partly" };
   if (code === 3) return { label: "Couvert", icon: "cloud" };
   if (code === 45 || code === 48) return { label: "Brouillard", icon: "fog" };
   if (code >= 51 && code <= 57) return { label: "Bruine", icon: "drizzle" };
@@ -392,14 +389,22 @@ async function fetchWeatherAtCoords(
   lat: number,
   lon: number
 ): Promise<SecteurMeteo> {
-  const [weatherRes, airRes] = await Promise.all([
-    fetch(
-      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=7`
-    ),
-    fetch(
-      `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5`
-    ),
-  ]);
+  const query = `latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset&timezone=Europe%2FParis&forecast_days=7`;
+
+  const airQuery = `latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5&timezone=Europe%2FParis`;
+
+  let weatherRes = await fetch(
+    `https://api.open-meteo.com/v1/meteofrance?${query}`
+  );
+  if (!weatherRes.ok) {
+    weatherRes = await fetch(
+      `https://api.open-meteo.com/v1/forecast?${query}`
+    );
+  }
+
+  const airRes = await fetch(
+    `https://air-quality-api.open-meteo.com/v1/air-quality?${airQuery}`
+  );
 
   if (!weatherRes.ok) {
     throw new Error("Impossible de récupérer la météo pour ce lieu.");
