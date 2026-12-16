@@ -17,16 +17,16 @@ export const LOCALISATION_DEFAUT: LocalisationActive = {
 };
 
 export function formatAttacheTerritoriale(loc: LocalisationActive): string {
+  if (loc.source === "defaut") {
+    return "Aisne · Oise · Somme";
+  }
   const parts = [loc.departement, loc.region].filter(Boolean);
   return parts.join(" / ");
 }
 
 export function formatTitreBandeau(loc: LocalisationActive): string {
-  if (loc.commune) {
+  if (loc.source !== "defaut" && loc.commune) {
     return `Tout près ! à ${loc.commune}`;
-  }
-  if (loc.departement) {
-    return `Tout près ! (${loc.departement})`;
   }
   return "Tout près !";
 }
