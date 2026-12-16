@@ -1,0 +1,2188 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  Bike,
+  Check,
+  Compass,
+  Clock,
+  Download,
+  Footprints,
+  Gauge,
+  Lightbulb,
+  LocateFixed,
+  MapPin,
+  RefreshCw,
+  Navigation,
+  Share2,
+  Waves,
+} from "lucide-react";
+import { useLocalisation } from "@/lib/useLocalisation";
+import type { LieuOuBalade, ModePratique } from "@/types/balade";
+
+export interface RouteLegDetail {
+  id: string;
+  label: string;
+  fromLabel: string;
+  toLabel: string;
+  distanceKm: number;
+  durationMinutes: number;
+  kind: "approach" | "stop" | "circuit" | "return";
+  isCircuitDistance?: boolean;
+  traceApproximatif?: boolean;
+  toLat?: number;
+  toLon?: number;
+}
+
+export type DifficultyLevelId = "all" | "facile" | "modere" | "soutenu";
+
+export interface WalkIdea {
+  id: string;
+  mode: ModePratique;
+  title: string;
+  startLabel: string;
+  distanceKm: number;
+  durationMinutes: number;
+  difficultyId: Exclude<DifficultyLevelId, "all">;
+  difficultyLabel: string;
+  elevationGainM: number | null;
+  difficultyReason: string;
+  loopType: "Boucle" | "Aller-retour";
+  ambiance: string;
+  summary: string;
+  stops: LieuOuBalade[];
+  legs: RouteLegDetail[];
+  mapsUrl: string;
+  gpxUrl?: string;
+  startLat: number | null;
+  startLon: number | null;
+  notes?: string[];
+}
+
+interface WalkGeneratorProps {
+  items?: LieuOuBalade[];
+  communes?: string[];
+  defaultCommune?: string;
+  dataUrl?: string;
+}
+
+type BaladeJsonExtension = LieuOuBalade & {
+  id?: string;
+  titre?: string;
+  title?: string;
+  name?: string;
+  type?: string;
+  distance_km?: number;
+  distanceKm?: number | null;
+  distance?: number | string;
+  longueur?: number | string;
+  denivelePositifM?: number | null;
+  deniveleNegatifM?: number | null;
+  dplus?: number | null;
+  elevationGainM?: number | null;
+  denivele_positif?: number | null;
+  difficulte?: Exclude<DifficultyLevelId, "all"> | string | null;
+  gpx?: string;
+  image?: string;
+  traceApproximatif?: boolean;
+  source?: string;
+};
+
+type DurationPresetId =
+  | "30"
+  | "60"
+  | "90"
+  | "120"
+  | "180"
+  | "half_day"
+  | "full_day";
+type RadiusPresetId = "any" | "r1" | "r2" | "r3" | "r4" | "r5";
+type LevelId = Exclude<DifficultyLevelId, "all">;
+
+interface DurationPresetOption {
+  id: DurationPresetId;
+  label: string;
+  shortLabel: string;
+  minMinutes: number;
+  maxMinutes: number;
+  maxStops: number;
+}
+
+interface RadiusPresetOption {
+  id: RadiusPresetId;
+  label: string;
+  shortLabel: string;
+  maxRadiusKm: number;
+}
+
+interface DifficultyPresetOption {
+  id: DifficultyLevelId;
+  label: string;
+  shortLabel: string;
+  hint: string;
+}
+
+const DEFAULT_DATA_URL = "/data/balades-patrimoine-somme.json";
+
+const MODE_CFG: Record<
+  ModePratique,
+  { paceKmh: number; sinuosity: number; maxKm: number }
+> = {
+  pedestre: { paceKmh: 4.0, sinuosity: 1.25, maxKm: 40 },
+  velo: { paceKmh: 20.0, sinuosity: 1.2, maxKm: 100 },
+  eau: { paceKmh: 4.5, sinuosity: 1.25, maxKm: 30 },
+};
+
+const MIN_STOP_SPACING_KM = 0.15;
+const ATTEMPTS = 70;
+const SAMPLE_SIZE = 140;
+
+const DIFFICULTY_PRESETS: readonly DifficultyPresetOption[] = [
+  {
+    id: "all",
+    label: "Tous niveaux",
+    shortLabel: "Tous",
+    hint: "Critère indépendant : n'impose pas de filtre sur le niveau.",
+  },
+  {
+    id: "facile",
+    label: "Facile",
+    shortLabel: "Facile",
+    hint: "Dénivelé positif (D+) faible et distance courte.",
+  },
+  {
+    id: "modere",
+    label: "Modéré",
+    shortLabel: "Modéré",
+    hint: "Dénivelé positif (D+) intermédiaire ou distance moyenne.",
+  },
+  {
+    id: "soutenu",
+    label: "Soutenu",
+    shortLabel: "Soutenu",
+    hint: "Dénivelé positif (D+) marqué ou distance longue.",
+  },
+];
+
+const DURATION_PRESETS: readonly DurationPresetOption[] = [
+  { id: "30", label: "~30 min", shortLabel: "30 min", minMinutes: 20, maxMinutes: 40, maxStops: 2 },
+  { id: "60", label: "~1 h", shortLabel: "1 h", minMinutes: 45, maxMinutes: 75, maxStops: 3 },
+  { id: "90", label: "~1 h 30", shortLabel: "1 h 30", minMinutes: 75, maxMinutes: 110, maxStops: 4 },
+  { id: "120", label: "~2 h+", shortLabel: "2 h", minMinutes: 105, maxMinutes: 210, maxStops: 5 },
+  { id: "180", label: "~3 h+", shortLabel: "3 h", minMinutes: 160, maxMinutes: 300, maxStops: 6 },
+  { id: "half_day", label: "1/2 journée", shortLabel: "1/2 j.", minMinutes: 180, maxMinutes: 300, maxStops: 6 },
+  { id: "full_day", label: "1 journée", shortLabel: "1 j.", minMinutes: 300, maxMinutes: 540, maxStops: 8 },
+];
+
+const RADIUS_PRESETS: Record<ModePratique, readonly RadiusPresetOption[]> = {
+  pedestre: [
+    { id: "any", label: "Partout", shortLabel: "Libre", maxRadiusKm: Infinity },
+    { id: "r1", label: "≤ 2 km à la ronde", shortLabel: "≤ 2 km", maxRadiusKm: 2 },
+    { id: "r2", label: "≤ 5 km à la ronde", shortLabel: "≤ 5 km", maxRadiusKm: 5 },
+    { id: "r3", label: "≤ 10 km à la ronde", shortLabel: "≤ 10 km", maxRadiusKm: 10 },
+    { id: "r4", label: "≤ 15 km à la ronde", shortLabel: "≤ 15 km", maxRadiusKm: 15 },
+    { id: "r5", label: "≤ 25 km à la ronde", shortLabel: "≤ 25 km", maxRadiusKm: 25 },
+  ],
+  velo: [
+    { id: "any", label: "Partout", shortLabel: "Libre", maxRadiusKm: Infinity },
+    { id: "r1", label: "≤ 5 km à la ronde", shortLabel: "≤ 5 km", maxRadiusKm: 5 },
+    { id: "r2", label: "≤ 10 km à la ronde", shortLabel: "≤ 10 km", maxRadiusKm: 10 },
+    { id: "r3", label: "≤ 20 km à la ronde", shortLabel: "≤ 20 km", maxRadiusKm: 20 },
+    { id: "r4", label: "≤ 35 km à la ronde", shortLabel: "≤ 35 km", maxRadiusKm: 35 },
+    { id: "r5", label: "≤ 50 km à la ronde", shortLabel: "≤ 50 km", maxRadiusKm: 50 },
+  ],
+  eau: [
+    { id: "any", label: "Partout", shortLabel: "Libre", maxRadiusKm: Infinity },
+    { id: "r1", label: "≤ 3 km à la ronde", shortLabel: "≤ 3 km", maxRadiusKm: 3 },
+    { id: "r2", label: "≤ 6 km à la ronde", shortLabel: "≤ 6 km", maxRadiusKm: 6 },
+    { id: "r3", label: "≤ 12 km à la ronde", shortLabel: "≤ 12 km", maxRadiusKm: 12 },
+    { id: "r4", label: "≤ 20 km à la ronde", shortLabel: "≤ 20 km", maxRadiusKm: 20 },
+    { id: "r5", label: "≤ 30 km à la ronde", shortLabel: "≤ 30 km", maxRadiusKm: 30 },
+  ],
+};
+
+const AMBIANCES = [
+  {
+    id: "all",
+    label: "Tout mélanger",
+    keywords: [] as string[],
+    excludeCategoryKeywords: [] as string[],
+    hint: "Un condensé équilibré entre balades, nature et patrimoine.",
+  },
+  {
+    id: "nature",
+    label: "Nature & belvédères",
+    keywords: [
+      "nature",
+      "belvédère",
+      "belvedere",
+      "marais",
+      "étang",
+      "etang",
+      "réserve",
+      "reserve",
+      "forêt",
+      "foret",
+      "baie",
+      "hortillonnages",
+      "parc",
+      "bois",
+      "vallée",
+      "vallee",
+      "panorama",
+      "point de vue",
+    ],
+    excludeCategoryKeywords: [
+      "chateau",
+      "abbaye",
+      "monument",
+      "eglise",
+      "musee",
+      "unesco",
+      "couvent",
+      "cathedrale",
+    ],
+    hint: "Chemins au vert, points de vue et zones naturelles.",
+  },
+  {
+    id: "patrimoine",
+    label: "Patrimoine & villages",
+    keywords: [
+      "patrimoine",
+      "château",
+      "chateau",
+      "abbaye",
+      "église",
+      "eglise",
+      "monument",
+      "musée",
+      "musee",
+      "moulin",
+      "curiosité",
+      "unesco",
+      "beffroi",
+      "couvent",
+      "cathédrale",
+      "cathedrale",
+      "citadelle",
+    ],
+    excludeCategoryKeywords: [] as string[],
+    hint: "Découverte culturelle entre monuments et petits trésors locaux.",
+  },
+  {
+    id: "itineraire",
+    label: "Sentiers & voies vertes",
+    keywords: [
+      "sentier",
+      "randonnée",
+      "randonnee",
+      "balade",
+      "voie verte",
+      "véloroute",
+      "veloroute",
+      "pédestre",
+      "cyclable",
+      "circuit",
+      "boucle",
+    ],
+    excludeCategoryKeywords: [
+      "chateau",
+      "abbaye",
+      "monument",
+      "eglise",
+      "musee",
+      "unesco",
+    ],
+    hint: "Un parcours fluide sur les itinéraires balisés du coin.",
+  },
+] as const;
+
+type Ambiance = (typeof AMBIANCES)[number];
+
+function extractJsonItems(payload: unknown): LieuOuBalade[] {
+  if (Array.isArray(payload)) {
+    return payload as LieuOuBalade[];
+  }
+  if (
+    payload !== null &&
+    typeof payload === "object" &&
+    Array.isArray((payload as { items?: unknown }).items)
+  ) {
+    return (payload as { items: LieuOuBalade[] }).items;
+  }
+  return [];
+}
+
+function haversineKm(
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number
+): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function normalizeStr(s: string): string {
+  return String(s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+const r1 = (x: number) => Math.round(x * 10) / 10;
+
+function fmtKm(km: number): string {
+  return km.toLocaleString("fr-FR", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+}
+
+function fmtMin(minutes: number): string {
+  if (minutes < 1) return "< 1 min";
+  if (minutes < 60) return `${minutes} min`;
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, "0")}`;
+}
+
+function formatDurationLabel(minutes: number): string {
+  return `~${fmtMin(minutes)}`;
+}
+
+function hashString(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function mulberry32(seed: number): () => number {
+  let a = seed | 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function getItemTitle(item: LieuOuBalade): string {
+  const ext = item as BaladeJsonExtension;
+  return String(ext.titre || ext.title || ext.name || "Lieu à découvrir").trim();
+}
+
+function escapeXml(str: string): string {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function extractMeasuredElevationGainM(item: LieuOuBalade): number | null {
+  const ext = item as BaladeJsonExtension;
+  if (ext.traceApproximatif) return null;
+
+  const candidates = [
+    ext.denivelePositifM,
+    ext.dplus,
+    ext.elevationGainM,
+    ext.denivele_positif,
+  ];
+  for (const val of candidates) {
+    if (typeof val === "number" && Number.isFinite(val) && val >= 0) {
+      return Math.round(val);
+    }
+  }
+  return null;
+}
+
+function extractCircuitDistanceKm(item: LieuOuBalade): number | null {
+  const ext = item as BaladeJsonExtension;
+  if (
+    typeof ext.distanceKm === "number" &&
+    Number.isFinite(ext.distanceKm) &&
+    ext.distanceKm > 0
+  ) {
+    return ext.distanceKm;
+  }
+  if (
+    typeof ext.distance_km === "number" &&
+    Number.isFinite(ext.distance_km) &&
+    ext.distance_km > 0
+  ) {
+    return ext.distance_km;
+  }
+  if (
+    typeof ext.distance === "number" &&
+    Number.isFinite(ext.distance) &&
+    ext.distance > 0
+  ) {
+    return ext.distance;
+  }
+
+  if (ext.type === "balade") {
+    const rawText = `${ext.distance || ""} ${ext.longueur || ""} ${getItemTitle(
+      item
+    )} ${item.description || ""}`;
+    const match = rawText.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
+    if (match) {
+      const parsed = parseFloat(match[1].replace(",", "."));
+      if (!Number.isNaN(parsed) && parsed > 0 && parsed < 250) {
+        return parsed;
+      }
+    }
+  }
+  return null;
+}
+
+function isPrebuiltCircuit(item: LieuOuBalade): boolean {
+  const ext = item as BaladeJsonExtension;
+  if (ext.type === "balade" && extractCircuitDistanceKm(item) !== null) {
+    return true;
+  }
+  if (typeof ext.gpx === "string" && ext.gpx.trim().length > 0) {
+    return true;
+  }
+  const cat = normalizeStr(item.categorie || "");
+  return (
+    cat.includes("itineraire") ||
+    cat.includes("sentier") ||
+    cat.includes("randonnee") ||
+    cat.includes("voie verte") ||
+    cat.includes("veloroute") ||
+    cat.includes("boucle")
+  );
+}
+
+function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
+  const ext = item as BaladeJsonExtension;
+  if (ext.type === "patrimoine") {
+    return ["pedestre", "velo"];
+  }
+  const cat = normalizeStr(item.categorie || "");
+  if (
+    item.pratique === "autre" ||
+    cat.includes("nautique") ||
+    cat.includes("sur l'eau") ||
+    cat.includes("canoë") ||
+    cat.includes("canoe") ||
+    cat.includes("kayak")
+  ) {
+    return ["eau"];
+  }
+  if (Array.isArray(item.modes) && item.modes.length > 0) {
+    return item.modes;
+  }
+  if (item.pratique === "mixte") return ["pedestre", "velo"];
+  if (item.pratique === "velo") return ["velo"];
+  return ["pedestre"];
+}
+
+interface Candidate {
+  item: LieuOuBalade;
+  uid: string;
+  title: string;
+  lat: number;
+  lon: number;
+  loopKm: number;
+  dplus: number | null;
+  ficheLevel: LevelId | null;
+  isCircuit: boolean;
+  isPatrimoine: boolean;
+  modes: ModePratique[];
+  normCat: string;
+  normTitleAndCat: string;
+  normFullText: string;
+}
+
+function buildCandidates(items: LieuOuBalade[]): Candidate[] {
+  const out: Candidate[] = [];
+  for (const it of items) {
+    if (
+      typeof it.lat !== "number" ||
+      typeof it.lon !== "number" ||
+      !Number.isFinite(it.lat) ||
+      !Number.isFinite(it.lon)
+    ) {
+      continue;
+    }
+    const ext = it as BaladeJsonExtension;
+    const title = getItemTitle(it);
+    const isCircuit = isPrebuiltCircuit(it);
+    const dist = isCircuit ? extractCircuitDistanceKm(it) : null;
+    const rawDiff = normalizeStr(String(ext.difficulte || ""));
+    out.push({
+      item: it,
+      uid: `${ext.id ?? title}@${it.lat.toFixed(5)},${it.lon.toFixed(5)}`,
+      title,
+      lat: it.lat,
+      lon: it.lon,
+      loopKm: dist !== null && dist <= MODE_CFG.velo.maxKm ? dist : 0,
+      dplus: extractMeasuredElevationGainM(it),
+      ficheLevel:
+        rawDiff === "facile" || rawDiff === "modere" || rawDiff === "soutenu"
+          ? rawDiff
+          : null,
+      isCircuit,
+      isPatrimoine: ext.type === "patrimoine",
+      modes: getEffectiveModes(it),
+      normCat: normalizeStr(it.categorie || ""),
+      normTitleAndCat: normalizeStr(`${it.categorie || ""} ${title}`),
+      normFullText: normalizeStr(
+        `${it.categorie || ""} ${title} ${it.description || ""}`
+      ),
+    });
+  }
+  return out;
+}
+
+function modeAllows(c: Candidate, mode: ModePratique): boolean {
+  return c.modes.includes(mode);
+}
+
+function matchesAmbiance(c: Candidate, amb: Ambiance): boolean {
+  if (amb.keywords.length === 0) return true;
+  const excluded = amb.excludeCategoryKeywords.some((ex) =>
+    c.normCat.includes(normalizeStr(ex))
+  );
+  if (excluded) return false;
+  return amb.keywords.some((kw) => {
+    const nk = normalizeStr(kw);
+    return c.normTitleAndCat.includes(nk) || c.normFullText.includes(nk);
+  });
+}
+
+const LEVELS: readonly LevelId[] = ["facile", "modere", "soutenu"];
+const levelLabel = (id: LevelId) =>
+  id === "facile" ? "Facile" : id === "modere" ? "Modéré" : "Soutenu";
+
+function rankByKm(km: number, mode: ModePratique): number {
+  if (mode === "velo") return km >= 40 ? 2 : km >= 18 ? 1 : 0;
+  if (mode === "eau") return km >= 18 ? 2 : km >= 8 ? 1 : 0;
+  return km >= 15 ? 2 : km >= 6 ? 1 : 0;
+}
+
+function rankByDplus(dplus: number, mode: ModePratique): number {
+  if (mode === "velo") return dplus >= 550 ? 2 : dplus >= 200 ? 1 : 0;
+  return dplus >= 350 ? 2 : dplus >= 120 ? 1 : 0;
+}
+
+function evaluateRouteDifficulty(params: {
+  mode: ModePratique;
+  stops: Candidate[];
+  totalDistanceKm: number;
+}): {
+  difficultyId: LevelId;
+  difficultyLabel: string;
+  elevationGainM: number | null;
+  difficultyReason: string;
+} {
+  const { mode, stops, totalDistanceKm } = params;
+
+  const loops = stops.filter((s) => s.loopKm > 0);
+  const measured = loops.filter((s) => s.dplus !== null);
+  const elevationGainM =
+    measured.length > 0
+      ? Math.round(measured.reduce((sum, s) => sum + (s.dplus ?? 0), 0))
+      : null;
+
+  const kmRank = rankByKm(totalDistanceKm, mode);
+  const dRank = elevationGainM !== null ? rankByDplus(elevationGainM, mode) : 0;
+  const ficheRank = Math.max(
+    0,
+    ...loops
+      .filter((s) => s.dplus === null && s.ficheLevel !== null)
+      .map((s) => LEVELS.indexOf(s.ficheLevel as LevelId))
+  );
+
+  const rank = Math.max(kmRank, dRank, ficheRank);
+  const difficultyId = LEVELS[rank];
+  const label = levelLabel(difficultyId);
+
+  let driver = "";
+  if (rank > 0) {
+    if (dRank === rank && elevationGainM !== null) driver = "lié au dénivelé";
+    else if (kmRank === rank) driver = "lié à la distance totale";
+    else driver = "d'après la difficulté indiquée sur la fiche";
+  }
+
+  const facts = [
+    elevationGainM !== null
+      ? `D+ mesuré : +${elevationGainM} m (boucles balisées)`
+      : "D+ non mesuré",
+    `distance totale : ${fmtKm(totalDistanceKm)} km`,
+  ].join(" • ");
+
+  return {
+    difficultyId,
+    difficultyLabel: label,
+    elevationGainM,
+    difficultyReason: `Niveau ${label.toLowerCase()}${
+      driver ? ` ${driver}` : ""
+    } — ${facts}.`,
+  };
+}
+
+interface StartPoint {
+  lat: number;
+  lon: number;
+  label: string;
+}
+
+function legDistanceKm(
+  aLat: number,
+  aLon: number,
+  bLat: number,
+  bLon: number,
+  mode: ModePratique
+): number {
+  return haversineKm(aLat, aLon, bLat, bLon) * MODE_CFG[mode].sinuosity;
+}
+
+function tourKm(
+  start: StartPoint,
+  stops: Candidate[],
+  mode: ModePratique
+): number {
+  let km = 0;
+  let pLat = start.lat;
+  let pLon = start.lon;
+  for (const s of stops) {
+    km += legDistanceKm(pLat, pLon, s.lat, s.lon, mode) + s.loopKm;
+    pLat = s.lat;
+    pLon = s.lon;
+  }
+  return km + legDistanceKm(pLat, pLon, start.lat, start.lon, mode);
+}
+
+function assembleLegs(
+  start: StartPoint,
+  stops: Candidate[],
+  mode: ModePratique
+): RouteLegDetail[] {
+  const { paceKmh } = MODE_CFG[mode];
+  const mk = (
+    base: Omit<RouteLegDetail, "distanceKm" | "durationMinutes">,
+    km: number
+  ): RouteLegDetail => {
+    const d = r1(km);
+    return {
+      ...base,
+      distanceKm: d,
+      durationMinutes: Math.round((d / paceKmh) * 60),
+    };
+  };
+
+  const legs: RouteLegDetail[] = [];
+  let pLat = start.lat;
+  let pLon = start.lon;
+  let pLabel = start.label;
+
+  stops.forEach((s, idx) => {
+    legs.push(
+      mk(
+        {
+          id: `leg-${idx}-${s.uid}`,
+          label:
+            idx === 0
+              ? "Trajet vers l'étape 1"
+              : `Tronçon vers l'étape ${idx + 1}`,
+          fromLabel: pLabel,
+          toLabel: s.title,
+          kind: idx === 0 ? "approach" : "stop",
+          toLat: s.lat,
+          toLon: s.lon,
+        },
+        legDistanceKm(pLat, pLon, s.lat, s.lon, mode)
+      )
+    );
+    if (s.loopKm > 0) {
+      legs.push(
+        mk(
+          {
+            id: `leg-circuit-${idx}-${s.uid}`,
+            label: "Parcours de la boucle",
+            fromLabel: s.title,
+            toLabel: s.title,
+            kind: "circuit",
+            isCircuitDistance: true,
+            traceApproximatif: Boolean(
+              (s.item as BaladeJsonExtension).traceApproximatif
+            ),
+            toLat: s.lat,
+            toLon: s.lon,
+          },
+          s.loopKm
+        )
+      );
+    }
+    pLat = s.lat;
+    pLon = s.lon;
+    pLabel = s.title;
+  });
+
+  legs.push(
+    mk(
+      {
+        id: "leg-return",
+        label: "Retour au point de départ",
+        fromLabel: pLabel,
+        toLabel: start.label,
+        kind: "return",
+        toLat: start.lat,
+        toLon: start.lon,
+      },
+      legDistanceKm(pLat, pLon, start.lat, start.lon, mode)
+    )
+  );
+  return legs;
+}
+
+function buildStops(params: {
+  start: StartPoint;
+  pool: Candidate[];
+  mode: ModePratique;
+  maxKm: number;
+  targetKm: number;
+  maxStops: number;
+  maxRadiusKm?: number;
+  rng: () => number;
+}): Candidate[] | null {
+  const { start, pool, mode, maxKm, targetKm, maxStops, maxRadiusKm, rng } =
+    params;
+
+  const withinRadius = (c: Candidate) =>
+    !maxRadiusKm ||
+    !Number.isFinite(maxRadiusKm) ||
+    haversineKm(start.lat, start.lon, c.lat, c.lon) <= maxRadiusKm;
+
+  const filteredPool = pool.filter(withinRadius);
+  if (filteredPool.length === 0) return null;
+
+  const shuffleWithRng = (list: Candidate[]) => {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+
+  const circuits = shuffleWithRng(filteredPool.filter((c) => c.loopKm > 0));
+  const patrimoineSpots = shuffleWithRng(
+    filteredPool.filter((c) => c.loopKm === 0 && c.isPatrimoine)
+  );
+  const natureOrOtherSpots = shuffleWithRng(
+    filteredPool.filter((c) => c.loopKm === 0 && !c.isPatrimoine)
+  );
+
+  const sample: Candidate[] = [];
+  const bucketQueues = [circuits, patrimoineSpots, natureOrOtherSpots];
+  let idx = 0;
+  while (sample.length < SAMPLE_SIZE) {
+    let added = false;
+    for (const q of bucketQueues) {
+      if (idx < q.length && sample.length < SAMPLE_SIZE) {
+        sample.push(q[idx]);
+        added = true;
+      }
+    }
+    if (!added) break;
+    idx += 1;
+  }
+
+  const seeds = sample.filter((c) => tourKm(start, [c], mode) <= maxKm);
+  if (seeds.length === 0) return null;
+
+  const stops: Candidate[] = [seeds[Math.floor(rng() * seeds.length)]];
+
+  while (stops.length < maxStops && tourKm(start, stops, mode) < targetKm) {
+    const options: { c: Candidate; pos: number; km: number }[] = [];
+    for (const c of sample) {
+      if (stops.includes(c)) continue;
+      if (
+        stops.some(
+          (s) => haversineKm(s.lat, s.lon, c.lat, c.lon) < MIN_STOP_SPACING_KM
+        )
+      ) {
+        continue;
+      }
+      let bestPos = 0;
+      let bestKm = Infinity;
+      for (let pos = 0; pos <= stops.length; pos++) {
+        const trial = [...stops.slice(0, pos), c, ...stops.slice(pos)];
+        const km = tourKm(start, trial, mode);
+        if (km < bestKm) {
+          bestKm = km;
+          bestPos = pos;
+        }
+      }
+      if (bestKm <= maxKm) options.push({ c, pos: bestPos, km: bestKm });
+    }
+    if (options.length === 0) break;
+    options.sort((a, b) => a.km - b.km);
+    const top = options.slice(0, 5);
+    const chosen = top[Math.floor(rng() * top.length)];
+    stops.splice(chosen.pos, 0, chosen.c);
+  }
+  return stops;
+}
+
+function resolveStart(params: {
+  origin: string;
+  initialCommune: string;
+  gps: { lat: number; lon: number } | null;
+  portalCoords: { lat: number; lon: number; commune: string } | null;
+  candidates: Candidate[];
+}): StartPoint | null {
+  const { origin, initialCommune, gps, portalCoords, candidates } = params;
+  const label = origin.trim() || initialCommune || "Départ";
+
+  if (gps) return { lat: gps.lat, lon: gps.lon, label };
+
+  const cleanLabel = label.replace(/\(\s*\d{5}\s*\)/g, "").trim();
+  const norm = normalizeStr(cleanLabel);
+  if (!norm) return null;
+
+  const byCommune = (pred: (c: string) => boolean) =>
+    candidates.filter((c) =>
+      pred(
+        normalizeStr(
+          (c.item.commune || "").replace(/\(\s*\d{5}\s*\)/g, "").trim()
+        )
+      )
+    );
+
+  let matching = byCommune((c) => c === norm);
+  if (matching.length === 0) matching = byCommune((c) => c.includes(norm));
+  if (matching.length > 0) {
+    return {
+      lat: matching.reduce((a, c) => a + c.lat, 0) / matching.length,
+      lon: matching.reduce((a, c) => a + c.lon, 0) / matching.length,
+      label,
+    };
+  }
+
+  if (
+    portalCoords &&
+    normalizeStr(portalCoords.commune) === norm &&
+    Number.isFinite(portalCoords.lat) &&
+    Number.isFinite(portalCoords.lon)
+  ) {
+    return { lat: portalCoords.lat, lon: portalCoords.lon, label };
+  }
+
+  return null;
+}
+
+function buildMapsUrl(
+  start: StartPoint,
+  stops: Candidate[],
+  mode: ModePratique
+): string {
+  const o = `${start.lat.toFixed(6)},${start.lon.toFixed(6)}`;
+  const way = stops
+    .slice(0, 9)
+    .map((s) => `${s.lat.toFixed(6)},${s.lon.toFixed(6)}`)
+    .join("%7C");
+  const travelMode = mode === "velo" ? "bicycling" : "walking";
+  return `https://www.google.com/maps/dir/?api=1&origin=${o}&destination=${o}${
+    way ? `&waypoints=${way}` : ""
+  }&travelmode=${travelMode}`;
+}
+
+function emptyIdea(params: {
+  mode: ModePratique;
+  start: StartPoint | null;
+  ambianceLabel: string;
+  notes: string[];
+}): WalkIdea {
+  const { mode, start, ambianceLabel, notes } = params;
+  return {
+    id: `walk-empty-${mode}`,
+    mode,
+    title: "Aucune balade pour ces critères",
+    startLabel: start?.label ?? "",
+    distanceKm: 0,
+    durationMinutes: 0,
+    difficultyId: "facile",
+    difficultyLabel: "Facile",
+    elevationGainM: null,
+    difficultyReason: "",
+    loopType: "Aller-retour",
+    ambiance: ambianceLabel,
+    summary: "",
+    stops: [],
+    legs: [],
+    mapsUrl: "",
+    startLat: start?.lat ?? null,
+    startLon: start?.lon ?? null,
+    notes,
+  };
+}
+
+interface GenerateParams {
+  candidates: Candidate[];
+  mode: ModePratique;
+  origin: string;
+  initialCommune: string;
+  gps: { lat: number; lon: number } | null;
+  portalCoords: { lat: number; lon: number; commune: string } | null;
+  durationId: DurationPresetId;
+  radiusId: RadiusPresetId;
+  difficultyId: DifficultyLevelId;
+  ambianceId: Ambiance["id"];
+  seed: number;
+}
+
+function generateIdea(p: GenerateParams): WalkIdea {
+  const { candidates, mode, difficultyId, seed } = p;
+  const cfg = MODE_CFG[mode];
+  const amb = AMBIANCES.find((a) => a.id === p.ambianceId) ?? AMBIANCES[0];
+  const dur =
+    DURATION_PRESETS.find((d) => d.id === p.durationId) ?? DURATION_PRESETS[1];
+  const radiusPreset =
+    RADIUS_PRESETS[mode].find((r) => r.id === p.radiusId) ??
+    RADIUS_PRESETS[mode][0];
+  const modeText =
+    mode === "velo" ? "à vélo" : mode === "eau" ? "sur l'eau" : "à pied";
+  const notes: string[] = [];
+
+  const start = resolveStart({
+    origin: p.origin,
+    initialCommune: p.initialCommune,
+    gps: p.gps,
+    portalCoords: p.portalCoords,
+    candidates,
+  });
+  if (!start) {
+    return emptyIdea({
+      mode,
+      start: null,
+      ambianceLabel: amb.label,
+      notes: [
+        "Départ introuvable : choisis une commune dans la liste ou utilise ta position.",
+      ],
+    });
+  }
+
+  const tMin = (dur.minMinutes / 60) * cfg.paceKmh;
+  const tMax = Math.min((dur.maxMinutes / 60) * cfg.paceKmh, cfg.maxKm);
+  const win = { min: Math.min(tMin, tMax), max: tMax };
+  const gap = (km: number) =>
+    km < win.min ? win.min - km : km > win.max ? km - win.max : 0;
+
+  const hasRadiusLimit = Number.isFinite(radiusPreset.maxRadiusKm);
+  const modePool = candidates.filter((c) => modeAllows(c, mode));
+  const radiusPool = hasRadiusLimit
+    ? modePool.filter(
+        (c) =>
+          haversineKm(start.lat, start.lon, c.lat, c.lon) <=
+          radiusPreset.maxRadiusKm
+      )
+    : modePool;
+  const basePool = radiusPool.filter(
+    (c) => tourKm(start, [c], mode) <= win.max
+  );
+  const radiusKm = hasRadiusLimit
+    ? radiusPreset.maxRadiusKm
+    : Math.max(1, Math.round(win.max / (2 * cfg.sinuosity)));
+
+  if (modePool.length === 0) {
+    return emptyIdea({
+      mode,
+      start,
+      ambianceLabel: amb.label,
+      notes: [`Aucun lieu compatible ${modeText} dans le catalogue.`, ...notes],
+    });
+  }
+
+  if (hasRadiusLimit && radiusPool.length === 0) {
+    notes.push(
+      `Aucun lieu ${modeText} trouvé dans un rayon de ${radiusPreset.maxRadiusKm} km à la ronde autour de ${start.label} : élargissement à l'ensemble du secteur.`
+    );
+  }
+
+  const rng = mulberry32(
+    hashString(
+      `${mode}|${start.label}|${p.durationId}|${p.radiusId}|${difficultyId}|${p.ambianceId}`
+    ) ^ Math.imul(seed + 1, 0x9e3779b1)
+  );
+
+  const attempt = (
+    sourcePool: Candidate[],
+    useLevel: boolean,
+    useAmbiance: boolean,
+    strictWindow: boolean,
+    capMaxKm: number,
+    maxRadKm?: number
+  ) => {
+    const pool = useAmbiance
+      ? sourcePool.filter((c) => matchesAmbiance(c, amb))
+      : sourcePool;
+    if (pool.length === 0) return null;
+    const target = strictWindow ? (win.min + win.max) / 2 : win.min;
+
+    const found: {
+      stops: Candidate[];
+      km: number;
+      legs: RouteLegDetail[];
+      score: number;
+    }[] = [];
+    for (let i = 0; i < ATTEMPTS; i++) {
+      const stops = buildStops({
+        start,
+        pool,
+        mode,
+        maxKm: capMaxKm,
+        targetKm: target,
+        maxStops: dur.maxStops,
+        maxRadiusKm: maxRadKm,
+        rng,
+      });
+      if (!stops) continue;
+      const legs = assembleLegs(start, stops, mode);
+      const km = r1(legs.reduce((s, l) => s + l.distanceKm, 0));
+      const g = gap(km);
+      if (strictWindow && g > 0.2) continue;
+      if (useLevel && difficultyId !== "all") {
+        const d = evaluateRouteDifficulty({
+          mode,
+          stops,
+          totalDistanceKm: km,
+        });
+        if (d.difficultyId !== difficultyId) continue;
+      }
+      found.push({ stops, km, legs, score: g * 10 + Math.abs(km - target) });
+    }
+    if (found.length === 0) return null;
+    found.sort((a, b) => a.score - b.score);
+    const top = found.slice(0, 5);
+    return top[Math.floor(rng() * top.length)];
+  };
+
+  const activeSearchPool =
+    basePool.length > 0
+      ? basePool
+      : radiusPool.length > 0
+      ? radiusPool
+      : modePool;
+  const activeMaxRad =
+    hasRadiusLimit && radiusPool.length > 0
+      ? radiusPreset.maxRadiusKm
+      : undefined;
+
+  const levelText =
+    DIFFICULTY_PRESETS.find((d) => d.id === difficultyId)?.label ?? "";
+  const steps: {
+    pool: Candidate[];
+    level: boolean;
+    amb: boolean;
+    strict: boolean;
+    maxCap: number;
+    maxRad?: number;
+    note: string | null;
+  }[] = [
+    {
+      pool: activeSearchPool,
+      level: true,
+      amb: true,
+      strict: true,
+      maxCap: win.max,
+      maxRad: activeMaxRad,
+      note: null,
+    },
+  ];
+
+  if (difficultyId !== "all") {
+    steps.push({
+      pool: activeSearchPool,
+      level: false,
+      amb: true,
+      strict: true,
+      maxCap: win.max,
+      maxRad: activeMaxRad,
+      note: `Aucun parcours « ${levelText} » dans ce secteur avec ces critères : le niveau n'a pas pu être respecté.`,
+    });
+  }
+  if (p.ambianceId !== "all") {
+    steps.push({
+      pool: activeSearchPool,
+      level: false,
+      amb: false,
+      strict: true,
+      maxCap: win.max,
+      maxRad: activeMaxRad,
+      note: `Pas assez de lieux « ${amb.label} » à proximité : l'ambiance n'a pas pu être respectée.`,
+    });
+  }
+  steps.push({
+    pool: activeSearchPool,
+    level: false,
+    amb: false,
+    strict: false,
+    maxCap: basePool.length > 0 ? win.max : cfg.maxKm,
+    maxRad: activeMaxRad,
+    note: null,
+  });
+
+  let chosen: ReturnType<typeof attempt> = null;
+  for (const s of steps) {
+    if (s.pool.length === 0) continue;
+    if (s.note) notes.push(s.note);
+    chosen = attempt(s.pool, s.level, s.amb, s.strict, s.maxCap, s.maxRad);
+    if (chosen) {
+      if (!s.strict) {
+        if (chosen.km < win.min) {
+          notes.push(
+            `Peu de lieux à proximité (${activeSearchPool.length} dans un rayon d'environ ${radiusKm} km) : cette balade est plus courte que « ${dur.label} ». Les distances sont réelles, sans rallonge artificielle.`
+          );
+        } else if (chosen.km > win.max) {
+          notes.push(
+            `Cette balade dépasse un peu la durée demandée (« ${dur.label} »).`
+          );
+        }
+      }
+      break;
+    }
+  }
+
+  if (!chosen) {
+    return emptyIdea({
+      mode,
+      start,
+      ambianceLabel: amb.label,
+      notes: [
+        ...notes,
+        "Aucun parcours cohérent n'a pu être construit. Essaie un autre départ ou d'autres critères.",
+      ],
+    });
+  }
+
+  const { stops, legs } = chosen;
+  const totalKm = r1(legs.reduce((s, l) => s + l.distanceKm, 0));
+  const totalMin = legs.reduce((s, l) => s + l.durationMinutes, 0);
+  const diff = evaluateRouteDifficulty({
+    mode,
+    stops,
+    totalDistanceKm: totalKm,
+  });
+
+  const singleCircuit = stops.length === 1 && stops[0].loopKm > 0;
+  const loopType: "Boucle" | "Aller-retour" =
+    stops.length === 1 && !singleCircuit ? "Aller-retour" : "Boucle";
+
+  const first = stops[0].title;
+  const second = stops[1]?.title ?? "";
+  const extra = stops.length > 2 ? stops.length - 2 : 0;
+  const prefix =
+    mode === "velo"
+      ? loopType === "Boucle"
+        ? "Boucle vélo"
+        : "Sortie vélo"
+      : mode === "eau"
+      ? loopType === "Boucle"
+        ? "Boucle nautique"
+        : "Sortie sur l'eau"
+      : loopType === "Boucle"
+      ? "Boucle pédestre"
+      : "Balade pédestre";
+  const title = singleCircuit
+    ? first
+    : `${prefix} : ${first}${second ? ` & ${second}` : ""}${
+        extra > 0 ? ` (+${extra} étape${extra > 1 ? "s" : ""})` : ""
+      }`;
+
+  const summary = singleCircuit
+    ? `${first} — boucle balisée de ${fmtKm(
+        stops[0].loopKm
+      )} km, à rejoindre depuis ${start.label} : ${fmtKm(
+        totalKm
+      )} km au total, ${formatDurationLabel(
+        totalMin
+      )} de déplacement ${modeText}. ${amb.hint}`
+    : `${loopType} ${modeText} au départ de ${start.label} : ${fmtKm(
+        totalKm
+      )} km, ${formatDurationLabel(totalMin)} de déplacement, ${
+        stops.length
+      } étape${stops.length > 1 ? "s" : ""}. ${amb.hint}`;
+
+  const gpxUrl = singleCircuit
+    ? (stops[0].item as BaladeJsonExtension).gpx || undefined
+    : undefined;
+
+  return {
+    id: `walk-${mode}-${start.label}-${p.durationId}-${p.radiusId}-${difficultyId}-${p.ambianceId}-${seed}`,
+    mode,
+    title,
+    startLabel: start.label,
+    distanceKm: totalKm,
+    durationMinutes: totalMin,
+    difficultyId: diff.difficultyId,
+    difficultyLabel: diff.difficultyLabel,
+    elevationGainM: diff.elevationGainM,
+    difficultyReason: diff.difficultyReason,
+    loopType,
+    ambiance: amb.label,
+    summary,
+    stops: stops.map((s) => s.item),
+    legs,
+    mapsUrl: buildMapsUrl(start, stops, mode),
+    gpxUrl,
+    startLat: start.lat,
+    startLon: start.lon,
+    notes,
+  };
+}
+
+function buildGpxXml(idea: WalkIdea): string {
+  const points: Array<{ lat: number; lon: number; name: string }> = [];
+  const hasStart =
+    typeof idea.startLat === "number" && typeof idea.startLon === "number";
+
+  if (hasStart) {
+    points.push({
+      lat: idea.startLat as number,
+      lon: idea.startLon as number,
+      name: `Départ : ${idea.startLabel}`,
+    });
+  }
+  idea.stops.forEach((stop, idx) => {
+    points.push({
+      lat: stop.lat,
+      lon: stop.lon,
+      name: `Étape ${idx + 1} : ${getItemTitle(stop)}`,
+    });
+  });
+  const wptList = [...points];
+  if (hasStart) {
+    points.push({
+      lat: idea.startLat as number,
+      lon: idea.startLon as number,
+      name: `Retour : ${idea.startLabel}`,
+    });
+  }
+
+  const wpts = wptList
+    .map(
+      (pt) =>
+        `  <wpt lat="${pt.lat.toFixed(6)}" lon="${pt.lon.toFixed(
+          6
+        )}"><name>${escapeXml(pt.name)}</name></wpt>`
+    )
+    .join("\n");
+  const rtepts = points
+    .map(
+      (pt) =>
+        `    <rtept lat="${pt.lat.toFixed(6)}" lon="${pt.lon.toFixed(
+          6
+        )}"><name>${escapeXml(pt.name)}</name></rtept>`
+    )
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tout pres - WalkGenerator" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>${escapeXml(idea.title)}</name>
+    <desc>${escapeXml(idea.summary)}</desc>
+  </metadata>
+${wpts}
+  <rte>
+    <name>${escapeXml(idea.title)}</name>
+    <type>${
+      idea.mode === "velo"
+        ? "cycling"
+        : idea.mode === "eau"
+        ? "paddling"
+        : "walking"
+    }</type>
+${rtepts}
+  </rte>
+</gpx>`;
+}
+
+function triggerGpxDownload(xmlContent: string, filename: string) {
+  const blob = new Blob([xmlContent], {
+    type: "application/gpx+xml;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export default function WalkGenerator({
+  items: propItems,
+  communes = [],
+  defaultCommune = "",
+  dataUrl = DEFAULT_DATA_URL,
+}: WalkGeneratorProps) {
+  const { localisation } = useLocalisation();
+  const [fetchedItems, setFetchedItems] = useState<LieuOuBalade[]>([]);
+  const [dataLoading, setDataLoading] = useState<boolean>(false);
+  const [dataError, setDataError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (Array.isArray(propItems) && propItems.length > 0) {
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function loadJsonData() {
+      try {
+        setDataLoading(true);
+        setDataError(null);
+        const response = await fetch(dataUrl, { signal: controller.signal });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const payload: unknown = await response.json();
+        setFetchedItems(extractJsonItems(payload));
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setDataError(
+            (err as Error).message || "Erreur de chargement du JSON"
+          );
+        }
+      } finally {
+        setDataLoading(false);
+      }
+    }
+
+    loadJsonData();
+    return () => controller.abort();
+  }, [propItems, dataUrl]);
+
+  const items = useMemo(() => {
+    if (Array.isArray(propItems) && propItems.length > 0) {
+      return propItems;
+    }
+    return fetchedItems;
+  }, [propItems, fetchedItems]);
+
+  const candidates = useMemo(() => buildCandidates(items), [items]);
+
+  const availableCommunes = useMemo(() => {
+    if (communes.length > 0) return communes;
+    return Array.from(
+      new Set(
+        items
+          .map((it) => it.commune)
+          .filter(
+            (c): c is string =>
+              Boolean(c && c !== "Somme" && c !== "Territoire")
+          )
+      )
+    ).sort((a, b) => a.localeCompare(b, "fr"));
+  }, [items, communes]);
+
+  const initialCommune = useMemo(() => {
+    if (localisation?.commune) return localisation.commune.trim();
+    if (defaultCommune) return defaultCommune;
+    const amiensMatch = availableCommunes.find((c) =>
+      normalizeStr(c).startsWith("amiens")
+    );
+    return amiensMatch || availableCommunes[0] || "";
+  }, [localisation, defaultCommune, availableCommunes]);
+
+  const portalCoords = useMemo(() => {
+    if (
+      localisation?.commune &&
+      typeof localisation.lat === "number" &&
+      typeof localisation.lon === "number"
+    ) {
+      return {
+        commune: localisation.commune.trim(),
+        lat: localisation.lat,
+        lon: localisation.lon,
+      };
+    }
+    return null;
+  }, [localisation]);
+
+  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<ModePratique>("pedestre");
+  const [origin, setOrigin] = useState(initialCommune);
+  const [gpsCoords, setGpsCoords] = useState<{
+    lat: number;
+    lon: number;
+  } | null>(null);
+  const [geoLoading, setGeoLoading] = useState(false);
+  const [geoError, setGeoError] = useState<string | null>(null);
+
+  const [durationId, setDurationId] = useState<DurationPresetId>("60");
+  const [radiusId, setRadiusId] = useState<RadiusPresetId>("any");
+  const [difficultyId, setDifficultyId] = useState<DifficultyLevelId>("all");
+  const [ambianceId, setAmbianceId] = useState<Ambiance["id"]>("all");
+  const [seed, setSeed] = useState(0);
+
+  const [gpxDownloading, setGpxDownloading] = useState(false);
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "shared">(
+    "idle"
+  );
+
+  useEffect(() => {
+    if (!gpsCoords && initialCommune) {
+      setOrigin((prev) => (!prev ? initialCommune : prev));
+    }
+  }, [gpsCoords, initialCommune]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const triggerParam = params.get("generer-idee");
+    if (triggerParam === "1" || triggerParam === "true") {
+      setOpen(true);
+      setSeed((s) => s + 1);
+      params.delete("generer-idee");
+      const nextQuery = params.toString();
+      const cleanUrl = `${window.location.pathname}${
+        nextQuery ? `?${nextQuery}` : ""
+      }${window.location.hash}`;
+      window.history.replaceState({}, "", cleanUrl);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (shareStatus === "idle") return;
+    const timer = setTimeout(() => setShareStatus("idle"), 2500);
+    return () => clearTimeout(timer);
+  }, [shareStatus]);
+
+  function handleLocateMe() {
+    setGeoError(null);
+    if (typeof window === "undefined" || !("geolocation" in navigator)) {
+      setGeoError("Géolocalisation non disponible sur ce navigateur.");
+      return;
+    }
+    setGeoLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setGeoLoading(false);
+        const { latitude, longitude } = pos.coords;
+        setGpsCoords({ lat: latitude, lon: longitude });
+
+        let nearestCommune = "";
+        let minDist = Infinity;
+        for (const c of candidates) {
+          const d = haversineKm(latitude, longitude, c.lat, c.lon);
+          if (d < minDist && c.item.commune) {
+            minDist = d;
+            nearestCommune = c.item.commune;
+          }
+        }
+        setOrigin(
+          nearestCommune
+            ? `Ma position (${nearestCommune})`
+            : "Ma position actuelle"
+        );
+      },
+      () => {
+        setGeoLoading(false);
+        setGeoError(
+          "Impossible de récupérer ta position. Choisis une commune ci-contre."
+        );
+      },
+      { enableHighAccuracy: false, timeout: 12000 }
+    );
+  }
+
+  const durationPresets = DURATION_PRESETS;
+  const radiusPresets = RADIUS_PRESETS[mode];
+
+  const activeDurationIdx = Math.max(
+    0,
+    durationPresets.findIndex((d) => d.id === durationId)
+  );
+  const activeRadiusIdx = Math.max(
+    0,
+    radiusPresets.findIndex((r) => r.id === radiusId)
+  );
+  const activeDifficultyIdx = Math.max(
+    0,
+    DIFFICULTY_PRESETS.findIndex((d) => d.id === difficultyId)
+  );
+
+  const activeDurationPreset =
+    durationPresets[activeDurationIdx] ?? durationPresets[1];
+  const activeRadiusPreset =
+    radiusPresets[activeRadiusIdx] ?? radiusPresets[0];
+  const activeDifficultyPreset =
+    DIFFICULTY_PRESETS[activeDifficultyIdx] ?? DIFFICULTY_PRESETS[0];
+
+  const durationPct =
+    durationPresets.length > 1
+      ? (activeDurationIdx / (durationPresets.length - 1)) * 100
+      : 0;
+  const radiusPct =
+    radiusPresets.length > 1
+      ? (activeRadiusIdx / (radiusPresets.length - 1)) * 100
+      : 0;
+  const difficultyPct =
+    DIFFICULTY_PRESETS.length > 1
+      ? (activeDifficultyIdx / (DIFFICULTY_PRESETS.length - 1)) * 100
+      : 0;
+
+  const currentIdea = useMemo<WalkIdea>(
+    () =>
+      generateIdea({
+        candidates,
+        mode,
+        origin,
+        initialCommune,
+        gps: gpsCoords,
+        portalCoords,
+        durationId,
+        radiusId,
+        difficultyId,
+        ambianceId,
+        seed,
+      }),
+    [
+      candidates,
+      mode,
+      origin,
+      initialCommune,
+      gpsCoords,
+      portalCoords,
+      durationId,
+      radiusId,
+      difficultyId,
+      ambianceId,
+      seed,
+    ]
+  );
+
+  const hasRoute = currentIdea.stops.length > 0;
+
+  async function handleDownloadGpx() {
+    setGpxDownloading(true);
+    const safeSlug =
+      normalizeStr(currentIdea.title)
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "balade-territoire";
+    const filename = `${safeSlug}.gpx`;
+
+    try {
+      if (currentIdea.gpxUrl) {
+        const res = await fetch(currentIdea.gpxUrl);
+        if (res.ok) {
+          const text = await res.text();
+          if (text.includes("<gpx")) {
+            triggerGpxDownload(text, filename);
+            return;
+          }
+        }
+      }
+      triggerGpxDownload(buildGpxXml(currentIdea), filename);
+    } catch {
+      triggerGpxDownload(buildGpxXml(currentIdea), filename);
+    } finally {
+      setGpxDownloading(false);
+    }
+  }
+
+  async function handleShareIdea() {
+    const shareUrl =
+      typeof window !== "undefined"
+        ? window.location.href
+        : "https://toutpres.org";
+    const shareText = `${currentIdea.title} (${
+      currentIdea.difficultyLabel
+    } • ${formatDurationLabel(currentIdea.durationMinutes)} • ${fmtKm(
+      currentIdea.distanceKm
+    )} km) — ${currentIdea.summary}`;
+
+    if (
+      typeof navigator !== "undefined" &&
+      typeof navigator.share === "function"
+    ) {
+      try {
+        await navigator.share({
+          title: currentIdea.title,
+          text: shareText,
+          url: shareUrl,
+        });
+        setShareStatus("shared");
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === "AbortError") return;
+      }
+    }
+
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(`${currentIdea.title} — ${shareUrl}`);
+        setShareStatus("copied");
+      }
+    } catch {
+      setShareStatus("idle");
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        className="min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-control bg-primary text-white font-display font-bold text-small shadow-card hover:brightness-110 transition cursor-pointer"
+      >
+        <Lightbulb className="w-4 h-4 shrink-0" aria-hidden />
+        <span>Générer une idée de balade</span>
+      </button>
+
+      {open && (
+        <section
+          aria-label="Générateur d'idée de balade"
+          className="rounded-card bg-surface border border-balades/40 p-4 sm:p-6 shadow-card space-y-5"
+        >
+          <div className="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <h2 className="font-display text-h2 font-extrabold text-ink flex items-center gap-2">
+                <Compass className="w-5 h-5 text-balades shrink-0" aria-hidden />
+                <span>Composer une balade sur mesure</span>
+              </h2>
+              <p className="text-small text-ink-soft mt-1">
+                Choisis ton mode de déplacement, ton départ, ton temps, le rayon
+                autour de toi et ton niveau : chaque critère agit
+                indépendamment.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="min-h-11 px-3.5 py-2 rounded-control bg-sable border border-line text-small font-display font-bold text-ink hover:bg-balades-tint/60 transition cursor-pointer"
+            >
+              Fermer
+            </button>
+          </div>
+
+          {dataLoading && (
+            <p className="text-small text-ink-soft">
+              Chargement des itinéraires et dénivelés…
+            </p>
+          )}
+          {dataError && (
+            <p className="text-small font-semibold text-danger">
+              Impossible de charger les données : {dataError}
+            </p>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+            <div className="space-y-1.5">
+              <span className="text-small font-display font-bold text-ink">
+                Mode de déplacement
+              </span>
+              <div className="flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("pedestre");
+                    setRadiusId("any");
+                  }}
+                  aria-pressed={mode === "pedestre"}
+                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                    mode === "pedestre"
+                      ? "bg-primary text-white shadow-card"
+                      : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
+                  }`}
+                >
+                  <Footprints className="w-4 h-4 shrink-0" aria-hidden />
+                  <span>À pied</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("velo");
+                    setRadiusId("any");
+                  }}
+                  aria-pressed={mode === "velo"}
+                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                    mode === "velo"
+                      ? "bg-amber text-ink shadow-card"
+                      : "bg-sable text-ink border border-line hover:bg-amber-tint"
+                  }`}
+                >
+                  <Bike className="w-4 h-4 shrink-0" aria-hidden />
+                  <span>À vélo</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("eau");
+                    setRadiusId("any");
+                  }}
+                  aria-pressed={mode === "eau"}
+                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                    mode === "eau"
+                      ? "bg-[#0E7490] text-white shadow-card"
+                      : "bg-sable text-ink border border-line hover:bg-[#E6F4F8]"
+                  }`}
+                >
+                  <Waves className="w-4 h-4 shrink-0" aria-hidden />
+                  <span>Sur l&apos;eau</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="walk-origin-input"
+                className="text-small font-display font-bold text-ink flex items-center gap-1.5"
+              >
+                <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                <span>Point de départ</span>
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  id="walk-origin-input"
+                  type="text"
+                  list="walk-communes-list"
+                  value={origin}
+                  onChange={(e) => {
+                    setGpsCoords(null);
+                    setOrigin(e.target.value);
+                  }}
+                  placeholder="Choisir ou saisir une commune (80, 60, 02)..."
+                  className="min-h-12 flex-1 min-w-0 px-3.5 py-2.5 rounded-control bg-sable border border-line text-body text-ink focus:outline-none focus:border-primary"
+                />
+                <button
+                  type="button"
+                  onClick={handleLocateMe}
+                  disabled={geoLoading}
+                  title="Autour de ma position"
+                  aria-label="Autour de ma position"
+                  className="min-h-12 min-w-12 shrink-0 rounded-control bg-balades-tint text-balades border border-balades/35 flex items-center justify-center hover:brightness-95 transition cursor-pointer"
+                >
+                  <LocateFixed className="w-5 h-5" aria-hidden />
+                </button>
+              </div>
+              <datalist id="walk-communes-list">
+                {availableCommunes.map((c) => (
+                  <option key={c} value={c} />
+                ))}
+              </datalist>
+              {geoError && (
+                <p className="text-[13px] font-semibold text-danger">
+                  {geoError}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="walk-duration-range"
+                  className="text-small font-display font-bold text-ink flex items-center gap-1.5"
+                >
+                  <Clock className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                  <span>Temps souhaité</span>
+                </label>
+                <span className="px-3 py-1 rounded-full bg-primary text-white text-small font-display font-extrabold shadow-xs">
+                  {activeDurationPreset.label}
+                </span>
+              </div>
+
+              <div className="pt-1 pb-0.5">
+                <input
+                  id="walk-duration-range"
+                  type="range"
+                  min={0}
+                  max={durationPresets.length - 1}
+                  step={1}
+                  value={activeDurationIdx}
+                  onChange={(e) => {
+                    const next = durationPresets[Number(e.target.value)];
+                    if (next) setDurationId(next.id);
+                  }}
+                  aria-valuetext={activeDurationPreset.label}
+                  style={{
+                    background: `linear-gradient(to right, var(--color-primary, #0f5c73) 0%, var(--color-primary, #0f5c73) ${durationPct}%, var(--color-line, #e2ddd2) ${durationPct}%, var(--color-line, #e2ddd2) 100%)`,
+                  }}
+                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-primary"
+                />
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                  {durationPresets.map((p, i) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setDurationId(p.id)}
+                      className={`cursor-pointer transition hover:text-primary ${
+                        i === activeDurationIdx
+                          ? "text-primary font-extrabold"
+                          : ""
+                      }`}
+                    >
+                      {p.shortLabel}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="walk-distance-range"
+                  className="text-small font-display font-bold text-ink flex items-center gap-1.5"
+                >
+                  <Compass
+                    className="w-4 h-4 text-amber-ink shrink-0"
+                    aria-hidden
+                  />
+                  <span>Rayon autour du départ</span>
+                </label>
+                <span className="px-3 py-1 rounded-full bg-amber text-ink text-small font-display font-extrabold shadow-xs">
+                  {activeRadiusPreset.label}
+                </span>
+              </div>
+
+              <div className="pt-1 pb-0.5">
+                <input
+                  id="walk-distance-range"
+                  type="range"
+                  min={0}
+                  max={radiusPresets.length - 1}
+                  step={1}
+                  value={activeRadiusIdx}
+                  onChange={(e) => {
+                    const next = radiusPresets[Number(e.target.value)];
+                    if (next) setRadiusId(next.id);
+                  }}
+                  aria-valuetext={activeRadiusPreset.label}
+                  style={{
+                    background: `linear-gradient(to right, var(--color-amber, #f59e0b) 0%, var(--color-amber, #f59e0b) ${radiusPct}%, var(--color-line, #e2ddd2) ${radiusPct}%, var(--color-line, #e2ddd2) 100%)`,
+                  }}
+                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-amber"
+                />
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                  {radiusPresets.map((p, i) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setRadiusId(p.id)}
+                      className={`cursor-pointer transition hover:text-ink ${
+                        i === activeRadiusIdx ? "text-ink font-extrabold" : ""
+                      }`}
+                    >
+                      {p.shortLabel}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="text-[11px] text-ink-soft leading-snug">
+                À combien de kilomètres à la ronde souhaites-tu aller ?
+              </p>
+            </div>
+
+            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="walk-difficulty-range"
+                  className="text-small font-display font-bold text-ink flex items-center gap-1.5"
+                >
+                  <Gauge className="w-4 h-4 text-balades shrink-0" aria-hidden />
+                  <span>Niveau de difficulté</span>
+                </label>
+                <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-extrabold shadow-xs">
+                  {activeDifficultyPreset.label}
+                </span>
+              </div>
+
+              <div className="pt-1 pb-0.5">
+                <input
+                  id="walk-difficulty-range"
+                  type="range"
+                  min={0}
+                  max={DIFFICULTY_PRESETS.length - 1}
+                  step={1}
+                  value={activeDifficultyIdx}
+                  onChange={(e) => {
+                    const next = DIFFICULTY_PRESETS[Number(e.target.value)];
+                    if (next) setDifficultyId(next.id);
+                  }}
+                  aria-valuetext={activeDifficultyPreset.label}
+                  style={{
+                    background: `linear-gradient(to right, var(--color-balades, #6b4e9b) 0%, var(--color-balades, #6b4e9b) ${difficultyPct}%, var(--color-line, #e2ddd2) ${difficultyPct}%, var(--color-line, #e2ddd2) 100%)`,
+                  }}
+                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-balades"
+                />
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                  {DIFFICULTY_PRESETS.map((d, i) => (
+                    <button
+                      key={d.id}
+                      type="button"
+                      onClick={() => setDifficultyId(d.id)}
+                      className={`cursor-pointer transition hover:text-balades ${
+                        i === activeDifficultyIdx
+                          ? "text-balades font-extrabold"
+                          : ""
+                      }`}
+                    >
+                      {d.shortLabel}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="text-[11px] text-ink-soft leading-snug">
+                {activeDifficultyPreset.hint}
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <span className="text-small font-display font-bold text-ink">
+              Ambiance recherchée
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {AMBIANCES.map((amb) => {
+                const active = ambianceId === amb.id;
+                return (
+                  <button
+                    key={amb.id}
+                    type="button"
+                    onClick={() => setAmbianceId(amb.id)}
+                    aria-pressed={active}
+                    className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
+                      active
+                        ? "bg-primary text-white shadow-card"
+                        : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
+                    }`}
+                  >
+                    {amb.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="rounded-card bg-sable border border-line p-4 sm:p-5 space-y-4">
+            {currentIdea.notes && currentIdea.notes.length > 0 && (
+              <ul
+                role="status"
+                className="space-y-1 rounded-control bg-amber-tint border border-amber/50 p-3 text-[13px] text-amber-ink"
+              >
+                {currentIdea.notes.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            )}
+
+            {!hasRoute ? (
+              <div className="space-y-3">
+                <h3 className="font-display text-card font-extrabold text-ink">
+                  {currentIdea.title}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setSeed((s) => s + 1)}
+                  className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+                >
+                  <RefreshCw className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                  <span>Réessayer</span>
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-start justify-between gap-2 flex-wrap">
+                  <h3 className="font-display text-card font-extrabold text-ink flex items-center gap-2 break-words">
+                    {currentIdea.mode === "velo" ? (
+                      <Bike
+                        className="w-5 h-5 text-amber-ink shrink-0"
+                        aria-hidden
+                      />
+                    ) : currentIdea.mode === "eau" ? (
+                      <Waves
+                        className="w-5 h-5 text-[#0E7490] shrink-0"
+                        aria-hidden
+                      />
+                    ) : (
+                      <Footprints
+                        className="w-5 h-5 text-primary shrink-0"
+                        aria-hidden
+                      />
+                    )}
+                    <span>{currentIdea.title}</span>
+                  </h3>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-bold">
+                      {currentIdea.difficultyLabel}
+                      {currentIdea.elevationGainM !== null
+                        ? ` • +${currentIdea.elevationGainM} m D+`
+                        : ""}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-surface border border-line text-ink text-small font-display font-bold">
+                      {currentIdea.loopType} •{" "}
+                      {formatDurationLabel(currentIdea.durationMinutes)} •{" "}
+                      {fmtKm(currentIdea.distanceKm)} km
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-body text-ink-soft leading-relaxed break-words">
+                  {currentIdea.summary}
+                </p>
+
+                <p className="text-[12px] text-ink-soft">
+                  {currentIdea.difficultyReason}
+                </p>
+
+                <div className="space-y-2">
+                  <p className="text-small font-display font-bold text-ink">
+                    Détail du parcours (du départ jusqu&apos;au retour) :
+                  </p>
+                  <div className="rounded-control bg-surface border border-line divide-y divide-line">
+                    <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-small">
+                      <span className="font-display font-bold text-primary break-words">
+                        Départ : {currentIdea.startLabel}
+                      </span>
+                      <span className="text-[12px] font-semibold text-ink-soft shrink-0">
+                        0 km • 0 min
+                      </span>
+                    </div>
+
+                    {currentIdea.legs.map((leg, idx) => (
+                      <div
+                        key={leg.id}
+                        className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-small"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="font-display font-bold text-ink break-words">
+                            {idx + 1}.{" "}
+                            {leg.kind === "circuit"
+                              ? `Boucle balisée à ${leg.fromLabel}`
+                              : `${leg.fromLabel} → ${leg.toLabel}`}
+                          </p>
+                          <p className="text-[12px] text-ink-soft break-words">
+                            {leg.kind === "circuit"
+                              ? `Boucle de la fiche${
+                                  leg.traceApproximatif
+                                    ? " • tracé indicatif"
+                                    : ""
+                                }`
+                              : leg.kind === "return"
+                              ? "Retour au point de départ"
+                              : leg.kind === "approach"
+                              ? "Trajet d'approche depuis le départ"
+                              : "Étape intermédiaire"}
+                          </p>
+                        </div>
+                        <span className="self-start sm:self-center shrink-0 px-2.5 py-1 rounded-full bg-sable text-[12px] font-display font-bold text-ink">
+                          {fmtKm(leg.distanceKm)} km • ~
+                          {fmtMin(leg.durationMinutes)}
+                        </span>
+                      </div>
+                    ))}
+
+                    <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-small">
+                      <span className="font-display font-bold text-ink">
+                        Total (déplacement uniquement)
+                      </span>
+                      <span className="text-[12px] font-display font-bold text-ink shrink-0">
+                        {fmtKm(currentIdea.distanceKm)} km • ~
+                        {fmtMin(currentIdea.durationMinutes)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setSeed((s) => s + 1)}
+                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+                  >
+                    <RefreshCw
+                      className="w-4 h-4 text-primary shrink-0"
+                      aria-hidden
+                    />
+                    <span>Autre idée</span>
+                  </button>
+
+                  <a
+                    href={currentIdea.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition"
+                  >
+                    <Navigation className="w-4 h-4 shrink-0" aria-hidden />
+                    <span>
+                      {currentIdea.mode === "velo"
+                        ? "Ouvrir l'itinéraire vélo"
+                        : currentIdea.mode === "eau"
+                        ? "Ouvrir l'itinéraire"
+                        : "Ouvrir l'itinéraire piéton"}
+                    </span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleDownloadGpx}
+                    disabled={gpxDownloading}
+                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+                  >
+                    <Download
+                      className="w-4 h-4 text-primary shrink-0"
+                      aria-hidden
+                    />
+                    <span>
+                      {gpxDownloading
+                        ? "Préparation GPX..."
+                        : "Télécharger le GPX"}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleShareIdea}
+                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+                  >
+                    {shareStatus === "copied" || shareStatus === "shared" ? (
+                      <>
+                        <Check className="w-4 h-4 text-ok shrink-0" aria-hidden />
+                        <span>
+                          {shareStatus === "copied"
+                            ? "Lien copié !"
+                            : "Idée partagée !"}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <Share2
+                          className="w-4 h-4 text-balades shrink-0"
+                          aria-hidden
+                        />
+                        <span>Partager l&apos;idée</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
