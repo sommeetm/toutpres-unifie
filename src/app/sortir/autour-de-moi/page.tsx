@@ -12,6 +12,7 @@ import {
   ChevronUp,
   Clock,
   ExternalLink,
+  LocateFixed,
   MapPin,
   Navigation,
   RotateCcw,
@@ -199,16 +200,23 @@ function getCategoryNames(
 }
 
 export default function SortirAutourDeMoiPage() {
-  const { localisation } = useLocalisation();
+  const { localisation, chargementGps, demanderGeolocalisation } =
+    useLocalisation();
 
-  const portalOrigin = useMemo<GeoPoint>(
-    () => ({
-      name: localisation?.commune || "Hangest-en-Santerre",
-      lat: Number.isFinite(localisation?.lat) ? localisation.lat : 49.856,
-      lng: Number.isFinite(localisation?.lon) ? localisation.lon : 2.078,
-    }),
-    [localisation]
-  );
+  const hasPortalLocation =
+    localisation?.source !== "defaut" &&
+    Boolean(localisation?.commune) &&
+    Number.isFinite(localisation?.lat) &&
+    Number.isFinite(localisation?.lon);
+
+  const portalOrigin = useMemo<GeoPoint | null>(() => {
+    if (!hasPortalLocation) return null;
+    return {
+      name: localisation.commune,
+      lat: localisation.lat,
+      lng: localisation.lon,
+    };
+  }, [hasPortalLocation, localisation?.commune, localisation?.lat, localisation?.lon]);
 
   const [events, setEvents] = useState<RadarEvent[]>([]);
   const [dbCommunes, setDbCommunes] = useState<CommuneRow[]>([]);
@@ -219,9 +227,12 @@ export default function SortirAutourDeMoiPage() {
   const [showOverrideInput, setShowOverrideInput] = useState(false);
 
   const origin = customOrigin ?? portalOrigin;
+  const hasOrigin = origin !== null;
+
   const isOverridden = Boolean(
     customOrigin &&
-      customOrigin.name.toLowerCase() !== portalOrigin.name.toLowerCase()
+      (!portalOrigin ||
+        customOrigin.name.toLowerCase() !== portalOrigin.name.toLowerCase())
   );
 
   const [radiusKm, setRadiusKm] = useState<number>(20);
@@ -343,16 +354,17 @@ export default function SortirAutourDeMoiPage() {
 
   const matchingCommunes = useMemo(() => {
     const q = overrideInput.trim().toLowerCase();
-    if (!q || q === origin.name.toLowerCase()) return [];
+    if (!q || (origin && q === origin.name.toLowerCase())) return [];
     return allCommunes
       .filter((c) => c.name.toLowerCase().includes(q))
       .slice(0, 6);
-  }, [overrideInput, origin.name, allCommunes]);
+  }, [overrideInput, origin, allCommunes]);
 
   const selectTemporaryOrigin = (pt: GeoPoint) => {
     setCustomOrigin(pt);
     setOverrideInput(pt.name);
     setShowOverrideInput(false);
+    setSortMode("distance");
   };
 
   const resetToPortalOrigin = () => {
@@ -388,6 +400,9 @@ export default function SortirAutourDeMoiPage() {
 
     return events
       .map((ev) => {
+        if (!origin) {
+          return { ...ev, distanceKm: null as number | null };
+        }
         const fallback = communeLookup.get(ev.commune_name.trim().toLowerCase());
         const lat = ev.latitude ?? fallback?.lat ?? null;
         const lng = ev.longitude ?? fallback?.lng ?? null;
@@ -399,14 +414,19 @@ export default function SortirAutourDeMoiPage() {
       })
       .filter((ev) => {
         if (onlySaved) return savedIds.includes(ev.id);
-        if (ev.distanceKm === null || ev.distanceKm > radiusKm) return false;
+
         const end = ev.end_date || ev.start_date;
         if (ev.start_date > bounds.end || end < bounds.start) return false;
         if (onlyFree && !ev.is_free) return false;
+
+        if (origin) {
+          if (ev.distanceKm === null || ev.distanceKm > radiusKm) return false;
+        }
+
         return true;
       })
       .sort((a, b) => {
-        if (sortMode === "distance") {
+        if (origin && sortMode === "distance") {
           const da = a.distanceKm ?? 999;
           const db = b.distanceKm ?? 999;
           if (Math.abs(da - db) > 0.5) return da - db;
@@ -439,7 +459,10 @@ export default function SortirAutourDeMoiPage() {
         : "";
       return `• ${ev.title} — ${ev.commune_name} • ${dateTxt}${timeTxt}`;
     });
-    const message = `Mes idées de sorties autour de ${origin.name} :\n\n${lines.join(
+    const headerLine = origin
+      ? `Mes idées de sorties autour de ${origin.name} :`
+      : "Mes idées de sorties repérées sur Tout près :";
+    const message = `${headerLine}\n\n${lines.join(
       "\n"
     )}\n\nRepéré sur Tout près : ${window.location.href}`;
 
@@ -468,11 +491,20 @@ export default function SortirAutourDeMoiPage() {
             Autour de chez moi
           </h1>
           <p className="text-body text-white/90 mt-1.5">
-            Les sorties à moins de {radiusKm} km de{" "}
-            <span className="font-display font-extrabold text-amber-tint">
-              {origin.name}
-            </span>
-            .
+            {origin ? (
+              <>
+                Les sorties à moins de {radiusKm} km de{" "}
+                <span className="font-display font-extrabold text-amber-tint">
+                  {origin.name}
+                </span>
+                .
+              </>
+            ) : (
+              <>
+                Renseignez votre commune ou activez la géolocalisation dans le
+                bandeau supérieur pour calculer les distances autour de vous.
+              </>
+            )}
           </p>
         </div>
         <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-meteo" />
@@ -490,7 +522,7 @@ export default function SortirAutourDeMoiPage() {
             ← Tout l&apos;agenda
           </Link>
           <span className="min-h-10 inline-flex items-center px-3.5 py-2 rounded-full bg-primary text-white font-display text-small font-bold shadow-card">
-            Autour de moi ({origin.name})
+            {origin ? `Autour de moi (${origin.name})` : "Autour de moi"}
           </span>
           <Link
             href="/sortir/ce-week-end/"
@@ -512,6 +544,53 @@ export default function SortirAutourDeMoiPage() {
           </Link>
         </nav>
 
+        {!hasOrigin && (
+          <div
+            role="region"
+            aria-label="Activation de la localisation"
+            className="bg-amber-tint/75 rounded-card border border-amber/40 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-card"
+          >
+            <div className="space-y-1">
+              <p className="font-display text-body font-extrabold text-ink flex items-center gap-2">
+                <MapPin className="w-5 h-5 text-amber shrink-0" aria-hidden />
+                <span>Aucune commune de départ définie pour le moment</span>
+              </p>
+              <p className="text-small text-ink-soft leading-relaxed">
+                Cliquez sur{" "}
+                <strong className="font-display font-bold text-ink">
+                  « Choisir ma commune »
+                </strong>{" "}
+                en haut à droite du bandeau pour enregistrer votre ville (02, 60
+                ou 80), ou lancez directement la géolocalisation ci-contre.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={demanderGeolocalisation}
+                disabled={chargementGps}
+                className="min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white font-display text-small font-bold hover:brightness-110 transition cursor-pointer disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <LocateFixed className="w-4 h-4" aria-hidden />
+                <span>
+                  {chargementGps
+                    ? "Localisation en cours..."
+                    : "Me géolocaliser"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowOverrideInput((v) => !v)}
+                className="min-h-11 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-control bg-surface border border-line text-ink font-display text-small font-bold hover:border-primary transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <span>Saisir une commune</span>
+              </button>
+            </div>
+          </div>
+        )}
+
         <div className="bg-surface rounded-card border border-line p-4 sm:p-5 space-y-4 shadow-card">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
             {/* Résumé compact synchronisé avec la localisation du portail */}
@@ -519,7 +598,11 @@ export default function SortirAutourDeMoiPage() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-small font-display font-bold text-ink">
                   <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                  <span>Point de départ : {origin.name}</span>
+                  <span>
+                    {origin
+                      ? `Point de départ : ${origin.name}`
+                      : "Point de départ : non défini"}
+                  </span>
                 </span>
 
                 {isOverridden ? (
@@ -529,7 +612,11 @@ export default function SortirAutourDeMoiPage() {
                     className="inline-flex items-center gap-1 text-xs font-display font-bold text-primary hover:underline cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden />
-                    <span>Revenir à {portalOrigin.name}</span>
+                    <span>
+                      {portalOrigin
+                        ? `Revenir à ${portalOrigin.name}`
+                        : "Effacer la commune test"}
+                    </span>
                   </button>
                 ) : (
                   <button
@@ -537,13 +624,19 @@ export default function SortirAutourDeMoiPage() {
                     onClick={() => setShowOverrideInput((v) => !v)}
                     className="text-xs font-display font-bold text-ink-soft hover:text-primary cursor-pointer"
                   >
-                    {showOverrideInput ? "Masquer" : "Autre commune ponctuelle ?"}
+                    {showOverrideInput
+                      ? "Masquer"
+                      : origin
+                      ? "Autre commune ponctuelle ?"
+                      : "Tester une commune"}
                   </button>
                 )}
               </div>
 
               <p className="text-xs text-ink-soft">
-                Synchronisé avec votre commune active du portail (modifiable à tout moment dans le bandeau supérieur).
+                {origin
+                  ? "Synchronisé avec votre commune active du portail (modifiable à tout moment dans le bandeau supérieur)."
+                  : "Définissez votre commune dans le bandeau supérieur (« Choisir ma commune ») pour mémoriser votre point de départ sur tout le portail."}
               </p>
 
               {showOverrideInput && (
@@ -552,7 +645,7 @@ export default function SortirAutourDeMoiPage() {
                     type="text"
                     value={overrideInput}
                     onChange={(e) => setOverrideInput(e.target.value)}
-                    placeholder="Rechercher une autre commune..."
+                    placeholder="Rechercher une commune (ex. Beauvais, Amiens, Laon)..."
                     className="w-full min-h-10 px-3.5 py-2 rounded-control bg-sable border border-line text-small text-ink placeholder:text-ink-soft focus:bg-surface focus:border-primary"
                   />
                   {matchingCommunes.length > 0 && (
@@ -575,16 +668,22 @@ export default function SortirAutourDeMoiPage() {
             </div>
 
             {/* Jauge à curseur : Rayon autour de la commune active */}
-            <div className="lg:col-span-7 rounded-control bg-sable border border-line p-3.5">
+            <div
+              className={`lg:col-span-7 rounded-control bg-sable border border-line p-3.5 ${
+                !hasOrigin ? "opacity-60" : ""
+              }`}
+            >
               <div className="flex items-center justify-between gap-2 mb-2">
                 <label
                   htmlFor="radar-radius-slider"
                   className="text-small font-display font-bold text-ink"
                 >
-                  Rayon autour de {origin.name}
+                  {origin
+                    ? `Rayon autour de ${origin.name}`
+                    : "Rayon autour de votre commune"}
                 </label>
                 <span className="px-3 py-1 rounded-full bg-amber text-white font-display text-small font-extrabold shadow-xs">
-                  ≤ {radiusKm} km
+                  {hasOrigin ? `≤ ${radiusKm} km` : "En attente de commune"}
                 </span>
               </div>
 
@@ -605,6 +704,7 @@ export default function SortirAutourDeMoiPage() {
                   max={MAX_RADIUS_KM}
                   step={STEP_RADIUS_KM}
                   value={radiusKm}
+                  disabled={!hasOrigin}
                   aria-valuemin={MIN_RADIUS_KM}
                   aria-valuemax={MAX_RADIUS_KM}
                   aria-valuenow={radiusKm}
@@ -613,7 +713,7 @@ export default function SortirAutourDeMoiPage() {
                     setOnlySaved(false);
                     setRadiusKm(Number(e.target.value));
                   }}
-                  className="absolute inset-0 w-full h-11 opacity-0 cursor-pointer z-10"
+                  className="absolute inset-0 w-full h-11 opacity-0 cursor-pointer disabled:cursor-not-allowed z-10"
                 />
                 <div
                   aria-hidden="true"
@@ -624,16 +724,17 @@ export default function SortirAutourDeMoiPage() {
 
               <div className="mt-1.5 flex items-center justify-between gap-1.5 text-[11px] font-display font-bold text-ink-soft">
                 {QUICK_RADII.map((km) => {
-                  const isCurrent = radiusKm === km && !onlySaved;
+                  const isCurrent = hasOrigin && radiusKm === km && !onlySaved;
                   return (
                     <button
                       key={km}
                       type="button"
+                      disabled={!hasOrigin}
                       onClick={() => {
                         setOnlySaved(false);
                         setRadiusKm(km);
                       }}
-                      className={`px-2.5 py-1 rounded-full transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      className={`px-2.5 py-1 rounded-full transition cursor-pointer disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                         isCurrent
                           ? "bg-primary text-white"
                           : "hover:bg-surface hover:text-ink"
@@ -645,12 +746,13 @@ export default function SortirAutourDeMoiPage() {
                 })}
                 <button
                   type="button"
+                  disabled={!hasOrigin}
                   onClick={() => {
                     setOnlySaved(false);
                     setRadiusKm(MAX_RADIUS_KM);
                   }}
-                  className={`px-2.5 py-1 rounded-full transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    radiusKm === MAX_RADIUS_KM && !onlySaved
+                  className={`px-2.5 py-1 rounded-full transition cursor-pointer disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    hasOrigin && radiusKm === MAX_RADIUS_KM && !onlySaved
                       ? "bg-primary text-white"
                       : "hover:bg-surface hover:text-ink"
                   }`}
@@ -706,12 +808,14 @@ export default function SortirAutourDeMoiPage() {
               </button>
 
               <select
-                value={sortMode}
+                value={hasOrigin ? sortMode : "date"}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
                 aria-label="Trier les résultats"
                 className="min-h-11 px-4 py-2 rounded-full text-small font-display font-bold bg-surface border border-line text-ink cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <option value="distance">Tri : Plus proche</option>
+                {hasOrigin && (
+                  <option value="distance">Tri : Plus proche</option>
+                )}
                 <option value="date">Tri : Plus tôt</option>
               </select>
             </div>
@@ -781,23 +885,33 @@ export default function SortirAutourDeMoiPage() {
           <h2 className="font-display text-h2 font-extrabold text-primary">
             {onlySaved
               ? `Votre sélection enregistrée (${nearbyEvents.length})`
-              : `${nearbyEvents.length} ${
+              : hasOrigin
+              ? `${nearbyEvents.length} ${
                   nearbyEvents.length > 1 ? "sorties trouvées" : "sortie trouvée"
-                } dans un rayon de ${radiusKm} km`}
+                } dans un rayon de ${radiusKm} km`
+              : `${nearbyEvents.length} ${
+                  nearbyEvents.length > 1 ? "sorties à venir" : "sortie à venir"
+                } sur la période (02 · 60 · 80)`}
           </h2>
         </div>
 
         {loading ? (
           <div className="bg-surface rounded-card border border-line p-12 text-center text-body text-ink-soft shadow-card">
-            Calcul des distances autour de {origin.name}...
+            {origin
+              ? `Calcul des distances autour de ${origin.name}...`
+              : "Chargement des sorties à venir..."}
           </div>
         ) : nearbyEvents.length === 0 ? (
           <div className="bg-surface rounded-card border border-line p-10 text-center space-y-3 shadow-card">
             <p className="font-display text-body font-bold text-ink">
-              Aucune sortie dans ce rayon sur cette période.
+              {hasOrigin
+                ? "Aucune sortie dans ce rayon sur cette période."
+                : "Aucune sortie trouvée sur cette période."}
             </p>
             <p className="text-small text-ink-soft">
-              Essayez d&apos;élargir le radar à 30 km ou d&apos;afficher les 30 prochains jours.
+              {hasOrigin
+                ? "Essayez d'élargir le radar à 30 km ou d'afficher les 30 prochains jours."
+                : "Essayez d'afficher les 30 prochains jours ou renseignez votre commune dans le bandeau supérieur."}
             </p>
             <div className="pt-2 flex justify-center gap-2">
               <button
@@ -810,7 +924,9 @@ export default function SortirAutourDeMoiPage() {
                 }}
                 className="min-h-12 px-5 py-2.5 rounded-control bg-primary text-white font-display text-small font-bold hover:brightness-110 transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                Élargir à 30 km / 30 jours
+                {hasOrigin
+                  ? "Élargir à 30 km / 30 jours"
+                  : "Afficher les 30 prochains jours"}
               </button>
             </div>
           </div>
