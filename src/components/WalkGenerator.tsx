@@ -443,16 +443,14 @@ function extractCircuitDistanceKm(item: LieuOuBalade): number | null {
     return ext.distance;
   }
 
-  if (ext.type === "balade") {
-    const rawText = `${ext.distance || ""} ${ext.longueur || ""} ${getItemTitle(
-      item
-    )} ${item.description || ""}`;
-    const match = rawText.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
-    if (match) {
-      const parsed = parseFloat(match[1].replace(",", "."));
-      if (!Number.isNaN(parsed) && parsed > 0 && parsed < 250) {
-        return parsed;
-      }
+  const rawText = `${ext.distance || ""} ${ext.longueur || ""} ${getItemTitle(
+    item
+  )} ${item.description || ""}`;
+  const match = rawText.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
+  if (match) {
+    const parsed = parseFloat(match[1].replace(",", "."));
+    if (!Number.isNaN(parsed) && parsed > 0 && parsed < 250) {
+      return parsed;
     }
   }
   return null;
@@ -460,7 +458,7 @@ function extractCircuitDistanceKm(item: LieuOuBalade): number | null {
 
 function isPrebuiltCircuit(item: LieuOuBalade): boolean {
   const ext = item as BaladeJsonExtension;
-  if (ext.type === "balade" && extractCircuitDistanceKm(item) !== null) {
+  if (ext.type === "balade") {
     return true;
   }
   if (typeof ext.gpx === "string" && ext.gpx.trim().length > 0) {
@@ -535,12 +533,23 @@ function buildCandidates(items: LieuOuBalade[]): Candidate[] {
     const dist = extractCircuitDistanceKm(it);
     const rawDiff = normalizeStr(String(ext.difficulte || ""));
 
+    const rawDist =
+      typeof ext.distanceKm === "number" &&
+      Number.isFinite(ext.distanceKm) &&
+      ext.distanceKm > 0
+        ? ext.distanceKm
+        : typeof ext.distance_km === "number" &&
+          Number.isFinite(ext.distance_km) &&
+          ext.distance_km > 0
+        ? ext.distance_km
+        : dist;
+
     const effectiveLoopKm =
-      ext.type === "balade" &&
-      dist !== null &&
-      dist > 0 &&
-      dist <= MODE_CFG.velo.maxKm
-        ? dist
+      rawDist !== null &&
+      rawDist > 0 &&
+      rawDist <= MODE_CFG.velo.maxKm &&
+      (ext.type === "balade" || isCircuit)
+        ? rawDist
         : 0;
 
     out.push({
