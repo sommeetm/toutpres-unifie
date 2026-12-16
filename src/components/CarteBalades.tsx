@@ -13,6 +13,17 @@ interface CarteBaladesProps {
 
 type MapMode = "plan" | "satellite";
 
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
+
+function resolveGpxUrl(gpxPath: string): string {
+  if (/^https?:\/\//i.test(gpxPath)) return gpxPath;
+  if (BASE_PATH && (gpxPath === BASE_PATH || gpxPath.startsWith(`${BASE_PATH}/`))) {
+    return gpxPath;
+  }
+  const clean = gpxPath.startsWith("/") ? gpxPath : `/${gpxPath}`;
+  return `${BASE_PATH}${clean}`;
+}
+
 function parseGpxPoints(xmlText: string): [number, number][] {
   const parser = new DOMParser();
   const doc = parser.parseFromString(xmlText, "application/xml");
@@ -259,12 +270,7 @@ export default function CarteBalades({
           coords = gpxCacheRef.current[found.gpx];
         } else {
           try {
-            const gpxUrl = found.gpx.startsWith("http")
-              ? found.gpx
-              : new URL(
-                  found.gpx.replace(/^\//, ""),
-                  window.location.href
-                ).toString();
+            const gpxUrl = resolveGpxUrl(found.gpx);
             const res = await fetch(gpxUrl);
             if (res.ok) {
               const xml = await res.text();
