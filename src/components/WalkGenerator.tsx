@@ -122,7 +122,19 @@ interface DifficultyPresetOption {
   hint: string;
 }
 
-const DEFAULT_DATA_URL = "/data/balades-patrimoine-somme.json";
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
+
+function withBasePath(url: string): string {
+  if (!url) return url;
+  if (/^https?:\/\//i.test(url)) return url;
+  if (BASE_PATH && (url === BASE_PATH || url.startsWith(`${BASE_PATH}/`))) {
+    return url;
+  }
+  const clean = url.startsWith("/") ? url : `/${url}`;
+  return `${BASE_PATH}${clean}`;
+}
+
+const DEFAULT_DATA_URL = withBasePath("/data/balades-patrimoine-somme.json");
 
 const MODE_CFG: Record<
   ModePratique,
@@ -1349,7 +1361,8 @@ export default function WalkGenerator({
       try {
         setDataLoading(true);
         setDataError(null);
-        const response = await fetch(dataUrl, { signal: controller.signal });
+        const resolvedUrl = withBasePath(dataUrl);
+        const response = await fetch(resolvedUrl, { signal: controller.signal });
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
         }
@@ -1582,7 +1595,7 @@ export default function WalkGenerator({
 
     try {
       if (currentIdea.gpxUrl) {
-        const res = await fetch(currentIdea.gpxUrl);
+        const res = await fetch(withBasePath(currentIdea.gpxUrl));
         if (res.ok) {
           const text = await res.text();
           if (text.includes("<gpx")) {
