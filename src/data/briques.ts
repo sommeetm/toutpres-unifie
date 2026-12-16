@@ -40,13 +40,13 @@ export const BRIQUES: BriqueItem[] = [
   {
     id: "services",
     title: "Services de proximité",
-    href: "/services/",
+    href: "/territoire/",
     iconName: "map",
     accentColor: "marsh",
     status: "active",
     tiles: [
-      { label: "Mairies & démarches", href: "/services/?cat=mairie" },
-      { label: "Santé & urgences", href: "/services/?cat=sante" },
+      { label: "Mairies & démarches", href: "/territoire/?cat=mairie" },
+      { label: "Santé & urgences", href: "/territoire/?cat=sante" },
     ],
   },
   {
