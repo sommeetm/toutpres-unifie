@@ -475,6 +475,16 @@ function isPrebuiltCircuit(item: LieuOuBalade): boolean {
   );
 }
 
+function isLoopOrRouteLeg(leg: RouteLegDetail): boolean {
+  return (
+    leg.kind === "circuit" ||
+    Boolean(leg.isCircuitDistance) ||
+    /boucle|itineraire|sentier|voie verte|veloroute|randonnee/i.test(
+      normalizeStr(`${leg.label} ${leg.fromLabel} ${leg.toLabel}`)
+    )
+  );
+}
+
 function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
   const ext = item as BaladeJsonExtension;
   if (ext.type === "patrimoine") {
@@ -2075,7 +2085,7 @@ export default function WalkGenerator({
                 htmlFor="walk-include-loops"
                 className={`flex items-start gap-3 rounded-control border p-3.5 transition cursor-pointer ${
                   includeExistingLoops
-                    ? "bg-territoire-tint/65 border-territoire/40 text-ink"
+                    ? "bg-emerald-50/90 border-emerald-400/70 text-ink"
                     : "bg-sable border-line text-ink-soft hover:text-ink"
                 }`}
               >
@@ -2084,17 +2094,17 @@ export default function WalkGenerator({
                   type="checkbox"
                   checked={includeExistingLoops}
                   onChange={(e) => setIncludeExistingLoops(e.target.checked)}
-                  className="mt-0.5 h-5 w-5 shrink-0 rounded border-line accent-primary cursor-pointer"
+                  className="mt-0.5 h-5 w-5 shrink-0 rounded border-line accent-emerald-700 cursor-pointer"
                 />
                 <span className="space-y-0.5">
-                  <span className="flex items-center gap-1.5 text-small font-display font-bold text-ink">
+                  <span className="flex items-center gap-1.5 text-small font-display font-bold text-emerald-950">
                     <Route
-                      className="w-4 h-4 text-territoire shrink-0"
+                      className="w-4 h-4 text-emerald-700 shrink-0"
                       aria-hidden
                     />
                     <span>Inclure les boucles &amp; sentiers existants</span>
                   </span>
-                  <span className="block text-[12px] text-ink-soft leading-snug">
+                  <span className="block text-[12px] text-emerald-900/80 leading-snug">
                     Intègre en priorité les circuits balisés et randonnées GPX
                     du secteur (à pied, à vélo ou sur l&apos;eau).
                   </span>
@@ -2188,38 +2198,65 @@ export default function WalkGenerator({
                       </span>
                     </div>
 
-                    {currentIdea.legs.map((leg, idx) => (
-                      <div
-                        key={leg.id}
-                        className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-small"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <p className="font-display font-bold text-ink break-words">
-                            {idx + 1}.{" "}
-                            {leg.kind === "circuit"
-                              ? `Boucle balisée : ${leg.fromLabel}`
-                              : `${leg.fromLabel} → ${leg.toLabel}`}
-                          </p>
-                          <p className="text-[12px] text-ink-soft break-words">
-                            {leg.kind === "circuit"
-                              ? `Boucle de la fiche${
-                                  leg.traceApproximatif
-                                    ? " • tracé indicatif"
-                                    : ""
-                                }`
-                              : leg.kind === "return"
-                              ? "Retour au point de départ"
-                              : leg.kind === "approach"
-                              ? "Trajet d'approche depuis le départ"
-                              : "Étape intermédiaire"}
-                          </p>
+                    {currentIdea.legs.map((leg, idx) => {
+                      const highlighted = isLoopOrRouteLeg(leg);
+                      return (
+                        <div
+                          key={leg.id}
+                          className={`px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-small ${
+                            highlighted
+                              ? "bg-emerald-50/90 border-l-4 border-l-emerald-600"
+                              : ""
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="font-display font-bold text-ink break-words">
+                                {idx + 1}.{" "}
+                                {leg.kind === "circuit"
+                                  ? `Boucle balisée : ${leg.fromLabel}`
+                                  : `${leg.fromLabel} → ${leg.toLabel}`}
+                              </p>
+                              {highlighted && (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-900 text-[11px] font-display font-extrabold">
+                                  <Route className="w-3 h-3" aria-hidden />
+                                  <span>Boucle &amp; sentier</span>
+                                </span>
+                              )}
+                            </div>
+                            <p
+                              className={`text-[12px] break-words ${
+                                highlighted
+                                  ? "text-emerald-900/85 font-medium"
+                                  : "text-ink-soft"
+                              }`}
+                            >
+                              {leg.kind === "circuit"
+                                ? `Boucle de la fiche${
+                                    leg.traceApproximatif
+                                      ? " • tracé indicatif"
+                                      : ""
+                                  }`
+                                : leg.kind === "return"
+                                ? "Retour au point de départ"
+                                : leg.kind === "approach"
+                                ? "Trajet d'approche depuis le départ"
+                                : "Étape intermédiaire"}
+                            </p>
+                          </div>
+                          <span
+                            className={`self-start sm:self-center shrink-0 px-2.5 py-1 rounded-full text-[12px] font-display font-bold ${
+                              highlighted
+                                ? "bg-emerald-100 text-emerald-950 border border-emerald-300"
+                                : "bg-sable text-ink"
+                            }`}
+                          >
+                            {fmtKm(leg.distanceKm)} km • ~
+                            {fmtMin(leg.durationMinutes)}
+                          </span>
                         </div>
-                        <span className="self-start sm:self-center shrink-0 px-2.5 py-1 rounded-full bg-sable text-[12px] font-display font-bold text-ink">
-                          {fmtKm(leg.distanceKm)} km • ~
-                          {fmtMin(leg.durationMinutes)}
-                        </span>
-                      </div>
-                    ))}
+                      );
+                    })}
 
                     <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-small">
                       <span className="font-display font-bold text-ink">
