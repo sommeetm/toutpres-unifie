@@ -101,6 +101,8 @@ interface CommuneIndexItem {
   insee: string;
   nom: string;
   codePostal: string;
+  departementCode?: string;
+  departementNom?: string;
   epciCode?: string;
   epciNom?: string;
   groupements?: GroupementTerritoire[];
@@ -114,6 +116,8 @@ interface CommuneDetailPayload {
   insee: string;
   nom: string;
   codePostal: string;
+  departementCode?: string;
+  departementNom?: string;
   epciCode?: string | null;
   epciNom?: string | null;
   lat: number;
@@ -130,15 +134,27 @@ interface EpciTerritoire {
   servicesIntercommunaux?: ServiceItem[];
 }
 
-interface TerritoireIndexPayload {
-  updatedAt: string;
-  departement: {
-    code: string;
-    nom: string;
-    totalCommunes: number;
+interface DepartementOption {
+  code: string;
+  nom: string;
+}
+
+interface GeoCommuneResponseItem {
+  code: string;
+  nom: string;
+  codesPostaux?: string[];
+  population?: number;
+  centre?: {
+    coordinates?: [number, number];
   };
-  communes: CommuneIndexItem[];
-  epcis?: Record<string, EpciTerritoire>;
+  epci?: {
+    code?: string;
+    nom?: string;
+  };
+  departement?: {
+    code?: string;
+    nom?: string;
+  };
 }
 
 const SERVICES_PAGE_SIZE = 12;
@@ -290,6 +306,44 @@ const focusClass =
 
 function getBasePath(): string {
   return (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
+}
+
+function resolveDeptCodeFromCommune(
+  insee?: string | null,
+  codePostal?: string | null,
+  explicitDept?: string | null
+): string {
+  if (explicitDept && explicitDept.trim()) return explicitDept.trim();
+  const cleanInsee = (insee || "").trim();
+  if (/^(97|98)\d{3}$/.test(cleanInsee)) return cleanInsee.slice(0, 3);
+  if (/^\d{5}$/.test(cleanInsee)) return cleanInsee.slice(0, 2);
+
+  const cleanCp = (codePostal || "").trim();
+  if (/^(97|98)\d{3}$/.test(cleanCp)) return cleanCp.slice(0, 3);
+  if (/^\d{5}$/.test(cleanCp)) return cleanCp.slice(0, 2);
+
+  return "";
+}
+
+function mapGeoCommune(item: GeoCommuneResponseItem): CommuneIndexItem {
+  const deptCode = resolveDeptCodeFromCommune(
+    item.code,
+    item.codesPostaux?.[0],
+    item.departement?.code
+  );
+  return {
+    id: item.code,
+    insee: item.code,
+    nom: item.nom,
+    codePostal: item.codesPostaux?.[0] || "",
+    departementCode: deptCode,
+    departementNom: item.departement?.nom || (deptCode ? `Département ${deptCode}` : ""),
+    epciCode: item.epci?.code,
+    epciNom: item.epci?.nom,
+    population: item.population || 0,
+    lon: item.centre?.coordinates?.[0] ?? 0,
+    lat: item.centre?.coordinates?.[1] ?? 0,
+  };
 }
 
 function formatDisplayTitle(raw?: string | null): string {
@@ -950,14 +1004,20 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
   );
 }
 
-export default function TerritoireSommePage() {
-  const [indexData, setIndexData] = useState<TerritoireIndexPayload | null>(null);
-  const [selectedId, setSelectedId] = useState<string>("");
-  const [communeDetail, setCommuneDetail] = useState<CommuneDetailPayload | null>(null);
+export default function TerritoirePage() {
+  const [departements, setDepartements] = useState<DepartementOption[]>([]);
+  const [selectedDept, setSelectedDept] = useState<string>("");
+  const [selectedCommune, setSelectedCommune] = useState<CommuneIndexItem | null>(
+    null
+  );
+  const [communeDetail, setCommuneDetail] = useState<CommuneDetailPayload | null>(
+    null
+  );
   const [communeLoading, setCommuneLoading] = useState<boolean>(false);
   const [communeError, setCommuneError] = useState<string | null>(null);
 
   const [communeQuery, setCommuneQuery] = useState<string>("");
+  const [remoteCommunes, setRemoteCommunes] = useState<CommuneIndexItem[]>([]);
   const [serviceQuery, setServiceQuery] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [maxDistanceKm, setMaxDistanceKm] = useState<number | null>(5);
@@ -970,48 +1030,76 @@ export default function TerritoireSommePage() {
   const [geoLoading, setGeoLoading] = useState<boolean>(false);
   const [geoInfo, setGeoInfo] = useState<string | null>(null);
   const [geoError, setGeoError] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
 
   const communeAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     setVisibleCount(SERVICES_PAGE_SIZE);
-  }, [selectedId, selectedCategory, serviceQuery, maxDistanceKm, userCoords]);
+  }, [selectedCommune?.insee, selectedCategory, serviceQuery, maxDistanceKm, userCoords]);
 
   useEffect(() => {
     const controller = new AbortController();
-    const basePath = getBasePath();
-    fetch(`${basePath}/data/somme/index.json`, {
-      cache: "no-store",
+    fetch("https://geo.api.gouv.fr/departements?fields=code,nom", {
       signal: controller.signal,
     })
-      .then((res) => {
-        if (!res.ok) throw new Error("Données territoriales indisponibles");
-        return res.json();
+      .then((res) => (res.ok ? res.json() : []))
+      .then((list: DepartementOption[]) => {
+        if (Array.isArray(list)) {
+          setDepartements(list);
+        }
       })
-      .then((json: TerritoireIndexPayload) => {
-        setIndexData(json);
-      })
-      .catch((e) => {
-        if (e?.name === "AbortError") return;
-        setError(e.message);
+      .catch(() => {
+        // Chargement silencieux
       });
 
     return () => controller.abort();
   }, []);
 
-  const commune = useMemo(() => {
-    if (!indexData || !selectedId) return null;
-    return indexData.communes.find((c) => c.id === selectedId) ?? null;
-  }, [indexData, selectedId]);
-
-  const communeByInsee = useMemo(() => {
-    const map = new Map<string, CommuneIndexItem>();
-    for (const c of indexData?.communes || []) {
-      map.set(c.insee, c);
+  useEffect(() => {
+    const raw = communeQuery.trim();
+    if (normalizeSearch(raw).length < 2) {
+      setRemoteCommunes([]);
+      return;
     }
-    return map;
-  }, [indexData]);
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({
+          fields: "code,nom,codesPostaux,population,centre,epci,departement",
+          limit: "8",
+        });
+
+        if (/^\d{4,5}$/.test(raw)) {
+          params.set("codePostal", raw);
+        } else {
+          params.set("nom", raw);
+          params.set("boost", "population");
+        }
+
+        if (selectedDept) {
+          params.set("codeDepartement", selectedDept);
+        }
+
+        const res = await fetch(
+          `https://geo.api.gouv.fr/communes?${params.toString()}`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as GeoCommuneResponseItem[];
+        setRemoteCommunes(
+          (Array.isArray(data) ? data : []).map(mapGeoCommune)
+        );
+      } catch {
+        // Ignorer les annulations ou erreurs réseau ponctuelles
+      }
+    }, 180);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [communeQuery, selectedDept]);
 
   useEffect(() => {
     if (communeAbortRef.current) {
@@ -1019,7 +1107,7 @@ export default function TerritoireSommePage() {
       communeAbortRef.current = null;
     }
 
-    if (!commune) {
+    if (!selectedCommune) {
       setCommuneDetail(null);
       setCommuneLoading(false);
       setCommuneError(null);
@@ -1032,17 +1120,22 @@ export default function TerritoireSommePage() {
     setCommuneError(null);
 
     const basePath = getBasePath();
+    const deptCode = resolveDeptCodeFromCommune(
+      selectedCommune.insee,
+      selectedCommune.codePostal,
+      selectedCommune.departementCode
+    );
+
+    const staticUrl = deptCode
+      ? `${basePath}/data/dept-${deptCode.toLowerCase()}/communes/${selectedCommune.insee}.json`
+      : null;
 
     Promise.all([
-      fetch(`${basePath}/data/somme/communes/${commune.insee}.json`, {
-        cache: "no-store",
-        signal: controller.signal,
-      }).then((res) => {
-        if (!res.ok) {
-          throw new Error(`Impossible de charger les services de ${commune.nom}`);
-        }
-        return res.json() as Promise<CommuneDetailPayload>;
-      }),
+      staticUrl
+        ? fetch(staticUrl, { cache: "no-store", signal: controller.signal })
+            .then((res) => (res.ok ? (res.json() as Promise<CommuneDetailPayload>) : null))
+            .catch(() => null)
+        : Promise.resolve(null),
       (async (): Promise<SupabaseServiceRow[]> => {
         if (!supabase) return [];
         try {
@@ -1051,7 +1144,7 @@ export default function TerritoireSommePage() {
             .select(
               "id, commune_insee, commune_nom, categorie, sous_type, nom, adresse, perimetre_desserte, telephone, site_web, horaires_texte, latitude, longitude"
             )
-            .eq("commune_insee", commune.insee)
+            .eq("commune_insee", selectedCommune.insee)
             .eq("status", "published");
 
           if (dbError) return [];
@@ -1070,8 +1163,8 @@ export default function TerritoireSommePage() {
           sousType: row.sous_type,
           nom: row.nom,
           adresse: row.adresse || "",
-          implantationCommuneInsee: row.commune_insee || commune.insee,
-          implantationCommuneNom: row.commune_nom || commune.nom,
+          implantationCommuneInsee: row.commune_insee || selectedCommune.insee,
+          implantationCommuneNom: row.commune_nom || selectedCommune.nom,
           perimetreDesserte: row.perimetre_desserte || undefined,
           telephone: row.telephone,
           siteWeb: row.site_web,
@@ -1081,9 +1174,22 @@ export default function TerritoireSommePage() {
           source: "Contribution locale vérifiée",
         }));
 
+        const basePayload: CommuneDetailPayload = json || {
+          insee: selectedCommune.insee,
+          nom: selectedCommune.nom,
+          codePostal: selectedCommune.codePostal,
+          departementCode: deptCode,
+          departementNom: selectedCommune.departementNom,
+          epciCode: selectedCommune.epciCode || null,
+          epciNom: selectedCommune.epciNom || null,
+          lat: selectedCommune.lat,
+          lon: selectedCommune.lon,
+          services: [],
+        };
+
         setCommuneDetail({
-          ...json,
-          services: [...(json.services || []), ...extraServices],
+          ...basePayload,
+          services: [...(basePayload.services || []), ...extraServices],
         });
         setCommuneLoading(false);
       })
@@ -1094,26 +1200,16 @@ export default function TerritoireSommePage() {
       });
 
     return () => controller.abort();
-  }, [commune]);
+  }, [selectedCommune]);
 
-  const activeEpci = useMemo(() => {
-    if (!indexData || !commune?.epciCode) return null;
-    return indexData.epcis?.[commune.epciCode] ?? null;
-  }, [indexData, commune]);
-
-  const communeSuggestions = useMemo(() => {
-    if (!indexData) return [];
-    const norm = normalizeSearch(communeQuery);
-    if (norm.length < 2) return [];
-    return indexData.communes
-      .filter((c) =>
-        includesTermAsWord(
-          normalizeSearch(`${c.nom} ${c.codePostal} ${c.insee}`),
-          norm
-        )
-      )
-      .slice(0, 8);
-  }, [indexData, communeQuery]);
+  const activeEpci = useMemo<EpciTerritoire | null>(() => {
+    if (!selectedCommune?.epciCode) return null;
+    return {
+      code: selectedCommune.epciCode,
+      nom: selectedCommune.epciNom || "",
+      servicesIntercommunaux: [],
+    };
+  }, [selectedCommune]);
 
   const matchesServiceFilters = (srv: ServiceItem) => {
     if (isNonServiceNaturalArea(srv)) {
@@ -1137,12 +1233,16 @@ export default function TerritoireSommePage() {
   };
 
   const communeServices = useMemo(() => {
-    if (!commune || !communeDetail || communeDetail.insee !== commune.insee) {
+    if (
+      !selectedCommune ||
+      !communeDetail ||
+      communeDetail.insee !== selectedCommune.insee
+    ) {
       return [] as DisplayServiceItem[];
     }
 
-    const refLat = userCoords?.lat ?? commune.lat;
-    const refLon = userCoords?.lon ?? commune.lon;
+    const refLat = userCoords?.lat ?? selectedCommune.lat;
+    const refLon = userCoords?.lon ?? selectedCommune.lon;
 
     const rawInterco = activeEpci?.servicesIntercommunaux || [];
     const intercoKeys = new Set<string>();
@@ -1155,18 +1255,13 @@ export default function TerritoireSommePage() {
       const srv = communeDetail.services[i];
       if (!matchesServiceFilters(srv)) continue;
 
-      const implInsee = srv.implantationCommuneInsee || commune.insee;
-      const implCommune = communeByInsee.get(implInsee);
+      const implInsee = srv.implantationCommuneInsee || selectedCommune.insee;
       const targetLat =
-        typeof srv.latitude === "number"
-          ? srv.latitude
-          : (implCommune?.lat ?? commune.lat);
+        typeof srv.latitude === "number" ? srv.latitude : selectedCommune.lat;
       const targetLon =
-        typeof srv.longitude === "number"
-          ? srv.longitude
-          : (implCommune?.lon ?? commune.lon);
+        typeof srv.longitude === "number" ? srv.longitude : selectedCommune.lon;
 
-      const isOnCommune = implInsee === commune.insee;
+      const isOnCommune = implInsee === selectedCommune.insee;
       const distKm =
         !userCoords && isOnCommune
           ? 0
@@ -1182,10 +1277,10 @@ export default function TerritoireSommePage() {
         ...srv,
         implantationCommuneInsee: implInsee,
         implantationCommuneNom:
-          srv.implantationCommuneNom || implCommune?.nom || commune.nom,
-        communeOrigineNom: commune.nom,
-        communeOrigineCp: commune.codePostal,
-        communeOrigineInsee: commune.insee,
+          srv.implantationCommuneNom || selectedCommune.nom,
+        communeOrigineNom: selectedCommune.nom,
+        communeOrigineCp: selectedCommune.codePostal,
+        communeOrigineInsee: selectedCommune.insee,
         niveauAffichage: 1,
         isIntercommunalManaged: intercoKeys.has(
           getServiceCanonicalKey(srv, i)
@@ -1210,9 +1305,8 @@ export default function TerritoireSommePage() {
 
     return deduped;
   }, [
-    commune,
+    selectedCommune,
     communeDetail,
-    communeByInsee,
     activeEpci,
     userCoords,
     selectedCategory,
@@ -1238,9 +1332,13 @@ export default function TerritoireSommePage() {
       ? (activeDistanceIdx / (DISTANCE_OPTIONS.length - 1)) * 100
       : 0;
 
-  function handleSelectCommune(id: string) {
-    setSelectedId(id);
+  function handleSelectCommune(item: CommuneIndexItem) {
+    setSelectedCommune(item);
+    if (item.departementCode) {
+      setSelectedDept(item.departementCode);
+    }
     setCommuneQuery("");
+    setRemoteCommunes([]);
     setServiceQuery("");
     setMaxDistanceKm(5);
     setUserCoords(null);
@@ -1252,10 +1350,11 @@ export default function TerritoireSommePage() {
       communeAbortRef.current.abort();
       communeAbortRef.current = null;
     }
-    setSelectedId("");
+    setSelectedCommune(null);
     setCommuneDetail(null);
     setCommuneError(null);
     setCommuneQuery("");
+    setRemoteCommunes([]);
     setServiceQuery("");
     setSelectedCategory("ALL");
     setMaxDistanceKm(5);
@@ -1264,28 +1363,34 @@ export default function TerritoireSommePage() {
     setGeoError(null);
   }
 
-  function selectCommuneByCoords(lat: number, lon: number) {
-    if (!indexData) return;
-    let nearest: CommuneIndexItem | null = null;
-    let minDist = Infinity;
-
-    for (const c of indexData.communes) {
-      const d = distanceKm(lat, lon, c.lat, c.lon);
-      if (d < minDist) {
-        minDist = d;
-        nearest = c;
-      }
-    }
-
-    if (nearest) {
+  async function selectCommuneByCoords(lat: number, lon: number) {
+    try {
+      const res = await fetch(
+        `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
+          lat
+        )}&lon=${encodeURIComponent(
+          lon
+        )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`
+      );
+      if (!res.ok) return;
+      const list = (await res.json()) as GeoCommuneResponseItem[];
+      const first = Array.isArray(list) ? list[0] : null;
+      if (!first) return;
+      const mapped = mapGeoCommune(first);
       setUserCoords({ lat, lon });
-      setSelectedId(nearest.id);
+      setSelectedCommune(mapped);
+      if (mapped.departementCode) {
+        setSelectedDept(mapped.departementCode);
+      }
       setCommuneQuery("");
+      setRemoteCommunes([]);
       setServiceQuery("");
       setMaxDistanceKm(5);
       setGeoInfo(
-        `Commune sélectionnée par position : ${nearest.nom} (${nearest.codePostal})`
+        `Commune sélectionnée par position : ${mapped.nom} (${mapped.codePostal})`
       );
+    } catch {
+      // ignore
     }
   }
 
@@ -1299,7 +1404,7 @@ export default function TerritoireSommePage() {
         typeof json.latitude === "number" &&
         typeof json.longitude === "number"
       ) {
-        selectCommuneByCoords(json.latitude, json.longitude);
+        await selectCommuneByCoords(json.latitude, json.longitude);
         return true;
       }
     } catch {
@@ -1311,7 +1416,6 @@ export default function TerritoireSommePage() {
   function handleLocateMe() {
     setGeoError(null);
     setGeoInfo(null);
-    if (!indexData) return;
 
     if (typeof window === "undefined" || !("geolocation" in navigator)) {
       setGeoLoading(true);
@@ -1328,9 +1432,9 @@ export default function TerritoireSommePage() {
 
     setGeoLoading(true);
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
+      async (pos) => {
+        await selectCommuneByCoords(pos.coords.latitude, pos.coords.longitude);
         setGeoLoading(false);
-        selectCommuneByCoords(pos.coords.latitude, pos.coords.longitude);
       },
       async (err) => {
         if (err.code === err.PERMISSION_DENIED) {
@@ -1356,6 +1460,19 @@ export default function TerritoireSommePage() {
     selectedCategory !== "ALL" ||
     serviceQuery.trim().length > 0 ||
     maxDistanceKm !== null;
+
+  const activeDeptCode = selectedCommune
+    ? resolveDeptCodeFromCommune(
+        selectedCommune.insee,
+        selectedCommune.codePostal,
+        selectedCommune.departementCode
+      )
+    : selectedDept;
+
+  const activeDeptLabel =
+    selectedCommune?.departementNom ||
+    departements.find((d) => d.code === activeDeptCode)?.nom ||
+    (activeDeptCode ? `Département ${activeDeptCode}` : "");
 
   return (
     <div className="bg-sable text-ink font-sans">
@@ -1386,367 +1503,380 @@ export default function TerritoireSommePage() {
       </section>
 
       <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
-        {error && (
-          <div className="rounded-card bg-surface border-2 border-danger p-6 text-body text-danger font-semibold shadow-card">
-            {error}
-          </div>
-        )}
+        <section className="space-y-5">
+          <div className="space-y-2">
+            {selectedCommune ? (
+              <div className="min-h-14 w-full rounded-full bg-surface border border-line px-5 py-2.5 shadow-card flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <MapPin
+                    className="w-5 h-5 text-territoire shrink-0"
+                    aria-hidden
+                  />
+                  <div className="min-w-0">
+                    <p className="font-display text-[17px] leading-tight font-bold text-ink truncate">
+                      {formatDisplayTitle(selectedCommune.nom)}
+                    </p>
+                    <p className="text-[13px] text-ink-soft truncate">
+                      {selectedCommune.codePostal}
+                      {activeDeptLabel ? ` · ${activeDeptLabel}` : ""}
+                      {activeDeptCode ? ` (${activeDeptCode})` : ""} · INSEE{" "}
+                      {selectedCommune.insee}
+                    </p>
+                  </div>
+                </div>
 
-        {!indexData && !error && (
-          <div className="rounded-card bg-surface border border-line p-8 text-body font-semibold text-ink shadow-card">
-            Chargement des communes de la Somme...
-          </div>
-        )}
+                <button
+                  type="button"
+                  onClick={handleResetAll}
+                  className={`min-h-11 px-3.5 rounded-full text-small font-display font-bold text-primary hover:bg-primary-tint transition shrink-0 cursor-pointer ${focusClass}`}
+                >
+                  Changer
+                </button>
+              </div>
+            ) : (
+              <div className="min-h-14 w-full rounded-full bg-surface border border-line px-5 py-2.5 shadow-card flex items-center gap-3">
+                <MapPin
+                  className="w-5 h-5 text-territoire shrink-0"
+                  aria-hidden
+                />
+                <div>
+                  <p className="font-display text-[17px] leading-tight font-bold text-ink">
+                    Aucune commune choisie
+                  </p>
+                  <p className="text-[13px] text-ink-soft">
+                    Saisissez un nom ou code postal (tous départements), ou géolocalisez-vous
+                  </p>
+                </div>
+              </div>
+            )}
 
-        {indexData && (
-          <>
-            <section className="space-y-5">
-              <div className="space-y-2">
-                {commune ? (
-                  <div className="min-h-14 w-full rounded-full bg-surface border border-line px-5 py-2.5 shadow-card flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <MapPin
-                        className="w-5 h-5 text-territoire shrink-0"
-                        aria-hidden
-                      />
-                      <div className="min-w-0">
-                        <p className="font-display text-[17px] leading-tight font-bold text-ink truncate">
-                          {formatDisplayTitle(commune.nom)}
+            {selectedCommune &&
+              (selectedCommune.epciNom ||
+                (selectedCommune.groupements &&
+                  selectedCommune.groupements.length > 0)) && (
+                <details className="rounded-control bg-surface border border-line px-4 py-2.5 shadow-card group">
+                  <summary
+                    className={`min-h-11 flex items-center justify-between gap-2 text-small font-display font-bold text-ink cursor-pointer list-none ${focusClass}`}
+                  >
+                    <span>Détails du territoire</span>
+                    <ChevronDown
+                      className="w-4 h-4 text-ink-soft transition-transform duration-200 group-open:rotate-180"
+                      aria-hidden
+                    />
+                  </summary>
+                  <div className="pt-2 mt-1 border-t border-line space-y-1.5 text-small text-ink-soft">
+                    {selectedCommune.epciNom && (
+                      <p>
+                        Communauté de communes / EPCI :{" "}
+                        <strong className="text-ink">
+                          {formatDisplayTitle(selectedCommune.epciNom)}
+                        </strong>
+                      </p>
+                    )}
+                    {selectedCommune.groupements &&
+                      selectedCommune.groupements.length > 0 && (
+                        <p>
+                          Groupements / syndicats référencés :{" "}
+                          <strong className="text-ink">
+                            {selectedCommune.groupements
+                              .map((g) => formatDisplayTitle(g.nom))
+                              .filter(Boolean)
+                              .join(" • ")}
+                          </strong>
                         </p>
-                        <p className="text-[13px] text-ink-soft truncate">
-                          {commune.codePostal} · Somme (80) · INSEE {commune.insee}
-                        </p>
-                      </div>
-                    </div>
+                      )}
+                  </div>
+                </details>
+              )}
 
+            {geoInfo && (
+              <p className="text-[14px] font-semibold text-ok px-2">
+                {geoInfo}
+              </p>
+            )}
+
+            {geoError && (
+              <p className="text-[14px] font-semibold text-danger px-2">
+                {geoError}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              {!selectedCommune && departements.length > 0 && (
+                <select
+                  aria-label="Filtrer par département"
+                  value={selectedDept}
+                  onChange={(e) => setSelectedDept(e.target.value)}
+                  className={`h-14 px-4 rounded-full bg-surface border border-line text-small font-display font-bold text-ink shadow-card focus:outline-none focus:border-primary shrink-0 ${focusClass}`}
+                >
+                  <option value="">Tous départements</option>
+                  {departements.map((d) => (
+                    <option key={d.code} value={d.code}>
+                      {d.code} — {d.nom}
+                    </option>
+                  ))}
+                </select>
+              )}
+
+              <div className="flex items-center gap-2.5 flex-1">
+                <div className="relative flex-1">
+                  <Search
+                    className="w-5 h-5 text-ink-soft absolute left-4 top-1/2 -translate-y-1/2"
+                    aria-hidden
+                  />
+                  <input
+                    type="text"
+                    value={selectedCommune ? serviceQuery : communeQuery}
+                    onChange={(e) =>
+                      selectedCommune
+                        ? setServiceQuery(e.target.value)
+                        : setCommuneQuery(e.target.value)
+                    }
+                    placeholder={
+                      selectedCommune
+                        ? "Rechercher un service (déchèterie, mairie, poste...)"
+                        : "Commune ou code postal..."
+                    }
+                    className={`h-14 w-full pl-12 pr-11 rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
+                  />
+                  {(selectedCommune ? serviceQuery : communeQuery) && (
                     <button
                       type="button"
-                      onClick={handleResetAll}
-                      className={`min-h-11 px-3.5 rounded-full text-small font-display font-bold text-primary hover:bg-primary-tint transition shrink-0 cursor-pointer ${focusClass}`}
+                      onClick={() =>
+                        selectedCommune ? setServiceQuery("") : setCommuneQuery("")
+                      }
+                      aria-label={
+                        selectedCommune
+                          ? "Effacer le service"
+                          : "Effacer la commune"
+                      }
+                      className={`min-h-11 min-w-11 flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
                     >
-                      Changer
+                      <X className="w-4 h-4" aria-hidden />
                     </button>
-                  </div>
-                ) : (
-                  <div className="min-h-14 w-full rounded-full bg-surface border border-line px-5 py-2.5 shadow-card flex items-center gap-3">
-                    <MapPin
-                      className="w-5 h-5 text-territoire shrink-0"
-                      aria-hidden
-                    />
-                    <div>
-                      <p className="font-display text-[17px] leading-tight font-bold text-ink">
-                        Aucune commune choisie
-                      </p>
-                      <p className="text-[13px] text-ink-soft">
-                        Saisissez un nom, code postal ou code INSEE, ou géolocalisez-vous
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {commune &&
-                  (commune.epciNom ||
-                    (commune.groupements && commune.groupements.length > 0)) && (
-                    <details className="rounded-control bg-surface border border-line px-4 py-2.5 shadow-card group">
-                      <summary
-                        className={`min-h-11 flex items-center justify-between gap-2 text-small font-display font-bold text-ink cursor-pointer list-none ${focusClass}`}
-                      >
-                        <span>Détails du territoire</span>
-                        <ChevronDown
-                          className="w-4 h-4 text-ink-soft transition-transform duration-200 group-open:rotate-180"
-                          aria-hidden
-                        />
-                      </summary>
-                      <div className="pt-2 mt-1 border-t border-line space-y-1.5 text-small text-ink-soft">
-                        {commune.epciNom && (
-                          <p>
-                            Communauté de communes / EPCI :{" "}
-                            <strong className="text-ink">
-                              {formatDisplayTitle(commune.epciNom)}
-                            </strong>
-                          </p>
-                        )}
-                        {commune.groupements && commune.groupements.length > 0 && (
-                          <p>
-                            Groupements / syndicats référencés :{" "}
-                            <strong className="text-ink">
-                              {commune.groupements
-                                .map((g) => formatDisplayTitle(g.nom))
-                                .filter(Boolean)
-                                .join(" • ")}
-                            </strong>
-                          </p>
-                        )}
-                      </div>
-                    </details>
                   )}
+                </div>
 
-                {geoInfo && (
-                  <p className="text-[14px] font-semibold text-ok px-2">
-                    {geoInfo}
-                  </p>
-                )}
+                <button
+                  type="button"
+                  onClick={handleLocateMe}
+                  disabled={geoLoading}
+                  aria-label="Me géolocaliser"
+                  className={`w-14 h-14 shrink-0 rounded-full bg-territoire text-white flex items-center justify-center shadow-card hover:brightness-105 transition cursor-pointer ${focusClass}`}
+                >
+                  <LocateFixed className="w-5 h-5" aria-hidden />
+                </button>
+              </div>
+            </div>
 
-                {geoError && (
-                  <p className="text-[14px] font-semibold text-danger px-2">
-                    {geoError}
-                  </p>
-                )}
+            {!selectedCommune && remoteCommunes.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {remoteCommunes.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => handleSelectCommune(c)}
+                    className={`min-h-11 px-4 py-2 rounded-control bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
+                  >
+                    {formatDisplayTitle(c.nom)}{" "}
+                    {c.codePostal ? `(${c.codePostal})` : ""}
+                    {c.departementCode ? ` · ${c.departementCode}` : ""}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-h2 text-ink">Catégories</h2>
+              {hasActiveServiceFilter && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("ALL");
+                    setServiceQuery("");
+                    setMaxDistanceKm(null);
+                  }}
+                  className={`min-h-11 px-3 text-small font-display font-bold text-primary hover:underline rounded-control cursor-pointer ${focusClass}`}
+                >
+                  Tout afficher
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-4 gap-3">
+              {QUICK_CATEGORIES.map((cat) => {
+                const active = selectedCategory === cat.id;
+                const { bg, text, Icon } = getCategoryVisual(cat.id);
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.id)}
+                    aria-pressed={active}
+                    className={`flex flex-col items-center text-center gap-1.5 p-1.5 rounded-control transition cursor-pointer ${focusClass}`}
+                  >
+                    <span
+                      className={`w-14 h-14 rounded-[20px] ${bg} ${text} flex items-center justify-center transition ${
+                        active ? "ring-2 ring-primary" : ""
+                      }`}
+                    >
+                      <Icon className="w-6 h-6" aria-hidden />
+                    </span>
+                    <span className="text-[13px] leading-tight font-display font-bold text-ink">
+                      {cat.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {!selectedCommune && (
+          <section className="rounded-card bg-sable border border-line p-6 text-center space-y-2">
+            <p className="text-[16px] font-display font-bold text-ink">
+              Sélectionnez une commune pour afficher les services disponibles.
+            </p>
+            <p className="text-small text-ink-soft max-w-xl mx-auto">
+              Vous verrez directement les services rattachés à la commune
+              choisie, classés du plus proche au plus éloigné.
+            </p>
+          </section>
+        )}
+
+        {selectedCommune && (
+          <section className="space-y-4">
+            <div className="rounded-card bg-surface border border-line p-4 sm:p-5 shadow-card space-y-2.5">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <label
+                  htmlFor="territoire-radius-range"
+                  className="font-display text-small font-bold text-ink"
+                >
+                  Rayon de recherche autour de{" "}
+                  {formatDisplayTitle(selectedCommune.nom)} (
+                  {selectedCommune.codePostal})
+                </label>
+                <span className="px-3 py-1 rounded-full bg-territoire text-white text-small font-display font-extrabold shadow-xs">
+                  {activeDistanceOption.label}
+                </span>
               </div>
 
-              <div className="space-y-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="relative flex-1">
-                    <Search
-                      className="w-5 h-5 text-ink-soft absolute left-4 top-1/2 -translate-y-1/2"
-                      aria-hidden
-                    />
-                    <input
-                      type="text"
-                      value={commune ? serviceQuery : communeQuery}
-                      onChange={(e) =>
-                        commune
-                          ? setServiceQuery(e.target.value)
-                          : setCommuneQuery(e.target.value)
-                      }
-                      placeholder={
-                        commune
-                          ? "Rechercher un service (déchèterie, mairie, poste...)"
-                          : "Commune, code postal ou code INSEE..."
-                      }
-                      className={`h-14 w-full pl-12 pr-11 rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
-                    />
-                    {(commune ? serviceQuery : communeQuery) && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          commune ? setServiceQuery("") : setCommuneQuery("")
-                        }
-                        aria-label={
-                          commune ? "Effacer le service" : "Effacer la commune"
-                        }
-                        className={`min-h-11 min-w-11 flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
-                      >
-                        <X className="w-4 h-4" aria-hidden />
-                      </button>
-                    )}
-                  </div>
+              <div className="pt-1 pb-0.5">
+                <input
+                  id="territoire-radius-range"
+                  type="range"
+                  min={0}
+                  max={DISTANCE_OPTIONS.length - 1}
+                  step={1}
+                  value={activeDistanceIdx}
+                  onChange={(e) => {
+                    const idx = Number(e.target.value);
+                    const next = DISTANCE_OPTIONS[idx];
+                    if (next) setMaxDistanceKm(next.value);
+                  }}
+                  aria-valuetext={activeDistanceOption.label}
+                  style={{
+                    background: `linear-gradient(to right, var(--color-territoire, #0f766e) 0%, var(--color-territoire, #0f766e) ${distancePct}%, var(--color-line, #e2ddd2) ${distancePct}%, var(--color-line, #e2ddd2) 100%)`,
+                  }}
+                  className={`w-full h-2.5 rounded-full appearance-none cursor-pointer accent-territoire ${focusClass}`}
+                />
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                  {DISTANCE_OPTIONS.map((opt, idx) => (
+                    <button
+                      key={String(opt.value ?? "all")}
+                      type="button"
+                      onClick={() => setMaxDistanceKm(opt.value)}
+                      className={`cursor-pointer transition hover:text-territoire ${
+                        idx === activeDistanceIdx
+                          ? "text-territoire font-extrabold"
+                          : ""
+                      }`}
+                    >
+                      {opt.shortLabel}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
 
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <h2 className="font-display text-h2 text-ink">
+                Services rattachés à {formatDisplayTitle(selectedCommune.nom)} (
+                {selectedCommune.codePostal})
+              </h2>
+              <span className="text-small font-display font-bold text-ink-soft">
+                {communeServices.length}{" "}
+                {communeServices.length > 1 ? "résultats" : "résultat"}
+              </span>
+            </div>
+
+            {communeLoading && (
+              <div className="rounded-card bg-surface border border-line p-6 text-body font-semibold text-ink shadow-card">
+                Chargement des services de{" "}
+                {formatDisplayTitle(selectedCommune.nom)}...
+              </div>
+            )}
+
+            {!communeLoading && communeError && (
+              <div className="rounded-card bg-surface border-2 border-danger p-6 text-body text-danger font-semibold shadow-card">
+                {communeError}
+              </div>
+            )}
+
+            {!communeLoading && !communeError && visibleServices.length > 0 && (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {visibleServices.map((srv, idx) => (
+                    <ServiceCard
+                      key={`commune-${selectedCommune.insee}-${idx}`}
+                      srv={srv}
+                    />
+                  ))}
+                </div>
+
+                {remainingCount > 0 && (
+                  <div className="pt-2 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setVisibleCount((prev) => prev + SERVICES_PAGE_SIZE)
+                      }
+                      className={`min-h-12 px-6 py-3 rounded-full bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink shadow-card transition cursor-pointer ${focusClass}`}
+                    >
+                      Afficher plus de résultats ({remainingCount}{" "}
+                      {remainingCount > 1 ? "restants" : "restant"})
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+
+            {!communeLoading &&
+              !communeError &&
+              communeServices.length === 0 && (
+                <div className="rounded-card bg-sable border border-line p-6 text-center space-y-3">
+                  <p className="text-[16px] font-semibold text-ink">
+                    Aucun service correspondant dans ce périmètre autour de{" "}
+                    {formatDisplayTitle(selectedCommune.nom)}.
+                  </p>
                   <button
                     type="button"
-                    onClick={handleLocateMe}
-                    disabled={geoLoading}
-                    aria-label="Me géolocaliser"
-                    className={`w-14 h-14 shrink-0 rounded-full bg-territoire text-white flex items-center justify-center shadow-card hover:brightness-105 transition cursor-pointer ${focusClass}`}
+                    onClick={() => {
+                      setSelectedCategory("ALL");
+                      setServiceQuery("");
+                      setMaxDistanceKm(null);
+                    }}
+                    className={`min-h-12 px-5 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
                   >
-                    <LocateFixed className="w-5 h-5" aria-hidden />
+                    Voir tous les services
                   </button>
                 </div>
-
-                {!commune && communeSuggestions.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {communeSuggestions.map((c) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        onClick={() => handleSelectCommune(c.id)}
-                        className={`min-h-11 px-4 py-2 rounded-control bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
-                      >
-                        {formatDisplayTitle(c.nom)} ({c.codePostal})
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-display text-h2 text-ink">Catégories</h2>
-                  {hasActiveServiceFilter && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedCategory("ALL");
-                        setServiceQuery("");
-                        setMaxDistanceKm(null);
-                      }}
-                      className={`min-h-11 px-3 text-small font-display font-bold text-primary hover:underline rounded-control cursor-pointer ${focusClass}`}
-                    >
-                      Tout afficher
-                    </button>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-4 gap-3">
-                  {QUICK_CATEGORIES.map((cat) => {
-                    const active = selectedCategory === cat.id;
-                    const { bg, text, Icon } = getCategoryVisual(cat.id);
-                    return (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        onClick={() => setSelectedCategory(cat.id)}
-                        aria-pressed={active}
-                        className={`flex flex-col items-center text-center gap-1.5 p-1.5 rounded-control transition cursor-pointer ${focusClass}`}
-                      >
-                        <span
-                          className={`w-14 h-14 rounded-[20px] ${bg} ${text} flex items-center justify-center transition ${
-                            active ? "ring-2 ring-primary" : ""
-                          }`}
-                        >
-                          <Icon className="w-6 h-6" aria-hidden />
-                        </span>
-                        <span className="text-[13px] leading-tight font-display font-bold text-ink">
-                          {cat.label}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-
-            {!commune && (
-              <section className="rounded-card bg-sable border border-line p-6 text-center space-y-2">
-                <p className="text-[16px] font-display font-bold text-ink">
-                  Sélectionnez une commune pour afficher les services disponibles.
-                </p>
-                <p className="text-small text-ink-soft max-w-xl mx-auto">
-                  Vous verrez directement les services rattachés à la commune
-                  choisie, classés du plus proche au plus éloigné.
-                </p>
-              </section>
-            )}
-
-            {commune && (
-              <section className="space-y-4">
-                <div className="rounded-card bg-surface border border-line p-4 sm:p-5 shadow-card space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <label
-                      htmlFor="territoire-radius-range"
-                      className="font-display text-small font-bold text-ink"
-                    >
-                      Rayon de recherche autour de {formatDisplayTitle(commune.nom)} (
-                      {commune.codePostal})
-                    </label>
-                    <span className="px-3 py-1 rounded-full bg-territoire text-white text-small font-display font-extrabold shadow-xs">
-                      {activeDistanceOption.label}
-                    </span>
-                  </div>
-
-                  <div className="pt-1 pb-0.5">
-                    <input
-                      id="territoire-radius-range"
-                      type="range"
-                      min={0}
-                      max={DISTANCE_OPTIONS.length - 1}
-                      step={1}
-                      value={activeDistanceIdx}
-                      onChange={(e) => {
-                        const idx = Number(e.target.value);
-                        const next = DISTANCE_OPTIONS[idx];
-                        if (next) setMaxDistanceKm(next.value);
-                      }}
-                      aria-valuetext={activeDistanceOption.label}
-                      style={{
-                        background: `linear-gradient(to right, var(--color-territoire, #0f766e) 0%, var(--color-territoire, #0f766e) ${distancePct}%, var(--color-line, #e2ddd2) ${distancePct}%, var(--color-line, #e2ddd2) 100%)`,
-                      }}
-                      className={`w-full h-2.5 rounded-full appearance-none cursor-pointer accent-territoire ${focusClass}`}
-                    />
-                    <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
-                      {DISTANCE_OPTIONS.map((opt, idx) => (
-                        <button
-                          key={String(opt.value ?? "all")}
-                          type="button"
-                          onClick={() => setMaxDistanceKm(opt.value)}
-                          className={`cursor-pointer transition hover:text-territoire ${
-                            idx === activeDistanceIdx
-                              ? "text-territoire font-extrabold"
-                              : ""
-                          }`}
-                        >
-                          {opt.shortLabel}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 flex-wrap">
-                  <h2 className="font-display text-h2 text-ink">
-                    Services rattachés à {formatDisplayTitle(commune.nom)} (
-                    {commune.codePostal})
-                  </h2>
-                  <span className="text-small font-display font-bold text-ink-soft">
-                    {communeServices.length}{" "}
-                    {communeServices.length > 1 ? "résultats" : "résultat"}
-                  </span>
-                </div>
-
-                {communeLoading && (
-                  <div className="rounded-card bg-surface border border-line p-6 text-body font-semibold text-ink shadow-card">
-                    Chargement des services de {formatDisplayTitle(commune.nom)}...
-                  </div>
-                )}
-
-                {!communeLoading && communeError && (
-                  <div className="rounded-card bg-surface border-2 border-danger p-6 text-body text-danger font-semibold shadow-card">
-                    {communeError}
-                  </div>
-                )}
-
-                {!communeLoading && !communeError && visibleServices.length > 0 && (
-                  <>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {visibleServices.map((srv, idx) => (
-                        <ServiceCard
-                          key={`commune-${commune.insee}-${idx}`}
-                          srv={srv}
-                        />
-                      ))}
-                    </div>
-
-                    {remainingCount > 0 && (
-                      <div className="pt-2 flex justify-center">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setVisibleCount((prev) => prev + SERVICES_PAGE_SIZE)
-                          }
-                          className={`min-h-12 px-6 py-3 rounded-full bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink shadow-card transition cursor-pointer ${focusClass}`}
-                        >
-                          Afficher plus de résultats ({remainingCount}{" "}
-                          {remainingCount > 1 ? "restants" : "restant"})
-                        </button>
-                      </div>
-                    )}
-                  </>
-                )}
-
-                {!communeLoading &&
-                  !communeError &&
-                  communeServices.length === 0 && (
-                    <div className="rounded-card bg-sable border border-line p-6 text-center space-y-3">
-                      <p className="text-[16px] font-semibold text-ink">
-                        Aucun service correspondant dans ce périmètre autour de{" "}
-                        {formatDisplayTitle(commune.nom)}.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedCategory("ALL");
-                          setServiceQuery("");
-                          setMaxDistanceKm(null);
-                        }}
-                        className={`min-h-12 px-5 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
-                      >
-                        Voir tous les services
-                      </button>
-                    </div>
-                  )}
-              </section>
-            )}
-          </>
+              )}
+          </section>
         )}
       </div>
     </div>
