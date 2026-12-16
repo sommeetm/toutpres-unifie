@@ -120,6 +120,11 @@ export default function AppHeader({
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
 
+  const isDefaultLoc = localisation.source === "defaut";
+  const communeBoutonLabel = isDefaultLoc
+    ? "Choisir ma commune"
+    : localisation.commune;
+
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(DISMISSED_STORAGE_KEY);
@@ -298,7 +303,11 @@ export default function AppHeader({
               aria-label={titreBandeau}
               className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center bg-white/10 ${focusClass}`}
             >
-              <img src={withBasePath("/logo-toutpres.svg")} alt={titreBandeau} className="w-9 h-9 lg:w-10 lg:h-10 rounded-full object-cover"/>
+              <img
+                src={withBasePath("/logo-toutpres.svg")}
+                alt={titreBandeau}
+                className="w-9 h-9 lg:w-10 lg:h-10 rounded-full object-cover"
+              />
             </Link>
 
             <div className="min-w-0">
@@ -328,7 +337,11 @@ export default function AppHeader({
                   setBellOpen(false);
                   setSearchOpen(false);
                 }}
-                aria-label={`Changer de commune (${localisation.commune})`}
+                aria-label={
+                  isDefaultLoc
+                    ? "Choisir ma commune"
+                    : `Changer de commune (${localisation.commune})`
+                }
                 aria-expanded={locOpen}
                 className={`min-h-10 lg:min-h-11 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-control bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs font-display font-bold transition cursor-pointer ${focusClass}`}
               >
@@ -336,8 +349,8 @@ export default function AppHeader({
                   className="w-4 h-4 shrink-0 text-amber-tint"
                   aria-hidden
                 />
-                <span className="hidden md:inline max-w-[130px] truncate">
-                  {localisation.commune}
+                <span className="hidden md:inline max-w-[150px] truncate">
+                  {communeBoutonLabel}
                 </span>
               </button>
 
@@ -352,11 +365,13 @@ export default function AppHeader({
                       <p className="font-display text-sm font-extrabold text-ink">
                         Point de départ
                       </p>
-                      {attacheTerritoriale && (
-                        <p className="text-[11px] text-ink-soft">
-                          {localisation.commune} — {attacheTerritoriale}
-                        </p>
-                      )}
+                      <p className="text-[11px] text-ink-soft">
+                        {isDefaultLoc
+                          ? "Aucune commune sélectionnée (02 · 60 · 80)"
+                          : `${localisation.commune}${
+                              attacheTerritoriale ? ` — ${attacheTerritoriale}` : ""
+                            }`}
+                      </p>
                     </div>
                     <button
                       type="button"
@@ -397,7 +412,7 @@ export default function AppHeader({
                       type="search"
                       value={communeQuery}
                       onChange={(e) => setCommuneQuery(e.target.value)}
-                      placeholder="Ex. Amiens, Abbeville, Corbie..."
+                      placeholder="Ex. Beauvais, Amiens, Saint-Quentin..."
                       className={`w-full min-h-10 px-3 py-1.5 rounded-control bg-sable text-ink placeholder:text-ink-soft text-xs border border-line ${focusClass}`}
                     />
                   </div>
