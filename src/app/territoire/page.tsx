@@ -1288,40 +1288,50 @@ export default function TerritoirePage() {
   }, [selectedCommune]);
 
   const matchesServiceFilters = (srv: ServiceItem) => {
-    if (isNonServiceNaturalArea(srv)) {
-      return false;
-    }
-    if (!serviceMatchesCategory(srv.categorie, selectedCategory)) {
-      return false;
-    }
-    if (serviceQuery.trim().length > 0) {
-      const cleanAddr = formatCleanAddress(srv.adresse);
-      const sourceText =
-        typeof srv.source === "string"
-          ? srv.source
-          : srv.source && typeof srv.source === "object"
-            ? `${srv.source.type || ""} ${srv.source.url || ""}`
-            : "";
-      const horairesText = [
-        ...(Array.isArray(srv.horaires) ? srv.horaires : []),
-        srv.horairesTexte || "",
-        Array.isArray(srv.horairesOuverture)
-          ? srv.horairesOuverture.join(" ")
-          : srv.horairesOuverture || "",
-      ].join(" ");
+    if (isNonServiceNaturalArea(srv)) return false;
+    if (!serviceMatchesCategory(srv.categorie, selectedCategory)) return false;
 
-      const haystack = normalizeSearch(
-        `${srv.categorie} ${resolveSousType(srv) || ""} ${srv.type || ""} ${
-          srv.famille || ""
-        } ${srv.nom} ${cleanAddr} ${srv.implantationCommuneNom || ""} ${
-          srv.perimetreDesserte || ""
-        } ${srv.collectiviteCompetente || ""} ${srv.gestionnaire || ""} ${
-          srv.telephone || ""
-        } ${srv.siteWeb || ""} ${sourceText} ${horairesText}`
-      );
-      return matchesQueryTokens(haystack, serviceQuery);
-    }
-    return true;
+    const q = serviceQuery.trim();
+    if (!q) return true;
+
+    const rawBlob = (() => {
+      try {
+        return JSON.stringify(srv);
+      } catch {
+        return "";
+      }
+    })();
+
+    const sourceText =
+      typeof srv.source === "string"
+        ? srv.source
+        : srv.source && typeof srv.source === "object"
+          ? `${srv.source.type || ""} ${srv.source.url || ""}`
+          : "";
+
+    const horairesText = [
+      ...(Array.isArray(srv.horaires) ? srv.horaires : []),
+      srv.horairesTexte || "",
+      Array.isArray(srv.horairesOuverture)
+        ? srv.horairesOuverture.join(" ")
+        : srv.horairesOuverture || "",
+    ].join(" ");
+
+    const haystack = normalizeSearch(
+      `${srv.categorie} ${resolveSousType(srv) || ""} ${srv.type || ""} ${
+        srv.famille || ""
+      } ${srv.nom} ${formatCleanAddress(srv.adresse)} ${
+        srv.implantationCommuneNom || ""
+      } ${srv.perimetreDesserte || ""} ${srv.collectiviteCompetente || ""} ${
+        srv.gestionnaire || ""
+      } ${srv.telephone || ""} ${srv.siteWeb || ""} ${sourceText} ${horairesText} ${rawBlob}`
+    );
+
+    const qNorm = normalizeSearch(q);
+    return (
+      matchesQueryTokens(haystack, q) ||
+      (qNorm.length >= 3 && haystack.includes(qNorm))
+    );
   };
 
   const { communeServices, effectiveMaxDistanceKm, wasAutoExpanded } = useMemo(() => {
