@@ -27,8 +27,54 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Installer les dépendances
         run: npm install
+
+      - name: Pré-collecte Python (santé, La Poste, gendarmerie, déchèteries, France Services)
+        env:
+          DEPARTMENTS_INPUT: ${{ inputs.departements || 'all' }}
+        run: |
+          python3 - << 'EOF'
+          import json
+          import os
+          import re
+          import subprocess
+          import urllib.request
+
+          raw_input = (os.environ.get("DEPARTMENTS_INPUT") or "all").strip()
+          tokens = [t.strip() for t in re.split(r"[\s,]+", raw_input) if t.strip()]
+
+          if not tokens or any(t.lower() == "all" for t in tokens):
+              req = urllib.request.Request(
+                  "https://geo.api.gouv.fr/departements?fields=code",
+                  headers={"User-Agent": "toutpres-unifie-territoire/1.0"},
+              )
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  depts_data = json.loads(resp.read().decode("utf-8"))
+              dept_codes = [str(d.get("code") or "").strip() for d in depts_data if d.get("code")]
+          else:
+              dept_codes = list(dict.fromkeys(tokens))
+
+          scripts = [
+              "scripts/territoire/fetch-sante-sources.py",
+              "scripts/territoire/fetch-laposte-sources.py",
+              "scripts/territoire/fetch-gendarmerie-sources.py",
+              "scripts/territoire/fetch-decheteries-sources.py",
+              "scripts/territoire/fetch-france-services-sources.py",
+          ]
+
+          for dept in dept_codes:
+              print(f"=== Pré-collecte Python département {dept} ===")
+              env = os.environ.copy()
+              env["TERRITOIRE_DEPT"] = dept
+              for script in scripts:
+                  subprocess.run(["python3", script, dept], check=True, env=env)
+          EOF
 
       - name: Exécuter la collecte territoire
         run: npm run territoire:update -- "${{ inputs.departements || 'all' }}"
