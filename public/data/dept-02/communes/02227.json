@@ -12,6 +12,7 @@
     {
       "idService": "mairie-02227-mairie-courmont",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Courmont",
       "adresse": "4 La Grande Rue 02130 Courmont",
@@ -22,318 +23,693 @@
         "Vendredi : 16h30 - 18h00"
       ],
       "gestionnaire": "Commune de Courmont",
+      "collecteur": "mairies",
       "latitude": 49.149025,
       "longitude": 3.5759,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02227-pharmacie-giphar-02389",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Giphar",
-      "adresse": "9 Rue de Fère, 02850 Jaulgonne",
-      "implantationCommuneInsee": "02389",
-      "implantationCommuneNom": "Jaulgonne",
-      "telephone": "03 23 70 20 54",
-      "siteWeb": "https://www.giphar.fr/pharmacie-de-jaulgonne.html",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-17:00",
-      "latitude": 49.089513,
-      "longitude": 3.534413,
+      "idService": "sante-prox-02227-sirene-sante-26020863200018",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier de Chateau-Thierry",
+      "adresse": "ROUTE DE VERDILLY 02400 CHATEAU-THIERRY",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "gestionnaire": "CENTRE HOSPITALIER DE CHATEAU-THIERRY",
+      "collecteur": "sante",
+      "latitude": 49.052561192,
+      "longitude": 3.41267715,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11991942615"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020863200018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020863200018"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020863200042"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020863200059"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02227-maison-de-sante-pluridisciplinaire-02389",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Maison de santé pluridisciplinaire",
-      "adresse": "02850 Jaulgonne",
-      "implantationCommuneInsee": "02389",
-      "implantationCommuneNom": "Jaulgonne",
-      "latitude": 49.084115,
-      "longitude": 3.529153,
+      "idService": "sante-prox-02227-sirene-sante-10744829200014",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Monzer Dabbachi",
+      "adresse": "CENTRE HOSPITALIER ROUTE DE VERDILLY 02400 CHATEAU-THIERRY",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "gestionnaire": "MONZER DABBACHI",
+      "collecteur": "sante",
+      "latitude": 49.0520135388652,
+      "longitude": 3.41245883460395,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12504896517"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10744829200014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10744829200014"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02227-pharmacie-des-archers-02305",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie des Archers",
-      "adresse": "1 Place de la République, 02130 Fère-en-Tardenois",
+      "idService": "sante-prox-02227-finess-020016499",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Santé Jaulgonne",
+      "adresse": "43 R DU PLESSIER, 02850, Barzy-sur-Marne",
+      "implantationCommuneInsee": "02051",
+      "implantationCommuneNom": "Barzy-sur-Marne",
+      "gestionnaire": "Commune de Barzy-sur-Marne",
+      "collecteur": "sante",
+      "latitude": 49.09,
+      "longitude": 3.5586,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02227-maison-sante-02816-02816-18t-saint-denis",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison Medicale",
+      "adresse": "18T RUE SAINT DENIS, 02130, Villers-sur-Fère",
+      "implantationCommuneInsee": "02816",
+      "implantationCommuneNom": "Villers-sur-Fère",
+      "telephone": "03 23 82 20 32",
+      "gestionnaire": "Commune de Villers-sur-Fère",
+      "collecteur": "sante",
+      "latitude": 49.1679,
+      "longitude": 3.5302,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02227-ameli-cabinet-02816-02816-18t-saint-denis",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr OLIVIER DISSOUBRAY (Médecin Généraliste)",
+      "adresse": "18T RUE SAINT DENIS, 02130, Villers-sur-Fère",
+      "implantationCommuneInsee": "02816",
+      "implantationCommuneNom": "Villers-sur-Fère",
+      "telephone": "03 23 82 20 32",
+      "gestionnaire": "Commune de Villers-sur-Fère",
+      "collecteur": "sante",
+      "latitude": 49.1679,
+      "longitude": 3.5302,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02227-ameli-cabinet-02305-02305-14-goutte-d-or",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (3 Médecins Généralistes : Dr CHARLES GODDAERT, Dr CLAIRE-EMMANUEL PETIT-FRERE, Dr LAETITIA BORGOMANO)",
+      "adresse": "14 RUE DE LA GOUTTE D OR, 02130, Fère-en-Tardenois",
       "implantationCommuneInsee": "02305",
       "implantationCommuneNom": "Fère-en-Tardenois",
-      "telephone": "03 23 82 21 26",
-      "horairesTexte": "Mo-We,Fr 08:30-12:30,13:30-19:00; Sa 08:30-12:30,13:30-18:30; Th,Su off",
-      "latitude": 49.200382,
-      "longitude": 3.514683,
+      "telephone": "03 23 82 20 32",
+      "gestionnaire": "Commune de Fère-en-Tardenois",
+      "collecteur": "sante",
+      "latitude": 49.1833,
+      "longitude": 3.5126,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11958019916"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02227-pharmacie-heitz-02305",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Heitz",
-      "adresse": "8 Rue du Stade, 02130 Fère-en-Tardenois",
+      "idService": "sante-prox-02227-ameli-cabinet-02389-02389-43b-plessier",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (4 Médecins Généralistes : Dr JULIETTE DIDIER ROBERT, Dr JEROME DEFLANDRE, Dr PIERRE YVES CUPERLIER…)",
+      "adresse": "43B RUE PLESSIER, 02850, Jaulgonne",
+      "implantationCommuneInsee": "02389",
+      "implantationCommuneNom": "Jaulgonne",
+      "telephone": "03 23 70 21 49",
+      "gestionnaire": "Commune de Jaulgonne",
+      "collecteur": "sante",
+      "latitude": 49.0884,
+      "longitude": 3.5315,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02227-ameli-pharma-02305-pharmacie-heitz-8-rue-du-stade-02130-fere-en-tardenois",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie HEITZ",
+      "adresse": "8 RUE DU STADE, 02130, Fère-en-Tardenois",
       "implantationCommuneInsee": "02305",
       "implantationCommuneNom": "Fère-en-Tardenois",
       "telephone": "03 23 82 21 39",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:30; Sa 08:30-13:00,13:30-18:00; Su off",
-      "latitude": 49.201992,
-      "longitude": 3.516349,
+      "gestionnaire": "Commune de Fère-en-Tardenois",
+      "collecteur": "sante",
+      "latitude": 49.1833,
+      "longitude": 3.5126,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11958215718"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02227-professionnel-de-sante-fere-en-tardenois-02305",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Professionnel de santé — Fère-en-Tardenois",
-      "adresse": "02130 Fère-en-Tardenois",
-      "implantationCommuneInsee": "02305",
-      "implantationCommuneNom": "Fère-en-Tardenois",
-      "latitude": 49.200416,
-      "longitude": 3.510337,
+      "idService": "sante-prox-02227-finess-020007076",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Laignel",
+      "adresse": "9 Rue de Fère, 02850, Barzy-sur-Marne",
+      "implantationCommuneInsee": "02051",
+      "implantationCommuneNom": "Barzy-sur-Marne",
+      "gestionnaire": "Commune de Barzy-sur-Marne",
+      "collecteur": "sante",
+      "latitude": 49.09,
+      "longitude": 3.5586,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/881982212"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02227-pharmacie-de-crezancy-02239",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Crézancy",
-      "adresse": "412 Rue de l'Église, 02650 Crézancy",
-      "implantationCommuneInsee": "02239",
-      "implantationCommuneNom": "Crézancy",
-      "telephone": "03 23 71 93 85",
-      "siteWeb": "https://www.doctolib.fr/pharmacie/crezancy/pharmacie-de-crezancy",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.048268,
-      "longitude": 3.509473,
+      "idService": "sante-prox-02227-sirene-sante-48765272900012",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie de Jaulgonne",
+      "adresse": "9 RUE DE FERE 02850 JAULGONNE",
+      "implantationCommuneInsee": "02389",
+      "implantationCommuneNom": "Jaulgonne",
+      "gestionnaire": "SELARL PHARMACIE DE JAULGONNE",
+      "collecteur": "sante",
+      "latitude": 49.0895191891479,
+      "longitude": 3.53439247606939,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/752207341"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02227-decheterie-de-le-charmel-02164",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Le Charmel",
-      "adresse": "02850 Le Charmel",
-      "implantationCommuneInsee": "02164",
-      "implantationCommuneNom": "Le Charmel",
-      "gestionnaire": "CA de la Région de Château-Thierry",
-      "latitude": 49.127371,
-      "longitude": 3.536875,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13716888251"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02227-dechetterie-de-villers-sur-fere-02305",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Villers-sur-Fère",
-      "adresse": "02130 Fère-en-Tardenois",
-      "implantationCommuneInsee": "02305",
-      "implantationCommuneNom": "Fère-en-Tardenois",
-      "telephone": "03 23 82 93 46",
-      "siteWeb": "https://booking.carct.fr/index.php/villers-sur-fere-particuliers-et-pro/",
-      "horairesTexte": "\"Sur rendez-vous\"",
-      "gestionnaire": "Communauté d'agglomération de la Région de Château-Thierry",
-      "latitude": 49.185091,
-      "longitude": 3.53712,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/366786127"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02227-dechetterie-de-trelou-sur-marne-02748",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Trélou-sur-Marne",
-      "adresse": "02850 Trélou-sur-Marne",
-      "implantationCommuneInsee": "02748",
-      "implantationCommuneNom": "Trélou-sur-Marne",
-      "telephone": "03 23 82 08 14",
-      "siteWeb": "https://www.dormans.fr/environnement/que-faire-de-vos-dechets/",
-      "horairesTexte": "Apr-Oct Mo-We,Fr 14:00-19:00; Apr-Oct Th 09:00-12:00; Apr-Oct Sa 09:00-12:00,14:00-19:00; Nov-Mar Mo-We,Fr 14:00-17:00; Nov-Mar Th 09:00-12:00; Nov-Mar Sa 09:00-12:00,14:00-17:00; Su off",
-      "gestionnaire": "Suez Rv Nord Est",
-      "latitude": 49.077646,
-      "longitude": 3.628202,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1138273199"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02227-dechetterie-de-conde-en-brie-02209",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Condé-en-Brie",
-      "adresse": "02330 Condé-en-Brie",
-      "implantationCommuneInsee": "02209",
-      "implantationCommuneNom": "Condé-en-Brie",
-      "telephone": "03 23 82 08 14",
-      "siteWeb": "https://booking.carct.fr/index.php/decheterie-de-conde-en-brie-particuliers-et-pro/",
-      "horairesTexte": "\"Sur rendez-vous\"",
-      "gestionnaire": "Communauté d'agglomération de la Région de Château-Thierry",
-      "latitude": 49.011509,
-      "longitude": 3.549343,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1193708545"
-      }
-    },
-    {
-      "idService": "secu-prox-02227-brigade-de-gendarmerie-fere-en-tardenois-02305",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Fère-en-Tardenois",
-      "adresse": "5 Rue de Rollequin 02130 Fère-en-Tardenois",
-      "implantationCommuneInsee": "02305",
-      "implantationCommuneNom": "Fère-en-Tardenois",
-      "telephone": "03 23 82 57 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.20307,
-      "longitude": 3.507224,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48765272900012"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48765272900012"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02227-brigade-de-gendarmerie-conde-en-brie-02209",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Condé-en-Brie",
-      "adresse": "1 Rue du Collège 02330 Condé-en-Brie",
+      "adresse": "1 rue du Collège 02330 Condé-en-Brie",
       "implantationCommuneInsee": "02209",
       "implantationCommuneNom": "Condé-en-Brie",
       "telephone": "03 23 71 56 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.005197,
-      "longitude": 3.551693,
+      "collecteur": "gendarmerie",
+      "latitude": 48.9999,
+      "longitude": 3.5602,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02227-police-municipale-chateau-thierry-02168",
+      "idService": "secu-prox-02227-brigade-de-gendarmerie-fere-en-tardenois-02305",
       "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Château-Thierry",
-      "adresse": "16 Place de l'Hôtel de Ville 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 23 84 86 86",
-      "latitude": 49.046048,
-      "longitude": 3.402635,
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Fère-en-Tardenois",
+      "adresse": "5 rue Rollequin 02130 Fère-en-Tardenois",
+      "implantationCommuneInsee": "02305",
+      "implantationCommuneNom": "Fère-en-Tardenois",
+      "telephone": "03 23 82 57 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.1833,
+      "longitude": 3.5126,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02227-brigade-de-gendarmerie-oulchy-le-chateau-02580",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Oulchy-le-Château",
-      "adresse": "17 Rue de Soissons 02210 Oulchy-le-Château",
+      "adresse": "17 route de Soissons 02210 Oulchy-le-Château",
       "implantationCommuneInsee": "02580",
       "implantationCommuneNom": "Oulchy-le-Château",
       "telephone": "03 23 55 48 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.210691,
-      "longitude": 3.369605,
+      "collecteur": "gendarmerie",
+      "latitude": 49.2085,
+      "longitude": 3.3828,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02227-france-services-chateau-thierry-site-de-fere-en-tardenois-multisites-02305",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Château-Thierry - Site de Fère-en-Tardenois (multisites)",
-      "adresse": "14 Rue de la Goutte d'Or 02130 Fère-en-Tardenois",
+      "idService": "secu-prox-02227-police-municipale-chateau-thierry-02168",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Château-Thierry",
+      "adresse": "16 place de l'Hôtel-de-Ville 02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "telephone": "03 23 84 86 86",
+      "collecteur": "gendarmerie",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02227-centre-culturel-camille-claudel-02305",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Centre culturel Camille Claudel",
+      "adresse": "02130 Fère-en-Tardenois",
       "implantationCommuneInsee": "02305",
       "implantationCommuneNom": "Fère-en-Tardenois",
-      "telephone": "03 23 69 75 41",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Mardi au Mercredi : 09h00 - 12h45 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Commune de Fère-en-Tardenois",
-      "latitude": 49.196842,
-      "longitude": 3.518182,
+      "siteWeb": "https://www.carct.fr/maccompagne/pour-sortir-et-se-cultiver/les-lieux-culturels/le-centre-culturel-camille-claudel",
+      "collecteur": "culture",
+      "latitude": 49.200834,
+      "longitude": 3.509152,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/336032385"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/336032385"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02227-france-services-communaute-d-aglomeration-chateau-thierry-conde-en-brie-multisites-02209",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Communauté d'aglomération Château-Thierry - Condé-en-Brie (multisites)",
-      "adresse": "1 Rond Point du Cahot 02330 Condé-en-Brie",
-      "implantationCommuneInsee": "02209",
-      "implantationCommuneNom": "Condé-en-Brie",
-      "telephone": "03 23 69 75 41",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Jeudi au Vendredi : 09h00 - 12h45 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Commune de Condé-en-Brie",
-      "latitude": 49.003858,
-      "longitude": 3.556442,
+      "idService": "culture-prox-02227-cinema-theatre-02168",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Cinéma Théâtre",
+      "adresse": "02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "collecteur": "culture",
+      "latitude": 49.046114,
+      "longitude": 3.40317,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/159767932"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/159767932"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02227-france-services-oulchy-le-chateau-02580",
+      "idService": "culture-prox-02227-entre-marne-et-vignes-02389",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Entre Marne et vignes",
+      "adresse": "02850 Jaulgonne",
+      "implantationCommuneInsee": "02389",
+      "implantationCommuneNom": "Jaulgonne",
+      "horairesTexte": "Mo 14:00-17:00",
+      "collecteur": "culture",
+      "latitude": 49.089042,
+      "longitude": 3.535094,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12533982660"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12533982660"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02227-maison-natale-de-paul-claudel-02806",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Maison natale de Paul Claudel",
+      "adresse": "02130 Villeneuve-sur-Fère",
+      "implantationCommuneInsee": "02806",
+      "implantationCommuneNom": "Villeneuve-sur-Fère",
+      "telephone": "03 23 71 94 72",
+      "siteWeb": "http://www.maisonclaudel.fr/",
+      "collecteur": "culture",
+      "latitude": 49.178657,
+      "longitude": 3.473653,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/484311831"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/484311831"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02227-02305-le-nid-dans-les-bruyeres-148",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Nid dans les Bruyères",
+      "adresse": "37 rue du Château, 02130 Fère-en-Tardenois",
+      "implantationCommuneInsee": "02305",
+      "implantationCommuneNom": "Fère-en-Tardenois",
+      "siteWeb": "https://leniddanslesbruyeres.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.207104,
+      "longitude": 3.51664,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02227-02818-camping-les-sapins-des-vignobles-269",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping les Sapins des Vignobles",
+      "adresse": "24 rue des Grésillons, 02310 Villiers-Saint-Denis",
+      "implantationCommuneInsee": "02818",
+      "implantationCommuneNom": "Villiers-Saint-Denis",
+      "siteWeb": "https://www.lessapinsdesvignobles.com/",
+      "collecteur": "tourisme",
+      "latitude": 48.986761,
+      "longitude": 3.2710314,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79066031000026"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02227-02655-ferme-du-chateau-301",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Ferme du Château",
+      "adresse": "8 bis rue Principale, 02130 Ronchères",
+      "implantationCommuneInsee": "02655",
+      "implantationCommuneNom": "Ronchères",
+      "siteWeb": "https://www.gites-de-france-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.144459,
+      "longitude": 3.6034,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-02227-gite-de-la-ferme-de-la-villardelle-397",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte de la Ferme de la Villardelle",
+      "adresse": "Ferme de La Villardelle, 02130 Courmont",
+      "implantationCommuneInsee": "02227",
+      "implantationCommuneNom": "Courmont",
+      "collecteur": "tourisme",
+      "latitude": 49.1322633,
+      "longitude": 3.5830441,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02227-02332-gite-de-la-ferme-des-chapelles-436",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte de la Ferme des Chapelles",
+      "adresse": "2 rue des Chapelles, 02130 Fresnes-en-Tardenois",
+      "implantationCommuneInsee": "02332",
+      "implantationCommuneNom": "Fresnes-en-Tardenois",
+      "collecteur": "tourisme",
+      "latitude": 49.1460099,
+      "longitude": 3.555817,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02227-02168-maison-du-tourisme-les-portes-de-la-champagne-ateliers-espace-scenographie-203",
+      "categorie": "Tourisme",
+      "type": "maison_tourisme",
+      "sousType": "Maison du tourisme",
+      "nom": "Maison du Tourisme les Portes de la Champagne : Ateliers & Espace Scénographié",
+      "adresse": "2 Place des États-Unis, 02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "siteWeb": "https://www.lesportesdelachampagne.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.04456,
+      "longitude": 3.4019,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02227-02071-bureau-d-information-touristique-retz-en-valois-530",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Bureau d'Information Touristique Retz en Valois",
+      "adresse": "8 Rue de la Fabrique, 02290 Berny-Rivière",
+      "implantationCommuneInsee": "02071",
+      "implantationCommuneNom": "Berny-Rivière",
+      "siteWeb": "http://www.tourisme-villers-cotterets.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4044472,
+      "longitude": 3.1341396,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02227-02722-office-de-tourisme-du-soissonnais-valois-531",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Soissonnais-Valois",
+      "adresse": "16 Place Fernand Marquigny, 02200 Soissons",
+      "implantationCommuneInsee": "02722",
+      "implantationCommuneNom": "Soissons",
+      "siteWeb": "https://www.soissons-villerscotterets-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.3813326,
+      "longitude": 3.3268641,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02227-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-chateau-thierry-02292",
       "categorie": "Service public & France Services",
-      "nom": "France services - Oulchy-le-Château",
-      "adresse": "17 Rue Potel 02210 Oulchy-le-Château",
-      "implantationCommuneInsee": "02580",
-      "implantationCommuneNom": "Oulchy-le-Château",
-      "telephone": "03 23 55 65 20",
-      "siteWeb": "https://www.france-services.gouv.fr",
+      "type": "administration_publique",
+      "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Château-Thierry",
+      "adresse": "2 avenue Ernest Couvrecelle L’Aiguillage 02400 Étampes-sur-Marne",
+      "implantationCommuneInsee": "02292",
+      "implantationCommuneNom": "Étampes-sur-Marne",
+      "telephone": "03 23 06 02 02",
+      "siteWeb": "https://hautsdefrance.cci.fr/cci-aisne/",
       "horaires": [
-        "Lundi au Mardi : 09h00 - 13h00 / 14h00 - 17h00",
-        "Mercredi au Jeudi : 14h00 - 17h00",
-        "Vendredi : 09h00 - 12h00 / 13h00 - 17h00"
+        "Vendredi : 09h00 - 12h00 / 13h30 - 16h30",
+        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h30"
       ],
-      "gestionnaire": "Commune de Oulchy-le-Château",
-      "latitude": 49.205452,
-      "longitude": 3.368086,
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.0319,
+      "longitude": 3.4175,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02227-agence-france-travail-chateau-thierry-02168",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Agence France Travail CHATEAU THIERRY",
       "adresse": "56 Avenue de la République 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
@@ -344,159 +720,192 @@
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.039941,
-      "longitude": 3.411987,
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02227-service-de-gestion-comptable-sgc-chateau-thierry-02168",
+      "idService": "sp-fs-prox-02227-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-etampes-sur-marne-02292",
       "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Château-Thierry",
-      "adresse": "32 Avenue de la République 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 23 84 22 20",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Étampes-sur-Marne",
+      "adresse": "2 avenue Ernest-Couvrecelle L'Aiguillage 02400 Etampes-sur-Marnes",
+      "implantationCommuneInsee": "02292",
+      "implantationCommuneNom": "Étampes-sur-Marne",
+      "telephone": "03 23 84 23 23",
+      "siteWeb": "https://www.missionlocale-chateauthierry.org",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
+        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.040043,
-      "longitude": 3.409243,
+      "collecteur": "service-public",
+      "latitude": 49.0319,
+      "longitude": 3.4175,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02227-service-des-impots-des-particuliers-sip-antenne-chateau-thierry-02168",
+      "idService": "sp-fs-prox-02227-france-services-chateau-thierry-site-de-fere-en-tardenois-multisites-02305",
       "categorie": "Service public & France Services",
-      "nom": "Service des impôts des particuliers (SIP) - Antenne - Château-Thierry",
-      "adresse": "32 Avenue de la République 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.040043,
-      "longitude": 3.409243,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02227-point-d-accueil-numerique-chateau-thierry-sous-prefecture-02168",
-      "categorie": "Service public & France Services",
-      "nom": "Point d'accueil numérique - Château-Thierry (Sous-préfecture)",
-      "adresse": "28 Rue Saint-crépin 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 60 09 80 58",
-      "siteWeb": "https://www.aisne.gouv.fr",
+      "type": "france_services",
+      "nom": "France services - Château-Thierry - Site de Fère-en-Tardenois (multisites)",
+      "adresse": "14 rue de la Goutte d'Or 02130 Fère-en-Tardenois",
+      "implantationCommuneInsee": "02305",
+      "implantationCommuneNom": "Fère-en-Tardenois",
+      "telephone": "03 23 69 75 41",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi : 09h00 - 12h00 / 13h30 - 16h00",
-        "Mardi : 09h00 - 12h00",
-        "Mercredi : 09h00 - 12h00 / 13h30 - 16h00",
-        "Jeudi : 09h00 - 12h00",
-        "Vendredi : 09h00 - 12h00 / 13h30 - 16h00"
+        "Mardi au Mercredi : 09h00 - 12h45 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Fère-en-Tardenois",
+      "collecteur": "france-services",
+      "latitude": 49.1833,
+      "longitude": 3.5126,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02227-france-services-communaute-d-aglomeration-chateau-thierry-conde-en-brie-multisites-02209",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Communauté d'aglomération Château-Thierry - Condé-en-Brie (multisites)",
+      "adresse": "1 rond-point du Cahot Agglomération de la région de Château-Thierry 02330 Condé-en-Brie",
+      "implantationCommuneInsee": "02209",
+      "implantationCommuneNom": "Condé-en-Brie",
+      "telephone": "03 23 69 75 41",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Jeudi au Vendredi : 09h00 - 12h45 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Condé-en-Brie",
+      "collecteur": "france-services",
+      "latitude": 48.9999,
+      "longitude": 3.5602,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02227-france-services-etampes-sur-marne-02292",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Étampes-sur-Marne",
+      "adresse": "2 avenue Ernest-Couvrecelle Agglomération de la région de Château-Thierry - Etampes sur Marne 02400 Étampes-sur-Marne",
+      "implantationCommuneInsee": "02292",
+      "implantationCommuneNom": "Étampes-sur-Marne",
+      "telephone": "03 23 69 75 41",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 08h30 - 12h30 / 13h30 - 17h00",
+        "Vendredi : 08h30 - 12h30 / 13h30 - 16h50"
+      ],
+      "gestionnaire": "Commune de Étampes-sur-Marne",
+      "collecteur": "france-services",
+      "latitude": 49.0319,
+      "longitude": 3.4175,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02227-france-services-oulchy-le-chateau-02580",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Oulchy-le-Château",
+      "adresse": "17 rue Potel 02210 Oulchy-le-Château",
+      "implantationCommuneInsee": "02580",
+      "implantationCommuneNom": "Oulchy-le-Château",
+      "telephone": "03 23 55 65 20",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mardi : 09h00 - 13h00 / 14h00 - 17h00",
+        "Mercredi au Jeudi : 14h00 - 17h00",
+        "Vendredi : 09h00 - 12h00 / 13h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de Oulchy-le-Château",
+      "collecteur": "france-services",
+      "latitude": 49.2085,
+      "longitude": 3.3828,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02227-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-chateau-thierry-02168",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Château-Thierry",
+      "adresse": "6 rue de Gerbrois 02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "telephone": "36 46",
+      "siteWeb": "https://www.ameli.fr",
+      "horaires": [
+        "Lundi au Mercredi : 08h30 - 12h30 / 13h30 - 16h30",
+        "Jeudi : 08h30 - 12h30",
+        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.045392,
-      "longitude": 3.397163,
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02227-sous-prefecture-chateau-thierry-02168",
-      "categorie": "Service public & France Services",
-      "nom": "Sous-préfecture - Château-Thierry",
-      "adresse": "28 Rue Saint-crépin 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 60 09 80 58",
-      "siteWeb": "https://www.aisne.gouv.fr/",
-      "horaires": [
-        "Lundi : 09h00 - 12h00",
-        "Mercredi : 09h00 - 12h00",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.045392,
-      "longitude": 3.397163,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-02227-entre-marne-et-vignes-02389",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Entre Marne et vignes",
-      "adresse": "02850 Jaulgonne",
-      "implantationCommuneInsee": "02389",
-      "implantationCommuneNom": "Jaulgonne",
-      "horairesTexte": "Mo 14:00-17:00",
-      "latitude": 49.089042,
-      "longitude": 3.535094,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12533982660"
-      }
-    },
-    {
-      "idService": "culture-prox-02227-centre-culturel-camille-claudel-02699",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Centre culturel Camille Claudel",
-      "adresse": "02130 Saponay",
-      "implantationCommuneInsee": "02699",
-      "implantationCommuneNom": "Saponay",
-      "siteWeb": "https://www.carct.fr/maccompagne/pour-sortir-et-se-cultiver/les-lieux-culturels/le-centre-culturel-camille-claudel",
-      "latitude": 49.200834,
-      "longitude": 3.509152,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/336032385"
-      }
-    },
-    {
-      "idService": "culture-prox-02227-maison-natale-de-paul-claudel-02806",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Maison natale de Paul Claudel",
-      "adresse": "02130 Villeneuve-sur-Fère",
-      "implantationCommuneInsee": "02806",
-      "implantationCommuneNom": "Villeneuve-sur-Fère",
-      "telephone": "03 23 71 94 72",
-      "siteWeb": "http://www.maisonclaudel.fr/",
-      "latitude": 49.178657,
-      "longitude": 3.473653,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/484311831"
-      }
-    },
-    {
-      "idService": "culture-prox-02227-casteloscope-02114",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Casteloscope",
-      "adresse": "02400 Brasles",
-      "implantationCommuneInsee": "02114",
-      "implantationCommuneNom": "Brasles",
-      "latitude": 49.047044,
-      "longitude": 3.403286,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/159768912"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

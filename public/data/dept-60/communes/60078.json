@@ -12,205 +12,272 @@
     {
       "idService": "mairie-60078-mairie-blincourt",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Blincourt",
-      "adresse": "2 Rue des Flandres 60190 Blincourt",
+      "adresse": "2 route des Flandres 60190 Blincourt",
       "implantationCommuneInsee": "60078",
       "implantationCommuneNom": "Blincourt",
       "telephone": "03 44 41 95 45",
       "siteWeb": "http://www.blincourt.fr",
       "gestionnaire": "Commune de Blincourt",
-      "latitude": 49.382764,
-      "longitude": 2.619842,
+      "collecteur": "mairies",
+      "latitude": 49.3851,
+      "longitude": 2.6201,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60078-pharmacie-des-pres-60284",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie des Prés",
-      "adresse": "14 Rue des Prés, 60680 Grandfresnoy",
+      "idService": "sante-prox-60078-sirene-sante-89158150600013",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Daniela Jimborean",
+      "adresse": "CENTRE HOSPITALIER 8 AVENUE HENRI ADNOT 60200 COMPIEGNE",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "gestionnaire": "FEDERICO GENNUSO",
+      "collecteur": "sante",
+      "latitude": 49.3865024100972,
+      "longitude": 2.7900796788396,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89158150600013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89158150600013"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84490277500015"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60078-sirene-sante-20003465000057",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hospitalisation a Domicile",
+      "adresse": "ZAC DE MERCIERE ZON 3 8 AVENUE HENRI ADNOT 60200 COMPIEGNE",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL COMPIEGNE NOYON (CHICN)",
+      "collecteur": "sante",
+      "latitude": 49.3865024100972,
+      "longitude": 2.7900796788396,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000057"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000057"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60078-finess-600013544",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Santé Almaguil",
+      "adresse": "364 R FERNAND PENNELLIER, 60190, Arsy",
+      "implantationCommuneInsee": "60024",
+      "implantationCommuneNom": "Arsy",
+      "gestionnaire": "Commune de Arsy",
+      "collecteur": "sante",
+      "latitude": 49.4028,
+      "longitude": 2.6964,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60078-maison-sante-60006-60006-793-louis-pasteur",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON MEDICALE Cabinet du Dr Maite Hanot-Roy",
+      "adresse": "793 RUE LOUIS PASTEUR, 60700, Les Ageux",
+      "implantationCommuneInsee": "60006",
+      "implantationCommuneNom": "Les Ageux",
+      "telephone": "03 44 72 21 70",
+      "gestionnaire": "Commune de Les Ageux",
+      "collecteur": "sante",
+      "latitude": 49.3191,
+      "longitude": 2.587,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60078-ameli-cabinet-60284-60284-43-moulin",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MONIQUE BERGER (Médecin Généraliste)",
+      "adresse": "43 RUE DU MOULIN, 60680, Grandfresnoy",
+      "implantationCommuneInsee": "60284",
+      "implantationCommuneNom": "Grandfresnoy",
+      "telephone": "03 44 41 47 04",
+      "gestionnaire": "Commune de Grandfresnoy",
+      "collecteur": "sante",
+      "latitude": 49.3798,
+      "longitude": 2.66,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60078-ameli-cabinet-60587-60587-9-paris",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr NICOLAS DECOURBE (Médecin Généraliste)",
+      "adresse": "9 RUE DE PARIS, 60700, Saint-Martin-Longueau",
+      "implantationCommuneInsee": "60587",
+      "implantationCommuneNom": "Saint-Martin-Longueau",
+      "telephone": "03 44 55 06 30",
+      "gestionnaire": "Commune de Saint-Martin-Longueau",
+      "collecteur": "sante",
+      "latitude": 49.3461,
+      "longitude": 2.6008,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60078-ameli-cabinet-60223-60223-15-theophile-havy",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr SYLVAIN BLESSES (Médecin Généraliste)",
+      "adresse": "15 RUE THEOPHILE HAVY, 60190, Estrées-Saint-Denis",
+      "implantationCommuneInsee": "60223",
+      "implantationCommuneNom": "Estrées-Saint-Denis",
+      "telephone": "03 44 41 31 17",
+      "gestionnaire": "Commune de Estrées-Saint-Denis",
+      "collecteur": "sante",
+      "latitude": 49.426,
+      "longitude": 2.6305,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60078-sirene-sante-80343418200017",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie des Pres",
+      "adresse": "14 RUE DES PRES 60680 GRANDFRESNOY",
+      "implantationCommuneInsee": "60284",
+      "implantationCommuneNom": "Grandfresnoy",
+      "gestionnaire": "PHARMACIE DES PRES",
+      "collecteur": "sante",
+      "latitude": 49.371938199,
+      "longitude": 2.6511686519,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80343418200017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80343418200017"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60078-ameli-pharma-60284-pharmacie-des-pres-14-rue-des-pres-60680-grandfresnoy",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie des Pres",
+      "adresse": "14 RUE DES PRES, 60680, Grandfresnoy",
       "implantationCommuneInsee": "60284",
       "implantationCommuneNom": "Grandfresnoy",
       "telephone": "03 44 41 47 17",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:30; Sa 09:00-12:15,14:00-17:00; Su off",
-      "latitude": 49.371839,
-      "longitude": 2.651287,
+      "gestionnaire": "Commune de Grandfresnoy",
+      "collecteur": "sante",
+      "latitude": 49.3798,
+      "longitude": 2.66,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1574362559"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60078-professionnel-de-sante-grandfresnoy-60284",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Professionnel de santé — Grandfresnoy",
-      "adresse": "60680 Grandfresnoy",
-      "implantationCommuneInsee": "60284",
-      "implantationCommuneNom": "Grandfresnoy",
-      "latitude": 49.369439,
-      "longitude": 2.656038,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3283868407"
-      }
-    },
-    {
-      "idService": "sante-prox-60078-pharmacie-lefevbre-60223",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Lefevbre",
-      "adresse": "2 Rue Élisa Baré, 60190 Estrées-Saint-Denis",
+      "idService": "sante-prox-60078-sirene-sante-43289727000018",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Lefebvre-Baudouin",
+      "adresse": "RUE ELISA BARRE 60190 ESTREES-SAINT-DENIS",
       "implantationCommuneInsee": "60223",
       "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 41 33 11",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-17:00; Su off",
-      "latitude": 49.423145,
-      "longitude": 2.636487,
+      "gestionnaire": "PHARMACIE LEFEBVRE-BAUDOUIN",
+      "collecteur": "sante",
+      "latitude": 49.424358441,
+      "longitude": 2.6369210673,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4926794888"
-      }
-    },
-    {
-      "idService": "sante-prox-60078-pharmacie-du-centre-60223",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Centre",
-      "adresse": "25 Rue de l'Hôtel de Ville, 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 41 30 07",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:15; Sa 09:00-12:30,14:00-17:00; Su off",
-      "latitude": 49.425338,
-      "longitude": 2.640905,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10934580413"
-      }
-    },
-    {
-      "idService": "sante-prox-60078-pharmacie-sante-bien-etre-60562",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Santé Bien-être",
-      "adresse": "156 Rue Victor Hugo, 60700 Sacy-le-Grand",
-      "implantationCommuneInsee": "60562",
-      "implantationCommuneNom": "Sacy-le-Grand",
-      "telephone": "03 44 29 93 69",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-17:00; Su off",
-      "latitude": 49.352658,
-      "longitude": 2.547964,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2244885144"
-      }
-    },
-    {
-      "idService": "sante-prox-60078-pharmacie-du-val-d-halatte-60509",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Val d’Halatte",
-      "adresse": "60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 72 21 27",
-      "horairesTexte": "Mo-Sa 09:00-19:30; Su off",
-      "latitude": 49.317846,
-      "longitude": 2.609999,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10926972749"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60078-dechetterie-de-estrees-saint-denis-60223",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Estrées-Saint-Denis",
-      "adresse": "Rue de Compiègne, 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-estrees-saint-denis/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.43057,
-      "longitude": 2.65323,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/842259417"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60078-decheterie-de-longueil-sainte-marie-60369",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Longueil-Sainte-Marie",
-      "adresse": "60126 Longueil-Sainte-Marie",
-      "implantationCommuneInsee": "60369",
-      "implantationCommuneNom": "Longueil-Sainte-Marie",
-      "gestionnaire": "CC de la Plaine d'Estrées",
-      "latitude": 49.353441,
-      "longitude": 2.700762,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7866264086"
-      }
-    },
-    {
-      "idService": "secu-prox-60078-police-municipale-estrees-saint-denis-60223",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Estrées-Saint-Denis",
-      "adresse": "15 Rue de l'Hôtel de Ville 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "latitude": 49.426607,
-      "longitude": 2.639731,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60078-brigade-de-gendarmerie-estrees-saint-denis-60223",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Estrées-Saint-Denis",
-      "adresse": "162 Avenue de Flandres 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 91 62 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.433296,
-      "longitude": 2.642007,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60078-police-municipale-chevrieres-60149",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Chevrières",
-      "adresse": "Impasse Meurinne 60710 Chevrières",
-      "implantationCommuneInsee": "60149",
-      "implantationCommuneNom": "Chevrières",
-      "latitude": 49.347609,
-      "longitude": 2.682683,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43289727000018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43289727000018"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60078-brigade-de-gendarmerie-catenoy-60130",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Catenoy",
       "adresse": "11 Route de Compiègne 60840 Catenoy",
@@ -218,117 +285,414 @@
       "implantationCommuneNom": "Catenoy",
       "telephone": "03 44 77 34 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.373306,
       "longitude": 2.512595,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60078-france-services-estrees-saint-denis-60223",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Estrées-Saint-Denis",
-      "adresse": "2 Rue Guynemer 60190 Estrées-Saint-Denis",
+      "idService": "secu-prox-60078-brigade-de-gendarmerie-estrees-saint-denis-60223",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Estrées-Saint-Denis",
+      "adresse": "162 avenue des Flandres 60190 Estrées-Saint-Denis",
       "implantationCommuneInsee": "60223",
       "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 09 62 68",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00",
-        "Mercredi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Estrées-Saint-Denis",
-      "latitude": 49.427154,
-      "longitude": 2.640637,
+      "telephone": "03 44 91 62 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.426,
+      "longitude": 2.6305,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60078-france-services-pont-sainte-maxence-60509",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Pont-Sainte-Maxence",
-      "adresse": "51 Rue Charles Lescot 60700 Pont-Sainte-Maxence",
+      "idService": "secu-prox-60078-police-municipale-chevrieres-60149",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Chevrières",
+      "adresse": "Place Langlois-Meurinne Mairie 60710 Chevrières",
+      "implantationCommuneInsee": "60149",
+      "implantationCommuneNom": "Chevrières",
+      "collecteur": "gendarmerie",
+      "latitude": 49.3484,
+      "longitude": 2.6785,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60078-police-municipale-estrees-saint-denis-60223",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Estrées-Saint-Denis",
+      "adresse": "15 rue de l'Hôtel-de-Ville 60190 Estrées-Saint-Denis",
+      "implantationCommuneInsee": "60223",
+      "implantationCommuneNom": "Estrées-Saint-Denis",
+      "collecteur": "gendarmerie",
+      "latitude": 49.426,
+      "longitude": 2.6305,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60078-bibliotheque-60562",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "collecteur": "culture",
+      "latitude": 49.354155,
+      "longitude": 2.544197,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2244880575"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2244880575"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60078-mediatheque-60587",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "Place des Tilleuls, 60700 Saint-Martin-Longueau",
+      "implantationCommuneInsee": "60587",
+      "implantationCommuneNom": "Saint-Martin-Longueau",
+      "telephone": "03 44 29 94 27",
+      "horairesTexte": "Tu 16:00-18:30; We 10:00-12:00,14:00-18:00; Th 15:00-18:00; Fr 16:00-18:00; Sa 10:00-13:00; SH Tu 10:00-12:00,14:00-18:30; SH Th 14:00-18:00; SH Fr 10:00-12:00,16:00-18:00",
+      "collecteur": "culture",
+      "latitude": 49.34166,
+      "longitude": 2.604791,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8927578896"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8927578896"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60078-mediatheque-60369",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "60126 Longueil-Sainte-Marie",
+      "implantationCommuneInsee": "60369",
+      "implantationCommuneNom": "Longueil-Sainte-Marie",
+      "horairesTexte": "We,Fr,Sa",
+      "collecteur": "culture",
+      "latitude": 49.356889,
+      "longitude": 2.718174,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7384472592"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7384472592"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60078-musee-du-cheval-de-trait-60562",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée du Cheval de Trait",
+      "adresse": "60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "collecteur": "culture",
+      "latitude": 49.355297,
+      "longitude": 2.532501,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1153076854"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1153076854"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60078-60562-camping-de-la-frette-775",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Frette",
+      "adresse": "741 RUE DE LABRUYERE, 60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "collecteur": "tourisme",
+      "latitude": 49.352729205,
+      "longitude": 2.5269912662,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53452482200036"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53452482200036"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60078-60013-camping-la-faloise-270",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping la Faloise",
+      "adresse": "1, chemin de l'Ordibée, 60940 Angicourt",
+      "implantationCommuneInsee": "60013",
+      "implantationCommuneNom": "Angicourt",
+      "siteWeb": "https://www.caravaninglafaloise.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.3189001,
+      "longitude": 2.48536801,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60078-60441-chez-marie-jo-535",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Chez Marie-Jo",
+      "adresse": "1 rue de Lamorlaye, 60190 Moyvillers",
+      "implantationCommuneInsee": "60441",
+      "implantationCommuneNom": "Moyvillers",
+      "collecteur": "tourisme",
+      "latitude": 49.41367,
+      "longitude": 2.65028,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60078-60563-la-grange-375",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Grange",
+      "adresse": "9 bis rue de la Fontaine, 60190 Sacy-le-Petit",
+      "implantationCommuneInsee": "60563",
+      "implantationCommuneNom": "Sacy-le-Petit",
+      "collecteur": "tourisme",
+      "latitude": 49.360011,
+      "longitude": 2.627902,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60078-60563-le-coulon-298",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le P'Tit Coulon",
+      "adresse": "7 rue de la République, 60190 Sacy-le-Petit",
+      "implantationCommuneInsee": "60563",
+      "implantationCommuneNom": "Sacy-le-Petit",
+      "collecteur": "tourisme",
+      "latitude": 49.3615545,
+      "longitude": 2.62884413,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60078-60159-office-de-tourisme-de-l-agglomeration-de-compiegne-484",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme de l'Agglomération de Compiègne",
+      "adresse": "Place de l'Hôtel de Ville BP 9, 60321 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "siteWeb": "https://www.compiegne-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4179084,
+      "longitude": 2.8255018,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60078-60509-office-de-tourisme-des-pays-d-oise-et-d-halatte-487",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme des Pays d'Oise et d'Halatte",
+      "adresse": "18 rue Boilet BP 40139, 60721 Pont-Sainte-Maxence",
       "implantationCommuneInsee": "60509",
       "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 61 55 12",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Mercredi : 09h30 - 12h30 / 14h00 - 17h15",
-        "Jeudi : 09h30 - 12h30 / 14h00 - 17h30",
-        "Vendredi : 09h00 - 12h30"
-      ],
-      "gestionnaire": "Commune de Pont-Sainte-Maxence",
-      "latitude": 49.300767,
-      "longitude": 2.605632,
+      "siteWeb": "https://www.oisehalatte-tourisme.eu/",
+      "collecteur": "tourisme",
+      "latitude": 49.3002071,
+      "longitude": 2.6021232,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60078-france-services-compiegne-puy-du-roy-60159",
+      "idService": "sp-fs-prox-60078-agence-france-travail-clermont-fitz-james-60234",
       "categorie": "Service public & France Services",
-      "nom": "France services - Compiegne Puy-du-Roy",
-      "adresse": "5 Square du Puy du Roy 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 09 62 98",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
-      ],
-      "gestionnaire": "Commune de Compiègne",
-      "latitude": 49.4065,
-      "longitude": 2.809594,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60078-agence-france-travail-compiegne-de-lesseps-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail COMPIEGNE DE LESSEPS",
-      "adresse": "5bis Rue Ferdinand de Lesseps 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
+      "type": "emploi",
+      "nom": "Agence France Travail CLERMONT FITZ JAMES",
+      "adresse": "62 rue rosa parks ZA LA CROIX ROUGE 60600 Fitz-James",
+      "implantationCommuneInsee": "60234",
+      "implantationCommuneNom": "Fitz-James",
       "telephone": "3949",
       "siteWeb": "https://www.francetravail.fr/accueil/",
       "horaires": [
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.395264,
-      "longitude": 2.784558,
+      "collecteur": "service-public",
+      "latitude": 49.3991,
+      "longitude": 2.4293,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60078-chambre-de-commerce-et-d-industrie-cci-60-oise-antenne-de-compiegne-60159",
+      "idService": "sp-fs-prox-60078-agence-france-travail-compiegne-margny-60382",
       "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 60 - Oise - Antenne de Compiègne",
-      "adresse": "5ter Rue Clément Ader 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 79 80 81",
-      "siteWeb": "https://www.oise.cci.fr/",
+      "type": "emploi",
+      "nom": "Agence France Travail COMPIEGNE MARGNY",
+      "adresse": "25 Rue Pierre et Marie Curie 60280 Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.394776,
-      "longitude": 2.787902,
+      "collecteur": "service-public",
+      "latitude": 49.4315,
+      "longitude": 2.8046,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60078-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-liancourt-60360",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Liancourt",
       "adresse": "232 Rue Jules Michelet 60140 Liancourt",
       "implantationCommuneInsee": "60360",
@@ -340,110 +704,159 @@
         "Vendredi : 09h00 - 16h00"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.329516,
       "longitude": 2.468167,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60078-tresorerie-hospitaliere-de-clermont-60157",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Trésorerie hospitalière de Clermont",
+      "adresse": "11 rue des Sables 60600 Clermont",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "telephone": "03 44 19 21 60",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15",
+        "Jeudi au Vendredi : 08h45 - 12h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.3782,
+      "longitude": 2.4099,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60078-france-services-clermont-de-l-oise-60157",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Clermont de l'Oise",
+      "adresse": "Square Marcel Pagnol Maison de la Citoyenneté et des services 60600 Clermont",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "telephone": "07 85 16 23 11",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Clermont",
+      "collecteur": "france-services",
+      "latitude": 49.3782,
+      "longitude": 2.4099,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60078-france-services-estrees-saint-denis-60223",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Estrées-Saint-Denis",
+      "adresse": "2 rue Guyemer Bureau de Poste 60190 Estrées-Saint-Denis",
+      "implantationCommuneInsee": "60223",
+      "implantationCommuneNom": "Estrées-Saint-Denis",
+      "telephone": "03 44 09 62 68",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Mardi : 09h00 - 12h00",
+        "Mercredi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Estrées-Saint-Denis",
+      "collecteur": "france-services",
+      "latitude": 49.426,
+      "longitude": 2.6305,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60078-france-services-pont-sainte-maxence-60509",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Pont-Sainte-Maxence",
+      "adresse": "51 rue Charles-Lescot Bus France services 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "telephone": "03 44 61 55 12",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mercredi : 09h30 - 12h30 / 14h00 - 17h15",
+        "Jeudi : 09h30 - 12h30 / 14h00 - 17h30",
+        "Vendredi : 09h00 - 12h30"
+      ],
+      "gestionnaire": "Commune de Pont-Sainte-Maxence",
+      "collecteur": "france-services",
+      "latitude": 49.308,
+      "longitude": 2.6151,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60078-point-justice-du-centre-penitentiaire-de-liancourt-60360",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice du centre pénitentiaire de Liancourt",
-      "adresse": "Liancourt",
+      "adresse": "60140 Liancourt",
       "implantationCommuneInsee": "60360",
       "implantationCommuneNom": "Liancourt",
       "gestionnaire": "Administration publique",
-      "latitude": 49.329145,
-      "longitude": 2.463267,
+      "collecteur": "service-public",
+      "latitude": 49.3296,
+      "longitude": 2.4656,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60078-caisse-primaire-d-assurance-maladie-cpam-de-l-oise-accueil-de-compiegne-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Oise - accueil de Compiègne",
-      "adresse": "Rue du Maréchal Koenig 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.407099,
-      "longitude": 2.809872,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60078-mediatheque-60587",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque",
-      "adresse": "Place des Tilleuls, 60700 Saint-Martin-Longueau",
-      "implantationCommuneInsee": "60587",
-      "implantationCommuneNom": "Saint-Martin-Longueau",
-      "telephone": "03 44 29 94 27",
-      "horairesTexte": "Tu 16:00-18:30; We 10:00-12:00,14:00-18:00; Th 15:00-18:00; Fr 16:00-18:00; Sa 10:00-13:00; SH Tu 10:00-12:00,14:00-18:30; SH Th 14:00-18:00; SH Fr 10:00-12:00,16:00-18:00",
-      "latitude": 49.34166,
-      "longitude": 2.604791,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8927578896"
-      }
-    },
-    {
-      "idService": "culture-prox-60078-bibliotheque-60562",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque",
-      "adresse": "60700 Sacy-le-Grand",
-      "implantationCommuneInsee": "60562",
-      "implantationCommuneNom": "Sacy-le-Grand",
-      "latitude": 49.354155,
-      "longitude": 2.544197,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2244880575"
-      }
-    },
-    {
-      "idService": "culture-prox-60078-musee-du-cheval-de-trait-60332",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée du Cheval de Trait",
-      "adresse": "60140 Labruyère",
-      "implantationCommuneInsee": "60332",
-      "implantationCommuneNom": "Labruyère",
-      "latitude": 49.355297,
-      "longitude": 2.532501,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1153076854"
-      }
-    },
-    {
-      "idService": "culture-prox-60078-mediatheque-60369",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque",
-      "adresse": "60126 Longueil-Sainte-Marie",
-      "implantationCommuneInsee": "60369",
-      "implantationCommuneNom": "Longueil-Sainte-Marie",
-      "horairesTexte": "We,Fr,Sa",
-      "latitude": 49.356889,
-      "longitude": 2.718174,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7384472592"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

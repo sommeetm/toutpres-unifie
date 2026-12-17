@@ -12,6 +12,7 @@
     {
       "idService": "mairie-02380-mairie-hinacourt",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Hinacourt",
       "adresse": "Place de la Mairie 02440 Hinacourt",
@@ -22,255 +23,689 @@
         "Lundi : 17h30 - 18h30"
       ],
       "gestionnaire": "Commune de Hinacourt",
+      "collecteur": "mairies",
       "latitude": 49.745626,
       "longitude": 3.29665,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02380-pharmacie-monfourny-02504",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Monfourny",
-      "adresse": "5 Rue de l'Hôpital, 02440 Montescourt-Lizerolles",
-      "implantationCommuneInsee": "02504",
-      "implantationCommuneNom": "Montescourt-Lizerolles",
-      "telephone": "03 23 63 21 25",
-      "siteWeb": "https://www.pharmacie-monfourny.fr/",
-      "horairesTexte": "Mo-Sa 09:00-12:00,14:00-19:00; Su off",
-      "latitude": 49.735371,
-      "longitude": 3.248026,
+      "idService": "sante-prox-02380-finess-020000048",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier Gerontologique",
+      "adresse": "2 AV DUPUIS, 02800, Achery",
+      "implantationCommuneInsee": "02002",
+      "implantationCommuneNom": "Achery",
+      "gestionnaire": "Commune de Achery",
+      "collecteur": "sante",
+      "latitude": 49.6935,
+      "longitude": 3.3974,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3873073380"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02380-pharmacie-d-essigny-02287",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie d'Essigny",
-      "adresse": "42 Rue de Flandre, 02690 Essigny-le-Grand",
+      "idService": "sante-prox-02380-sirene-sante-26020034000156",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hopital de Jour pour Adultes",
+      "adresse": "6 RUE HENRI BRISSON 02700 TERGNIER",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "gestionnaire": "ETS PUBLIC SANTE MENTALE DE L'AISNE (EPSMD)",
+      "collecteur": "sante",
+      "latitude": 49.65544386,
+      "longitude": 3.2867738937,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000156"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000156"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02380-maison-sante-02532-02532-21-deutsch-meurthe",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP",
+      "adresse": "21 ALLEE DEUTSCH DE LA MEURTHE, 02610, Moÿ-de-l'Aisne",
+      "implantationCommuneInsee": "02532",
+      "implantationCommuneNom": "Moÿ-de-l'Aisne",
+      "telephone": "03 23 05 34 55",
+      "gestionnaire": "Commune de Moÿ-de-l'Aisne",
+      "collecteur": "sante",
+      "latitude": 49.7504,
+      "longitude": 3.3512,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02380-finess-020017562",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP de la Vallée de l'Oise",
+      "adresse": "4 R CLEMENCEAU, 02610, Moÿ-de-l'Aisne",
+      "implantationCommuneInsee": "02532",
+      "implantationCommuneNom": "Moÿ-de-l'Aisne",
+      "gestionnaire": "Commune de Moÿ-de-l'Aisne",
+      "collecteur": "sante",
+      "latitude": 49.7504,
+      "longitude": 3.3512,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02380-ameli-cabinet-02775-02775-10b-poncelet",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr GERARD BOUTILLON (Médecin Généraliste)",
+      "adresse": "10B RUE DU PONCELET, 02800, Vendeuil",
+      "implantationCommuneInsee": "02775",
+      "implantationCommuneNom": "Vendeuil",
+      "telephone": "03 23 07 85 33",
+      "gestionnaire": "Commune de Vendeuil",
+      "collecteur": "sante",
+      "latitude": 49.7236,
+      "longitude": 3.3478,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02380-ameli-cabinet-02532-02532-8-general-leclerc",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr VERONIQUE CHARLOT (Médecin Généraliste)",
+      "adresse": "8 RUE DU GENERAL LECLERC, 02610, Moÿ-de-l'Aisne",
+      "implantationCommuneInsee": "02532",
+      "implantationCommuneNom": "Moÿ-de-l'Aisne",
+      "telephone": "03 23 07 79 69",
+      "gestionnaire": "Commune de Moÿ-de-l'Aisne",
+      "collecteur": "sante",
+      "latitude": 49.7504,
+      "longitude": 3.3512,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02380-ameli-cabinet-02532-02532-21-deutsch-meurthe",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (6 Médecins Généralistes : Dr STEPHANIE COURREAU, Dr COLINE LECLERCQ, Dr MYLENE BALIMA…)",
+      "adresse": "21 ALLEE DEUTSCH DE LA MEURTHE, 02610, Moÿ-de-l'Aisne",
+      "implantationCommuneInsee": "02532",
+      "implantationCommuneNom": "Moÿ-de-l'Aisne",
+      "telephone": "03 23 05 34 55",
+      "gestionnaire": "Commune de Moÿ-de-l'Aisne",
+      "collecteur": "sante",
+      "latitude": 49.7504,
+      "longitude": 3.3512,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02380-ameli-pharma-02287-selarl-pharmacie-d-essigny-42-rue-de-flandres-02690-essigny-le-grand",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie d'Essigny",
+      "adresse": "42 RUE DE FLANDRES, 02690, Essigny-le-Grand",
       "implantationCommuneInsee": "02287",
       "implantationCommuneNom": "Essigny-le-Grand",
       "telephone": "03 23 63 39 07",
-      "siteWeb": "https://www.pharmaciedessigny.fr/",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:30-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.779652,
-      "longitude": 3.279184,
+      "gestionnaire": "Commune de Essigny-le-Grand",
+      "collecteur": "sante",
+      "latitude": 49.7742,
+      "longitude": 3.2732,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1940278950"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02380-pharmacie-de-flavy-02315",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Flavy",
-      "adresse": "43 bis Rue André Brûlé, 02520 Flavy-le-Martel",
-      "implantationCommuneInsee": "02315",
-      "implantationCommuneNom": "Flavy-le-Martel",
-      "telephone": "03 23 52 50 44",
-      "siteWeb": "https://pharmacie-de-flavy.giropharm.fr/",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:30; Su off",
-      "latitude": 49.712769,
-      "longitude": 3.194819,
+      "idService": "sante-prox-02380-finess-020008421",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Selas Pharmacie Monfourny",
+      "adresse": "5 Rue de l'Hopital, 02440, Benay",
+      "implantationCommuneInsee": "02066",
+      "implantationCommuneNom": "Benay",
+      "gestionnaire": "Commune de Benay",
+      "collecteur": "sante",
+      "latitude": 49.7556,
+      "longitude": 3.3076,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3737799307"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02380-pharmacie-gauchy-02340",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie — Gauchy",
-      "adresse": "02430 Gauchy",
-      "implantationCommuneInsee": "02340",
-      "implantationCommuneNom": "Gauchy",
-      "telephone": "03 23 62 08 10",
-      "latitude": 49.82348,
-      "longitude": 3.266768,
+      "idService": "sante-prox-02380-ameli-pharma-02504-selas-pharmacie-monfourny-5-rue-de-l-hopital-02440-montescourt-lizerolles",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Selas Pharmacie Monfourny",
+      "adresse": "5 RUE DE L HOPITAL, 02440, Montescourt-Lizerolles",
+      "implantationCommuneInsee": "02504",
+      "implantationCommuneNom": "Montescourt-Lizerolles",
+      "telephone": "03 23 63 21 25",
+      "gestionnaire": "Commune de Montescourt-Lizerolles",
+      "collecteur": "sante",
+      "latitude": 49.7362,
+      "longitude": 3.2581,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13936522744"
-      }
-    },
-    {
-      "idService": "sante-prox-02380-cmpp-02340",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "CMPP",
-      "adresse": "1 Allée de l'Espoir, 02430 Gauchy",
-      "implantationCommuneInsee": "02340",
-      "implantationCommuneNom": "Gauchy",
-      "latitude": 49.828976,
-      "longitude": 3.280371,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/125229056"
-      }
-    },
-    {
-      "idService": "sante-prox-02380-pharmacie-de-gauchy-02340",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Gauchy",
-      "adresse": "Place Jacques Duclos, 02430 Gauchy",
-      "implantationCommuneInsee": "02340",
-      "implantationCommuneNom": "Gauchy",
-      "telephone": "03 23 68 44 99",
-      "siteWeb": "https://www.giropharm.fr/annuaire/pharmacie-de-gauchy",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:30; Sa 09:00-12:30; Su off",
-      "latitude": 49.829552,
-      "longitude": 3.280524,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13148897455"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02380-decheterie-de-clastres-02199",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Clastres",
-      "adresse": "02440 Clastres",
-      "implantationCommuneInsee": "02199",
-      "implantationCommuneNom": "Clastres",
-      "telephone": "03 23 06 30 22",
-      "gestionnaire": "Communauté d'agglomération du Saint-Quentinois",
-      "latitude": 49.756527,
-      "longitude": 3.223737,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11815803360"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02380-decheterie-de-vendeuil-02775",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Vendeuil",
-      "adresse": "02800 Vendeuil",
-      "implantationCommuneInsee": "02775",
-      "implantationCommuneNom": "Vendeuil",
-      "gestionnaire": "CC du Val de l'Oise",
-      "latitude": 49.724139,
-      "longitude": 3.376025,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13884246500"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02380-dechetterie-de-tergnier-02474",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Tergnier",
-      "adresse": "Rue Léonard de Vinci, 02700 Mennessis",
-      "implantationCommuneInsee": "02474",
-      "implantationCommuneNom": "Mennessis",
-      "telephone": "03 23 39 94 94",
-      "horairesTexte": "Apr-Oct Mo-Fr 09:00-12:30,13:30-18:00; Apr-Oct Sa 09:00-18:00; Nov-Mar Mo-Sa 09:00-12:00,14:00-17:00; Su off; PH off",
-      "gestionnaire": "Sepur",
-      "latitude": 49.675427,
-      "longitude": 3.280434,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/705832844"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02380-decheterie-de-mennessis-02474",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Mennessis",
-      "adresse": "02700 Mennessis",
-      "implantationCommuneInsee": "02474",
-      "implantationCommuneNom": "Mennessis",
-      "gestionnaire": "CA Chauny Tergnier La Fère",
-      "latitude": 49.675402,
-      "longitude": 3.279102,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/705832845"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02380-brigade-de-gendarmerie-moy-de-l-aisne-02532",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Moÿ-de-l'Aisne",
-      "adresse": "3 Rue Georges Clemenceau 02610 Moÿ-de-l'Aisne",
+      "adresse": "3 rue Georges Clemenceau 02610 Moÿ-de-l'Aisne",
       "implantationCommuneInsee": "02532",
       "implantationCommuneNom": "Moÿ-de-l'Aisne",
       "telephone": "03 23 07 54 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.751529,
-      "longitude": 3.365488,
+      "collecteur": "gendarmerie",
+      "latitude": 49.7504,
+      "longitude": 3.3512,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02380-brigade-de-gendarmerie-saint-simon-02694",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Saint-Simon",
-      "adresse": "Rue d'Artemps 02640 Saint-Simon",
+      "adresse": "Route d'Artemps 02640 Saint-Simon",
       "implantationCommuneInsee": "02694",
       "implantationCommuneNom": "Saint-Simon",
       "telephone": "03 23 64 59 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.74879,
-      "longitude": 3.179212,
+      "collecteur": "gendarmerie",
+      "latitude": 49.7457,
+      "longitude": 3.1818,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02380-gendarmerie-peloton-motorise-gauchy-02340",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Gendarmerie - Peloton motorisé - Gauchy",
-      "adresse": "Route de Chauny 02430 Gauchy",
+      "adresse": "Autoroute A26, sortie n° 11 Gare de péage de Gauchy 02430 Gauchy",
       "implantationCommuneInsee": "02340",
       "implantationCommuneNom": "Gauchy",
       "telephone": "03 23 63 21 70",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.824298,
-      "longitude": 3.29792,
+      "collecteur": "gendarmerie",
+      "latitude": 49.8233,
+      "longitude": 3.2846,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02380-point-justice-du-commissariat-de-police-de-tergnier-02738",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Point-justice du Commissariat de police de Tergnier",
-      "adresse": "Tergnier",
+      "adresse": "02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
       "telephone": "03 23 20 65 61",
-      "latitude": 49.660693,
-      "longitude": 3.298927,
+      "collecteur": "gendarmerie",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02380-bibliotheque-mediatheque-essigny-le-grand-02287",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Essigny-le-Grand",
+      "adresse": "02690 Essigny-le-Grand",
+      "implantationCommuneInsee": "02287",
+      "implantationCommuneNom": "Essigny-le-Grand",
+      "collecteur": "culture",
+      "latitude": 49.776203,
+      "longitude": 3.27743,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/125517337"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/125517337"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02380-bibliotheque-et-mediatheque-de-jussy-02397",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque et médiathèque de Jussy",
+      "adresse": "02480 Jussy",
+      "implantationCommuneInsee": "02397",
+      "implantationCommuneNom": "Jussy",
+      "collecteur": "culture",
+      "latitude": 49.723702,
+      "longitude": 3.233265,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/434990640"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/434990640"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02380-la-maison-de-marie-jeanne-02009",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "La maison de Marie-Jeanne",
+      "adresse": "39 Rue du Général de Gaulle, 02240 Alaincourt",
+      "implantationCommuneInsee": "02009",
+      "implantationCommuneNom": "Alaincourt",
+      "siteWeb": "https://la-maison-de-marie-jeanne.fr/",
+      "horairesTexte": "We-Su 14:00-18:00; Apr 10-15 off; Jun 08:00-14:00; Dec 25-Jan 1 off",
+      "collecteur": "culture",
+      "latitude": 49.766263,
+      "longitude": 3.375155,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5794423640"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5794423640"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02380-lieu-culturel-moy-de-l-aisne-02532",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Lieu culturel — Moÿ-de-l'Aisne",
+      "adresse": "02610 Moÿ-de-l'Aisne",
+      "implantationCommuneInsee": "02532",
+      "implantationCommuneNom": "Moÿ-de-l'Aisne",
+      "collecteur": "culture",
+      "latitude": 49.746532,
+      "longitude": 3.363535,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/131699729"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/131699729"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02380-02304-camping-le-marais-de-la-fontaine-510",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Marais de la Fontaine",
+      "adresse": "Rue Vauban, 02800 La Fère",
+      "implantationCommuneInsee": "02304",
+      "implantationCommuneNom": "La Fère",
+      "collecteur": "tourisme",
+      "latitude": 49.6652589,
+      "longitude": 3.3617703,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02380-02710-camping-du-vivier-aux-carpes-83",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Sarl Camping International du Vivier aux Carpes",
+      "adresse": "4 rue Charles Voyeux, 02790 Seraucourt-le-Grand",
+      "implantationCommuneInsee": "02710",
+      "implantationCommuneNom": "Seraucourt-le-Grand",
+      "siteWeb": "https://www.camping-picardie.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.7817142,
+      "longitude": 3.2132942,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53044083300016"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02380-02009-gite-d-alaincourt-1",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte d'Alaincourt",
+      "adresse": "39 rue du Général de Gaulle, 02240 Alaincourt",
+      "implantationCommuneInsee": "02009",
+      "implantationCommuneNom": "Alaincourt",
+      "siteWeb": "https://www.gites-de-france-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.76612,
+      "longitude": 3.37545,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02380-02710-gite-de-seraucourt-le-grand-97",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte de Séraucourt-le-Grand",
+      "adresse": "15 rue du Vieux Moulin, 02790 Seraucourt-le-Grand",
+      "implantationCommuneInsee": "02710",
+      "implantationCommuneNom": "Seraucourt-le-Grand",
+      "siteWeb": "https://www.gites-de-france-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.782898,
+      "longitude": 3.210605,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02380-02532-la-ferme-d-alice-3",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "La Ferme d'Alice",
+      "adresse": "23 rue Achille Langlet, 02610 Moÿ-de-l'Aisne",
+      "implantationCommuneInsee": "02532",
+      "implantationCommuneNom": "Moÿ-de-l'Aisne",
+      "siteWeb": "http://www.lafermedalice.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.7475,
+      "longitude": 3.36361111,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02380-02173-office-de-tourisme-coeur-de-picard-533",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Coeur de Picard",
+      "adresse": "10 rue Jean Monet BP40070, 02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "siteWeb": "https://www.coeurdepicard.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.6284408,
+      "longitude": 3.2157819,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02380-02691-office-de-tourisme-et-des-congres-du-saint-quentinois-343",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme et des Congrés du Saint-Quentinois",
+      "adresse": "3 rue Emile Zola, 02100 Saint-Quentin",
+      "implantationCommuneInsee": "02691",
+      "implantationCommuneNom": "Saint-Quentin",
+      "siteWeb": "https://www.saint-quentin-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.847837,
+      "longitude": 3.2848176,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02380-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-tergnier-02738",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Tergnier",
+      "adresse": "6 F rue de la Bonneterie Maison de l'emploi et de la formation du pays chaunois 02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "telephone": "03 23 57 52 67",
+      "siteWeb": "https://www.mefduchaunois.com/",
+      "horaires": [
+        "Lundi : 10h30 - 12h30 / 13h30 - 17h30",
+        "Mardi au Jeudi : 08h30 - 12h30 / 13h30 - 17h30",
+        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02380-france-services-la-fere-02304",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - La Fère",
+      "adresse": "17 rue Henri-Martin 02800 La Fère",
+      "implantationCommuneInsee": "02304",
+      "implantationCommuneNom": "La Fère",
+      "telephone": "03 23 57 76 88",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de La Fère",
+      "collecteur": "france-services",
+      "latitude": 49.6683,
+      "longitude": 3.3694,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02380-france-services-saint-simon-02694",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Saint-Simon",
-      "adresse": "Place du General de Gaulle 02640 Saint-Simon",
+      "adresse": "Place du Général de Gaulle 02640 Saint-Simon",
       "implantationCommuneInsee": "02694",
       "implantationCommuneNom": "Saint-Simon",
       "telephone": "03 23 65 70 54",
@@ -283,77 +718,102 @@
         "Vendredi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Saint-Simon",
-      "latitude": 49.743925,
-      "longitude": 3.172023,
+      "collecteur": "france-services",
+      "latitude": 49.7457,
+      "longitude": 3.1818,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02380-france-services-la-fere-02304",
-      "categorie": "Service public & France Services",
-      "nom": "France services - La Fère",
-      "adresse": "17 Rue Henri Martin 02800 La Fère",
-      "implantationCommuneInsee": "02304",
-      "implantationCommuneNom": "La Fère",
-      "telephone": "03 23 57 76 88",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
-      ],
-      "gestionnaire": "Commune de La Fère",
-      "latitude": 49.660013,
-      "longitude": 3.367278,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02380-point-justice-du-centre-social-au-fil-de-l-eau-de-tergnier-02738",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice du Centre social \"au fil de l'eau\" de Tergnier",
-      "adresse": "Tergnier",
+      "adresse": "02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
       "telephone": "03 23 57 27 11",
       "gestionnaire": "Administration publique",
-      "latitude": 49.660693,
-      "longitude": 3.298927,
+      "collecteur": "service-public",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02380-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-tergnier-02738",
+      "idService": "sp-fs-prox-02380-tribunal-de-commerce-de-saint-quentin-02691",
       "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Tergnier",
-      "adresse": "Rue de la Bonneterie 02700 Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "telephone": "03 23 57 52 67",
-      "siteWeb": "https://www.mefduchaunois.com/",
-      "horaires": [
-        "Lundi : 10h30 - 12h30 / 13h30 - 17h30",
-        "Mardi au Jeudi : 08h30 - 12h30 / 13h30 - 17h30",
-        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30",
-        "Samedi : 09h00 - 12h00"
-      ],
+      "type": "justice",
+      "nom": "Tribunal de commerce de Saint-Quentin",
+      "adresse": "02100 Saint-Quentin",
+      "implantationCommuneInsee": "02691",
+      "implantationCommuneNom": "Saint-Quentin",
+      "telephone": "03 23 62 34 10",
       "gestionnaire": "Administration publique",
-      "latitude": 49.659638,
-      "longitude": 3.286324,
+      "collecteur": "service-public",
+      "latitude": 49.8475,
+      "longitude": 3.279,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02380-point-d-accueil-numerique-saint-quentin-sous-prefecture-02691",
+      "categorie": "Service public & France Services",
+      "type": "prefecture",
+      "nom": "Point d'accueil numérique - Saint-Quentin (Sous-préfecture)",
+      "adresse": "22-24 rue de la Sous-préfecture Sous-préfecture 02100 Saint-Quentin",
+      "implantationCommuneInsee": "02691",
+      "implantationCommuneNom": "Saint-Quentin",
+      "telephone": "03 60 09 81 11",
+      "siteWeb": "https://www.aisne.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.8475,
+      "longitude": 3.279,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02380-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-tergnier-02738",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Tergnier",
-      "adresse": "133 Avenue Jean Jaurès 02700 Tergnier",
+      "adresse": "133 avenue Jean-Jaurès 02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
       "telephone": "36 46",
@@ -364,59 +824,26 @@
         "Jeudi : 08h30 - 12h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.656418,
-      "longitude": 3.3018,
+      "collecteur": "service-public",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02380-agence-france-travail-saint-quentin-02691",
+      "idService": "sp-fs-prox-02380-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-siege-de-saint-quentin-02691",
       "categorie": "Service public & France Services",
-      "nom": "Agence France Travail SAINT QUENTIN",
-      "adresse": "Boulevard Cordier 02100 Saint-Quentin",
-      "implantationCommuneInsee": "02691",
-      "implantationCommuneNom": "Saint-Quentin",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.837042,
-      "longitude": 3.295132,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02380-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-saint-quentin-02691",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Saint-Quentin",
-      "adresse": "58 Boulevard Victor Hugo 02100 Saint-Quentin",
-      "implantationCommuneInsee": "02691",
-      "implantationCommuneNom": "Saint-Quentin",
-      "telephone": "03 23 04 03 06",
-      "siteWeb": "https://www.agglo-saintquentinois.fr/attractive/partenaires/maison-de-l-emploi-et-de-la-formation-du-saint-quentinois-mef-857.html",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h30 / 13h30 - 17h30",
-        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.841761,
-      "longitude": 3.284852,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02380-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-saint-quentin-02691",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Saint-Quentin",
-      "adresse": "30 Place de l'Hôtel de Ville 02100 Saint-Quentin",
+      "type": "protection_sociale",
+      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - siège de Saint-Quentin",
+      "adresse": "29 boulevard Roosevelt 02323 Saint-Quentin Cedex",
       "implantationCommuneInsee": "02691",
       "implantationCommuneNom": "Saint-Quentin",
       "telephone": "36 46",
@@ -425,72 +852,19 @@
         "Lundi au Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.846029,
-      "longitude": 3.287408,
+      "collecteur": "service-public",
+      "latitude": 49.8475,
+      "longitude": 3.279,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-02380-bibliotheque-mediatheque-essigny-le-grand-02287",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Essigny-le-Grand",
-      "adresse": "02690 Essigny-le-Grand",
-      "implantationCommuneInsee": "02287",
-      "implantationCommuneNom": "Essigny-le-Grand",
-      "latitude": 49.776203,
-      "longitude": 3.27743,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/125517337"
-      }
-    },
-    {
-      "idService": "culture-prox-02380-lieu-culturel-moy-de-l-aisne-02532",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Lieu culturel — Moÿ-de-l'Aisne",
-      "adresse": "02610 Moÿ-de-l'Aisne",
-      "implantationCommuneInsee": "02532",
-      "implantationCommuneNom": "Moÿ-de-l'Aisne",
-      "latitude": 49.746532,
-      "longitude": 3.363535,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/131699729"
-      }
-    },
-    {
-      "idService": "culture-prox-02380-bibliotheque-et-mediatheque-de-jussy-02397",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque et médiathèque de Jussy",
-      "adresse": "02480 Jussy",
-      "implantationCommuneInsee": "02397",
-      "implantationCommuneNom": "Jussy",
-      "latitude": 49.723702,
-      "longitude": 3.233265,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/434990640"
-      }
-    },
-    {
-      "idService": "culture-prox-02380-mediatheque-d-alaincourt-02009",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque d'Alaincourt",
-      "adresse": "02240 Alaincourt",
-      "implantationCommuneInsee": "02009",
-      "implantationCommuneNom": "Alaincourt",
-      "latitude": 49.765939,
-      "longitude": 3.375248,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8590217483"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

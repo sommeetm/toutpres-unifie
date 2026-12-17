@@ -12,9 +12,10 @@
     {
       "idService": "mairie-60102-mairie-brenouille",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Brenouille",
-      "adresse": "16 Rue Robert Guerlin 60870 Brenouille",
+      "adresse": "16 rue Robert-Guerlin 60870 Brenouille",
       "implantationCommuneInsee": "60102",
       "implantationCommuneNom": "Brenouille",
       "telephone": "03 44 70 70 70",
@@ -28,203 +29,454 @@
         "Samedi : 10h00 - 12h00"
       ],
       "gestionnaire": "Commune de Brenouille",
-      "latitude": 49.304503,
-      "longitude": 2.541798,
+      "collecteur": "mairies",
+      "latitude": 49.3073,
+      "longitude": 2.5506,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-60102-pharmacie-soene-5091682921",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60102-sirene-sante-20002961900018",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Groupe Hospitalier Public du Sud de l Oise (ghpso)",
+      "adresse": "BOULEVARD LAENNEC 60100 CREIL",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "gestionnaire": "GROUPE HOSPITALIER PUBLIC DU SUD DE L OISE (GHPSO)",
+      "collecteur": "sante",
+      "latitude": 49.247314626,
+      "longitude": 2.4615828967,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20002961900018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20002961900018"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20002961900026"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60102-sirene-sante-42444311700025",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Jamal Seoud",
+      "adresse": "82 B RUE DE LA REPUBLIQUE 60100 CREIL",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "gestionnaire": "JAMAL SEOUD",
+      "collecteur": "sante",
+      "latitude": 49.2580587217993,
+      "longitude": 2.4771119476431,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42444311700025"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42444311700025"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60102-finess-600014757",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Santé Pluri-Professionnelle de Sacy le Grand",
+      "adresse": "203 R DU SERGENT GREVIN, 60700, Les Ageux",
+      "implantationCommuneInsee": "60006",
+      "implantationCommuneNom": "Les Ageux",
+      "gestionnaire": "Commune de Les Ageux",
+      "collecteur": "sante",
+      "latitude": 49.3191,
+      "longitude": 2.587,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60102-maison-sante-60006-60006-793-louis-pasteur",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON MEDICALE Cabinet du Dr Maite Hanot-Roy",
+      "adresse": "793 RUE LOUIS PASTEUR, 60700, Les Ageux",
+      "implantationCommuneInsee": "60006",
+      "implantationCommuneNom": "Les Ageux",
+      "telephone": "03 44 72 21 70",
+      "gestionnaire": "Commune de Les Ageux",
+      "collecteur": "sante",
+      "latitude": 49.3191,
+      "longitude": 2.587,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60102-ameli-cabinet-60154-60154-6-route-pont-ste-maxence",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr FREDERIC PETIT (Médecin Généraliste)",
+      "adresse": "6 ROUTE DE PONT STE MAXENCE, 60940, Cinqueux",
+      "implantationCommuneInsee": "60154",
+      "implantationCommuneNom": "Cinqueux",
+      "telephone": "03 44 71 44 76",
+      "gestionnaire": "Commune de Cinqueux",
+      "collecteur": "sante",
+      "latitude": 49.3247,
+      "longitude": 2.5338,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-cabinet-60102-60102-25-aristide-briand",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MALIK LEMRABET (Médecin Généraliste)",
+      "adresse": "25 RUE ARISTIDE BRIAND, 60870, Brenouille",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "telephone": "03 44 57 95 07",
+      "gestionnaire": "Commune de Brenouille",
+      "collecteur": "sante",
+      "latitude": 49.3073,
+      "longitude": 2.5506,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60102-ameli-cabinet-60154-60154-14-roc",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MARIE CLAUDE LEROUX (Médecin Généraliste)",
+      "adresse": "14 RUE DU CHEMIN DE ROC, 60940, Cinqueux",
+      "implantationCommuneInsee": "60154",
+      "implantationCommuneNom": "Cinqueux",
+      "gestionnaire": "Commune de Cinqueux",
+      "collecteur": "sante",
+      "latitude": 49.3247,
+      "longitude": 2.5338,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60102-ameli-cabinet-60154-60154-6-pont-sainte-maxence",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MARINE HUNAUT (Médecin Généraliste)",
+      "adresse": "6 RUE DE PONT SAINTE MAXENCE, 60940, Cinqueux",
+      "implantationCommuneInsee": "60154",
+      "implantationCommuneNom": "Cinqueux",
+      "telephone": "03 44 65 64 97",
+      "gestionnaire": "Commune de Cinqueux",
+      "collecteur": "sante",
+      "latitude": 49.3247,
+      "longitude": 2.5338,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-cabinet-60102-60102-2-charles-notaire",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr NATHALIE LEFEBVRE (Médecin Généraliste)",
+      "adresse": "2 RUE CHARLES NOTAIRE, 60870, Brenouille",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "telephone": "03 44 26 93 95",
+      "gestionnaire": "Commune de Brenouille",
+      "collecteur": "sante",
+      "latitude": 49.3073,
+      "longitude": 2.5506,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "finess:600009708",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Charlet",
+      "adresse": "3 Rue Jean Mauguet, 60870, Brenouille",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "gestionnaire": "Commune de Brenouille",
+      "collecteur": "sante",
+      "latitude": 49.3073,
+      "longitude": 2.5506,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60102-sirene-sante-80982866800016",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Charlet",
+      "adresse": "3 RUE JEAN MAUGUET 60870 RIEUX",
+      "implantationCommuneInsee": "60539",
+      "implantationCommuneNom": "Rieux",
+      "gestionnaire": "PHARMACIE CHARLET (PHARMACIE CHARLET)",
+      "collecteur": "sante",
+      "latitude": 49.3005854945683,
+      "longitude": 2.51539379556832,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80982866800016"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80982866800016"
+        }
+      ]
+    },
+    {
+      "idService": "finess:600004543",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Greco",
+      "adresse": "109 Rue Aristide Briand, 60870, Brenouille",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "gestionnaire": "Commune de Brenouille",
+      "collecteur": "sante",
+      "latitude": 49.3073,
+      "longitude": 2.5506,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-60102-pharmacie-leourier-15-rue-aristide-briand-60870-brenouille",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Leourier",
+      "adresse": "15 RUE ARISTIDE BRIAND, 60870, Brenouille",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "telephone": "03 44 71 25 11",
+      "gestionnaire": "Commune de Brenouille",
+      "collecteur": "sante",
+      "latitude": 49.3073,
+      "longitude": 2.5506,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "finess:600004949",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Leourier",
+      "adresse": "15 R ARISTIDE BRIAND, 60870, Brenouille",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "gestionnaire": "Commune de Brenouille",
+      "collecteur": "sante",
+      "latitude": 49.3073,
+      "longitude": 2.5506,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-60102-pharmacie-soene-place-lamartine-60870-brenouille",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie Soene",
-      "adresse": "1 Place Lamartine, 60870 Brenouille",
+      "adresse": "PLACE LAMARTINE, 60870, Brenouille",
       "implantationCommuneInsee": "60102",
       "implantationCommuneNom": "Brenouille",
       "telephone": "03 44 70 06 90",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:30; Sa 09:00-13:30,14:00-19:00; Su off",
-      "latitude": 49.303972,
-      "longitude": 2.534409,
+      "gestionnaire": "Commune de Brenouille",
+      "collecteur": "sante",
+      "latitude": 49.3073,
+      "longitude": 2.5506,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5091682921"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60102-vatel-giboulet-60154",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Vatel-Giboulet",
-      "adresse": "4 Rue de Pont Sainte-Maxence, 60940 Cinqueux",
+      "idService": "siret:80418759900019",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Soene",
+      "adresse": "1 PLACE LAMARTINE 60870 BRENOUILLE",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "gestionnaire": "PHARMACIE SOENE",
+      "collecteur": "sante",
+      "latitude": 49.304031571,
+      "longitude": 2.5352320312,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80418759900019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80418759900019"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60102-ameli-pharma-60154-pharmacie-vatel-giboulet-4-rue-de-pont-sainte-maxence-60940-cinqueux",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie VATEL GIBOULET",
+      "adresse": "4 RUE DE PONT SAINTE MAXENCE, 60940, Cinqueux",
       "implantationCommuneInsee": "60154",
       "implantationCommuneNom": "Cinqueux",
       "telephone": "03 44 72 93 61",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30; Su off",
-      "latitude": 49.318868,
-      "longitude": 2.527091,
+      "gestionnaire": "Commune de Cinqueux",
+      "collecteur": "sante",
+      "latitude": 49.3247,
+      "longitude": 2.5338,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5659108160"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60102-pharmacie-charlet-60539",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Charlet",
-      "adresse": "3 Rue Jean Mauguet, 60870 Rieux",
-      "implantationCommuneInsee": "60539",
-      "implantationCommuneNom": "Rieux",
-      "telephone": "03 44 72 94 63",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:15; Sa 09:00-12:30,14:00-18:00; Su off",
-      "latitude": 49.300621,
-      "longitude": 2.515471,
+      "idService": "sante-prox-60102-sirene-sante-49228290000025",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Vatel-Giboulet",
+      "adresse": "RUE DE PONT-SAINTE-MAXENCE 60940 CINQUEUX",
+      "implantationCommuneInsee": "60154",
+      "implantationCommuneNom": "Cinqueux",
+      "gestionnaire": "PHARMACIE VATEL-GIBOULET (PHARMACIE VATEL-GIBOULET)",
+      "collecteur": "sante",
+      "latitude": 49.318761571,
+      "longitude": 2.5270781181,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5063487621"
-      }
-    },
-    {
-      "idService": "sante-prox-60102-professionnel-de-sante-pont-sainte-maxence-60509",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Professionnel de santé — Pont-Sainte-Maxence",
-      "adresse": "60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "latitude": 49.294933,
-      "longitude": 2.599336,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2452533939"
-      }
-    },
-    {
-      "idService": "sante-prox-60102-pharmacie-du-champs-de-mars-60509",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Champs de Mars",
-      "adresse": "53 Rue du Chancelier Guérin, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 72 21 26",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:30; Sa 09:00-12:15,14:30-17:30; Su off",
-      "latitude": 49.306731,
-      "longitude": 2.602968,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1592432004"
-      }
-    },
-    {
-      "idService": "sante-prox-60102-pharmacie-de-la-mairie-60509",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Mairie",
-      "adresse": "24 Rue Charles Lescot, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 31 64 64",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:15; Sa 09:00-12:30,14:00-18:30; Su off",
-      "latitude": 49.301415,
-      "longitude": 2.605491,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1592432009"
-      }
-    },
-    {
-      "idService": "sante-prox-60102-pharmacie-de-l-eglise-60670",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de l'Église",
-      "adresse": "6 Place de l'Église, 60550 Verneuil-en-Halatte",
-      "implantationCommuneInsee": "60670",
-      "implantationCommuneNom": "Verneuil-en-Halatte",
-      "telephone": "03 44 24 32 32",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:30; Sa 08:30-12:30,14:00-16:30; Su off",
-      "latitude": 49.274888,
-      "longitude": 2.517181,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1855480807"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60102-dechetterie-de-brenouille-60006",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Brenouille",
-      "adresse": "Allée des Artisans, 60700 Les Ageux",
-      "implantationCommuneInsee": "60006",
-      "implantationCommuneNom": "Les Ageux",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-brenouille/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.306464,
-      "longitude": 2.577362,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189790835"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60102-dechetterie-de-villers-saint-paul-60684",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Villers Saint-Paul",
-      "adresse": "Avenue Frédéric et Irène Joliot Curie, 60870 Villers-Saint-Paul",
-      "implantationCommuneInsee": "60684",
-      "implantationCommuneNom": "Villers-Saint-Paul",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-villers-saint-paul/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "CA Creil Sud Oise",
-      "latitude": 49.281143,
-      "longitude": 2.501569,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/741131751"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60102-sud-oise-recyclerie-60684",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Sud Oise Recyclerie",
-      "adresse": "Rue du Pont de la Brèche, 60870 Villers-Saint-Paul",
-      "implantationCommuneInsee": "60684",
-      "implantationCommuneNom": "Villers-Saint-Paul",
-      "siteWeb": "https://www.facebook.com/people/Sud-Oise-Recyclerie/100064523515903",
-      "horairesTexte": "Tu-Sa 10:00-17:00; Mo,Su off",
-      "gestionnaire": "CA Creil Sud Oise",
-      "latitude": 49.276647,
-      "longitude": 2.49417,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/121626559"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60102-natureco-60684",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Naturéco",
-      "adresse": "212 Quai d'Amont, 60870 Villers-Saint-Paul",
-      "implantationCommuneInsee": "60684",
-      "implantationCommuneNom": "Villers-Saint-Paul",
-      "gestionnaire": "Groupe Loiseleur",
-      "latitude": 49.273815,
-      "longitude": 2.492891,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/761096072"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49228290000025"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49228290000025"
+        }
+      ]
     },
     {
       "idService": "secu-60102-brigade-de-gendarmerie-brenouille",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Brenouille",
       "adresse": "1 Rue de la Planchette 60870 Brenouille",
@@ -232,137 +484,432 @@
       "implantationCommuneNom": "Brenouille",
       "telephone": "03 44 27 34 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.30568,
       "longitude": 2.539435,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-60102-police-municipale-brenouille",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Brenouille",
-      "adresse": "16 Rue Robert Guerlin 60870 Brenouille",
-      "implantationCommuneInsee": "60102",
-      "implantationCommuneNom": "Brenouille",
-      "latitude": 49.304503,
-      "longitude": 2.541798,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60102-brigade-de-gendarmerie-pont-sainte-maxence-60509",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Pont-Sainte-Maxence",
-      "adresse": "223 Rue Charles Frigaux 60700 Pont-Sainte-Maxence",
+      "adresse": "223 rue Charles Frigaux 60700 Pont-Sainte-Maxence",
       "implantationCommuneInsee": "60509",
       "implantationCommuneNom": "Pont-Sainte-Maxence",
       "telephone": "03 44 31 71 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.300419,
-      "longitude": 2.597049,
+      "collecteur": "gendarmerie",
+      "latitude": 49.308,
+      "longitude": 2.6151,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-60102-police-municipale-brenouille",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Brenouille",
+      "adresse": "16 rue Robert-Guerlin 60870 Brenouille",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "collecteur": "gendarmerie",
+      "latitude": 49.3073,
+      "longitude": 2.5506,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60102-police-municipale-pont-sainte-maxence-60509",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Pont-Sainte-Maxence",
       "adresse": "2 Quai Auguste Deschamps 60700 Pont-Sainte-Maxence",
       "implantationCommuneInsee": "60509",
       "implantationCommuneNom": "Pont-Sainte-Maxence",
       "telephone": "03 44 72 07 17",
+      "collecteur": "gendarmerie",
       "latitude": 49.302354,
       "longitude": 2.603244,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60102-police-municipale-verneuil-en-halatte-60670",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Verneuil-en-Halatte",
       "adresse": "3 Rue Victor Hugo 60550 Verneuil-en-Halatte",
       "implantationCommuneInsee": "60670",
       "implantationCommuneNom": "Verneuil-en-Halatte",
       "telephone": "09 77 07 58 29",
+      "collecteur": "gendarmerie",
       "latitude": 49.274935,
       "longitude": 2.517884,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60102-police-municipale-villers-saint-paul-60684",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Villers-Saint-Paul",
-      "adresse": "Place Francois Mitterrand 60870 Villers-Saint-Paul",
+      "adresse": "Place François-Mitterrand 60870 Villers-Saint-Paul",
       "implantationCommuneInsee": "60684",
       "implantationCommuneNom": "Villers-Saint-Paul",
-      "latitude": 49.288667,
-      "longitude": 2.487248,
+      "collecteur": "gendarmerie",
+      "latitude": 49.2889,
+      "longitude": 2.492,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60102-france-services-pont-sainte-maxence-60509",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Pont-Sainte-Maxence",
-      "adresse": "51 Rue Charles Lescot 60700 Pont-Sainte-Maxence",
+      "idService": "culture-prox-60102-bibliotheque-mediatheque-verderonne-60669",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Verderonne",
+      "adresse": "60140 Verderonne",
+      "implantationCommuneInsee": "60669",
+      "implantationCommuneNom": "Verderonne",
+      "collecteur": "culture",
+      "latitude": 49.32905,
+      "longitude": 2.495495,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/252949594"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/252949594"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60102-bibliotheque-municipale-60670",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Bibliothèque Municipale",
+      "adresse": "Place de Piegaro, 60550 Verneuil-en-Halatte",
+      "implantationCommuneInsee": "60670",
+      "implantationCommuneNom": "Verneuil-en-Halatte",
+      "siteWeb": "https://www.xn--musedelammoiredesmursetdeshommes-d3cg.fr/",
+      "collecteur": "culture",
+      "latitude": 49.273936,
+      "longitude": 2.516292,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6219440340"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6219440340"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60102-bibliotheque-reine-philiberte-60509",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Théâtre",
+      "nom": "Bibliothèque Reine-Philiberte",
+      "adresse": "60700 Pont-Sainte-Maxence",
       "implantationCommuneInsee": "60509",
       "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 61 55 12",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Mercredi : 09h30 - 12h30 / 14h00 - 17h15",
-        "Jeudi : 09h30 - 12h30 / 14h00 - 17h30",
-        "Vendredi : 09h00 - 12h30"
-      ],
-      "gestionnaire": "Commune de Pont-Sainte-Maxence",
-      "latitude": 49.300767,
-      "longitude": 2.605632,
+      "collecteur": "culture",
+      "latitude": 49.300672,
+      "longitude": 2.602427,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/141436792"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/141436792"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60102-france-services-laigneville-60342",
+      "idService": "culture-prox-60102-le-palace-60509",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Le Palace",
+      "adresse": "1 Rue des Pêcheurs, 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "telephone": "03 44 72 28 11",
+      "siteWeb": "https://www.cinepont.fr",
+      "collecteur": "culture",
+      "latitude": 49.302208,
+      "longitude": 2.603553,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/141437036"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/141437036"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60102-60684-camping-la-garenne-726",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping la Garenne",
+      "adresse": "Chemin de la Garenne, 60870 Villers-Saint-Paul",
+      "implantationCommuneInsee": "60684",
+      "implantationCommuneNom": "Villers-Saint-Paul",
+      "siteWeb": "https://campingparcdelagarenne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.293545,
+      "longitude": 2.486955,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60102-60670-camping-la-sapiniere-271",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping la Sapinière",
+      "adresse": "12 rue de l'égalité, 60550 Verneuil-en-Halatte",
+      "implantationCommuneInsee": "60670",
+      "implantationCommuneNom": "Verneuil-en-Halatte",
+      "siteWeb": "http://www.campinglasapiniere.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.2754433,
+      "longitude": 2.5129462,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60102-60509-l-eden-des-quatre-saisons-659",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "L'Eden des Quatre Saisons",
+      "adresse": "1 Rue de Mimbertin, 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "collecteur": "tourisme",
+      "latitude": 49.29876,
+      "longitude": 2.59277,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60102-60509-la-maisonnette-150",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Maisonnette",
+      "adresse": "25, rue Drouart, 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "collecteur": "tourisme",
+      "latitude": 49.3164045,
+      "longitude": 2.59999462,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60102-60509-le-presbytere-149",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Presbytère",
+      "adresse": "25, rue Drouart, 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "collecteur": "tourisme",
+      "latitude": 49.3164045,
+      "longitude": 2.59999462,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60102-60175-office-de-tourisme-creil-sud-oise-714",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Creil Sud Oise",
+      "adresse": "6 Avenue Jules Uhry, 60100 Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "siteWeb": "https://www.creilsudoise-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.262951,
+      "longitude": 2.471019,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60102-60509-office-de-tourisme-des-pays-d-oise-et-d-halatte-487",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme des Pays d'Oise et d'Halatte",
+      "adresse": "18 rue Boilet BP 40139, 60721 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "siteWeb": "https://www.oisehalatte-tourisme.eu/",
+      "collecteur": "tourisme",
+      "latitude": 49.3002071,
+      "longitude": 2.6021232,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60102-chambre-de-commerce-et-d-industrie-cci-60-oise-antenne-de-nogent-sur-oise-60463",
       "categorie": "Service public & France Services",
-      "nom": "France services - Laigneville",
-      "adresse": "1 Rue de Nogent 60290 Laigneville",
-      "implantationCommuneInsee": "60342",
-      "implantationCommuneNom": "Laigneville",
-      "telephone": "03 75 19 03 10",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Commune de Laigneville",
-      "latitude": 49.289683,
-      "longitude": 2.452028,
+      "type": "administration_publique",
+      "nom": "Chambre de commerce et d'industrie (CCI) 60 - Oise - Antenne de Nogent sur Oise",
+      "adresse": "116 rue Charles Somasco Parc d’activités Sud 60180 Nogent sur Oise",
+      "implantationCommuneInsee": "60463",
+      "implantationCommuneNom": "Nogent-sur-Oise",
+      "telephone": "03 44 79 80 81",
+      "siteWeb": "https://www.oise.cci.fr/",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2764,
+      "longitude": 2.4644,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60102-agence-france-travail-creil-bords-de-l-oise-60175",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Agence France Travail CREIL BORDS DE L'OISE",
       "adresse": "540 Avenue du Tremblay 60100 Creil",
       "implantationCommuneInsee": "60175",
@@ -373,33 +920,24 @@
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.2697,
-      "longitude": 2.494314,
+      "collecteur": "service-public",
+      "latitude": 49.2557,
+      "longitude": 2.4841,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60102-chambre-de-commerce-et-d-industrie-cci-60-oise-antenne-de-nogent-sur-oise-60463",
-      "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 60 - Oise - Antenne de Nogent sur Oise",
-      "adresse": "Rue Charles Somasco 60180 Nogent-sur-Oise",
-      "implantationCommuneInsee": "60463",
-      "implantationCommuneNom": "Nogent-sur-Oise",
-      "telephone": "03 44 79 80 81",
-      "siteWeb": "https://www.oise.cci.fr/",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.269108,
-      "longitude": 2.489079,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60102-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-liancourt-60360",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Liancourt",
       "adresse": "232 Rue Jules Michelet 60140 Liancourt",
       "implantationCommuneInsee": "60360",
@@ -411,129 +949,155 @@
         "Vendredi : 09h00 - 16h00"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.329516,
       "longitude": 2.468167,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60102-france-services-creil-60175",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Creil",
+      "adresse": "1 rue du Valois Bureau de Poste 60100 Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "telephone": "03 44 73 74 93",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mardi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Creil",
+      "collecteur": "france-services",
+      "latitude": 49.2557,
+      "longitude": 2.4841,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60102-france-services-nogent-sur-oise-60463",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Nogent-sur-Oise",
+      "adresse": "25 avenue Saint-Exupéry France services Pimms Médiation de Nogent-sur-Oise 60180 Nogent-sur-Oise",
+      "implantationCommuneInsee": "60463",
+      "implantationCommuneNom": "Nogent-sur-Oise",
+      "telephone": "09 66 97 52 08",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 16h30",
+        "Vendredi : 09h00 - 12h30"
+      ],
+      "gestionnaire": "Commune de Nogent-sur-Oise",
+      "collecteur": "france-services",
+      "latitude": 49.2764,
+      "longitude": 2.4644,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60102-france-services-pont-sainte-maxence-60509",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Pont-Sainte-Maxence",
+      "adresse": "51 rue Charles-Lescot Bus France services 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "telephone": "03 44 61 55 12",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mercredi : 09h30 - 12h30 / 14h00 - 17h15",
+        "Jeudi : 09h30 - 12h30 / 14h00 - 17h30",
+        "Vendredi : 09h00 - 12h30"
+      ],
+      "gestionnaire": "Commune de Pont-Sainte-Maxence",
+      "collecteur": "france-services",
+      "latitude": 49.308,
+      "longitude": 2.6151,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60102-maison-de-justice-et-du-droit-de-creil-60175",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Maison de justice et du droit de Creil",
+      "adresse": "60100 Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "telephone": "03 44 64 46 70",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2557,
+      "longitude": 2.4841,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60102-point-justice-du-centre-penitentiaire-de-liancourt-60360",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice du centre pénitentiaire de Liancourt",
-      "adresse": "Liancourt",
+      "adresse": "60140 Liancourt",
       "implantationCommuneInsee": "60360",
       "implantationCommuneNom": "Liancourt",
       "gestionnaire": "Administration publique",
-      "latitude": 49.329145,
-      "longitude": 2.463267,
+      "collecteur": "service-public",
+      "latitude": 49.3296,
+      "longitude": 2.4656,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60102-caisse-primaire-d-assurance-maladie-cpam-de-l-oise-accueil-de-creil-60175",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Oise - accueil de Creil",
-      "adresse": "13 Rue Ribot 60100 Creil",
-      "implantationCommuneInsee": "60175",
-      "implantationCommuneNom": "Creil",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.26088,
-      "longitude": 2.477617,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60102-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-creil-60175",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Creil",
-      "adresse": "2 Rue Charles Auguste Duguet 60100 Creil",
-      "implantationCommuneInsee": "60175",
-      "implantationCommuneNom": "Creil",
-      "telephone": "32 30",
-      "siteWeb": "https://www.caf.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.260624,
-      "longitude": 2.475772,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60102-bibliotheque-reine-philiberte-60509",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Reine-Philiberte",
-      "adresse": "5 Rue Théophile Richard, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "latitude": 49.300524,
-      "longitude": 2.600805,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/141442020"
-      }
-    },
-    {
-      "idService": "culture-prox-60102-la-manekine-60509",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "La Manekine",
-      "adresse": "60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "latitude": 49.300672,
-      "longitude": 2.602427,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/141436792"
-      }
-    },
-    {
-      "idService": "culture-prox-60102-le-palace-60509",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Le Palace",
-      "adresse": "1 Rue des Pêcheurs, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 72 28 11",
-      "siteWeb": "https://www.cinepont.fr",
-      "latitude": 49.302208,
-      "longitude": 2.603553,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/141437036"
-      }
-    },
-    {
-      "idService": "culture-prox-60102-bibliotheque-municipale-60670",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale",
-      "adresse": "4 Place de Piegaro, 60550 Verneuil-en-Halatte",
-      "implantationCommuneInsee": "60670",
-      "implantationCommuneNom": "Verneuil-en-Halatte",
-      "latitude": 49.274164,
-      "longitude": 2.516961,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7103280643"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

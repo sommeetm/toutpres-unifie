@@ -12,9 +12,10 @@
     {
       "idService": "mairie-60010-mairie-amblainville",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Amblainville",
-      "adresse": "Place du 11 Novembre 60110 Amblainville",
+      "adresse": "Place du 11-Novembre 60110 Amblainville",
       "implantationCommuneInsee": "60010",
       "implantationCommuneNom": "Amblainville",
       "telephone": "03 44 52 03 09",
@@ -25,187 +26,401 @@
         "Jeudi au Vendredi : 13h00 - 17h00"
       ],
       "gestionnaire": "Commune de Amblainville",
-      "latitude": 49.201549,
-      "longitude": 2.120157,
+      "collecteur": "mairies",
+      "latitude": 49.2062,
+      "longitude": 2.1249,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-60010-pharmacie-de-la-place-3359659342",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Place",
-      "adresse": "5 Place du 8 Mai, 60110 Amblainville",
+      "idService": "sante-prox-60010-finess-600100572",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier Bertinot Juel",
+      "adresse": "34 R PIERRE BUDIN, 60240, Boubiers",
+      "implantationCommuneInsee": "60089",
+      "implantationCommuneNom": "Boubiers",
+      "gestionnaire": "Commune de Boubiers",
+      "collecteur": "sante",
+      "latitude": 49.2159,
+      "longitude": 1.8707,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60010-sirene-sante-26600026400017",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier Bertinot Juel",
+      "adresse": "34 B RUE PIERRE BUDIN 60240 CHAUMONT-EN-VEXIN",
+      "implantationCommuneInsee": "60143",
+      "implantationCommuneNom": "Chaumont-en-Vexin",
+      "gestionnaire": "CENTRE HOSPITALIER BERTINOT JUEL",
+      "collecteur": "sante",
+      "latitude": 49.268506782,
+      "longitude": 1.8873153662,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600026400017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600026400017"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600026400025"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60010-sirene-sante-48902848000031",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Georges Sognigbe",
+      "adresse": "MAISON MEDICALE 2 RUE DU HUIT MAI 1945 60110 MERU",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "gestionnaire": "GEORGES SOGNIGBE",
+      "collecteur": "sante",
+      "latitude": 49.232627593,
+      "longitude": 2.1259582189,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48902848000031"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48902848000031"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60010-maison-sante-60139-60139-120-raymond-joly",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON de SANTE MADELEINE Cabinet du Dr Carole Gourgand",
+      "adresse": "120 RUE RAYMOND JOLY, 60230, Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "telephone": "03 44 65 74 44",
+      "gestionnaire": "Commune de Chambly",
+      "collecteur": "sante",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60010-ameli-cabinet-60395-60395-49-martyrs",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ERIC ASSYAG (Médecin Généraliste)",
+      "adresse": "49 RUE DES MARTYRS, 60110, Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "03 44 52 05 09",
+      "gestionnaire": "Commune de Méru",
+      "collecteur": "sante",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60010-ameli-cabinet-60395-60395-134-jean-sebastien-bach",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr FRANCK ADJAHOUNKPAN (Médecin Généraliste)",
+      "adresse": "134 AVENUE JEAN SEBASTIEN BACH, 60110, Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "06 01 19 79 00",
+      "gestionnaire": "Commune de Méru",
+      "collecteur": "sante",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60010-ameli-cabinet-60395-60395-20-martyrs",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr JEAN MARIE MESNIER (Médecin Généraliste)",
+      "adresse": "20 RUE DES MARTYRS, 60110, Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "03 44 52 20 54",
+      "gestionnaire": "Commune de Méru",
+      "collecteur": "sante",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "finess:600003958",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Bessiere Guenard",
+      "adresse": "5 PL DU 8 MAI 1945, 60110, Amblainville",
+      "implantationCommuneInsee": "60010",
+      "implantationCommuneNom": "Amblainville",
+      "gestionnaire": "Commune de Amblainville",
+      "collecteur": "sante",
+      "latitude": 49.2062,
+      "longitude": 2.1249,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "siret:44922412000013",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Bessiere Guenard",
+      "adresse": "5 PL DU HUIT MAI 1945 60110 AMBLAINVILLE",
+      "implantationCommuneInsee": "60010",
+      "implantationCommuneNom": "Amblainville",
+      "gestionnaire": "PHARMACIE BESSIERE GUENARD",
+      "collecteur": "sante",
+      "latitude": 49.200807995,
+      "longitude": 2.1178469834,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44922412000013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44922412000013"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60010-sirene-sante-83484192600019",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de l'Etoile",
+      "adresse": "NOV. 1 RUE CAMILLE CLAUDEL 60110 MERU",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "gestionnaire": "PHARMACIE DE L'ETOILE",
+      "collecteur": "sante",
+      "latitude": 49.230324031,
+      "longitude": 2.1287890532,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83484192600019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83484192600019"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60010-sirene-sante-92078482400012",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de la Poste",
+      "adresse": "97 RUE DES MARTYRS DE LA RESISTANCE 60110 MERU",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "gestionnaire": "SELARL PHARMACIE DE LA POSTE (PHARMACIE DE LA POSTE)",
+      "collecteur": "sante",
+      "latitude": 49.235189714,
+      "longitude": 2.1340964281,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92078482400012"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92078482400012"
+        }
+      ]
+    },
+    {
+      "idService": "finess:600006175",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie El Jaghnouni",
+      "adresse": "9 Boulevard Pablo Picasso, 60110, Amblainville",
+      "implantationCommuneInsee": "60010",
+      "implantationCommuneNom": "Amblainville",
+      "gestionnaire": "Commune de Amblainville",
+      "collecteur": "sante",
+      "latitude": 49.2062,
+      "longitude": 2.1249,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60010-sirene-sante-48809850000017",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Lafayette Meru",
+      "adresse": "VILLAGES DE MERU 9 BOULEVARD PABLO PICASSO 60110 MERU",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "gestionnaire": "PHARMACIE DU CENTRE COMMERCIAL P.PICASSO",
+      "collecteur": "sante",
+      "latitude": 49.2343116544271,
+      "longitude": 2.12666000912604,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48809850000017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48809850000017"
+        }
+      ]
+    },
+    {
+      "idService": "finess:600007264",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Maman",
+      "adresse": "1 Rue Camille Claudel, 60110, Amblainville",
+      "implantationCommuneInsee": "60010",
+      "implantationCommuneNom": "Amblainville",
+      "gestionnaire": "Commune de Amblainville",
+      "collecteur": "sante",
+      "latitude": 49.2062,
+      "longitude": 2.1249,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-60010-selarl-pharmacie-bessiere-guenard-5-place-du-8-mai-1945-60110-amblainville",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie Bessiere Guenard",
+      "adresse": "5 PLACE DU 8 MAI 1945, 60110, Amblainville",
       "implantationCommuneInsee": "60010",
       "implantationCommuneNom": "Amblainville",
       "telephone": "03 44 22 33 44",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:00; Sa 08:30-12:30,14:00-18:00; Su off",
-      "latitude": 49.200917,
-      "longitude": 2.11791,
+      "gestionnaire": "Commune de Amblainville",
+      "collecteur": "sante",
+      "latitude": 49.2062,
+      "longitude": 2.1249,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3359659342"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60010-pharmacie-de-l-etoile-60395",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de L'Étoile",
-      "adresse": "1 Rue Camille Claudel, 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 52 14 01",
-      "siteWeb": "https://www.pharmaciedeletoilemeru.fr/",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:15-19:00; Sa 09:00-16:30; Su off",
-      "latitude": 49.230252,
-      "longitude": 2.128874,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10924754646"
-      }
-    },
-    {
-      "idService": "sante-prox-60010-pharmacie-lafayette-meru-60395",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Lafayette Meru",
-      "adresse": "9 Boulevard Pablo Picasso, 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 52 18 93",
-      "siteWeb": "https://autourdemoi.pharmacielafayette.com/hauts-de-france/oise/meru/pharmacie-lafayette-meru-224",
-      "horairesTexte": "Mo-Fr 08:30-12:30,13:30-19:30; Sa 08:30-12:30,13:30-18:30; Su off",
-      "latitude": 49.234153,
-      "longitude": 2.126513,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10924832427"
-      }
-    },
-    {
-      "idService": "sante-prox-60010-pharmacie-de-la-mairie-60395",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Mairie",
-      "adresse": "4 Place de l'Hôtel de Ville, 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 22 41 57",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:15-19:00; Sa 09:00-12:30,14:00-17:00; Su off",
-      "latitude": 49.236361,
-      "longitude": 2.135542,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10924771945"
-      }
-    },
-    {
-      "idService": "sante-prox-60010-pharmacie-leclere-jouen-60012",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Leclere Jouen",
-      "adresse": "1 Place Ambroise Croizat, 60570 Andeville",
-      "implantationCommuneInsee": "60012",
-      "implantationCommuneNom": "Andeville",
-      "telephone": "03 44 52 08 16",
-      "horairesTexte": "Mo 14:00-19:15; Tu-Fr 09:00-12:15,14:00-19:15; Sa 09:00-15:00; Su off",
-      "latitude": 49.25931,
-      "longitude": 2.16569,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11027213697"
-      }
-    },
-    {
-      "idService": "sante-prox-60010-pharmacie-gambier-60139",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Gambier",
-      "adresse": "1 Rue Marc Seguin, 60230 Chambly",
-      "implantationCommuneInsee": "60139",
-      "implantationCommuneNom": "Chambly",
-      "telephone": "01 39 37 20 48",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-18:00; Su off",
-      "latitude": 49.170808,
-      "longitude": 2.246302,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3776036657"
-      }
-    },
-    {
-      "idService": "sante-prox-60010-pharmacie-chambly-centre-60139",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Chambly Centre",
-      "adresse": "79 Place de l'Hôtel de Ville, 60230 Chambly",
-      "implantationCommuneInsee": "60139",
-      "implantationCommuneNom": "Chambly",
-      "telephone": "01 34 70 50 09",
-      "horairesTexte": "Mo-Fr 09:00-13:00,14:00-19:00; Sa 09:00-13:00,14:00-17:30",
-      "latitude": 49.166531,
-      "longitude": 2.24399,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5486299143"
-      }
-    },
-    {
-      "idService": "decheterie-60010-decheterie-de-amblainville-14087412974",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Amblainville",
-      "adresse": "60110 Amblainville",
+      "idService": "finess:600005599",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie de la Poste",
+      "adresse": "97 Rue des Martyrs de la Résistance, 60110, Amblainville",
       "implantationCommuneInsee": "60010",
       "implantationCommuneNom": "Amblainville",
-      "gestionnaire": "CC des Sablons",
-      "latitude": 49.221343,
-      "longitude": 2.129312,
+      "gestionnaire": "Commune de Amblainville",
+      "collecteur": "sante",
+      "latitude": 49.2062,
+      "longitude": 2.1249,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14087412974"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60010-decheterie-de-andeville-60012",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Andeville",
-      "adresse": "60570 Andeville",
-      "implantationCommuneInsee": "60012",
-      "implantationCommuneNom": "Andeville",
-      "gestionnaire": "CC des Sablons",
-      "latitude": 49.252067,
-      "longitude": 2.159155,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12312202434"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60010-dechetterie-de-bornel-60517",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Bornel",
-      "adresse": "Rue ZI d'Outreville, 60540 Puiseux-le-Hauberger",
-      "implantationCommuneInsee": "60517",
-      "implantationCommuneNom": "Puiseux-le-Hauberger",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-bornel/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.204586,
-      "longitude": 2.224958,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189798066"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60010-brigade-de-gendarmerie-meru-60395",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Méru",
       "adresse": "35 Rue Aristide Briand 60110 Méru",
@@ -213,16 +428,72 @@
       "implantationCommuneNom": "Méru",
       "telephone": "03 44 52 39 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.223597,
       "longitude": 2.131455,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60010-brigade-de-gendarmerie-motorisee-saint-crepin-ibouvillers-60570",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie motorisée - Saint-Crépin-Ibouvillers",
+      "adresse": "61 avenue de l'Europe 60149 Saint-Crépin-Ibouvillers",
+      "implantationCommuneInsee": "60570",
+      "implantationCommuneNom": "Saint-Crépin-Ibouvillers",
+      "telephone": "03 44 08 00 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.2682,
+      "longitude": 2.0603,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60010-police-municipale-bornel-60088",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Bornel",
+      "adresse": "Rue de l'Église 60540 Bornel",
+      "implantationCommuneInsee": "60088",
+      "implantationCommuneNom": "Bornel",
+      "collecteur": "gendarmerie",
+      "latitude": 49.2089,
+      "longitude": 2.1915,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60010-police-municipale-meru-60395",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Méru",
       "adresse": "8 Rue Mimaut 60110 Méru",
@@ -232,92 +503,344 @@
       "horaires": [
         "Lundi au Vendredi : 08h30 - 12h00 / 14h00 - 17h30"
       ],
+      "collecteur": "gendarmerie",
       "latitude": 49.234388,
       "longitude": 2.135862,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60010-police-municipale-bornel-60088",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Bornel",
-      "adresse": "Rue de l'Eglise 60540 Bornel",
+      "idService": "culture-prox-60010-bibliotheque-60517",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "64 Rue Grande Rue, 60540 Puiseux-le-Hauberger",
+      "implantationCommuneInsee": "60517",
+      "implantationCommuneNom": "Puiseux-le-Hauberger",
+      "telephone": "03 44 74 90 16",
+      "horairesTexte": "Tu,Th-Fr 15:30-18:00; We 15:00-17:00; Sa 09:00-12:30",
+      "collecteur": "culture",
+      "latitude": 49.215798,
+      "longitude": 2.236775,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/251039871"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/251039871"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60010-bibliotheque-mediatheque-bornel-60088",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Bornel",
+      "adresse": "60540 Bornel",
       "implantationCommuneInsee": "60088",
       "implantationCommuneNom": "Bornel",
-      "latitude": 49.197989,
-      "longitude": 2.207684,
+      "collecteur": "culture",
+      "latitude": 49.201037,
+      "longitude": 2.203417,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13917023689"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13917023689"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60010-brigade-de-gendarmerie-motorisee-saint-crepin-ibouvillers-60570",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie motorisée - Saint-Crépin-Ibouvillers",
-      "adresse": "61 Rue de l'Europe 60149 Saint-Crépin-Ibouvillers",
-      "implantationCommuneInsee": "60570",
-      "implantationCommuneNom": "Saint-Crépin-Ibouvillers",
-      "telephone": "03 44 08 00 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.258571,
-      "longitude": 2.078826,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60010-france-services-bornel-60088",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Bornel",
-      "adresse": "Rue de la Mare 60540 Bornel",
-      "implantationCommuneInsee": "60088",
-      "implantationCommuneNom": "Bornel",
-      "telephone": "03 44 03 60 61",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Mercredi : 09h00 - 12h00",
-        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Bornel",
-      "latitude": 49.192818,
-      "longitude": 2.182626,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60010-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-meru-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Méru",
-      "adresse": "18 Avenue du 11 Novembre 1918 60110 Méru",
+      "idService": "culture-prox-60010-bibliotheque-mediatheque-meru-60395",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Bibliothèque / Médiathèque — Méru",
+      "adresse": "60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
-      "telephone": "32 30",
-      "siteWeb": "https://www.caf.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00 / 13h00 - 16h30",
-        "Vendredi : 09h00 - 12h00 / 13h00 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.229772,
-      "longitude": 2.128034,
+      "collecteur": "culture",
+      "latitude": 49.234558,
+      "longitude": 2.135225,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3137303466"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3137303466"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60010-musee-de-la-nacre-et-de-la-tabletterie-60395",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée de la Nacre et de la Tabletterie",
+      "adresse": "51 Rue Roger Salengro, 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "03 44 22 61 74",
+      "horairesTexte": "Mo,We-Su 14:30-18:30",
+      "collecteur": "culture",
+      "latitude": 49.238463,
+      "longitude": 2.138435,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/147861398"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/147861398"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60010-60613-le-moulin-de-la-noue-182",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Moulin de la Noue",
+      "adresse": "337, rue de Fresne, 60240 Senots",
+      "implantationCommuneInsee": "60613",
+      "implantationCommuneNom": "Senots",
+      "siteWeb": "http://www.camping-lemoulindelanoue.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.2625907,
+      "longitude": 1.9906117,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60010-60309-camping-le-bois-joli-269",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping Parc du Bois Joli",
+      "adresse": "2 rue de Cresne, 60119 Hénonville",
+      "implantationCommuneInsee": "60309",
+      "implantationCommuneNom": "Hénonville",
+      "siteWeb": "https://www.parcduboisjoli.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.2041136,
+      "longitude": 2.04714261,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60010-domaine-de-sandricourt-563",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Domaine de Sandricourt",
+      "adresse": "12 Rue du Château, 60110 Amblainville",
+      "implantationCommuneInsee": "60010",
+      "implantationCommuneNom": "Amblainville",
+      "siteWeb": "https://domainedesandricourt.com/fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.20361,
+      "longitude": 2.14034,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60010-stnahome-bucolique-et-cosy-642",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "STNAHOME - Bucolique et Cosy",
+      "adresse": "38 rue nationale, 60110 Amblainville",
+      "implantationCommuneInsee": "60010",
+      "implantationCommuneNom": "Amblainville",
+      "siteWeb": "http://stnahome.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.20267,
+      "longitude": 2.1206,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60010-stnahome-maison-champetre-643",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "STNAHOME - Maison Champêtre",
+      "adresse": "38 RUE NATIONALE, 60110 Amblainville",
+      "implantationCommuneInsee": "60010",
+      "implantationCommuneNom": "Amblainville",
+      "siteWeb": "https://stnahome.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.205551,
+      "longitude": 2.119694,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60010-stnahome-petite-perle-644",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "STNAHOME - Petite Perle",
+      "adresse": "38 RUE NATIONALE, 60110 Amblainville",
+      "implantationCommuneInsee": "60010",
+      "implantationCommuneNom": "Amblainville",
+      "siteWeb": "https://stnahome.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.20267,
+      "longitude": 2.1206,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60010-stnahome-studio-l-escale-douillette-645",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "STNAHOME- Studio l'Escale Douillette",
+      "adresse": "38 RUE NATIONALE, 60110 Amblainville",
+      "implantationCommuneInsee": "60010",
+      "implantationCommuneNom": "Amblainville",
+      "siteWeb": "https://stnahome.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.20267,
+      "longitude": 2.1206,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60010-60057-office-de-tourisme-beauvais-beauvaisis-489",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Beauvais & Beauvaisis",
+      "adresse": "1 rue Beauregard, 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "siteWeb": "https://visitbeauvais.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4315124,
+      "longitude": 2.0826402,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60010-60395-office-de-tourisme-vexin-en-pays-de-nacre-540",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Vexin en Pays de Nacre",
+      "adresse": "51 rue Roger Salengro, 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "siteWeb": "https://www.tourisme-vexin-nacre.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.2384547,
+      "longitude": 2.13798649,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60010-agence-france-travail-meru-60395",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Agence France Travail MERU",
       "adresse": "6 Rue du 8 Mai 1945 60110 Méru",
       "implantationCommuneInsee": "60395",
@@ -328,18 +851,26 @@
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.231823,
-      "longitude": 2.124773,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60010-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-meru-60395",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Méru",
-      "adresse": "7 Rue Aristide Briand 60110 Méru",
+      "adresse": "5-7 rue Aristide-Briand 60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
       "telephone": "03 44 52 35 80",
@@ -351,18 +882,26 @@
         "Vendredi : 08h45 - 16h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.233112,
-      "longitude": 2.131539,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60010-service-de-gestion-comptable-sgc-meru-60395",
       "categorie": "Service public & France Services",
+      "type": "finances_publiques",
       "nom": "Service de gestion comptable (SGC) - Méru",
-      "adresse": "17 Rue Anatole France 60110 Méru",
+      "adresse": "17 rue Anatole-France 60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
       "telephone": "03 44 22 88 45",
@@ -372,18 +911,26 @@
         "Jeudi au Vendredi : 08h45 - 12h15"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.234123,
-      "longitude": 2.134511,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60010-service-des-impots-des-particuliers-sip-meru-60395",
       "categorie": "Service public & France Services",
+      "type": "finances_publiques",
       "nom": "Service des impôts des particuliers (SIP) - Méru",
-      "adresse": "17 Rue Anatole France 60110 Méru",
+      "adresse": "17 rue Anatole-France 60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
       "telephone": "08 09 40 14 01",
@@ -393,106 +940,127 @@
         "Jeudi au Vendredi : 08h45 - 12h15"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.234123,
-      "longitude": 2.134511,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60010-france-services-bornel-60088",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Bornel",
+      "adresse": "Place de la Mairie Bureau de Poste 60540 Bornel",
+      "implantationCommuneInsee": "60088",
+      "implantationCommuneNom": "Bornel",
+      "telephone": "03 44 03 60 61",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Bornel",
+      "collecteur": "france-services",
+      "latitude": 49.2089,
+      "longitude": 2.1915,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60010-maison-de-justice-et-du-droit-de-meru-et-du-vexin-thelle-sablons-60395",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Maison de justice et du droit de Méru et du Vexin-Thelle-Sablons",
-      "adresse": "Méru",
+      "adresse": "60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
       "telephone": "03 44 52 33 90",
       "gestionnaire": "Administration publique",
-      "latitude": 49.238413,
-      "longitude": 2.127055,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60010-point-justice-maison-de-la-justice-et-du-droit-de-meru-60395",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice Maison de la justice et du droit de Meru",
-      "adresse": "Méru",
+      "adresse": "60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
       "telephone": "03 44 52 33 90",
       "gestionnaire": "Administration publique",
-      "latitude": 49.238413,
-      "longitude": 2.127055,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60010-bibliotheque-mediatheque-meru-60395",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Méru",
-      "adresse": "21 Rue Anatole France, 60110 Méru",
+      "idService": "sp-fs-prox-60010-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-meru-60395",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Méru",
+      "adresse": "18 avenue du 11-Novembre Appartement 106 60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
-      "latitude": 49.234057,
-      "longitude": 2.134279,
+      "telephone": "32 30",
+      "siteWeb": "https://www.caf.fr",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 13h00 - 16h30",
+        "Vendredi : 09h00 - 12h00 / 13h00 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3137303467"
-      }
-    },
-    {
-      "idService": "culture-prox-60010-le-domino-60395",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Le Domino",
-      "adresse": "60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "latitude": 49.234558,
-      "longitude": 2.135225,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3137303466"
-      }
-    },
-    {
-      "idService": "culture-prox-60010-musee-de-la-nacre-et-de-la-tabletterie-60395",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée de la Nacre et de la Tabletterie",
-      "adresse": "51 Rue Roger Salengro, 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 22 61 74",
-      "horairesTexte": "Mo,We-Su 14:30-18:30",
-      "latitude": 49.238463,
-      "longitude": 2.138435,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/147861398"
-      }
-    },
-    {
-      "idService": "culture-prox-60010-bibliotheque-mediatheque-bornel-60088",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Bornel",
-      "adresse": "60540 Bornel",
-      "implantationCommuneInsee": "60088",
-      "implantationCommuneNom": "Bornel",
-      "latitude": 49.201037,
-      "longitude": 2.203417,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13917023689"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60639-mairie-tille",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Tillé",
       "adresse": "5 Rue de l'Eglise 60000 Tillé",
@@ -25,252 +26,389 @@
         "Mercredi : 10h00 - 12h00 / 16h00 - 18h00"
       ],
       "gestionnaire": "Commune de Tillé",
+      "collecteur": "mairies",
       "latitude": 49.464086,
       "longitude": 2.112348,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-60639-pharmacie-dusehu-1785346626",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60639-sirene-sante-39271289900021",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Anne-Catherine Ginfray (collin)",
+      "adresse": "CENTRE HOSPITALIER AVENUE LEON BLUM 60000 BEAUVAIS",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "gestionnaire": "FRANCOIS MAUVAIS",
+      "collecteur": "sante",
+      "latitude": 49.450378647,
+      "longitude": 2.0710464313,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39271289900021"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39271289900021"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49335676000014"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81322769100017"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44358227500014"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60639-sirene-sante-51239385100013",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Sif El Hak Bendjaballah",
+      "adresse": "CENTRE HOSPITALIER DE BEAUVAIS AVENUE LEON BLUM 60000 BEAUVAIS",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "gestionnaire": "SIF EL HAK BENDJABALLAH",
+      "collecteur": "sante",
+      "latitude": 49.450378647,
+      "longitude": 2.0710464313,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51239385100013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51239385100013"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60639-sirene-sante-35383951700037",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Anne Luycx (bore)",
+      "adresse": "CENTRE HOSPITALIER DE BEAUVAIS AVENUE LEON BLUM 60000 BEAUVAIS",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "gestionnaire": "ANNE LUYCX (BORE)",
+      "collecteur": "sante",
+      "latitude": 49.450378647,
+      "longitude": 2.0710464313,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35383951700037"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35383951700037"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60639-sirene-sante-52048539200036",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Malgorzata Mistarz (rudzinska)",
+      "adresse": "MAISON MEDICALE VILLERS SUR THERE 1 CHEMIN DU CALVAIRE 60000 ALLONNE",
+      "implantationCommuneInsee": "60009",
+      "implantationCommuneNom": "Allonne",
+      "gestionnaire": "MALGORZATA MISTARZ (RUDZINSKA)",
+      "collecteur": "sante",
+      "latitude": 49.4126608508482,
+      "longitude": 2.13739479645433,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52048539200036"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52048539200036"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60639-ameli-cabinet-60057-60057-15-nully-d-hecourt",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ISABELLE MAIGRET (Médecin Généraliste)",
+      "adresse": "15 RUE NULLY D HECOURT, 60000, Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 06 98 19",
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "sante",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-cabinet-60639-60639-residence-pruniers",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MARIE JEANNE GRAVEL (Médecin Généraliste)",
+      "adresse": "RESIDENCE LES PRUNIERS, 60000, Tillé",
+      "implantationCommuneInsee": "60639",
+      "implantationCommuneNom": "Tillé",
+      "telephone": "03 44 06 55 33",
+      "gestionnaire": "Commune de Tillé",
+      "collecteur": "sante",
+      "latitude": 49.4669,
+      "longitude": 2.1204,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60639-ameli-cabinet-60057-60057-6-louis-graves",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MARIE-ADELINE TOUSSAINT (Médecin Généraliste)",
+      "adresse": "6 RUE LOUIS GRAVES, 60000, Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "sante",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60639-ameli-cabinet-60057-60057-36-salvador-allende",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (3 Médecins Généralistes : Dr MAXIME METRON, Dr FLORENT JENDRZEJEWSKI, Dr DELOR NYABEN FONZE)",
+      "adresse": "36 AVENUE SALVADOR ALLENDE, 60000, Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "02 33 01 53 41",
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "sante",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60639-sirene-sante-48995626800010",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Caron",
+      "adresse": "CTRE CIAL INTERMARCHE NORD 40 AVENUE DU 8 MAI 1945 60000 BEAUVAIS",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "gestionnaire": "PHARMACIE CARON",
+      "collecteur": "sante",
+      "latitude": 49.4424065212295,
+      "longitude": 2.09400266478897,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48995626800010"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48995626800010"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60639-finess-600003149",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de la Neuville en Hez",
+      "adresse": "126 Rue du Général de Gaulle, 60510, Bonlier",
+      "implantationCommuneInsee": "60081",
+      "implantationCommuneNom": "Bonlier",
+      "gestionnaire": "Commune de Bonlier",
+      "collecteur": "sante",
+      "latitude": 49.4735,
+      "longitude": 2.1489,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-60639-pharmacie-dusehu-59-rue-de-l-ile-de-france-60000-tille",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie Dusehu",
-      "adresse": "59 Rue de l'Île-de-France, 60000 Tillé",
+      "adresse": "59 RUE DE L ILE DE FRANCE, 60000, Tillé",
       "implantationCommuneInsee": "60639",
       "implantationCommuneNom": "Tillé",
       "telephone": "03 44 45 61 57",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-20:00; Sa 09:00-12:30; Su off",
-      "latitude": 49.465259,
-      "longitude": 2.109269,
+      "gestionnaire": "Commune de Tillé",
+      "collecteur": "sante",
+      "latitude": 49.4669,
+      "longitude": 2.1204,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1785346626"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60639-pharmacie-caron-60057",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Caron",
-      "adresse": "40 Avenue du 8 Mai 1945, 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 10 33 10",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-19:30; Su off",
-      "latitude": 49.442063,
-      "longitude": 2.094725,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/604365383"
-      }
-    },
-    {
-      "idService": "sante-prox-60639-urgences-medecins-oise-60057",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Urgences Médecins Oise",
-      "adresse": "1 Rue de Crèvecœur, 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 66 44 66",
-      "siteWeb": "https://medic-clic.fr",
-      "horairesTexte": "24/7",
-      "latitude": 49.453921,
-      "longitude": 2.07459,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12307509555"
-      }
-    },
-    {
-      "idService": "sante-prox-60639-pharmacie-des-champs-dolent-60057",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie des Champs Dolent",
-      "adresse": "1 Square des Champs Dolents, 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 05 68 33",
-      "horairesTexte": "Mo-Fr 08:45-12:30,14:00-19:30; Sa 08:45-12:30,14:00-17:00; Su off",
-      "latitude": 49.436704,
-      "longitude": 2.098428,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7725163922"
-      }
-    },
-    {
-      "idService": "sante-prox-60639-pharmacie-marissel-60057",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Marissel",
-      "adresse": "124 Rue de Clermont, 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 45 13 02",
-      "horairesTexte": "Mo off; Tu-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; Su off",
-      "latitude": 49.431992,
-      "longitude": 2.100531,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/685652286"
-      }
-    },
-    {
-      "idService": "sante-prox-60639-pharmacie-notre-dame-du-thil-pithon-60057",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Notre-Dame du Thil - Pithon",
-      "adresse": "87 Rue de Calais, 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 45 14 36",
-      "horairesTexte": "Mo-Fr 08:45-12:30,14:00-19:30; Sa 08:45-12:30,14:00-18:30; Su off",
-      "latitude": 49.439053,
-      "longitude": 2.082026,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10921334444"
-      }
-    },
-    {
-      "idService": "sante-prox-60639-centre-hospitalier-simone-veil-de-beauvais-60057",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Centre hospitalier Simone Veil de Beauvais",
-      "adresse": "60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 11 21 21",
-      "siteWeb": "https://ch-beauvais.fr/",
-      "latitude": 49.44858,
-      "longitude": 2.070054,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/585769191"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60639-decheterie-de-troissereux-60646",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Troissereux",
-      "adresse": "60112 Troissereux",
-      "implantationCommuneInsee": "60646",
-      "implantationCommuneNom": "Troissereux",
-      "gestionnaire": "CA du Beauvaisis",
-      "latitude": 49.471051,
-      "longitude": 2.082297,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13752649881"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60639-decheterie-de-la-communaute-d-agglomeration-du-beauvaisis-cab-60628",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Décheterie de la Communauté d’Agglomération du Beauvaisis (CAB)",
-      "adresse": "6 Rue Marius Doffoy, 60510 Therdonne",
-      "implantationCommuneInsee": "60628",
-      "implantationCommuneNom": "Therdonne",
-      "telephone": "03 44 15 68 03",
-      "siteWeb": "https://www.beauvaisis.fr/collecte-des-dechets/les-dechetteries.html",
-      "horairesTexte": "Apr-Sep Mo-Sa 09:00-12:50,14:00-17:50; Apr-Sep Su 09:00-12:50; Oct-Mar Mo-Sa 09:00-12:50,14:00-16:50; Oct-Mar Su 09:00-12:50",
-      "gestionnaire": "CA du Beauvaisis",
-      "latitude": 49.440018,
-      "longitude": 2.129194,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1216241313"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60639-decheterie-de-beauvais-60057",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Beauvais",
-      "adresse": "60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "gestionnaire": "CA du Beauvaisis",
-      "latitude": 49.462364,
-      "longitude": 2.071175,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6076432790"
-      }
-    },
-    {
-      "idService": "secu-60639-police-municipale-tille",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Tillé",
-      "adresse": "5 Rue de l'Eglise 60000 Tillé",
+      "idService": "siret:75162829800018",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Dusehu",
+      "adresse": "59 RUE DE L'ILE DE FRANCE 60000 TILLE",
       "implantationCommuneInsee": "60639",
       "implantationCommuneNom": "Tillé",
-      "telephone": "03 44 48 13 11",
-      "latitude": 49.464086,
-      "longitude": 2.112348,
+      "gestionnaire": "PHARMACIE DUSEHU",
+      "collecteur": "sante",
+      "latitude": 49.4653427403661,
+      "longitude": 2.10897290601404,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75162829800018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75162829800018"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60639-police-municipale-beauvais-60057",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Beauvais",
-      "adresse": "Rue de Buzanval 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "latitude": 49.432364,
-      "longitude": 2.085691,
+      "idService": "sante-prox-60639-finess-600004196",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Selurl Pharmacie Cordier",
+      "adresse": "11 Rue du Général De Gaulle, 60510, Bonlier",
+      "implantationCommuneInsee": "60081",
+      "implantationCommuneNom": "Bonlier",
+      "gestionnaire": "Commune de Bonlier",
+      "collecteur": "sante",
+      "latitude": 49.4735,
+      "longitude": 2.1489,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60639-gendarmerie-peloton-motorise-beauvais-60057",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Gendarmerie - Peloton motorisé - Beauvais",
-      "adresse": "Rue Beauregard 60000 Beauvais",
+      "adresse": "Autoroute A16, sortie 15 Beauvais-Nord 60000 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
       "telephone": "03 44 10 50 20",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.430639,
-      "longitude": 2.081551,
+      "collecteur": "gendarmerie",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60639-groupement-de-gendarmerie-departementale-oise-60057",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Groupement de gendarmerie départementale - Oise",
-      "adresse": "5bis Boulevard Saint-Jean 60000 Beauvais",
+      "adresse": "5 bis boulevard Saint-Jean 60000 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
       "telephone": "03 44 06 17 07",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.428562,
-      "longitude": 2.07521,
+      "collecteur": "gendarmerie",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60639-direction-interdepartementale-de-la-police-nationale-dipn-oise-60057",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Direction interdépartementale de la police nationale (DIPN) - Oise",
       "adresse": "135 Rue des Déportés 60000 Beauvais",
@@ -278,18 +416,370 @@
       "implantationCommuneNom": "Beauvais",
       "telephone": "03 44 89 80 00",
       "siteWeb": "https://www.police-nationale.interieur.gouv.fr/",
+      "collecteur": "gendarmerie",
       "latitude": 49.422476,
       "longitude": 2.074762,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60639-police-municipale-beauvais-60057",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Beauvais",
+      "adresse": "Rue de Buzanval 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "collecteur": "gendarmerie",
+      "latitude": 49.432364,
+      "longitude": 2.085691,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-60639-police-municipale-tille",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Tillé",
+      "adresse": "5 Rue de l'Eglise 60000 Tillé",
+      "implantationCommuneInsee": "60639",
+      "implantationCommuneNom": "Tillé",
+      "telephone": "03 44 48 13 11",
+      "collecteur": "gendarmerie",
+      "latitude": 49.464086,
+      "longitude": 2.112348,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60639-bibliotheque-universitaire-60057",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque universitaire",
+      "adresse": "60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "collecteur": "culture",
+      "latitude": 49.461184,
+      "longitude": 2.071137,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6085000595"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6085000595"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60639-espace-culturel-francois-mitterrand-60057",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Espace culturel François Mitterrand",
+      "adresse": "60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 15 67 02",
+      "siteWeb": "https://mediatheques.beauvaisis.fr/bib/en-lire-plus/id/3",
+      "horairesTexte": "Mo,Su off; Tu,Th,Fr 13:00-18:30; We 09:30-18:30; Sa 09:30-18:00",
+      "collecteur": "culture",
+      "latitude": 49.433766,
+      "longitude": 2.087622,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/874357135"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/874357135"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60639-le-plateau-60057",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Théâtre",
+      "nom": "Le Plateau",
+      "adresse": "60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "collecteur": "culture",
+      "latitude": 49.445647,
+      "longitude": 2.080686,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2231603661"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2231603661"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60639-mediatheque-argentine-60057",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Argentine",
+      "adresse": "60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 15 67 30",
+      "siteWeb": "https://mediatheques.beauvaisis.fr",
+      "horairesTexte": "Mo,Su off; Tu,Th,Fr 13:30-18:00; We 09:30-12:00,13:30-18:30; Sa 09:30-12:00,13:30-18:00",
+      "collecteur": "culture",
+      "latitude": 49.436957,
+      "longitude": 2.099705,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/876223773"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/876223773"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60639-60583-camping-a-la-ferme-la-vie-nature-695",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping à la Ferme - la Vie Nature",
+      "adresse": "2 Grande Rue, 60155 Saint-Léger-en-Bray",
+      "implantationCommuneInsee": "60583",
+      "implantationCommuneNom": "Saint-Léger-en-Bray",
+      "siteWeb": "https://www.campingbeauvais.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.394462,
+      "longitude": 2.017942,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60639-60103-camping-de-la-trye-751",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Trye",
+      "adresse": "15 RUE GEORGE SAND, 60510 Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "collecteur": "tourisme",
+      "latitude": 49.4077688601118,
+      "longitude": 2.24105597789872,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50133699400030"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50133699400030"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60639-au-nid-de-tille-529",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Au Nid de Tillé",
+      "adresse": "2, allée des Erables, 60000 Tillé",
+      "implantationCommuneInsee": "60639",
+      "implantationCommuneNom": "Tillé",
+      "collecteur": "tourisme",
+      "latitude": 49.4666758,
+      "longitude": 2.11489575,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60639-aux-5-sens-530",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Aux 5 Sens",
+      "adresse": "258, rue des châtaigniers Morlaine, 60000 Tillé",
+      "implantationCommuneInsee": "60639",
+      "implantationCommuneNom": "Tillé",
+      "siteWeb": "http://www.aux-5-sens-maison-hotes.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.4597732,
+      "longitude": 2.1374246,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60639-ibis-budget-beauvais-aeroport-248",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Hôtel Ibis Budget Beauvais Aéroport",
+      "adresse": "53 Rue du Moulin, 60000 Tillé",
+      "implantationCommuneInsee": "60639",
+      "implantationCommuneNom": "Tillé",
+      "siteWeb": "https://all.accor.com/hotel/B632/index.fr.shtml",
+      "collecteur": "tourisme",
+      "latitude": 49.4637821,
+      "longitude": 2.11853169,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60639-60057-agence-oise-tourisme-713",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Agence Oise Tourisme",
+      "adresse": "22 place de la préfecture, 60008 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "siteWeb": "https://www.oisetourisme-pro.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.4374991,
+      "longitude": 2.075185,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60639-60057-office-de-tourisme-beauvais-beauvaisis-489",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Beauvais & Beauvaisis",
+      "adresse": "1 rue Beauregard, 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "siteWeb": "https://visitbeauvais.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4315124,
+      "longitude": 2.0826402,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60639-cap-emploi-oise-60057",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Cap emploi - Oise",
+      "adresse": "7 rue des Tanneurs Centre des Tanneurs 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 15 66 66",
+      "siteWeb": "https://www.capemploi-60.com",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60639-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-beauvais-60057",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Beauvais",
-      "adresse": "13 Rue Jean Monnet 60000 Beauvais",
+      "adresse": "13 rue Jean-Monnet Maison de l'emploi et de la formation du Pays du Grand Beauvaisis 60000 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
       "telephone": "03 60 56 60 60",
@@ -299,99 +789,143 @@
         "Vendredi : 08h30 - 12h00 / 13h30 - 16h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.4456,
-      "longitude": 2.101103,
+      "collecteur": "service-public",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60639-chambre-de-metiers-et-de-l-artisanat-cma-oise-60057",
+      "idService": "sp-fs-prox-60639-france-services-beauvais-maji-60057",
       "categorie": "Service public & France Services",
-      "nom": "Chambre de métiers et de l'artisanat (CMA) - Oise",
-      "adresse": "3 Rue Léonard de Vinci 60000 Beauvais",
+      "type": "france_services",
+      "nom": "France services - Beauvais - MAJI",
+      "adresse": "28 rue de Gascogne 60000 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
-      "telephone": "09 86 86 30 06",
-      "siteWeb": "http://www.cma-hautsdefrance.fr",
+      "telephone": "03 44 79 40 62",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi au Vendredi : 08h00 - 12h00 / 13h00 - 16h30"
+        "Lundi au Jeudi : 09h30 - 12h00 / 13h30 - 16h30",
+        "Vendredi : 13h30 - 16h30"
       ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.445461,
-      "longitude": 2.099283,
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "france-services",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60639-agence-france-travail-beauvais-mykonos-60057",
+      "idService": "sp-fs-prox-60639-france-services-beauvais-malherbe-60057",
       "categorie": "Service public & France Services",
-      "nom": "Agence France Travail BEAUVAIS MYKONOS",
-      "adresse": "2 Rue de Sétubal 60000 Beauvais",
+      "type": "france_services",
+      "nom": "France services - Beauvais - Malherbe",
+      "adresse": "6 rue Malherbe 60000 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "telephone": "03 44 79 42 50",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
+        "Lundi au Mercredi : 09h00 - 12h30 / 13h45 - 17h00",
+        "Jeudi : 13h45 - 16h45",
+        "Vendredi : 09h00 - 12h30 / 13h45 - 16h45"
       ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.43878,
-      "longitude": 2.105986,
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "france-services",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60639-caisse-primaire-d-assurance-maladie-cpam-de-l-oise-siege-de-beauvais-60057",
+      "idService": "sp-fs-prox-60639-france-services-beauvais-malice-60057",
       "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Oise - siège de Beauvais",
-      "adresse": "1 Rue de Savoie 60000 Beauvais",
+      "type": "france_services",
+      "nom": "France services - Beauvais - Malice",
+      "adresse": "Rue du Dr Magnier 60000 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
+      "telephone": "03 44 79 38 90",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 17h00"
+        "Lundi : 13h30 - 17h30",
+        "Mardi au Vendredi : 09h30 - 12h00 / 13h30 - 17h30"
       ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.437953,
-      "longitude": 2.099374,
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "france-services",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60639-chambre-d-agriculture-oise-60057",
+      "idService": "sp-fs-prox-60639-france-services-beauvais-mja-60057",
       "categorie": "Service public & France Services",
-      "nom": "Chambre d'agriculture - Oise",
-      "adresse": "Rue Frère Gagne 60000 Beauvais",
+      "type": "france_services",
+      "nom": "France services - Beauvais - MJA",
+      "adresse": "2 rue Hector Berlioz 60000 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 11 44 11",
-      "siteWeb": "https://www.hautsdefrance.chambres-agriculture.fr",
+      "telephone": "03 44 79 39 70",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi au Jeudi : 08h15 - 12h15 / 13h30 - 17h30",
-        "Vendredi : 08h15 - 12h15 / 13h30 - 16h30"
+        "Lundi au Jeudi : 09h30 - 12h00 / 13h30 - 18h30",
+        "Vendredi : 13h30 - 18h30"
       ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.458243,
-      "longitude": 2.069402,
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "france-services",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60639-conseil-de-prud-hommes-de-beauvais-60057",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Conseil de prud'hommes de Beauvais",
-      "adresse": "Beauvais",
+      "adresse": "60000 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
       "telephone": "03 44 79 60 70",
@@ -400,106 +934,42 @@
         "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 16h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.439313,
-      "longitude": 2.087881,
+      "collecteur": "service-public",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60639-point-justice-de-l-espace-morvan-de-beauvais-60057",
-      "categorie": "Service public & France Services",
-      "nom": "Point-justice de l'Espace Morvan de Beauvais",
-      "adresse": "Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 52 07 89",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.439313,
-      "longitude": 2.087881,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60639-pole-specialise-en-matiere-de-violence-intrafamiliales-du-tribunal-judiciaire-de-beauvais-60057",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Pôle spécialisé en matière de violence intrafamiliales du Tribunal judiciaire de Beauvais",
-      "adresse": "Beauvais",
+      "adresse": "60000 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
       "gestionnaire": "Administration publique",
-      "latitude": 49.439313,
-      "longitude": 2.087881,
+      "collecteur": "service-public",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60639-bibliotheque-universitaire-60057",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque universitaire",
-      "adresse": "60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "latitude": 49.461184,
-      "longitude": 2.071137,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6085000595"
-      }
-    },
-    {
-      "idService": "culture-prox-60639-cinema-agnes-varda-60057",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Cinéma Agnès Varda",
-      "adresse": "60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "latitude": 49.437185,
-      "longitude": 2.099965,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3631742705"
-      }
-    },
-    {
-      "idService": "culture-prox-60639-mediatheque-argentine-60057",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Argentine",
-      "adresse": "60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 15 67 30",
-      "siteWeb": "https://mediatheques.beauvaisis.fr",
-      "horairesTexte": "Mo,Su off; Tu,Th,Fr 13:30-18:00; We 09:30-12:00,13:30-18:30; Sa 09:30-12:00,13:30-18:00",
-      "latitude": 49.436957,
-      "longitude": 2.099705,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/876223773"
-      }
-    },
-    {
-      "idService": "culture-prox-60639-l-ouvre-boite-60057",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "L'Ouvre Boite",
-      "adresse": "60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "latitude": 49.436827,
-      "longitude": 2.099713,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/106254393"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

@@ -12,9 +12,10 @@
     {
       "idService": "mairie-60698-mairie-wacquemoulin",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Wacquemoulin",
-      "adresse": "4 Place de la Mairie 60420 Wacquemoulin",
+      "adresse": "4 place de la Mairie 60420 Wacquemoulin",
       "implantationCommuneInsee": "60698",
       "implantationCommuneNom": "Wacquemoulin",
       "telephone": "03 44 42 23 36",
@@ -23,186 +24,258 @@
         "Lundi au Mardi : 08h30 - 12h00 / 13h30 - 15h30"
       ],
       "gestionnaire": "Commune de Wacquemoulin",
-      "latitude": 49.502207,
-      "longitude": 2.61668,
+      "collecteur": "mairies",
+      "latitude": 49.5082,
+      "longitude": 2.6217,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60698-pharmacie-plotin-60643",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Plotin",
-      "adresse": "29 Grande Rue, 60420 Tricot",
+      "idService": "sante-prox-60698-sirene-sante-79530729700023",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Bertrand Metayer",
+      "adresse": "42 B RUE DE PARIS 60200 COMPIEGNE",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "gestionnaire": "BERTRAND METAYER",
+      "collecteur": "sante",
+      "latitude": 49.413698341265,
+      "longitude": 2.82183328393199,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79530729700023"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79530729700023"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60698-sirene-sante-38464539600019",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Christian Troivaux",
+      "adresse": "CENTRE HOSPITALIER 42 RUE DE PARIS 60200 COMPIEGNE",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "gestionnaire": "CHRISTIAN TROIVAUX",
+      "collecteur": "sante",
+      "latitude": 49.41369942,
+      "longitude": 2.8218332458,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38464539600019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38464539600019"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60698-maison-sante-60014-60014-3-d-oresmaux",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "LA MAISON de SANTE Cabinet du Dr Dominique Rauzier",
+      "adresse": "3 RUE D'ORESMAUX, 60130, Angivillers",
+      "implantationCommuneInsee": "60014",
+      "implantationCommuneNom": "Angivillers",
+      "telephone": "03 44 50 87 00",
+      "gestionnaire": "Commune de Angivillers",
+      "collecteur": "sante",
+      "latitude": 49.4893,
+      "longitude": 2.5001,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60698-sirene-sante-80774436200011",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Pole Prevention de la Maison de Sante Almaguil",
+      "adresse": "364 RUE PENNELLIER 60190 LA NEUVILLE ROY",
+      "implantationCommuneInsee": "60456",
+      "implantationCommuneNom": "La Neuville-Roy",
+      "gestionnaire": "POLE PREVENTION DE LA MAISON DE SANTE ALMAGUIL",
+      "collecteur": "sante",
+      "latitude": 49.483885003,
+      "longitude": 2.5740943058,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200011"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200011"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60698-ameli-cabinet-60456-60456-354-fernand-pennelier",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr LAURE DECOUDU (Médecin Généraliste)",
+      "adresse": "354 RUE FERNAND PENNELIER, 60190, La Neuville-Roy",
+      "implantationCommuneInsee": "60456",
+      "implantationCommuneNom": "La Neuville-Roy",
+      "gestionnaire": "Commune de La Neuville-Roy",
+      "collecteur": "sante",
+      "latitude": 49.4791,
+      "longitude": 2.582,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60698-ameli-cabinet-60643-60643-1b-saint-antoine",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr SOFIANE OUSSAID (Médecin Généraliste)",
+      "adresse": "1B RUE SAINT ANTOINE, 60420, Tricot",
       "implantationCommuneInsee": "60643",
       "implantationCommuneNom": "Tricot",
-      "telephone": "03 44 51 02 82",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00,14:00-18:00; Su off",
-      "latitude": 49.561284,
-      "longitude": 2.587542,
+      "telephone": "03 44 68 39 24",
+      "gestionnaire": "Commune de Tricot",
+      "collecteur": "sante",
+      "latitude": 49.5628,
+      "longitude": 2.583,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12730731025"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60698-elodie-carlu-60533",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Elodie Carlu",
-      "adresse": "Rue Jean Marc Jullien, 60490 Ressons-sur-Matz",
+      "idService": "sante-prox-60698-ameli-cabinet-60533-60533-114-georges-latapie",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr OCEANE BLANC TOUSSAINTS, Dr STEPHANE TOUSSAINTS)",
+      "adresse": "114 RUE GEORGES LATAPIE, 60490, Ressons-sur-Matz",
       "implantationCommuneInsee": "60533",
       "implantationCommuneNom": "Ressons-sur-Matz",
-      "latitude": 49.534053,
-      "longitude": 2.740433,
+      "telephone": "03 64 88 01 30",
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "sante",
+      "latitude": 49.534,
+      "longitude": 2.7318,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6375910698"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60698-pharmacie-van-vynckt-60374",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Van Vynckt",
-      "adresse": "15 Rue de Saint-Just, 60420 Maignelay-Montigny",
-      "implantationCommuneInsee": "60374",
-      "implantationCommuneNom": "Maignelay-Montigny",
-      "telephone": "03 44 51 14 12",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00,14:00-18:00",
-      "latitude": 49.551689,
-      "longitude": 2.51502,
+      "idService": "sante-prox-60698-finess-600004444",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Clerbout - Kukla",
+      "adresse": "131 Rue Georges Latapie, 60490, Belloy",
+      "implantationCommuneInsee": "60061",
+      "implantationCommuneNom": "Belloy",
+      "gestionnaire": "Commune de Belloy",
+      "collecteur": "sante",
+      "latitude": 49.5335,
+      "longitude": 2.6539,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1827773021"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60698-professionnel-de-sante-maignelay-montigny-60374",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Professionnel de santé — Maignelay-Montigny",
-      "adresse": "60420 Maignelay-Montigny",
-      "implantationCommuneInsee": "60374",
-      "implantationCommuneNom": "Maignelay-Montigny",
-      "latitude": 49.548959,
-      "longitude": 2.511873,
+      "idService": "sante-prox-60698-finess-600006738",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Outurquin",
+      "adresse": "28 Rue de Flandres, 60490, Belloy",
+      "implantationCommuneInsee": "60061",
+      "implantationCommuneNom": "Belloy",
+      "gestionnaire": "Commune de Belloy",
+      "collecteur": "sante",
+      "latitude": 49.5335,
+      "longitude": 2.6539,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1827773034"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60698-pharmacie-du-centre-60223",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Centre",
-      "adresse": "25 Rue de l'Hôtel de Ville, 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 41 30 07",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:15; Sa 09:00-12:30,14:00-17:00; Su off",
-      "latitude": 49.425338,
-      "longitude": 2.640905,
+      "idService": "sante-prox-60698-ameli-pharma-60456-seleurl-pharmacie-balligny-73-rue-de-paris-60190-la-neuville-roy",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELEURL Pharmacie BALLIGNY",
+      "adresse": "73 RUE DE PARIS, 60190, La Neuville-Roy",
+      "implantationCommuneInsee": "60456",
+      "implantationCommuneNom": "La Neuville-Roy",
+      "telephone": "03 44 51 73 05",
+      "gestionnaire": "Commune de La Neuville-Roy",
+      "collecteur": "sante",
+      "latitude": 49.4791,
+      "longitude": 2.582,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10934580413"
-      }
-    },
-    {
-      "idService": "sante-prox-60698-pharmacie-lefevbre-60223",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Lefevbre",
-      "adresse": "2 Rue Élisa Baré, 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 41 33 11",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-17:00; Su off",
-      "latitude": 49.423145,
-      "longitude": 2.636487,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4926794888"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60698-dechetterie-la-neuville-roy-60418",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie La Neuville-Roy",
-      "adresse": "60190 Montiers",
-      "implantationCommuneInsee": "60418",
-      "implantationCommuneNom": "Montiers",
-      "telephone": "03 44 78 71 44",
-      "horairesTexte": "Mar-Oct Mo,We,Fr,Sa 14:00-18:00; Mar-Oct Fr,Sa 09:00-12:00; Nov-Feb Mo,We,Fr,Sa 14:00-17:00; Nov-Feb Fr,Sa 09:00-12:00; Tu,Th,Su off",
-      "gestionnaire": "Communauté de communes du Plateau Picard",
-      "latitude": 49.492155,
-      "longitude": 2.565886,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189805719"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60698-decheterie-de-maignelay-montigny-60158",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Maignelay-Montigny",
-      "adresse": "60420 Coivrel",
-      "implantationCommuneInsee": "60158",
-      "implantationCommuneNom": "Coivrel",
-      "telephone": "03 44 51 49 90",
-      "horairesTexte": "Mar-Oct Mo-Sa 14:00-18:00; Mar-Oct Tu,Sa 09:00-12:00; Mar-Oct Fr 08:00-12:00; Nov-Feb Mo-Sa 14:00-17:00; Nov-Feb Sa 09:00-12:00",
-      "gestionnaire": "Communauté de Communes du Plateau Picard",
-      "latitude": 49.554184,
-      "longitude": 2.531833,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/312568273"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60698-dechetterie-de-estrees-saint-denis-60223",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Estrées-Saint-Denis",
-      "adresse": "Rue de Compiègne, 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-estrees-saint-denis/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.43057,
-      "longitude": 2.65323,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/842259417"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60698-dechetterie-de-ressons-sur-matz-60533",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Ressons-sur-Matz",
-      "adresse": "60490 Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-ressons-sur-matz/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.533727,
-      "longitude": 2.74098,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/682599684"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60698-brigade-de-gendarmerie-la-neuville-roy-60456",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - La Neuville-Roy",
       "adresse": "Rue de la Sucrerie 60190 La Neuville-Roy",
@@ -210,33 +283,24 @@
       "implantationCommuneNom": "La Neuville-Roy",
       "telephone": "03 44 51 58 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.491048,
       "longitude": 2.566717,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60698-brigade-de-gendarmerie-estrees-saint-denis-60223",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Estrées-Saint-Denis",
-      "adresse": "162 Avenue de Flandres 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 91 62 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.433296,
-      "longitude": 2.642007,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60698-brigade-de-gendarmerie-maignelay-montigny-60374",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Maignelay-Montigny",
       "adresse": "11 Rue de Saint-just 60420 Maignelay-Montigny",
@@ -244,33 +308,445 @@
       "implantationCommuneNom": "Maignelay-Montigny",
       "telephone": "03 44 51 55 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.551721,
       "longitude": 2.517168,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60698-brigade-de-gendarmerie-ressons-sur-matz-60533",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Ressons-sur-Matz",
+      "adresse": "220 rue de Belloy 60490 Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "telephone": "03 44 42 79 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.534,
+      "longitude": 2.7318,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60698-police-municipale-maignelay-montigny-60374",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Maignelay-Montigny",
       "adresse": "Rue Francois Mitterrand 60420 Maignelay-Montigny",
       "implantationCommuneInsee": "60374",
       "implantationCommuneNom": "Maignelay-Montigny",
+      "collecteur": "gendarmerie",
       "latitude": 49.548439,
       "longitude": 2.511534,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60698-jeanne-moreau-60581",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Jeanne Moreau",
+      "adresse": "69 Rue de Beauvais, 60130 Saint-Just-en-Chaussée",
+      "implantationCommuneInsee": "60581",
+      "implantationCommuneNom": "Saint-Just-en-Chaussée",
+      "collecteur": "culture",
+      "latitude": 49.505269,
+      "longitude": 2.430182,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1789736433"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1789736433"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60698-la-maison-du-circuit-des-chars-la-bataille-du-matz-60168",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "La Maison du circuit des chars & la Bataille du Matz",
+      "adresse": "60420 Courcelles-Epayelles",
+      "implantationCommuneInsee": "60168",
+      "implantationCommuneNom": "Courcelles-Epayelles",
+      "telephone": "06 44 32 90 61",
+      "collecteur": "culture",
+      "latitude": 49.568241,
+      "longitude": 2.625288,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12385269268"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12385269268"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60698-mediatheque-anne-frank-60581",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Anne Frank",
+      "adresse": "60130 Saint-Just-en-Chaussée",
+      "implantationCommuneInsee": "60581",
+      "implantationCommuneNom": "Saint-Just-en-Chaussée",
+      "collecteur": "culture",
+      "latitude": 49.505758,
+      "longitude": 2.43526,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1791569387"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1791569387"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60698-musee-de-la-sucrerie-de-francieres-60254",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée de la Sucrerie de Francières",
+      "adresse": "12 Hameau de la Sucrerie, 60190 Francières",
+      "implantationCommuneInsee": "60254",
+      "implantationCommuneNom": "Francières",
+      "siteWeb": "https://sucrerie-francieres.fr/visiter-la-sucrerie/",
+      "collecteur": "culture",
+      "latitude": 49.453305,
+      "longitude": 2.653596,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1534283775"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1534283775"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60698-60483-camping-aestiva-724",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping Aestiva",
+      "adresse": "24 rue Saint Claude, 60490 Orvillers-Sorel",
+      "implantationCommuneInsee": "60483",
+      "implantationCommuneNom": "Orvillers-Sorel",
+      "siteWeb": "http://camping-sorel.com",
+      "collecteur": "tourisme",
+      "latitude": 49.566949,
+      "longitude": 2.708506,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60698-60483-camping-de-sorel-185",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de Sorel",
+      "adresse": "24 Rue Saint-Claude, 60490 Orvillers-Sorel",
+      "implantationCommuneInsee": "60483",
+      "implantationCommuneNom": "Orvillers-Sorel",
+      "siteWeb": "http://www.aestiva.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.56726,
+      "longitude": 2.70832,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60698-60394-le-nid-702",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Le Nid",
+      "adresse": "6 Rue de l'Église, 60420 Ménévillers",
+      "implantationCommuneInsee": "60394",
+      "implantationCommuneNom": "Ménévillers",
+      "collecteur": "tourisme",
+      "latitude": 49.519537,
+      "longitude": 2.605471,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60698-60440-mon-petit-studio-450",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Mon Petit Studio",
+      "adresse": "68 Rue du Faubourg, 60190 Moyenneville",
+      "implantationCommuneInsee": "60440",
+      "implantationCommuneNom": "Moyenneville",
+      "collecteur": "tourisme",
+      "latitude": 49.4876857,
+      "longitude": 2.6348148,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60698-60456-villa-b-491",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Villa B",
+      "adresse": "113 rue de la libération, 60190 La Neuville-Roy",
+      "implantationCommuneInsee": "60456",
+      "implantationCommuneNom": "La Neuville-Roy",
+      "collecteur": "tourisme",
+      "latitude": 49.482399,
+      "longitude": 2.589068,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60698-60159-office-de-tourisme-de-l-agglomeration-de-compiegne-484",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme de l'Agglomération de Compiègne",
+      "adresse": "Place de l'Hôtel de Ville BP 9, 60321 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "siteWeb": "https://www.compiegne-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4179084,
+      "longitude": 2.8255018,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60698-60509-office-de-tourisme-des-pays-d-oise-et-d-halatte-487",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme des Pays d'Oise et d'Halatte",
+      "adresse": "18 rue Boilet BP 40139, 60721 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "siteWeb": "https://www.oisehalatte-tourisme.eu/",
+      "collecteur": "tourisme",
+      "latitude": 49.3002071,
+      "longitude": 2.6021232,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60698-agence-france-travail-compiegne-margny-60382",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail COMPIEGNE MARGNY",
+      "adresse": "25 Rue Pierre et Marie Curie 60280 Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4315,
+      "longitude": 2.8046,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60698-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-saint-just-en-chaussee-60581",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Saint-Just-en-Chaussée",
+      "adresse": "8 Impasse de l'Abbaye 60130 Saint-Just-en-Chaussée",
+      "implantationCommuneInsee": "60581",
+      "implantationCommuneNom": "Saint-Just-en-Chaussée",
+      "telephone": "03 44 78 72 00",
+      "siteWeb": "https://www.mlrgpp.org/",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h15 / 14h00 - 17h15",
+        "Vendredi : 09h00 - 12h15 / 14h00 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5132,
+      "longitude": 2.4145,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60698-service-de-gestion-comptable-sgc-saint-just-en-chaussee-60581",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service de gestion comptable (SGC) - Saint-Just-en-Chaussée",
+      "adresse": "11 rue Brunehaut 60130 Saint-Just-en-Chaussée",
+      "implantationCommuneInsee": "60581",
+      "implantationCommuneNom": "Saint-Just-en-Chaussée",
+      "telephone": "03 65 34 00 60",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5132,
+      "longitude": 2.4145,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60698-france-services-estrees-saint-denis-60223",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Estrées-Saint-Denis",
+      "adresse": "2 rue Guyemer Bureau de Poste 60190 Estrées-Saint-Denis",
+      "implantationCommuneInsee": "60223",
+      "implantationCommuneNom": "Estrées-Saint-Denis",
+      "telephone": "03 44 09 62 68",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Mardi : 09h00 - 12h00",
+        "Mercredi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Estrées-Saint-Denis",
+      "collecteur": "france-services",
+      "latitude": 49.426,
+      "longitude": 2.6305,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60698-france-services-maignelay-montigny-60374",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Maignelay-Montigny",
-      "adresse": "43 Rue de la Madeleine 60420 Maignelay-Montigny",
+      "adresse": "43 rue de la Madeleine Bureau de Poste de Maignelay-Montigny 60420 Maignelay-Montigny",
       "implantationCommuneInsee": "60374",
       "implantationCommuneNom": "Maignelay-Montigny",
       "telephone": "03 44 77 63 74",
@@ -282,40 +758,26 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Maignelay-Montigny",
-      "latitude": 49.552594,
-      "longitude": 2.522215,
+      "collecteur": "france-services",
+      "latitude": 49.5502,
+      "longitude": 2.5129,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60698-france-services-estrees-saint-denis-60223",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Estrées-Saint-Denis",
-      "adresse": "2 Rue Guynemer 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 09 62 68",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00",
-        "Mercredi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Estrées-Saint-Denis",
-      "latitude": 49.427154,
-      "longitude": 2.640637,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60698-france-services-ressons-sur-matz-60533",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Ressons-sur-Matz",
-      "adresse": "91 Rue de Compiegne 60490 Ressons-sur-Matz",
+      "adresse": "91 rue de Compiègne Maison du conseil départemental 60490 Ressons-sur-Matz",
       "implantationCommuneInsee": "60533",
       "implantationCommuneNom": "Ressons-sur-Matz",
       "telephone": "03 44 10 82 43",
@@ -325,18 +787,26 @@
         "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
       ],
       "gestionnaire": "Commune de Ressons-sur-Matz",
-      "latitude": 49.537727,
-      "longitude": 2.744856,
+      "collecteur": "france-services",
+      "latitude": 49.534,
+      "longitude": 2.7318,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60698-france-services-saint-just-en-chaussee-60581",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Saint-Just-en-Chaussée",
-      "adresse": "60 Rue de Paris 60130 Saint-Just-en-Chaussée",
+      "adresse": "60 rue de Paris 60130 Saint-Just-en-Chaussée",
       "implantationCommuneInsee": "60581",
       "implantationCommuneNom": "Saint-Just-en-Chaussée",
       "telephone": "03 44 10 82 35",
@@ -346,148 +816,43 @@
         "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
       ],
       "gestionnaire": "Commune de Saint-Just-en-Chaussée",
-      "latitude": 49.504752,
-      "longitude": 2.434864,
+      "collecteur": "france-services",
+      "latitude": 49.5132,
+      "longitude": 2.4145,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60698-point-justice-de-la-france-services-de-saint-just-en-chaussee-60581",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "Point-justice de la France services de Saint-Just en Chaussée",
-      "adresse": "Saint-Just-en-Chaussée",
+      "adresse": "60130 Saint-Just-en-Chaussée",
       "implantationCommuneInsee": "60581",
       "implantationCommuneNom": "Saint-Just-en-Chaussée",
       "telephone": "03 44 10 82 35",
       "gestionnaire": "Commune de Saint-Just-en-Chaussée",
-      "latitude": 49.512254,
-      "longitude": 2.428343,
+      "collecteur": "france-services",
+      "latitude": 49.5132,
+      "longitude": 2.4145,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60698-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-saint-just-en-chaussee-60581",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Saint-Just-en-Chaussée",
-      "adresse": "Impasse de l'Abbaye 60130 Saint-Just-en-Chaussée",
-      "implantationCommuneInsee": "60581",
-      "implantationCommuneNom": "Saint-Just-en-Chaussée",
-      "telephone": "03 44 78 72 00",
-      "siteWeb": "https://www.mlrgpp.org/",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h15 / 14h00 - 17h15",
-        "Vendredi : 09h00 - 12h15 / 14h00 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.506176,
-      "longitude": 2.435074,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60698-service-de-gestion-comptable-sgc-saint-just-en-chaussee-60581",
-      "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Saint-Just-en-Chaussée",
-      "adresse": "11 Rue Brunehaut 60130 Saint-Just-en-Chaussée",
-      "implantationCommuneInsee": "60581",
-      "implantationCommuneNom": "Saint-Just-en-Chaussée",
-      "telephone": "03 65 34 00 60",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.514878,
-      "longitude": 2.431764,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60698-agence-france-travail-compiegne-de-lesseps-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail COMPIEGNE DE LESSEPS",
-      "adresse": "5bis Rue Ferdinand de Lesseps 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.395264,
-      "longitude": 2.784558,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60698-musee-de-la-sucrerie-de-francieres-60254",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée de la Sucrerie de Francières",
-      "adresse": "12 Hameau de la Sucrerie, 60190 Francières",
-      "implantationCommuneInsee": "60254",
-      "implantationCommuneNom": "Francières",
-      "siteWeb": "https://sucrerie-francieres.fr/visiter-la-sucrerie/",
-      "latitude": 49.453305,
-      "longitude": 2.653596,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1534283775"
-      }
-    },
-    {
-      "idService": "culture-prox-60698-la-maison-du-circuit-des-chars-la-bataille-du-matz-60168",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "La Maison du circuit des chars & la Bataille du Matz",
-      "adresse": "60420 Courcelles-Epayelles",
-      "implantationCommuneInsee": "60168",
-      "implantationCommuneNom": "Courcelles-Epayelles",
-      "telephone": "06 44 32 90 61",
-      "latitude": 49.568241,
-      "longitude": 2.625288,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12385269268"
-      }
-    },
-    {
-      "idService": "culture-prox-60698-mediatheque-anne-frank-60581",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Anne Frank",
-      "adresse": "60130 Saint-Just-en-Chaussée",
-      "implantationCommuneInsee": "60581",
-      "implantationCommuneNom": "Saint-Just-en-Chaussée",
-      "latitude": 49.505758,
-      "longitude": 2.43526,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1791569387"
-      }
-    },
-    {
-      "idService": "culture-prox-60698-jeanne-moreau-60581",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Jeanne Moreau",
-      "adresse": "69 Rue de Beauvais, 60130 Saint-Just-en-Chaussée",
-      "implantationCommuneInsee": "60581",
-      "implantationCommuneNom": "Saint-Just-en-Chaussée",
-      "latitude": 49.505269,
-      "longitude": 2.430182,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1789736433"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

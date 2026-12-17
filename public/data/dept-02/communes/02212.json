@@ -12,6 +12,7 @@
     {
       "idService": "mairie-02212-mairie-condren",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Condren",
       "adresse": "152 Chaussée Brunehaut 02700 Condren",
@@ -24,188 +25,309 @@
         "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
       ],
       "gestionnaire": "Commune de Condren",
+      "collecteur": "mairies",
       "latitude": 49.628955,
       "longitude": 3.280864,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02212-pharmacie-cioffi-02738",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-02212-sirene-sante-48132601500015",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Gie Cimedic",
+      "adresse": "D'AFN ET DES TOM 94 RUE ANC COMBATTANTS AFN 02300 CHAUNY",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "gestionnaire": "GIE CIMEDIC",
+      "collecteur": "sante",
+      "latitude": 49.626047471,
+      "longitude": 3.2345175358,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48132601500015"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48132601500015"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02212-sirene-sante-26020034000156",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hopital de Jour pour Adultes",
+      "adresse": "6 RUE HENRI BRISSON 02700 TERGNIER",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "gestionnaire": "ETS PUBLIC SANTE MENTALE DE L'AISNE (EPSMD)",
+      "collecteur": "sante",
+      "latitude": 49.65544386,
+      "longitude": 3.2867738937,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000156"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000156"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02212-sirene-sante-26020034000149",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Centre pour Adolescents Epsm",
+      "adresse": "3 ALL DE LA JUSTICE 02300 CHAUNY",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "gestionnaire": "ETS PUBLIC SANTE MENTALE DE L'AISNE (EPSMD)",
+      "collecteur": "sante",
+      "latitude": 49.621369094,
+      "longitude": 3.2184504678,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000149"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000149"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02212-maison-sante-02719-02719-1b-faiences",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP de la Faiencerie",
+      "adresse": "1B RUE DES FAIENCES, 02300, Sinceny",
+      "implantationCommuneInsee": "02719",
+      "implantationCommuneNom": "Sinceny",
+      "telephone": "03 23 52 15 13",
+      "gestionnaire": "Commune de Sinceny",
+      "collecteur": "sante",
+      "latitude": 49.5931,
+      "longitude": 3.2668,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02212-ameli-cabinet-02820-02820-31-gaston-trioux",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ETIENNE WILLOCQUET (Médecin Généraliste)",
+      "adresse": "31 RUE GASTON TRIOUX, 02300, Viry-Noureuil",
+      "implantationCommuneInsee": "02820",
+      "implantationCommuneNom": "Viry-Noureuil",
+      "telephone": "03 23 52 33 41",
+      "gestionnaire": "Commune de Viry-Noureuil",
+      "collecteur": "sante",
+      "latitude": 49.6355,
+      "longitude": 3.2483,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02212-ameli-cabinet-02738-02738-58-jean-moulin",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr FRANCOIS HENRY (Médecin Généraliste)",
+      "adresse": "58 AVENUE JEAN MOULIN, 02700, Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "gestionnaire": "Commune de Tergnier",
+      "collecteur": "sante",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02212-ameli-cabinet-02820-02820-2t-victor-hugo",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ZOUBIDA ZEHOUF (Médecin Généraliste)",
+      "adresse": "2T RUE VICTOR HUGO, 02300, Viry-Noureuil",
+      "implantationCommuneInsee": "02820",
+      "implantationCommuneNom": "Viry-Noureuil",
+      "gestionnaire": "Commune de Viry-Noureuil",
+      "collecteur": "sante",
+      "latitude": 49.6355,
+      "longitude": 3.2483,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02212-sirene-sante-48782588700028",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie Cioffi",
-      "adresse": "172 Boulevard Gambetta, 02700 Tergnier",
+      "adresse": "172 BOULEVARD GAMBETTA (VOUEL) 02700 TERGNIER",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
-      "telephone": "03 23 57 07 34",
-      "siteWeb": "https://www.doctolib.fr/pharmacie/tergnier/pharmacie-cioffi-tergnier",
-      "horairesTexte": "Mo 14:00-19:15; Tu-Fr 08:45-12:15,14:00-19:15; Sa 08:45-12:15; Su off",
-      "latitude": 49.651212,
-      "longitude": 3.282155,
+      "gestionnaire": "PHARMACIE CIOFFI",
+      "collecteur": "sante",
+      "latitude": 49.651183164,
+      "longitude": 3.2822146656,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4197466359"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48782588700028"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48782588700028"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02212-cabinet-medical-02738",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Cabinet Médical",
-      "adresse": "02700 Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "latitude": 49.653863,
-      "longitude": 3.284171,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4200605776"
-      }
-    },
-    {
-      "idService": "sante-prox-02212-pharmacie-leplat-02820",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Leplat",
-      "adresse": "2 Rue Victor Hugo, 02300 Viry-Noureuil",
+      "idService": "sante-prox-02212-ameli-pharma-02820-pharmacie-de-viry-2-rue-victor-hugo-02300-viry-noureuil",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Viry",
+      "adresse": "2 RUE VICTOR HUGO, 02300, Viry-Noureuil",
       "implantationCommuneInsee": "02820",
       "implantationCommuneNom": "Viry-Noureuil",
       "telephone": "03 23 39 38 38",
-      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.63117,
-      "longitude": 3.243386,
+      "gestionnaire": "Commune de Viry-Noureuil",
+      "collecteur": "sante",
+      "latitude": 49.6355,
+      "longitude": 3.2483,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/38815051"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02212-pharmacie-centrale-de-tergnier-02738",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Centrale de Tergnier",
-      "adresse": "11 Boulevard Gambetta, 02700 Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "telephone": "03 23 57 00 87",
-      "siteWeb": "https://pharmacies.giphar.fr/hauts-de-france/aisne/tergnier/pharmacie-centrale-de-tergnier-tergnier-1293",
-      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00,14:00-18:00; Su off",
-      "latitude": 49.654238,
-      "longitude": 3.294251,
+      "idService": "sante-prox-02212-sirene-sante-80359216100019",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Viry",
+      "adresse": "2 RUE VICTOR HUGO 02300 VIRY-NOUREUIL",
+      "implantationCommuneInsee": "02820",
+      "implantationCommuneNom": "Viry-Noureuil",
+      "gestionnaire": "PHARMACIE DE VIRY",
+      "collecteur": "sante",
+      "latitude": 49.631192485,
+      "longitude": 3.2434325985,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6208171590"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80359216100019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80359216100019"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02212-cabinet-de-soins-infirmiers-02738",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Cabinet de Soins Infirmiers",
-      "adresse": "02700 Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "latitude": 49.654775,
-      "longitude": 3.294229,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4199417391"
-      }
-    },
-    {
-      "idService": "sante-prox-02212-cabinet-d-orthophonie-02738",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Cabinet d'Orthophonie",
-      "adresse": "02700 Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "latitude": 49.654829,
-      "longitude": 3.294243,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4199404970"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02212-dechetterie-de-chauny-02173",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Chauny",
-      "adresse": "Rue d'Embloi, 02300 Chauny",
+      "idService": "secu-prox-02212-brigade-de-gendarmerie-chauny-02173",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Chauny",
+      "adresse": "9 bis allée de la justice 02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 39 94 94",
-      "horairesTexte": "Apr-Oct Mo-Fr 09:00-12:30,13:30-18:00; Apr-Oct Sa 09:00-18:00; Nov-Mar Mo-Sa 09:00-12:00,14:00-17:00; Su off; PH off",
-      "gestionnaire": "Sepur",
-      "latitude": 49.619326,
-      "longitude": 3.241594,
+      "telephone": "03 23 39 18 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1317327534"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02212-dechetterie-de-beautor-02059",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Beautor",
-      "adresse": "02800 Beautor",
-      "implantationCommuneInsee": "02059",
-      "implantationCommuneNom": "Beautor",
-      "telephone": "03 23 56 34 90",
-      "siteWeb": "https://ctlf.fr/gestion-dechets-menagers/dechetteries/",
-      "horairesTexte": "Apr-Oct Mo,Th 13:30-18:00; Apr-Oct Tu,We,Fr 09:00-12:30,13:30-18:00; Apr-Oct Sa 09:00-18:00; Nov-Mar Mo,Th 14:00-17:00; Tu,We,Fr,Sa 09:00-12:30,13:30-17:00; Su off; PH off",
-      "gestionnaire": "Sirtom du Laonnois",
-      "latitude": 49.649766,
-      "longitude": 3.332593,
+      "idService": "secu-prox-02212-point-justice-de-la-gendarmerie-de-chauny-02173",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Point-justice de la Gendarmerie de Chauny",
+      "adresse": "02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "03 23 39 18 17",
+      "collecteur": "gendarmerie",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3934145057"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02212-decheterie-de-mennessis-02474",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Mennessis",
-      "adresse": "02700 Mennessis",
-      "implantationCommuneInsee": "02474",
-      "implantationCommuneNom": "Mennessis",
-      "gestionnaire": "CA Chauny Tergnier La Fère",
-      "latitude": 49.675402,
-      "longitude": 3.279102,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/705832845"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02212-dechetterie-de-tergnier-02474",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Tergnier",
-      "adresse": "Rue Léonard de Vinci, 02700 Mennessis",
-      "implantationCommuneInsee": "02474",
-      "implantationCommuneNom": "Mennessis",
-      "telephone": "03 23 39 94 94",
-      "horairesTexte": "Apr-Oct Mo-Fr 09:00-12:30,13:30-18:00; Apr-Oct Sa 09:00-18:00; Nov-Mar Mo-Sa 09:00-12:00,14:00-17:00; Su off; PH off",
-      "gestionnaire": "Sepur",
-      "latitude": 49.675427,
-      "longitude": 3.280434,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/705832844"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02212-commissariat-de-police-de-tergnier-02738",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Commissariat de police de Tergnier",
-      "adresse": "19 Rue Victor Hugo 02700 Tergnier",
+      "adresse": "19 rue Victor-Hugo 02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
       "telephone": "03 23 37 22 00",
@@ -213,87 +335,368 @@
       "horaires": [
         "Lundi au Dimanche : 00h00 - 23h59"
       ],
-      "latitude": 49.655547,
-      "longitude": 3.29298,
+      "collecteur": "gendarmerie",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02212-point-justice-du-commissariat-de-police-de-tergnier-02738",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Point-justice du Commissariat de police de Tergnier",
-      "adresse": "Tergnier",
+      "adresse": "02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
       "telephone": "03 23 20 65 61",
-      "latitude": 49.660693,
-      "longitude": 3.298927,
+      "collecteur": "gendarmerie",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02212-brigade-de-gendarmerie-chauny-02173",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Chauny",
-      "adresse": "Allée de la Justice 02300 Chauny",
+      "idService": "culture-02212-bibliotheque-mediatheque-condren-165544459",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Condren",
+      "adresse": "02700 Condren",
+      "implantationCommuneInsee": "02212",
+      "implantationCommuneNom": "Condren",
+      "collecteur": "culture",
+      "latitude": 49.629611,
+      "longitude": 3.281377,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/165544459"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/165544459"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02212-centre-culturel-francois-mitterand-02738",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Centre Culturel François Mitterand",
+      "adresse": "7 Rue Marceau, 02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "siteWeb": "https://www.cineode.fr/casino",
+      "collecteur": "culture",
+      "latitude": 49.657201,
+      "longitude": 3.298262,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3033839723"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3033839723"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02212-mediatheque-l-oiseau-lire-02738",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque l'Oiseau Lire",
+      "adresse": "Place Lionel Lefèvre, 02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "collecteur": "culture",
+      "latitude": 49.6586,
+      "longitude": 3.297288,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/173601424"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/173601424"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02212-musee-de-la-resistance-et-de-la-deportation-de-l-aisne-02738",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée de la résistance et de la déportation de l'Aisne",
+      "adresse": "5 place Carnegie, 02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "telephone": "03 23 57 93 77",
+      "siteWeb": "https://museeresistance.aisne.com/",
+      "horairesTexte": "Feb 1-Apr 30, Nov 1-Dec 31: We-Su 10:00-17:00; May 2-Oct 31: We-Su 10:00-18:00; Mo off; Tu off \"individuels seulement\"; Jan 1-31 off; May 1 off; Dec 24-25 off",
+      "collecteur": "culture",
+      "latitude": 49.658454,
+      "longitude": 3.315765,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14102781501"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14102781501"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02212-salle-de-arts-et-loisirs-02738",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Salle de Arts et Loisirs",
+      "adresse": "02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "collecteur": "culture",
+      "latitude": 49.656397,
+      "longitude": 3.294275,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/173023773"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/173023773"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02212-02738-camping-de-la-frette-190",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Frette",
+      "adresse": "Rue de la Prairie, 02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "siteWeb": "https://campinglafrette.tergnier.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.6485452,
+      "longitude": 3.31235064,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02212-02304-camping-le-marais-de-la-fontaine-510",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Marais de la Fontaine",
+      "adresse": "Rue Vauban, 02800 La Fère",
+      "implantationCommuneInsee": "02304",
+      "implantationCommuneNom": "La Fère",
+      "collecteur": "tourisme",
+      "latitude": 49.6652589,
+      "longitude": 3.3617703,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02212-02820-la-pature-38",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Pâture",
+      "adresse": "8 ter rue de la convention, 02300 Viry-Noureuil",
+      "implantationCommuneInsee": "02820",
+      "implantationCommuneNom": "Viry-Noureuil",
+      "siteWeb": "http://www.gites-chauny.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.6277203,
+      "longitude": 3.2470312,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02212-02820-le-puits-184",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Puits",
+      "adresse": "8 rue Potel, 02300 Viry-Noureuil",
+      "implantationCommuneInsee": "02820",
+      "implantationCommuneNom": "Viry-Noureuil",
+      "siteWeb": "http://www.gites-chauny.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.629046,
+      "longitude": 3.243456,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02212-02820-le-verger-64",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Verger",
+      "adresse": "4 impasse Potel, 02300 Viry-Noureuil",
+      "implantationCommuneInsee": "02820",
+      "implantationCommuneNom": "Viry-Noureuil",
+      "siteWeb": "http://www.gites-chauny.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.6293146,
+      "longitude": 3.24630939,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02212-02173-office-de-tourisme-coeur-de-picard-533",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Coeur de Picard",
+      "adresse": "10 rue Jean Monet BP40070, 02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 39 18 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.624266,
-      "longitude": 3.219573,
+      "siteWeb": "https://www.coeurdepicard.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.6284408,
+      "longitude": 3.2157819,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02212-point-justice-de-la-gendarmerie-de-chauny-02173",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Point-justice de la Gendarmerie de Chauny",
-      "adresse": "Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 39 18 17",
-      "latitude": 49.616374,
-      "longitude": 3.2196,
+      "idService": "tourisme-prox-02212-02691-office-de-tourisme-et-des-congres-du-saint-quentinois-343",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme et des Congrés du Saint-Quentinois",
+      "adresse": "3 rue Emile Zola, 02100 Saint-Quentin",
+      "implantationCommuneInsee": "02691",
+      "implantationCommuneNom": "Saint-Quentin",
+      "siteWeb": "https://www.saint-quentin-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.847837,
+      "longitude": 3.2848176,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02212-france-services-chauny-02173",
+      "idService": "sp-fs-prox-02212-agence-france-travail-chauny-02173",
       "categorie": "Service public & France Services",
-      "nom": "France services - Chauny",
-      "adresse": "10 Rue Jean Monnet 02300 Chauny",
+      "type": "emploi",
+      "nom": "Agence France Travail CHAUNY",
+      "adresse": "25 Rue Jean Monnet 02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
-      "telephone": "03 68 89 00 02",
-      "siteWeb": "https://www.france-services.gouv.fr",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
       "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
+        "Lundi au Vendredi : 08h30 - 12h30"
       ],
-      "gestionnaire": "Commune de Chauny",
-      "latitude": 49.628632,
-      "longitude": 3.215097,
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02212-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-tergnier-02738",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Tergnier",
-      "adresse": "Rue de la Bonneterie 02700 Tergnier",
+      "adresse": "6 F rue de la Bonneterie Maison de l'emploi et de la formation du pays chaunois 02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
       "telephone": "03 23 57 52 67",
@@ -305,18 +708,132 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.659638,
-      "longitude": 3.286324,
+      "collecteur": "service-public",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02212-france-services-chauny-02173",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Chauny",
+      "adresse": "10 rue Jean Monet Hôtel des formations 02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "03 68 89 00 02",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de Chauny",
+      "collecteur": "france-services",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02212-point-justice-de-l-espace-service-public-de-chauny-02173",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Point-justice de l'Espace service Public de Chauny",
+      "adresse": "02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "03 23 20 65 61",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02212-point-justice-du-centre-social-au-fil-de-l-eau-de-tergnier-02738",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Point-justice du Centre social \"au fil de l'eau\" de Tergnier",
+      "adresse": "02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "telephone": "03 23 57 27 11",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02212-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-chauny-02173",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Chauny",
+      "adresse": "23 rue des Déportés 02302 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "36 46",
+      "siteWeb": "https://www.ameli.fr",
+      "horaires": [
+        "Lundi au Mercredi : 08h30 - 12h30 / 13h30 - 16h30",
+        "Jeudi : 08h30 - 12h30",
+        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02212-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-tergnier-02738",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Tergnier",
-      "adresse": "133 Avenue Jean Jaurès 02700 Tergnier",
+      "adresse": "133 avenue Jean-Jaurès 02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
       "telephone": "36 46",
@@ -327,176 +844,43 @@
         "Jeudi : 08h30 - 12h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.656418,
-      "longitude": 3.3018,
+      "collecteur": "service-public",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02212-point-justice-du-centre-social-au-fil-de-l-eau-de-tergnier-02738",
-      "categorie": "Service public & France Services",
-      "nom": "Point-justice du Centre social \"au fil de l'eau\" de Tergnier",
-      "adresse": "Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "telephone": "03 23 57 27 11",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.660693,
-      "longitude": 3.298927,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02212-service-de-gestion-comptable-sgc-chauny-02173",
-      "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Chauny",
-      "adresse": "5 Rue Ferdinand Buisson 02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 40 21 40",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.612318,
-      "longitude": 3.224805,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02212-agence-france-travail-chauny-02173",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail CHAUNY",
-      "adresse": "25 Rue Jean Monnet 02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.629316,
-      "longitude": 3.21465,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02212-point-justice-de-l-espace-service-public-de-chauny-02173",
-      "categorie": "Service public & France Services",
-      "nom": "Point-justice de l'Espace service Public de Chauny",
-      "adresse": "Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 20 65 61",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.616374,
-      "longitude": 3.2196,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02212-point-justice-du-centre-social-caf-de-chauny-02173",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Point-justice du Centre social CAF de Chauny",
-      "adresse": "Chauny",
+      "adresse": "02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
       "telephone": "03 64 14 00 29",
       "gestionnaire": "Administration publique",
-      "latitude": 49.616374,
-      "longitude": 3.2196,
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-02212-bibliotheque-mediatheque-condren-165544459",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Condren",
-      "adresse": "02700 Condren",
-      "implantationCommuneInsee": "02212",
-      "implantationCommuneNom": "Condren",
-      "latitude": 49.629611,
-      "longitude": 3.281377,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/165544459"
-      }
-    },
-    {
-      "idService": "culture-prox-02212-salle-de-arts-et-loisirs-02738",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Salle de Arts et Loisirs",
-      "adresse": "02700 Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "latitude": 49.656397,
-      "longitude": 3.294275,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/173023773"
-      }
-    },
-    {
-      "idService": "culture-prox-02212-le-casino-02738",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Le Casino",
-      "adresse": "7 Rue Marceau, 02700 Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "siteWeb": "https://www.cineode.fr/casino",
-      "latitude": 49.657201,
-      "longitude": 3.298262,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3033839723"
-      }
-    },
-    {
-      "idService": "culture-prox-02212-centre-culturel-francois-mitterand-02738",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Centre Culturel François Mitterand",
-      "adresse": "02700 Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "latitude": 49.657268,
-      "longitude": 3.298347,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/173601083"
-      }
-    },
-    {
-      "idService": "culture-prox-02212-mediatheque-l-oiseau-lire-02738",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque l'Oiseau Lire",
-      "adresse": "Place Lionel Lefèvre, 02700 Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "latitude": 49.6586,
-      "longitude": 3.297288,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/173601424"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

@@ -12,9 +12,10 @@
     {
       "idService": "mairie-60352-mairie-lattainville",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Lattainville",
-      "adresse": "12 Rue Jean-baptiste Crevecoeur 60240 Lattainville",
+      "adresse": "12 rue Jean-Baptiste-Crèvecoeur 60240 Lattainville",
       "implantationCommuneInsee": "60352",
       "implantationCommuneNom": "Lattainville",
       "telephone": "03 44 49 96 87",
@@ -24,193 +25,262 @@
         "Samedi : 09h00 - 11h00"
       ],
       "gestionnaire": "Commune de Lattainville",
-      "latitude": 49.243212,
-      "longitude": 1.813967,
+      "collecteur": "mairies",
+      "latitude": 49.2404,
+      "longitude": 1.8079,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60352-pharmacie-gaillard-60644",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Gaillard",
-      "adresse": "60590 Trie-Château",
+      "idService": "sante-prox-60352-finess-600100572",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier Bertinot Juel",
+      "adresse": "34 R PIERRE BUDIN, 60240, Boubiers",
+      "implantationCommuneInsee": "60089",
+      "implantationCommuneNom": "Boubiers",
+      "gestionnaire": "Commune de Boubiers",
+      "collecteur": "sante",
+      "latitude": 49.2159,
+      "longitude": 1.8707,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60352-sirene-sante-26600026400017",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier Bertinot Juel",
+      "adresse": "34 B RUE PIERRE BUDIN 60240 CHAUMONT-EN-VEXIN",
+      "implantationCommuneInsee": "60143",
+      "implantationCommuneNom": "Chaumont-en-Vexin",
+      "gestionnaire": "CENTRE HOSPITALIER BERTINOT JUEL",
+      "collecteur": "sante",
+      "latitude": 49.268506782,
+      "longitude": 1.8873153662,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600026400017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600026400017"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600026400025"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60352-sirene-sante-52899028600031",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Sante les Argiles",
+      "adresse": "483 AV DU MARECHAL FOCH 60390 AUNEUIL",
+      "implantationCommuneInsee": "60029",
+      "implantationCommuneNom": "Auneuil",
+      "gestionnaire": "SANDRINE BUTTEUX (DERAS)",
+      "collecteur": "sante",
+      "latitude": 49.370343851,
+      "longitude": 1.9887849109,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52899028600031"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52899028600031"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60352-sirene-sante-53050912400034",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Yannick Dourdin",
+      "adresse": "MAISON DE SANTE LES ARGILES 483 AV DU MARECHAL FOCH 60390 AUNEUIL",
+      "implantationCommuneInsee": "60029",
+      "implantationCommuneNom": "Auneuil",
+      "gestionnaire": "YANNICK DOURDIN",
+      "collecteur": "sante",
+      "latitude": 49.370343851,
+      "longitude": 1.9887849109,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53050912400034"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53050912400034"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60352-ameli-cabinet-60143-60143-64-hotel-ville",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ALAIN BERCHE (Médecin Généraliste)",
+      "adresse": "64 RUE DE L HOTEL DE VILLE, 60240, Chaumont-en-Vexin",
+      "implantationCommuneInsee": "60143",
+      "implantationCommuneNom": "Chaumont-en-Vexin",
+      "telephone": "03 44 49 22 95",
+      "gestionnaire": "Commune de Chaumont-en-Vexin",
+      "collecteur": "sante",
+      "latitude": 49.2733,
+      "longitude": 1.8828,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60352-ameli-cabinet-60487-60487-3-lieu-dit-beauvoir",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ANDRE GICQUEL (Médecin Généraliste)",
+      "adresse": "3 LIEU DIT BEAUVOIR, 60240, Parnes",
+      "implantationCommuneInsee": "60487",
+      "implantationCommuneNom": "Parnes",
+      "telephone": "01 45 48 00 72",
+      "gestionnaire": "Commune de Parnes",
+      "collecteur": "sante",
+      "latitude": 49.1991,
+      "longitude": 1.7459,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60352-ameli-cabinet-60143-60143-39-hotel-ville",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr SERGE CASTELLANI (Médecin Généraliste)",
+      "adresse": "39 RUE DE L HOTEL DE VILLE, 60240, Chaumont-en-Vexin",
+      "implantationCommuneInsee": "60143",
+      "implantationCommuneNom": "Chaumont-en-Vexin",
+      "telephone": "03 44 49 08 02",
+      "gestionnaire": "Commune de Chaumont-en-Vexin",
+      "collecteur": "sante",
+      "latitude": 49.2733,
+      "longitude": 1.8828,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60352-ameli-pharma-60644-pharmacie-gaillard-valerie-181-rue-nationale-60590-trie-chateau",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie GAILLARD VALERIE",
+      "adresse": "181 RUE NATIONALE, 60590, Trie-Château",
       "implantationCommuneInsee": "60644",
       "implantationCommuneNom": "Trie-Château",
       "telephone": "03 44 49 71 04",
-      "siteWeb": "https://pharmaciegaillard-triechateau.fr/",
-      "horairesTexte": "Mo-Sa 09:00-19:00; Su off",
-      "latitude": 49.289174,
-      "longitude": 1.808393,
+      "gestionnaire": "Commune de Trie-Château",
+      "collecteur": "sante",
+      "latitude": 49.2949,
+      "longitude": 1.8133,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11185907896"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60352-centre-de-reeducation-fonctionnelle-leopold-bellan-60143",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Centre de Rééducation Fonctionnelle Léopold Bellan",
-      "adresse": "60240 Chaumont-en-Vexin",
-      "implantationCommuneInsee": "60143",
-      "implantationCommuneNom": "Chaumont-en-Vexin",
-      "telephone": "08 26 30 55 55",
-      "siteWeb": "https://www.reeducation-bellan-chaumont-vexin.fr/",
-      "latitude": 49.25938,
-      "longitude": 1.883276,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4456627815"
-      }
-    },
-    {
-      "idService": "sante-prox-60352-pharmacie-ramier-60143",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60352-sirene-sante-34265631100020",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie Ramier",
-      "adresse": "3 Passage de la Troesne, 60240 Chaumont-en-Vexin",
+      "adresse": "3-5 3 PASSAGE DE LA TROESNE 60240 CHAUMONT-EN-VEXIN",
       "implantationCommuneInsee": "60143",
       "implantationCommuneNom": "Chaumont-en-Vexin",
-      "telephone": "03 44 49 28 68",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:30; Sa 08:30-19:00; Su off",
-      "latitude": 49.265407,
-      "longitude": 1.8833,
+      "gestionnaire": "PHARMACIE RAMIER",
+      "collecteur": "sante",
+      "latitude": 49.265375054,
+      "longitude": 1.8833489117,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6308151006"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34265631100020"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34265631100020"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60352-centre-hospitalier-bertinot-juel-60143",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Centre hospitalier Bertinot Juel",
-      "adresse": "34 Rue Pierre Budin, 60240 Chaumont-en-Vexin",
-      "implantationCommuneInsee": "60143",
-      "implantationCommuneNom": "Chaumont-en-Vexin",
-      "telephone": "03 44 49 54 54",
-      "latitude": 49.269235,
-      "longitude": 1.889502,
+      "idService": "sante-prox-60352-finess-600002596",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Grande Pharmacie de Chaumont",
+      "adresse": "Passage de la Troesne, 60240, Boubiers",
+      "implantationCommuneInsee": "60089",
+      "implantationCommuneNom": "Boubiers",
+      "gestionnaire": "Commune de Boubiers",
+      "collecteur": "sante",
+      "latitude": 49.2159,
+      "longitude": 1.8707,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1262233469"
-      }
-    },
-    {
-      "idService": "sante-prox-60352-pharmacie-coudraysienne-60164",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Coudraysienne",
-      "adresse": "2 Rue des Écoles, 60850 Le Coudray-Saint-Germer",
-      "implantationCommuneInsee": "60164",
-      "implantationCommuneNom": "Le Coudray-Saint-Germer",
-      "telephone": "03 44 81 81 87",
-      "horairesTexte": "Mo-Tu,Th-Fr 09:00-12:30,14:30-19:30; We 14:30-19:30; Sa 09:00-12:30; Su off",
-      "latitude": 49.41136,
-      "longitude": 1.838532,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/349230726"
-      }
-    },
-    {
-      "idService": "sante-prox-60352-pharmacie-couffin-60029",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Couffin",
-      "adresse": "449 Rue des Aulnes, 60390 Auneuil",
-      "implantationCommuneInsee": "60029",
-      "implantationCommuneNom": "Auneuil",
-      "telephone": "03 44 47 62 92",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-18:30",
-      "latitude": 49.367783,
-      "longitude": 1.987139,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/125474725"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60352-dechetterie-liancourt-saint-pierre-60361",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie Liancourt-Saint-Pierre",
-      "adresse": "60240 Liancourt-Saint-Pierre",
-      "implantationCommuneInsee": "60361",
-      "implantationCommuneNom": "Liancourt-Saint-Pierre",
-      "telephone": "03 44 49 41 51",
-      "siteWeb": "https://www.smdoise.fr",
-      "horairesTexte": "We,Fr,Sa,Su 09:00-13:00; Mar-Oct Mo,We,Fr,Sa 14:00-19:00; Nov,Feb Mo,We,Fr,Sa 14:00-17:00; Tu,Th off",
-      "gestionnaire": "Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.215699,
-      "longitude": 1.906128,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/673186290"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60352-dechetterie-de-serifontaine-60616",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Sérifontaine",
-      "adresse": "Rue du 8 Mai 1945, 60590 Sérifontaine",
-      "implantationCommuneInsee": "60616",
-      "implantationCommuneNom": "Sérifontaine",
-      "telephone": "03 44 81 35 22",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-serifontaine/",
-      "horairesTexte": "Mo 14:00-18:00; Tu,We,Fr,Sa 09:00-12:00,14:00-18:00; Th,Su off; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.362419,
-      "longitude": 1.763488,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189800840"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60352-dechetterie-de-porcheux-60319",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Porcheux",
-      "adresse": "60390 La Houssoye",
-      "implantationCommuneInsee": "60319",
-      "implantationCommuneNom": "La Houssoye",
-      "telephone": "03 44 49 41 51",
-      "horairesTexte": "We,Sa,Su 09:00-13:00; Mar-Oct Mo,We,Fr 14:00-19:00; Nov-Feb Mo,We,Fr 14:00-17:00; Tu,Th off",
-      "gestionnaire": "Sepur",
-      "latitude": 49.347964,
-      "longitude": 1.936216,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189948206"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60352-dechetterie-de-saint-germer-de-fly-60516",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Saint-Germer-de-Fly",
-      "adresse": "60850 Puiseux-en-Bray",
-      "implantationCommuneInsee": "60516",
-      "implantationCommuneNom": "Puiseux-en-Bray",
-      "telephone": "03 44 81 35 22",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-saint-germer-de-fly/",
-      "horairesTexte": "Mo 14:00-18:00; Tu-Sa 09:00-12:00,14:00-18:00; Su off; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.42057,
-      "longitude": 1.805197,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1390770338"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60352-brigade-de-gendarmerie-chaumont-en-vexin-60143",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Chaumont-en-Vexin",
       "adresse": "24 Rue Emile Deschamps 60240 Chaumont-en-Vexin",
@@ -218,104 +288,371 @@
       "implantationCommuneNom": "Chaumont-en-Vexin",
       "telephone": "03 44 47 55 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.267068,
       "longitude": 1.882015,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60352-police-municipale-serifontaine-60616",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Sérifontaine",
-      "adresse": "2 Rue Hacque 60590 Sérifontaine",
-      "implantationCommuneInsee": "60616",
-      "implantationCommuneNom": "Sérifontaine",
-      "latitude": 49.35586,
-      "longitude": 1.767447,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60352-brigade-de-gendarmerie-auneuil-60029",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Auneuil",
-      "adresse": "196 Impasse de la Marnière 60390 Auneuil",
-      "implantationCommuneInsee": "60029",
-      "implantationCommuneNom": "Auneuil",
-      "telephone": "03 44 47 59 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.366536,
-      "longitude": 1.986811,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60352-brigade-de-gendarmerie-le-coudray-saint-germer-60164",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Le Coudray-Saint-Germer",
-      "adresse": "8 Rue de l'Eglise 60850 Le Coudray-Saint-Germer",
+      "adresse": "8 rue de l'Église 60850 Le Coudray-Saint-Germer",
       "implantationCommuneInsee": "60164",
       "implantationCommuneNom": "Le Coudray-Saint-Germer",
       "telephone": "03 44 81 36 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.413245,
-      "longitude": 1.838349,
+      "collecteur": "gendarmerie",
+      "latitude": 49.3991,
+      "longitude": 1.8342,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60352-france-services-le-coudray-saint-germer-60164",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Le Coudray-Saint-Germer",
-      "adresse": "4 Rue des Ecoles 60850 Le Coudray-Saint-Germer",
-      "implantationCommuneInsee": "60164",
-      "implantationCommuneNom": "Le Coudray-Saint-Germer",
-      "telephone": "03 44 81 83 00",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Mardi : 09h00 - 12h00 / 13h30 - 17h30",
-        "Mercredi : 13h30 - 17h30",
-        "Jeudi au Vendredi : 09h00 - 12h00 / 13h30 - 17h30"
-      ],
-      "gestionnaire": "Commune de Le Coudray-Saint-Germer",
-      "latitude": 49.413045,
-      "longitude": 1.840279,
+      "idService": "secu-prox-60352-brigade-de-gendarmerie-motorisee-saint-crepin-ibouvillers-60570",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie motorisée - Saint-Crépin-Ibouvillers",
+      "adresse": "61 avenue de l'Europe 60149 Saint-Crépin-Ibouvillers",
+      "implantationCommuneInsee": "60570",
+      "implantationCommuneNom": "Saint-Crépin-Ibouvillers",
+      "telephone": "03 44 08 00 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.2682,
+      "longitude": 2.0603,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60352-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-chaumont-en-vexin-60143",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Chaumont-en-vexin",
-      "adresse": "48 Rue Pierre Budin 60240 Chaumont-en-Vexin",
+      "idService": "secu-prox-60352-police-municipale-serifontaine-60616",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Sérifontaine",
+      "adresse": "2 rue Hacque-Serifontaine 60590 Sérifontaine",
+      "implantationCommuneInsee": "60616",
+      "implantationCommuneNom": "Sérifontaine",
+      "collecteur": "gendarmerie",
+      "latitude": 49.3597,
+      "longitude": 1.7965,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60352-bibliotheque-mediatheque-chaumont-en-vexin-60143",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Chaumont-en-Vexin",
+      "adresse": "60240 Chaumont-en-Vexin",
       "implantationCommuneInsee": "60143",
       "implantationCommuneNom": "Chaumont-en-Vexin",
-      "telephone": "03 44 52 35 80",
-      "siteWeb": "https://mefsoo.com/",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.27092,
-      "longitude": 1.888228,
+      "collecteur": "culture",
+      "latitude": 49.270089,
+      "longitude": 1.890168,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11727834832"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11727834832"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60352-corbeil-aux-livres-60162",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Corbeil aux livres",
+      "adresse": "60110 Corbeil-Cerf",
+      "implantationCommuneInsee": "60162",
+      "implantationCommuneNom": "Corbeil-Cerf",
+      "siteWeb": "https://www.facebook.com/profile.php?id=100093241970575",
+      "collecteur": "culture",
+      "latitude": 49.280574,
+      "longitude": 2.104193,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1548951734"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1548951734"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60352-maison-des-frere-boulenger-60029",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Maison des Frère Boulenger",
+      "adresse": "60390 Auneuil",
+      "implantationCommuneInsee": "60029",
+      "implantationCommuneNom": "Auneuil",
+      "telephone": "03 44 47 78 47",
+      "siteWeb": "https://www.auneuil.fr/histoire.htm",
+      "collecteur": "culture",
+      "latitude": 49.371519,
+      "longitude": 1.990546,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1792949666"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1792949666"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60352-musee-raymond-pillon-60143",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée Raymond Pillon",
+      "adresse": "60240 Chaumont-en-Vexin",
+      "implantationCommuneInsee": "60143",
+      "implantationCommuneNom": "Chaumont-en-Vexin",
+      "telephone": "03 44 49 58 04",
+      "siteWeb": "https://www.officedelaculture.fr/musee-pillon/",
+      "horairesTexte": "Apr-Nov: Sa 10:00-12:00,14:00-18:00",
+      "collecteur": "culture",
+      "latitude": 49.262383,
+      "longitude": 1.882077,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6253491677"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6253491677"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60352-60613-le-moulin-de-la-noue-182",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Moulin de la Noue",
+      "adresse": "337, rue de Fresne, 60240 Senots",
+      "implantationCommuneInsee": "60613",
+      "implantationCommuneNom": "Senots",
+      "siteWeb": "http://www.camping-lemoulindelanoue.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.2625907,
+      "longitude": 1.9906117,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60352-60309-camping-le-bois-joli-269",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping Parc du Bois Joli",
+      "adresse": "2 rue de Cresne, 60119 Hénonville",
+      "implantationCommuneInsee": "60309",
+      "implantationCommuneNom": "Hénonville",
+      "siteWeb": "https://www.parcduboisjoli.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.2041136,
+      "longitude": 2.04714261,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60352-60528-domaine-de-saint-germer-166",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Domaine de Saint-Germer",
+      "adresse": "4 Rue du Réveillon Entrée des véhicules : 4 rue d'Enfer, 60240 Reilly",
+      "implantationCommuneInsee": "60528",
+      "implantationCommuneNom": "Reilly",
+      "siteWeb": "http://www.stgermer.reilly.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.244374,
+      "longitude": 1.846039,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60352-60140-gite-des-groux-131",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte des Groux",
+      "adresse": "7 rue des Groux, 60240 Chambors",
+      "implantationCommuneInsee": "60140",
+      "implantationCommuneNom": "Chambors",
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.26161,
+      "longitude": 1.81579999,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60352-60195-gite-du-cornouiller-27",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte du Cornouiller",
+      "adresse": "277 route de gisors, 60240 Delincourt",
+      "implantationCommuneInsee": "60195",
+      "implantationCommuneNom": "Delincourt",
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.2494948,
+      "longitude": 1.8249842,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60352-60577-office-de-tourisme-du-pays-de-bray-482",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Pays de Bray",
+      "adresse": "1, Place de l'abbaye, 60850 Saint-Germer-de-Fly",
+      "implantationCommuneInsee": "60577",
+      "implantationCommuneNom": "Saint-Germer-de-Fly",
+      "siteWeb": "https://www.ot-paysdebray.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.44286,
+      "longitude": 1.78111,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60352-60395-office-de-tourisme-vexin-en-pays-de-nacre-540",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Vexin en Pays de Nacre",
+      "adresse": "51 rue Roger Salengro, 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "siteWeb": "https://www.tourisme-vexin-nacre.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.2384547,
+      "longitude": 2.13798649,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60352-agence-france-travail-meru-60395",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Agence France Travail MERU",
       "adresse": "6 Rue du 8 Mai 1945 60110 Méru",
       "implantationCommuneInsee": "60395",
@@ -326,94 +663,51 @@
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.231823,
-      "longitude": 2.124773,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60352-maison-de-justice-et-du-droit-de-meru-et-du-vexin-thelle-sablons-60395",
+      "idService": "sp-fs-prox-60352-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-chaumont-en-vexin-60143",
       "categorie": "Service public & France Services",
-      "nom": "Maison de justice et du droit de Méru et du Vexin-Thelle-Sablons",
-      "adresse": "Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 52 33 90",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.238413,
-      "longitude": 2.127055,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60352-point-justice-maison-de-la-justice-et-du-droit-de-meru-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Point-justice Maison de la justice et du droit de Meru",
-      "adresse": "Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 52 33 90",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.238413,
-      "longitude": 2.127055,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60352-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-meru-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Méru",
-      "adresse": "18 Avenue du 11 Novembre 1918 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "32 30",
-      "siteWeb": "https://www.caf.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00 / 13h00 - 16h30",
-        "Vendredi : 09h00 - 12h00 / 13h00 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.229772,
-      "longitude": 2.128034,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60352-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-meru-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Méru",
-      "adresse": "7 Rue Aristide Briand 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Chaumont-en-vexin",
+      "adresse": "48 rue Pierre-Budin 60240 Chaumont-en-Vexin",
+      "implantationCommuneInsee": "60143",
+      "implantationCommuneNom": "Chaumont-en-Vexin",
       "telephone": "03 44 52 35 80",
-      "siteWeb": "https://mefsoo.com/la-mef/",
-      "horaires": [
-        "Lundi : 09h00 - 12h00 / 13h30 - 17h00",
-        "Mardi au Mercredi : 08h45 - 12h00 / 13h30 - 17h00",
-        "Jeudi : 08h45 - 12h00",
-        "Vendredi : 08h45 - 16h00"
-      ],
+      "siteWeb": "https://mefsoo.com/",
       "gestionnaire": "Administration publique",
-      "latitude": 49.233112,
-      "longitude": 2.131539,
+      "collecteur": "service-public",
+      "latitude": 49.2733,
+      "longitude": 1.8828,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60352-service-de-gestion-comptable-sgc-meru-60395",
       "categorie": "Service public & France Services",
+      "type": "finances_publiques",
       "nom": "Service de gestion comptable (SGC) - Méru",
-      "adresse": "17 Rue Anatole France 60110 Méru",
+      "adresse": "17 rue Anatole-France 60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
       "telephone": "03 44 22 88 45",
@@ -423,78 +717,155 @@
         "Jeudi au Vendredi : 08h45 - 12h15"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.234123,
-      "longitude": 2.134511,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60352-musee-raymond-pillon-60143",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée Raymond Pillon",
-      "adresse": "60240 Chaumont-en-Vexin",
-      "implantationCommuneInsee": "60143",
-      "implantationCommuneNom": "Chaumont-en-Vexin",
-      "telephone": "03 44 49 58 04",
-      "siteWeb": "https://www.officedelaculture.fr/musee-pillon/",
-      "horairesTexte": "Apr-Nov: Sa 10:00-12:00,14:00-18:00",
-      "latitude": 49.262383,
-      "longitude": 1.882077,
+      "idService": "sp-fs-prox-60352-service-des-impots-des-particuliers-sip-meru-60395",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service des impôts des particuliers (SIP) - Méru",
+      "adresse": "17 rue Anatole-France 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "08 09 40 14 01",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15",
+        "Jeudi au Vendredi : 08h45 - 12h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6253491677"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60352-bibliotheque-mediatheque-chaumont-en-vexin-60143",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Chaumont-en-Vexin",
-      "adresse": "60240 Chaumont-en-Vexin",
-      "implantationCommuneInsee": "60143",
-      "implantationCommuneNom": "Chaumont-en-Vexin",
-      "latitude": 49.270089,
-      "longitude": 1.890168,
+      "idService": "sp-fs-prox-60352-france-services-le-coudray-saint-germer-60164",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Le Coudray-Saint-Germer",
+      "adresse": "4 rue des Écoles 60850 Le Coudray-Saint-Germer",
+      "implantationCommuneInsee": "60164",
+      "implantationCommuneNom": "Le Coudray-Saint-Germer",
+      "telephone": "03 44 81 83 00",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mardi : 09h00 - 12h00 / 13h30 - 17h30",
+        "Mercredi : 13h30 - 17h30",
+        "Jeudi au Vendredi : 09h00 - 12h00 / 13h30 - 17h30"
+      ],
+      "gestionnaire": "Commune de Le Coudray-Saint-Germer",
+      "collecteur": "france-services",
+      "latitude": 49.3991,
+      "longitude": 1.8342,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11727834832"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60352-maison-des-frere-boulenger-60029",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Maison des Frère Boulenger",
-      "adresse": "60390 Auneuil",
-      "implantationCommuneInsee": "60029",
-      "implantationCommuneNom": "Auneuil",
-      "telephone": "03 44 47 78 47",
-      "siteWeb": "https://www.auneuil.fr/histoire.htm",
-      "latitude": 49.371519,
-      "longitude": 1.990546,
+      "idService": "sp-fs-prox-60352-maison-de-justice-et-du-droit-de-meru-et-du-vexin-thelle-sablons-60395",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Maison de justice et du droit de Méru et du Vexin-Thelle-Sablons",
+      "adresse": "60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "03 44 52 33 90",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1792949666"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60352-corbeil-aux-livres-60162",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Corbeil aux livres",
-      "adresse": "60110 Corbeil-Cerf",
-      "implantationCommuneInsee": "60162",
-      "implantationCommuneNom": "Corbeil-Cerf",
-      "siteWeb": "https://www.facebook.com/profile.php?id=100093241970575",
-      "latitude": 49.280574,
-      "longitude": 2.104193,
+      "idService": "sp-fs-prox-60352-point-justice-maison-de-la-justice-et-du-droit-de-meru-60395",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Point-justice Maison de la justice et du droit de Meru",
+      "adresse": "60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "03 44 52 33 90",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1548951734"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60352-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-meru-60395",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Méru",
+      "adresse": "18 avenue du 11-Novembre Appartement 106 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "32 30",
+      "siteWeb": "https://www.caf.fr",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 13h00 - 16h30",
+        "Vendredi : 09h00 - 12h00 / 13h00 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

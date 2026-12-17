@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60210-mairie-epineuse",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Épineuse",
       "adresse": "2 Rue Spuller 60190 Épineuse",
@@ -24,185 +25,258 @@
         "Jeudi : 15h00 - 17h00"
       ],
       "gestionnaire": "Commune de Épineuse",
+      "collecteur": "mairies",
       "latitude": 49.397476,
       "longitude": 2.554313,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60210-pharmacie-sante-bien-etre-60562",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Santé Bien-être",
-      "adresse": "156 Rue Victor Hugo, 60700 Sacy-le-Grand",
+      "idService": "sante-prox-60210-sirene-sante-81346156300047",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Alexandru Cobileac",
+      "adresse": "CENTRE HOSPITALIER RUE FREDERIC RABOISSON 60600 CLERMONT",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "gestionnaire": "ALEXANDRU COBILEAC",
+      "collecteur": "sante",
+      "latitude": 49.3821244363197,
+      "longitude": 2.41142326308908,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81346156300047"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81346156300047"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60210-sirene-sante-26600708700023",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Unite de Long Sejour",
+      "adresse": "5 RUE FREDERIC RABOISSON 60600 CLERMONT",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "gestionnaire": "CENTRE HOSPITALIER DE CLERMONT",
+      "collecteur": "sante",
+      "latitude": 49.3791734890305,
+      "longitude": 2.41088646863007,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600708700023"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600708700023"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60210-finess-600014385",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Sante Pluriprofessionnelle Vallee Doree",
+      "adresse": "30 R VICTOR HUGO, 60140, Bailleval",
+      "implantationCommuneInsee": "60042",
+      "implantationCommuneNom": "Bailleval",
+      "gestionnaire": "Commune de Bailleval",
+      "collecteur": "sante",
+      "latitude": 49.3485,
+      "longitude": 2.4692,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60210-sirene-sante-80774436200011",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Pole Prevention de la Maison de Sante Almaguil",
+      "adresse": "364 RUE PENNELLIER 60190 LA NEUVILLE ROY",
+      "implantationCommuneInsee": "60456",
+      "implantationCommuneNom": "La Neuville-Roy",
+      "gestionnaire": "POLE PREVENTION DE LA MAISON DE SANTE ALMAGUIL",
+      "collecteur": "sante",
+      "latitude": 49.483885003,
+      "longitude": 2.5740943058,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200011"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200011"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60210-ameli-cabinet-60562-60562-245-jules-ferry",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr DIEUDONNE MOUTAPAM NGAMBY (Médecin Généraliste)",
+      "adresse": "245 RUE JULES FERRY, 60700, Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "telephone": "03 44 29 94 20",
+      "gestionnaire": "Commune de Sacy-le-Grand",
+      "collecteur": "sante",
+      "latitude": 49.3592,
+      "longitude": 2.5585,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60210-ameli-cabinet-60223-60223-15-theophile-havy",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr SYLVAIN BLESSES (Médecin Généraliste)",
+      "adresse": "15 RUE THEOPHILE HAVY, 60190, Estrées-Saint-Denis",
+      "implantationCommuneInsee": "60223",
+      "implantationCommuneNom": "Estrées-Saint-Denis",
+      "telephone": "03 44 41 31 17",
+      "gestionnaire": "Commune de Estrées-Saint-Denis",
+      "collecteur": "sante",
+      "latitude": 49.426,
+      "longitude": 2.6305,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60210-ameli-cabinet-60562-60562-163-sergent-grevin",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr CLEMENT FOYART, Dr CLAIRE TONNELIER)",
+      "adresse": "163 RUE DU SERGENT GREVIN, 60700, Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "telephone": "03 44 65 64 46",
+      "gestionnaire": "Commune de Sacy-le-Grand",
+      "collecteur": "sante",
+      "latitude": 49.3592,
+      "longitude": 2.5585,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60210-sirene-sante-43289727000018",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Lefebvre-Baudouin",
+      "adresse": "RUE ELISA BARRE 60190 ESTREES-SAINT-DENIS",
+      "implantationCommuneInsee": "60223",
+      "implantationCommuneNom": "Estrées-Saint-Denis",
+      "gestionnaire": "PHARMACIE LEFEBVRE-BAUDOUIN",
+      "collecteur": "sante",
+      "latitude": 49.424358441,
+      "longitude": 2.6369210673,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43289727000018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43289727000018"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60210-ameli-pharma-60562-pharmacie-sante-bien-etre-156-rue-victor-hugo-60700-sacy-le-grand",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Sante Bien Etre",
+      "adresse": "156 RUE VICTOR HUGO, 60700, Sacy-le-Grand",
       "implantationCommuneInsee": "60562",
       "implantationCommuneNom": "Sacy-le-Grand",
       "telephone": "03 44 29 93 69",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-17:00; Su off",
-      "latitude": 49.352658,
-      "longitude": 2.547964,
+      "gestionnaire": "Commune de Sacy-le-Grand",
+      "collecteur": "sante",
+      "latitude": 49.3592,
+      "longitude": 2.5585,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2244885144"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60210-pharmacie-lefevbre-60223",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Lefevbre",
-      "adresse": "2 Rue Élisa Baré, 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 41 33 11",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-17:00; Su off",
-      "latitude": 49.423145,
-      "longitude": 2.636487,
+      "idService": "sante-prox-60210-sirene-sante-75108179500013",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Sante Bien Etre",
+      "adresse": "156 RUE VICTOR HUGO 60700 SACY-LE-GRAND",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "gestionnaire": "PHARMACIE SANTE BIEN ETRE",
+      "collecteur": "sante",
+      "latitude": 49.352705867,
+      "longitude": 2.5479298625,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4926794888"
-      }
-    },
-    {
-      "idService": "sante-prox-60210-hopital-paul-doumer-60332",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Hôpital Paul Doumer",
-      "adresse": "60140 Labruyère",
-      "implantationCommuneInsee": "60332",
-      "implantationCommuneNom": "Labruyère",
-      "siteWeb": "https://www.aphp.fr/contenu/hopital-paul-doumer-2",
-      "latitude": 49.353366,
-      "longitude": 2.495411,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/686894130"
-      }
-    },
-    {
-      "idService": "sante-prox-60210-pharmacie-du-centre-60223",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Centre",
-      "adresse": "25 Rue de l'Hôtel de Ville, 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 41 30 07",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:15; Sa 09:00-12:30,14:00-17:00; Su off",
-      "latitude": 49.425338,
-      "longitude": 2.640905,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10934580413"
-      }
-    },
-    {
-      "idService": "sante-prox-60210-cabinet-medical-des-docteurs-lamarre-bernard-luneaux-et-carrie-60106",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Cabinet médical des docteurs Lamarre Bernard-Luneaux et Carrié",
-      "adresse": "90, 60840 Breuil-le-Sec",
-      "implantationCommuneInsee": "60106",
-      "implantationCommuneNom": "Breuil-le-Sec",
-      "latitude": 49.376461,
-      "longitude": 2.453298,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/89275529"
-      }
-    },
-    {
-      "idService": "sante-prox-60210-pharmacie-senez-60106",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Senez",
-      "adresse": "8 Place Paul Emile Victor, 60840 Breuil-le-Sec",
-      "implantationCommuneInsee": "60106",
-      "implantationCommuneNom": "Breuil-le-Sec",
-      "telephone": "03 44 78 16 18",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:15; Sa 09:00-12:15,14:00-17:00; Su off",
-      "latitude": 49.375985,
-      "longitude": 2.452907,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1023815825"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60210-dechetterie-de-breuil-le-sec-60106",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Breuil-le-Sec",
-      "adresse": "60840 Breuil-le-Sec",
-      "implantationCommuneInsee": "60106",
-      "implantationCommuneNom": "Breuil-le-Sec",
-      "telephone": "03 44 50 85 00",
-      "horairesTexte": "Mar-Oct Mo 13:30-18:00; Mar-Oct Tu-Sa 09:00-12:00,13:30-18:00; Nov-Feb Mo 13:30-17:00; Nov-Feb Tu-Sa 09:00-12:00,13:30-17:00",
-      "gestionnaire": "CC du Clermontois",
-      "latitude": 49.382618,
-      "longitude": 2.457834,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1551319884"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60210-dechetterie-de-estrees-saint-denis-60223",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Estrées-Saint-Denis",
-      "adresse": "Rue de Compiègne, 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-estrees-saint-denis/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.43057,
-      "longitude": 2.65323,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/842259417"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60210-decheterie-de-clermont-60157",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Clermont",
-      "adresse": "60600 Clermont",
-      "implantationCommuneInsee": "60157",
-      "implantationCommuneNom": "Clermont",
-      "gestionnaire": "CC du Clermontois",
-      "latitude": 49.385439,
-      "longitude": 2.416015,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13228512823"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60210-dechetterie-la-neuville-roy-60418",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie La Neuville-Roy",
-      "adresse": "60190 Montiers",
-      "implantationCommuneInsee": "60418",
-      "implantationCommuneNom": "Montiers",
-      "telephone": "03 44 78 71 44",
-      "horairesTexte": "Mar-Oct Mo,We,Fr,Sa 14:00-18:00; Mar-Oct Fr,Sa 09:00-12:00; Nov-Feb Mo,We,Fr,Sa 14:00-17:00; Nov-Feb Fr,Sa 09:00-12:00; Tu,Th,Su off",
-      "gestionnaire": "Communauté de communes du Plateau Picard",
-      "latitude": 49.492155,
-      "longitude": 2.565886,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189805719"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75108179500013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75108179500013"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60210-brigade-de-gendarmerie-catenoy-60130",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Catenoy",
       "adresse": "11 Route de Compiègne 60840 Catenoy",
@@ -210,87 +284,361 @@
       "implantationCommuneNom": "Catenoy",
       "telephone": "03 44 77 34 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.373306,
       "longitude": 2.512595,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60210-police-municipale-estrees-saint-denis-60223",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Estrées-Saint-Denis",
-      "adresse": "15 Rue de l'Hôtel de Ville 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "latitude": 49.426607,
-      "longitude": 2.639731,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60210-brigade-de-gendarmerie-estrees-saint-denis-60223",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Estrées-Saint-Denis",
-      "adresse": "162 Avenue de Flandres 60190 Estrées-Saint-Denis",
+      "adresse": "162 avenue des Flandres 60190 Estrées-Saint-Denis",
       "implantationCommuneInsee": "60223",
       "implantationCommuneNom": "Estrées-Saint-Denis",
       "telephone": "03 44 91 62 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.433296,
-      "longitude": 2.642007,
+      "collecteur": "gendarmerie",
+      "latitude": 49.426,
+      "longitude": 2.6305,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60210-police-municipale-breuil-le-sec-60106",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Breuil-le-Sec",
-      "adresse": "1 Place de la République 60840 Breuil-le-Sec",
+      "adresse": "1 place de la République 60840 Breuil-le-Sec",
       "implantationCommuneInsee": "60106",
       "implantationCommuneNom": "Breuil-le-Sec",
-      "latitude": 49.375887,
-      "longitude": 2.450676,
+      "collecteur": "gendarmerie",
+      "latitude": 49.379,
+      "longitude": 2.4567,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60210-france-services-estrees-saint-denis-60223",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Estrées-Saint-Denis",
-      "adresse": "2 Rue Guynemer 60190 Estrées-Saint-Denis",
+      "idService": "secu-prox-60210-police-municipale-estrees-saint-denis-60223",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Estrées-Saint-Denis",
+      "adresse": "15 rue de l'Hôtel-de-Ville 60190 Estrées-Saint-Denis",
       "implantationCommuneInsee": "60223",
       "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 09 62 68",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00",
-        "Mercredi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Estrées-Saint-Denis",
-      "latitude": 49.427154,
-      "longitude": 2.640637,
+      "collecteur": "gendarmerie",
+      "latitude": 49.426,
+      "longitude": 2.6305,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60210-bibliotheque-60562",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "collecteur": "culture",
+      "latitude": 49.354155,
+      "longitude": 2.544197,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2244880575"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2244880575"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60210-espace-pierre-perret-60234",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Pierre Perret",
+      "adresse": "60600 Fitz-James",
+      "implantationCommuneInsee": "60234",
+      "implantationCommuneNom": "Fitz-James",
+      "collecteur": "culture",
+      "latitude": 49.389564,
+      "longitude": 2.432893,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/91865595"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/91865595"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60210-mediatheque-60587",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "Place des Tilleuls, 60700 Saint-Martin-Longueau",
+      "implantationCommuneInsee": "60587",
+      "implantationCommuneNom": "Saint-Martin-Longueau",
+      "telephone": "03 44 29 94 27",
+      "horairesTexte": "Tu 16:00-18:30; We 10:00-12:00,14:00-18:00; Th 15:00-18:00; Fr 16:00-18:00; Sa 10:00-13:00; SH Tu 10:00-12:00,14:00-18:30; SH Th 14:00-18:00; SH Fr 10:00-12:00,16:00-18:00",
+      "collecteur": "culture",
+      "latitude": 49.34166,
+      "longitude": 2.604791,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8927578896"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8927578896"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60210-musee-du-cheval-de-trait-60562",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée du Cheval de Trait",
+      "adresse": "60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "collecteur": "culture",
+      "latitude": 49.355297,
+      "longitude": 2.532501,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1153076854"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1153076854"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60210-60562-camping-de-la-frette-775",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Frette",
+      "adresse": "741 RUE DE LABRUYERE, 60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "collecteur": "tourisme",
+      "latitude": 49.352729205,
+      "longitude": 2.5269912662,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53452482200036"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53452482200036"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60210-60013-camping-la-faloise-270",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping la Faloise",
+      "adresse": "1, chemin de l'Ordibée, 60940 Angicourt",
+      "implantationCommuneInsee": "60013",
+      "implantationCommuneNom": "Angicourt",
+      "siteWeb": "https://www.caravaninglafaloise.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.3189001,
+      "longitude": 2.48536801,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60210-60562-l-oreille-d-ours-515",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "L'Oreille d'Ours",
+      "adresse": "121 rue Gaston Paul, 60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "collecteur": "tourisme",
+      "latitude": 49.3520572,
+      "longitude": 2.54657144,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60210-60562-la-bulle-romantique-569",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Bulle Romantique",
+      "adresse": "243 Rue Gambetta, 60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "siteWeb": "https://labulleromantique.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.3558,
+      "longitude": 2.54103,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60210-60137-o-spa-des-3-etots-639",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "O'Spa des 3 Étôts",
+      "adresse": "35 Rue de la Fontaine, 60190 Cernoy",
+      "implantationCommuneInsee": "60137",
+      "implantationCommuneNom": "Cernoy",
+      "siteWeb": "https://www.ospades3etots.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.44857,
+      "longitude": 2.53556,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60210-60175-office-de-tourisme-creil-sud-oise-714",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Creil Sud Oise",
+      "adresse": "6 Avenue Jules Uhry, 60100 Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "siteWeb": "https://www.creilsudoise-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.262951,
+      "longitude": 2.471019,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60210-60509-office-de-tourisme-des-pays-d-oise-et-d-halatte-487",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme des Pays d'Oise et d'Halatte",
+      "adresse": "18 rue Boilet BP 40139, 60721 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "siteWeb": "https://www.oisehalatte-tourisme.eu/",
+      "collecteur": "tourisme",
+      "latitude": 49.3002071,
+      "longitude": 2.6021232,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60210-agence-france-travail-clermont-fitz-james-60234",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Agence France Travail CLERMONT FITZ JAMES",
-      "adresse": "62 rue rosa parks 60600 Fitz-James",
+      "adresse": "62 rue rosa parks ZA LA CROIX ROUGE 60600 Fitz-James",
       "implantationCommuneInsee": "60234",
       "implantationCommuneNom": "Fitz-James",
       "telephone": "3949",
@@ -299,16 +647,24 @@
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.397655,
-      "longitude": 2.420821,
+      "collecteur": "service-public",
+      "latitude": 49.3991,
+      "longitude": 2.4293,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60210-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-liancourt-60360",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Liancourt",
       "adresse": "232 Rue Jules Michelet 60140 Liancourt",
       "implantationCommuneInsee": "60360",
@@ -320,70 +676,165 @@
         "Vendredi : 09h00 - 16h00"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.329516,
       "longitude": 2.468167,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60210-point-justice-de-la-maison-de-la-citoyennete-et-des-services-de-clermont-60157",
+      "idService": "sp-fs-prox-60210-service-des-impots-des-entreprises-sie-clermont-de-l-oise-60157",
       "categorie": "Service public & France Services",
-      "nom": "Point-justice de la Maison de la Citoyenneté et des services de Clermont",
-      "adresse": "Clermont",
+      "type": "finances_publiques",
+      "nom": "Service des impôts des entreprises (SIE) - Clermont-de-l'Oise",
+      "adresse": "11 rue des Sables 60600 Clermont",
       "implantationCommuneInsee": "60157",
       "implantationCommuneNom": "Clermont",
-      "telephone": "03 44 50 17 82",
+      "telephone": "08 06 80 78 07",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15 / 13h30 - 16h00",
+        "Jeudi au Vendredi : 08h45 - 12h15 / 13h30 - 16h00"
+      ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.37814,
-      "longitude": 2.413758,
+      "collecteur": "service-public",
+      "latitude": 49.3782,
+      "longitude": 2.4099,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60210-tresorerie-hospitaliere-de-clermont-60157",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Trésorerie hospitalière de Clermont",
+      "adresse": "11 rue des Sables 60600 Clermont",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "telephone": "03 44 19 21 60",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15",
+        "Jeudi au Vendredi : 08h45 - 12h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.3782,
+      "longitude": 2.4099,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60210-france-services-clermont-de-l-oise-60157",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Clermont de l'Oise",
+      "adresse": "Square Marcel Pagnol Maison de la Citoyenneté et des services 60600 Clermont",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "telephone": "07 85 16 23 11",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Clermont",
+      "collecteur": "france-services",
+      "latitude": 49.3782,
+      "longitude": 2.4099,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60210-france-services-estrees-saint-denis-60223",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Estrées-Saint-Denis",
+      "adresse": "2 rue Guyemer Bureau de Poste 60190 Estrées-Saint-Denis",
+      "implantationCommuneInsee": "60223",
+      "implantationCommuneNom": "Estrées-Saint-Denis",
+      "telephone": "03 44 09 62 68",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Mardi : 09h00 - 12h00",
+        "Mercredi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Estrées-Saint-Denis",
+      "collecteur": "france-services",
+      "latitude": 49.426,
+      "longitude": 2.6305,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60210-point-justice-du-centre-penitentiaire-de-liancourt-60360",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice du centre pénitentiaire de Liancourt",
-      "adresse": "Liancourt",
+      "adresse": "60140 Liancourt",
       "implantationCommuneInsee": "60360",
       "implantationCommuneNom": "Liancourt",
       "gestionnaire": "Administration publique",
-      "latitude": 49.329145,
-      "longitude": 2.463267,
+      "collecteur": "service-public",
+      "latitude": 49.3296,
+      "longitude": 2.4656,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60210-point-d-accueil-numerique-clermont-sous-prefecture-60157",
-      "categorie": "Service public & France Services",
-      "nom": "Point d'accueil numérique - Clermont (Sous-préfecture)",
-      "adresse": "6 Rue Georges Fleury 60600 Clermont",
-      "implantationCommuneInsee": "60157",
-      "implantationCommuneNom": "Clermont",
-      "telephone": "03 44 06 12 60",
-      "siteWeb": "https://www.oise.gouv.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00",
-        "Jeudi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.376263,
-      "longitude": 2.414121,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60210-sous-prefecture-clermont-de-l-oise-60157",
       "categorie": "Service public & France Services",
+      "type": "prefecture",
       "nom": "Sous-préfecture - Clermont-de-l'Oise",
-      "adresse": "6 Rue Georges Fleury 60600 Clermont",
+      "adresse": "6 rue Georges-Fleury 60600 Clermont",
       "implantationCommuneInsee": "60157",
       "implantationCommuneNom": "Clermont",
       "telephone": "03 44 06 12 60",
@@ -393,95 +844,19 @@
         "Vendredi : 09h00 - 12h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.376263,
-      "longitude": 2.414121,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60210-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-clermont-60157",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Clermont",
-      "adresse": "3 rue Gérard-Philipe Mission locale du Clermontois du Liancourtois et de la vallée du Thérain 60600 Clermont",
-      "implantationCommuneInsee": "60157",
-      "implantationCommuneNom": "Clermont",
-      "telephone": "03 44 68 27 27",
-      "siteWeb": "https://mission-locale-clermont.fr/",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h00",
-        "Vendredi : 09h00 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.3782,
       "longitude": 2.4099,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60210-bibliotheque-60562",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque",
-      "adresse": "60700 Sacy-le-Grand",
-      "implantationCommuneInsee": "60562",
-      "implantationCommuneNom": "Sacy-le-Grand",
-      "latitude": 49.354155,
-      "longitude": 2.544197,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2244880575"
-      }
-    },
-    {
-      "idService": "culture-prox-60210-musee-du-cheval-de-trait-60332",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée du Cheval de Trait",
-      "adresse": "60140 Labruyère",
-      "implantationCommuneInsee": "60332",
-      "implantationCommuneNom": "Labruyère",
-      "latitude": 49.355297,
-      "longitude": 2.532501,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1153076854"
-      }
-    },
-    {
-      "idService": "culture-prox-60210-mediatheque-60587",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque",
-      "adresse": "Place des Tilleuls, 60700 Saint-Martin-Longueau",
-      "implantationCommuneInsee": "60587",
-      "implantationCommuneNom": "Saint-Martin-Longueau",
-      "telephone": "03 44 29 94 27",
-      "horairesTexte": "Tu 16:00-18:30; We 10:00-12:00,14:00-18:00; Th 15:00-18:00; Fr 16:00-18:00; Sa 10:00-13:00; SH Tu 10:00-12:00,14:00-18:30; SH Th 14:00-18:00; SH Fr 10:00-12:00,16:00-18:00",
-      "latitude": 49.34166,
-      "longitude": 2.604791,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8927578896"
-      }
-    },
-    {
-      "idService": "culture-prox-60210-espace-pierre-perret-60234",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Espace Pierre Perret",
-      "adresse": "60600 Fitz-James",
-      "implantationCommuneInsee": "60234",
-      "implantationCommuneNom": "Fitz-James",
-      "latitude": 49.389564,
-      "longitude": 2.432893,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/91865595"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

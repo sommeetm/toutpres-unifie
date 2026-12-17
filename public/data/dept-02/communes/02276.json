@@ -12,9 +12,10 @@
     {
       "idService": "mairie-02276-mairie-englancourt",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Englancourt",
-      "adresse": "2 Rue de la Mairie 02260 Englancourt",
+      "adresse": "2 rue de la Mairie 02260 Englancourt",
       "implantationCommuneInsee": "02276",
       "implantationCommuneNom": "Englancourt",
       "telephone": "03 23 97 40 99",
@@ -24,183 +25,270 @@
         "Vendredi : 13h30 - 17h30"
       ],
       "gestionnaire": "Commune de Englancourt",
-      "latitude": 49.918004,
-      "longitude": 3.801501,
+      "collecteur": "mairies",
+      "latitude": 49.9251,
+      "longitude": 3.8081,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02276-pharmacie-de-marly-02469",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Marly",
-      "adresse": "7 Rue de la Poterie, 02120 Marly-Gomont",
+      "idService": "sante-prox-02276-sirene-sante-26020009200013",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier le Nouvion-en-Thierache",
+      "adresse": "40 RUE ANDRE RIDDERS 02170 LE NOUVION-EN-THIERACHE",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "gestionnaire": "CENTRE HOSPITALIER LE NOUVION-EN-THIERACHE",
+      "collecteur": "sante",
+      "latitude": 50.012046676,
+      "longitude": 3.7782993335,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020009200013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020009200013"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020009200047"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02276-sirene-sante-26020865700015",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Service de Soins Infirmiers a Domicile",
+      "adresse": "858 RUE DES DOCTEURS DEVILLERS 02120 GUISE",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "gestionnaire": "CENTRE HOSPITALIER DE GUISE",
+      "collecteur": "sante",
+      "latitude": 49.9025610945619,
+      "longitude": 3.6399988317992,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020865700015"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020865700015"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020865700049"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020865700056"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02276-finess-020016788",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Santé",
+      "adresse": "45 R DU GENERAL DE GAULLE, 02260, La Capelle",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "gestionnaire": "Commune de La Capelle",
+      "collecteur": "sante",
+      "latitude": 49.9705,
+      "longitude": 3.9146,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02276-maison-sante-02558-02558-38-andre-ridders",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON SANTE les HIRONDEL MSP les Hirondelles",
+      "adresse": "38 RUE ANDRE RIDDERS, 02170, Le Nouvion-en-Thiérache",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "telephone": "03 23 90 11 00",
+      "gestionnaire": "Commune de Le Nouvion-en-Thiérache",
+      "collecteur": "sante",
+      "latitude": 50.0097,
+      "longitude": 3.808,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02276-ameli-cabinet-02135-02135-10-douzieme-chasseur",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr KARIM TAGZIRIA (Médecin Généraliste)",
+      "adresse": "10 RUE DU DOUZIEME CHASSEUR, 02620, Buironfosse",
+      "implantationCommuneInsee": "02135",
+      "implantationCommuneNom": "Buironfosse",
+      "gestionnaire": "Commune de Buironfosse",
+      "collecteur": "sante",
+      "latitude": 49.958,
+      "longitude": 3.8371,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02276-ameli-cabinet-02469-02469-20-poterie",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (3 Médecins Généralistes : Dr BENJAMIN PAPON, Dr MICHEL DUCOLLET, Dr PHILIPPE TREHOU)",
+      "adresse": "20 RUE DE LA POTERIE, 02120, Marly-Gomont",
       "implantationCommuneInsee": "02469",
       "implantationCommuneNom": "Marly-Gomont",
-      "telephone": "03 23 60 21 84",
-      "siteWeb": "https://www.pharmaciedemarly.fr/",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.905574,
-      "longitude": 3.790435,
+      "telephone": "03 23 05 75 80",
+      "gestionnaire": "Commune de Marly-Gomont",
+      "collecteur": "sante",
+      "latitude": 49.8894,
+      "longitude": 3.7856,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10649913500"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02276-pharmacie-d-etreaupont-02295",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie d'Etréaupont",
-      "adresse": "17 Rue du Général de Gaulle, 02580 Étréaupont",
-      "implantationCommuneInsee": "02295",
-      "implantationCommuneNom": "Étréaupont",
-      "telephone": "03 23 97 40 12",
-      "siteWeb": "https://www.pharmacie-detreaupont.fr/",
-      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 09:00-12:30,14:00-19:00; Sa 09:00-13:00; Su off",
-      "latitude": 49.903224,
-      "longitude": 3.914006,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7738357372"
-      }
-    },
-    {
-      "idService": "sante-prox-02276-pharmacie-la-pharma-02141",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie La Pharma",
-      "adresse": "44 Avenue du Général de Gaulle, 02260 La Capelle",
+      "idService": "sante-prox-02276-ameli-cabinet-02141-02141-2-sainte-genevieve",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (3 Médecins Généralistes : Dr CRISTINA CHILRO, Dr NICOLAS BOURTHOUMIEU, Dr FABRICE SOYEZ)",
+      "adresse": "2 RUE SAINTE GENEVIEVE, 02260, La Capelle",
       "implantationCommuneInsee": "02141",
       "implantationCommuneNom": "La Capelle",
-      "telephone": "03 23 97 20 37",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.974015,
-      "longitude": 3.916819,
+      "telephone": "03 23 97 33 22",
+      "gestionnaire": "Commune de La Capelle",
+      "collecteur": "sante",
+      "latitude": 49.9705,
+      "longitude": 3.9146,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5878343100"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02276-pharmacie-principale-02141",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Principale",
-      "adresse": "68 Avenue du Général de Gaulle, 02260 La Capelle",
-      "implantationCommuneInsee": "02141",
-      "implantationCommuneNom": "La Capelle",
-      "telephone": "03 23 97 20 65",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.9747,
-      "longitude": 3.916866,
+      "idService": "sante-prox-02276-ameli-pharma-02135-pharmacie-de-buironfosse-rue-du-11-novembre-1918-02620-buironfosse",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Buironfosse",
+      "adresse": "RUE DU 11 NOVEMBRE 1918, 02620, Buironfosse",
+      "implantationCommuneInsee": "02135",
+      "implantationCommuneNom": "Buironfosse",
+      "telephone": "03 23 97 24 35",
+      "gestionnaire": "Commune de Buironfosse",
+      "collecteur": "sante",
+      "latitude": 49.958,
+      "longitude": 3.8371,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5878343099"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02276-maison-de-sante-intercommunale-ambroise-pare-02141",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Maison de santé intercommunale Ambroise Paré",
-      "adresse": "2 Rue Sainte-Geneviève, 02260 La Capelle",
-      "implantationCommuneInsee": "02141",
-      "implantationCommuneNom": "La Capelle",
-      "telephone": "03 23 58 89 89",
-      "siteWeb": "https://www.thieracheducentre.fr/maisons-de-sante/",
-      "latitude": 49.973076,
-      "longitude": 3.918839,
+      "idService": "sante-prox-02276-finess-020002770",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Buironfosse",
+      "adresse": "8 Rue du 11 Novembre 1918, 02620, Buironfosse",
+      "implantationCommuneInsee": "02135",
+      "implantationCommuneNom": "Buironfosse",
+      "gestionnaire": "Commune de Buironfosse",
+      "collecteur": "sante",
+      "latitude": 49.958,
+      "longitude": 3.8371,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/704812310"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02276-maison-de-sante-intercommunale-les-hirondelles-02558",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Maison de santé intercommunale Les Hirondelles",
-      "adresse": "38 Rue André Ridders, 02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "latitude": 50.012822,
-      "longitude": 3.778285,
+      "idService": "sante-prox-02276-sirene-sante-93755575300014",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Marly",
+      "adresse": "7 RUE DE LA POTERIE 02120 MARLY-GOMONT",
+      "implantationCommuneInsee": "02469",
+      "implantationCommuneNom": "Marly-Gomont",
+      "gestionnaire": "PHARMACIE DE MARLY",
+      "collecteur": "sante",
+      "latitude": 49.9051105104971,
+      "longitude": 3.79048329752978,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/939773865"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02276-decheterie-de-autreppes-02040",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Autreppes",
-      "adresse": "02580 Autreppes",
-      "implantationCommuneInsee": "02040",
-      "implantationCommuneNom": "Autreppes",
-      "gestionnaire": "CC de la Thiérache du Centre",
-      "latitude": 49.905764,
-      "longitude": 3.856957,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9737473612"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02276-decheterie-de-lerzy-02418",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Lerzy",
-      "adresse": "02260 Lerzy",
-      "implantationCommuneInsee": "02418",
-      "implantationCommuneNom": "Lerzy",
-      "gestionnaire": "CC de la Thiérache du Centre",
-      "latitude": 49.941005,
-      "longitude": 3.879283,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9737483056"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02276-local-communal-02558",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "LOCAL COMMUNAL",
-      "adresse": "02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "telephone": "03 23 97 93 86",
-      "gestionnaire": "COMMUNE",
-      "latitude": 50.012337,
-      "longitude": 3.768289,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11815803357"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02276-decheterie-de-le-nouvion-en-thierache-02558",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Le Nouvion-en-Thiérache",
-      "adresse": "02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "gestionnaire": "CC de la Thiérache du Centre",
-      "latitude": 50.012432,
-      "longitude": 3.76853,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2017358479"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93755575300014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93755575300014"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02276-brigade-de-gendarmerie-la-capelle-02141",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - La Capelle",
       "adresse": "1 Rue Sainte Genevieve 02260 La Capelle",
@@ -208,16 +296,24 @@
       "implantationCommuneNom": "La Capelle",
       "telephone": "03 23 90 10 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.972675,
       "longitude": 3.918819,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02276-brigade-de-gendarmerie-le-nouvion-en-thierache-02558",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Le Nouvion-en-Thiérache",
       "adresse": "Rue Marc Blancpain 02170 Le Nouvion-en-Thiérache",
@@ -225,110 +321,341 @@
       "implantationCommuneNom": "Le Nouvion-en-Thiérache",
       "telephone": "03 23 90 18 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 50.011038,
-      "longitude": 3.779451,
+      "collecteur": "gendarmerie",
+      "latitude": 50.0097,
+      "longitude": 3.808,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-02276-brigade-de-gendarmerie-vervins-02789",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Vervins",
+      "adresse": "14 rue Marc Lescarbot 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 23 98 00 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.8371,
+      "longitude": 3.9226,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02276-point-justice-de-la-gendarmerie-de-le-nouvion-en-thierache-02558",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Point-justice de la Gendarmerie de Le Nouvion en Thierache",
-      "adresse": "Le Nouvion-en-Thiérache",
+      "adresse": "02170 Le Nouvion-en-Thiérache",
       "implantationCommuneInsee": "02558",
       "implantationCommuneNom": "Le Nouvion-en-Thiérache",
       "telephone": "03 23 20 65 61",
-      "latitude": 50.027022,
-      "longitude": 3.775938,
+      "collecteur": "gendarmerie",
+      "latitude": 50.0097,
+      "longitude": 3.808,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02276-police-municipale-vervins-02789",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Vervins",
-      "adresse": "Place du Général de Gaulle 02140 Vervins",
+      "idService": "culture-prox-02276-bibliotheque-mediatheque-etreaupont-02295",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Étréaupont",
+      "adresse": "02580 Étréaupont",
+      "implantationCommuneInsee": "02295",
+      "implantationCommuneNom": "Étréaupont",
+      "collecteur": "culture",
+      "latitude": 49.903098,
+      "longitude": 3.915863,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11141898752"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11141898752"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02276-bibliotheque-mediatheque-fontaine-les-vervins-02321",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Fontaine-lès-Vervins",
+      "adresse": "02140 Fontaine-lès-Vervins",
+      "implantationCommuneInsee": "02321",
+      "implantationCommuneNom": "Fontaine-lès-Vervins",
+      "collecteur": "culture",
+      "latitude": 49.846098,
+      "longitude": 3.894624,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/336620231"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/336620231"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02276-cinema-piccolo-picollini-02789",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Cinéma Piccolo-Picollini",
+      "adresse": "02140 Vervins",
       "implantationCommuneInsee": "02789",
       "implantationCommuneNom": "Vervins",
-      "telephone": "03 23 98 92 07",
-      "latitude": 49.834308,
-      "longitude": 3.906832,
+      "collecteur": "culture",
+      "latitude": 49.832825,
+      "longitude": 3.901908,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1586080143"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1586080143"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02276-france-services-le-nouvion-en-thierache-02558",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Le Nouvion-en-Thiérache",
-      "adresse": "1 Rue de l'Église 02170 Le Nouvion-en-Thiérache",
+      "idService": "culture-prox-02276-mediatheque-municipale-02141",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque municipale",
+      "adresse": "Rue des Poilus de Verdun, 02260 La Capelle",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "telephone": "03 23 97 66 39",
+      "siteWeb": "https://www.sains-richaumont.fr/culture/la-mediatheque.html",
+      "horairesTexte": "Mo 09:00-12:00,13:30-17:30; We 09:00-12:00,14:00-18:00; Th 13:30-17:30; Fr 09:00-12:00,13:30-17:30",
+      "collecteur": "culture",
+      "latitude": 49.975401,
+      "longitude": 3.919478,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/380462564"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/380462564"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02276-02295-camping-du-val-d-oise-72",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping du Val d'Oise",
+      "adresse": "3 rue du Mont d'Origny, 02580 Étréaupont",
+      "implantationCommuneInsee": "02295",
+      "implantationCommuneNom": "Étréaupont",
+      "siteWeb": "https://sites.google.com/view/camping-le-val-doise/accueil",
+      "collecteur": "tourisme",
+      "latitude": 49.9074774,
+      "longitude": 3.91944602,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02276-02558-domaine-du-lac-de-conde-86",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Domaine du Lac de Condé",
+      "adresse": "Route de Guise promenade d'Orléans, 02170 Le Nouvion-en-Thiérache",
       "implantationCommuneInsee": "02558",
       "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "telephone": "03 23 97 53 90",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 18h00"
-      ],
-      "gestionnaire": "Commune de Le Nouvion-en-Thiérache",
-      "latitude": 50.016288,
-      "longitude": 3.784094,
+      "siteWeb": "https://www.domainedulacdeconde.fr/",
+      "collecteur": "tourisme",
+      "latitude": 50.00596,
+      "longitude": 3.78219,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02276-france-services-vervins-02789",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Vervins",
-      "adresse": "1 Rue Raoul de Coucy 02140 Vervins",
+      "idService": "tourisme-prox-02276-02670-l-ermite-chambres-d-hotes-70",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "L'Ermite, Chambres d'Hôtes",
+      "adresse": "2 rue de l'Abreuvoir, 02260 Saint-Algis",
+      "implantationCommuneInsee": "02670",
+      "implantationCommuneNom": "Saint-Algis",
+      "siteWeb": "https://www.lermite.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.899976,
+      "longitude": 3.824059,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02276-02469-la-reine-des-pres-6",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Reine des Prés",
+      "adresse": "12 rue de Chigny, 02120 Marly-Gomont",
+      "implantationCommuneInsee": "02469",
+      "implantationCommuneNom": "Marly-Gomont",
+      "siteWeb": "https://maps.app.goo.gl/W8DKWiNMYBdbnM4d6",
+      "collecteur": "tourisme",
+      "latitude": 49.9067604,
+      "longitude": 3.7882939,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02276-02284-le-moulin-d-erloy-427",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Moulin d'Erloy",
+      "adresse": "Rue du Moulin, 02260 Erloy",
+      "implantationCommuneInsee": "02284",
+      "implantationCommuneNom": "Erloy",
+      "collecteur": "tourisme",
+      "latitude": 49.909915,
+      "longitude": 3.829388,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02276-02789-boutique-de-l-office-de-tourisme-du-pays-de-thierache-488",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Boutique de l'Office de Tourisme du Pays de Thiérache",
+      "adresse": "7, Avenue du Préau, 02140 Vervins",
       "implantationCommuneInsee": "02789",
       "implantationCommuneNom": "Vervins",
-      "telephone": "03 60 09 80 82",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Commune de Vervins",
-      "latitude": 49.834503,
-      "longitude": 3.906032,
+      "siteWeb": "https://www.tourisme-thierache.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.8340378,
+      "longitude": 3.90340837,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02276-relai-france-travail-guise-02361",
-      "categorie": "Service public & France Services",
-      "nom": "Relai France Travail GUISE",
-      "adresse": "277 Rue de l'Europe 02120 Guise",
+      "idService": "tourisme-prox-02276-02361-bureau-d-information-touristique-de-guise-haute-saison-307",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Bureau d'Information Touristique de Guise (Haute Saison)",
+      "adresse": "6 Rue Chantraine, 02120 Guise",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.906048,
-      "longitude": 3.644639,
+      "siteWeb": "https://www.tourisme-thierache.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.89836,
+      "longitude": 3.62449,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02276-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-vervins-02789",
       "categorie": "Service public & France Services",
+      "type": "administration_publique",
       "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Vervins",
-      "adresse": "5 Avenue du Préau 02140 Vervins",
+      "adresse": "5 avenue du Préau – RN 2 02140 Vervins",
       "implantationCommuneInsee": "02789",
       "implantationCommuneNom": "Vervins",
       "telephone": "03 23 06 02 02",
@@ -337,16 +664,24 @@
         "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.834372,
-      "longitude": 3.903831,
+      "collecteur": "service-public",
+      "latitude": 49.8371,
+      "longitude": 3.9226,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02276-agence-france-travail-vervins-02789",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Agence France Travail VERVINS",
       "adresse": "23 Rue Marc l'Escarbot 02140 Vervins",
       "implantationCommuneInsee": "02789",
@@ -357,56 +692,24 @@
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.839807,
-      "longitude": 3.917323,
+      "collecteur": "service-public",
+      "latitude": 49.8371,
+      "longitude": 3.9226,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02276-point-d-accueil-numerique-vervins-sous-prefecture-02789",
-      "categorie": "Service public & France Services",
-      "nom": "Point d'accueil numérique - Vervins (Sous-préfecture)",
-      "adresse": "Rue Raoul de Coucy 02140 Vervins",
-      "implantationCommuneInsee": "02789",
-      "implantationCommuneNom": "Vervins",
-      "telephone": "03 60 09 80 82",
-      "siteWeb": "https://www.aisne.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.833706,
-      "longitude": 3.905112,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02276-sous-prefecture-vervins-02789",
-      "categorie": "Service public & France Services",
-      "nom": "Sous-préfecture - Vervins",
-      "adresse": "Rue Raoul de Coucy 02140 Vervins",
-      "implantationCommuneInsee": "02789",
-      "implantationCommuneNom": "Vervins",
-      "telephone": "03 60 09 80 82",
-      "siteWeb": "https://www.aisne.gouv.fr/",
-      "horaires": [
-        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.833706,
-      "longitude": 3.905112,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02276-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-vervins-02789",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Vervins",
       "adresse": "Place du Général-de-Gaulle Mission Locale de Thiérache 02140 Vervins",
       "implantationCommuneInsee": "02789",
@@ -418,75 +721,160 @@
         "Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.8371,
       "longitude": 3.9226,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-02276-bibliotheque-mediatheque-etreaupont-02295",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Étréaupont",
-      "adresse": "02580 Étréaupont",
-      "implantationCommuneInsee": "02295",
-      "implantationCommuneNom": "Étréaupont",
-      "latitude": 49.903098,
-      "longitude": 3.915863,
+      "idService": "sp-fs-prox-02276-france-services-guise-02361",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Guise",
+      "adresse": "70 place d’Armes Passerelle 70 02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "telephone": "03 52 62 67 47",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h00",
+        "Vendredi : 09h00 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Commune de Guise",
+      "collecteur": "france-services",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11141898752"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-02276-mediatheque-municipale-02141",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque municipale",
-      "adresse": "Rue des Poilus de Verdun, 02260 La Capelle",
-      "implantationCommuneInsee": "02141",
-      "implantationCommuneNom": "La Capelle",
-      "telephone": "03 23 97 66 39",
-      "siteWeb": "https://www.sains-richaumont.fr/culture/la-mediatheque.html",
-      "horairesTexte": "Mo 09:00-12:00,13:30-17:30; We 09:00-12:00,14:00-18:00; Th 13:30-17:30; Fr 09:00-12:00,13:30-17:30",
-      "latitude": 49.975401,
-      "longitude": 3.919478,
+      "idService": "sp-fs-prox-02276-france-services-le-nouvion-en-thierache-02558",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Le Nouvion-en-Thiérache",
+      "adresse": "1 rue de l'Eglise 02170 Le Nouvion-en-Thiérache",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "telephone": "03 23 97 53 90",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 18h00"
+      ],
+      "gestionnaire": "Commune de Le Nouvion-en-Thiérache",
+      "collecteur": "france-services",
+      "latitude": 50.0097,
+      "longitude": 3.808,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/380462564"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-02276-bibliotheque-mediatheque-fontaine-les-vervins-02321",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Fontaine-lès-Vervins",
-      "adresse": "02140 Fontaine-lès-Vervins",
-      "implantationCommuneInsee": "02321",
-      "implantationCommuneNom": "Fontaine-lès-Vervins",
-      "latitude": 49.846098,
-      "longitude": 3.894624,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/336620231"
-      }
-    },
-    {
-      "idService": "culture-prox-02276-cinema-piccolo-picollini-02789",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Cinéma Piccolo-Picollini",
-      "adresse": "02140 Vervins",
+      "idService": "sp-fs-prox-02276-france-services-vervins-02789",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Vervins",
+      "adresse": "1 rue Raoul de Coucy Sous-Préfecture 02140 Vervins",
       "implantationCommuneInsee": "02789",
       "implantationCommuneNom": "Vervins",
-      "latitude": 49.832825,
-      "longitude": 3.901908,
+      "telephone": "03 60 09 80 82",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Commune de Vervins",
+      "collecteur": "france-services",
+      "latitude": 49.8371,
+      "longitude": 3.9226,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1586080143"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02276-point-d-accueil-numerique-vervins-sous-prefecture-02789",
+      "categorie": "Service public & France Services",
+      "type": "prefecture",
+      "nom": "Point d'accueil numérique - Vervins (Sous-préfecture)",
+      "adresse": "Rue Raoul-de-Coucy 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 60 09 80 82",
+      "siteWeb": "https://www.aisne.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.8371,
+      "longitude": 3.9226,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02276-sous-prefecture-vervins-02789",
+      "categorie": "Service public & France Services",
+      "type": "prefecture",
+      "nom": "Sous-préfecture - Vervins",
+      "adresse": "rue Raoul-de-Coucy 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 60 09 80 82",
+      "siteWeb": "https://www.aisne.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.8371,
+      "longitude": 3.9226,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

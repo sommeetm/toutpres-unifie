@@ -12,9 +12,10 @@
     {
       "idService": "mairie-02450-mairie-macquigny",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Macquigny",
-      "adresse": "10 Rue Flacon 02120 Macquigny",
+      "adresse": "10 rue Flacon 02120 Macquigny",
       "implantationCommuneInsee": "02450",
       "implantationCommuneNom": "Macquigny",
       "telephone": "03 23 61 13 54",
@@ -24,356 +25,642 @@
         "Vendredi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Macquigny",
-      "latitude": 49.884756,
-      "longitude": 3.550434,
+      "collecteur": "mairies",
+      "latitude": 49.8714,
+      "longitude": 3.569,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02450-cabinet-de-kinesitherapie-02361",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Cabinet de Kinésithérapie",
-      "adresse": "02120 Guise",
+      "idService": "sante-prox-02450-finess-020000022",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier de Guise",
+      "adresse": "858 R DES DOCTEURS DEVILLERS, 02120, Audigny",
+      "implantationCommuneInsee": "02035",
+      "implantationCommuneNom": "Audigny",
+      "gestionnaire": "Commune de Audigny",
+      "collecteur": "sante",
+      "latitude": 49.8651,
+      "longitude": 3.6314,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02450-sirene-sante-26020865700015",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Service de Soins Infirmiers a Domicile",
+      "adresse": "858 RUE DES DOCTEURS DEVILLERS 02120 GUISE",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
-      "latitude": 49.896351,
-      "longitude": 3.627837,
+      "gestionnaire": "CENTRE HOSPITALIER DE GUISE",
+      "collecteur": "sante",
+      "latitude": 49.9025610945619,
+      "longitude": 3.6399988317992,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3935698595"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020865700015"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020865700015"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020865700049"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020865700056"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02450-pharmacie-du-fort-02361",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Fort",
-      "adresse": "197 Rue Camille Desmoulins, 02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "telephone": "03 23 61 01 17",
-      "horairesTexte": "Mo 13:45-19:00; Tu-Fr 08:30-12:15,13:45-19:00; Sa 08:30-12:15; Su off",
-      "latitude": 49.899457,
-      "longitude": 3.62697,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3935766729"
-      }
-    },
-    {
-      "idService": "sante-prox-02450-pharmacie-delhaye-02361",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Delhaye",
-      "adresse": "132 Place d'Armes, 02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "telephone": "03 23 61 12 64",
-      "horairesTexte": "Mo 13:45-19:00; Tu-Fr 08:30-12:15,13:45-19:00; Sa 08:30-12:15",
-      "latitude": 49.900793,
-      "longitude": 3.62712,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3935766703"
-      }
-    },
-    {
-      "idService": "sante-prox-02450-maison-medicale-champagne-picardie-02361",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Maison Médicale Champagne Picardie",
-      "adresse": "41 Rue André Godin, 02120 Guise",
+      "idService": "sante-prox-02450-maison-sante-02361-02361-41-andre-godin",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP Champagne Picardie",
+      "adresse": "41 RUE ANDRE GODIN, 02120, Guise",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
       "telephone": "03 23 05 75 80",
-      "latitude": 49.901685,
-      "longitude": 3.626116,
+      "gestionnaire": "Commune de Guise",
+      "collecteur": "sante",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/128317457"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02450-centre-hospitalier-de-guise-02361",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Centre hospitalier de Guise",
-      "adresse": "02120 Guise",
+      "idService": "sante-prox-02450-finess-020015863",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "SCM MSP du Val d'Origny",
+      "adresse": "61 R DU THIL, 02390, Mont-d'Origny",
+      "implantationCommuneInsee": "02503",
+      "implantationCommuneNom": "Mont-d'Origny",
+      "gestionnaire": "Commune de Mont-d'Origny",
+      "collecteur": "sante",
+      "latitude": 49.8531,
+      "longitude": 3.5261,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02450-ameli-cabinet-02361-02361-41-a-godin",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr JULIETTE TREHOU (Médecin Généraliste)",
+      "adresse": "41 RUE A GODIN, 02120, Guise",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
-      "latitude": 49.902222,
-      "longitude": 3.639905,
+      "telephone": "03 23 05 75 80",
+      "gestionnaire": "Commune de Guise",
+      "collecteur": "sante",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/504807569"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02450-maison-de-sante-pluridisciplinaire-du-val-d-origny-02575",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Maison de santé pluridisciplinaire du Val d'Origny",
-      "adresse": "02390 Origny-Sainte-Benoite",
-      "implantationCommuneInsee": "02575",
-      "implantationCommuneNom": "Origny-Sainte-Benoite",
-      "latitude": 49.834754,
-      "longitude": 3.498192,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1877194218"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02450-dechetterie-de-flavigny-le-grand-et-beaurain-02313",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Flavigny-le-Grand-et-Beaurain",
-      "adresse": "02120 Flavigny-le-Grand-et-Beaurain",
-      "implantationCommuneInsee": "02313",
-      "implantationCommuneNom": "Flavigny-le-Grand-et-Beaurain",
-      "telephone": "03 23 61 32 58",
-      "siteWeb": "https://www.cctso.fr/vos-services-publics/dechetteries/",
-      "horairesTexte": "Apr-Sep Mo-Sa 08:30-11:30,13:30-18:00; Oct-Mar Mo-Sa 08:30-11:30,13:30-17:00; Su off",
-      "gestionnaire": "Communauté de communes de la Thiérache Sambre et Oise",
-      "latitude": 49.907429,
-      "longitude": 3.658644,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/986303459"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02450-dechetterie-de-origny-sainte-benoite-02741",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Origny-Sainte-Benoite",
-      "adresse": "02390 Thenelles",
-      "implantationCommuneInsee": "02741",
-      "implantationCommuneNom": "Thenelles",
-      "telephone": "03 23 66 73 17",
-      "horairesTexte": "Apr-Oct Mo 09:00-12:00; Apr-Oct We,Fr 14:30-19:00; Apr-Oct Sa 09:00-13:00; Nov-Mar Mo 09:00-11:00; Nov-Mar We,Fr 13:30-16:30; Nov-Mar Sa 09:00-12:00; Tu,Th,Su off",
-      "gestionnaire": "CC du Val de l'Oise",
-      "latitude": 49.84006,
-      "longitude": 3.47525,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1552735907"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02450-decheterie-de-sains-richaumont-02668",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Sains Richaumont",
-      "adresse": "02120 Sains-Richaumont",
-      "implantationCommuneInsee": "02668",
-      "implantationCommuneNom": "Sains-Richaumont",
-      "telephone": "03 23 60 67 62",
-      "gestionnaire": "Communauté de communes de la Thiérache du Centre",
-      "latitude": 49.83741,
-      "longitude": 3.715645,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11815803358"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02450-dechetterie-de-bohain-en-vermandois-02095",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Bohain-en-Vermandois",
-      "adresse": "Route de Saint-Quentin, 02110 Bohain-en-Vermandois",
-      "implantationCommuneInsee": "02095",
-      "implantationCommuneNom": "Bohain-en-Vermandois",
-      "telephone": "03 23 09 33 61",
-      "siteWeb": "https://www.cc-vermandois.com/La-Communaute-de-Communes/Les-services",
-      "horairesTexte": "Apr-Oct Mo-We,Fr-Sa 09:00-12:00,13:00-18:00; Nov-Mar Mo,We,Fr,Sa 09:00-12:00,13:00-17:00; Nov-Mar Tu 13:00-17:00; Th,Su off; PH off",
-      "gestionnaire": "Communauté de communes du Pays du Vermandois",
-      "latitude": 49.979281,
-      "longitude": 3.445939,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1272817727"
-      }
-    },
-    {
-      "idService": "secu-prox-02450-police-municipale-guise-02361",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Guise",
-      "adresse": "92 Rue Camille Desmoulins 02120 Guise",
+      "idService": "sante-prox-02450-ameli-cabinet-02361-02361-276-camille-desmoulins",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr ALEXIS TALLES, Dr CAMILLE ALAVOINE)",
+      "adresse": "276 RUE CAMILLE DESMOULINS, 02120, Guise",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
-      "telephone": "03 23 04 58 66",
-      "latitude": 49.898947,
-      "longitude": 3.625782,
+      "telephone": "03 23 61 08 88",
+      "gestionnaire": "Commune de Guise",
+      "collecteur": "sante",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02450-ameli-cabinet-02361-02361-41-andre-godin",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (6 Médecins Généralistes : Dr ROMAIN HUGUIER, Dr THOMAS PIERRE, Dr PHILIPPE TREHOU…)",
+      "adresse": "41 RUE ANDRE GODIN, 02120, Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "telephone": "03 23 05 75 80",
+      "gestionnaire": "Commune de Guise",
+      "collecteur": "sante",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02450-ameli-pharma-02503-pharmacie-du-val-d-origny-30-rue-pasteur-02390-mont-d-origny",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie du Val d'Origny",
+      "adresse": "30 RUE PASTEUR, 02390, Mont-d'Origny",
+      "implantationCommuneInsee": "02503",
+      "implantationCommuneNom": "Mont-d'Origny",
+      "telephone": "03 23 09 72 64",
+      "gestionnaire": "Commune de Mont-d'Origny",
+      "collecteur": "sante",
+      "latitude": 49.8531,
+      "longitude": 3.5261,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02450-finess-020006540",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Tromelin-Attal",
+      "adresse": "197 Rue Camille Desmoulins, 02120, Audigny",
+      "implantationCommuneInsee": "02035",
+      "implantationCommuneNom": "Audigny",
+      "gestionnaire": "Commune de Audigny",
+      "collecteur": "sante",
+      "latitude": 49.8651,
+      "longitude": 3.6314,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02450-finess-020009783",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Vanez",
+      "adresse": "30 Rue Pasteur, 02390, Mont-d'Origny",
+      "implantationCommuneInsee": "02503",
+      "implantationCommuneNom": "Mont-d'Origny",
+      "gestionnaire": "Commune de Mont-d'Origny",
+      "collecteur": "sante",
+      "latitude": 49.8531,
+      "longitude": 3.5261,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02450-brigade-de-gendarmerie-guise-02361",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Guise",
-      "adresse": "227 Place de la Gare 02120 Guise",
+      "adresse": "227 place de la Gare 02120 Guise",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
       "telephone": "03 23 66 84 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.905849,
-      "longitude": 3.616156,
+      "collecteur": "gendarmerie",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-02450-brigade-de-gendarmerie-ribemont-02648",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Ribemont",
-      "adresse": "1 Rue Paul Laurent 02240 Ribemont",
-      "implantationCommuneInsee": "02648",
-      "implantationCommuneNom": "Ribemont",
-      "telephone": "03 23 63 50 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.799595,
-      "longitude": 3.465562,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02450-brigade-de-gendarmerie-sains-richaumont-02668",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Sains-Richaumont",
-      "adresse": "5 Place de l’Hotel de Ville 02120 Sains-Richaumont",
+      "adresse": "5 place de l'Hôtel-de-Ville 02120 Sains-Richaumont",
       "implantationCommuneInsee": "02668",
       "implantationCommuneNom": "Sains-Richaumont",
       "telephone": "03 23 06 62 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.823783,
-      "longitude": 3.702389,
+      "collecteur": "gendarmerie",
+      "latitude": 49.8304,
+      "longitude": 3.7018,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02450-france-services-guise-02361",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Guise",
-      "adresse": "70 Place d'Armes 02120 Guise",
+      "idService": "secu-prox-02450-police-municipale-guise-02361",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Guise",
+      "adresse": "92 rue Camille-Desmoulins 02120 Guise",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
-      "telephone": "03 52 62 67 47",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h00",
-        "Vendredi : 09h00 - 12h00 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Commune de Guise",
-      "latitude": 49.900286,
-      "longitude": 3.62738,
+      "telephone": "03 23 04 58 66",
+      "collecteur": "gendarmerie",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02450-france-services-ribemont-02648",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Ribemont",
-      "adresse": "12 Place du Château 02240 Ribemont",
+      "idService": "secu-prox-02450-police-municipale-ribemont-02648",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Ribemont",
+      "adresse": "37 Ter rue Condorcet 02240 Ribemont",
       "implantationCommuneInsee": "02648",
       "implantationCommuneNom": "Ribemont",
-      "telephone": "03 23 62 15 22",
-      "siteWeb": "https://www.france-services.gouv.fr",
+      "telephone": "03 23 63 71 30",
+      "siteWeb": "https://www.ribemont.fr/page/agent-de-police-municipale",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
+        "Lundi au Vendredi : 09h00 - 10h00"
       ],
-      "gestionnaire": "Commune de Ribemont",
-      "latitude": 49.796773,
-      "longitude": 3.458237,
+      "collecteur": "gendarmerie",
+      "latitude": 49.7853,
+      "longitude": 3.4707,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02450-france-services-bohain-en-vermandois-02095",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Bohain-en-Vermandois",
-      "adresse": "15 Rue Marcellin Berthelot 02110 Bohain-en-Vermandois",
-      "implantationCommuneInsee": "02095",
-      "implantationCommuneNom": "Bohain-en-Vermandois",
-      "telephone": "03 23 67 13 92",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 17h00",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Bohain-en-Vermandois",
-      "latitude": 49.987317,
-      "longitude": 3.455571,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02450-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-guise-02361",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Guise",
-      "adresse": "91 Rue Chantraine 02120 Guise",
+      "idService": "culture-prox-02450-bibliotheque-municipale-de-guise-02361",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Théâtre",
+      "nom": "Bibliothèque Municipale de Guise",
+      "adresse": "02120 Guise",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00 / 14h00 - 16h00",
-        "Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.897638,
-      "longitude": 3.625258,
+      "telephone": "03 23 61 35 36",
+      "siteWeb": "https://www.familistere.com/fr/visiter/que-voir-que-faire-au-familistere/le-musee-de-site",
+      "horairesTexte": "Sep-Jul Tu,Th,Fr 14:30-17:00, Sep-Jul We,Sa 09:30-13:30, Sep-Jul We 12:00-17:30, Sep-Jul Sa 12:00-17:00",
+      "collecteur": "culture",
+      "latitude": 49.903803,
+      "longitude": 3.625784,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5573358461"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5573358461"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02450-relai-france-travail-guise-02361",
-      "categorie": "Service public & France Services",
-      "nom": "Relai France Travail GUISE",
-      "adresse": "277 Rue de l'Europe 02120 Guise",
+      "idService": "culture-prox-02450-la-maison-du-textile-02334",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "La maison du textile",
+      "adresse": "02230 Fresnoy-le-Grand",
+      "implantationCommuneInsee": "02334",
+      "implantationCommuneNom": "Fresnoy-le-Grand",
+      "siteWeb": "https://www.ot-vermandois.com/Visiter/La-Maison-du-Textile",
+      "collecteur": "culture",
+      "latitude": 49.949497,
+      "longitude": 3.411106,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6433601440"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6433601440"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02450-mediatheque-02648",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "Place du Château, 02240 Ribemont",
+      "implantationCommuneInsee": "02648",
+      "implantationCommuneNom": "Ribemont",
+      "horairesTexte": "Tu-Fr 09:00-12:30, Tu-Fr 13:30-18:00",
+      "collecteur": "culture",
+      "latitude": 49.796332,
+      "longitude": 3.458079,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/125538246"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/125538246"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02450-mediatheque-municipale-02334",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque municipale",
+      "adresse": "02230 Fresnoy-le-Grand",
+      "implantationCommuneInsee": "02334",
+      "implantationCommuneNom": "Fresnoy-le-Grand",
+      "collecteur": "culture",
+      "latitude": 49.947781,
+      "longitude": 3.417848,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/294381803"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/294381803"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02450-02361-camping-de-la-vallee-de-l-oise-142",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Vallée de l'Oise",
+      "adresse": "33 impasse du Camping, 02120 Guise",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.906048,
-      "longitude": 3.644639,
+      "siteWeb": "https://campingguise.wixsite.com/camping-vallee-oise",
+      "collecteur": "tourisme",
+      "latitude": 49.8948547,
+      "longitude": 3.6334919,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02450-02648-camping-municipal-de-ribemont-513",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping Municipal de Ribemont",
+      "adresse": "Route de Sissy, 02240 Ribemont",
+      "implantationCommuneInsee": "02648",
+      "implantationCommuneNom": "Ribemont",
+      "siteWeb": "https://www.ribemont.fr/page/le-camping-municipal",
+      "collecteur": "tourisme",
+      "latitude": 49.7984416,
+      "longitude": 3.45288276,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02450-02361-chez-louise-143",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Chez Louise",
+      "adresse": "270 Rue de Vervins, 02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "collecteur": "tourisme",
+      "latitude": 49.8937354,
+      "longitude": 3.62988189,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-02450-gite-de-la-ferme-de-couvron-274",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte de la Ferme de Couvron",
+      "adresse": "Hameau Ferme de Couvron, 02120 Macquigny",
+      "implantationCommuneInsee": "02450",
+      "implantationCommuneNom": "Macquigny",
+      "collecteur": "tourisme",
+      "latitude": 49.88893,
+      "longitude": 3.57903,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92261846700018"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-02450-la-forge-de-la-ferme-de-jonqueuse-347",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Forge de la Ferme de Jonqueuse",
+      "adresse": "10 bis JONQUEUSE, 02120 Macquigny",
+      "implantationCommuneInsee": "02450",
+      "implantationCommuneNom": "Macquigny",
+      "siteWeb": "http://la-ferme-de-jonqueuse.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.8685232,
+      "longitude": 3.56527998,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02450-02361-bureau-d-information-touristique-de-guise-haute-saison-307",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Bureau d'Information Touristique de Guise (Haute Saison)",
+      "adresse": "6 Rue Chantraine, 02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "siteWeb": "https://www.tourisme-thierache.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.89836,
+      "longitude": 3.62449,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02450-02691-office-de-tourisme-et-des-congres-du-saint-quentinois-343",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme et des Congrés du Saint-Quentinois",
+      "adresse": "3 rue Emile Zola, 02100 Saint-Quentin",
+      "implantationCommuneInsee": "02691",
+      "implantationCommuneNom": "Saint-Quentin",
+      "siteWeb": "https://www.saint-quentin-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.847837,
+      "longitude": 3.2848176,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02450-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-bohain-en-vermandois-02095",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Bohain-en-Vermandois",
-      "adresse": "6 Rue Marcellin Berthelot 02110 Bohain-en-Vermandois",
+      "adresse": "6 rue Marcellin-Berthelot 02110 Bohain-en-Vermandois",
       "implantationCommuneInsee": "02095",
       "implantationCommuneNom": "Bohain-en-Vermandois",
       "telephone": "03 23 07 26 67",
@@ -384,118 +671,219 @@
         "Mercredi : 13h30 - 17h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.98714,
-      "longitude": 3.457033,
+      "collecteur": "service-public",
+      "latitude": 49.9887,
+      "longitude": 3.464,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02450-cap-emploi-aisne-02691",
+      "idService": "sp-fs-prox-02450-relai-france-travail-guise-02361",
       "categorie": "Service public & France Services",
-      "nom": "Cap emploi - Aisne",
-      "adresse": "83 Boulevard Jean Bouin 02100 Saint-Quentin",
-      "implantationCommuneInsee": "02691",
-      "implantationCommuneNom": "Saint-Quentin",
-      "telephone": "03 23 08 40 20",
-      "siteWeb": "https://www.capemploi-02.com/",
+      "type": "emploi",
+      "nom": "Relai France Travail GUISE",
+      "adresse": "277 Rue de l'Europe 02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
       "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h30 / 13h30 - 17h00",
-        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
+        "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.85096,
-      "longitude": 3.309071,
+      "collecteur": "service-public",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02450-chambre-de-commerce-et-d-industrie-cci-02-aisne-siege-de-saint-quentin-02691",
+      "idService": "sp-fs-prox-02450-france-services-bohain-en-vermandois-02095",
       "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Siège de Saint-Quentin",
-      "adresse": "83 Boulevard Jean Bouin 02100 Saint-Quentin",
-      "implantationCommuneInsee": "02691",
-      "implantationCommuneNom": "Saint-Quentin",
-      "telephone": "03 23 06 02 02",
-      "siteWeb": "https://hautsdefrance.cci.fr/cci-aisne/",
+      "type": "france_services",
+      "nom": "France services - Bohain-en-Vermandois",
+      "adresse": "15 rue Marcellin Berthelot 02110 Bohain-en-Vermandois",
+      "implantationCommuneInsee": "02095",
+      "implantationCommuneNom": "Bohain-en-Vermandois",
+      "telephone": "03 23 67 13 92",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 17h00",
+        "Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Bohain-en-Vermandois",
+      "collecteur": "france-services",
+      "latitude": 49.9887,
+      "longitude": 3.464,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02450-france-services-crecy-sur-serre-02237",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Crécy-sur-Serre",
+      "adresse": "1 rue des Telliers Bureau de Poste 02270 Crécy-sur-Serre",
+      "implantationCommuneInsee": "02237",
+      "implantationCommuneNom": "Crécy-sur-Serre",
+      "telephone": "03 23 80 00 84",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 13h30 - 17h00",
+        "Mardi au Vendredi : 09h00 - 12h00 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Crécy-sur-Serre",
+      "collecteur": "france-services",
+      "latitude": 49.693,
+      "longitude": 3.6188,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02450-france-services-guise-02361",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Guise",
+      "adresse": "70 place d’Armes Passerelle 70 02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "telephone": "03 52 62 67 47",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h00",
+        "Vendredi : 09h00 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Commune de Guise",
+      "collecteur": "france-services",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02450-france-services-ribemont-02648",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Ribemont",
+      "adresse": "12 place du Château 02240 Ribemont",
+      "implantationCommuneInsee": "02648",
+      "implantationCommuneNom": "Ribemont",
+      "telephone": "03 23 62 15 22",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
         "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
       ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.85096,
-      "longitude": 3.309071,
+      "gestionnaire": "Commune de Ribemont",
+      "collecteur": "france-services",
+      "latitude": 49.7853,
+      "longitude": 3.4707,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-02450-theatre-de-guise-02361",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Théâtre de Guise",
-      "adresse": "02120 Guise",
+      "idService": "sp-fs-prox-02450-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-guise-02361",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Guise",
+      "adresse": "91 rue Chantraine 02120 Guise",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
-      "latitude": 49.903803,
-      "longitude": 3.625784,
+      "telephone": "36 46",
+      "siteWeb": "https://www.ameli.fr",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 16h00",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5573358461"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-02450-bibliotheque-municipale-de-guise-02361",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale de Guise",
-      "adresse": "02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "horairesTexte": "Sep-Jul Tu,Th,Fr 14:30-17:00, Sep-Jul We,Sa 09:30-13:30, Sep-Jul We 12:00-17:30, Sep-Jul Sa 12:00-17:00",
-      "latitude": 49.903831,
-      "longitude": 3.626179,
+      "idService": "sp-fs-prox-02450-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-siege-de-saint-quentin-02691",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - siège de Saint-Quentin",
+      "adresse": "29 boulevard Roosevelt 02323 Saint-Quentin Cedex",
+      "implantationCommuneInsee": "02691",
+      "implantationCommuneNom": "Saint-Quentin",
+      "telephone": "36 46",
+      "siteWeb": "https://www.ameli.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.8475,
+      "longitude": 3.279,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5573358462"
-      }
-    },
-    {
-      "idService": "culture-prox-02450-familistere-de-guise-02361",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Familistère de Guise",
-      "adresse": "02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "telephone": "03 23 61 35 36",
-      "siteWeb": "https://www.familistere.com/fr/visiter/que-voir-que-faire-au-familistere/le-musee-de-site",
-      "horairesTexte": "Mo-Su 10:00-19:00",
-      "latitude": 49.904178,
-      "longitude": 3.626145,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9011408524"
-      }
-    },
-    {
-      "idService": "culture-prox-02450-mediatheque-02648",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque",
-      "adresse": "Place du Château, 02240 Ribemont",
-      "implantationCommuneInsee": "02648",
-      "implantationCommuneNom": "Ribemont",
-      "horairesTexte": "Tu-Fr 09:00-12:30, Tu-Fr 13:30-18:00",
-      "latitude": 49.796332,
-      "longitude": 3.458079,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/125538246"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

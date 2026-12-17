@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60337-mairie-lachelle",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Lachelle",
       "adresse": "2 Grande rue 60190 Lachelle",
@@ -23,344 +24,678 @@
         "Mardi au Jeudi : 09h00 - 12h00 / 14h00 - 14h45"
       ],
       "gestionnaire": "Commune de Lachelle",
+      "collecteur": "mairies",
       "latitude": 49.444556,
       "longitude": 2.732918,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60337-pharmacie-de-venette-60665",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Venette",
-      "adresse": "1 Rue de Compiègne, 60280 Venette",
+      "idService": "sante-prox-60337-sirene-sante-79530729700023",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Bertrand Metayer",
+      "adresse": "42 B RUE DE PARIS 60200 COMPIEGNE",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "gestionnaire": "BERTRAND METAYER",
+      "collecteur": "sante",
+      "latitude": 49.413698341265,
+      "longitude": 2.82183328393199,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79530729700023"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79530729700023"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60337-sirene-sante-38464539600019",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Christian Troivaux",
+      "adresse": "CENTRE HOSPITALIER 42 RUE DE PARIS 60200 COMPIEGNE",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "gestionnaire": "CHRISTIAN TROIVAUX",
+      "collecteur": "sante",
+      "latitude": 49.41369942,
+      "longitude": 2.8218332458,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38464539600019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38464539600019"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60337-finess-600013544",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Santé Almaguil",
+      "adresse": "364 R FERNAND PENNELLIER, 60190, Arsy",
+      "implantationCommuneInsee": "60024",
+      "implantationCommuneNom": "Arsy",
+      "gestionnaire": "Commune de Arsy",
+      "collecteur": "sante",
+      "latitude": 49.4028,
+      "longitude": 2.6964,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60337-sirene-sante-80774436200029",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Pole Prevention de la Maison de Sante Almaguil",
+      "adresse": "41 RUE DU TOUR DE VILLE 60190 REMY",
+      "implantationCommuneInsee": "60531",
+      "implantationCommuneNom": "Remy",
+      "gestionnaire": "POLE PREVENTION DE LA MAISON DE SANTE ALMAGUIL",
+      "collecteur": "sante",
+      "latitude": 49.435579558,
+      "longitude": 2.7124923545,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200029"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200029"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60337-ameli-cabinet-60665-60665-230-compiegne",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ERIC DELAVISSE (Médecin Généraliste)",
+      "adresse": "230 RUE DE COMPIEGNE, 60280, Venette",
+      "implantationCommuneInsee": "60665",
+      "implantationCommuneNom": "Venette",
+      "telephone": "03 44 41 15 03",
+      "gestionnaire": "Commune de Venette",
+      "collecteur": "sante",
+      "latitude": 49.4207,
+      "longitude": 2.7839,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60337-ameli-cabinet-60531-60531-908-gare",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr LAURENT MERCIER (Médecin Généraliste)",
+      "adresse": "908 BOULEVARD DE LA GARE, 60190, Remy",
+      "implantationCommuneInsee": "60531",
+      "implantationCommuneNom": "Remy",
+      "telephone": "03 44 42 49 77",
+      "gestionnaire": "Commune de Remy",
+      "collecteur": "sante",
+      "latitude": 49.4415,
+      "longitude": 2.6992,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60337-ameli-cabinet-60665-60665-2-general-koenig",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr ALAIN LAVRUT, Dr ISABELLE CROS COITTON)",
+      "adresse": "2 RUE DU GENERAL KOENIG, 60280, Venette",
+      "implantationCommuneInsee": "60665",
+      "implantationCommuneNom": "Venette",
+      "telephone": "03 44 41 06 04",
+      "gestionnaire": "Commune de Venette",
+      "collecteur": "sante",
+      "latitude": 49.4207,
+      "longitude": 2.7839,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60337-sirene-sante-75018728800014",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Remy",
+      "adresse": "415 RUE DE NOYON 60190 REMY",
+      "implantationCommuneInsee": "60531",
+      "implantationCommuneNom": "Remy",
+      "gestionnaire": "PHARMACIE LEFEBVRE",
+      "collecteur": "sante",
+      "latitude": 49.437077386,
+      "longitude": 2.7065941633,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75018728800014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75018728800014"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60337-ameli-pharma-60531-pharmacie-lefebvre-415-rue-de-noyon-60190-remy",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie LEFEBVRE",
+      "adresse": "415 RUE DE NOYON, 60190, Remy",
+      "implantationCommuneInsee": "60531",
+      "implantationCommuneNom": "Remy",
+      "telephone": "03 44 42 42 61",
+      "gestionnaire": "Commune de Remy",
+      "collecteur": "sante",
+      "latitude": 49.4415,
+      "longitude": 2.6992,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60337-ameli-pharma-60665-selarl-pharmacie-de-venette-1-rue-de-compiegne-60280-venette",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie de Venette",
+      "adresse": "1 RUE DE COMPIEGNE, 60280, Venette",
       "implantationCommuneInsee": "60665",
       "implantationCommuneNom": "Venette",
       "telephone": "03 44 83 25 85",
-      "horairesTexte": "Mo-Sa 09:00-12:15,14:00-19:15; Su off",
-      "latitude": 49.41545,
-      "longitude": 2.80221,
+      "gestionnaire": "Commune de Venette",
+      "collecteur": "sante",
+      "latitude": 49.4207,
+      "longitude": 2.7839,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/462752918"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60337-centre-medico-psycho-pedagogique-c-m-p-p-60665",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Centre Médico Psycho Pédagogique C.M.P.P",
-      "adresse": "60280 Venette",
-      "implantationCommuneInsee": "60665",
-      "implantationCommuneNom": "Venette",
-      "latitude": 49.405246,
-      "longitude": 2.798531,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/404957707"
-      }
-    },
-    {
-      "idService": "sante-prox-60337-centre-de-jour-marie-noel-pour-enfants-60665",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Centre de Jour Marie Noël pour Enfants",
-      "adresse": "60280 Venette",
-      "implantationCommuneInsee": "60665",
-      "implantationCommuneNom": "Venette",
-      "latitude": 49.404803,
-      "longitude": 2.798187,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/404957709"
-      }
-    },
-    {
-      "idService": "sante-prox-60337-pharmacie-du-clos-des-roses-60665",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Clos des Roses",
-      "adresse": "5 Rue Philéas Lebesgue, 60280 Venette",
-      "implantationCommuneInsee": "60665",
-      "implantationCommuneNom": "Venette",
-      "telephone": "03 44 20 29 10",
-      "horairesTexte": "Mo-Sa 09:00-12:15,14:00-19:15; Su off",
-      "latitude": 49.407385,
-      "longitude": 2.803209,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/462752904"
-      }
-    },
-    {
-      "idService": "sante-prox-60337-pharmacie-des-margnotins-60382",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie des Margnotins",
-      "adresse": "372 Avenue Octave Butin, 60280 Margny-lès-Compiègne",
-      "implantationCommuneInsee": "60382",
-      "implantationCommuneNom": "Margny-lès-Compiègne",
-      "telephone": "03 44 83 39 38",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-19:00; Su off",
-      "latitude": 49.426372,
-      "longitude": 2.817577,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/462752908"
-      }
-    },
-    {
-      "idService": "sante-prox-60337-maison-medicale-60382",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Maison Médicale",
-      "adresse": "60280 Margny-lès-Compiègne",
-      "implantationCommuneInsee": "60382",
-      "implantationCommuneNom": "Margny-lès-Compiègne",
-      "latitude": 49.424577,
-      "longitude": 2.818226,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5314487267"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60337-recyclerie-de-l-agglomeration-du-compiegnois-60382",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Recyclerie de l'Agglomération du Compiègnois",
-      "adresse": "Rue René Caudron, 60280 Margny-lès-Compiègne",
-      "implantationCommuneInsee": "60382",
-      "implantationCommuneNom": "Margny-lès-Compiègne",
-      "horairesTexte": "Mo-Fr 09:00-12:30,13:30-17:30",
-      "gestionnaire": "CA de la Région de Compiègne et de la Basse Automne",
-      "latitude": 49.437304,
-      "longitude": 2.80071,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5371039679"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60337-decheterie-de-venette-60665",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Venette",
-      "adresse": "60280 Venette",
-      "implantationCommuneInsee": "60665",
-      "implantationCommuneNom": "Venette",
-      "gestionnaire": "CA de la Région de Compiègne et de la Basse Automne",
-      "latitude": 49.415435,
-      "longitude": 2.798212,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10605114246"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60337-decheterie-de-jaux-60325",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Jaux",
-      "adresse": "60880 Jaux",
-      "implantationCommuneInsee": "60325",
-      "implantationCommuneNom": "Jaux",
-      "gestionnaire": "CA de la Région de Compiègne et de la Basse Automne",
-      "latitude": 49.401553,
-      "longitude": 2.796444,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9534909337"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60337-decheterie-de-margny-les-compiegne-60382",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Margny-lès-Compiègne",
-      "adresse": "60280 Margny-lès-Compiègne",
-      "implantationCommuneInsee": "60382",
-      "implantationCommuneNom": "Margny-lès-Compiègne",
-      "gestionnaire": "CA de la Région de Compiègne et de la Basse Automne",
-      "latitude": 49.412599,
-      "longitude": 2.812718,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6513309900"
-      }
-    },
-    {
-      "idService": "secu-prox-60337-police-municipale-remy-60531",
+      "idService": "secu-prox-60337-police-municipale-compiegne-60159",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
-      "nom": "Police municipale - Remy",
-      "adresse": "126 Rue de l'Eglise 60190 Remy",
-      "implantationCommuneInsee": "60531",
-      "implantationCommuneNom": "Remy",
-      "telephone": "03 44 42 93 04",
-      "latitude": 49.441559,
-      "longitude": 2.708468,
+      "nom": "Police municipale - Compiègne",
+      "adresse": "Place de la Croix Blanche 60200 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "telephone": "03 44 36 36 00",
+      "horaires": [
+        "Lundi au Samedi : 08h00 - 18h00"
+      ],
+      "collecteur": "gendarmerie",
+      "latitude": 49.413178,
+      "longitude": 2.820944,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60337-police-municipale-venette-60665",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Venette",
-      "adresse": "74 Rue de la République 60280 Venette",
-      "implantationCommuneInsee": "60665",
-      "implantationCommuneNom": "Venette",
-      "latitude": 49.415802,
-      "longitude": 2.80114,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60337-police-municipale-margny-les-compiegne-60382",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Margny-lès-Compiègne",
       "adresse": "37 Rue de la Prairie 60280 Margny-lès-Compiègne",
       "implantationCommuneInsee": "60382",
       "implantationCommuneNom": "Margny-lès-Compiègne",
       "telephone": "03 44 83 86 60",
+      "collecteur": "gendarmerie",
       "latitude": 49.422407,
       "longitude": 2.811497,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60337-commissariat-de-police-de-compiegne-60159",
+      "idService": "secu-prox-60337-police-municipale-remy-60531",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
-      "nom": "Commissariat de police de Compiègne",
-      "adresse": "41 Rue Saint-Germain 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 36 37 37",
-      "siteWeb": "https://www.masecurite.interieur.gouv.fr/fr",
-      "horaires": [
-        "Lundi au Dimanche : 00h00 - 23h59"
-      ],
-      "latitude": 49.408723,
-      "longitude": 2.811288,
+      "nom": "Police municipale - Remy",
+      "adresse": "126 Rue de l'Eglise 60190 Remy",
+      "implantationCommuneInsee": "60531",
+      "implantationCommuneNom": "Remy",
+      "telephone": "03 44 42 93 04",
+      "collecteur": "gendarmerie",
+      "latitude": 49.441559,
+      "longitude": 2.708468,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60337-france-services-compiegne-puy-du-roy-60159",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Compiegne Puy-du-Roy",
-      "adresse": "5 Square du Puy du Roy 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 09 62 98",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
-      ],
-      "gestionnaire": "Commune de Compiègne",
-      "latitude": 49.4065,
-      "longitude": 2.809594,
+      "idService": "secu-prox-60337-police-municipale-venette-60665",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Venette",
+      "adresse": "74 rue de la République 60280 Venette",
+      "implantationCommuneInsee": "60665",
+      "implantationCommuneNom": "Venette",
+      "collecteur": "gendarmerie",
+      "latitude": 49.4207,
+      "longitude": 2.7839,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60337-agence-france-travail-compiegne-de-lesseps-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail COMPIEGNE DE LESSEPS",
-      "adresse": "5bis Rue Ferdinand de Lesseps 60200 Compiègne",
+      "idService": "culture-prox-60337-cinema-majestic-60325",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Cinema Majestic",
+      "adresse": "60880 Jaux",
+      "implantationCommuneInsee": "60325",
+      "implantationCommuneNom": "Jaux",
+      "siteWeb": "https://www.majestic-compiegne.fr/",
+      "collecteur": "culture",
+      "latitude": 49.403549,
+      "longitude": 2.774755,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/138837394"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/138837394"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60337-espace-jean-legendre-60159",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Jean Legendre",
+      "adresse": "60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
+      "siteWeb": "https://www.theatresdecompiegne.com/",
+      "collecteur": "culture",
+      "latitude": 49.406976,
+      "longitude": 2.808526,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/38895306"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/38895306"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60337-mediatheque-jean-moulin-60382",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Jean Moulin",
+      "adresse": "70 Rue Aimé Dennel, 60280 Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "telephone": "03 44 36 31 55",
+      "siteWeb": "https://www.mediatheque-margnylescompiegne.fr/",
+      "horairesTexte": "Tu,Th 14:00-18:00; We 10:00-12:00,14:00-18:00; Sa 10:00-17:00",
+      "collecteur": "culture",
+      "latitude": 49.422846,
+      "longitude": 2.810453,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/138827841"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/138827841"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60337-mediatheque-maison-intergeneration-60665",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Maison InterGénération",
+      "adresse": "60280 Venette",
+      "implantationCommuneInsee": "60665",
+      "implantationCommuneNom": "Venette",
+      "collecteur": "culture",
+      "latitude": 49.414913,
+      "longitude": 2.800638,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2582531726"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2582531726"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60337-60483-camping-aestiva-724",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping Aestiva",
+      "adresse": "24 rue Saint Claude, 60490 Orvillers-Sorel",
+      "implantationCommuneInsee": "60483",
+      "implantationCommuneNom": "Orvillers-Sorel",
+      "siteWeb": "http://camping-sorel.com",
+      "collecteur": "tourisme",
+      "latitude": 49.566949,
+      "longitude": 2.708506,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60337-60483-camping-de-sorel-185",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de Sorel",
+      "adresse": "24 Rue Saint-Claude, 60490 Orvillers-Sorel",
+      "implantationCommuneInsee": "60483",
+      "implantationCommuneNom": "Orvillers-Sorel",
+      "siteWeb": "http://www.aestiva.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.56726,
+      "longitude": 2.70832,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60337-60326-chalet-757",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Chalet",
+      "adresse": "11 RUE DE LA TOMBISSOIRE, 60680 Jonquières",
+      "implantationCommuneInsee": "60326",
+      "implantationCommuneNom": "Jonquières",
+      "collecteur": "tourisme",
+      "latitude": 49.408580803,
+      "longitude": 2.739237112,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98482930900025"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98482930900025"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60337-60325-fasthotel-750",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hébergement touristique",
+      "nom": "Fasthotel",
+      "adresse": "LE CAMP DU ROY RUE DE CHAMPAGNE, 60880 Jaux",
+      "implantationCommuneInsee": "60325",
+      "implantationCommuneNom": "Jaux",
+      "collecteur": "tourisme",
+      "latitude": 49.408799538,
+      "longitude": 2.7732164474,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45001525000027"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45001525000027"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60337-le-gite-lachelle-471",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Gîte Lachelle",
+      "adresse": "5 Rue de l'Église, 60190 Lachelle",
+      "implantationCommuneInsee": "60337",
+      "implantationCommuneNom": "Lachelle",
+      "siteWeb": "https://www.booking.com/hotel/fr/le-gite-lachelle-lachelle.fr.html",
+      "collecteur": "tourisme",
+      "latitude": 49.44596,
+      "longitude": 2.73337,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60337-60159-office-de-tourisme-de-l-agglomeration-de-compiegne-484",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme de l'Agglomération de Compiègne",
+      "adresse": "Place de l'Hôtel de Ville BP 9, 60321 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "siteWeb": "https://www.compiegne-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4179084,
+      "longitude": 2.8255018,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60337-60509-office-de-tourisme-des-pays-d-oise-et-d-halatte-487",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme des Pays d'Oise et d'Halatte",
+      "adresse": "18 rue Boilet BP 40139, 60721 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "siteWeb": "https://www.oisehalatte-tourisme.eu/",
+      "collecteur": "tourisme",
+      "latitude": 49.3002071,
+      "longitude": 2.6021232,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60337-agence-france-travail-compiegne-margny-60382",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail COMPIEGNE MARGNY",
+      "adresse": "25 Rue Pierre et Marie Curie 60280 Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
       "telephone": "3949",
       "siteWeb": "https://www.francetravail.fr/accueil/",
       "horaires": [
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.395264,
-      "longitude": 2.784558,
+      "collecteur": "service-public",
+      "latitude": 49.4315,
+      "longitude": 2.8046,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60337-chambre-de-commerce-et-d-industrie-cci-60-oise-antenne-de-compiegne-60159",
+      "idService": "sp-fs-prox-60337-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-compiegne-60159",
       "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 60 - Oise - Antenne de Compiègne",
-      "adresse": "5ter Rue Clément Ader 60200 Compiègne",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Compiègne",
+      "adresse": "12-14 rue Saint-Germain 60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 79 80 81",
-      "siteWeb": "https://www.oise.cci.fr/",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.394776,
-      "longitude": 2.787902,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60337-caisse-primaire-d-assurance-maladie-cpam-de-l-oise-accueil-de-compiegne-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Oise - accueil de Compiègne",
-      "adresse": "Rue du Maréchal Koenig 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
+      "telephone": "03 44 36 34 44",
+      "siteWeb": "https://www.ml-compiegne.org/",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 17h00"
+        "Lundi au Vendredi : 08h45 - 12h15 / 13h30 - 17h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.407099,
-      "longitude": 2.809872,
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60337-service-de-gestion-comptable-sgc-compiegne-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Compiègne",
-      "adresse": "6 Rue Winston Churchill 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 40 15 20",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mardi : 08h45 - 12h00",
-        "Jeudi au Vendredi : 08h45 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.411504,
-      "longitude": 2.813575,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60337-service-des-impots-des-entreprises-sie-compiegne-60159",
       "categorie": "Service public & France Services",
+      "type": "finances_publiques",
       "nom": "Service des impôts des entreprises (SIE) - Compiegne",
-      "adresse": "6 Rue Winston Churchill 60200 Compiègne",
+      "adresse": "6 rue Winston-Churchill 60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
       "telephone": "08 06 80 78 07",
@@ -370,118 +705,155 @@
         "Jeudi au Vendredi : 08h45 - 12h00 / 13h15 - 16h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.411504,
-      "longitude": 2.813575,
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60337-service-des-impots-des-particuliers-sip-compiegne-60159",
+      "idService": "sp-fs-prox-60337-france-services-compiegne-puy-du-roy-60159",
       "categorie": "Service public & France Services",
-      "nom": "Service des impôts des particuliers (SIP) - Compiègne",
-      "adresse": "6 Rue Winston Churchill 60200 Compiègne",
+      "type": "france_services",
+      "nom": "France services - Compiegne Puy-du-Roy",
+      "adresse": "5 square du Puy-du-Roy Bureau de Poste de Compiègne - Puy du Roy 60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "telephone": "03 44 09 62 98",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi au Mardi : 08h45 - 12h00",
-        "Jeudi au Vendredi : 08h45 - 12h00"
+        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
       ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.411504,
-      "longitude": 2.813575,
+      "gestionnaire": "Commune de Compiègne",
+      "collecteur": "france-services",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60337-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-compiegne-60159",
+      "idService": "sp-fs-prox-60337-conseil-de-prud-hommes-de-compiegne-60159",
       "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Compiègne",
-      "adresse": "14 Rue Saint-Germain 60200 Compiègne",
+      "type": "justice",
+      "nom": "Conseil de prud'hommes de Compiègne",
+      "adresse": "60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 36 34 44",
-      "siteWeb": "https://www.ml-compiegne.org/",
+      "telephone": "03 60 45 60 00",
+      "siteWeb": "https://www.justice.fr/fiche/saisir-conseil-prud-hommes-cph",
       "horaires": [
-        "Lundi au Vendredi : 08h45 - 12h15 / 13h30 - 17h00"
+        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h15"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.41002,
-      "longitude": 2.813046,
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60337-cinema-majestic-60325",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Cinema Majestic",
-      "adresse": "60880 Jaux",
-      "implantationCommuneInsee": "60325",
-      "implantationCommuneNom": "Jaux",
-      "siteWeb": "https://www.majestic-compiegne.fr/",
-      "latitude": 49.403549,
-      "longitude": 2.774755,
+      "idService": "sp-fs-prox-60337-tribunal-de-commerce-de-compiegne-60159",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Tribunal de commerce de Compiègne",
+      "adresse": "60200 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "telephone": "03 44 38 51 51",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/138837394"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60337-mediatheque-maison-intergeneration-60665",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Maison InterGénération",
-      "adresse": "60280 Venette",
-      "implantationCommuneInsee": "60665",
-      "implantationCommuneNom": "Venette",
-      "latitude": 49.414913,
-      "longitude": 2.800638,
+      "idService": "sp-fs-prox-60337-tribunal-judiciaire-de-compiegne-60159",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Tribunal judiciaire de Compiègne",
+      "adresse": "60200 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "telephone": "03 44 38 35 24",
+      "siteWeb": "http://www.justice.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 08h15 - 17h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2582531726"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60337-mediatheque-jean-moulin-60382",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Jean Moulin",
-      "adresse": "70 Rue Aimé Dennel, 60280 Margny-lès-Compiègne",
-      "implantationCommuneInsee": "60382",
-      "implantationCommuneNom": "Margny-lès-Compiègne",
-      "telephone": "03 44 36 31 55",
-      "siteWeb": "https://www.mediatheque-margnylescompiegne.fr/",
-      "horairesTexte": "Tu,Th 14:00-18:00; We 10:00-12:00,14:00-18:00; Sa 10:00-17:00",
-      "latitude": 49.422846,
-      "longitude": 2.810453,
+      "idService": "sp-fs-prox-60337-sous-prefecture-compiegne-60159",
+      "categorie": "Service public & France Services",
+      "type": "prefecture",
+      "nom": "Sous-préfecture - Compiègne",
+      "adresse": "21 rue Eugène-Jacquet 60200 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "telephone": "03 44 06 12 60",
+      "siteWeb": "https://www.oise.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 08h00 - 12h00 / 13h30 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/138827841"
-      }
-    },
-    {
-      "idService": "culture-prox-60337-espace-jean-legendre-60665",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Espace Jean Legendre",
-      "adresse": "60280 Venette",
-      "implantationCommuneInsee": "60665",
-      "implantationCommuneNom": "Venette",
-      "siteWeb": "https://www.theatresdecompiegne.com/",
-      "latitude": 49.406976,
-      "longitude": 2.808526,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/38895306"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

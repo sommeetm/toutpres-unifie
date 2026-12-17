@@ -12,6 +12,7 @@
     {
       "idService": "mairie-02777-mairie-vendieres",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Vendières",
       "adresse": "1 Cour Jules Leroy 02540 Vendières",
@@ -22,296 +23,583 @@
         "Mercredi : 09h30 - 12h30"
       ],
       "gestionnaire": "Commune de Vendières",
+      "collecteur": "mairies",
       "latitude": 48.871875,
       "longitude": 3.446538,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02777-pharmacie-de-nogent-02701",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Nogent",
-      "adresse": "41 Grande Rue, 02310 Saulchery",
-      "implantationCommuneInsee": "02701",
-      "implantationCommuneNom": "Saulchery",
-      "telephone": "03 23 70 02 54",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:30; Sa 09:00-12:00,14:00-19:00",
-      "latitude": 48.966293,
-      "longitude": 3.321968,
+      "idService": "sante-prox-02777-sirene-sante-26020034000172",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hopital de Jour pour Enfants Epsm Ai",
+      "adresse": "1 RUE ERNEST COUVRECELS 02400 ETAMPES-SUR-MARNE",
+      "implantationCommuneInsee": "02292",
+      "implantationCommuneNom": "Étampes-sur-Marne",
+      "gestionnaire": "ETS PUBLIC SANTE MENTALE DE L'AISNE (EPSMD)",
+      "collecteur": "sante",
+      "latitude": 49.035625964,
+      "longitude": 3.4070539316,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8179335338"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000172"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000172"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02777-pharmacie-de-chezy-sur-marne-02186",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Chézy sur Marne",
-      "adresse": "10 Grande Rue, 02570 Chézy-sur-Marne",
+      "idService": "sante-prox-02777-sirene-sante-10744829200014",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Monzer Dabbachi",
+      "adresse": "CENTRE HOSPITALIER ROUTE DE VERDILLY 02400 CHATEAU-THIERRY",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "gestionnaire": "MONZER DABBACHI",
+      "collecteur": "sante",
+      "latitude": 49.0520135388652,
+      "longitude": 3.41245883460395,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10744829200014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10744829200014"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02777-maison-sante-02168-02168-3-racine",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison Medicale Jean de la Fontaine",
+      "adresse": "3 RUE RACINE, 02400, Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "telephone": "03 75 05 01 70",
+      "gestionnaire": "Commune de Château-Thierry",
+      "collecteur": "sante",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02777-finess-020017307",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP de Château Thierry",
+      "adresse": "1 R CHRISTIAN CABROL, 02400, Azy-sur-Marne",
+      "implantationCommuneInsee": "02042",
+      "implantationCommuneNom": "Azy-sur-Marne",
+      "gestionnaire": "Commune de Azy-sur-Marne",
+      "collecteur": "sante",
+      "latitude": 49.0061,
+      "longitude": 3.3575,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02777-ameli-cabinet-02186-02186-13-lieutenant-lehoucq",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MELANIE HERRERA (Médecin Généraliste)",
+      "adresse": "13 PLACE DU LIEUTENANT LEHOUCQ, 02570, Chézy-sur-Marne",
+      "implantationCommuneInsee": "02186",
+      "implantationCommuneNom": "Chézy-sur-Marne",
+      "telephone": "03 23 82 80 33",
+      "gestionnaire": "Commune de Chézy-sur-Marne",
+      "collecteur": "sante",
+      "latitude": 48.9857,
+      "longitude": 3.3882,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02777-ameli-cabinet-02186-02186-13-lieutenant-lehouc",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MICHEL KAPLAN (Médecin Généraliste)",
+      "adresse": "13 PLACE LIEUTENANT LEHOUC, 02570, Chézy-sur-Marne",
+      "implantationCommuneInsee": "02186",
+      "implantationCommuneNom": "Chézy-sur-Marne",
+      "telephone": "03 23 82 80 33",
+      "gestionnaire": "Commune de Chézy-sur-Marne",
+      "collecteur": "sante",
+      "latitude": 48.9857,
+      "longitude": 3.3882,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02777-ameli-cabinet-02042-02042-25a-general-gaulle",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr SAHBI M'SAKNI (Médecin Généraliste)",
+      "adresse": "25A AVENUE GENERAL DE GAULLE, 02400, Azy-sur-Marne",
+      "implantationCommuneInsee": "02042",
+      "implantationCommuneNom": "Azy-sur-Marne",
+      "telephone": "06 62 37 47 49",
+      "gestionnaire": "Commune de Azy-sur-Marne",
+      "collecteur": "sante",
+      "latitude": 49.0061,
+      "longitude": 3.3575,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02777-finess-020003257",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie de Chezy sur Marne",
+      "adresse": "10 Grande Rue, 02570, La Chapelle-sur-Chézy",
+      "implantationCommuneInsee": "02162",
+      "implantationCommuneNom": "La Chapelle-sur-Chézy",
+      "gestionnaire": "Commune de La Chapelle-sur-Chézy",
+      "collecteur": "sante",
+      "latitude": 48.9495,
+      "longitude": 3.375,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02777-ameli-pharma-02186-selarl-pharmacie-de-chezy-sur-marne-10-grande-rue-02570-chezy-sur-marne",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie de Chezy sur Marne",
+      "adresse": "10 GRANDE RUE, 02570, Chézy-sur-Marne",
       "implantationCommuneInsee": "02186",
       "implantationCommuneNom": "Chézy-sur-Marne",
       "telephone": "03 23 82 86 98",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:30-19:30; Sa 09:00-12:30,14:30-18:00; Su off",
-      "latitude": 48.988138,
-      "longitude": 3.366313,
+      "gestionnaire": "Commune de Chézy-sur-Marne",
+      "collecteur": "sante",
+      "latitude": 48.9857,
+      "longitude": 3.3882,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9889171317"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02777-pharmacie-des-cordeliers-02163",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie des Cordeliers",
-      "adresse": "67 Rue Émile Morlot, 02310 Charly-sur-Marne",
-      "implantationCommuneInsee": "02163",
-      "implantationCommuneNom": "Charly-sur-Marne",
-      "telephone": "03 23 82 00 47",
-      "siteWeb": "https://www.totum.fr/pharmacie/charly-sur-marne-pharmacie-des-cordeliers",
-      "horairesTexte": "Mo-Fr 08:30-12:15,14:00-19:00; Sa 08:30-12:45,14:00-18:00",
-      "latitude": 48.976693,
-      "longitude": 3.285041,
+      "idService": "sante-prox-02777-ameli-pharma-02555-selarl-pharmacie-de-nogent-41-grand-rue-grande-rue-02310-nogent-l-artaud",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie de Nogent",
+      "adresse": "41 GRAND RUE GRANDE RUE, 02310, Nogent-l'Artaud",
+      "implantationCommuneInsee": "02555",
+      "implantationCommuneNom": "Nogent-l'Artaud",
+      "telephone": "03 65 95 88 25",
+      "gestionnaire": "Commune de Nogent-l'Artaud",
+      "collecteur": "sante",
+      "latitude": 48.9425,
+      "longitude": 3.3313,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11649192510"
-      }
-    },
-    {
-      "idService": "sante-prox-02777-pole-de-sante-02209",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Pôle de Santé",
-      "adresse": "10 Rue du Pot d'Etain, 02330 Condé-en-Brie",
-      "implantationCommuneInsee": "02209",
-      "implantationCommuneNom": "Condé-en-Brie",
-      "latitude": 49.003158,
-      "longitude": 3.561817,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6019584749"
-      }
-    },
-    {
-      "idService": "sante-prox-02777-pharmacie-ramanitra-02209",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Ramanitra",
-      "adresse": "16 Grande Rue, 02330 Condé-en-Brie",
-      "implantationCommuneInsee": "02209",
-      "implantationCommuneNom": "Condé-en-Brie",
-      "telephone": "03 23 82 43 75",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00,14:00-16:15",
-      "latitude": 49.004746,
-      "longitude": 3.561508,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9032416746"
-      }
-    },
-    {
-      "idService": "sante-prox-02777-epsmd-de-l-aisne-02292",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "EPSMD de l'Aisne",
-      "adresse": "02400 Étampes-sur-Marne",
-      "implantationCommuneInsee": "02292",
-      "implantationCommuneNom": "Étampes-sur-Marne",
-      "telephone": "03 23 69 10 39",
-      "latitude": 49.035605,
-      "longitude": 3.40709,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8687903100"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02777-dechetterie-de-charly-sur-marne-02163",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Charly-sur-Marne",
-      "adresse": "02310 Charly-sur-Marne",
-      "implantationCommuneInsee": "02163",
-      "implantationCommuneNom": "Charly-sur-Marne",
-      "siteWeb": "https://communaute-charlysurmarne.fr/-Decheterie-pour-les-particuliers-",
-      "horairesTexte": "Apr 15-Oct 14 Mo 14:00-18:00; Apr 15-Oct 14 Th,Fr 09:00-12:00,14:00-18:00; Apr 15-Oct 14 Sa 09:00-18:00; Oct 15-Apr 14 Mo 09:00-17:00; Oct 15-Apr 14 Th,Fr 09:00-12:00,14:00-17:00; Oct 15-Apr 14 Sa 09:00-17:00; We 09:00-12:00",
-      "gestionnaire": "Communauté de communes du Canton de Charly-sur-Marne",
-      "latitude": 48.972386,
-      "longitude": 3.27756,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/883201781"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02777-dechetterie-de-conde-en-brie-02209",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Condé-en-Brie",
-      "adresse": "02330 Condé-en-Brie",
-      "implantationCommuneInsee": "02209",
-      "implantationCommuneNom": "Condé-en-Brie",
-      "telephone": "03 23 82 08 14",
-      "siteWeb": "https://booking.carct.fr/index.php/decheterie-de-conde-en-brie-particuliers-et-pro/",
-      "horairesTexte": "\"Sur rendez-vous\"",
-      "gestionnaire": "Communauté d'agglomération de la Région de Château-Thierry",
-      "latitude": 49.011509,
-      "longitude": 3.549343,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1193708545"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02777-decheterie-de-villiers-saint-denis-02818",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Villiers-Saint-Denis",
-      "adresse": "02310 Villiers-Saint-Denis",
-      "implantationCommuneInsee": "02818",
-      "implantationCommuneNom": "Villiers-Saint-Denis",
-      "gestionnaire": "CC du Canton de Charly-sur-Marne",
-      "latitude": 48.986809,
-      "longitude": 3.270992,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14127965528"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02777-decheterie-de-etampes-sur-marne-02292",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Étampes-sur-Marne",
-      "adresse": "02400 Étampes-sur-Marne",
-      "implantationCommuneInsee": "02292",
-      "implantationCommuneNom": "Étampes-sur-Marne",
-      "gestionnaire": "CA de la Région de Château-Thierry",
-      "latitude": 49.044413,
-      "longitude": 3.401156,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1075284740"
-      }
-    },
-    {
-      "idService": "secu-prox-02777-brigade-de-gendarmerie-chateau-thierry-nogentel-02554",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Château-Thierry-Nogentel",
-      "adresse": "26 Rue des Prés 02400 Nogentel",
-      "implantationCommuneInsee": "02554",
-      "implantationCommuneNom": "Nogentel",
-      "telephone": "03 23 83 07 46",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.015352,
-      "longitude": 3.401159,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02777-brigade-de-gendarmerie-charly-sur-marne-02163",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Charly-sur-Marne",
-      "adresse": "70 Avenue Fernand Drouet 02310 Charly-sur-Marne",
+      "adresse": "70 avenue Fernand Drouet 02310 Charly-sur-Marne",
       "implantationCommuneInsee": "02163",
       "implantationCommuneNom": "Charly-sur-Marne",
       "telephone": "03 23 70 78 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 48.977084,
-      "longitude": 3.291008,
+      "collecteur": "gendarmerie",
+      "latitude": 48.9821,
+      "longitude": 3.2936,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-02777-brigade-de-gendarmerie-chateau-thierry-nogentel-02554",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Château-Thierry-Nogentel",
+      "adresse": "26 rue des Prés Caserne Gendarme Léon Féré 02400 Nogentel",
+      "implantationCommuneInsee": "02554",
+      "implantationCommuneNom": "Nogentel",
+      "telephone": "03 23 83 07 46",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.0152,
+      "longitude": 3.4042,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02777-brigade-de-gendarmerie-conde-en-brie-02209",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Condé-en-Brie",
-      "adresse": "1 Rue du Collège 02330 Condé-en-Brie",
+      "adresse": "1 rue du Collège 02330 Condé-en-Brie",
       "implantationCommuneInsee": "02209",
       "implantationCommuneNom": "Condé-en-Brie",
       "telephone": "03 23 71 56 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.005197,
-      "longitude": 3.551693,
+      "collecteur": "gendarmerie",
+      "latitude": 48.9999,
+      "longitude": 3.5602,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02777-gendarmerie-peloton-motorise-chateau-thierry-02168",
+      "idService": "secu-prox-02777-police-municipale-chateau-thierry-02168",
       "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Gendarmerie - Peloton motorisé - Château-Thierry",
-      "adresse": "Rue Saint-martin 02400 Château-Thierry",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Château-Thierry",
+      "adresse": "16 place de l'Hôtel-de-Ville 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 23 69 02 47",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.044527,
-      "longitude": 3.394644,
+      "telephone": "03 23 84 86 86",
+      "collecteur": "gendarmerie",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02777-france-services-communaute-d-aglomeration-chateau-thierry-conde-en-brie-multisites-02209",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Communauté d'aglomération Château-Thierry - Condé-en-Brie (multisites)",
-      "adresse": "1 Rond Point du Cahot 02330 Condé-en-Brie",
-      "implantationCommuneInsee": "02209",
-      "implantationCommuneNom": "Condé-en-Brie",
-      "telephone": "03 23 69 75 41",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Jeudi au Vendredi : 09h00 - 12h45 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Commune de Condé-en-Brie",
-      "latitude": 49.003858,
-      "longitude": 3.556442,
+      "idService": "culture-prox-02777-bibliotheque-02540",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "02400 Nesles-la-Montagne",
+      "implantationCommuneInsee": "02540",
+      "implantationCommuneNom": "Nesles-la-Montagne",
+      "collecteur": "culture",
+      "latitude": 49.019699,
+      "longitude": 3.424882,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/703178946"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/703178946"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02777-france-services-etampes-sur-marne-02292",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Étampes-sur-Marne",
-      "adresse": "2 Avenue Ernest Couvrecelle 02400 Étampes-sur-Marne",
-      "implantationCommuneInsee": "02292",
-      "implantationCommuneNom": "Étampes-sur-Marne",
-      "telephone": "03 23 69 75 41",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h30 / 13h30 - 17h00",
-        "Vendredi : 08h30 - 12h30 / 13h30 - 16h50"
-      ],
-      "gestionnaire": "Commune de Étampes-sur-Marne",
-      "latitude": 49.036046,
-      "longitude": 3.407855,
+      "idService": "culture-prox-02777-bibliotheque-publique-02186",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque publique",
+      "adresse": "02570 Chézy-sur-Marne",
+      "implantationCommuneInsee": "02186",
+      "implantationCommuneNom": "Chézy-sur-Marne",
+      "collecteur": "culture",
+      "latitude": 48.9899,
+      "longitude": 3.365562,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/160120977"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/160120977"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02777-la-mascara-02555",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Théâtre",
+      "nom": "La Mascara",
+      "adresse": "02310 Nogent-l'Artaud",
+      "implantationCommuneInsee": "02555",
+      "implantationCommuneNom": "Nogent-l'Artaud",
+      "siteWeb": "https://la-mascara.fr/",
+      "collecteur": "culture",
+      "latitude": 48.966757,
+      "longitude": 3.324486,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/460527030"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/460527030"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02777-mediatheque-municipale-henry-murger-02555",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Municipale Henry Murger",
+      "adresse": "02310 Nogent-l'Artaud",
+      "implantationCommuneInsee": "02555",
+      "implantationCommuneNom": "Nogent-l'Artaud",
+      "horairesTexte": "We 10:00-12:00,15:00-17:30; Sa 10:00-12:00",
+      "collecteur": "culture",
+      "latitude": 48.965601,
+      "longitude": 3.318392,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/460525922"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/460525922"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02777-02818-camping-les-sapins-des-vignobles-269",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping les Sapins des Vignobles",
+      "adresse": "24 rue des Grésillons, 02310 Villiers-Saint-Denis",
+      "implantationCommuneInsee": "02818",
+      "implantationCommuneNom": "Villiers-Saint-Denis",
+      "siteWeb": "https://www.lessapinsdesvignobles.com/",
+      "collecteur": "tourisme",
+      "latitude": 48.986761,
+      "longitude": 3.2710314,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79066031000026"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02777-02281-chambre-d-hotes-domaine-des-patrus-374",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Chambre d'Hôtes : Domaine des Patrus",
+      "adresse": "Domaine des Patrus HAUTE EPINE, 02540 L'Épine-aux-Bois",
+      "implantationCommuneInsee": "02281",
+      "implantationCommuneNom": "L'Épine-aux-Bois",
+      "siteWeb": "http://www.domainedespatrus.fr/",
+      "collecteur": "tourisme",
+      "latitude": 48.8927777,
+      "longitude": 3.44138889,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-02777-gite-charme-au-fil-de-l-eau-amour-356",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte : Charme au Fil de l'Eau - Amour",
+      "adresse": "53 rue de Villiers sur l'eau, 02540 Vendières",
+      "implantationCommuneInsee": "02777",
+      "implantationCommuneNom": "Vendières",
+      "siteWeb": "http://www.gite-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 48.857773,
+      "longitude": 3.453445,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-02777-gite-charme-au-fil-de-l-eau-romance-357",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte : Charme au Fil de l'Eau - Romance",
+      "adresse": "53 rue de Villiers sur l'eau, 02540 Vendières",
+      "implantationCommuneInsee": "02777",
+      "implantationCommuneNom": "Vendières",
+      "siteWeb": "http://www.gite-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 48.857773,
+      "longitude": 3.453445,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02777-02168-maison-du-tourisme-les-portes-de-la-champagne-ateliers-espace-scenographie-203",
+      "categorie": "Tourisme",
+      "type": "maison_tourisme",
+      "sousType": "Maison du tourisme",
+      "nom": "Maison du Tourisme les Portes de la Champagne : Ateliers & Espace Scénographié",
+      "adresse": "2 Place des États-Unis, 02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "siteWeb": "https://www.lesportesdelachampagne.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.04456,
+      "longitude": 3.4019,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02777-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-chateau-thierry-02292",
       "categorie": "Service public & France Services",
+      "type": "administration_publique",
       "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Château-Thierry",
-      "adresse": "2 Avenue Ernest Couvrecelle 02400 Étampes-sur-Marne",
+      "adresse": "2 avenue Ernest Couvrecelle L’Aiguillage 02400 Étampes-sur-Marne",
       "implantationCommuneInsee": "02292",
       "implantationCommuneNom": "Étampes-sur-Marne",
       "telephone": "03 23 06 02 02",
@@ -321,36 +609,24 @@
         "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.036046,
-      "longitude": 3.407855,
+      "collecteur": "service-public",
+      "latitude": 49.0319,
+      "longitude": 3.4175,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02777-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-etampes-sur-marne-02292",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Étampes-sur-Marne",
-      "adresse": "2 Avenue Ernest Couvrecelle 02400 Étampes-sur-Marne",
-      "implantationCommuneInsee": "02292",
-      "implantationCommuneNom": "Étampes-sur-Marne",
-      "telephone": "03 23 84 23 23",
-      "siteWeb": "https://www.missionlocale-chateauthierry.org",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.036046,
-      "longitude": 3.407855,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02777-agence-france-travail-chateau-thierry-02168",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Agence France Travail CHATEAU THIERRY",
       "adresse": "56 Avenue de la République 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
@@ -361,55 +637,135 @@
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.039941,
-      "longitude": 3.411987,
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02777-service-de-gestion-comptable-sgc-chateau-thierry-02168",
+      "idService": "sp-fs-prox-02777-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-etampes-sur-marne-02292",
       "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Château-Thierry",
-      "adresse": "32 Avenue de la République 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 23 84 22 20",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Étampes-sur-Marne",
+      "adresse": "2 avenue Ernest-Couvrecelle L'Aiguillage 02400 Etampes-sur-Marnes",
+      "implantationCommuneInsee": "02292",
+      "implantationCommuneNom": "Étampes-sur-Marne",
+      "telephone": "03 23 84 23 23",
+      "siteWeb": "https://www.missionlocale-chateauthierry.org",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
+        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.040043,
-      "longitude": 3.409243,
+      "collecteur": "service-public",
+      "latitude": 49.0319,
+      "longitude": 3.4175,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02777-service-des-impots-des-particuliers-sip-antenne-chateau-thierry-02168",
+      "idService": "sp-fs-prox-02777-france-services-communaute-d-aglomeration-chateau-thierry-conde-en-brie-multisites-02209",
       "categorie": "Service public & France Services",
-      "nom": "Service des impôts des particuliers (SIP) - Antenne - Château-Thierry",
-      "adresse": "32 Avenue de la République 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.040043,
-      "longitude": 3.409243,
+      "type": "france_services",
+      "nom": "France services - Communauté d'aglomération Château-Thierry - Condé-en-Brie (multisites)",
+      "adresse": "1 rond-point du Cahot Agglomération de la région de Château-Thierry 02330 Condé-en-Brie",
+      "implantationCommuneInsee": "02209",
+      "implantationCommuneNom": "Condé-en-Brie",
+      "telephone": "03 23 69 75 41",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Jeudi au Vendredi : 09h00 - 12h45 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Condé-en-Brie",
+      "collecteur": "france-services",
+      "latitude": 48.9999,
+      "longitude": 3.5602,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02777-france-services-etampes-sur-marne-02292",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Étampes-sur-Marne",
+      "adresse": "2 avenue Ernest-Couvrecelle Agglomération de la région de Château-Thierry - Etampes sur Marne 02400 Étampes-sur-Marne",
+      "implantationCommuneInsee": "02292",
+      "implantationCommuneNom": "Étampes-sur-Marne",
+      "telephone": "03 23 69 75 41",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 08h30 - 12h30 / 13h30 - 17h00",
+        "Vendredi : 08h30 - 12h30 / 13h30 - 16h50"
+      ],
+      "gestionnaire": "Commune de Étampes-sur-Marne",
+      "collecteur": "france-services",
+      "latitude": 49.0319,
+      "longitude": 3.4175,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02777-point-justice-du-centre-social-la-rotonde-de-chateau-thierry-02168",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Point-justice du Centre social La Rotonde de Château-Thierry",
+      "adresse": "02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "telephone": "03 23 20 65 61",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02777-point-d-accueil-numerique-chateau-thierry-sous-prefecture-02168",
       "categorie": "Service public & France Services",
+      "type": "prefecture",
       "nom": "Point d'accueil numérique - Château-Thierry (Sous-préfecture)",
-      "adresse": "28 Rue Saint-crépin 02400 Château-Thierry",
+      "adresse": "28 rue Saint-Crépin Sous-préfecture 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
       "telephone": "03 60 09 80 58",
@@ -422,74 +778,49 @@
         "Vendredi : 09h00 - 12h00 / 13h30 - 16h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.045392,
-      "longitude": 3.397163,
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-02777-la-mascara-02701",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "La Mascara",
-      "adresse": "02310 Saulchery",
-      "implantationCommuneInsee": "02701",
-      "implantationCommuneNom": "Saulchery",
-      "siteWeb": "https://la-mascara.fr/",
-      "latitude": 48.966757,
-      "longitude": 3.324486,
+      "idService": "sp-fs-prox-02777-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-chateau-thierry-02168",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Château-Thierry",
+      "adresse": "6 rue de Gerbrois 02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "telephone": "36 46",
+      "siteWeb": "https://www.ameli.fr",
+      "horaires": [
+        "Lundi au Mercredi : 08h30 - 12h30 / 13h30 - 16h30",
+        "Jeudi : 08h30 - 12h30",
+        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/460527030"
-      }
-    },
-    {
-      "idService": "culture-prox-02777-mediatheque-municipale-henry-murger-02701",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Municipale Henry Murger",
-      "adresse": "02310 Saulchery",
-      "implantationCommuneInsee": "02701",
-      "implantationCommuneNom": "Saulchery",
-      "horairesTexte": "We 10:00-12:00,15:00-17:30; Sa 10:00-12:00",
-      "latitude": 48.965601,
-      "longitude": 3.318392,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/460525922"
-      }
-    },
-    {
-      "idService": "culture-prox-02777-bibliotheque-publique-02186",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque publique",
-      "adresse": "02570 Chézy-sur-Marne",
-      "implantationCommuneInsee": "02186",
-      "implantationCommuneNom": "Chézy-sur-Marne",
-      "latitude": 48.9899,
-      "longitude": 3.365562,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/160120977"
-      }
-    },
-    {
-      "idService": "culture-prox-02777-bibliotheque-02292",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque",
-      "adresse": "02400 Étampes-sur-Marne",
-      "implantationCommuneInsee": "02292",
-      "implantationCommuneNom": "Étampes-sur-Marne",
-      "latitude": 49.019699,
-      "longitude": 3.424882,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/703178946"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60230-mairie-le-fay-saint-quentin",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Le Fay-Saint-Quentin",
       "adresse": "29 Grande Rue 60510 Le Fay-Saint-Quentin",
@@ -24,209 +25,257 @@
         "Jeudi : 09h30 - 11h30"
       ],
       "gestionnaire": "Commune de Le Fay-Saint-Quentin",
+      "collecteur": "mairies",
       "latitude": 49.452075,
       "longitude": 2.25199,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60230-pharmacie-cordier-60103",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60230-finess-600016372",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Gcms Oise Ouest/ville Hôpital",
+      "adresse": "1 R DES FILATURES, 60000, Allonne",
+      "implantationCommuneInsee": "60009",
+      "implantationCommuneNom": "Allonne",
+      "gestionnaire": "Commune de Allonne",
+      "collecteur": "sante",
+      "latitude": 49.3952,
+      "longitude": 2.1157,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60230-sirene-sante-49040998400021",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Khodja Bahouli",
+      "adresse": "CLINIQUE DU PARC SAINT LAZARE 1 AVENUE JEAN ROSTAND 60000 BEAUVAIS",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "gestionnaire": "KHODJA BAHOULI",
+      "collecteur": "sante",
+      "latitude": 49.4151589866786,
+      "longitude": 2.09904738653531,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49040998400021"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49040998400021"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60230-sirene-sante-35383951700037",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Anne Luycx (bore)",
+      "adresse": "CENTRE HOSPITALIER DE BEAUVAIS AVENUE LEON BLUM 60000 BEAUVAIS",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "gestionnaire": "ANNE LUYCX (BORE)",
+      "collecteur": "sante",
+      "latitude": 49.450378647,
+      "longitude": 2.0710464313,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35383951700037"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35383951700037"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60230-sirene-sante-52048539200036",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Malgorzata Mistarz (rudzinska)",
+      "adresse": "MAISON MEDICALE VILLERS SUR THERE 1 CHEMIN DU CALVAIRE 60000 ALLONNE",
+      "implantationCommuneInsee": "60009",
+      "implantationCommuneNom": "Allonne",
+      "gestionnaire": "MALGORZATA MISTARZ (RUDZINSKA)",
+      "collecteur": "sante",
+      "latitude": 49.4126608508482,
+      "longitude": 2.13739479645433,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52048539200036"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52048539200036"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60230-ameli-cabinet-60103-60103-20-pierre-et-marie-curie",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr AGNES BEGUE (Médecin Généraliste)",
+      "adresse": "20 RUE PIERRE ET MARIE CURIE, 60510, Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "telephone": "03 44 22 09 77",
+      "gestionnaire": "Commune de Bresles",
+      "collecteur": "sante",
+      "latitude": 49.4124,
+      "longitude": 2.2463,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60230-ameli-cabinet-60103-60103-4-sente-albertine-plissonneau",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ANTOINE MARTIN (Médecin Généraliste)",
+      "adresse": "4 SENTE ALBERTINE PLISSONNEAU, 60510, Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "telephone": "03 65 67 00 94",
+      "gestionnaire": "Commune de Bresles",
+      "collecteur": "sante",
+      "latitude": 49.4124,
+      "longitude": 2.2463,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60230-ameli-cabinet-60103-60103-10-petit-chantilly",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr LAURENT CANNY (Médecin Généraliste)",
+      "adresse": "10 RUE DU PETIT CHANTILLY, 60510, Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "telephone": "03 44 07 90 41",
+      "gestionnaire": "Commune de Bresles",
+      "collecteur": "sante",
+      "latitude": 49.4124,
+      "longitude": 2.2463,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60230-ameli-pharma-60103-pharmacie-cordier-11-rue-du-general-de-gaulle-60510-bresles",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie Cordier",
-      "adresse": "11 Rue du Général de Gaulle, 60510 Bresles",
+      "adresse": "11 RUE DU GENERAL DE GAULLE, 60510, Bresles",
       "implantationCommuneInsee": "60103",
       "implantationCommuneNom": "Bresles",
-      "telephone": "03 44 07 90 10",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00,14:00-17:00; Su off",
-      "latitude": 49.409467,
-      "longitude": 2.25035,
+      "gestionnaire": "Commune de Bresles",
+      "collecteur": "sante",
+      "latitude": 49.4124,
+      "longitude": 2.2463,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1858173425"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60230-pharmacie-truptil-60103",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Truptil",
-      "adresse": "11 Place du 11 Novembre, 60510 Bresles",
+      "idService": "sante-prox-60230-sirene-sante-82368909600019",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Cordier",
+      "adresse": "11 RUE DU GENERAL DE GAULLE 60510 BRESLES",
       "implantationCommuneInsee": "60103",
       "implantationCommuneNom": "Bresles",
-      "telephone": "03 44 07 90 05",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00,14:00-17:00; Su off",
-      "latitude": 49.408509,
-      "longitude": 2.250774,
+      "gestionnaire": "SELURL PHARMACIE CORDIER (PHARMACIE CORDIER)",
+      "collecteur": "sante",
+      "latitude": 49.409407995,
+      "longitude": 2.2502334281,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/175180747"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82368909600019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82368909600019"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60230-pharmacie-de-la-mairie-60041",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Mairie",
-      "adresse": "Place Maurice Segonds, 60930 Bailleul-sur-Thérain",
-      "implantationCommuneInsee": "60041",
-      "implantationCommuneNom": "Bailleul-sur-Thérain",
-      "telephone": "03 44 03 27 27",
-      "siteWeb": "https://www.evolupharm.fr/pharmacies/pharmacie-de-la-mairie-lefebvre-virginie",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:30-19:30; Sa 14:00-18:30; Su off",
-      "latitude": 49.383257,
-      "longitude": 2.223978,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11716704408"
-      }
-    },
-    {
-      "idService": "sante-prox-60230-pharmacie-dusehu-60639",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Dusehu",
-      "adresse": "59 Rue de l'Île-de-France, 60000 Tillé",
-      "implantationCommuneInsee": "60639",
-      "implantationCommuneNom": "Tillé",
-      "telephone": "03 44 45 61 57",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-20:00; Sa 09:00-12:30; Su off",
-      "latitude": 49.465259,
-      "longitude": 2.109269,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1785346626"
-      }
-    },
-    {
-      "idService": "sante-prox-60230-pharmacie-de-warluis-60700",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Warluis",
-      "adresse": "34 Route Nationale 1, 60430 Warluis",
-      "implantationCommuneInsee": "60700",
-      "implantationCommuneNom": "Warluis",
-      "telephone": "03 44 89 27 38",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-19:00; Su off",
-      "latitude": 49.389455,
-      "longitude": 2.143922,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1468247221"
-      }
-    },
-    {
-      "idService": "sante-prox-60230-pharmacie-descampeaux-60313",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Descampeaux",
-      "adresse": "60 Rue du 11 Novembre, 60370 Hermes",
-      "implantationCommuneInsee": "60313",
-      "implantationCommuneNom": "Hermes",
-      "telephone": "03 44 07 50 26",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:15-19:00; Sa 09:00-12:15; Su off",
-      "latitude": 49.353963,
-      "longitude": 2.242602,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2465429767"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60230-dechetterie-de-velennes-60663",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Velennes",
-      "adresse": "Route de Fouquerolles, 60510 Velennes",
-      "implantationCommuneInsee": "60663",
-      "implantationCommuneNom": "Velennes",
-      "telephone": "03 44 15 68 03",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-velennes/",
-      "horairesTexte": "Mo,We,Sa 14:00-16:50; Tu,Th,Fr,Su off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.472528,
-      "longitude": 2.188227,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7556315957"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60230-dechetterie-de-bulles-60115",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Bulles",
-      "adresse": "60130 Bulles",
+      "idService": "sante-prox-60230-ameli-pharma-60115-pharmacie-sauvage-10-grande-rue-notre-dame-60130-bulles",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Sauvage",
+      "adresse": "10 GRANDE RUE NOTRE-DAME, 60130, Bulles",
       "implantationCommuneInsee": "60115",
       "implantationCommuneNom": "Bulles",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-bulles/",
-      "horairesTexte": "Mar-Oct Mo,We,Sa 14:00-18:00; Mar-Oct Sa 09:00-12:00; Nov-Feb Mo,We,Sa 14:00-17:00; Nov-Feb Sa 09:00-12:00; Tu,Th,Fr,Su off",
-      "gestionnaire": "Communauté de communes du Plateau Picard",
-      "latitude": 49.465398,
-      "longitude": 2.324985,
+      "gestionnaire": "Commune de Bulles",
+      "collecteur": "sante",
+      "latitude": 49.4541,
+      "longitude": 2.3358,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/632239320"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60230-dechetterie-intercommunale-de-bailleul-sur-therain-60041",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie Intercommunale de Bailleul-sur-Thérain",
-      "adresse": "60930 Bailleul-sur-Thérain",
-      "implantationCommuneInsee": "60041",
-      "implantationCommuneNom": "Bailleul-sur-Thérain",
-      "telephone": "03 44 15 68 03",
-      "siteWeb": "https://www.beauvaisis.fr/collecte-des-dechets/les-dechetteries.html",
-      "horairesTexte": "Mo 14:00-16:50; Tu,Th-Sa 09:00-12:50,14:00-16:50; We,Su off",
-      "gestionnaire": "Communauté d'agglomération du Beauvaisis",
-      "latitude": 49.390912,
-      "longitude": 2.250155,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189581588"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60230-decheterie-de-la-communaute-d-agglomeration-du-beauvaisis-cab-60628",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Décheterie de la Communauté d’Agglomération du Beauvaisis (CAB)",
-      "adresse": "6 Rue Marius Doffoy, 60510 Therdonne",
-      "implantationCommuneInsee": "60628",
-      "implantationCommuneNom": "Therdonne",
-      "telephone": "03 44 15 68 03",
-      "siteWeb": "https://www.beauvaisis.fr/collecte-des-dechets/les-dechetteries.html",
-      "horairesTexte": "Apr-Sep Mo-Sa 09:00-12:50,14:00-17:50; Apr-Sep Su 09:00-12:50; Oct-Mar Mo-Sa 09:00-12:50,14:00-16:50; Oct-Mar Su 09:00-12:50",
-      "gestionnaire": "CA du Beauvaisis",
-      "latitude": 49.440018,
-      "longitude": 2.129194,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1216241313"
-      }
-    },
-    {
-      "idService": "secu-prox-60230-police-municipale-bresles-60103",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Bresles",
-      "adresse": "Cour du Château 60510 Bresles",
-      "implantationCommuneInsee": "60103",
-      "implantationCommuneNom": "Bresles",
-      "latitude": 49.408884,
-      "longitude": 2.252239,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60230-brigade-de-gendarmerie-bresles-60103",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Bresles",
       "adresse": "39 Rue René Coty 60510 Bresles",
@@ -234,49 +283,541 @@
       "implantationCommuneNom": "Bresles",
       "telephone": "03 44 07 87 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.406486,
-      "longitude": 2.239465,
+      "collecteur": "gendarmerie",
+      "latitude": 49.4124,
+      "longitude": 2.2463,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60230-groupement-de-gendarmerie-departementale-oise-60057",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Groupement de gendarmerie départementale - Oise",
+      "adresse": "5 bis boulevard Saint-Jean 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 06 17 07",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60230-police-municipale-bresles-60103",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Bresles",
+      "adresse": "Cour du Château 60510 Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "collecteur": "gendarmerie",
+      "latitude": 49.408884,
+      "longitude": 2.252239,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60230-police-municipale-tille-60639",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Tillé",
       "adresse": "5 Rue de l'Eglise 60000 Tillé",
       "implantationCommuneInsee": "60639",
       "implantationCommuneNom": "Tillé",
       "telephone": "03 44 48 13 11",
+      "collecteur": "gendarmerie",
       "latitude": 49.464086,
       "longitude": 2.112348,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60230-police-municipale-beauvais-60057",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Beauvais",
-      "adresse": "Rue de Buzanval 60000 Beauvais",
+      "idService": "culture-prox-60230-bibliotheque-60251",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "2 Grande Rue, 60510 Fouquerolles",
+      "implantationCommuneInsee": "60251",
+      "implantationCommuneNom": "Fouquerolles",
+      "collecteur": "culture",
+      "latitude": 49.455717,
+      "longitude": 2.214521,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6409630943"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6409630943"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60230-bibliotheque-60302",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "9 Rue Émile Hainaut, 60510 Haudivillers",
+      "implantationCommuneInsee": "60302",
+      "implantationCommuneNom": "Haudivillers",
+      "collecteur": "culture",
+      "latitude": 49.488865,
+      "longitude": 2.24042,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6409630944"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6409630944"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60230-mediatheque-60355",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "60510 Laversines",
+      "implantationCommuneInsee": "60355",
+      "implantationCommuneNom": "Laversines",
+      "collecteur": "culture",
+      "latitude": 49.426496,
+      "longitude": 2.193888,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4681466823"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4681466823"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60230-mediatheque-madeleine-odent-60103",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Madeleine Odent",
+      "adresse": "5 Rue de l'herbier, 60510 Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "horairesTexte": "Mo closed",
+      "collecteur": "culture",
+      "latitude": 49.407618,
+      "longitude": 2.249843,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3578668105"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3578668105"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60230-60103-camping-de-la-trye-751",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Trye",
+      "adresse": "15 RUE GEORGE SAND, 60510 Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "collecteur": "tourisme",
+      "latitude": 49.4077688601118,
+      "longitude": 2.24105597789872,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50133699400030"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50133699400030"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60230-60103-flower-camping-de-la-trye-273",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Flower Camping de la Trye",
+      "adresse": "32 Rue de Trye, 60510 Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "siteWeb": "http://www.camping-de-la-trye.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.4048488,
+      "longitude": 2.2587416,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50133699400022"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60230-60530-au-fournil-369",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Au Fournil",
+      "adresse": "42 bis Grande Rue, 60510 Rémérangles",
+      "implantationCommuneInsee": "60530",
+      "implantationCommuneNom": "Rémérangles",
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.447846,
+      "longitude": 2.284841,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60230-60530-gite-de-madame-petit-8",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte de Madame Petit",
+      "adresse": "35 grande rue, 60510 Rémérangles",
+      "implantationCommuneInsee": "60530",
+      "implantationCommuneNom": "Rémérangles",
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.446557,
+      "longitude": 2.285319,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60230-60530-le-grand-gite-9",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Grand Gîte",
+      "adresse": "35 grande rue, 60510 Rémérangles",
+      "implantationCommuneInsee": "60530",
+      "implantationCommuneNom": "Rémérangles",
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.446557,
+      "longitude": 2.285319,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60230-60057-agence-oise-tourisme-713",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Agence Oise Tourisme",
+      "adresse": "22 place de la préfecture, 60008 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
-      "latitude": 49.432364,
-      "longitude": 2.085691,
+      "siteWeb": "https://www.oisetourisme-pro.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.4374991,
+      "longitude": 2.075185,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60230-60057-office-de-tourisme-beauvais-beauvaisis-489",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Beauvais & Beauvaisis",
+      "adresse": "1 rue Beauregard, 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "siteWeb": "https://visitbeauvais.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4315124,
+      "longitude": 2.0826402,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60230-cap-emploi-oise-60057",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Cap emploi - Oise",
+      "adresse": "7 rue des Tanneurs Centre des Tanneurs 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 15 66 66",
+      "siteWeb": "https://www.capemploi-60.com",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60230-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-beauvais-60057",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Beauvais",
+      "adresse": "13 rue Jean-Monnet Maison de l'emploi et de la formation du Pays du Grand Beauvaisis 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 60 56 60 60",
+      "siteWeb": "https://mef-beauvaisis.fr/",
+      "horaires": [
+        "Lundi au Jeudi : 08h30 - 12h00 / 13h30 - 17h30",
+        "Vendredi : 08h30 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60230-france-services-beauvais-maji-60057",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Beauvais - MAJI",
+      "adresse": "28 rue de Gascogne 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 79 40 62",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h30 - 12h00 / 13h30 - 16h30",
+        "Vendredi : 13h30 - 16h30"
+      ],
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "france-services",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60230-france-services-beauvais-malherbe-60057",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Beauvais - Malherbe",
+      "adresse": "6 rue Malherbe 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 79 42 50",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mercredi : 09h00 - 12h30 / 13h45 - 17h00",
+        "Jeudi : 13h45 - 16h45",
+        "Vendredi : 09h00 - 12h30 / 13h45 - 16h45"
+      ],
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "france-services",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60230-france-services-beauvais-malice-60057",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Beauvais - Malice",
+      "adresse": "Rue du Dr Magnier 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 79 38 90",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 13h30 - 17h30",
+        "Mardi au Vendredi : 09h30 - 12h00 / 13h30 - 17h30"
+      ],
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "france-services",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60230-france-services-beauvais-mja-60057",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Beauvais - MJA",
+      "adresse": "2 rue Hector Berlioz 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 79 39 70",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h30 - 12h00 / 13h30 - 18h30",
+        "Vendredi : 13h30 - 18h30"
+      ],
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "france-services",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60230-france-services-therdonne-60628",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Therdonne",
-      "adresse": "1 Place Amedee Langlet 60510 Therdonne",
+      "adresse": "1 place Amédée Langlet 60510 Therdonne",
       "implantationCommuneInsee": "60628",
       "implantationCommuneNom": "Therdonne",
       "telephone": "03 44 07 73 19",
@@ -290,214 +831,47 @@
         "Samedi : 09h30 - 12h30"
       ],
       "gestionnaire": "Commune de Therdonne",
-      "latitude": 49.418872,
-      "longitude": 2.157774,
+      "collecteur": "france-services",
+      "latitude": 49.4238,
+      "longitude": 2.1544,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60230-agence-france-travail-beauvais-mykonos-60057",
+      "idService": "sp-fs-prox-60230-conseil-de-prud-hommes-de-beauvais-60057",
       "categorie": "Service public & France Services",
-      "nom": "Agence France Travail BEAUVAIS MYKONOS",
-      "adresse": "2 Rue de Sétubal 60000 Beauvais",
+      "type": "justice",
+      "nom": "Conseil de prud'hommes de Beauvais",
+      "adresse": "60000 Beauvais",
       "implantationCommuneInsee": "60057",
       "implantationCommuneNom": "Beauvais",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "telephone": "03 44 79 60 70",
+      "siteWeb": "https://www.justice.fr/fiche/saisir-conseil-prud-hommes-cph",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
+        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 16h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.43878,
-      "longitude": 2.105986,
+      "collecteur": "service-public",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60230-urssaf-picardie-site-de-l-oise-beauvais-60057",
-      "categorie": "Service public & France Services",
-      "nom": "Urssaf Picardie - site de l'Oise - Beauvais",
-      "adresse": "11 Rue Ambroise Paré 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "39 57",
-      "siteWeb": "https://picardie.urssaf.fr/accueil.html",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.413813,
-      "longitude": 2.113526,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60230-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-beauvais-60057",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Beauvais",
-      "adresse": "13 Rue Jean Monnet 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 60 56 60 60",
-      "siteWeb": "https://mef-beauvaisis.fr/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h00 / 13h30 - 17h30",
-        "Vendredi : 08h30 - 12h00 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.4456,
-      "longitude": 2.101103,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60230-agence-france-travail-beauvais-delie-60057",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail BEAUVAIS DELIE",
-      "adresse": "7 Rue du Docteur Pierre Delie 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.411064,
-      "longitude": 2.111696,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60230-chambre-de-metiers-et-de-l-artisanat-cma-oise-60057",
-      "categorie": "Service public & France Services",
-      "nom": "Chambre de métiers et de l'artisanat (CMA) - Oise",
-      "adresse": "3 Rue Léonard de Vinci 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "09 86 86 30 06",
-      "siteWeb": "http://www.cma-hautsdefrance.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h00 - 12h00 / 13h00 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.445461,
-      "longitude": 2.099283,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60230-caisse-primaire-d-assurance-maladie-cpam-de-l-oise-siege-de-beauvais-60057",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Oise - siège de Beauvais",
-      "adresse": "1 Rue de Savoie 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.437953,
-      "longitude": 2.099374,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60230-chambre-de-commerce-et-d-industrie-cci-60-oise-siege-de-beauvais-60057",
-      "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 60 - Oise - Siège de Beauvais",
-      "adresse": "18 Rue d'Allonne 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 79 80 81",
-      "siteWeb": "https://www.oise.cci.fr/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.417964,
-      "longitude": 2.105459,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60230-bibliotheque-60251",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque",
-      "adresse": "2 Grande Rue, 60510 Fouquerolles",
-      "implantationCommuneInsee": "60251",
-      "implantationCommuneNom": "Fouquerolles",
-      "latitude": 49.455717,
-      "longitude": 2.214521,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6409630943"
-      }
-    },
-    {
-      "idService": "culture-prox-60230-bibliotheque-60302",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque",
-      "adresse": "9 Rue Émile Hainaut, 60510 Haudivillers",
-      "implantationCommuneInsee": "60302",
-      "implantationCommuneNom": "Haudivillers",
-      "latitude": 49.488865,
-      "longitude": 2.24042,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6409630944"
-      }
-    },
-    {
-      "idService": "culture-prox-60230-mediatheque-60103",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque",
-      "adresse": "60510 Bresles",
-      "implantationCommuneInsee": "60103",
-      "implantationCommuneNom": "Bresles",
-      "latitude": 49.407718,
-      "longitude": 2.250142,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1154088025"
-      }
-    },
-    {
-      "idService": "culture-prox-60230-mediatheque-madeleine-odent-60103",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Madeleine Odent",
-      "adresse": "5 Rue de l'herbier, 60510 Bresles",
-      "implantationCommuneInsee": "60103",
-      "implantationCommuneNom": "Bresles",
-      "horairesTexte": "Mo closed",
-      "latitude": 49.407618,
-      "longitude": 2.249843,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3578668105"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

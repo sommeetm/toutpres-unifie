@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60391-mairie-maysel",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Maysel",
       "adresse": "2 Grande Rue 60660 Maysel",
@@ -24,185 +25,263 @@
         "Samedi : 10h00 - 12h00"
       ],
       "gestionnaire": "Commune de Maysel",
+      "collecteur": "mairies",
       "latitude": 49.260293,
       "longitude": 2.374369,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60391-pharmacie-de-cires-les-mello-60393",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Cires lès Mello",
-      "adresse": "2 Rue de la Station, 60660 Mello",
-      "implantationCommuneInsee": "60393",
-      "implantationCommuneNom": "Mello",
-      "telephone": "03 44 56 40 98",
-      "horairesTexte": "Mo-Fr 08:30-12:15,14:00-19:00; Sa 08:30-12:15; Su off",
-      "latitude": 49.2725,
-      "longitude": 2.359961,
+      "idService": "sante-prox-60391-sirene-sante-38818817900013",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Gie Imagerie Medicale du Sud de l'Oise",
+      "adresse": "CENTRE HOSPITALIER GENERAL 67 BOULEVARD LAENNEC 60100 CREIL",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "gestionnaire": "GIE IMAGERIE MEDICALE DU SUD DE L'OISE",
+      "collecteur": "sante",
+      "latitude": 49.2475440727822,
+      "longitude": 2.4595775589148,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3780733135"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38818817900013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38818817900013"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60391-clinique-ssr-le-tillet-60155",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Clinique SSR Le Tillet",
-      "adresse": "60660 Cires-lès-Mello",
+      "idService": "sante-prox-60391-sirene-sante-43346028400014",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Irm-Creil",
+      "adresse": "75 BOULEVARD LAENNEC 60100 CREIL",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "gestionnaire": "IRM-CREIL",
+      "collecteur": "sante",
+      "latitude": 49.247565582,
+      "longitude": 2.4596428025,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43346028400014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43346028400014"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60391-finess-600016083",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP de Précy-sur-Oise",
+      "adresse": "40 R CHARLES DE GAULLE, 60460, Blaincourt-lès-Précy",
+      "implantationCommuneInsee": "60074",
+      "implantationCommuneNom": "Blaincourt-lès-Précy",
+      "gestionnaire": "Commune de Blaincourt-lès-Précy",
+      "collecteur": "sante",
+      "latitude": 49.2271,
+      "longitude": 2.3455,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60391-maison-sante-60584-60584-26b-eglise",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP du BOIS MICHEL Cabinet du Dr Gabriel Francois",
+      "adresse": "26B RUE DE L EGLISE, 60340, Saint-Leu-d'Esserent",
+      "implantationCommuneInsee": "60584",
+      "implantationCommuneNom": "Saint-Leu-d'Esserent",
+      "telephone": "03 44 27 76 76",
+      "gestionnaire": "Commune de Saint-Leu-d'Esserent",
+      "collecteur": "sante",
+      "latitude": 49.2247,
+      "longitude": 2.4061,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60391-ameli-cabinet-60155-60155-8-blaincourt",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr DANIEL SAMUEL (Médecin Généraliste)",
+      "adresse": "8 RUE DE BLAINCOURT, 60660, Cires-lès-Mello",
       "implantationCommuneInsee": "60155",
       "implantationCommuneNom": "Cires-lès-Mello",
-      "siteWeb": "https://btprms.probtp.com/accueil/clinique-ssr/le-tillet.html",
-      "latitude": 49.258286,
-      "longitude": 2.333314,
+      "telephone": "03 44 56 46 08",
+      "gestionnaire": "Commune de Cires-lès-Mello",
+      "collecteur": "sante",
+      "latitude": 49.2644,
+      "longitude": 2.3348,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/817157341"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60391-pharmacie-du-therain-60635",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Thérain",
-      "adresse": "19 Rue André Ginisti, 60160 Thiverny",
-      "implantationCommuneInsee": "60635",
-      "implantationCommuneNom": "Thiverny",
-      "telephone": "03 44 24 26 75",
-      "horairesTexte": "Mo-Sa 09:00-19:30; Su off",
-      "latitude": 49.252561,
-      "longitude": 2.428777,
+      "idService": "sante-prox-60391-ameli-cabinet-60155-60155-3b-petits-pres",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr MELANIE DOUTART, Dr JEAN BAPTISTE ETTORI)",
+      "adresse": "3B RUE DES PETITS PRES, 60660, Cires-lès-Mello",
+      "implantationCommuneInsee": "60155",
+      "implantationCommuneNom": "Cires-lès-Mello",
+      "telephone": "03 44 03 50 62",
+      "gestionnaire": "Commune de Cires-lès-Mello",
+      "collecteur": "sante",
+      "latitude": 49.2644,
+      "longitude": 2.3348,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9709098454"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60391-centre-municipal-de-sante-marcel-cachin-60414",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Centre Municipal de Santé Marcel-Cachin",
-      "adresse": "60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "latitude": 49.257799,
-      "longitude": 2.431334,
+      "idService": "sante-prox-60391-ameli-cabinet-60584-60584-26b-eglise",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (3 Médecins Généralistes : Dr TIPHAINE ALLARD JOLIVET, Dr GABRIEL FRANCOIS, Dr CLEMENT AROLO)",
+      "adresse": "26B RUE DE L EGLISE, 60340, Saint-Leu-d'Esserent",
+      "implantationCommuneInsee": "60584",
+      "implantationCommuneNom": "Saint-Leu-d'Esserent",
+      "telephone": "03 44 27 76 76",
+      "gestionnaire": "Commune de Saint-Leu-d'Esserent",
+      "collecteur": "sante",
+      "latitude": 49.2247,
+      "longitude": 2.4061,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/71314253"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60391-pharmacie-de-la-mairie-60414",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Mairie",
-      "adresse": "5 Place Auguste Génie, 60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "telephone": "03 44 69 27 87",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-13:00; Su off",
-      "latitude": 49.25622,
-      "longitude": 2.434945,
+      "idService": "sante-prox-60391-ameli-pharma-60155-pharmacie-bertrand-2-rue-de-la-station-60660-cires-les-mello",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Bertrand",
+      "adresse": "2 RUE DE LA STATION, 60660, Cires-lès-Mello",
+      "implantationCommuneInsee": "60155",
+      "implantationCommuneNom": "Cires-lès-Mello",
+      "telephone": "03 44 56 40 98",
+      "gestionnaire": "Commune de Cires-lès-Mello",
+      "collecteur": "sante",
+      "latitude": 49.2644,
+      "longitude": 2.3348,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9623129155"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60391-cabinet-medical-60414",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Cabinet Médical",
-      "adresse": "82 Rue Jean Jaurès, 60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "latitude": 49.25654,
-      "longitude": 2.436494,
+      "idService": "sante-prox-60391-sirene-sante-45178826900012",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Cires les Mello",
+      "adresse": "2 RUE DE LA STATION 60660 CIRES-LES-MELLO",
+      "implantationCommuneInsee": "60155",
+      "implantationCommuneNom": "Cires-lès-Mello",
+      "gestionnaire": "PHARMACIE DE CIRES LES MELLO",
+      "collecteur": "sante",
+      "latitude": 49.272435293,
+      "longitude": 2.3599285664,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/71313174"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45178826900012"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45178826900012"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-60391-dechetterie-de-saint-leu-d-esserent-verdi-60589",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Saint-Leu d'Esserent - Verdi",
-      "adresse": "18 Rue Marcel Paul, 60740 Saint-Maximin",
-      "implantationCommuneInsee": "60589",
-      "implantationCommuneNom": "Saint-Maximin",
-      "telephone": "08 00 60 20 02",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-saint-leu-desserent/",
-      "horairesTexte": "Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "SMDO",
-      "latitude": 49.230759,
-      "longitude": 2.436171,
+      "idService": "sante-prox-60391-finess-600002190",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Fontaine - Jmj",
+      "adresse": "8 Place de l’Église, 60460, Blaincourt-lès-Précy",
+      "implantationCommuneInsee": "60074",
+      "implantationCommuneNom": "Blaincourt-lès-Précy",
+      "gestionnaire": "Commune de Blaincourt-lès-Précy",
+      "collecteur": "sante",
+      "latitude": 49.2271,
+      "longitude": 2.3455,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1005538886"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60391-dechetterie-de-neuilly-en-thelle-60450",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Neuilly en Thelle",
-      "adresse": "Route d'Ercuis, 60530 Neuilly-en-Thelle",
-      "implantationCommuneInsee": "60450",
-      "implantationCommuneNom": "Neuilly-en-Thelle",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-neuilly-en-thelle/",
-      "horairesTexte": "Mo 14:00-18:00; Tu-Sa 09:00-12:00,14:00-18:00; Su off; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.230272,
-      "longitude": 2.291977,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189709118"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60391-dechetterie-de-bury-60116",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Bury",
-      "adresse": "60250 Bury",
-      "implantationCommuneInsee": "60116",
-      "implantationCommuneNom": "Bury",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-bury/",
-      "horairesTexte": "Mo 14:00-18:00; Tu-Sa 09:00-12:00,14:00-18:00; Su off; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.314478,
-      "longitude": 2.332583,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/253828220"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60391-dechetterie-de-laigneville-60342",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Laigneville",
-      "adresse": "Rue Pierre et Marie Curie, 60290 Laigneville",
-      "implantationCommuneInsee": "60342",
-      "implantationCommuneNom": "Laigneville",
-      "horairesTexte": "Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.293734,
-      "longitude": 2.449349,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2437493773"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60391-brigade-de-gendarmerie-cires-les-mello-60155",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Cires-lès-Mello",
       "adresse": "12ter Rue de la Station 60660 Cires-lès-Mello",
@@ -210,47 +289,24 @@
       "implantationCommuneNom": "Cires-lès-Mello",
       "telephone": "03 44 24 77 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.271206,
       "longitude": 2.357845,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60391-police-municipale-montataire-60414",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Montataire",
-      "adresse": "Place Auguste Génie 60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "latitude": 49.256141,
-      "longitude": 2.434319,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60391-police-municipale-precy-sur-oise-60513",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Precy-sur-Oise",
-      "adresse": "49b Rue Charles de Gaulle 60460 Précy-sur-Oise",
-      "implantationCommuneInsee": "60513",
-      "implantationCommuneNom": "Précy-sur-Oise",
-      "telephone": "03 44 27 30 17",
-      "latitude": 49.206203,
-      "longitude": 2.370131,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60391-brigade-de-gendarmerie-saint-leu-d-esserent-60584",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Saint-Leu-d'Esserent",
       "adresse": "20 Rue de la Libération 60340 Saint-Leu-d'Esserent",
@@ -258,18 +314,478 @@
       "implantationCommuneNom": "Saint-Leu-d'Esserent",
       "telephone": "03 44 56 89 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.214532,
       "longitude": 2.412345,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60391-police-municipale-montataire-60414",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Montataire",
+      "adresse": "Place Auguste-Génie 60160 Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "collecteur": "gendarmerie",
+      "latitude": 49.2629,
+      "longitude": 2.4302,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60391-police-municipale-saint-leu-d-esserent-60584",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Saint-Leu-d'Esserent",
+      "adresse": "14 Place de la Mairie 60340 Saint-Leu-d'Esserent",
+      "implantationCommuneInsee": "60584",
+      "implantationCommuneNom": "Saint-Leu-d'Esserent",
+      "collecteur": "gendarmerie",
+      "latitude": 49.217544,
+      "longitude": 2.421057,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60391-bibliotheque-de-rousseloy-60551",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque de Rousseloy",
+      "adresse": "Rue de Mello, 60660 Rousseloy",
+      "implantationCommuneInsee": "60551",
+      "implantationCommuneNom": "Rousseloy",
+      "collecteur": "culture",
+      "latitude": 49.294418,
+      "longitude": 2.387113,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/253683278"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/253683278"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60391-bibliotheque-municipale-60635",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Municipale",
+      "adresse": "Place Roger Salengro, 60160 Thiverny",
+      "implantationCommuneInsee": "60635",
+      "implantationCommuneNom": "Thiverny",
+      "collecteur": "culture",
+      "latitude": 49.24762,
+      "longitude": 2.432924,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7006945609"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7006945609"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60391-bibliotheque-paul-eluard-60414",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Paul Eluard",
+      "adresse": "4 Rue des Déportés, 60160 Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "telephone": "03 44 64 45 50",
+      "siteWeb": "http://www.mairie-montataire.fr/bibliotheques_municipales.html",
+      "collecteur": "culture",
+      "latitude": 49.255811,
+      "longitude": 2.437859,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/71316560"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/71316560"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60391-espace-elsa-triolet-60414",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Espace Elsa Triolet",
+      "adresse": "92 Avenue Anatole France, 60160 Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "telephone": "03 44 27 39 70",
+      "siteWeb": "http://www.mairie-montataire.fr/bibliotheques_municipales.html",
+      "collecteur": "culture",
+      "latitude": 49.265689,
+      "longitude": 2.431877,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9187610638"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9187610638"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60391-60155-camping-les-aubepines-727",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping les Aubépines",
+      "adresse": "Route de Maysel, 60660 Cires-lès-Mello",
+      "implantationCommuneInsee": "60155",
+      "implantationCommuneNom": "Cires-lès-Mello",
+      "collecteur": "tourisme",
+      "latitude": 49.268228,
+      "longitude": 2.358027,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60391-60155-camping-parc-naturel-de-week-end-176",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping Parc Naturel de Week-End",
+      "adresse": "6 Route de Balagny, 60660 Cires-lès-Mello",
+      "implantationCommuneInsee": "60155",
+      "implantationCommuneNom": "Cires-lès-Mello",
+      "siteWeb": "https://www.parcnatureldeweekend.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.28669,
+      "longitude": 2.35371,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60391-60393-auberge-du-jeu-d-arc-723",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Auberge du Jeu d'Arc",
+      "adresse": "3 place du jeu d'arc, 60660 Mello",
+      "implantationCommuneInsee": "60393",
+      "implantationCommuneNom": "Mello",
+      "siteWeb": "https://lauberge-du-jeu-darc-hotel-mello.eatbu.com/?lang=fr#",
+      "collecteur": "tourisme",
+      "latitude": 49.272372,
+      "longitude": 2.366346,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60391-60393-le-chateau-des-saveurs-498",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Le Château des Saveurs",
+      "adresse": "3 Place du Jeu d'Arc, 60660 Mello",
+      "implantationCommuneInsee": "60393",
+      "implantationCommuneNom": "Mello",
+      "siteWeb": "https://www.lechateaudessaveurs.fr/fr",
+      "collecteur": "tourisme",
+      "latitude": 49.2723478,
+      "longitude": 2.3662905,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60391-le-clos-de-maysel-305",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Clos de Maysel",
+      "adresse": "9 grande rue, 60660 Maysel",
+      "implantationCommuneInsee": "60391",
+      "implantationCommuneNom": "Maysel",
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.2217371,
+      "longitude": 2.35695959,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60391-60141-bureau-d-information-chantilly-senlis-tourisme-490",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Bureau d'Information Chantilly - Senlis Tourisme",
+      "adresse": "73 Rue du Connétable, 60500 Chantilly",
+      "implantationCommuneInsee": "60141",
+      "implantationCommuneNom": "Chantilly",
+      "siteWeb": "https://www.chantilly-senlis-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.1942207,
+      "longitude": 2.4721592,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60391-60175-office-de-tourisme-creil-sud-oise-714",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Creil Sud Oise",
+      "adresse": "6 Avenue Jules Uhry, 60100 Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "siteWeb": "https://www.creilsudoise-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.262951,
+      "longitude": 2.471019,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60391-chambre-de-commerce-et-d-industrie-cci-60-oise-antenne-de-nogent-sur-oise-60463",
+      "categorie": "Service public & France Services",
+      "type": "administration_publique",
+      "nom": "Chambre de commerce et d'industrie (CCI) 60 - Oise - Antenne de Nogent sur Oise",
+      "adresse": "116 rue Charles Somasco Parc d’activités Sud 60180 Nogent sur Oise",
+      "implantationCommuneInsee": "60463",
+      "implantationCommuneNom": "Nogent-sur-Oise",
+      "telephone": "03 44 79 80 81",
+      "siteWeb": "https://www.oise.cci.fr/",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2764,
+      "longitude": 2.4644,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60391-agence-france-travail-creil-bords-de-l-oise-60175",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail CREIL BORDS DE L'OISE",
+      "adresse": "540 Avenue du Tremblay 60100 Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2557,
+      "longitude": 2.4841,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60391-agence-france-travail-creil-montataire-60414",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail CREIL MONTATAIRE",
+      "adresse": "38 Avenue Ambroise Croizat 60160 Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2629,
+      "longitude": 2.4302,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60391-france-services-creil-60175",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Creil",
+      "adresse": "1 rue du Valois Bureau de Poste 60100 Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "telephone": "03 44 73 74 93",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mardi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Creil",
+      "collecteur": "france-services",
+      "latitude": 49.2557,
+      "longitude": 2.4841,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60391-france-services-laigneville-60342",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Laigneville",
+      "adresse": "1 rue de Nogent 60290 Laigneville",
+      "implantationCommuneInsee": "60342",
+      "implantationCommuneNom": "Laigneville",
+      "telephone": "03 75 19 03 10",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Laigneville",
+      "collecteur": "france-services",
+      "latitude": 49.2974,
+      "longitude": 2.4328,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60391-france-services-montataire-60414",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Montataire",
-      "adresse": "1 Place Auguste Génie 60160 Montataire",
+      "adresse": "1 place Auguste Genie Bureau de Poste 60160 Montataire",
       "implantationCommuneInsee": "60414",
       "implantationCommuneNom": "Montataire",
       "telephone": "03 44 27 30 50",
@@ -282,18 +798,26 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Montataire",
-      "latitude": 49.25669,
-      "longitude": 2.435352,
+      "collecteur": "france-services",
+      "latitude": 49.2629,
+      "longitude": 2.4302,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60391-france-services-neuilly-en-thelle-60450",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Neuilly-en-Thelle",
-      "adresse": "7 Avenue de l’Europe 60530 Neuilly-en-Thelle",
+      "adresse": "7 avenue de l'Europe 60530 Neuilly-en-Thelle",
       "implantationCommuneInsee": "60450",
       "implantationCommuneNom": "Neuilly-en-Thelle",
       "telephone": "03 44 26 99 53",
@@ -306,18 +830,26 @@
         "Vendredi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Neuilly-en-Thelle",
-      "latitude": 49.22505,
-      "longitude": 2.296039,
+      "collecteur": "france-services",
+      "latitude": 49.2281,
+      "longitude": 2.2769,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60391-france-services-nogent-sur-oise-60463",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Nogent-sur-Oise",
-      "adresse": "25 Avenue Saint Exupery 60180 Nogent-sur-Oise",
+      "adresse": "25 avenue Saint-Exupéry France services Pimms Médiation de Nogent-sur-Oise 60180 Nogent-sur-Oise",
       "implantationCommuneInsee": "60463",
       "implantationCommuneNom": "Nogent-sur-Oise",
       "telephone": "09 66 97 52 08",
@@ -327,179 +859,19 @@
         "Vendredi : 09h00 - 12h30"
       ],
       "gestionnaire": "Commune de Nogent-sur-Oise",
-      "latitude": 49.268568,
-      "longitude": 2.460866,
+      "collecteur": "france-services",
+      "latitude": 49.2764,
+      "longitude": 2.4644,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60391-france-services-laigneville-60342",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Laigneville",
-      "adresse": "1 Rue de Nogent 60290 Laigneville",
-      "implantationCommuneInsee": "60342",
-      "implantationCommuneNom": "Laigneville",
-      "telephone": "03 75 19 03 10",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Commune de Laigneville",
-      "latitude": 49.289683,
-      "longitude": 2.452028,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60391-agence-france-travail-creil-montataire-60414",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail CREIL MONTATAIRE",
-      "adresse": "38 Avenue Ambroise Croizat 60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.251301,
-      "longitude": 2.433285,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60391-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-creil-60175",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Creil",
-      "adresse": "2 Rue Charles Auguste Duguet 60100 Creil",
-      "implantationCommuneInsee": "60175",
-      "implantationCommuneNom": "Creil",
-      "telephone": "32 30",
-      "siteWeb": "https://www.caf.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.260624,
-      "longitude": 2.475772,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60391-caisse-primaire-d-assurance-maladie-cpam-de-l-oise-accueil-de-creil-60175",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Oise - accueil de Creil",
-      "adresse": "13 Rue Ribot 60100 Creil",
-      "implantationCommuneInsee": "60175",
-      "implantationCommuneNom": "Creil",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.26088,
-      "longitude": 2.477617,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60391-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-creil-60175",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Creil",
-      "adresse": "3 Square de la Liberation 60100 Creil",
-      "implantationCommuneInsee": "60175",
-      "implantationCommuneNom": "Creil",
-      "telephone": "03 44 24 22 07",
-      "siteWeb": "https://mlvo.net/",
-      "horaires": [
-        "Lundi : 08h45 - 12h00 / 13h30 - 17h30",
-        "Mardi : 13h30 - 17h30",
-        "Mercredi au Jeudi : 08h45 - 12h00 / 13h30 - 17h30",
-        "Vendredi : 08h45 - 12h00 / 13h00 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.258251,
-      "longitude": 2.478179,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60391-bibliotheque-municipale-60635",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale",
-      "adresse": "Place Roger Salengro, 60160 Thiverny",
-      "implantationCommuneInsee": "60635",
-      "implantationCommuneNom": "Thiverny",
-      "latitude": 49.24762,
-      "longitude": 2.432924,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7006945609"
-      }
-    },
-    {
-      "idService": "culture-prox-60391-bibliotheque-de-rousseloy-60551",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque de Rousseloy",
-      "adresse": "Rue de Mello, 60660 Rousseloy",
-      "implantationCommuneInsee": "60551",
-      "implantationCommuneNom": "Rousseloy",
-      "latitude": 49.294418,
-      "longitude": 2.387113,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/253683278"
-      }
-    },
-    {
-      "idService": "culture-prox-60391-espace-elsa-triolet-60414",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Espace Elsa Triolet",
-      "adresse": "92 Avenue Anatole France, 60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "telephone": "03 44 27 39 70",
-      "siteWeb": "http://www.mairie-montataire.fr/bibliotheques_municipales.html",
-      "latitude": 49.265689,
-      "longitude": 2.431877,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9187610638"
-      }
-    },
-    {
-      "idService": "culture-prox-60391-le-palace-60414",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Le Palace",
-      "adresse": "8 bis Rue des Déportés, 60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "telephone": "03 44 24 69 97",
-      "siteWeb": "http://www.mairie-montataire.fr/culture_le_palace.html",
-      "latitude": 49.256117,
-      "longitude": 2.437552,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/71317259"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

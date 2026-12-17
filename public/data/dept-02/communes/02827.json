@@ -12,6 +12,7 @@
     {
       "idService": "mairie-02827-mairie-voyenne",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Voyenne",
       "adresse": "5 Rue de l'Eglise 02250 Voyenne",
@@ -23,264 +24,689 @@
         "Jeudi : 14h00 - 15h30"
       ],
       "gestionnaire": "Commune de Voyenne",
+      "collecteur": "mairies",
       "latitude": 49.724449,
       "longitude": 3.730252,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02827-maison-de-sante-du-pays-de-la-serre-02468",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Maison de santé du pays de la Serre",
-      "adresse": "8 Rue du Faux Bail, 02250 Marle",
+      "idService": "sante-prox-02827-sirene-sante-26020010000014",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier de Vervins",
+      "adresse": "20 PLACE DE LA LIBERTE 02140 VERVINS",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "gestionnaire": "CENTRE HOSPITALIER DE VERVINS",
+      "collecteur": "sante",
+      "latitude": 49.8323740232759,
+      "longitude": 3.90308799614525,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020010000014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020010000014"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02827-sirene-sante-26020034000164",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hopital de Jour Epsm Aisne",
+      "adresse": "9 AVENUE GAMBETTA 02000 LAON",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "gestionnaire": "ETS PUBLIC SANTE MENTALE DE L'AISNE (EPSMD)",
+      "collecteur": "sante",
+      "latitude": 49.566152749,
+      "longitude": 3.628938336,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000164"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000164"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02827-sirene-sante-78848984700020",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "David Marqueta Bermejo",
+      "adresse": "MAISON DE SANTE PLURIDISCIPLINAIRE 8 RUE DU FAUX BAIL 02250 MARLE",
       "implantationCommuneInsee": "02468",
       "implantationCommuneNom": "Marle",
-      "latitude": 49.737551,
-      "longitude": 3.773542,
+      "gestionnaire": "DAVID MARQUETA BERMEJO",
+      "collecteur": "sante",
+      "latitude": 49.7373602208854,
+      "longitude": 3.77342644892119,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/939071219"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78848984700020"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78848984700020"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02827-pharmacie-des-remparts-02468",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-02827-sirene-sante-50104787200038",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maud Doublemard",
+      "adresse": "MAISON DE SANTE PLURIDISCIPLINAIRE 8 RUE DU FAUX BAIL 02250 MARLE",
+      "implantationCommuneInsee": "02468",
+      "implantationCommuneNom": "Marle",
+      "gestionnaire": "MAUD DOUBLEMARD",
+      "collecteur": "sante",
+      "latitude": 49.7373602208854,
+      "longitude": 3.77342644892119,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50104787200038"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50104787200038"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02827-ameli-cabinet-02468-02468-20-lalouette",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr HERVE BERNARDEAU (Médecin Généraliste)",
+      "adresse": "20 RUE LALOUETTE, 02250, Marle",
+      "implantationCommuneInsee": "02468",
+      "implantationCommuneNom": "Marle",
+      "telephone": "03 23 20 01 14",
+      "gestionnaire": "Commune de Marle",
+      "collecteur": "sante",
+      "latitude": 49.7444,
+      "longitude": 3.7654,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02827-ameli-cabinet-02468-02468-8-faux-bail",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr BOURNANE GUENI, Dr VINCENT MODRIC)",
+      "adresse": "8 RUE DU FAUX BAIL, 02250, Marle",
+      "implantationCommuneInsee": "02468",
+      "implantationCommuneNom": "Marle",
+      "telephone": "03 23 23 94 43",
+      "gestionnaire": "Commune de Marle",
+      "collecteur": "sante",
+      "latitude": 49.7444,
+      "longitude": 3.7654,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02827-ameli-cabinet-02237-02237-7-general-patton",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr HAMID SAAD, Dr JEAN-MARIE TILLY)",
+      "adresse": "7 RUE DU GENERAL PATTON, 02270, Crécy-sur-Serre",
+      "implantationCommuneInsee": "02237",
+      "implantationCommuneNom": "Crécy-sur-Serre",
+      "telephone": "03 23 22 34 50",
+      "gestionnaire": "Commune de Crécy-sur-Serre",
+      "collecteur": "sante",
+      "latitude": 49.693,
+      "longitude": 3.6188,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02827-sirene-sante-49751375400018",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie des Remparts",
-      "adresse": "22 Rue Lalouette, 02250 Marle",
+      "adresse": "22 RUE LALOUETTE 02250 MARLE",
       "implantationCommuneInsee": "02468",
       "implantationCommuneNom": "Marle",
-      "telephone": "03 23 20 01 16",
-      "siteWeb": "https://www.pharmacie-remparts-marle.com/",
-      "horairesTexte": "Mo-Fr 08:45-12:15,14:00-19:30; Sa 08:45-12:15; Su off",
-      "latitude": 49.73995,
-      "longitude": 3.769708,
+      "gestionnaire": "SELARL PHARMACIE DES REMPARTS",
+      "collecteur": "sante",
+      "latitude": 49.739984091,
+      "longitude": 3.7696017458,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13148064701"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49751375400018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49751375400018"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02827-pharmacie-du-parvis-02468",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-02827-sirene-sante-49751403400014",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie du Parvis",
-      "adresse": "1 Rue Desains, 02250 Marle",
+      "adresse": "1 RUE DESAINS 02250 MARLE",
       "implantationCommuneInsee": "02468",
       "implantationCommuneNom": "Marle",
-      "telephone": "03 23 20 00 01",
-      "siteWeb": "https://www.pharmacie-parvis-marle.com/",
-      "horairesTexte": "Mo-Fr 08:45-12:15,14:00-19:00; Sa 08:45-12:15; Su off",
-      "latitude": 49.739998,
-      "longitude": 3.771134,
+      "gestionnaire": "SELARL PHARMACIE DU PARVIS",
+      "collecteur": "sante",
+      "latitude": 49.739944406,
+      "longitude": 3.7712310781,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/202813351"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49751403400014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49751403400014"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02827-pharmacie-de-la-tour-02237",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Tour",
-      "adresse": "5 Place des Alliés, 02270 Crécy-sur-Serre",
-      "implantationCommuneInsee": "02237",
-      "implantationCommuneNom": "Crécy-sur-Serre",
-      "telephone": "03 23 80 80 35",
-      "siteWeb": "https://pharmacies.giphar.fr/hauts-de-france/aisne/crecy-sur-serre/pharmacie-de-la-tour-crecy-sur-serre-361",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:00; Sa 09:00-12:30,14:00-16:30",
-      "latitude": 49.695928,
-      "longitude": 3.624146,
+      "idService": "sante-prox-02827-finess-020007902",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Legros",
+      "adresse": "1 R DESAINS, 02250, Autremencourt",
+      "implantationCommuneInsee": "02039",
+      "implantationCommuneNom": "Autremencourt",
+      "gestionnaire": "Commune de Autremencourt",
+      "collecteur": "sante",
+      "latitude": 49.7042,
+      "longitude": 3.7931,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1928664850"
-      }
-    },
-    {
-      "idService": "sante-prox-02827-pharmacie-de-liesse-02430",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Liesse",
-      "adresse": "19 Rue du Général de Gaulle, 02350 Liesse-Notre-Dame",
-      "implantationCommuneInsee": "02430",
-      "implantationCommuneNom": "Liesse-Notre-Dame",
-      "telephone": "03 23 22 20 40",
-      "siteWeb": "https://pharmaciedeliesse.site-solocal.com/",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:30; Sa 09:00-12:00,14:00-18:00; Su off",
-      "latitude": 49.610582,
-      "longitude": 3.802337,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3687908290"
-      }
-    },
-    {
-      "idService": "sante-prox-02827-pharmacie-des-aulnes-02037",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie des Aulnes",
-      "adresse": "10 Rue de Chambry, 02000 Aulnois-sous-Laon",
-      "implantationCommuneInsee": "02037",
-      "implantationCommuneNom": "Aulnois-sous-Laon",
-      "telephone": "03 23 22 81 73",
-      "siteWeb": "https://www.pharmacie-des-aulnes.fr/",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:00; Sa 09:00-15:00; Su off",
-      "latitude": 49.612105,
-      "longitude": 3.60702,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4692715118"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02827-dechetterie-de-marle-02468",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Marle",
-      "adresse": "Avenue de Verdun, 02250 Marle",
-      "implantationCommuneInsee": "02468",
-      "implantationCommuneNom": "Marle",
-      "telephone": "03 23 21 67 30",
-      "siteWeb": "https://paysdelaserre.fr/en-1-clic/horaires-de-decheterie/",
-      "horairesTexte": "Apr-Oct Mo,We,Fr,Sa 09:00-12:00,14:00-18:00; Apr-Oct Tu,Th 14:00-18:00; Nov-Mar Mo,We,Fr,Sa 09:00-12:00,14:00-17:00; Nov-Mar Tu,Th 14:00-17:00; Su off; PH off",
-      "gestionnaire": "CC du Pays de la Serre",
-      "latitude": 49.735198,
-      "longitude": 3.778886,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1193547485"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02827-dechetterie-de-crecy-sur-serre-02237",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Crécy-sur-Serre",
-      "adresse": "Avenue de la Libération, 02270 Crécy-sur-Serre",
-      "implantationCommuneInsee": "02237",
-      "implantationCommuneNom": "Crécy-sur-Serre",
-      "telephone": "03 23 80 26 79",
-      "siteWeb": "https://paysdelaserre.fr/en-1-clic/horaires-de-decheterie/",
-      "horairesTexte": "Apr-Oct Mo,We,Fr,Sa 09:00-12:00,14:00-18:00; Apr-Oct Tu,Th 14:00-18:00; Nov-Mar Mo,We,Fr,Sa 09:00-12:00,14:00-17:00; Nov-Mar Tu,Th 14:00-17:00; Su off; PH off",
-      "gestionnaire": "Communauté de Communes du Pays de la Serre",
-      "latitude": 49.690459,
-      "longitude": 3.61994,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/298472565"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02827-dechetterie-de-liesse-notre-dame-02430",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Liesse-Notre-Dame",
-      "adresse": "02350 Liesse-Notre-Dame",
-      "implantationCommuneInsee": "02430",
-      "implantationCommuneNom": "Liesse-Notre-Dame",
-      "telephone": "03 23 22 32 25",
-      "siteWeb": "https://www.sirtom-du-laonnois.com/infos-pratiques/les-dechetteries-2/les-dechetteries/",
-      "horairesTexte": "Apr-Oct Tu,Th,Sa 09:00-12:00,13:00-18:00; Apr-Oct We 14:00-17:00; Nov-Mar Tu,Th,Sa 09:00-12:00,13:00-17:00; Nov-Mar We 14:00-17:00",
-      "gestionnaire": "SIRTOM Syndicat Intercommunal de Ramassage et Traitement des Ordures Ménagères du Laonnois",
-      "latitude": 49.61265,
-      "longitude": 3.809605,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1125063320"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02827-decheterie-de-sains-richaumont-02668",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Sains Richaumont",
-      "adresse": "02120 Sains-Richaumont",
-      "implantationCommuneInsee": "02668",
-      "implantationCommuneNom": "Sains-Richaumont",
-      "telephone": "03 23 60 67 62",
-      "gestionnaire": "Communauté de communes de la Thiérache du Centre",
-      "latitude": 49.83741,
-      "longitude": 3.715645,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11815803358"
-      }
-    },
-    {
-      "idService": "secu-prox-02827-brigade-de-gendarmerie-marle-02468",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Marle",
-      "adresse": "1 Rue Lino Ventura 02250 Marle",
-      "implantationCommuneInsee": "02468",
-      "implantationCommuneNom": "Marle",
-      "telephone": "03 23 21 78 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.735646,
-      "longitude": 3.764765,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02827-brigade-de-gendarmerie-crecy-sur-serre-02237",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Crécy-sur-Serre",
-      "adresse": "Rue de l'Eglise 02270 Crécy-sur-Serre",
+      "adresse": "Rue de l'Église 02270 Crécy-sur-Serre",
       "implantationCommuneInsee": "02237",
       "implantationCommuneNom": "Crécy-sur-Serre",
       "telephone": "03 23 80 05 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.69787,
-      "longitude": 3.625654,
+      "collecteur": "gendarmerie",
+      "latitude": 49.693,
+      "longitude": 3.6188,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-02827-brigade-de-gendarmerie-marle-02468",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Marle",
+      "adresse": "1 rue Lino Ventura 02250 Marle",
+      "implantationCommuneInsee": "02468",
+      "implantationCommuneNom": "Marle",
+      "telephone": "03 23 21 78 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.7444,
+      "longitude": 3.7654,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02827-brigade-de-gendarmerie-sains-richaumont-02668",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Sains-Richaumont",
-      "adresse": "5 Place de l’Hotel de Ville 02120 Sains-Richaumont",
+      "adresse": "5 place de l'Hôtel-de-Ville 02120 Sains-Richaumont",
       "implantationCommuneInsee": "02668",
       "implantationCommuneNom": "Sains-Richaumont",
       "telephone": "03 23 06 62 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.823783,
-      "longitude": 3.702389,
+      "collecteur": "gendarmerie",
+      "latitude": 49.8304,
+      "longitude": 3.7018,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02827-brigade-de-gendarmerie-motorisee-hirson-02408",
+      "idService": "secu-prox-02827-police-municipale-laon-02408",
       "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie motorisée - Hirson",
-      "adresse": "30 Avenue Charles de Gaulle 02000 Laon",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Laon",
+      "adresse": "3 place du Général-Leclerc 02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.569766,
-      "longitude": 3.639216,
+      "telephone": "03 23 22 86 01",
+      "horaires": [
+        "Lundi au Jeudi : 08h30 - 12h30 / 13h30 - 17h00",
+        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
+      ],
+      "collecteur": "gendarmerie",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02827-bibliotheque-mediatheque-liesse-notre-dame-02430",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Liesse-Notre-Dame",
+      "adresse": "02350 Liesse-Notre-Dame",
+      "implantationCommuneInsee": "02430",
+      "implantationCommuneNom": "Liesse-Notre-Dame",
+      "collecteur": "culture",
+      "latitude": 49.610772,
+      "longitude": 3.804437,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2843984810"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2843984810"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02827-bibliotheque-mediatheque-marle-02468",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Marle",
+      "adresse": "02250 Marle",
+      "implantationCommuneInsee": "02468",
+      "implantationCommuneNom": "Marle",
+      "collecteur": "culture",
+      "latitude": 49.73783,
+      "longitude": 3.773967,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/202812212"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/202812212"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02827-la-maison-des-aulnes-02037",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "La maison des Aulnes",
+      "adresse": "02000 Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "siteWeb": "https://aulnois.jimdoweb.com/la-m%C3%A9diath%C3%A8que/",
+      "collecteur": "culture",
+      "latitude": 49.612101,
+      "longitude": 3.608376,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/171342943"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/171342943"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02827-musee-des-temps-barbares-02468",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée des Temps Barbares",
+      "adresse": "02250 Marle",
+      "implantationCommuneInsee": "02468",
+      "implantationCommuneNom": "Marle",
+      "siteWeb": "https://www.museedestempsbarbares.fr/",
+      "collecteur": "culture",
+      "latitude": 49.741744,
+      "longitude": 3.77142,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/202812175"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/202812175"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02827-02408-camping-la-chenaie-295",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Chênaie",
+      "adresse": "Allée de la Chênaie, 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "http://www.camping-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.5629529,
+      "longitude": 3.59442719,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80218461400021"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02827-02361-camping-de-la-vallee-de-l-oise-142",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Vallée de l'Oise",
+      "adresse": "33 impasse du Camping, 02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "siteWeb": "https://campingguise.wixsite.com/camping-vallee-oise",
+      "collecteur": "tourisme",
+      "latitude": 49.8948547,
+      "longitude": 3.6334919,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02827-02468-gite-des-chenes-99",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte des Chênes",
+      "adresse": "Ferme de la Tombelle 318B rue de la Tombelle, 02250 Marle",
+      "implantationCommuneInsee": "02468",
+      "implantationCommuneNom": "Marle",
+      "siteWeb": "https://www.gites-de-france-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.7255555,
+      "longitude": 3.78336111,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02827-02745-le-village-nature-authentique-279",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Village Nature Authentique",
+      "adresse": "16 Grande Rue, 02250 Toulis-et-Attencourt",
+      "implantationCommuneInsee": "02745",
+      "implantationCommuneNom": "Toulis-et-Attencourt",
+      "collecteur": "tourisme",
+      "latitude": 49.6997,
+      "longitude": 3.74133,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02827-02468-les-platanes-47",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Les Platanes",
+      "adresse": "Ferme de la Tombelle 318 rue de la Tombelle, 02250 Marle",
+      "implantationCommuneInsee": "02468",
+      "implantationCommuneNom": "Marle",
+      "siteWeb": "https://www.gites-de-france-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.7255555,
+      "longitude": 3.78336111,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02827-02408-ancien-hotel-dieu-de-laon-actuel-office-de-tourisme-462",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Ancien Hôtel-Dieu de Laon (actuel Office de Tourisme)",
+      "adresse": "Place du Parvis Gautier de Mortagne Office de Tourisme du Pays de Laon, 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "https://www.tourisme-paysdelaon.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5642365,
+      "longitude": 3.62394631,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02827-02789-boutique-de-l-office-de-tourisme-du-pays-de-thierache-488",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Boutique de l'Office de Tourisme du Pays de Thiérache",
+      "adresse": "7, Avenue du Préau, 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "siteWeb": "https://www.tourisme-thierache.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.8340378,
+      "longitude": 3.90340837,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02827-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-laon-02408",
+      "categorie": "Service public & France Services",
+      "type": "administration_publique",
+      "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Laon",
+      "adresse": "3 rue des Minimes 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 06 02 02",
+      "siteWeb": "https://hautsdefrance.cci.fr/cci-aisne/",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h30",
+        "Vendredi : 09h00 - 12h00 / 13h30 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02827-service-des-impots-des-entreprises-sie-laon-02408",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service des impôts des entreprises (SIE) - Laon",
+      "adresse": "Rue Marcel-Bleuet 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "08 06 80 78 07",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02827-france-services-crecy-sur-serre-02237",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Crécy-sur-Serre",
-      "adresse": "1 Rue des Telliers 02270 Crécy-sur-Serre",
+      "adresse": "1 rue des Telliers Bureau de Poste 02270 Crécy-sur-Serre",
       "implantationCommuneInsee": "02237",
       "implantationCommuneNom": "Crécy-sur-Serre",
       "telephone": "03 23 80 00 84",
@@ -290,18 +716,55 @@
         "Mardi au Vendredi : 09h00 - 12h00 / 13h30 - 17h00"
       ],
       "gestionnaire": "Commune de Crécy-sur-Serre",
-      "latitude": 49.696227,
-      "longitude": 3.624327,
+      "collecteur": "france-services",
+      "latitude": 49.693,
+      "longitude": 3.6188,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02827-france-services-laon-02408",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Laon",
+      "adresse": "56 boulevard Gras-Brancourt CIJ de Laon 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 23 70 09",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Laon",
+      "collecteur": "france-services",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02827-france-services-liesse-notre-dame-02430",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Liesse-Notre-Dame",
-      "adresse": "16 Place Jeanne d’Arc 02350 Liesse-Notre-Dame",
+      "adresse": "16 place Jeanne d'Arc 02350 Liesse-Notre-Dame",
       "implantationCommuneInsee": "02430",
       "implantationCommuneNom": "Liesse-Notre-Dame",
       "telephone": "09 67 30 04 34",
@@ -312,198 +775,92 @@
         "Vendredi : 13h00 - 16h00"
       ],
       "gestionnaire": "Commune de Liesse-Notre-Dame",
-      "latitude": 49.610726,
-      "longitude": 3.804505,
+      "collecteur": "france-services",
+      "latitude": 49.6115,
+      "longitude": 3.8271,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02827-france-services-laon-02408",
+      "idService": "sp-fs-prox-02827-point-justice-de-laon-02408",
       "categorie": "Service public & France Services",
-      "nom": "France services - Laon",
-      "adresse": "56 Boulevard Gras-Brancourt 02000 Laon",
+      "type": "justice",
+      "nom": "Point-justice de Laon",
+      "adresse": "02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
-      "telephone": "03 23 23 70 09",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Laon",
-      "latitude": 49.570549,
-      "longitude": 3.637187,
+      "telephone": "03 23 20 65 61",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02827-direction-departementale-de-la-protection-des-populations-ddpp-aisne-02408",
+      "idService": "sp-fs-prox-02827-point-justice-du-conseil-des-prud-hommes-de-laon-02408",
       "categorie": "Service public & France Services",
-      "nom": "Direction départementale de la protection des populations (DDPP) - Aisne",
-      "adresse": "Rue Pierre Gilles de Gennes 02000 Laon",
+      "type": "justice",
+      "nom": "Point-justice du Conseil des Prud'hommes de Laon",
+      "adresse": "02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
-      "telephone": "03 64 54 61 00",
-      "siteWeb": "https://www.aisne.gouv.fr/",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 11h30 / 14h00 - 16h00"
-      ],
+      "telephone": "03 23 26 75 45",
       "gestionnaire": "Administration publique",
-      "latitude": 49.611158,
-      "longitude": 3.661415,
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02827-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-laon-02408",
+      "idService": "sp-fs-prox-02827-mutualite-sociale-agricole-msa-picardie-accueil-de-laon-02408",
       "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Laon",
-      "adresse": "3 Rue des Minimes 02000 Laon",
+      "type": "protection_sociale",
+      "nom": "Mutualité sociale agricole (MSA) Picardie - accueil de Laon",
+      "adresse": "8 avenue Victor-Hugo MSA de Picardie 60010 Beauvais Cedex",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
-      "telephone": "03 23 06 02 02",
-      "siteWeb": "https://hautsdefrance.cci.fr/cci-aisne/",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h30",
-        "Vendredi : 09h00 - 12h00 / 13h30 - 16h30"
-      ],
+      "telephone": "03 22 80 60 02",
+      "siteWeb": "https://picardie.msa.fr/lfp",
       "gestionnaire": "Administration publique",
-      "latitude": 49.57563,
-      "longitude": 3.651669,
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02827-caisse-d-allocations-familiales-caf-de-l-aisne-accueil-de-laon-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse d'allocations familiales (Caf) de l'Aisne - accueil de Laon",
-      "adresse": "11 Avenue Charles de Gaulle 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "32 30",
-      "siteWeb": "https://www.caf.fr/allocataires/caf-de-l-aisne",
-      "horaires": [
-        "Lundi : 08h30 - 12h30 / 13h30 - 16h30",
-        "Jeudi : 08h30 - 12h30 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.570189,
-      "longitude": 3.636141,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02827-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-vervins-02789",
-      "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Vervins",
-      "adresse": "5 Avenue du Préau 02140 Vervins",
-      "implantationCommuneInsee": "02789",
-      "implantationCommuneNom": "Vervins",
-      "telephone": "03 23 06 02 02",
-      "siteWeb": "https://hautsdefrance.cci.fr/cci-aisne/",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.834372,
-      "longitude": 3.903831,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02827-direction-departementale-des-territoires-ddt-aisne-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Direction départementale des territoires (DDT) - Aisne",
-      "adresse": "50 Boulevard de Lyon 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 24 64 00",
-      "siteWeb": "https://www.aisne.gouv.fr/Services-de-l-Etat/Presentation-des-services/Direction-Departementale-des-Territoires-DDT",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h00",
-        "Vendredi : 09h00 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.569356,
-      "longitude": 3.628969,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-02827-bibliotheque-mediatheque-marle-02468",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Marle",
-      "adresse": "02250 Marle",
-      "implantationCommuneInsee": "02468",
-      "implantationCommuneNom": "Marle",
-      "latitude": 49.73783,
-      "longitude": 3.773967,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/202812212"
-      }
-    },
-    {
-      "idService": "culture-prox-02827-musee-des-temps-barbares-02468",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée des Temps Barbares",
-      "adresse": "02250 Marle",
-      "implantationCommuneInsee": "02468",
-      "implantationCommuneNom": "Marle",
-      "siteWeb": "https://www.museedestempsbarbares.fr/",
-      "latitude": 49.741744,
-      "longitude": 3.77142,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/202812175"
-      }
-    },
-    {
-      "idService": "culture-prox-02827-bibliotheque-mediatheque-liesse-notre-dame-02430",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Liesse-Notre-Dame",
-      "adresse": "02350 Liesse-Notre-Dame",
-      "implantationCommuneInsee": "02430",
-      "implantationCommuneNom": "Liesse-Notre-Dame",
-      "latitude": 49.610772,
-      "longitude": 3.804437,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2843984810"
-      }
-    },
-    {
-      "idService": "culture-prox-02827-la-maison-des-aulnes-02037",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "La maison des Aulnes",
-      "adresse": "02000 Aulnois-sous-Laon",
-      "implantationCommuneInsee": "02037",
-      "implantationCommuneNom": "Aulnois-sous-Laon",
-      "siteWeb": "https://aulnois.jimdoweb.com/la-m%C3%A9diath%C3%A8que/",
-      "latitude": 49.612101,
-      "longitude": 3.608376,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/171342943"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

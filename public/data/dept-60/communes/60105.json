@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60105-mairie-bretigny",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Brétigny",
       "adresse": "7 Rue de Picardie 60400 Brétigny",
@@ -25,289 +26,691 @@
         "Vendredi : 17h00 - 19h00"
       ],
       "gestionnaire": "Commune de Brétigny",
+      "collecteur": "mairies",
       "latitude": 49.567366,
       "longitude": 3.111424,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60105-pharmacie-blangy-60189",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60105-sirene-sante-20003465000081",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier de Noyon",
+      "adresse": "AVENUE D'ALSACE LORRAINE 60400 NOYON",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL COMPIEGNE NOYON (CHICN)",
+      "collecteur": "sante",
+      "latitude": 49.587098428,
+      "longitude": 2.9996135169,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000081"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000081"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000107"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60105-sirene-sante-80236565000018",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Ghassan Ahmad",
+      "adresse": "CENTRE HOSPITALIER DE NOYON BP60159 AVENUE D'ALSACE LORRAINE 60400 NOYON",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "gestionnaire": "GHASSAN AHMAD",
+      "collecteur": "sante",
+      "latitude": 49.587573814,
+      "longitude": 2.9993088578,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80236565000018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80236565000018"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60105-sirene-sante-31880000000057",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Acrim (association de Centres de Radiologie et d'Imagerie Medicale) (acrim)",
+      "adresse": "SITE DU CENTRE HOSPITALIER AVENUE D'ALSACE LORRAINE 60400 NOYON",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "gestionnaire": "ACRIM (ASSOCIATION DE CENTRES DE RADIOLOGIE ET D'IMAGERIE MEDICALE) (ACRIM)",
+      "collecteur": "sante",
+      "latitude": 49.585776507,
+      "longitude": 3.000691118,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31880000000057"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31880000000057"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60105-sirene-sante-43146414800045",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "SELARL Medi 6 des Docteurs Corchia Desert Hamzaoui et Sarraj",
+      "adresse": "CENTRE HOSPITALIER AVENUE D'ALSACE LORRAINE 60400 NOYON",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "gestionnaire": "SELARL MEDI 6 DES DOCTEURS CORCHIA DESERT HAMZAOUI ET SARRAJ",
+      "collecteur": "sante",
+      "latitude": 49.587612637,
+      "longitude": 2.9996475172,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43146414800045"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43146414800045"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60105-ameli-cabinet-60471-60471-1-madeleine",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (3 Médecins Généralistes : Dr MORGANE LEROY, Dr CHRISTIAN CRETEY, Dr MURIEL CARDON MENDEZ)",
+      "adresse": "1 RUE DE LA MADELEINE, 60400, Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 44 44 11 43",
+      "gestionnaire": "Commune de Noyon",
+      "collecteur": "sante",
+      "latitude": 49.578,
+      "longitude": 3.0074,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60105-ameli-cabinet-60471-60471-16b-mony",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (3 Médecins Généralistes : Dr WISSAM ELASSAD, Dr CLAUDE FLORIAN DAKAYI NONO, Dr RAHAF ELASSAD)",
+      "adresse": "16B BOULEVARD MONY, 60400, Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 44 42 96 75",
+      "gestionnaire": "Commune de Noyon",
+      "collecteur": "sante",
+      "latitude": 49.578,
+      "longitude": 3.0074,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60105-ameli-cabinet-60471-60471-46-paris",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (5 Médecins Généralistes : Dr XAVIER PAPLOMATAS, Dr ARNAUD GASSER, Dr CLAIRE SORIOT…)",
+      "adresse": "46 RUE DE PARIS, 60400, Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 44 20 45 86",
+      "gestionnaire": "Commune de Noyon",
+      "collecteur": "sante",
+      "latitude": 49.578,
+      "longitude": 3.0074,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60105-ameli-pharma-60189-pharmacie-blangy-36-rue-de-pommery-60400-cuts",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie Blangy",
-      "adresse": "36 Rue Isidore de Pommery, 60400 Cuts",
+      "adresse": "36 RUE DE POMMERY, 60400, Cuts",
       "implantationCommuneInsee": "60189",
       "implantationCommuneNom": "Cuts",
       "telephone": "03 44 09 74 80",
-      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.531093,
-      "longitude": 3.101505,
+      "gestionnaire": "Commune de Cuts",
+      "collecteur": "sante",
+      "latitude": 49.5352,
+      "longitude": 3.0994,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5122291369"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60105-pharmacie-saint-simeon-60471",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Saint-Siméon",
-      "adresse": "111 Boulevard de Metzingen, 60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "03 44 09 01 94",
-      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 08:00-12:00,14:00-19:00; Sa 08:00-12:30; Su off",
-      "latitude": 49.581497,
-      "longitude": 3.012312,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/139928908"
-      }
-    },
-    {
-      "idService": "sante-prox-60105-pharmacie-saint-eloi-60471",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Saint-Éloi",
-      "adresse": "42 Rue de l'Abbaye Saint-Éloi, 60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "03 44 44 04 76",
-      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 08:30-12:30,14:00-19:00; Sa 08:30-12:30; Su off",
-      "latitude": 49.57947,
-      "longitude": 3.003514,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1934346996"
-      }
-    },
-    {
-      "idService": "sante-prox-60105-pharmacie-pate-60471",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60105-finess-600003412",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie Pate",
-      "adresse": "13 Place Bertrand Labarre, 60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "03 44 44 22 73",
-      "horairesTexte": "Mo 09:00-19:00; Tu-Fr 08:30-12:30,14:00-19:00; Sa 08:30-12:30; Su off",
-      "latitude": 49.580472,
-      "longitude": 2.999645,
+      "adresse": "13 Place Bertrand Labarre, 60400, Appilly",
+      "implantationCommuneInsee": "60021",
+      "implantationCommuneNom": "Appilly",
+      "gestionnaire": "Commune de Appilly",
+      "collecteur": "sante",
+      "latitude": 49.583,
+      "longitude": 3.1225,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3421965910"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60105-hopital-de-jour-francoise-dolto-60471",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Hôpital de jour Françoise Dolto",
-      "adresse": "60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "03 44 09 02 09",
-      "latitude": 49.582579,
-      "longitude": 2.997988,
+      "idService": "sante-prox-60105-finess-600001929",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Saint Eloi",
+      "adresse": "42 Rue Saint Eloi, 60400, Appilly",
+      "implantationCommuneInsee": "60021",
+      "implantationCommuneNom": "Appilly",
+      "gestionnaire": "Commune de Appilly",
+      "collecteur": "sante",
+      "latitude": 49.583,
+      "longitude": 3.1225,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1276069239"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60105-docteur-xavier-paplomatas-60471",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Docteur Xavier Paplomatas",
-      "adresse": "46 Rue de Paris, 60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "latitude": 49.579521,
-      "longitude": 2.996141,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11172203567"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60105-dechetterie-de-noyon-60431",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Noyon",
-      "adresse": "Rue de l'Europe, 60400 Morlincourt",
-      "implantationCommuneInsee": "60431",
-      "implantationCommuneNom": "Morlincourt",
-      "telephone": "03 44 93 19 98",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-noyon/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.57308,
-      "longitude": 3.031273,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189793678"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60105-recyclerie-de-noyon-60348",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Recyclerie de Noyon",
-      "adresse": "60400 Larbroye",
-      "implantationCommuneInsee": "60348",
-      "implantationCommuneNom": "Larbroye",
-      "gestionnaire": "CC du Pays Noyonnais",
-      "latitude": 49.572582,
-      "longitude": 2.976691,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13517784746"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60105-decheterie-de-muirancourt-60443",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Muirancourt",
-      "adresse": "60640 Muirancourt",
-      "implantationCommuneInsee": "60443",
-      "implantationCommuneNom": "Muirancourt",
-      "gestionnaire": "CC du Pays Noyonnais",
-      "latitude": 49.646062,
-      "longitude": 3.015543,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6546923024"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60105-dechetterie-de-guiscard-60291",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Guiscard",
-      "adresse": "Chemin du Fond d'Acq, 60640 Guiscard",
+      "idService": "secu-prox-60105-brigade-de-gendarmerie-guiscard-60291",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Guiscard",
+      "adresse": "116 place Magny 60640 Guiscard",
       "implantationCommuneInsee": "60291",
       "implantationCommuneNom": "Guiscard",
-      "telephone": "03 44 38 29 00",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-guiscard/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.661936,
-      "longitude": 3.056048,
+      "telephone": "03 44 43 53 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.6613,
+      "longitude": 3.0582,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189794138"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60105-brigade-de-gendarmerie-noyon-60471",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Noyon",
+      "adresse": "100 rue Charles Hernu 60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 44 93 39 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.578,
+      "longitude": 3.0074,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60105-police-municipale-noyon-60471",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Noyon",
       "adresse": "38 Boulevard Charmolue 60400 Noyon",
       "implantationCommuneInsee": "60471",
       "implantationCommuneNom": "Noyon",
+      "collecteur": "gendarmerie",
       "latitude": 49.580597,
       "longitude": 2.995434,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60105-brigade-de-gendarmerie-noyon-60471",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Noyon",
-      "adresse": "100 Rue Charles Hernu 60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "03 44 93 39 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.575512,
-      "longitude": 2.988592,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60105-brigade-de-gendarmerie-guiscard-60291",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Guiscard",
-      "adresse": "116 Place de Magny 60640 Guiscard",
-      "implantationCommuneInsee": "60291",
-      "implantationCommuneNom": "Guiscard",
-      "telephone": "03 44 43 53 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.65513,
-      "longitude": 3.049541,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60105-police-municipale-ribecourt-dreslincourt-60537",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Ribécourt-Dreslincourt",
-      "adresse": "318 Rue de Paris 60170 Ribécourt-Dreslincourt",
+      "adresse": "318 rue de Paris 60170 Ribécourt-Dreslincourt",
       "implantationCommuneInsee": "60537",
       "implantationCommuneNom": "Ribécourt-Dreslincourt",
       "telephone": "06 21 57 57 29",
-      "latitude": 49.50813,
-      "longitude": 2.919993,
+      "collecteur": "gendarmerie",
+      "latitude": 49.5178,
+      "longitude": 2.9126,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60105-france-services-noyon-60471",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Noyon",
-      "adresse": "Place Saint Barthelemy 60400 Noyon",
+      "idService": "culture-prox-60105-musee-du-noyonnais-60471",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée du Noyonnais",
+      "adresse": "Rue de l'Évéché, 60400 Noyon",
       "implantationCommuneInsee": "60471",
       "implantationCommuneNom": "Noyon",
-      "telephone": "03 22 82 62 72",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 17h00",
-        "Vendredi : 09h00 - 12h30"
-      ],
-      "gestionnaire": "Commune de Noyon",
-      "latitude": 49.581335,
-      "longitude": 3.003481,
+      "telephone": "03 44 03 43 41",
+      "siteWeb": "https://www.ville-noyon.fr/-Les-musees-de-Noyon",
+      "horairesTexte": "Tu-Su 10:00-14:00, 15:00-18:00; Jan off",
+      "collecteur": "culture",
+      "latitude": 49.581569,
+      "longitude": 3.000443,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2403483347"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2403483347"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60105-point-justice-de-la-france-services-d-attichy-60025",
+      "idService": "culture-prox-60105-musee-jean-calvin-60471",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée Jean Calvin",
+      "adresse": "60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 44 44 03 59",
+      "siteWeb": "https://www.ville-noyon.fr/-Les-musees-de-Noyon",
+      "horairesTexte": "Tu-Su 10:00-12:00, 14:00-18:00",
+      "collecteur": "culture",
+      "latitude": 49.58175,
+      "longitude": 2.998442,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/476735511"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/476735511"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60105-paradiso-60471",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Paradiso",
+      "adresse": "60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 44 09 41 98",
+      "siteWeb": "https://www.cinema-paradisio.fr/",
+      "collecteur": "culture",
+      "latitude": 49.579888,
+      "longitude": 3.009004,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1943021257"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1943021257"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60105-theatre-noyon-60471",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Théâtre",
+      "nom": "Théâtre — Noyon",
+      "adresse": "60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "collecteur": "culture",
+      "latitude": 49.579535,
+      "longitude": 2.997917,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1056169067"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1056169067"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60105-60129-camping-le-pre-fleuri-658",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Pré Fleuri",
+      "adresse": "430 rue Gilbert Pichard, 60170 Carlepont",
+      "implantationCommuneInsee": "60129",
+      "implantationCommuneNom": "Carlepont",
+      "collecteur": "tourisme",
+      "latitude": 49.5130787,
+      "longitude": 3.04015686,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60105-60129-camping-les-araucarias-165",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping les Araucarias",
+      "adresse": "870 rue du Général Leclerc, 60170 Carlepont",
+      "implantationCommuneInsee": "60129",
+      "implantationCommuneNom": "Carlepont",
+      "siteWeb": "http://www.camping-les-araucarias.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5070332,
+      "longitude": 3.0190206,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81536071400019"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60105-60655-l-atelier-19-325",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "L' Atelier 19",
+      "adresse": "173 rue du Point du Jour, 60400 Varesnes",
+      "implantationCommuneInsee": "60655",
+      "implantationCommuneNom": "Varesnes",
+      "collecteur": "tourisme",
+      "latitude": 49.563495,
+      "longitude": 3.0597,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60105-60118-la-maison-angele-322",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "La Maison Angèle",
+      "adresse": "31 rue des Capres, 60400 Caisnes",
+      "implantationCommuneInsee": "60118",
+      "implantationCommuneNom": "Caisnes",
+      "collecteur": "tourisme",
+      "latitude": 49.519703,
+      "longitude": 3.0667,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60105-60603-maison-de-village-salency-656",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Maison de Village Salency",
+      "adresse": "211 Rue Saint-Médard, 60400 Salency",
+      "implantationCommuneInsee": "60603",
+      "implantationCommuneNom": "Salency",
+      "siteWeb": "https://www.booking.com/hotel/fr/maison-de-village-salency.fr.html?aid=318615;label=New_French_FR_FR_21427174465-Pk3jEylX2FWP%2An3y4lDZiQS217246741662%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi10652163;",
+      "collecteur": "tourisme",
+      "latitude": 49.58633,
+      "longitude": 3.05216,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60105-60471-office-de-tourisme-du-pays-du-noyonnais-485",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Pays du Noyonnais",
+      "adresse": "Place Bertrand Labarre, 60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "siteWeb": "https://noyon-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5807214,
+      "longitude": 3.0001338,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60105-60491-office-de-tourisme-pierrefonds-lisieres-de-l-oise-488",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Pierrefonds, Lisières de l'Oise",
+      "adresse": "1 Place de l'Hôtel de Ville, 60350 Pierrefonds",
+      "implantationCommuneInsee": "60491",
+      "implantationCommuneNom": "Pierrefonds",
+      "siteWeb": "https://www.compiegne-pierrefonds.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.3474293,
+      "longitude": 2.9776568,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60105-agence-france-travail-noyon-60471",
       "categorie": "Service public & France Services",
-      "nom": "Point-justice de la France services d'Attichy",
-      "adresse": "Attichy",
-      "implantationCommuneInsee": "60025",
-      "implantationCommuneNom": "Attichy",
-      "telephone": "03 44 42 72 25",
-      "gestionnaire": "Commune de Attichy",
-      "latitude": 49.419568,
-      "longitude": 3.043308,
+      "type": "emploi",
+      "nom": "Agence France Travail NOYON",
+      "adresse": "6 Rue du Long Pont 60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.578,
+      "longitude": 3.0074,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60105-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-noyon-60471",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Noyon",
+      "adresse": "324 rue du Moulin-Saint-Blaise Mission Locale Coeur de Picardie 60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 44 09 86 30",
+      "siteWeb": "https://www.mlcp.org/",
+      "horaires": [
+        "Lundi au Jeudi : 08h30 - 12h00 / 13h30 - 17h00",
+        "Vendredi : 08h30 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.578,
+      "longitude": 3.0074,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60105-france-services-attichy-60025",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Attichy",
-      "adresse": "4 Voie industrielle 60350 Attichy",
+      "adresse": "4 voie Industrielle Lisières de l'Oise 60350 Attichy",
       "implantationCommuneInsee": "60025",
       "implantationCommuneNom": "Attichy",
       "telephone": "03 44 42 72 25",
@@ -320,39 +723,127 @@
         "Vendredi : 09h00 - 12h00 / 13h30 - 17h30"
       ],
       "gestionnaire": "Commune de Attichy",
-      "latitude": 49.405818,
-      "longitude": 3.046171,
+      "collecteur": "france-services",
+      "latitude": 49.425,
+      "longitude": 3.0441,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60105-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-noyon-60471",
+      "idService": "sp-fs-prox-60105-france-services-noyon-60471",
       "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Noyon",
-      "adresse": "324 Rue du Moulin Saint-blaise 60400 Noyon",
+      "type": "france_services",
+      "nom": "France services - Noyon",
+      "adresse": "Place Saint-Barthélemy 60400 Noyon",
       "implantationCommuneInsee": "60471",
       "implantationCommuneNom": "Noyon",
-      "telephone": "03 44 09 86 30",
-      "siteWeb": "https://www.mlcp.org/",
+      "telephone": "03 22 82 62 72",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h00 / 13h30 - 17h00",
-        "Vendredi : 08h30 - 12h00 / 13h30 - 16h00"
+        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 17h00",
+        "Vendredi : 09h00 - 12h30"
       ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.575905,
-      "longitude": 3.003013,
+      "gestionnaire": "Commune de Noyon",
+      "collecteur": "france-services",
+      "latitude": 49.578,
+      "longitude": 3.0074,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60105-point-justice-de-la-france-services-d-attichy-60025",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "Point-justice de la France services d'Attichy",
+      "adresse": "60350 Attichy",
+      "implantationCommuneInsee": "60025",
+      "implantationCommuneNom": "Attichy",
+      "telephone": "03 44 42 72 25",
+      "gestionnaire": "Commune de Attichy",
+      "collecteur": "france-services",
+      "latitude": 49.425,
+      "longitude": 3.0441,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60105-maison-de-justice-et-du-droit-de-noyon-60471",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Maison de justice et du droit de Noyon",
+      "adresse": "60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 65 35 04 30",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.578,
+      "longitude": 3.0074,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60105-point-justice-maison-de-la-justice-et-du-droit-de-noyon-60471",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Point-justice Maison de la justice et du droit de Noyon",
+      "adresse": "60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 44 44 28 67",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.578,
+      "longitude": 3.0074,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60105-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-noyon-60471",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Noyon",
-      "adresse": "Place Saint Barthelemy 60400 Noyon",
+      "adresse": "Place Saint-Barthélémy 60400 Noyon",
       "implantationCommuneInsee": "60471",
       "implantationCommuneNom": "Noyon",
       "telephone": "32 30",
@@ -363,129 +854,19 @@
         "Vendredi : 09h00 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.581335,
-      "longitude": 3.003481,
+      "collecteur": "service-public",
+      "latitude": 49.578,
+      "longitude": 3.0074,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60105-maison-de-justice-et-du-droit-de-noyon-60471",
-      "categorie": "Service public & France Services",
-      "nom": "Maison de justice et du droit de Noyon",
-      "adresse": "Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "03 65 35 04 30",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.584458,
-      "longitude": 3.003812,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60105-point-justice-maison-de-la-justice-et-du-droit-de-noyon-60471",
-      "categorie": "Service public & France Services",
-      "nom": "Point-justice Maison de la justice et du droit de Noyon",
-      "adresse": "Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "03 44 44 28 67",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.584458,
-      "longitude": 3.003812,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60105-agence-france-travail-noyon-60471",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail NOYON",
-      "adresse": "6 Rue du Long Pont 60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.580233,
-      "longitude": 2.9987,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60105-paradiso-60471",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Paradiso",
-      "adresse": "60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "03 44 09 41 98",
-      "siteWeb": "https://www.cinema-paradisio.fr/",
-      "latitude": 49.579888,
-      "longitude": 3.009004,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1943021257"
-      }
-    },
-    {
-      "idService": "culture-prox-60105-musee-du-noyonnais-60471",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée du Noyonnais",
-      "adresse": "Rue de l'Évéché, 60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "03 44 03 43 41",
-      "siteWeb": "https://www.ville-noyon.fr/-Les-musees-de-Noyon",
-      "horairesTexte": "Tu-Su 10:00-14:00, 15:00-18:00; Jan off",
-      "latitude": 49.581569,
-      "longitude": 3.000443,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2403483347"
-      }
-    },
-    {
-      "idService": "culture-prox-60105-lieu-culturel-noyon-60471",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Lieu culturel — Noyon",
-      "adresse": "60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "latitude": 49.579535,
-      "longitude": 2.997917,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1056169067"
-      }
-    },
-    {
-      "idService": "culture-prox-60105-le-chevalet-60471",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Le Chevalet",
-      "adresse": "Place Cordouen, 60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "latitude": 49.581082,
-      "longitude": 2.998265,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2403617341"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60329-mairie-laberliere",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Laberlière",
       "adresse": "91 Rue de la Mairie 60310 Laberlière",
@@ -23,199 +24,263 @@
         "Vendredi : 09h30 - 12h30"
       ],
       "gestionnaire": "Commune de Laberlière",
+      "collecteur": "mairies",
       "latitude": 49.578398,
       "longitude": 2.761804,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60329-pharmacie-balcone-60459",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Balcone",
-      "adresse": "121 Rue Georges Latapie, 60490 La Neuville-sur-Ressons",
-      "implantationCommuneInsee": "60459",
-      "implantationCommuneNom": "La Neuville-sur-Ressons",
-      "telephone": "03 44 42 61 55",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:00; Sa 08:30-12:30,14:00-18:00; Su off",
-      "latitude": 49.542056,
-      "longitude": 2.745856,
+      "idService": "sante-prox-60329-sirene-sante-20003465000081",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier de Noyon",
+      "adresse": "AVENUE D'ALSACE LORRAINE 60400 NOYON",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL COMPIEGNE NOYON (CHICN)",
+      "collecteur": "sante",
+      "latitude": 49.587098428,
+      "longitude": 2.9996135169,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3717372743"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000081"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000081"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000107"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60329-toussaints-60459",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Toussaints",
-      "adresse": "114 Rue Georges Latapie, 60490 La Neuville-sur-Ressons",
-      "implantationCommuneInsee": "60459",
-      "implantationCommuneNom": "La Neuville-sur-Ressons",
+      "idService": "sante-prox-60329-sirene-sante-80236565000018",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Ghassan Ahmad",
+      "adresse": "CENTRE HOSPITALIER DE NOYON BP60159 AVENUE D'ALSACE LORRAINE 60400 NOYON",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "gestionnaire": "GHASSAN AHMAD",
+      "collecteur": "sante",
+      "latitude": 49.587573814,
+      "longitude": 2.9993088578,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80236565000018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80236565000018"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60329-sirene-sante-40238954800056",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Lydie Martin (le Boul)",
+      "adresse": "MAISON MEDICALE 375 ZAC DE LA GRERIE 60170 RIBECOURT-DRESLINCOURT",
+      "implantationCommuneInsee": "60537",
+      "implantationCommuneNom": "Ribécourt-Dreslincourt",
+      "gestionnaire": "LYDIE MARTIN (LE BOUL)",
+      "collecteur": "sante",
+      "latitude": 49.514479166588,
+      "longitude": 2.92660066340977,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40238954800056"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40238954800056"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60329-maison-sante-60636-60636-53b-republique",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON MEDICALE Cabinet du Dr Florian Leblond",
+      "adresse": "53B RUE DE LA REPUBLIQUE, 60150, Thourotte",
+      "implantationCommuneInsee": "60636",
+      "implantationCommuneNom": "Thourotte",
+      "telephone": "03 65 98 10 20",
+      "gestionnaire": "Commune de Thourotte",
+      "collecteur": "sante",
+      "latitude": 49.4789,
+      "longitude": 2.8803,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60329-ameli-cabinet-60350-60350-3b-tour-roland",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr WALDEMAR LESTIENNE (Médecin Généraliste)",
+      "adresse": "3B RUE DE LA TOUR ROLAND, 60310, Lassigny",
+      "implantationCommuneInsee": "60350",
+      "implantationCommuneNom": "Lassigny",
+      "gestionnaire": "Commune de Lassigny",
+      "collecteur": "sante",
+      "latitude": 49.5997,
+      "longitude": 2.8423,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60329-ameli-cabinet-60533-60533-114-georges-latapie",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr OCEANE BLANC TOUSSAINTS, Dr STEPHANE TOUSSAINTS)",
+      "adresse": "114 RUE GEORGES LATAPIE, 60490, Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
       "telephone": "03 64 88 01 30",
-      "horairesTexte": "Mo-Fr 08:00-20:00; Sa 08:00-13:00",
-      "latitude": 49.541863,
-      "longitude": 2.746062,
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "sante",
+      "latitude": 49.534,
+      "longitude": 2.7318,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7494127468"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60329-pharmacie-outurquin-henri-bernard-60160",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Outurquin Henri-Bernard",
-      "adresse": "28 Rue de Flandre, 60490 Conchy-les-Pots",
+      "idService": "sante-prox-60329-ameli-cabinet-60533-60533-205-plantes",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr SARAH VASSEUR, Dr STEVE FARCY)",
+      "adresse": "205 RUE DES PLANTES, 60490, Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "telephone": "03 44 42 65 20",
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "sante",
+      "latitude": 49.534,
+      "longitude": 2.7318,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60329-ameli-pharma-60160-eurl-pharmacie-henri-bernard-outurquin-28-rue-de-flandres-60490-conchy-les-pots",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "EURL Pharmacie HENRI BERNARD OUTURQUIN",
+      "adresse": "28 RUE DE FLANDRES, 60490, Conchy-les-Pots",
       "implantationCommuneInsee": "60160",
       "implantationCommuneNom": "Conchy-les-Pots",
       "telephone": "03 44 85 07 82",
-      "horairesTexte": "Mo 09:30-12:00,14:00-19:00; Tu-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.601193,
-      "longitude": 2.724836,
+      "gestionnaire": "Commune de Conchy-les-Pots",
+      "collecteur": "sante",
+      "latitude": 49.6071,
+      "longitude": 2.7371,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6414644108"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60329-elodie-carlu-60533",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Elodie Carlu",
-      "adresse": "Rue Jean Marc Jullien, 60490 Ressons-sur-Matz",
+      "idService": "sante-prox-60329-ameli-pharma-60533-pharmacie-clerbout-kukla-131-rue-georges-latapie-60490-ressons-sur-matz",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Clerbout Kukla",
+      "adresse": "131 RUE GEORGES LATAPIE, 60490, Ressons-sur-Matz",
       "implantationCommuneInsee": "60533",
       "implantationCommuneNom": "Ressons-sur-Matz",
-      "latitude": 49.534053,
-      "longitude": 2.740433,
+      "telephone": "03 44 42 61 55",
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "sante",
+      "latitude": 49.534,
+      "longitude": 2.7318,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6375910698"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60329-centre-maison-de-sante-lassigny-60350",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Centre / Maison de santé — Lassigny",
-      "adresse": "60310 Lassigny",
-      "implantationCommuneInsee": "60350",
-      "implantationCommuneNom": "Lassigny",
-      "latitude": 49.587792,
-      "longitude": 2.838513,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1057537783"
-      }
-    },
-    {
-      "idService": "sante-prox-60329-infirmiers-60350",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Infirmiers",
-      "adresse": "60310 Lassigny",
-      "implantationCommuneInsee": "60350",
-      "implantationCommuneNom": "Lassigny",
-      "horairesTexte": "Mo-Sa 08:30-09:00",
-      "latitude": 49.586987,
-      "longitude": 2.841139,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6507904023"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60329-decheterie-de-mareuil-la-motte-60379",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Mareuil-la-Motte",
-      "adresse": "60490 Mareuil-la-Motte",
-      "implantationCommuneInsee": "60379",
-      "implantationCommuneNom": "Mareuil-la-Motte",
-      "gestionnaire": "CC du Pays des Sources",
-      "latitude": 49.541857,
-      "longitude": 2.791234,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6619102570"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60329-dechetterie-de-ressons-sur-matz-60533",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Ressons-sur-Matz",
-      "adresse": "60490 Ressons-sur-Matz",
+      "idService": "sante-prox-60329-sirene-sante-81945960300018",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Regionale",
+      "adresse": "131 RUE GEORGES LATAPIE 60490 RESSONS-SUR-MATZ",
       "implantationCommuneInsee": "60533",
       "implantationCommuneNom": "Ressons-sur-Matz",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-ressons-sur-matz/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.533727,
-      "longitude": 2.74098,
+      "gestionnaire": "PHARMACIE REGIONALE",
+      "collecteur": "sante",
+      "latitude": 49.542152541,
+      "longitude": 2.7457158666,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/682599684"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60329-dechetterie-de-lassigny-60350",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Lassigny",
-      "adresse": "60310 Lassigny",
-      "implantationCommuneInsee": "60350",
-      "implantationCommuneNom": "Lassigny",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-lassigny/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "CC du Pays des Sources",
-      "latitude": 49.59307,
-      "longitude": 2.850668,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/366534064"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60329-decheterie-de-dives-60198",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Dives",
-      "adresse": "60310 Dives",
-      "implantationCommuneInsee": "60198",
-      "implantationCommuneNom": "Dives",
-      "horairesTexte": "off \"Privée\"",
-      "gestionnaire": "CC du Pays des Sources",
-      "latitude": 49.578179,
-      "longitude": 2.883883,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/367907245"
-      }
-    },
-    {
-      "idService": "secu-prox-60329-brigade-de-gendarmerie-ressons-sur-matz-60533",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Ressons-sur-Matz",
-      "adresse": "220 Rue de Belloy 60490 Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "telephone": "03 44 42 79 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.541045,
-      "longitude": 2.74699,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81945960300018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81945960300018"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60329-brigade-de-gendarmerie-lassigny-60350",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Lassigny",
       "adresse": "14 Rue du Plemont 60310 Lassigny",
@@ -223,161 +288,358 @@
       "implantationCommuneNom": "Lassigny",
       "telephone": "03 44 43 80 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.585944,
       "longitude": 2.843827,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60329-police-municipale-cambronne-les-ribecourt-60119",
+      "idService": "secu-prox-60329-brigade-de-gendarmerie-ressons-sur-matz-60533",
       "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Cambronne-lès-Ribécourt",
-      "adresse": "120 Rue de la Mairie 60170 Cambronne-lès-Ribécourt",
-      "implantationCommuneInsee": "60119",
-      "implantationCommuneNom": "Cambronne-lès-Ribécourt",
-      "telephone": "03 44 76 70 38",
-      "siteWeb": "https://www.cambronnelesribecourt.com/police-municipale.html",
-      "horaires": [
-        "Lundi au Mardi : 08h00 - 12h00 / 13h00 - 17h45",
-        "Jeudi au Vendredi : 08h00 - 12h00 / 13h00 - 17h45"
-      ],
-      "latitude": 49.506671,
-      "longitude": 2.897144,
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Ressons-sur-Matz",
+      "adresse": "220 rue de Belloy 60490 Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "telephone": "03 44 42 79 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.534,
+      "longitude": 2.7318,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60329-brigade-de-gendarmerie-ribecourt-dreslincourt-60537",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Ribécourt-Dreslincourt",
-      "adresse": "781 Rue de Paris 60170 Ribécourt-Dreslincourt",
+      "adresse": "781 rue de Paris 60170 Ribécourt-Dreslincourt",
       "implantationCommuneInsee": "60537",
       "implantationCommuneNom": "Ribécourt-Dreslincourt",
       "telephone": "03 44 75 82 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.505315,
-      "longitude": 2.916326,
+      "collecteur": "gendarmerie",
+      "latitude": 49.5178,
+      "longitude": 2.9126,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60329-france-services-ressons-sur-matz-60533",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Ressons-sur-Matz",
-      "adresse": "91 Rue de Compiegne 60490 Ressons-sur-Matz",
+      "idService": "secu-prox-60329-police-municipale-ribecourt-dreslincourt-60537",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Ribécourt-Dreslincourt",
+      "adresse": "318 rue de Paris 60170 Ribécourt-Dreslincourt",
+      "implantationCommuneInsee": "60537",
+      "implantationCommuneNom": "Ribécourt-Dreslincourt",
+      "telephone": "06 21 57 57 29",
+      "collecteur": "gendarmerie",
+      "latitude": 49.5178,
+      "longitude": 2.9126,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60329-bibliotheque-mennechet-de-barival-60150",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Mennechet de Barival",
+      "adresse": "60138 Chiry-Ourscamp",
+      "implantationCommuneInsee": "60150",
+      "implantationCommuneNom": "Chiry-Ourscamp",
+      "collecteur": "culture",
+      "latitude": 49.544852,
+      "longitude": 2.949374,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5314944982"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5314944982"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60329-cite-des-bateliers-60368",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Cité des Bateliers",
+      "adresse": "60150 Longueil-Annel",
+      "implantationCommuneInsee": "60368",
+      "implantationCommuneNom": "Longueil-Annel",
+      "siteWeb": "https://www.citedesbateliers.com/",
+      "collecteur": "culture",
+      "latitude": 49.461141,
+      "longitude": 2.860906,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5310803541"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5310803541"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60329-la-maison-du-circuit-des-chars-la-bataille-du-matz-60168",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "La Maison du circuit des chars & la Bataille du Matz",
+      "adresse": "60420 Courcelles-Epayelles",
+      "implantationCommuneInsee": "60168",
+      "implantationCommuneNom": "Courcelles-Epayelles",
+      "telephone": "06 44 32 90 61",
+      "collecteur": "culture",
+      "latitude": 49.568241,
+      "longitude": 2.625288,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12385269268"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12385269268"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60329-mediatheque-roland-florian-60537",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Roland Florian",
+      "adresse": "60170 Ribécourt-Dreslincourt",
+      "implantationCommuneInsee": "60537",
+      "implantationCommuneNom": "Ribécourt-Dreslincourt",
+      "siteWeb": "https://ribecourt-dreslincourt-pom.c3rb.org/",
+      "collecteur": "culture",
+      "latitude": 49.50729,
+      "longitude": 2.925688,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/288042467"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/288042467"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60329-60483-camping-aestiva-724",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping Aestiva",
+      "adresse": "24 rue Saint Claude, 60490 Orvillers-Sorel",
+      "implantationCommuneInsee": "60483",
+      "implantationCommuneNom": "Orvillers-Sorel",
+      "siteWeb": "http://camping-sorel.com",
+      "collecteur": "tourisme",
+      "latitude": 49.566949,
+      "longitude": 2.708506,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60329-60483-camping-de-sorel-185",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de Sorel",
+      "adresse": "24 Rue Saint-Claude, 60490 Orvillers-Sorel",
+      "implantationCommuneInsee": "60483",
+      "implantationCommuneNom": "Orvillers-Sorel",
+      "siteWeb": "http://www.aestiva.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.56726,
+      "longitude": 2.70832,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60329-60292-gite-du-p-tit-colibri-283",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Ferme du P'Tit Colibri",
+      "adresse": "05 rue du petit lendit, 60310 Gury",
+      "implantationCommuneInsee": "60292",
+      "implantationCommuneNom": "Gury",
+      "collecteur": "tourisme",
+      "latitude": 49.5673427,
+      "longitude": 2.79536115,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60329-60558-les-cles-du-matz-411",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Les Clés du Matz",
+      "adresse": "53 rue St Martin, 60310 Roye-sur-Matz",
+      "implantationCommuneInsee": "60558",
+      "implantationCommuneNom": "Roye-sur-Matz",
+      "collecteur": "tourisme",
+      "latitude": 49.591595,
+      "longitude": 2.775793,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60329-60533-sarl-hoteliere-de-clermont-753",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hébergement touristique",
+      "nom": "Sarl Hoteliere de Clermont",
+      "adresse": "67 RUE DE L'EGLISE, 60490 Ressons-sur-Matz",
       "implantationCommuneInsee": "60533",
       "implantationCommuneNom": "Ressons-sur-Matz",
-      "telephone": "03 44 10 82 43",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 14h00 - 17h00",
-        "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
-      ],
-      "gestionnaire": "Commune de Ressons-sur-Matz",
-      "latitude": 49.537727,
-      "longitude": 2.744856,
+      "collecteur": "tourisme",
+      "latitude": 49.54106947,
+      "longitude": 2.7465544081,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51034841000018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51034841000018"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60329-france-services-lassigny-60350",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Lassigny",
-      "adresse": "10 Rue de Saint Crepin 60310 Lassigny",
-      "implantationCommuneInsee": "60350",
-      "implantationCommuneNom": "Lassigny",
-      "telephone": "03 44 43 51 60",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 14h00 - 17h00",
-        "Mardi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Lassigny",
-      "latitude": 49.587696,
-      "longitude": 2.842868,
+      "idService": "tourisme-prox-60329-60159-office-de-tourisme-de-l-agglomeration-de-compiegne-484",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme de l'Agglomération de Compiègne",
+      "adresse": "Place de l'Hôtel de Ville BP 9, 60321 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "siteWeb": "https://www.compiegne-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4179084,
+      "longitude": 2.8255018,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60329-france-services-maignelay-montigny-60374",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Maignelay-Montigny",
-      "adresse": "43 Rue de la Madeleine 60420 Maignelay-Montigny",
-      "implantationCommuneInsee": "60374",
-      "implantationCommuneNom": "Maignelay-Montigny",
-      "telephone": "03 44 77 63 74",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Mercredi : 09h00 - 12h00",
-        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Maignelay-Montigny",
-      "latitude": 49.552594,
-      "longitude": 2.522215,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60329-france-services-noyon-60471",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Noyon",
-      "adresse": "Place Saint Barthelemy 60400 Noyon",
+      "idService": "tourisme-prox-60329-60471-office-de-tourisme-du-pays-du-noyonnais-485",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Pays du Noyonnais",
+      "adresse": "Place Bertrand Labarre, 60400 Noyon",
       "implantationCommuneInsee": "60471",
       "implantationCommuneNom": "Noyon",
-      "telephone": "03 22 82 62 72",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 17h00",
-        "Vendredi : 09h00 - 12h30"
-      ],
-      "gestionnaire": "Commune de Noyon",
-      "latitude": 49.581335,
-      "longitude": 3.003481,
+      "siteWeb": "https://noyon-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5807214,
+      "longitude": 3.0001338,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60329-agence-france-travail-noyon-60471",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail NOYON",
-      "adresse": "6 Rue du Long Pont 60400 Noyon",
-      "implantationCommuneInsee": "60471",
-      "implantationCommuneNom": "Noyon",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.580233,
-      "longitude": 2.9987,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60329-agence-france-travail-compiegne-margny-60382",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Agence France Travail COMPIEGNE MARGNY",
       "adresse": "25 Rue Pierre et Marie Curie 60280 Margny-lès-Compiègne",
       "implantationCommuneInsee": "60382",
@@ -388,18 +650,54 @@
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.423723,
-      "longitude": 2.824148,
+      "collecteur": "service-public",
+      "latitude": 49.4315,
+      "longitude": 2.8046,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60329-agence-france-travail-noyon-60471",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail NOYON",
+      "adresse": "6 Rue du Long Pont 60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.578,
+      "longitude": 3.0074,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60329-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-noyon-60471",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Noyon",
-      "adresse": "324 Rue du Moulin Saint-blaise 60400 Noyon",
+      "adresse": "324 rue du Moulin-Saint-Blaise Mission Locale Coeur de Picardie 60400 Noyon",
       "implantationCommuneInsee": "60471",
       "implantationCommuneNom": "Noyon",
       "telephone": "03 44 09 86 30",
@@ -409,18 +707,138 @@
         "Vendredi : 08h30 - 12h00 / 13h30 - 16h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.575905,
-      "longitude": 3.003013,
+      "collecteur": "service-public",
+      "latitude": 49.578,
+      "longitude": 3.0074,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60329-france-services-lassigny-60350",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Lassigny",
+      "adresse": "10 rue Saint-Crépin 60310 Lassigny",
+      "implantationCommuneInsee": "60350",
+      "implantationCommuneNom": "Lassigny",
+      "telephone": "03 44 43 51 60",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 14h00 - 17h00",
+        "Mardi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Lassigny",
+      "collecteur": "france-services",
+      "latitude": 49.5997,
+      "longitude": 2.8423,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60329-france-services-noyon-60471",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Noyon",
+      "adresse": "Place Saint-Barthélemy 60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 22 82 62 72",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 17h00",
+        "Vendredi : 09h00 - 12h30"
+      ],
+      "gestionnaire": "Commune de Noyon",
+      "collecteur": "france-services",
+      "latitude": 49.578,
+      "longitude": 3.0074,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60329-france-services-ressons-sur-matz-60533",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Ressons-sur-Matz",
+      "adresse": "91 rue de Compiègne Maison du conseil départemental 60490 Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "telephone": "03 44 10 82 43",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 14h00 - 17h00",
+        "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "france-services",
+      "latitude": 49.534,
+      "longitude": 2.7318,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60329-point-justice-maison-de-la-justice-et-du-droit-de-noyon-60471",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Point-justice Maison de la justice et du droit de Noyon",
+      "adresse": "60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "telephone": "03 44 44 28 67",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.578,
+      "longitude": 3.0074,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60329-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-noyon-60471",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Noyon",
-      "adresse": "Place Saint Barthelemy 60400 Noyon",
+      "adresse": "Place Saint-Barthélémy 60400 Noyon",
       "implantationCommuneInsee": "60471",
       "implantationCommuneNom": "Noyon",
       "telephone": "32 30",
@@ -431,75 +849,19 @@
         "Vendredi : 09h00 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.581335,
-      "longitude": 3.003481,
+      "collecteur": "service-public",
+      "latitude": 49.578,
+      "longitude": 3.0074,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60329-la-maison-du-circuit-des-chars-la-bataille-du-matz-60168",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "La Maison du circuit des chars & la Bataille du Matz",
-      "adresse": "60420 Courcelles-Epayelles",
-      "implantationCommuneInsee": "60168",
-      "implantationCommuneNom": "Courcelles-Epayelles",
-      "telephone": "06 44 32 90 61",
-      "latitude": 49.568241,
-      "longitude": 2.625288,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12385269268"
-      }
-    },
-    {
-      "idService": "culture-prox-60329-bibliotheque-mennechet-de-barival-60488",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Mennechet de Barival",
-      "adresse": "60400 Passel",
-      "implantationCommuneInsee": "60488",
-      "implantationCommuneNom": "Passel",
-      "latitude": 49.544852,
-      "longitude": 2.949374,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5314944982"
-      }
-    },
-    {
-      "idService": "culture-prox-60329-mediatheque-roland-florian-60537",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Roland Florian",
-      "adresse": "60170 Ribécourt-Dreslincourt",
-      "implantationCommuneInsee": "60537",
-      "implantationCommuneNom": "Ribécourt-Dreslincourt",
-      "siteWeb": "https://ribecourt-dreslincourt-pom.c3rb.org/",
-      "latitude": 49.50729,
-      "longitude": 2.925688,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/288042467"
-      }
-    },
-    {
-      "idService": "culture-prox-60329-cite-des-bateliers-60368",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Cité des Bateliers",
-      "adresse": "60150 Longueil-Annel",
-      "implantationCommuneInsee": "60368",
-      "implantationCommuneNom": "Longueil-Annel",
-      "siteWeb": "https://www.citedesbateliers.com/",
-      "latitude": 49.461141,
-      "longitude": 2.860906,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5310803541"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

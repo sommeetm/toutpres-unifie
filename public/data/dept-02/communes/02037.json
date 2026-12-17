@@ -12,9 +12,10 @@
     {
       "idService": "mairie-02037-mairie-aulnois-sous-laon",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Aulnois-sous-Laon",
-      "adresse": "1 Rue du Tour de Place 02000 Aulnois-sous-Laon",
+      "adresse": "1 rue du Tour-de-Place 02000 Aulnois-sous-Laon",
       "implantationCommuneInsee": "02037",
       "implantationCommuneNom": "Aulnois-sous-Laon",
       "telephone": "03 23 22 80 11",
@@ -24,225 +25,588 @@
         "Vendredi : 08h00 - 12h00"
       ],
       "gestionnaire": "Commune de Aulnois-sous-Laon",
-      "latitude": 49.614639,
-      "longitude": 3.601332,
+      "collecteur": "mairies",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-02037-pharmacie-des-aulnes-4692715118",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-02037-sirene-sante-26020034000164",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hopital de Jour Epsm Aisne",
+      "adresse": "9 AVENUE GAMBETTA 02000 LAON",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "gestionnaire": "ETS PUBLIC SANTE MENTALE DE L'AISNE (EPSMD)",
+      "collecteur": "sante",
+      "latitude": 49.566152749,
+      "longitude": 3.628938336,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000164"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000164"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02037-sp-sante-02408-tresorerie-du-centre-hospitalier-de-laon",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Trésorerie du Centre Hospitalier de Laon",
+      "adresse": "13 rue Marcelin-Berthelot 02001 Laon Cedex",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 24 33 33",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h30 - 11h30 / 13h00 - 16h00",
+        "Jeudi au Vendredi : 08h30 - 11h30 / 13h00 - 16h00"
+      ],
+      "gestionnaire": "Commune de Laon",
+      "collecteur": "sante",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02037-finess-020016804",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Santé de Crécy sur Serre",
+      "adresse": "7 R DU GENERAL PATTON, 02270, Assis-sur-Serre",
+      "implantationCommuneInsee": "02027",
+      "implantationCommuneNom": "Assis-sur-Serre",
+      "gestionnaire": "Commune de Assis-sur-Serre",
+      "collecteur": "sante",
+      "latitude": 49.6788,
+      "longitude": 3.5547,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02037-maison-sante-02027-02027-38-andre-ridders",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP les HIRONDELLES MSP les Hirondelles",
+      "adresse": "38 RUE ANDRE RIDDERS, 02270, Assis-sur-Serre",
+      "implantationCommuneInsee": "02027",
+      "implantationCommuneNom": "Assis-sur-Serre",
+      "telephone": "03 23 90 11 00",
+      "gestionnaire": "Commune de Assis-sur-Serre",
+      "collecteur": "sante",
+      "latitude": 49.6788,
+      "longitude": 3.5547,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02037-ameli-cabinet-02408-02408-3-condorcet",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ALEXIA VOUMBI MBY (Médecin Généraliste)",
+      "adresse": "3 RUE CONDORCET, 02000, Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 20 12 43",
+      "gestionnaire": "Commune de Laon",
+      "collecteur": "sante",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02037-ameli-cabinet-02408-02408-5-pascal-ceccaldi",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr VINCENT LOIZEAUX, Dr EMILIE BRUNET)",
+      "adresse": "5 RUE PASCAL CECCALDI, 02000, Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "09 70 69 02 45",
+      "gestionnaire": "Commune de Laon",
+      "collecteur": "sante",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02037-ameli-cabinet-02408-02408-5-nestor-grehant",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (5 Médecins Généralistes : Dr AUDREY MENETRIER, Dr DAMIEN LOISEAU, Dr MATTHIEU THOUANT…)",
+      "adresse": "5 RUE NESTOR GREHANT, 02000, Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 27 13 13",
+      "gestionnaire": "Commune de Laon",
+      "collecteur": "sante",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020007225",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Grande Pharmacie Laonnoise",
+      "adresse": "Rue Romanette, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020007985",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Betems",
+      "adresse": "18 Rue de Laon, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020002291",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Blanche",
+      "adresse": "10 Rue de Chambry, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020007092",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Charpentier",
+      "adresse": "20 Place Victor Hugo, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020007241",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de la Cite",
+      "adresse": "93 Avenue Pierre Mendès-France, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02037-sirene-sante-75118367400025",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de la Cite",
+      "adresse": "93 AVENUE PIERRE MENDES-FRANCE 02000 LAON",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "gestionnaire": "PHARMACIE DE LA CITE",
+      "collecteur": "sante",
+      "latitude": 49.5754125030723,
+      "longitude": 3.63588844745777,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75118367400025"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75118367400025"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020007514",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de la Gare",
+      "adresse": "5 Place des Droits de l’Homme, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02037-ameli-pharma-02408-pharmacie-de-la-rocade-20-rue-du-docteur-menu-02000-laon",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de la Rocade",
+      "adresse": "20 RUE DU DOCTEUR MENU, 02000, Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 23 39 29",
+      "gestionnaire": "Commune de Laon",
+      "collecteur": "sante",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-02037-pharmacie-des-aulnes-10-rue-de-chambry-02000-aulnois-sous-laon",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie des Aulnes",
-      "adresse": "10 Rue de Chambry, 02000 Aulnois-sous-Laon",
+      "adresse": "10 RUE DE CHAMBRY, 02000, Aulnois-sous-Laon",
       "implantationCommuneInsee": "02037",
       "implantationCommuneNom": "Aulnois-sous-Laon",
       "telephone": "03 23 22 81 73",
-      "siteWeb": "https://www.pharmacie-des-aulnes.fr/",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:00; Sa 09:00-15:00; Su off",
-      "latitude": 49.612105,
-      "longitude": 3.60702,
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4692715118"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02037-pharmacie-de-la-cite-02408",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Cité",
-      "adresse": "22 Rue Jacques Gallet, 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 23 10 02",
-      "siteWeb": "https://pharmacie-cite-laon.fr/phamarcie-cite-laon/",
-      "horairesTexte": "Mo 09:30-19:00; Tu-Fr 08:30-19:00; Sa 09:00-18:00; Su off",
-      "latitude": 49.574962,
-      "longitude": 3.634489,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1735048950"
-      }
-    },
-    {
-      "idService": "sante-prox-02037-pharmacie-lecuyer-02408",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Lecuyer",
-      "adresse": "120 Boulevard Pierre Brossolette, 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 23 14 97",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:30; Sa 09:00-12:00,14:00-17:00; Su off",
-      "latitude": 49.569702,
-      "longitude": 3.610653,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1742954878"
-      }
-    },
-    {
-      "idService": "sante-prox-02037-pharmacie-de-la-gare-02408",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Gare",
-      "adresse": "5 Place des Droits de l'Homme, 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 23 02 20",
-      "horairesTexte": "Mo-Fr 08:45-12:30,14:00-19:30; Sa 08:45-12:30,14:00-17:30; Su off",
-      "latitude": 49.569877,
-      "longitude": 3.623729,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1742954882"
-      }
-    },
-    {
-      "idService": "sante-prox-02037-pharmacie-fayet-02408",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Fayet",
-      "adresse": "9 Rue Jean-Baptiste Lebas, 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 23 06 68",
-      "siteWeb": "https://pharmaciefayet.site-solocal.com/",
-      "horairesTexte": "Mo 09:30-12:30,13:30-19:45; Tu-Fr 08:30-12:30,13:30-19:45; Sa 08:30-12:30,13:30-18:00; Su off",
-      "latitude": 49.568542,
-      "longitude": 3.614545,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1742954883"
-      }
-    },
-    {
-      "idService": "sante-prox-02037-pharmacie-victor-hugo-02408",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Victor Hugo",
-      "adresse": "20 Place Victor Hugo, 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 23 27 23",
-      "horairesTexte": "Mo-Sa 09:00-12:00,14:00-19:00; Su off",
-      "latitude": 49.569893,
-      "longitude": 3.63378,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1599388169"
-      }
-    },
-    {
-      "idService": "sante-prox-02037-pharmacie-de-l-hotel-de-ville-02408",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de l'Hôtel de Ville",
-      "adresse": "8 Place du Général Leclerc, 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 23 23 69",
-      "siteWeb": "https://www.pharmacie-laon.com/",
-      "horairesTexte": "Mo-Tu,Th-Fr 09:00-12:30,14:00-19:00; Sa 09:30-12:30; We,Su off",
-      "latitude": 49.564437,
-      "longitude": 3.620736,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2682056308"
-      }
-    },
-    {
-      "idService": "decheterie-02037-dechetterie-de-aulnois-sous-laon-1193553329",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Aulnois-sous-Laon",
-      "adresse": "Rue de Chambry, 02000 Aulnois-sous-Laon",
+      "idService": "siret:81887950400012",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie des Aulnes",
+      "adresse": "10 RUE DE CHAMBRY 02000 AULNOIS-SOUS-LAON",
       "implantationCommuneInsee": "02037",
       "implantationCommuneNom": "Aulnois-sous-Laon",
-      "horairesTexte": "Apr-Oct Mo,We,Fr,Sa 09:00-13:00,14:00-18:00; Nov-Mar Mo,We,Fr,Sa 09:00-13:00,14:00-17:00; Su 09:00-12:00; Tu,Th off",
-      "gestionnaire": "SIRTOM Syndicat Intercommunal de Ramassage et Traitement des Ordures Ménagères du Laonnois",
-      "latitude": 49.60808,
-      "longitude": 3.614321,
+      "gestionnaire": "PHARMACIE DES AULNES",
+      "collecteur": "sante",
+      "latitude": 49.611927065,
+      "longitude": 3.6068667724,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1193553329"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81887950400012"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81887950400012"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02037-decheterie-de-crepy-02238",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Crepy",
-      "adresse": "02870 Crépy",
-      "implantationCommuneInsee": "02238",
-      "implantationCommuneNom": "Crépy",
-      "gestionnaire": "SIRTOM Syndicat Intercommunal de Ramassage et Traitement des Ordures Ménagères du Laonnois",
-      "latitude": 49.600182,
-      "longitude": 3.524657,
+      "idService": "finess:020007191",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Fayet",
+      "adresse": "9 Rue Jean Baptiste Lebas, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11815850378"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02037-dechetterie-de-crecy-sur-serre-02237",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Crécy-sur-Serre",
-      "adresse": "Avenue de la Libération, 02270 Crécy-sur-Serre",
-      "implantationCommuneInsee": "02237",
-      "implantationCommuneNom": "Crécy-sur-Serre",
-      "telephone": "03 23 80 26 79",
-      "siteWeb": "https://paysdelaserre.fr/en-1-clic/horaires-de-decheterie/",
-      "horairesTexte": "Apr-Oct Mo,We,Fr,Sa 09:00-12:00,14:00-18:00; Apr-Oct Tu,Th 14:00-18:00; Nov-Mar Mo,We,Fr,Sa 09:00-12:00,14:00-17:00; Nov-Mar Tu,Th 14:00-17:00; Su off; PH off",
-      "gestionnaire": "Communauté de Communes du Pays de la Serre",
-      "latitude": 49.690459,
-      "longitude": 3.61994,
+      "idService": "finess:020007654",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Francart",
+      "adresse": "400 Avenue Georges Pompidou, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/298472565"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02037-dechetterie-de-leuilly-02191",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Leuilly",
-      "adresse": "02000 Chivy-lès-Étouvelles",
-      "implantationCommuneInsee": "02191",
-      "implantationCommuneNom": "Chivy-lès-Étouvelles",
-      "telephone": "03 23 26 80 00",
-      "horairesTexte": "Mo-Sa 09:00-12:00,13:00-18:00; Su 09:00-12:00",
-      "gestionnaire": "SIRTOM Syndicat Intercommunal de Ramassage et Traitement des Ordures Ménagères du Laonnois",
-      "latitude": 49.53278,
-      "longitude": 3.609571,
+      "idService": "finess:020007704",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Lecuyer",
+      "adresse": "120 BD BROSSOLETTE, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/913460244"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02037-decheterie-de-courbes-02222",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Courbes",
-      "adresse": "02800 Courbes",
-      "implantationCommuneInsee": "02222",
-      "implantationCommuneNom": "Courbes",
-      "gestionnaire": "CA Chauny Tergnier La Fère",
-      "latitude": 49.687327,
-      "longitude": 3.464027,
+      "idService": "finess:020011904",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Monceaux",
+      "adresse": "6bis Route des Rois, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5397666673"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020013538",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Musikas-Blavin",
+      "adresse": "8 Place du Général Leclerc, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02037-finess-020003455",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Painvin",
+      "adresse": "5 Rue Malezieux Briquet, 02870, Besny-et-Loizy",
+      "implantationCommuneInsee": "02080",
+      "implantationCommuneNom": "Besny-et-Loizy",
+      "gestionnaire": "Commune de Besny-et-Loizy",
+      "collecteur": "sante",
+      "latitude": 49.5914,
+      "longitude": 3.5778,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020007720",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie de la Rocade",
+      "adresse": "20 Rue du Docteur Menu, 02000, Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "gestionnaire": "Commune de Aulnois-sous-Laon",
+      "collecteur": "sante",
+      "latitude": 49.6213,
+      "longitude": 3.6111,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02037-brigade-de-gendarmerie-laon-02408",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Laon",
       "adresse": "30 avenue Charles de Gaulle Caserne lieutenant René Bricot 02000 Laon",
@@ -250,126 +614,427 @@
       "implantationCommuneNom": "Laon",
       "telephone": "03 23 22 53 88",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.5711,
       "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02037-gendarmerie-peloton-d-autoroute-laon-02408",
+      "idService": "secu-prox-02037-commissariat-de-police-de-laon-02408",
       "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Gendarmerie - Peloton d'autoroute - Laon",
-      "adresse": "Autoroute A26, gare de péage de Chambry 02000 Chambry",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Commissariat de police de Laon",
+      "adresse": "2 boulevard Gras-Brancourt 02003 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
-      "telephone": "03 23 29 09 63",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "telephone": "03 23 27 79 79",
+      "siteWeb": "https://www.masecurite.interieur.gouv.fr/fr",
+      "horaires": [
+        "Lundi au Dimanche : 00h00 - 23h59"
+      ],
+      "collecteur": "gendarmerie",
       "latitude": 49.5711,
       "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-02037-brigade-de-gendarmerie-motorisee-laon-02408",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie motorisée - Laon",
-      "adresse": "30 avenue Charles de Gaulle Caserne Lieutenant René Bricot 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 22 53 77",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.5711,
-      "longitude": 3.613,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02037-point-justice-du-commissariat-de-police-de-laon-02408",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Point-justice du Commissariat de police de Laon",
-      "adresse": "Laon",
+      "adresse": "02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
       "telephone": "03 23 27 79 79",
-      "latitude": 49.570096,
-      "longitude": 3.614939,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02037-direction-departementale-de-la-protection-des-populations-ddpp-aisne-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Direction départementale de la protection des populations (DDPP) - Aisne",
-      "adresse": "Rue Pierre Gilles de Gennes 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 64 54 61 00",
-      "siteWeb": "https://www.aisne.gouv.fr/",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 11h30 / 14h00 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.611158,
-      "longitude": 3.661415,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02037-maison-departementale-des-personnes-handicapees-mdph-aisne-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Maison départementale des personnes handicapées (MDPH) - Aisne",
-      "adresse": "28 Rue Fernand Christ 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 24 89 89",
-      "siteWeb": "https://www.aisne.com/votre-service/autonomie-handicap",
-      "horaires": [
-        "Lundi : 13h30 - 17h00",
-        "Mardi au Vendredi : 09h00 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.571511,
-      "longitude": 3.603014,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02037-mutualite-sociale-agricole-msa-picardie-accueil-de-laon-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Mutualité sociale agricole (MSA) Picardie - accueil de Laon",
-      "adresse": "8 avenue Victor-Hugo MSA de Picardie 60010 Beauvais Cedex",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 22 80 60 02",
-      "siteWeb": "https://picardie.msa.fr/lfp",
-      "gestionnaire": "Administration publique",
+      "collecteur": "gendarmerie",
       "latitude": 49.5711,
       "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-02037-police-municipale-laon-02408",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Laon",
+      "adresse": "3 place du Général-Leclerc 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 22 86 01",
+      "horaires": [
+        "Lundi au Jeudi : 08h30 - 12h30 / 13h30 - 17h00",
+        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
+      ],
+      "collecteur": "gendarmerie",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02037-bibliotheque-municipale-02821",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale",
+      "adresse": "02870 Vivaise",
+      "implantationCommuneInsee": "02821",
+      "implantationCommuneNom": "Vivaise",
+      "collecteur": "culture",
+      "latitude": 49.61978,
+      "longitude": 3.561037,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8775520763"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8775520763"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02037-bibliotheque-mediatheque-de-montreuil-02408",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque-Médiathèque de Montreuil",
+      "adresse": "02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "collecteur": "culture",
+      "latitude": 49.570233,
+      "longitude": 3.601479,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1759798394"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1759798394"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02037-cine-laon-02408",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Ciné Laon",
+      "adresse": "02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "https://www.cinelaon.fr",
+      "collecteur": "culture",
+      "latitude": 49.569202,
+      "longitude": 3.623919,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1639620331"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1639620331"
+        }
+      ]
+    },
+    {
+      "idService": "culture-02037-la-maison-des-aulnes-171342943",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "La maison des Aulnes",
+      "adresse": "02000 Aulnois-sous-Laon",
+      "implantationCommuneInsee": "02037",
+      "implantationCommuneNom": "Aulnois-sous-Laon",
+      "siteWeb": "https://aulnois.jimdoweb.com/la-m%C3%A9diath%C3%A8que/",
+      "collecteur": "culture",
+      "latitude": 49.612101,
+      "longitude": 3.608376,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/171342943"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/171342943"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02037-mediatheque-charlie-chaplin-02157",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Charlie Chaplin",
+      "adresse": "02000 Chambry",
+      "implantationCommuneInsee": "02157",
+      "implantationCommuneNom": "Chambry",
+      "collecteur": "culture",
+      "latitude": 49.590963,
+      "longitude": 3.653844,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/145162476"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/145162476"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02037-02408-camping-la-chenaie-295",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Chênaie",
+      "adresse": "Allée de la Chênaie, 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "http://www.camping-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.5629529,
+      "longitude": 3.59442719,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80218461400021"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02037-02153-camping-les-etangs-du-moulin-51",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping les Étangs du Moulin",
+      "adresse": "6 rue du champ fercot, 02320 Cessières-Suzy",
+      "implantationCommuneInsee": "02153",
+      "implantationCommuneNom": "Cessières-Suzy",
+      "siteWeb": "https://www.etangsdumoulin.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.5488519,
+      "longitude": 3.470174,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02037-02046-gite-de-la-poste-255",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte de la Poste",
+      "adresse": "40 Rue de la Gare, 02000 Barenton-Bugny",
+      "implantationCommuneInsee": "02046",
+      "implantationCommuneNom": "Barenton-Bugny",
+      "collecteur": "tourisme",
+      "latitude": 49.63145,
+      "longitude": 3.65518,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02037-02408-hotel-inn-laon-549",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Hôtel Inn Laon",
+      "adresse": "1115 avenue Georges Pompidou, 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "https://hotel-inn-laon.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02037-02046-l-atelier-297",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "L'Atelier",
+      "adresse": "16 Rue de la Place, 02000 Barenton-Bugny",
+      "implantationCommuneInsee": "02046",
+      "implantationCommuneNom": "Barenton-Bugny",
+      "siteWeb": "https://www.airbnb.fr/rooms/1368836941460410278?search_mode=regular_search&adults=1&check_in=2025-09-28&check_out=2025-10-03&children=0&infants=0&pets=0&source_impression_id=p3_1758201435_P3tZzgR900G6",
+      "collecteur": "tourisme",
+      "latitude": 49.63463,
+      "longitude": 3.6499,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02037-02408-agence-aisne-tourisme-534",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Agence Aisne Tourisme",
+      "adresse": "Parc Foch Avenue du Marechal Foch CS 60627, 02007 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "https://www.aisne-tourisme-pro.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5587671,
+      "longitude": 3.60420738,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02037-02408-ancien-hotel-dieu-de-laon-actuel-office-de-tourisme-462",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Ancien Hôtel-Dieu de Laon (actuel Office de Tourisme)",
+      "adresse": "Place du Parvis Gautier de Mortagne Office de Tourisme du Pays de Laon, 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "https://www.tourisme-paysdelaon.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5642365,
+      "longitude": 3.62394631,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02037-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-laon-02408",
+      "categorie": "Service public & France Services",
+      "type": "administration_publique",
+      "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Laon",
+      "adresse": "3 rue des Minimes 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 06 02 02",
+      "siteWeb": "https://hautsdefrance.cci.fr/cci-aisne/",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h30",
+        "Vendredi : 09h00 - 12h00 / 13h30 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02037-chambre-de-metiers-et-de-l-artisanat-cma-aisne-02408",
       "categorie": "Service public & France Services",
+      "type": "administration_publique",
       "nom": "Chambre de métiers et de l'artisanat (CMA) - Aisne",
-      "adresse": "30 Rue d’Enfer 02000 Laon",
+      "adresse": "30 rue d'Enfer 02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
       "telephone": "09 72 72 72 07",
@@ -378,159 +1043,171 @@
         "Lundi au Vendredi : 08h00 - 12h15 / 13h15 - 17h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.571159,
-      "longitude": 3.595381,
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02037-conseil-de-prud-hommes-de-laon-02408",
+      "idService": "sp-fs-prox-02037-service-des-impots-des-entreprises-sie-laon-02408",
       "categorie": "Service public & France Services",
-      "nom": "Conseil de prud'hommes de Laon",
-      "adresse": "Laon",
+      "type": "finances_publiques",
+      "nom": "Service des impôts des entreprises (SIE) - Laon",
+      "adresse": "Rue Marcel-Bleuet 02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
-      "telephone": "03 23 26 75 45",
-      "siteWeb": "https://www.justice.fr/fiche/saisir-conseil-prud-hommes-cph",
-      "horaires": [
-        "Lundi : 08h30 - 12h00 / 13h30 - 16h30",
-        "Mardi : 08h30 - 12h00 / 13h00 - 17h00",
-        "Mercredi au Jeudi : 08h30 - 12h00 / 13h30 - 16h30",
-        "Vendredi : 08h30 - 12h00 / 13h30 - 16h15"
-      ],
+      "telephone": "08 06 80 78 07",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
       "gestionnaire": "Administration publique",
-      "latitude": 49.570096,
-      "longitude": 3.614939,
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02037-france-services-laon-02408",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Laon",
+      "adresse": "56 boulevard Gras-Brancourt CIJ de Laon 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 23 70 09",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Laon",
+      "collecteur": "france-services",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02037-point-justice-de-laon-02408",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice de Laon",
-      "adresse": "Laon",
+      "adresse": "02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
       "telephone": "03 23 20 65 61",
       "gestionnaire": "Administration publique",
-      "latitude": 49.570096,
-      "longitude": 3.614939,
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02037-point-justice-du-conseil-des-prud-hommes-de-laon-02408",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice du Conseil des Prud'hommes de Laon",
-      "adresse": "Laon",
+      "adresse": "02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
       "telephone": "03 23 26 75 45",
       "gestionnaire": "Administration publique",
-      "latitude": 49.570096,
-      "longitude": 3.614939,
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02037-pole-specialise-en-matiere-de-violence-intrafamiliales-du-tribunal-judiciaire-de-laon-02408",
+      "idService": "sp-fs-prox-02037-mutualite-sociale-agricole-msa-picardie-accueil-de-laon-02408",
       "categorie": "Service public & France Services",
-      "nom": "Pôle spécialisé en matière de violence intrafamiliales du Tribunal judiciaire de Laon",
-      "adresse": "Laon",
+      "type": "protection_sociale",
+      "nom": "Mutualité sociale agricole (MSA) Picardie - accueil de Laon",
+      "adresse": "8 avenue Victor-Hugo MSA de Picardie 60010 Beauvais Cedex",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
+      "telephone": "03 22 80 60 02",
+      "siteWeb": "https://picardie.msa.fr/lfp",
       "gestionnaire": "Administration publique",
-      "latitude": 49.570096,
-      "longitude": 3.614939,
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-02037-la-maison-des-aulnes-171342943",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "La maison des Aulnes",
-      "adresse": "02000 Aulnois-sous-Laon",
-      "implantationCommuneInsee": "02037",
-      "implantationCommuneNom": "Aulnois-sous-Laon",
-      "siteWeb": "https://aulnois.jimdoweb.com/la-m%C3%A9diath%C3%A8que/",
-      "latitude": 49.612101,
-      "longitude": 3.608376,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/171342943"
-      }
-    },
-    {
-      "idService": "culture-prox-02037-bibliotheque-municipale-02821",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "02870 Vivaise",
-      "implantationCommuneInsee": "02821",
-      "implantationCommuneNom": "Vivaise",
-      "latitude": 49.61978,
-      "longitude": 3.561037,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8775520763"
-      }
-    },
-    {
-      "idService": "culture-prox-02037-mediatheque-charlie-chaplin-02157",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Charlie Chaplin",
-      "adresse": "02000 Chambry",
-      "implantationCommuneInsee": "02157",
-      "implantationCommuneNom": "Chambry",
-      "latitude": 49.590963,
-      "longitude": 3.653844,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/145162476"
-      }
-    },
-    {
-      "idService": "culture-prox-02037-bibliotheque-mediatheque-de-montreuil-02408",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque-Médiathèque de Montreuil",
-      "adresse": "02000 Laon",
+      "idService": "sp-fs-prox-02037-urssaf-picardie-site-de-l-aisne-laon-02408",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Urssaf Picardie - site de l'Aisne - Laon",
+      "adresse": "116 rue Léon-Nanquette 02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
-      "latitude": 49.570233,
-      "longitude": 3.601479,
+      "telephone": "39 57",
+      "siteWeb": "https://www.urssaf.fr",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1759798394"
-      }
-    },
-    {
-      "idService": "culture-prox-02037-cine-laon-02408",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Ciné Laon",
-      "adresse": "02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "siteWeb": "https://www.cinelaon.fr",
-      "latitude": 49.569202,
-      "longitude": 3.623919,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1639620331"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

@@ -12,6 +12,7 @@
     {
       "idService": "mairie-02766-mairie-vaudesson",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Vaudesson",
       "adresse": "60 Rue Principale 02320 Vaudesson",
@@ -22,223 +23,291 @@
         "Mercredi : 08h30 - 17h30"
       ],
       "gestionnaire": "Commune de Vaudesson",
+      "collecteur": "mairies",
       "latitude": 49.470051,
       "longitude": 3.484463,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02766-pharmacie-coussemacq-et-mouiller-02602",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Coussemacq et Mouiller",
-      "adresse": "9 bis Rue du 7e Bataillon de Chasseurs Alpins, 02320 Pinon",
+      "idService": "sante-prox-02766-sirene-sante-52838128800042",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Mazen Tajjour",
+      "adresse": "CENTRE HOSPITALIER LAON 33 RUE MARCELLIN BERTHELOT 02000 LAON",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "gestionnaire": "DAVID LEGUAY",
+      "collecteur": "sante",
+      "latitude": 49.5637135894153,
+      "longitude": 3.61096825725701,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52838128800042"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52838128800042"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84435206200013"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02766-sirene-sante-26020871500078",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Ssr les Tuileries",
+      "adresse": "38 RUE MARGUERITE CLERBOUT 02000 LAON",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "gestionnaire": "CENTRE HOSPITALIER DE LAON",
+      "collecteur": "sante",
+      "latitude": 49.5525400893625,
+      "longitude": 3.59703246015031,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020871500078"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020871500078"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020871500102"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02766-finess-020019097",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP Anizy Pinon",
+      "adresse": "5 R CARRIER BELLEUSE, 02320, Allemant",
+      "implantationCommuneInsee": "02010",
+      "implantationCommuneNom": "Allemant",
+      "gestionnaire": "Commune de Allemant",
+      "collecteur": "sante",
+      "latitude": 49.4639,
+      "longitude": 3.4591,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02766-maison-sante-02755-02755-1b-eglise",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP Urcel",
+      "adresse": "1B RUE DE L EGLISE, 02000, Urcel",
+      "implantationCommuneInsee": "02755",
+      "implantationCommuneNom": "Urcel",
+      "telephone": "03 23 21 60 04",
+      "gestionnaire": "Commune de Urcel",
+      "collecteur": "sante",
+      "latitude": 49.4936,
+      "longitude": 3.5575,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02766-ameli-cabinet-02018-02018-5-carrier-belleuse",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MARTIN DOMANGE (Médecin Généraliste)",
+      "adresse": "5 RUE CARRIER BELLEUSE, 02320, Anizy-le-Grand",
+      "implantationCommuneInsee": "02018",
+      "implantationCommuneNom": "Anizy-le-Grand",
+      "gestionnaire": "Commune de Anizy-le-Grand",
+      "collecteur": "sante",
+      "latitude": 49.5159,
+      "longitude": 3.4426,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02766-ameli-cabinet-02018-02018-3-carrier-belleuse",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr DALENDA ANGLADE, Dr MAXIME LEGENTIL)",
+      "adresse": "3 RUE CARRIER BELLEUSE, 02320, Anizy-le-Grand",
+      "implantationCommuneInsee": "02018",
+      "implantationCommuneNom": "Anizy-le-Grand",
+      "telephone": "03 23 80 97 54",
+      "gestionnaire": "Commune de Anizy-le-Grand",
+      "collecteur": "sante",
+      "latitude": 49.5159,
+      "longitude": 3.4426,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02766-ameli-cabinet-02018-02018-11-rochechouart",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr MARIE MERAT, Dr THIERRY MAILLIEZ)",
+      "adresse": "11 PLACE ROCHECHOUART, 02320, Anizy-le-Grand",
+      "implantationCommuneInsee": "02018",
+      "implantationCommuneNom": "Anizy-le-Grand",
+      "telephone": "03 23 80 08 87",
+      "gestionnaire": "Commune de Anizy-le-Grand",
+      "collecteur": "sante",
+      "latitude": 49.5159,
+      "longitude": 3.4426,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02766-ameli-pharma-02602-pharmacie-de-pinon-9b-rue-du-7eme-bca-02320-pinon",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Pinon",
+      "adresse": "9B RUE DU 7EME BCA, 02320, Pinon",
       "implantationCommuneInsee": "02602",
       "implantationCommuneNom": "Pinon",
       "telephone": "03 23 80 11 40",
-      "siteWeb": "https://www.pharmacie-coussemacq-mouiller.com/",
-      "horairesTexte": "Mo-Fr 08:30-12:15,13:30-19:00; Sa 08:15-16:00; Su off",
-      "latitude": 49.490157,
-      "longitude": 3.447599,
+      "gestionnaire": "Commune de Pinon",
+      "collecteur": "sante",
+      "latitude": 49.4873,
+      "longitude": 3.4646,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1733079720"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02766-pharmacie-de-l-eglise-02018",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de l'Église",
-      "adresse": "4 Place Rochechouard, 02320 Anizy-le-Grand",
-      "implantationCommuneInsee": "02018",
-      "implantationCommuneNom": "Anizy-le-Grand",
-      "telephone": "03 23 80 10 33",
-      "siteWeb": "https://www.pharmacie-anizylegrand.fr/",
-      "horairesTexte": "Mo-Fr 08:30-12:15,14:00-19:30; Sa 08:30-13:00; Su off",
-      "latitude": 49.504881,
-      "longitude": 3.452118,
+      "idService": "sante-prox-02766-finess-020009866",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Pinon",
+      "adresse": "9bis Rue du 7e Bca, 02320, Allemant",
+      "implantationCommuneInsee": "02010",
+      "implantationCommuneNom": "Allemant",
+      "gestionnaire": "Commune de Allemant",
+      "collecteur": "sante",
+      "latitude": 49.4639,
+      "longitude": 3.4591,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8835641818"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02766-pharmacie-d-urcel-02755",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie d'Urcel",
-      "adresse": "8 Route des Rois, 02000 Urcel",
-      "implantationCommuneInsee": "02755",
-      "implantationCommuneNom": "Urcel",
-      "telephone": "03 23 21 68 73",
-      "siteWeb": "https://pharmacieurcel.pharminfo.fr/",
-      "horairesTexte": "Mo-Tu,Th-Fr 09:00-12:30,14:30-19:00; We 09:00-12:30; Sa 09:00-12:00; Su off",
-      "latitude": 49.490301,
-      "longitude": 3.557767,
+      "idService": "sante-prox-02766-sirene-sante-93494519700010",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Pinon",
+      "adresse": "9 B RUE DU 7E BCA 02320 PINON",
+      "implantationCommuneInsee": "02602",
+      "implantationCommuneNom": "Pinon",
+      "gestionnaire": "PHARMACIE DE PINON",
+      "collecteur": "sante",
+      "latitude": 49.4913517573389,
+      "longitude": 3.44824309200002,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13246260537"
-      }
-    },
-    {
-      "idService": "sante-prox-02766-pharmacie-millet-02758",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Millet",
-      "adresse": "14 Rue Alexandre Legry, 02370 Vailly-sur-Aisne",
-      "implantationCommuneInsee": "02758",
-      "implantationCommuneNom": "Vailly-sur-Aisne",
-      "telephone": "03 23 54 70 59",
-      "siteWeb": "https://www.mypharmactiv.fr/pharmacie/pharmacie-millet-vailly",
-      "horairesTexte": "Mo-Fr 09:15-12:15,14:15-20:00; Sa 09:15-12:15,14:15-29:30; Su 10:00-12:00",
-      "latitude": 49.409817,
-      "longitude": 3.516949,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5940353917"
-      }
-    },
-    {
-      "idService": "sante-prox-02766-dr-desimir-borisov-02758",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Dr Desimir Borisov",
-      "adresse": "1 Rue du Bac, 02370 Vailly-sur-Aisne",
-      "implantationCommuneInsee": "02758",
-      "implantationCommuneNom": "Vailly-sur-Aisne",
-      "latitude": 49.407973,
-      "longitude": 3.517746,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9558938653"
-      }
-    },
-    {
-      "idService": "sante-prox-02766-dr-philippe-primot-02758",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Dr Philippe Primot",
-      "adresse": "02370 Vailly-sur-Aisne",
-      "implantationCommuneInsee": "02758",
-      "implantationCommuneNom": "Vailly-sur-Aisne",
-      "latitude": 49.40762,
-      "longitude": 3.525583,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9558938652"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02766-dechetterie-de-lizy-02478",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Lizy",
-      "adresse": "02000 Merlieux-et-Fouquerolles",
-      "implantationCommuneInsee": "02478",
-      "implantationCommuneNom": "Merlieux-et-Fouquerolles",
-      "telephone": "03 23 80 45 88",
-      "siteWeb": "https://www.sirtom-du-laonnois.com/infos-pratiques/les-dechetteries-2/les-dechetteries/",
-      "horairesTexte": "Apr-Oct Mo 14:00-18:00; Apr-Oct We,Fr,Sa 09:00-12:00,14:00-18:00; Nov-Mar Mo 14:00-17:00; Nov-Mar We,Fr,Sa 09:00-12:00,14:00-17:00; Su 09:00-12:00; Tu,Th off",
-      "gestionnaire": "SIRTOM Syndicat Intercommunal de Ramassage et Traitement des Ordures Ménagères du Laonnois",
-      "latitude": 49.510069,
-      "longitude": 3.490199,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1193560287"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02766-decheterie-de-cessieres-suzy-02153",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Cessières-Suzy",
-      "adresse": "02320 Cessières-Suzy",
-      "implantationCommuneInsee": "02153",
-      "implantationCommuneNom": "Cessières-Suzy",
-      "gestionnaire": "CA du Pays de Laon",
-      "latitude": 49.548903,
-      "longitude": 3.470133,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9268816656"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02766-dechetterie-de-presles-et-boves-02758",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Presles-et-Boves",
-      "adresse": "20 bis Rue de Bois Morin, 02370 Vailly-sur-Aisne",
-      "implantationCommuneInsee": "02758",
-      "implantationCommuneNom": "Vailly-sur-Aisne",
-      "siteWeb": "https://cc-valdeaisne.jimdo.com/val-de-l-aisne-pratique/les-d%C3%A9chets/les-d%C3%A9chetteries/",
-      "horairesTexte": "Apr-Sep Mo-We,Fr-Sa 09:00-12:00,13:00-18:00; Apr-Sep Th off; Oct-Mar Mo,Tu,Th,Fr 09:00-12:00; Oct-Mar We,Sa 09:00-12:00,14:00-17:00; Su off",
-      "gestionnaire": "CCVA",
-      "latitude": 49.39743,
-      "longitude": 3.513031,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1192929988"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02766-dechetterie-de-leuilly-02191",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Leuilly",
-      "adresse": "02000 Chivy-lès-Étouvelles",
-      "implantationCommuneInsee": "02191",
-      "implantationCommuneNom": "Chivy-lès-Étouvelles",
-      "telephone": "03 23 26 80 00",
-      "horairesTexte": "Mo-Sa 09:00-12:00,13:00-18:00; Su 09:00-12:00",
-      "gestionnaire": "SIRTOM Syndicat Intercommunal de Ramassage et Traitement des Ordures Ménagères du Laonnois",
-      "latitude": 49.53278,
-      "longitude": 3.609571,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/913460244"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93494519700010"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93494519700010"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02766-brigade-de-gendarmerie-anizy-le-chateau-02018",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Anizy-le-Château",
-      "adresse": "1 Impasse Sainte-Geneviève 02320 Anizy-le-Grand",
+      "adresse": "1 impasse Sainte-Geneviève Anizy-le-Château 02320 Anizy-le-Grand",
       "implantationCommuneInsee": "02018",
       "implantationCommuneNom": "Anizy-le-Grand",
       "telephone": "03 23 80 09 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.504435,
-      "longitude": 3.446611,
+      "collecteur": "gendarmerie",
+      "latitude": 49.5159,
+      "longitude": 3.4426,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-02766-brigade-de-gendarmerie-vailly-sur-aisne-02758",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Vailly-sur-Aisne",
-      "adresse": "1 Avenue Jean Jaurès 02370 Vailly-sur-Aisne",
-      "implantationCommuneInsee": "02758",
-      "implantationCommuneNom": "Vailly-sur-Aisne",
-      "telephone": "03 23 54 53 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.407104,
-      "longitude": 3.515697,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02766-brigade-de-gendarmerie-coucy-le-chateau-auffrique-02217",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Coucy-le-Château-Auffrique",
       "adresse": "50 Avenue d'Altenkessel 02380 Coucy-le-Château-Auffrique",
@@ -246,19 +315,52 @@
       "implantationCommuneNom": "Coucy-le-Château-Auffrique",
       "telephone": "03 23 38 36 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.516781,
       "longitude": 3.321091,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-02766-brigade-de-gendarmerie-vailly-sur-aisne-02758",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Vailly-sur-Aisne",
+      "adresse": "1 avenue Jean Jaurès 02370 Vailly-sur-Aisne",
+      "implantationCommuneInsee": "02758",
+      "implantationCommuneNom": "Vailly-sur-Aisne",
+      "telephone": "03 23 54 53 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.4124,
+      "longitude": 3.5174,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02766-police-municipale-laon-02408",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Laon",
-      "adresse": "3 Place du Général Leclerc 02000 Laon",
+      "adresse": "3 place du Général-Leclerc 02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
       "telephone": "03 23 22 86 01",
@@ -266,18 +368,375 @@
         "Lundi au Jeudi : 08h30 - 12h30 / 13h30 - 17h00",
         "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
       ],
-      "latitude": 49.564796,
-      "longitude": 3.621072,
+      "collecteur": "gendarmerie",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02766-atelier-de-l-abeille-de-chavignon-02174",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Atelier de l'abeille de Chavignon",
+      "adresse": "02000 Chavignon",
+      "implantationCommuneInsee": "02174",
+      "implantationCommuneNom": "Chavignon",
+      "siteWeb": "https://www.complexe-apicole.fr/le-muse",
+      "horairesTexte": "Mo,We,Th,Fr,Sa 09:00-12:00,14:00-18:00; PH off",
+      "collecteur": "culture",
+      "latitude": 49.479371,
+      "longitude": 3.533443,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2155914030"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2155914030"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02766-bibliotheque-mediatheque-brancourt-en-laonnois-02111",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Brancourt-en-Laonnois",
+      "adresse": "02320 Brancourt-en-Laonnois",
+      "implantationCommuneInsee": "02111",
+      "implantationCommuneNom": "Brancourt-en-Laonnois",
+      "collecteur": "culture",
+      "latitude": 49.513707,
+      "longitude": 3.419155,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/200590138"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/200590138"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02766-bibliotheque-mediatheque-pinon-02602",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Pinon",
+      "adresse": "02320 Pinon",
+      "implantationCommuneInsee": "02602",
+      "implantationCommuneNom": "Pinon",
+      "collecteur": "culture",
+      "latitude": 49.48892,
+      "longitude": 3.447083,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1733027121"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1733027121"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02766-mediatheque-espace-voltaire-02018",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque - Espace Voltaire",
+      "adresse": "02320 Anizy-le-Grand",
+      "implantationCommuneInsee": "02018",
+      "implantationCommuneNom": "Anizy-le-Grand",
+      "collecteur": "culture",
+      "latitude": 49.504817,
+      "longitude": 3.450723,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2117621888"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2117621888"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02766-02620-camping-du-domaine-de-la-nature-149",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping du Domaine de la Nature",
+      "adresse": "Pont de vailly 2 Chemin de Bourfaud, 02370 Presles-et-Boves",
+      "implantationCommuneInsee": "02620",
+      "implantationCommuneNom": "Presles-et-Boves",
+      "siteWeb": "https://camping-domainedelanature.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4022496,
+      "longitude": 3.5123258,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02766-02153-camping-les-etangs-du-moulin-51",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping les Étangs du Moulin",
+      "adresse": "6 rue du champ fercot, 02320 Cessières-Suzy",
+      "implantationCommuneInsee": "02153",
+      "implantationCommuneNom": "Cessières-Suzy",
+      "siteWeb": "https://www.etangsdumoulin.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.5488519,
+      "longitude": 3.470174,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02766-02589-gite-de-pargny-filain-101",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte de Pargny-Filain",
+      "adresse": "2 chemin de la Vieille Montagn, 02000 Pargny-et-Filain",
+      "implantationCommuneInsee": "02589",
+      "implantationCommuneNom": "Pargny-et-Filain",
+      "siteWeb": "https://www.gites-de-france-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.463316,
+      "longitude": 3.541895,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02766-02010-greendays-allemant-517",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Greendays - Allemant",
+      "adresse": "1 Ferme de la Motte, 02320 Allemant",
+      "implantationCommuneInsee": "02010",
+      "implantationCommuneNom": "Allemant",
+      "siteWeb": "https://greendaysvillas.com/fr/greendays---ferme-avec-piscine1",
+      "collecteur": "tourisme",
+      "latitude": 49.4569799,
+      "longitude": 3.4424238,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02766-02018-le-gite-de-lizy-136",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Gîte de Lizy",
+      "adresse": "1 Rue de l'Abbé Bacquet, 02320 Anizy-le-Grand",
+      "implantationCommuneInsee": "02018",
+      "implantationCommuneNom": "Anizy-le-Grand",
+      "siteWeb": "http://www.gitedelizy.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5112418,
+      "longitude": 3.481879,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02766-02408-agence-aisne-tourisme-534",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Agence Aisne Tourisme",
+      "adresse": "Parc Foch Avenue du Marechal Foch CS 60627, 02007 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "https://www.aisne-tourisme-pro.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5587671,
+      "longitude": 3.60420738,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02766-02408-ancien-hotel-dieu-de-laon-actuel-office-de-tourisme-462",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Ancien Hôtel-Dieu de Laon (actuel Office de Tourisme)",
+      "adresse": "Place du Parvis Gautier de Mortagne Office de Tourisme du Pays de Laon, 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "https://www.tourisme-paysdelaon.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5642365,
+      "longitude": 3.62394631,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02766-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-laon-02408",
+      "categorie": "Service public & France Services",
+      "type": "administration_publique",
+      "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Laon",
+      "adresse": "3 rue des Minimes 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 06 02 02",
+      "siteWeb": "https://hautsdefrance.cci.fr/cci-aisne/",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h30",
+        "Vendredi : 09h00 - 12h00 / 13h30 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02766-service-des-impots-des-entreprises-sie-laon-02408",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service des impôts des entreprises (SIE) - Laon",
+      "adresse": "Rue Marcel-Bleuet 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "08 06 80 78 07",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02766-france-services-laon-02408",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Laon",
+      "adresse": "56 boulevard Gras-Brancourt CIJ de Laon 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "telephone": "03 23 23 70 09",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Laon",
+      "collecteur": "france-services",
+      "latitude": 49.5711,
+      "longitude": 3.613,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02766-france-services-pinon-02602",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Pinon",
-      "adresse": "6 Place Charles de Gaulle 02320 Pinon",
+      "adresse": "6 place du Général de Gaulle La Picardie des Châteaux 02320 Pinon",
       "implantationCommuneInsee": "02602",
       "implantationCommuneNom": "Pinon",
       "telephone": "03 23 80 18 13",
@@ -286,18 +745,26 @@
         "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
       ],
       "gestionnaire": "Commune de Pinon",
-      "latitude": 49.48887,
-      "longitude": 3.446654,
+      "collecteur": "france-services",
+      "latitude": 49.4873,
+      "longitude": 3.4646,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02766-france-services-vailly-sur-aisne-02758",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Vailly-sur-Aisne",
-      "adresse": "10bis Place Edouard Herriot 02370 Vailly-sur-Aisne",
+      "adresse": "10 bis place Édouard-Herriot 02370 Vailly-sur-Aisne",
       "implantationCommuneInsee": "02758",
       "implantationCommuneNom": "Vailly-sur-Aisne",
       "telephone": "03 23 54 40 03",
@@ -307,196 +774,92 @@
         "Vendredi : 09h00 - 12h00 / 13h30 - 17h00"
       ],
       "gestionnaire": "Commune de Vailly-sur-Aisne",
-      "latitude": 49.4108,
-      "longitude": 3.516475,
+      "collecteur": "france-services",
+      "latitude": 49.4124,
+      "longitude": 3.5174,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02766-agence-france-travail-laon-02408",
+      "idService": "sp-fs-prox-02766-point-justice-de-laon-02408",
       "categorie": "Service public & France Services",
-      "nom": "Agence France Travail LAON",
-      "adresse": "Avenue du Maréchal Foch 02000 Laon",
+      "type": "justice",
+      "nom": "Point-justice de Laon",
+      "adresse": "02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
+      "telephone": "03 23 20 65 61",
       "gestionnaire": "Administration publique",
-      "latitude": 49.555403,
-      "longitude": 3.604991,
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02766-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-laon-02408",
+      "idService": "sp-fs-prox-02766-point-justice-du-conseil-des-prud-hommes-de-laon-02408",
       "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Laon",
-      "adresse": "2 Rue Charles Péguy 02000 Laon",
+      "type": "justice",
+      "nom": "Point-justice du Conseil des Prud'hommes de Laon",
+      "adresse": "02000 Laon",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
-      ],
+      "telephone": "03 23 26 75 45",
       "gestionnaire": "Administration publique",
-      "latitude": 49.549055,
-      "longitude": 3.616471,
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02766-chambre-de-metiers-et-de-l-artisanat-cma-aisne-02408",
+      "idService": "sp-fs-prox-02766-mutualite-sociale-agricole-msa-picardie-accueil-de-laon-02408",
       "categorie": "Service public & France Services",
-      "nom": "Chambre de métiers et de l'artisanat (CMA) - Aisne",
-      "adresse": "30 Rue d’Enfer 02000 Laon",
+      "type": "protection_sociale",
+      "nom": "Mutualité sociale agricole (MSA) Picardie - accueil de Laon",
+      "adresse": "8 avenue Victor-Hugo MSA de Picardie 60010 Beauvais Cedex",
       "implantationCommuneInsee": "02408",
       "implantationCommuneNom": "Laon",
-      "telephone": "09 72 72 72 07",
-      "siteWeb": "http://www.cma-hautsdefrance.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h00 - 12h15 / 13h15 - 17h00"
-      ],
+      "telephone": "03 22 80 60 02",
+      "siteWeb": "https://picardie.msa.fr/lfp",
       "gestionnaire": "Administration publique",
-      "latitude": 49.571159,
-      "longitude": 3.595381,
+      "collecteur": "service-public",
+      "latitude": 49.5711,
+      "longitude": 3.613,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02766-office-national-des-combattants-et-victimes-de-guerre-onacvg-service-departemental-aisne-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Office national des combattants et victimes de guerre (ONaCVG) - Service départemental - Aisne",
-      "adresse": "32 Rue Marcellin Berthelot 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 26 30 40",
-      "siteWeb": "https://www.onac-vg.fr/",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.561952,
-      "longitude": 3.610815,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02766-direction-departementale-des-finances-publiques-ddfip-aisne-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Direction départementale des finances publiques (DDFIP) - Aisne",
-      "adresse": "28 Rue Saint Martin 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 26 31 31",
-      "siteWeb": "https://www.aisne.gouv.fr/Services-de-l-Etat/Presentation-des-services/Direction-departementale-des-finances-publiques-DDFIP",
-      "horaires": [
-        "Lundi au Mardi : 09h00 - 12h00 / 14h00 - 16h00",
-        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.563635,
-      "longitude": 3.614566,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02766-maison-departementale-des-personnes-handicapees-mdph-aisne-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Maison départementale des personnes handicapées (MDPH) - Aisne",
-      "adresse": "28 Rue Fernand Christ 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 24 89 89",
-      "siteWeb": "https://www.aisne.com/votre-service/autonomie-handicap",
-      "horaires": [
-        "Lundi : 13h30 - 17h00",
-        "Mardi au Vendredi : 09h00 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.571511,
-      "longitude": 3.603014,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-02766-bibliotheque-mediatheque-pinon-02602",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Pinon",
-      "adresse": "02320 Pinon",
-      "implantationCommuneInsee": "02602",
-      "implantationCommuneNom": "Pinon",
-      "latitude": 49.48892,
-      "longitude": 3.447083,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1733027121"
-      }
-    },
-    {
-      "idService": "culture-prox-02766-atelier-de-l-abeille-de-chavignon-02174",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Atelier de l'abeille de Chavignon",
-      "adresse": "02000 Chavignon",
-      "implantationCommuneInsee": "02174",
-      "implantationCommuneNom": "Chavignon",
-      "siteWeb": "https://www.complexe-apicole.fr/le-muse",
-      "horairesTexte": "Mo,We,Th,Fr,Sa 09:00-12:00,14:00-18:00; PH off",
-      "latitude": 49.479371,
-      "longitude": 3.533443,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2155914030"
-      }
-    },
-    {
-      "idService": "culture-prox-02766-mediatheque-espace-voltaire-02018",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque - Espace Voltaire",
-      "adresse": "02320 Anizy-le-Grand",
-      "implantationCommuneInsee": "02018",
-      "implantationCommuneNom": "Anizy-le-Grand",
-      "latitude": 49.504817,
-      "longitude": 3.450723,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2117621888"
-      }
-    },
-    {
-      "idService": "culture-prox-02766-bibliotheque-mediatheque-brancourt-en-laonnois-02111",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Brancourt-en-Laonnois",
-      "adresse": "02320 Brancourt-en-Laonnois",
-      "implantationCommuneInsee": "02111",
-      "implantationCommuneNom": "Brancourt-en-Laonnois",
-      "latitude": 49.513707,
-      "longitude": 3.419155,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/200590138"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

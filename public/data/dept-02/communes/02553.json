@@ -12,9 +12,10 @@
     {
       "idService": "mairie-02553-mairie-nizy-le-comte",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Nizy-le-Comte",
-      "adresse": "3 Place Famille Julien 02150 Nizy-le-Comte",
+      "adresse": "3 place Famille-Julien 02150 Nizy-le-Comte",
       "implantationCommuneInsee": "02553",
       "implantationCommuneNom": "Nizy-le-Comte",
       "telephone": "03 23 80 35 45",
@@ -24,212 +25,282 @@
         "Samedi : 11h00 - 12h00"
       ],
       "gestionnaire": "Commune de Nizy-le-Comte",
-      "latitude": 49.568769,
-      "longitude": 4.055021,
+      "collecteur": "mairies",
+      "latitude": 49.5733,
+      "longitude": 4.0348,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02553-pharmacie-de-la-voie-romaine-02264",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-02553-finess-020000071",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier de Vervins",
+      "adresse": "PL DE LA LIBERTE, 02140, Bancigny",
+      "implantationCommuneInsee": "02044",
+      "implantationCommuneNom": "Bancigny",
+      "gestionnaire": "Commune de Bancigny",
+      "collecteur": "sante",
+      "latitude": 49.7997,
+      "longitude": 4.0383,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02553-sirene-sante-26020034000164",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hopital de Jour Epsm Aisne",
+      "adresse": "9 AVENUE GAMBETTA 02000 LAON",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "gestionnaire": "ETS PUBLIC SANTE MENTALE DE L'AISNE (EPSMD)",
+      "collecteur": "sante",
+      "latitude": 49.566152749,
+      "longitude": 3.628938336,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000164"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000164"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02553-finess-020017323",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP de Liesse Notre Dame",
+      "adresse": "6 R CREMONT, 02350, Boncourt",
+      "implantationCommuneInsee": "02097",
+      "implantationCommuneNom": "Boncourt",
+      "gestionnaire": "Commune de Boncourt",
+      "collecteur": "sante",
+      "latitude": 49.6287,
+      "longitude": 3.9553,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02553-finess-020018057",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP de Sissonne",
+      "adresse": "26 R DE REIMS, 02150, Lappion",
+      "implantationCommuneInsee": "02409",
+      "implantationCommuneNom": "Lappion",
+      "gestionnaire": "Commune de Lappion",
+      "collecteur": "sante",
+      "latitude": 49.5929,
+      "longitude": 3.9689,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02553-ameli-cabinet-02264-02264-2b-berceaux",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr CHLOE BENARD (Médecin Généraliste)",
+      "adresse": "2B RUE DES BERCEAUX, 02340, Dizy-le-Gros",
+      "implantationCommuneInsee": "02264",
+      "implantationCommuneNom": "Dizy-le-Gros",
+      "gestionnaire": "Commune de Dizy-le-Gros",
+      "collecteur": "sante",
+      "latitude": 49.6351,
+      "longitude": 4.0171,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02553-ameli-cabinet-02720-02720-26-reims",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr JEAN MARC LEPRETRE (Médecin Généraliste)",
+      "adresse": "26 RUE DE REIMS, 02150, Sissonne",
+      "implantationCommuneInsee": "02720",
+      "implantationCommuneNom": "Sissonne",
+      "telephone": "03 23 22 34 41",
+      "gestionnaire": "Commune de Sissonne",
+      "collecteur": "sante",
+      "latitude": 49.5685,
+      "longitude": 3.9298,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02553-ameli-cabinet-02502-02502-35-hotel-ville",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr THOMAS HENNEQUIN (Médecin Généraliste)",
+      "adresse": "35 PLACE DE L'HOTEL DE VILLE, 02340, Montcornet",
+      "implantationCommuneInsee": "02502",
+      "implantationCommuneNom": "Montcornet",
+      "telephone": "03 75 02 00 85",
+      "gestionnaire": "Commune de Montcornet",
+      "collecteur": "sante",
+      "latitude": 49.6897,
+      "longitude": 4.0262,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02553-sirene-sante-48306026500012",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie de la Voie Romaine",
-      "adresse": "57 Grande Rue, 02340 Dizy-le-Gros",
+      "adresse": "57 GRANDE RUE 02340 DIZY-LE-GROS",
+      "implantationCommuneInsee": "02264",
+      "implantationCommuneNom": "Dizy-le-Gros",
+      "gestionnaire": "PHARMACIE DE LA VOIE ROMAINE",
+      "collecteur": "sante",
+      "latitude": 49.627369472,
+      "longitude": 4.0227994368,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48306026500012"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48306026500012"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02553-finess-020011383",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Jonet",
+      "adresse": "7 Place de l’Hotel de Ville, 02150, Lappion",
+      "implantationCommuneInsee": "02409",
+      "implantationCommuneNom": "Lappion",
+      "gestionnaire": "Commune de Lappion",
+      "collecteur": "sante",
+      "latitude": 49.5929,
+      "longitude": 3.9689,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02553-ameli-pharma-02264-pharmacie-voie-romaine-57-grand-rue-grande-rue-02340-dizy-le-gros",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Voie Romaine",
+      "adresse": "57 GRAND RUE GRANDE RUE, 02340, Dizy-le-Gros",
       "implantationCommuneInsee": "02264",
       "implantationCommuneNom": "Dizy-le-Gros",
       "telephone": "03 23 21 23 48",
-      "horairesTexte": "Mo-We,Fr 09:00-12:00,14:30-18:30; Th,Sa 09:00-12:00; Su off",
-      "latitude": 49.627411,
-      "longitude": 4.022766,
+      "gestionnaire": "Commune de Dizy-le-Gros",
+      "collecteur": "sante",
+      "latitude": 49.6351,
+      "longitude": 4.0171,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3697200740"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02553-pharmacie-de-sissonne-02720",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Sissonne",
-      "adresse": "7 Place de l'Hôtel de Ville, 02150 Sissonne",
-      "implantationCommuneInsee": "02720",
-      "implantationCommuneNom": "Sissonne",
-      "telephone": "03 23 80 40 45",
-      "siteWeb": "https://pharmaciedesissonne.mesoigner.fr/",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:00,14:00-18:00; Su off",
-      "latitude": 49.57231,
-      "longitude": 3.892241,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1782663192"
-      }
-    },
-    {
-      "idService": "sante-prox-02553-centre-maison-de-sante-sissonne-02720",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Centre / Maison de santé — Sissonne",
-      "adresse": "02150 Sissonne",
-      "implantationCommuneInsee": "02720",
-      "implantationCommuneNom": "Sissonne",
-      "telephone": "03 23 80 47 75",
-      "latitude": 49.56593,
-      "longitude": 3.89247,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9444912510"
-      }
-    },
-    {
-      "idService": "sante-prox-02553-pharmacie-du-marche-02502",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Marché",
-      "adresse": "24 Place de l'Hôtel de Ville, 02340 Montcornet",
-      "implantationCommuneInsee": "02502",
-      "implantationCommuneNom": "Montcornet",
-      "telephone": "03 23 21 20 19",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:00; Sa 09:00-12:15,14:00-16:00; Su off",
-      "latitude": 49.695003,
-      "longitude": 4.016086,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4593612075"
-      }
-    },
-    {
-      "idService": "sante-prox-02553-pharmacie-de-saint-erme-02676",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Saint-Erme",
-      "adresse": "1 Place de la Gare, 02820 Saint-Erme-Outre-et-Ramecourt",
-      "implantationCommuneInsee": "02676",
-      "implantationCommuneNom": "Saint-Erme-Outre-et-Ramecourt",
-      "telephone": "03 23 22 60 19",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-18:00; Su off",
-      "latitude": 49.52626,
-      "longitude": 3.8574,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4266300612"
-      }
-    },
-    {
-      "idService": "sante-prox-02553-pharmacie-de-guignicourt-02360",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie De Guignicourt",
-      "adresse": "3 Rue Pierre Curtil, 02190 Villeneuve-sur-Aisne",
-      "implantationCommuneInsee": "02360",
-      "implantationCommuneNom": "Villeneuve-sur-Aisne",
-      "telephone": "03 23 79 70 46",
-      "siteWeb": "https://www.sante.fr/pharmacie-dofficine/villeneuve-sur-aisne/pharmacie-de-guignicourt",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:30,14:30-17:00; Su off",
-      "latitude": 49.434965,
-      "longitude": 3.966525,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2381748529"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02553-dechetterie-de-sissonne-02720",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Sissonne",
-      "adresse": "02150 Sissonne",
-      "implantationCommuneInsee": "02720",
-      "implantationCommuneNom": "Sissonne",
-      "telephone": "03 23 22 31 90",
-      "siteWeb": "https://www.cc-champagnepicarde.fr/vivre-et-habiter/dechets",
-      "horairesTexte": "Mo,We,Fr,Sa 09:00-12:00,13:00-18:00; Su 09:00-12:00; Tu,Th,Su off",
-      "gestionnaire": "SIRTOM Syndicat Intercommunal de Ramassage et Traitement des Ordures Ménagères du Laonnois",
-      "latitude": 49.590341,
-      "longitude": 3.915336,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/282554240"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02553-dechetterie-de-montcornet-02502",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Montcornet",
-      "adresse": "Route de Vincy, 02340 Montcornet",
-      "implantationCommuneInsee": "02502",
-      "implantationCommuneNom": "Montcornet",
-      "telephone": "03 23 21 13 31",
-      "siteWeb": "https://www.portes-de-thierache.fr/index.php/2018/09/10/dechetteries/",
-      "horairesTexte": "Mo 08:00-12:00,14:00-17:30; Tu,We,Fr,Sa 09:00-12:00,14:00-17:30; Th,Su off",
-      "gestionnaire": "CC des Portes de la Thiérache",
-      "latitude": 49.702498,
-      "longitude": 4.022204,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1193685095"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02553-dechetterie-de-guignicourt-02360",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Guignicourt",
-      "adresse": "Route de Juvincourt, 02190 Villeneuve-sur-Aisne",
-      "implantationCommuneInsee": "02360",
-      "implantationCommuneNom": "Villeneuve-sur-Aisne",
-      "telephone": "03 23 25 36 80",
-      "siteWeb": "https://www.sirtom-du-laonnois.com/infos-pratiques/les-dechetteries-2/les-dechetteries/",
-      "horairesTexte": "Apr-Oct Tu,We,Fr,Sa 09:00-13:00,14:00-18:00; Nov-Mar Tu,We,Fr,Sa 09:00-13:00,14:00-17:00; Su 09:00-12:00; Mo,Th off",
-      "gestionnaire": "SIRTOM Syndicat Intercommunal de Ramassage et Traitement des Ordures Ménagères du Laonnois",
-      "latitude": 49.435294,
-      "longitude": 3.952036,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1193557623"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02553-dechetterie-de-rozoy-sur-serre-02666",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Rozoy-sur-Serre",
-      "adresse": "Rue de la Praille, 02360 Rozoy-sur-Serre",
-      "implantationCommuneInsee": "02666",
-      "implantationCommuneNom": "Rozoy-sur-Serre",
-      "telephone": "03 23 98 16 59",
-      "siteWeb": "https://www.portes-de-thierache.fr/index.php/2018/09/10/dechetteries/",
-      "horairesTexte": "Mo 08:00-12:00,14:00-17:30; Th,Sa 09:00-12:00,14:00-17:30; Tu,We,Fr,Su off",
-      "gestionnaire": "CC des Portes de la Thiérache",
-      "latitude": 49.712759,
-      "longitude": 4.12371,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/430197573"
-      }
-    },
-    {
-      "idService": "secu-prox-02553-brigade-de-gendarmerie-sissonne-02720",
+      "idService": "secu-prox-02553-brigade-de-gendarmerie-guignicourt-02360",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Sissonne",
-      "adresse": "22ter Route de la Selve 02150 Sissonne",
-      "implantationCommuneInsee": "02720",
-      "implantationCommuneNom": "Sissonne",
-      "telephone": "03 23 80 07 17",
+      "nom": "Brigade de gendarmerie - Guignicourt",
+      "adresse": "3 rue Mauchamp Guignicourt 02190 Villeneuve-sur-Aisne",
+      "implantationCommuneInsee": "02360",
+      "implantationCommuneNom": "Villeneuve-sur-Aisne",
+      "telephone": "03 23 23 61 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.570429,
-      "longitude": 3.906998,
+      "collecteur": "gendarmerie",
+      "latitude": 49.4409,
+      "longitude": 3.9744,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02553-brigade-de-gendarmerie-montcornet-02502",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Montcornet",
       "adresse": "Rue du Calvaire 02340 Montcornet",
@@ -237,51 +308,400 @@
       "implantationCommuneNom": "Montcornet",
       "telephone": "03 23 21 75 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.693797,
-      "longitude": 4.020724,
+      "collecteur": "gendarmerie",
+      "latitude": 49.6897,
+      "longitude": 4.0262,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-02553-brigade-de-gendarmerie-sissonne-02720",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Sissonne",
+      "adresse": "22 ter rue de La Selve 02150 Sissonne",
+      "implantationCommuneInsee": "02720",
+      "implantationCommuneNom": "Sissonne",
+      "telephone": "03 23 80 07 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.5685,
+      "longitude": 3.9298,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02553-point-justice-de-la-gendarmerie-montcornet-02502",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Point-justice de la Gendarmerie Montcornet",
-      "adresse": "Montcornet",
+      "adresse": "02340 Montcornet",
       "implantationCommuneInsee": "02502",
       "implantationCommuneNom": "Montcornet",
       "telephone": "03 23 20 65 61",
-      "latitude": 49.693989,
-      "longitude": 4.016046,
+      "collecteur": "gendarmerie",
+      "latitude": 49.6897,
+      "longitude": 4.0262,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02553-brigade-de-gendarmerie-guignicourt-02360",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Guignicourt",
-      "adresse": "3 Rue de Mauchamp 02190 Villeneuve-sur-Aisne",
+      "idService": "culture-prox-02553-bibliotheque-de-sissonne-02720",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliotheque de Sissonne",
+      "adresse": "1 Place de la Grande Roize, 02150 Sissonne",
+      "implantationCommuneInsee": "02720",
+      "implantationCommuneNom": "Sissonne",
+      "collecteur": "culture",
+      "latitude": 49.572694,
+      "longitude": 3.892642,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9276305889"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9276305889"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02553-mediatheque-02502",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Mediathèque",
+      "adresse": "18 Place de l'Hôtel de Ville, 02340 Montcornet",
+      "implantationCommuneInsee": "02502",
+      "implantationCommuneNom": "Montcornet",
+      "telephone": "03 23 23 21 23",
+      "collecteur": "culture",
+      "latitude": 49.695345,
+      "longitude": 4.015863,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4593612073"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4593612073"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02553-musee-driant-02541",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée Driant",
+      "adresse": "02190 Neufchâtel-sur-Aisne",
+      "implantationCommuneInsee": "02541",
+      "implantationCommuneNom": "Neufchâtel-sur-Aisne",
+      "collecteur": "culture",
+      "latitude": 49.431959,
+      "longitude": 4.034103,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/223420628"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/223420628"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02553-performing-arts-forum-02676",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Théâtre",
+      "nom": "Performing Arts Forum",
+      "adresse": "13 Rue Haute, 02820 Saint-Erme-Outre-et-Ramecourt",
+      "implantationCommuneInsee": "02676",
+      "implantationCommuneNom": "Saint-Erme-Outre-et-Ramecourt",
+      "siteWeb": "http://pa-f.net/",
+      "collecteur": "culture",
+      "latitude": 49.513382,
+      "longitude": 3.836741,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4346871489"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4346871489"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02553-02360-camping-du-bord-de-l-aisne-27",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping du Bord de l'Aisne",
+      "adresse": "14 bis rue des Godins, 02190 Villeneuve-sur-Aisne",
       "implantationCommuneInsee": "02360",
       "implantationCommuneNom": "Villeneuve-sur-Aisne",
-      "telephone": "03 23 23 61 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.433709,
-      "longitude": 3.953974,
+      "siteWeb": "https://camping-aisne-picardie.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4322167,
+      "longitude": 3.97037269,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51762973900023"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02553-02360-sarl-camping-de-la-chenaie-561",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Sarl Camping de la Chenaie",
+      "adresse": "14 B RUE DES GODINS, 02190 Villeneuve-sur-Aisne",
+      "implantationCommuneInsee": "02360",
+      "implantationCommuneNom": "Villeneuve-sur-Aisne",
+      "collecteur": "tourisme",
+      "latitude": 49.431225877,
+      "longitude": 3.9704798839,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80218461400013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80218461400013"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02553-02440-au-grenier-cosy-94",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Au Grenier Cosy",
+      "adresse": "29 rue Principale, 02190 Lor",
+      "implantationCommuneInsee": "02440",
+      "implantationCommuneNom": "Lor",
+      "collecteur": "tourisme",
+      "latitude": 49.5312446,
+      "longitude": 4.05030199,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02553-02440-la-cle-des-champs-189",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Clé des Champs",
+      "adresse": "28 rue Principale, 02190 Lor",
+      "implantationCommuneInsee": "02440",
+      "implantationCommuneNom": "Lor",
+      "siteWeb": "https://www.gites-de-france-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.531219,
+      "longitude": 4.05052,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02553-02409-oxyg-aisne-261",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Oxyg'Aisne",
+      "adresse": "4 rue Sainte Preuve, 02150 Lappion",
+      "implantationCommuneInsee": "02409",
+      "implantationCommuneNom": "Lappion",
+      "siteWeb": "https://www.gites-de-france-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.607715,
+      "longitude": 3.961359,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02553-02408-ancien-hotel-dieu-de-laon-actuel-office-de-tourisme-462",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Ancien Hôtel-Dieu de Laon (actuel Office de Tourisme)",
+      "adresse": "Place du Parvis Gautier de Mortagne Office de Tourisme du Pays de Laon, 02000 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "https://www.tourisme-paysdelaon.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5642365,
+      "longitude": 3.62394631,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02553-02789-boutique-de-l-office-de-tourisme-du-pays-de-thierache-488",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Boutique de l'Office de Tourisme du Pays de Thiérache",
+      "adresse": "7, Avenue du Préau, 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "siteWeb": "https://www.tourisme-thierache.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.8340378,
+      "longitude": 3.90340837,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02553-france-services-beaurieux-02058",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Beaurieux",
+      "adresse": "14 rue du Pavé Côté Mairie 02160 Beaurieux",
+      "implantationCommuneInsee": "02058",
+      "implantationCommuneNom": "Beaurieux",
+      "telephone": "03 23 25 63 42",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 13h30 - 17h30",
+        "Mardi au Mercredi : 08h30 - 12h30",
+        "Jeudi : 08h30 - 12h30 / 14h00 - 19h00",
+        "Vendredi : 13h30 - 16h30"
+      ],
+      "gestionnaire": "Commune de Beaurieux",
+      "collecteur": "france-services",
+      "latitude": 49.4029,
+      "longitude": 3.7594,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02553-france-services-liesse-notre-dame-02430",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Liesse-Notre-Dame",
+      "adresse": "16 place Jeanne d'Arc 02350 Liesse-Notre-Dame",
+      "implantationCommuneInsee": "02430",
+      "implantationCommuneNom": "Liesse-Notre-Dame",
+      "telephone": "09 67 30 04 34",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 13h00 - 17h00",
+        "Mardi au Jeudi : 08h30 - 12h00 / 13h00 - 17h00",
+        "Vendredi : 13h00 - 16h00"
+      ],
+      "gestionnaire": "Commune de Liesse-Notre-Dame",
+      "collecteur": "france-services",
+      "latitude": 49.6115,
+      "longitude": 3.8271,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02553-france-services-saint-erme-outre-et-ramecourt-02676",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Saint-Erme-Outre-et-Ramecourt",
-      "adresse": "2b Route de Montaigu 02820 Saint-Erme-Outre-et-Ramecourt",
+      "adresse": "2 bis route de Montaigu 02820 Saint-Erme-Outre-et-Ramecourt",
       "implantationCommuneInsee": "02676",
       "implantationCommuneNom": "Saint-Erme-Outre-et-Ramecourt",
       "telephone": "03 23 22 31 90",
@@ -291,18 +711,26 @@
         "Vendredi : 08h30 - 12h00"
       ],
       "gestionnaire": "Commune de Saint-Erme-Outre-et-Ramecourt",
-      "latitude": 49.528192,
-      "longitude": 3.855812,
+      "collecteur": "france-services",
+      "latitude": 49.5219,
+      "longitude": 3.8564,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02553-france-services-villeneuve-sur-aisne-02360",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Villeneuve-sur-Aisne",
-      "adresse": "20 Rue Pierre Curtil 02190 Villeneuve-sur-Aisne",
+      "adresse": "20 rue Pierre-Curtil 02190 Villeneuve-sur-Aisne",
       "implantationCommuneInsee": "02360",
       "implantationCommuneNom": "Villeneuve-sur-Aisne",
       "telephone": "03 23 25 36 80",
@@ -314,201 +742,19 @@
         "Vendredi : 09h00 - 12h00 / 13h00 - 16h00"
       ],
       "gestionnaire": "Commune de Villeneuve-sur-Aisne",
-      "latitude": 49.437542,
-      "longitude": 3.96773,
+      "collecteur": "france-services",
+      "latitude": 49.4409,
+      "longitude": 3.9744,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02553-france-services-liesse-notre-dame-02430",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Liesse-Notre-Dame",
-      "adresse": "16 Place Jeanne d’Arc 02350 Liesse-Notre-Dame",
-      "implantationCommuneInsee": "02430",
-      "implantationCommuneNom": "Liesse-Notre-Dame",
-      "telephone": "09 67 30 04 34",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 13h00 - 17h00",
-        "Mardi au Jeudi : 08h30 - 12h00 / 13h00 - 17h00",
-        "Vendredi : 13h00 - 16h00"
-      ],
-      "gestionnaire": "Commune de Liesse-Notre-Dame",
-      "latitude": 49.610726,
-      "longitude": 3.804505,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02553-france-services-laon-02408",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Laon",
-      "adresse": "56 Boulevard Gras-Brancourt 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 23 70 09",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Laon",
-      "latitude": 49.570549,
-      "longitude": 3.637187,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02553-direction-departementale-de-la-protection-des-populations-ddpp-aisne-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Direction départementale de la protection des populations (DDPP) - Aisne",
-      "adresse": "Rue Pierre Gilles de Gennes 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 64 54 61 00",
-      "siteWeb": "https://www.aisne.gouv.fr/",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 11h30 / 14h00 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.611158,
-      "longitude": 3.661415,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02553-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-laon-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Laon",
-      "adresse": "3 Rue des Minimes 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 06 02 02",
-      "siteWeb": "https://hautsdefrance.cci.fr/cci-aisne/",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h30",
-        "Vendredi : 09h00 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.57563,
-      "longitude": 3.651669,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02553-caisse-d-allocations-familiales-caf-de-l-aisne-accueil-de-laon-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse d'allocations familiales (Caf) de l'Aisne - accueil de Laon",
-      "adresse": "11 Avenue Charles de Gaulle 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "32 30",
-      "siteWeb": "https://www.caf.fr/allocataires/caf-de-l-aisne",
-      "horaires": [
-        "Lundi : 08h30 - 12h30 / 13h30 - 16h30",
-        "Jeudi : 08h30 - 12h30 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.570189,
-      "longitude": 3.636141,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02553-direction-des-services-departementaux-de-l-education-nationale-dsden-aisne-02408",
-      "categorie": "Service public & France Services",
-      "nom": "Direction des services départementaux de l'Éducation nationale (DSDEN) - Aisne",
-      "adresse": "Cite Administrative 02000 Laon",
-      "implantationCommuneInsee": "02408",
-      "implantationCommuneNom": "Laon",
-      "telephone": "03 23 26 22 00",
-      "siteWeb": "https://www.ac-amiens.fr/minihome/direction-des-services-departementaux-de-l-education-nationale-de-l-aisne-121437",
-      "horaires": [
-        "Lundi au Mardi : 08h30 - 12h00 / 13h30 - 17h00",
-        "Mercredi : 08h30 - 12h00 / 13h30 - 16h00",
-        "Jeudi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.564383,
-      "longitude": 3.630714,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-02553-bibliotheque-de-sissonne-02720",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliotheque de Sissonne",
-      "adresse": "1 Place de la Grande Roize, 02150 Sissonne",
-      "implantationCommuneInsee": "02720",
-      "implantationCommuneNom": "Sissonne",
-      "latitude": 49.572694,
-      "longitude": 3.892642,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9276305889"
-      }
-    },
-    {
-      "idService": "culture-prox-02553-mediatheque-02502",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Mediathèque",
-      "adresse": "18 Place de l'Hôtel de Ville, 02340 Montcornet",
-      "implantationCommuneInsee": "02502",
-      "implantationCommuneNom": "Montcornet",
-      "telephone": "03 23 23 21 23",
-      "latitude": 49.695345,
-      "longitude": 4.015863,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4593612073"
-      }
-    },
-    {
-      "idService": "culture-prox-02553-musee-driant-02541",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée Driant",
-      "adresse": "02190 Neufchâtel-sur-Aisne",
-      "implantationCommuneInsee": "02541",
-      "implantationCommuneNom": "Neufchâtel-sur-Aisne",
-      "latitude": 49.431959,
-      "longitude": 4.034103,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/223420628"
-      }
-    },
-    {
-      "idService": "culture-prox-02553-performing-arts-forum-02676",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Performing Arts Forum",
-      "adresse": "13 Rue Haute, 02820 Saint-Erme-Outre-et-Ramecourt",
-      "implantationCommuneInsee": "02676",
-      "implantationCommuneNom": "Saint-Erme-Outre-et-Ramecourt",
-      "siteWeb": "http://pa-f.net/",
-      "latitude": 49.513382,
-      "longitude": 3.836741,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4346871489"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

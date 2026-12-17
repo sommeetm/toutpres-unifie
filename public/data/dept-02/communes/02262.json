@@ -12,9 +12,10 @@
     {
       "idService": "mairie-02262-mairie-deuillet",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Deuillet",
-      "adresse": "Route d'Andelain 02700 Deuillet",
+      "adresse": "Route Andelain 02700 Deuillet",
       "implantationCommuneInsee": "02262",
       "implantationCommuneNom": "Deuillet",
       "telephone": "03 23 56 35 89",
@@ -23,193 +24,316 @@
         "Jeudi : 09h30 - 12h00 / 14h00 - 18h00"
       ],
       "gestionnaire": "Commune de Deuillet",
-      "latitude": 49.631766,
-      "longitude": 3.361906,
+      "collecteur": "mairies",
+      "latitude": 49.6271,
+      "longitude": 3.3571,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02262-pharmacie-laforge-02165",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Laforge",
-      "adresse": "14 Rue Aristide Briand, 02800 Charmes",
+      "idService": "sante-prox-02262-sirene-sante-26020034000073",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hopital de Jour pour Enfants Epsm Ai",
+      "adresse": "3 AVENUE DU GENERAL LECLERC 02800 LA FERE",
+      "implantationCommuneInsee": "02304",
+      "implantationCommuneNom": "La Fère",
+      "gestionnaire": "ETS PUBLIC SANTE MENTALE DE L'AISNE (EPSMD)",
+      "collecteur": "sante",
+      "latitude": 49.660098543,
+      "longitude": 3.3736891684,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000073"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000073"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02262-sirene-sante-26020866500018",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Service de Soins Infirmiers a Domicile",
+      "adresse": "2 AVENUE DUPUIS 02800 LA FERE",
+      "implantationCommuneInsee": "02304",
+      "implantationCommuneNom": "La Fère",
+      "gestionnaire": "CENTRE HOSPITALIER GERONTOLOGIQUE",
+      "collecteur": "sante",
+      "latitude": 49.6639196,
+      "longitude": 3.359738748,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020866500018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020866500018"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020866500042"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02262-maison-sante-02680-02680-1-verriers",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP",
+      "adresse": "1 RUE DES VERRIERS, 02410, Saint-Gobain",
+      "implantationCommuneInsee": "02680",
+      "implantationCommuneNom": "Saint-Gobain",
+      "telephone": "07 86 45 39 99",
+      "gestionnaire": "Commune de Saint-Gobain",
+      "collecteur": "sante",
+      "latitude": 49.5966,
+      "longitude": 3.394,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02262-finess-020017620",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP de Saint-Gobain",
+      "adresse": "1 R DES VERRIERS, 02410, Saint-Gobain",
+      "implantationCommuneInsee": "02680",
+      "implantationCommuneNom": "Saint-Gobain",
+      "gestionnaire": "Commune de Saint-Gobain",
+      "collecteur": "sante",
+      "latitude": 49.5966,
+      "longitude": 3.394,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02262-ameli-cabinet-02680-02680-1-verriers",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ANA MARIA LAMEIRA QUINTELA (Médecin Généraliste)",
+      "adresse": "1 RUE DES VERRIERS, 02410, Saint-Gobain",
+      "implantationCommuneInsee": "02680",
+      "implantationCommuneNom": "Saint-Gobain",
+      "telephone": "07 86 45 39 99",
+      "gestionnaire": "Commune de Saint-Gobain",
+      "collecteur": "sante",
+      "latitude": 49.5966,
+      "longitude": 3.394,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02262-ameli-cabinet-02059-02059-1b-leon-blum",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr FLORENCE BOUFFETEAU DELETTRE (Médecin Généraliste)",
+      "adresse": "1B RUE LEON BLUM, 02800, Beautor",
+      "implantationCommuneInsee": "02059",
+      "implantationCommuneNom": "Beautor",
+      "telephone": "03 23 56 66 20",
+      "gestionnaire": "Commune de Beautor",
+      "collecteur": "sante",
+      "latitude": 49.6472,
+      "longitude": 3.3361,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02262-ameli-cabinet-02680-02680-3-achille-gibon",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr JEAN JACQUES RAVAUX (Médecin Généraliste)",
+      "adresse": "3 RUE ACHILLE GIBON, 02410, Saint-Gobain",
+      "implantationCommuneInsee": "02680",
+      "implantationCommuneNom": "Saint-Gobain",
+      "telephone": "03 23 52 35 59",
+      "gestionnaire": "Commune de Saint-Gobain",
+      "collecteur": "sante",
+      "latitude": 49.5966,
+      "longitude": 3.394,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02262-ameli-pharma-02165-pharmacie-laforge-veronique-14-rue-aristide-briand-02800-charmes",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie LAFORGE VERONIQUE",
+      "adresse": "14 RUE ARISTIDE BRIAND, 02800, Charmes",
       "implantationCommuneInsee": "02165",
       "implantationCommuneNom": "Charmes",
       "telephone": "03 23 56 44 67",
-      "siteWeb": "https://www.pharmaciedecharmes.fr/",
-      "horairesTexte": "Mo 09:00-12:00,14:00-19:15; Tu-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.653291,
-      "longitude": 3.379151,
+      "gestionnaire": "Commune de Charmes",
+      "collecteur": "sante",
+      "latitude": 49.6524,
+      "longitude": 3.3834,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12371540251"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02262-pharmacie-estelle-seigner-02059",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Estelle Seigner",
-      "adresse": "54 Rue de Tergnier, 02800 Beautor",
+      "idService": "sante-prox-02262-sirene-sante-83813626500017",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Seignez",
+      "adresse": "54 RUE DE TERGNIER 02800 BEAUTOR",
+      "implantationCommuneInsee": "02059",
+      "implantationCommuneNom": "Beautor",
+      "gestionnaire": "PHARMACIE SEIGNEZ",
+      "collecteur": "sante",
+      "latitude": 49.65892623,
+      "longitude": 3.3429780107,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83813626500017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83813626500017"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02262-ameli-pharma-02059-selarl-pharmacie-seignez-54-rue-de-tergnier-02800-beautor",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie Seignez",
+      "adresse": "54 RUE DE TERGNIER, 02800, Beautor",
       "implantationCommuneInsee": "02059",
       "implantationCommuneNom": "Beautor",
       "telephone": "03 23 56 44 87",
-      "siteWeb": "https://pharmacieseignez.pharminfo.fr/",
-      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.658846,
-      "longitude": 3.343221,
+      "gestionnaire": "Commune de Beautor",
+      "collecteur": "sante",
+      "latitude": 49.6472,
+      "longitude": 3.3361,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3934571687"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02262-cabinet-medical-02304",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Cabinet Médical",
-      "adresse": "02800 La Fère",
-      "implantationCommuneInsee": "02304",
-      "implantationCommuneNom": "La Fère",
-      "latitude": 49.659501,
-      "longitude": 3.370363,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3933985299"
-      }
-    },
-    {
-      "idService": "sante-prox-02262-pharmacie-decotte-02304",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Decotte",
-      "adresse": "97 Rue de la République, 02800 La Fère",
-      "implantationCommuneInsee": "02304",
-      "implantationCommuneNom": "La Fère",
-      "telephone": "03 23 56 23 12",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:30; Sa 09:00-12:15,14:00-18:00; Su off",
-      "latitude": 49.660299,
-      "longitude": 3.370622,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3933754193"
-      }
-    },
-    {
-      "idService": "sante-prox-02262-pharmacie-de-la-foret-02680",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Forêt",
-      "adresse": "15 Rue de Montévidéo, 02410 Saint-Gobain",
-      "implantationCommuneInsee": "02680",
-      "implantationCommuneNom": "Saint-Gobain",
-      "telephone": "03 23 52 80 22",
-      "siteWeb": "https://www.pharmadelaforet.com/",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-14:00; Su off",
-      "latitude": 49.595514,
-      "longitude": 3.378556,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7925002388"
-      }
-    },
-    {
-      "idService": "sante-prox-02262-pharmacie-principale-02304",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Principale",
-      "adresse": "12 Rue de la République, 02800 La Fère",
-      "implantationCommuneInsee": "02304",
-      "implantationCommuneNom": "La Fère",
-      "telephone": "03 23 56 22 32",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:30; Sa09:00-12:15,14:00-17:00; Su off",
-      "latitude": 49.661876,
-      "longitude": 3.365775,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3933754187"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02262-dechetterie-de-beautor-02059",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Beautor",
-      "adresse": "02800 Beautor",
-      "implantationCommuneInsee": "02059",
-      "implantationCommuneNom": "Beautor",
-      "telephone": "03 23 56 34 90",
-      "siteWeb": "https://ctlf.fr/gestion-dechets-menagers/dechetteries/",
-      "horairesTexte": "Apr-Oct Mo,Th 13:30-18:00; Apr-Oct Tu,We,Fr 09:00-12:30,13:30-18:00; Apr-Oct Sa 09:00-18:00; Nov-Mar Mo,Th 14:00-17:00; Tu,We,Fr,Sa 09:00-12:30,13:30-17:00; Su off; PH off",
-      "gestionnaire": "Sirtom du Laonnois",
-      "latitude": 49.649766,
-      "longitude": 3.332593,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3934145057"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02262-dechetterie-de-tergnier-02474",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Tergnier",
-      "adresse": "Rue Léonard de Vinci, 02700 Mennessis",
-      "implantationCommuneInsee": "02474",
-      "implantationCommuneNom": "Mennessis",
-      "telephone": "03 23 39 94 94",
-      "horairesTexte": "Apr-Oct Mo-Fr 09:00-12:30,13:30-18:00; Apr-Oct Sa 09:00-18:00; Nov-Mar Mo-Sa 09:00-12:00,14:00-17:00; Su off; PH off",
-      "gestionnaire": "Sepur",
-      "latitude": 49.675427,
-      "longitude": 3.280434,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/705832844"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02262-decheterie-de-mennessis-02474",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Mennessis",
-      "adresse": "02700 Mennessis",
-      "implantationCommuneInsee": "02474",
-      "implantationCommuneNom": "Mennessis",
-      "gestionnaire": "CA Chauny Tergnier La Fère",
-      "latitude": 49.675402,
-      "longitude": 3.279102,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/705832845"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02262-dechetterie-de-chauny-02173",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Chauny",
-      "adresse": "Rue d'Embloi, 02300 Chauny",
+      "idService": "secu-prox-02262-brigade-de-gendarmerie-chauny-02173",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Chauny",
+      "adresse": "9 bis allée de la justice 02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 39 94 94",
-      "horairesTexte": "Apr-Oct Mo-Fr 09:00-12:30,13:30-18:00; Apr-Oct Sa 09:00-18:00; Nov-Mar Mo-Sa 09:00-12:00,14:00-17:00; Su off; PH off",
-      "gestionnaire": "Sepur",
-      "latitude": 49.619326,
-      "longitude": 3.241594,
+      "telephone": "03 23 39 18 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1317327534"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-02262-point-justice-de-la-gendarmerie-de-chauny-02173",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Point-justice de la Gendarmerie de Chauny",
+      "adresse": "02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "03 23 39 18 17",
+      "collecteur": "gendarmerie",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02262-commissariat-de-police-de-tergnier-02738",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Commissariat de police de Tergnier",
-      "adresse": "19 Rue Victor Hugo 02700 Tergnier",
+      "adresse": "19 rue Victor-Hugo 02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
       "telephone": "03 23 37 22 00",
@@ -217,125 +341,343 @@
       "horaires": [
         "Lundi au Dimanche : 00h00 - 23h59"
       ],
-      "latitude": 49.655547,
-      "longitude": 3.29298,
+      "collecteur": "gendarmerie",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02262-point-justice-du-commissariat-de-police-de-tergnier-02738",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Point-justice du Commissariat de police de Tergnier",
-      "adresse": "Tergnier",
+      "adresse": "02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
       "telephone": "03 23 20 65 61",
-      "latitude": 49.660693,
-      "longitude": 3.298927,
+      "collecteur": "gendarmerie",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02262-brigade-de-gendarmerie-chauny-02173",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Chauny",
-      "adresse": "Allée de la Justice 02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 39 18 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.624266,
-      "longitude": 3.219573,
+      "idService": "culture-prox-02262-bibliotheque-02680",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "02410 Saint-Gobain",
+      "implantationCommuneInsee": "02680",
+      "implantationCommuneNom": "Saint-Gobain",
+      "collecteur": "culture",
+      "latitude": 49.595475,
+      "longitude": 3.37918,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7925005185"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7925005185"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02262-point-justice-de-la-gendarmerie-de-chauny-02173",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Point-justice de la Gendarmerie de Chauny",
-      "adresse": "Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 39 18 17",
-      "latitude": 49.616374,
-      "longitude": 3.2196,
+      "idService": "culture-prox-02262-ermitage-02680",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Ermitage",
+      "adresse": "02410 Saint-Gobain",
+      "implantationCommuneInsee": "02680",
+      "implantationCommuneNom": "Saint-Gobain",
+      "collecteur": "culture",
+      "latitude": 49.597275,
+      "longitude": 3.378015,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/83208787"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/83208787"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02262-france-services-la-fere-02304",
-      "categorie": "Service public & France Services",
-      "nom": "France services - La Fère",
-      "adresse": "17 Rue Henri Martin 02800 La Fère",
+      "idService": "culture-prox-02262-espace-marceline-02165",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Espace Marceline",
+      "adresse": "02800 Charmes",
+      "implantationCommuneInsee": "02165",
+      "implantationCommuneNom": "Charmes",
+      "collecteur": "culture",
+      "latitude": 49.653164,
+      "longitude": 3.37763,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/422948494"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/422948494"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02262-musee-jeanne-d-aboville-02304",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée Jeanne d'Aboville",
+      "adresse": "02800 La Fère",
       "implantationCommuneInsee": "02304",
       "implantationCommuneNom": "La Fère",
-      "telephone": "03 23 57 76 88",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
-      ],
-      "gestionnaire": "Commune de La Fère",
-      "latitude": 49.660013,
-      "longitude": 3.367278,
+      "telephone": "03 23 56 71 91",
+      "siteWeb": "https://mjaboville-lafere.fr/",
+      "collecteur": "culture",
+      "latitude": 49.661863,
+      "longitude": 3.367769,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4200402074"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4200402074"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02262-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-tergnier-02738",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Tergnier",
-      "adresse": "133 Avenue Jean Jaurès 02700 Tergnier",
+      "idService": "tourisme-prox-02262-02738-camping-de-la-frette-190",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Frette",
+      "adresse": "Rue de la Prairie, 02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi : 13h30 - 16h30",
-        "Mardi : 08h30 - 12h00 / 13h30 - 16h30",
-        "Jeudi : 08h30 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.656418,
-      "longitude": 3.3018,
+      "siteWeb": "https://campinglafrette.tergnier.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.6485452,
+      "longitude": 3.31235064,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02262-point-justice-du-centre-social-au-fil-de-l-eau-de-tergnier-02738",
+      "idService": "tourisme-prox-02262-02304-camping-le-marais-de-la-fontaine-510",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Marais de la Fontaine",
+      "adresse": "Rue Vauban, 02800 La Fère",
+      "implantationCommuneInsee": "02304",
+      "implantationCommuneNom": "La Fère",
+      "collecteur": "tourisme",
+      "latitude": 49.6652589,
+      "longitude": 3.3617703,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02262-02165-charming-charmes-524",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Charming Charmes",
+      "adresse": "44 Rue Victor Hugo, 02800 Charmes",
+      "implantationCommuneInsee": "02165",
+      "implantationCommuneNom": "Charmes",
+      "siteWeb": "https://www.booking.com/hotel/fr/charming-charmes.fr.html?aid=356980&label",
+      "collecteur": "tourisme",
+      "latitude": 49.6492417,
+      "longitude": 3.3764915,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02262-02680-gite-de-la-foret-527",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte de la Forêt",
+      "adresse": "1 Bis Rue Claude Cochin, 02410 Saint-Gobain",
+      "implantationCommuneInsee": "02680",
+      "implantationCommuneNom": "Saint-Gobain",
+      "siteWeb": "https://www.airbnb.fr/rooms/1499974344436548757?source_impression_id=p3_1780410239_P30Yyvx0Lb5lviLk&check_in=2026-09-01&guests=1&adults=1&check_out=2026-09-03",
+      "collecteur": "tourisme",
+      "latitude": 49.5962874,
+      "longitude": 3.3753221,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02262-02074-gite-des-3-geais-493",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gîte des 3 Geais",
+      "adresse": "9 Rue Georges Domissy, 02800 Bertaucourt-Epourdon",
+      "implantationCommuneInsee": "02074",
+      "implantationCommuneNom": "Bertaucourt-Epourdon",
+      "siteWeb": "http://gitedes3geais.e-monsite.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.622985,
+      "longitude": 3.382749,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02262-02408-agence-aisne-tourisme-534",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Agence Aisne Tourisme",
+      "adresse": "Parc Foch Avenue du Marechal Foch CS 60627, 02007 Laon",
+      "implantationCommuneInsee": "02408",
+      "implantationCommuneNom": "Laon",
+      "siteWeb": "https://www.aisne-tourisme-pro.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5587671,
+      "longitude": 3.60420738,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02262-02173-office-de-tourisme-coeur-de-picard-533",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Coeur de Picard",
+      "adresse": "10 rue Jean Monet BP40070, 02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "siteWeb": "https://www.coeurdepicard.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.6284408,
+      "longitude": 3.2157819,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02262-agence-france-travail-chauny-02173",
       "categorie": "Service public & France Services",
-      "nom": "Point-justice du Centre social \"au fil de l'eau\" de Tergnier",
-      "adresse": "Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "telephone": "03 23 57 27 11",
+      "type": "emploi",
+      "nom": "Agence France Travail CHAUNY",
+      "adresse": "25 Rue Jean Monnet 02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.660693,
-      "longitude": 3.298927,
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02262-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-tergnier-02738",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Tergnier",
-      "adresse": "Rue de la Bonneterie 02700 Tergnier",
+      "adresse": "6 F rue de la Bonneterie Maison de l'emploi et de la formation du pays chaunois 02700 Tergnier",
       "implantationCommuneInsee": "02738",
       "implantationCommuneNom": "Tergnier",
       "telephone": "03 23 57 52 67",
@@ -347,148 +689,177 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.659638,
-      "longitude": 3.286324,
+      "collecteur": "service-public",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02262-service-de-gestion-comptable-sgc-chauny-02173",
+      "idService": "sp-fs-prox-02262-france-services-chauny-02173",
       "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Chauny",
-      "adresse": "5 Rue Ferdinand Buisson 02300 Chauny",
+      "type": "france_services",
+      "nom": "France services - Chauny",
+      "adresse": "10 rue Jean Monet Hôtel des formations 02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 40 21 40",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "telephone": "03 68 89 00 02",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
+        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
       ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.612318,
-      "longitude": 3.224805,
+      "gestionnaire": "Commune de Chauny",
+      "collecteur": "france-services",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02262-france-services-la-fere-02304",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - La Fère",
+      "adresse": "17 rue Henri-Martin 02800 La Fère",
+      "implantationCommuneInsee": "02304",
+      "implantationCommuneNom": "La Fère",
+      "telephone": "03 23 57 76 88",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de La Fère",
+      "collecteur": "france-services",
+      "latitude": 49.6683,
+      "longitude": 3.3694,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02262-point-justice-de-l-espace-service-public-de-chauny-02173",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice de l'Espace service Public de Chauny",
-      "adresse": "Chauny",
+      "adresse": "02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
       "telephone": "03 23 20 65 61",
       "gestionnaire": "Administration publique",
-      "latitude": 49.616374,
-      "longitude": 3.2196,
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02262-point-justice-du-centre-social-au-fil-de-l-eau-de-tergnier-02738",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Point-justice du Centre social \"au fil de l'eau\" de Tergnier",
+      "adresse": "02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "telephone": "03 23 57 27 11",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02262-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-tergnier-02738",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Tergnier",
+      "adresse": "133 avenue Jean-Jaurès 02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "telephone": "36 46",
+      "siteWeb": "https://www.ameli.fr",
+      "horaires": [
+        "Lundi : 13h30 - 16h30",
+        "Mardi : 08h30 - 12h00 / 13h30 - 16h30",
+        "Jeudi : 08h30 - 12h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02262-point-justice-du-centre-social-caf-de-chauny-02173",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Point-justice du Centre social CAF de Chauny",
-      "adresse": "Chauny",
+      "adresse": "02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
       "telephone": "03 64 14 00 29",
       "gestionnaire": "Administration publique",
-      "latitude": 49.616374,
-      "longitude": 3.2196,
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02262-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-chauny-02173",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Chauny",
-      "adresse": "23 Rue des Déportés 02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Mercredi : 08h30 - 12h30 / 13h30 - 16h30",
-        "Jeudi : 08h30 - 12h30",
-        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.615785,
-      "longitude": 3.217826,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-02262-espace-marceline-02165",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Espace Marceline",
-      "adresse": "02800 Charmes",
-      "implantationCommuneInsee": "02165",
-      "implantationCommuneNom": "Charmes",
-      "latitude": 49.653164,
-      "longitude": 3.37763,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/422948494"
-      }
-    },
-    {
-      "idService": "culture-prox-02262-ermitage-02680",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Ermitage",
-      "adresse": "02410 Saint-Gobain",
-      "implantationCommuneInsee": "02680",
-      "implantationCommuneNom": "Saint-Gobain",
-      "latitude": 49.597275,
-      "longitude": 3.378015,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/83208787"
-      }
-    },
-    {
-      "idService": "culture-prox-02262-bibliotheque-02680",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque",
-      "adresse": "02410 Saint-Gobain",
-      "implantationCommuneInsee": "02680",
-      "implantationCommuneNom": "Saint-Gobain",
-      "latitude": 49.595475,
-      "longitude": 3.37918,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7925005185"
-      }
-    },
-    {
-      "idService": "culture-prox-02262-musee-jeanne-d-aboville-02304",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée Jeanne d'Aboville",
-      "adresse": "02800 La Fère",
-      "implantationCommuneInsee": "02304",
-      "implantationCommuneNom": "La Fère",
-      "telephone": "03 23 56 71 91",
-      "siteWeb": "https://mjaboville-lafere.fr/",
-      "latitude": 49.661863,
-      "longitude": 3.367769,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4200402074"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

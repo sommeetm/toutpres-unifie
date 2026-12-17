@@ -12,9 +12,10 @@
     {
       "idService": "mairie-02546-mairie-la-neuville-en-beine",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - La Neuville-en-Beine",
-      "adresse": "Place Robert Bibaut 02300 La Neuville-en-Beine",
+      "adresse": "Place Robert-Bibaut 02300 La Neuville-en-Beine",
       "implantationCommuneInsee": "02546",
       "implantationCommuneNom": "La Neuville-en-Beine",
       "telephone": "09 65 01 36 77",
@@ -23,255 +24,689 @@
         "Vendredi : 08h30 - 12h00"
       ],
       "gestionnaire": "Commune de La Neuville-en-Beine",
-      "latitude": 49.675776,
-      "longitude": 3.150811,
+      "collecteur": "mairies",
+      "latitude": 49.6759,
+      "longitude": 3.1583,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02546-pharmacie-de-flavy-02315",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-02546-sirene-sante-48132601500015",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Gie Cimedic",
+      "adresse": "D'AFN ET DES TOM 94 RUE ANC COMBATTANTS AFN 02300 CHAUNY",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "gestionnaire": "GIE CIMEDIC",
+      "collecteur": "sante",
+      "latitude": 49.626047471,
+      "longitude": 3.2345175358,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48132601500015"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48132601500015"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02546-sirene-sante-81311040000013",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Nacera Issaad",
+      "adresse": "CENTRE HOSPITALIER DE CHAUNY 94 SQUARE DES ANCIENS COMBATTANTS 02300 CHAUNY",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "gestionnaire": "NACERA ISSAAD",
+      "collecteur": "sante",
+      "latitude": 49.619748803,
+      "longitude": 3.2067813479,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81311040000013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81311040000013"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02546-sirene-sante-26020034000149",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Centre pour Adolescents Epsm",
+      "adresse": "3 ALL DE LA JUSTICE 02300 CHAUNY",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "gestionnaire": "ETS PUBLIC SANTE MENTALE DE L'AISNE (EPSMD)",
+      "collecteur": "sante",
+      "latitude": 49.621369094,
+      "longitude": 3.2184504678,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000149"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000149"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02546-finess-020017091",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP de la Faïencerie Sinceny",
+      "adresse": "1 R DES FAIENCES, 02300, Abbécourt",
+      "implantationCommuneInsee": "02001",
+      "implantationCommuneNom": "Abbécourt",
+      "gestionnaire": "Commune de Abbécourt",
+      "collecteur": "sante",
+      "latitude": 49.5997,
+      "longitude": 3.1824,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02546-ameli-cabinet-02397-02397-41-8-mai-1945",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr CHRISTIAN LEGUILLE (Médecin Généraliste)",
+      "adresse": "41 RUE DU 8 MAI 1945, 02480, Jussy",
+      "implantationCommuneInsee": "02397",
+      "implantationCommuneNom": "Jussy",
+      "telephone": "03 23 63 27 06",
+      "gestionnaire": "Commune de Jussy",
+      "collecteur": "sante",
+      "latitude": 49.7168,
+      "longitude": 3.2357,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02546-ameli-cabinet-02173-02173-72b-emle-zola",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr JEAN PHILIPPE GRANET (Médecin Généraliste)",
+      "adresse": "72B RUE EMLE ZOLA, 02300, Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "03 23 39 53 53",
+      "gestionnaire": "Commune de Chauny",
+      "collecteur": "sante",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02546-ameli-cabinet-02315-02315-8b-churchill",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr ODILE CAMUS, Dr OLIVIER LABEAU)",
+      "adresse": "8B RUE CHURCHILL, 02520, Flavy-le-Martel",
+      "implantationCommuneInsee": "02315",
+      "implantationCommuneNom": "Flavy-le-Martel",
+      "telephone": "03 23 52 93 51",
+      "gestionnaire": "Commune de Flavy-le-Martel",
+      "collecteur": "sante",
+      "latitude": 49.7086,
+      "longitude": 3.1921,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02546-finess-020005724",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie de Flavy",
-      "adresse": "43 bis Rue André Brûlé, 02520 Flavy-le-Martel",
+      "adresse": "43bis Rue André Brûlé, 02520, Flavy-le-Martel",
+      "implantationCommuneInsee": "02315",
+      "implantationCommuneNom": "Flavy-le-Martel",
+      "gestionnaire": "Commune de Flavy-le-Martel",
+      "collecteur": "sante",
+      "latitude": 49.7086,
+      "longitude": 3.1921,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02546-sirene-sante-44218912200025",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Flavy",
+      "adresse": "43- 43 B RUE ANDRE BRULE 02520 FLAVY-LE-MARTEL",
+      "implantationCommuneInsee": "02315",
+      "implantationCommuneNom": "Flavy-le-Martel",
+      "gestionnaire": "PHARMACIE DE FLAVY",
+      "collecteur": "sante",
+      "latitude": 49.712669313,
+      "longitude": 3.1950088713,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44218912200025"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44218912200025"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02546-ameli-pharma-02315-selarl-pharmacie-de-flavy-43b-rue-andre-brule-02520-flavy-le-martel",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie de Flavy",
+      "adresse": "43B RUE ANDRE BRULE, 02520, Flavy-le-Martel",
       "implantationCommuneInsee": "02315",
       "implantationCommuneNom": "Flavy-le-Martel",
       "telephone": "03 23 52 50 44",
-      "siteWeb": "https://pharmacie-de-flavy.giropharm.fr/",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:30; Su off",
-      "latitude": 49.712769,
-      "longitude": 3.194819,
+      "gestionnaire": "Commune de Flavy-le-Martel",
+      "collecteur": "sante",
+      "latitude": 49.7086,
+      "longitude": 3.1921,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3737799307"
-      }
-    },
-    {
-      "idService": "sante-prox-02546-pharmacie-de-bergheim-02173",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Bergheim",
-      "adresse": "40 Boulevard de Bergheim, 02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 52 07 30",
-      "siteWeb": "https://www.pharmacie-bergheim-chauny.fr/",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.621204,
-      "longitude": 3.209316,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/120463824"
-      }
-    },
-    {
-      "idService": "sante-prox-02546-pharmacie-de-chauny-02173",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Chauny",
-      "adresse": "37 Boulevard d'Andenne, 02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 39 44 44",
-      "siteWeb": "https://pharmacie-de-chauny.pharmaciereference.fr/",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.61882,
-      "longitude": 3.206669,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/120370855"
-      }
-    },
-    {
-      "idService": "sante-prox-02546-professionnel-de-sante-chauny-02173",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Professionnel de santé — Chauny",
-      "adresse": "02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "latitude": 49.618311,
-      "longitude": 3.205625,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6710367646"
-      }
-    },
-    {
-      "idService": "sante-prox-02546-pharmacie-boyaval-02566",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Boyaval",
-      "adresse": "45 Avenue de la Liberté, 02300 Ognes",
-      "implantationCommuneInsee": "02566",
-      "implantationCommuneNom": "Ognes",
-      "telephone": "03 23 39 69 66",
-      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 08:30-12:00,14:00-18:30; Sa 09:00-12:00; Su off",
-      "latitude": 49.613521,
-      "longitude": 3.199226,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/122025461"
-      }
-    },
-    {
-      "idService": "sante-prox-02546-centre-hospitalier-de-chauny-02173",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Centre Hospitalier de Chauny",
-      "adresse": "02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 38 55 00",
-      "latitude": 49.624986,
-      "longitude": 3.234196,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/38701149"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02546-dechetterie-de-chauny-02173",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Chauny",
-      "adresse": "Rue d'Embloi, 02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 39 94 94",
-      "horairesTexte": "Apr-Oct Mo-Fr 09:00-12:30,13:30-18:00; Apr-Oct Sa 09:00-18:00; Nov-Mar Mo-Sa 09:00-12:00,14:00-17:00; Su off; PH off",
-      "gestionnaire": "Sepur",
-      "latitude": 49.619326,
-      "longitude": 3.241594,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1317327534"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02546-decheterie-de-mennessis-02474",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Mennessis",
-      "adresse": "02700 Mennessis",
-      "implantationCommuneInsee": "02474",
-      "implantationCommuneNom": "Mennessis",
-      "gestionnaire": "CA Chauny Tergnier La Fère",
-      "latitude": 49.675402,
-      "longitude": 3.279102,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/705832845"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02546-dechetterie-de-tergnier-02474",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Tergnier",
-      "adresse": "Rue Léonard de Vinci, 02700 Mennessis",
-      "implantationCommuneInsee": "02474",
-      "implantationCommuneNom": "Mennessis",
-      "telephone": "03 23 39 94 94",
-      "horairesTexte": "Apr-Oct Mo-Fr 09:00-12:30,13:30-18:00; Apr-Oct Sa 09:00-18:00; Nov-Mar Mo-Sa 09:00-12:00,14:00-17:00; Su off; PH off",
-      "gestionnaire": "Sepur",
-      "latitude": 49.675427,
-      "longitude": 3.280434,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/705832844"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02546-decheterie-de-clastres-02199",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Clastres",
-      "adresse": "02440 Clastres",
-      "implantationCommuneInsee": "02199",
-      "implantationCommuneNom": "Clastres",
-      "telephone": "03 23 06 30 22",
-      "gestionnaire": "Communauté d'agglomération du Saint-Quentinois",
-      "latitude": 49.756527,
-      "longitude": 3.223737,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11815803360"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02546-brigade-de-gendarmerie-chauny-02173",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Chauny",
-      "adresse": "Allée de la Justice 02300 Chauny",
+      "adresse": "9 bis allée de la justice 02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
       "telephone": "03 23 39 18 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.624266,
-      "longitude": 3.219573,
+      "collecteur": "gendarmerie",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-02546-point-justice-de-la-gendarmerie-de-chauny-02173",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Point-justice de la Gendarmerie de Chauny",
-      "adresse": "Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 39 18 17",
-      "latitude": 49.616374,
-      "longitude": 3.2196,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-02546-police-municipale-chauny-02173",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Chauny",
-      "adresse": "Place de l'Hotel de Ville 02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 38 70 23",
-      "latitude": 49.615418,
-      "longitude": 3.21876,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02546-brigade-de-gendarmerie-saint-simon-02694",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Saint-Simon",
-      "adresse": "Rue d'Artemps 02640 Saint-Simon",
+      "adresse": "Route d'Artemps 02640 Saint-Simon",
       "implantationCommuneInsee": "02694",
       "implantationCommuneNom": "Saint-Simon",
       "telephone": "03 23 64 59 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.74879,
-      "longitude": 3.179212,
+      "collecteur": "gendarmerie",
+      "latitude": 49.7457,
+      "longitude": 3.1818,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-02546-point-justice-de-la-gendarmerie-de-chauny-02173",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Point-justice de la Gendarmerie de Chauny",
+      "adresse": "02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "03 23 39 18 17",
+      "collecteur": "gendarmerie",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-02546-police-municipale-chauny-02173",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Chauny",
+      "adresse": "Place de l'Hôtel-de-Ville-Charles-de-Gaulle 02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "03 23 38 70 23",
+      "collecteur": "gendarmerie",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02546-bibliotheque-mediatheque-cugny-02246",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Cugny",
+      "adresse": "02480 Cugny",
+      "implantationCommuneInsee": "02246",
+      "implantationCommuneNom": "Cugny",
+      "collecteur": "culture",
+      "latitude": 49.707452,
+      "longitude": 3.155723,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8666975384"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8666975384"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02546-bibliotheque-et-mediatheque-de-jussy-02397",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque et médiathèque de Jussy",
+      "adresse": "02480 Jussy",
+      "implantationCommuneInsee": "02397",
+      "implantationCommuneNom": "Jussy",
+      "collecteur": "culture",
+      "latitude": 49.723702,
+      "longitude": 3.233265,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/434990640"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/434990640"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02546-cinema-lumieres-02173",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Cinéma Lumières",
+      "adresse": "02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "siteWeb": "https://www.cineode.fr/cine-lumieres",
+      "collecteur": "culture",
+      "latitude": 49.623159,
+      "longitude": 3.219787,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/120372138"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/120372138"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02546-mediatheque-andre-malraux-02173",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Médiathèque André Malraux",
+      "adresse": "02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "03 23 38 32 59",
+      "siteWeb": "https://www.ville-chauny.fr/culture/musee_presentation.php",
+      "horairesTexte": "Tu 14:30-18:00; We 10:00-12:00,14:00-18:00; Th 14:30-18:00; Fr 10:00-12:00,14:30-18:00; Sa 10:00-12:00,14:00-17:00",
+      "collecteur": "culture",
+      "latitude": 49.615593,
+      "longitude": 3.216959,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8820979598"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8820979598"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02546-02738-camping-de-la-frette-190",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Frette",
+      "adresse": "Rue de la Prairie, 02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "siteWeb": "https://campinglafrette.tergnier.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.6485452,
+      "longitude": 3.31235064,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02546-02710-camping-du-vivier-aux-carpes-83",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Sarl Camping International du Vivier aux Carpes",
+      "adresse": "4 rue Charles Voyeux, 02790 Seraucourt-le-Grand",
+      "implantationCommuneInsee": "02710",
+      "implantationCommuneNom": "Seraucourt-le-Grand",
+      "siteWeb": "https://www.camping-picardie.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.7817142,
+      "longitude": 3.2132942,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53044083300016"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-02546-chambres-d-hotes-les-demoiselles-de-picardie-65",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Chambres d'Hôtes les Demoiselles de Picardie",
+      "adresse": "21, rue Mademoiselle, 02300 La Neuville-en-Beine",
+      "implantationCommuneInsee": "02546",
+      "implantationCommuneNom": "La Neuville-en-Beine",
+      "siteWeb": "http://www.chambresdhotes-campagnepicardie.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.6744248,
+      "longitude": 3.1588517,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02546-02056-marotte-292",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Marotte",
+      "adresse": "37 rue du Village, 02300 Beaumont-en-Beine",
+      "implantationCommuneInsee": "02056",
+      "implantationCommuneNom": "Beaumont-en-Beine",
+      "collecteur": "tourisme",
+      "latitude": 49.689467,
+      "longitude": 3.131118,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-02546-trio-logis-523",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Trio'Logis",
+      "adresse": "22 Rue du Vauguyon, 02300 La Neuville-en-Beine",
+      "implantationCommuneInsee": "02546",
+      "implantationCommuneNom": "La Neuville-en-Beine",
+      "siteWeb": "https://fr.airbnb.be/rooms/943141535635769108?source_impression_id=p3_1780317073_P31aMxPH232WMXgH&modal=DESCRIPTION",
+      "collecteur": "tourisme",
+      "latitude": 49.673201,
+      "longitude": 3.1536719,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02546-02173-office-de-tourisme-coeur-de-picard-533",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Coeur de Picard",
+      "adresse": "10 rue Jean Monet BP40070, 02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "siteWeb": "https://www.coeurdepicard.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.6284408,
+      "longitude": 3.2157819,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02546-02691-office-de-tourisme-et-des-congres-du-saint-quentinois-343",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme et des Congrés du Saint-Quentinois",
+      "adresse": "3 rue Emile Zola, 02100 Saint-Quentin",
+      "implantationCommuneInsee": "02691",
+      "implantationCommuneNom": "Saint-Quentin",
+      "siteWeb": "https://www.saint-quentin-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.847837,
+      "longitude": 3.2848176,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02546-agence-france-travail-chauny-02173",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail CHAUNY",
+      "adresse": "25 Rue Jean Monnet 02300 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02546-service-de-gestion-comptable-sgc-chauny-02173",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service de gestion comptable (SGC) - Chauny",
+      "adresse": "5 rue Ferdinand-Buisson 02302 Chauny",
+      "implantationCommuneInsee": "02173",
+      "implantationCommuneNom": "Chauny",
+      "telephone": "03 23 40 21 40",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02546-france-services-chauny-02173",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Chauny",
-      "adresse": "10 Rue Jean Monnet 02300 Chauny",
+      "adresse": "10 rue Jean Monet Hôtel des formations 02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
       "telephone": "03 68 89 00 02",
@@ -280,18 +715,26 @@
         "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
       ],
       "gestionnaire": "Commune de Chauny",
-      "latitude": 49.628632,
-      "longitude": 3.215097,
+      "collecteur": "france-services",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02546-france-services-saint-simon-02694",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Saint-Simon",
-      "adresse": "Place du General de Gaulle 02640 Saint-Simon",
+      "adresse": "Place du Général de Gaulle 02640 Saint-Simon",
       "implantationCommuneInsee": "02694",
       "implantationCommuneNom": "Saint-Simon",
       "telephone": "03 23 65 70 54",
@@ -304,38 +747,50 @@
         "Vendredi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Saint-Simon",
-      "latitude": 49.743925,
-      "longitude": 3.172023,
+      "collecteur": "france-services",
+      "latitude": 49.7457,
+      "longitude": 3.1818,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02546-agence-france-travail-chauny-02173",
+      "idService": "sp-fs-prox-02546-point-justice-de-l-espace-service-public-de-chauny-02173",
       "categorie": "Service public & France Services",
-      "nom": "Agence France Travail CHAUNY",
-      "adresse": "25 Rue Jean Monnet 02300 Chauny",
+      "type": "justice",
+      "nom": "Point-justice de l'Espace service Public de Chauny",
+      "adresse": "02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
+      "telephone": "03 23 20 65 61",
       "gestionnaire": "Administration publique",
-      "latitude": 49.629316,
-      "longitude": 3.21465,
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02546-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-chauny-02173",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Chauny",
-      "adresse": "23 Rue des Déportés 02300 Chauny",
+      "adresse": "23 rue des Déportés 02302 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
       "telephone": "36 46",
@@ -346,150 +801,73 @@
         "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.615785,
-      "longitude": 3.217826,
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02546-point-justice-de-l-espace-service-public-de-chauny-02173",
+      "idService": "sp-fs-prox-02546-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-tergnier-02738",
       "categorie": "Service public & France Services",
-      "nom": "Point-justice de l'Espace service Public de Chauny",
-      "adresse": "Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 20 65 61",
+      "type": "protection_sociale",
+      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Tergnier",
+      "adresse": "133 avenue Jean-Jaurès 02700 Tergnier",
+      "implantationCommuneInsee": "02738",
+      "implantationCommuneNom": "Tergnier",
+      "telephone": "36 46",
+      "siteWeb": "https://www.ameli.fr",
+      "horaires": [
+        "Lundi : 13h30 - 16h30",
+        "Mardi : 08h30 - 12h00 / 13h30 - 16h30",
+        "Jeudi : 08h30 - 12h00"
+      ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.616374,
-      "longitude": 3.2196,
+      "collecteur": "service-public",
+      "latitude": 49.6562,
+      "longitude": 3.2949,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02546-point-justice-du-centre-social-caf-de-chauny-02173",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Point-justice du Centre social CAF de Chauny",
-      "adresse": "Chauny",
+      "adresse": "02300 Chauny",
       "implantationCommuneInsee": "02173",
       "implantationCommuneNom": "Chauny",
       "telephone": "03 64 14 00 29",
       "gestionnaire": "Administration publique",
-      "latitude": 49.616374,
-      "longitude": 3.2196,
+      "collecteur": "service-public",
+      "latitude": 49.6185,
+      "longitude": 3.2192,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02546-service-de-gestion-comptable-sgc-chauny-02173",
-      "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Chauny",
-      "adresse": "5 Rue Ferdinand Buisson 02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "telephone": "03 23 40 21 40",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.612318,
-      "longitude": 3.224805,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02546-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-tergnier-02738",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Tergnier",
-      "adresse": "Rue de la Bonneterie 02700 Tergnier",
-      "implantationCommuneInsee": "02738",
-      "implantationCommuneNom": "Tergnier",
-      "telephone": "03 23 57 52 67",
-      "siteWeb": "https://www.mefduchaunois.com/",
-      "horaires": [
-        "Lundi : 10h30 - 12h30 / 13h30 - 17h30",
-        "Mardi au Jeudi : 08h30 - 12h30 / 13h30 - 17h30",
-        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.659638,
-      "longitude": 3.286324,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-02546-bibliotheque-mediatheque-cugny-02246",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Cugny",
-      "adresse": "02480 Cugny",
-      "implantationCommuneInsee": "02246",
-      "implantationCommuneNom": "Cugny",
-      "latitude": 49.707452,
-      "longitude": 3.155723,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8666975384"
-      }
-    },
-    {
-      "idService": "culture-prox-02546-cinema-lumieres-02173",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Cinéma Lumières",
-      "adresse": "02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "siteWeb": "https://www.cineode.fr/cine-lumieres",
-      "latitude": 49.623159,
-      "longitude": 3.219787,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/120372138"
-      }
-    },
-    {
-      "idService": "culture-prox-02546-bibliotheque-et-mediatheque-de-jussy-02397",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque et médiathèque de Jussy",
-      "adresse": "02480 Jussy",
-      "implantationCommuneInsee": "02397",
-      "implantationCommuneNom": "Jussy",
-      "latitude": 49.723702,
-      "longitude": 3.233265,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/434990640"
-      }
-    },
-    {
-      "idService": "culture-prox-02546-mediatheque-andre-malraux-02173",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Médiathèque André Malraux",
-      "adresse": "28 Rue de la Paix, 02300 Chauny",
-      "implantationCommuneInsee": "02173",
-      "implantationCommuneNom": "Chauny",
-      "siteWeb": "https://www.mediatheque-chauny.net/",
-      "horairesTexte": "Tu 14:30-18:00; We 10:00-12:00,14:00-18:00; Th 14:30-18:00; Fr 10:00-12:00,14:30-18:00; Sa 10:00-12:00,14:00-17:00",
-      "latitude": 49.615625,
-      "longitude": 3.216468,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/120364749"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

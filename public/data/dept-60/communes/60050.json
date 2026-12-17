@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60050-mairie-bazicourt",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Bazicourt",
       "adresse": "23 Rue de la Fontaine 60700 Bazicourt",
@@ -25,240 +26,676 @@
         "Mercredi au Vendredi : 14h00 - 18h00"
       ],
       "gestionnaire": "Commune de Bazicourt",
+      "collecteur": "mairies",
       "latitude": 49.342766,
       "longitude": 2.62245,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60050-pharmacie-du-val-d-halatte-60509",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Val d’Halatte",
-      "adresse": "60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 72 21 27",
-      "horairesTexte": "Mo-Sa 09:00-19:30; Su off",
-      "latitude": 49.317846,
-      "longitude": 2.609999,
+      "idService": "sante-prox-60050-sirene-sante-89158150600013",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Daniela Jimborean",
+      "adresse": "CENTRE HOSPITALIER 8 AVENUE HENRI ADNOT 60200 COMPIEGNE",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "gestionnaire": "FEDERICO GENNUSO",
+      "collecteur": "sante",
+      "latitude": 49.3865024100972,
+      "longitude": 2.7900796788396,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10926972749"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89158150600013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89158150600013"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84490277500015"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60050-professionnel-de-sante-grandfresnoy-60284",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Professionnel de santé — Grandfresnoy",
-      "adresse": "60680 Grandfresnoy",
+      "idService": "sante-prox-60050-sirene-sante-20003465000057",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hospitalisation a Domicile",
+      "adresse": "ZAC DE MERCIERE ZON 3 8 AVENUE HENRI ADNOT 60200 COMPIEGNE",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL COMPIEGNE NOYON (CHICN)",
+      "collecteur": "sante",
+      "latitude": 49.3865024100972,
+      "longitude": 2.7900796788396,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000057"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000057"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60050-finess-600014757",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Santé Pluri-Professionnelle de Sacy le Grand",
+      "adresse": "203 R DU SERGENT GREVIN, 60700, Les Ageux",
+      "implantationCommuneInsee": "60006",
+      "implantationCommuneNom": "Les Ageux",
+      "gestionnaire": "Commune de Les Ageux",
+      "collecteur": "sante",
+      "latitude": 49.3191,
+      "longitude": 2.587,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60050-maison-sante-60006-60006-793-louis-pasteur",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON MEDICALE Cabinet du Dr Maite Hanot-Roy",
+      "adresse": "793 RUE LOUIS PASTEUR, 60700, Les Ageux",
+      "implantationCommuneInsee": "60006",
+      "implantationCommuneNom": "Les Ageux",
+      "telephone": "03 44 72 21 70",
+      "gestionnaire": "Commune de Les Ageux",
+      "collecteur": "sante",
+      "latitude": 49.3191,
+      "longitude": 2.587,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60050-ameli-cabinet-60149-60149-799-compiegne",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr DOMITILLE LEQUETTE (Médecin Généraliste)",
+      "adresse": "799 RUE DE COMPIEGNE, 60710, Chevrières",
+      "implantationCommuneInsee": "60149",
+      "implantationCommuneNom": "Chevrières",
+      "gestionnaire": "Commune de Chevrières",
+      "collecteur": "sante",
+      "latitude": 49.3484,
+      "longitude": 2.6785,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60050-ameli-cabinet-60587-60587-9-paris",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr NICOLAS DECOURBE (Médecin Généraliste)",
+      "adresse": "9 RUE DE PARIS, 60700, Saint-Martin-Longueau",
+      "implantationCommuneInsee": "60587",
+      "implantationCommuneNom": "Saint-Martin-Longueau",
+      "telephone": "03 44 55 06 30",
+      "gestionnaire": "Commune de Saint-Martin-Longueau",
+      "collecteur": "sante",
+      "latitude": 49.3461,
+      "longitude": 2.6008,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60050-ameli-cabinet-60149-60149-582-beauvais",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr VIRGINIE MOET (Médecin Généraliste)",
+      "adresse": "582 RUE DE BEAUVAIS, 60710, Chevrières",
+      "implantationCommuneInsee": "60149",
+      "implantationCommuneNom": "Chevrières",
+      "telephone": "03 44 41 44 33",
+      "gestionnaire": "Commune de Chevrières",
+      "collecteur": "sante",
+      "latitude": 49.3484,
+      "longitude": 2.6785,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60050-sirene-sante-80343418200017",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie des Pres",
+      "adresse": "14 RUE DES PRES 60680 GRANDFRESNOY",
       "implantationCommuneInsee": "60284",
       "implantationCommuneNom": "Grandfresnoy",
-      "latitude": 49.369439,
-      "longitude": 2.656038,
+      "gestionnaire": "PHARMACIE DES PRES",
+      "collecteur": "sante",
+      "latitude": 49.371938199,
+      "longitude": 2.6511686519,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3283868407"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80343418200017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80343418200017"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60050-pharmacie-des-pres-60284",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie des Prés",
-      "adresse": "14 Rue des Prés, 60680 Grandfresnoy",
-      "implantationCommuneInsee": "60284",
-      "implantationCommuneNom": "Grandfresnoy",
-      "telephone": "03 44 41 47 17",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:30; Sa 09:00-12:15,14:00-17:00; Su off",
-      "latitude": 49.371839,
-      "longitude": 2.651287,
+      "idService": "sante-prox-60050-finess-600006829",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Lemaitre",
+      "adresse": "36 Place Saint-Georges, 60710, Chevrières",
+      "implantationCommuneInsee": "60149",
+      "implantationCommuneNom": "Chevrières",
+      "gestionnaire": "Commune de Chevrières",
+      "collecteur": "sante",
+      "latitude": 49.3484,
+      "longitude": 2.6785,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1574362559"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60050-pharmacie-du-champs-de-mars-60509",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Champs de Mars",
-      "adresse": "53 Rue du Chancelier Guérin, 60700 Pont-Sainte-Maxence",
+      "idService": "sante-prox-60050-ameli-pharma-60149-selarl-pharmacie-lemaitre-36-place-saint-georges-60710-chevrieres",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie Lemaitre",
+      "adresse": "36 PLACE SAINT GEORGES, 60710, Chevrières",
+      "implantationCommuneInsee": "60149",
+      "implantationCommuneNom": "Chevrières",
+      "telephone": "03 44 41 69 17",
+      "gestionnaire": "Commune de Chevrières",
+      "collecteur": "sante",
+      "latitude": 49.3484,
+      "longitude": 2.6785,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60050-brigade-de-gendarmerie-pont-sainte-maxence-60509",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Pont-Sainte-Maxence",
+      "adresse": "223 rue Charles Frigaux 60700 Pont-Sainte-Maxence",
       "implantationCommuneInsee": "60509",
       "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 72 21 26",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:30; Sa 09:00-12:15,14:30-17:30; Su off",
-      "latitude": 49.306731,
-      "longitude": 2.602968,
+      "telephone": "03 44 31 71 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.308,
+      "longitude": 2.6151,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1592432004"
-      }
-    },
-    {
-      "idService": "sante-prox-60050-pharmacie-karayan-60509",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Karayan",
-      "adresse": "547 Rue Saint-Paterne, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 72 04 70",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:15-19:15; Sa 09:00-12:00,14:15-18:00; Su off",
-      "latitude": 49.300252,
-      "longitude": 2.627004,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10926770538"
-      }
-    },
-    {
-      "idService": "sante-prox-60050-pharmacie-de-la-mairie-60509",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Mairie",
-      "adresse": "24 Rue Charles Lescot, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 31 64 64",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:15; Sa 09:00-12:30,14:00-18:30; Su off",
-      "latitude": 49.301415,
-      "longitude": 2.605491,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1592432009"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60050-decheterie-de-longueil-sainte-marie-60369",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Longueil-Sainte-Marie",
-      "adresse": "60126 Longueil-Sainte-Marie",
-      "implantationCommuneInsee": "60369",
-      "implantationCommuneNom": "Longueil-Sainte-Marie",
-      "gestionnaire": "CC de la Plaine d'Estrées",
-      "latitude": 49.341833,
-      "longitude": 2.698041,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7866240906"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60050-police-municipale-chevrieres-60149",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Chevrières",
-      "adresse": "Impasse Meurinne 60710 Chevrières",
+      "adresse": "Place Langlois-Meurinne Mairie 60710 Chevrières",
       "implantationCommuneInsee": "60149",
       "implantationCommuneNom": "Chevrières",
-      "latitude": 49.347609,
-      "longitude": 2.682683,
+      "collecteur": "gendarmerie",
+      "latitude": 49.3484,
+      "longitude": 2.6785,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60050-police-municipale-pont-sainte-maxence-60509",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Pont-Sainte-Maxence",
       "adresse": "2 Quai Auguste Deschamps 60700 Pont-Sainte-Maxence",
       "implantationCommuneInsee": "60509",
       "implantationCommuneNom": "Pont-Sainte-Maxence",
       "telephone": "03 44 72 07 17",
+      "collecteur": "gendarmerie",
       "latitude": 49.302354,
       "longitude": 2.603244,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60050-police-municipale-pontpoint-60508",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Pontpoint",
-      "adresse": "984 Rue Saint Gervais 60700 Pontpoint",
+      "adresse": "984 rue Saint-Gervais 60700 Pontpoint",
       "implantationCommuneInsee": "60508",
       "implantationCommuneNom": "Pontpoint",
       "telephone": "06 74 69 82 13",
-      "latitude": 49.299942,
-      "longitude": 2.642061,
+      "collecteur": "gendarmerie",
+      "latitude": 49.3006,
+      "longitude": 2.65,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60050-brigade-de-gendarmerie-pont-sainte-maxence-60509",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Pont-Sainte-Maxence",
-      "adresse": "223 Rue Charles Frigaux 60700 Pont-Sainte-Maxence",
+      "idService": "culture-prox-60050-bibliotheque-60562",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "collecteur": "culture",
+      "latitude": 49.354155,
+      "longitude": 2.544197,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2244880575"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2244880575"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60050-bibliotheque-reine-philiberte-60509",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Théâtre",
+      "nom": "Bibliothèque Reine-Philiberte",
+      "adresse": "60700 Pont-Sainte-Maxence",
       "implantationCommuneInsee": "60509",
       "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 31 71 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.300419,
-      "longitude": 2.597049,
+      "collecteur": "culture",
+      "latitude": 49.300672,
+      "longitude": 2.602427,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/141436792"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/141436792"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60050-france-services-pont-sainte-maxence-60509",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Pont-Sainte-Maxence",
-      "adresse": "51 Rue Charles Lescot 60700 Pont-Sainte-Maxence",
+      "idService": "culture-prox-60050-le-palace-60509",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Le Palace",
+      "adresse": "1 Rue des Pêcheurs, 60700 Pont-Sainte-Maxence",
       "implantationCommuneInsee": "60509",
       "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 61 55 12",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Mercredi : 09h30 - 12h30 / 14h00 - 17h15",
-        "Jeudi : 09h30 - 12h30 / 14h00 - 17h30",
-        "Vendredi : 09h00 - 12h30"
-      ],
-      "gestionnaire": "Commune de Pont-Sainte-Maxence",
-      "latitude": 49.300767,
-      "longitude": 2.605632,
+      "telephone": "03 44 72 28 11",
+      "siteWeb": "https://www.cinepont.fr",
+      "collecteur": "culture",
+      "latitude": 49.302208,
+      "longitude": 2.603553,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/141437036"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/141437036"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60050-france-services-estrees-saint-denis-60223",
+      "idService": "culture-prox-60050-mediatheque-60587",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "Place des Tilleuls, 60700 Saint-Martin-Longueau",
+      "implantationCommuneInsee": "60587",
+      "implantationCommuneNom": "Saint-Martin-Longueau",
+      "telephone": "03 44 29 94 27",
+      "horairesTexte": "Tu 16:00-18:30; We 10:00-12:00,14:00-18:00; Th 15:00-18:00; Fr 16:00-18:00; Sa 10:00-13:00; SH Tu 10:00-12:00,14:00-18:30; SH Th 14:00-18:00; SH Fr 10:00-12:00,16:00-18:00",
+      "collecteur": "culture",
+      "latitude": 49.34166,
+      "longitude": 2.604791,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8927578896"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8927578896"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60050-60562-camping-de-la-frette-775",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Frette",
+      "adresse": "741 RUE DE LABRUYERE, 60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "collecteur": "tourisme",
+      "latitude": 49.352729205,
+      "longitude": 2.5269912662,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53452482200036"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53452482200036"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60050-60013-camping-la-faloise-270",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping la Faloise",
+      "adresse": "1, chemin de l'Ordibée, 60940 Angicourt",
+      "implantationCommuneInsee": "60013",
+      "implantationCommuneNom": "Angicourt",
+      "siteWeb": "https://www.caravaninglafaloise.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.3189001,
+      "longitude": 2.48536801,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60050-60149-chateau-le-quesnoy-87",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Chateau le Quesnoy",
+      "adresse": "1800 lieu dit le Quesnoy, 60710 Chevrières",
+      "implantationCommuneInsee": "60149",
+      "implantationCommuneNom": "Chevrières",
+      "siteWeb": "http://www.chateaulequesnoy.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.3295076,
+      "longitude": 2.66845465,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60050-60563-la-grange-375",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Grange",
+      "adresse": "9 bis rue de la Fontaine, 60190 Sacy-le-Petit",
+      "implantationCommuneInsee": "60563",
+      "implantationCommuneNom": "Sacy-le-Petit",
+      "collecteur": "tourisme",
+      "latitude": 49.360011,
+      "longitude": 2.627902,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60050-60563-le-coulon-298",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le P'Tit Coulon",
+      "adresse": "7 rue de la République, 60190 Sacy-le-Petit",
+      "implantationCommuneInsee": "60563",
+      "implantationCommuneNom": "Sacy-le-Petit",
+      "collecteur": "tourisme",
+      "latitude": 49.3615545,
+      "longitude": 2.62884413,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60050-60175-office-de-tourisme-creil-sud-oise-714",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Creil Sud Oise",
+      "adresse": "6 Avenue Jules Uhry, 60100 Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "siteWeb": "https://www.creilsudoise-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.262951,
+      "longitude": 2.471019,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60050-60509-office-de-tourisme-des-pays-d-oise-et-d-halatte-487",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme des Pays d'Oise et d'Halatte",
+      "adresse": "18 rue Boilet BP 40139, 60721 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "siteWeb": "https://www.oisehalatte-tourisme.eu/",
+      "collecteur": "tourisme",
+      "latitude": 49.3002071,
+      "longitude": 2.6021232,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60050-chambre-de-commerce-et-d-industrie-cci-60-oise-antenne-de-nogent-sur-oise-60463",
       "categorie": "Service public & France Services",
-      "nom": "France services - Estrées-Saint-Denis",
-      "adresse": "2 Rue Guynemer 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 09 62 68",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00",
-        "Mercredi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Estrées-Saint-Denis",
-      "latitude": 49.427154,
-      "longitude": 2.640637,
+      "type": "administration_publique",
+      "nom": "Chambre de commerce et d'industrie (CCI) 60 - Oise - Antenne de Nogent sur Oise",
+      "adresse": "116 rue Charles Somasco Parc d’activités Sud 60180 Nogent sur Oise",
+      "implantationCommuneInsee": "60463",
+      "implantationCommuneNom": "Nogent-sur-Oise",
+      "telephone": "03 44 79 80 81",
+      "siteWeb": "https://www.oise.cci.fr/",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2764,
+      "longitude": 2.4644,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60050-agence-france-travail-creil-bords-de-l-oise-60175",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail CREIL BORDS DE L'OISE",
+      "adresse": "540 Avenue du Tremblay 60100 Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2557,
+      "longitude": 2.4841,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60050-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-liancourt-60360",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Liancourt",
       "adresse": "232 Rue Jules Michelet 60140 Liancourt",
       "implantationCommuneInsee": "60360",
@@ -270,165 +707,161 @@
         "Vendredi : 09h00 - 16h00"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.329516,
       "longitude": 2.468167,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60050-france-services-creil-60175",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Creil",
+      "adresse": "1 rue du Valois Bureau de Poste 60100 Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "telephone": "03 44 73 74 93",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mardi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Creil",
+      "collecteur": "france-services",
+      "latitude": 49.2557,
+      "longitude": 2.4841,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60050-france-services-estrees-saint-denis-60223",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Estrées-Saint-Denis",
+      "adresse": "2 rue Guyemer Bureau de Poste 60190 Estrées-Saint-Denis",
+      "implantationCommuneInsee": "60223",
+      "implantationCommuneNom": "Estrées-Saint-Denis",
+      "telephone": "03 44 09 62 68",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Mardi : 09h00 - 12h00",
+        "Mercredi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Estrées-Saint-Denis",
+      "collecteur": "france-services",
+      "latitude": 49.426,
+      "longitude": 2.6305,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60050-france-services-nogent-sur-oise-60463",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Nogent-sur-Oise",
+      "adresse": "25 avenue Saint-Exupéry France services Pimms Médiation de Nogent-sur-Oise 60180 Nogent-sur-Oise",
+      "implantationCommuneInsee": "60463",
+      "implantationCommuneNom": "Nogent-sur-Oise",
+      "telephone": "09 66 97 52 08",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 16h30",
+        "Vendredi : 09h00 - 12h30"
+      ],
+      "gestionnaire": "Commune de Nogent-sur-Oise",
+      "collecteur": "france-services",
+      "latitude": 49.2764,
+      "longitude": 2.4644,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60050-france-services-pont-sainte-maxence-60509",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Pont-Sainte-Maxence",
+      "adresse": "51 rue Charles-Lescot Bus France services 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "telephone": "03 44 61 55 12",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mercredi : 09h30 - 12h30 / 14h00 - 17h15",
+        "Jeudi : 09h30 - 12h30 / 14h00 - 17h30",
+        "Vendredi : 09h00 - 12h30"
+      ],
+      "gestionnaire": "Commune de Pont-Sainte-Maxence",
+      "collecteur": "france-services",
+      "latitude": 49.308,
+      "longitude": 2.6151,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60050-point-justice-du-centre-penitentiaire-de-liancourt-60360",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice du centre pénitentiaire de Liancourt",
-      "adresse": "Liancourt",
+      "adresse": "60140 Liancourt",
       "implantationCommuneInsee": "60360",
       "implantationCommuneNom": "Liancourt",
       "gestionnaire": "Administration publique",
-      "latitude": 49.329145,
-      "longitude": 2.463267,
+      "collecteur": "service-public",
+      "latitude": 49.3296,
+      "longitude": 2.4656,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60050-agence-france-travail-creil-bords-de-l-oise-60175",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail CREIL BORDS DE L'OISE",
-      "adresse": "540 Avenue du Tremblay 60100 Creil",
-      "implantationCommuneInsee": "60175",
-      "implantationCommuneNom": "Creil",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.2697,
-      "longitude": 2.494314,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60050-agence-france-travail-compiegne-de-lesseps-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail COMPIEGNE DE LESSEPS",
-      "adresse": "5bis Rue Ferdinand de Lesseps 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.395264,
-      "longitude": 2.784558,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60050-chambre-de-commerce-et-d-industrie-cci-60-oise-antenne-de-compiegne-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 60 - Oise - Antenne de Compiègne",
-      "adresse": "5ter Rue Clément Ader 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 79 80 81",
-      "siteWeb": "https://www.oise.cci.fr/",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.394776,
-      "longitude": 2.787902,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60050-chambre-de-commerce-et-d-industrie-cci-60-oise-antenne-de-nogent-sur-oise-60463",
-      "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 60 - Oise - Antenne de Nogent sur Oise",
-      "adresse": "Rue Charles Somasco 60180 Nogent-sur-Oise",
-      "implantationCommuneInsee": "60463",
-      "implantationCommuneNom": "Nogent-sur-Oise",
-      "telephone": "03 44 79 80 81",
-      "siteWeb": "https://www.oise.cci.fr/",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.269108,
-      "longitude": 2.489079,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60050-mediatheque-60587",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque",
-      "adresse": "Place des Tilleuls, 60700 Saint-Martin-Longueau",
-      "implantationCommuneInsee": "60587",
-      "implantationCommuneNom": "Saint-Martin-Longueau",
-      "telephone": "03 44 29 94 27",
-      "horairesTexte": "Tu 16:00-18:30; We 10:00-12:00,14:00-18:00; Th 15:00-18:00; Fr 16:00-18:00; Sa 10:00-13:00; SH Tu 10:00-12:00,14:00-18:30; SH Th 14:00-18:00; SH Fr 10:00-12:00,16:00-18:00",
-      "latitude": 49.34166,
-      "longitude": 2.604791,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8927578896"
-      }
-    },
-    {
-      "idService": "culture-prox-60050-le-palace-60509",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Le Palace",
-      "adresse": "1 Rue des Pêcheurs, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 72 28 11",
-      "siteWeb": "https://www.cinepont.fr",
-      "latitude": 49.302208,
-      "longitude": 2.603553,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/141437036"
-      }
-    },
-    {
-      "idService": "culture-prox-60050-la-manekine-60509",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "La Manekine",
-      "adresse": "60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "latitude": 49.300672,
-      "longitude": 2.602427,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/141436792"
-      }
-    },
-    {
-      "idService": "culture-prox-60050-bibliotheque-reine-philiberte-60509",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Reine-Philiberte",
-      "adresse": "5 Rue Théophile Richard, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "latitude": 49.300524,
-      "longitude": 2.600805,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/141442020"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

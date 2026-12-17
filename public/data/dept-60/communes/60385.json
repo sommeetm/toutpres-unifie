@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60385-mairie-marolles",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Marolles",
       "adresse": "19 Rue de l’Eglise 60890 Marolles",
@@ -22,200 +23,260 @@
         "Jeudi : 17h00 - 18h00"
       ],
       "gestionnaire": "Commune de Marolles",
+      "collecteur": "mairies",
       "latitude": 49.170115,
       "longitude": 3.104034,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60385-pharmacie-rombaux-60380",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60385-finess-600100119",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hopital Local de Nanteuil le Haudouin",
+      "adresse": "15 R BEAUREGARD, 60440, Boissy-Fresnoy",
+      "implantationCommuneInsee": "60079",
+      "implantationCommuneNom": "Boissy-Fresnoy",
+      "gestionnaire": "Commune de Boissy-Fresnoy",
+      "collecteur": "sante",
+      "latitude": 49.166,
+      "longitude": 2.8885,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60385-sirene-sante-38337886600032",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Laurent Benitah",
+      "adresse": "MAISON MEDICALE DE BETZ LOT DU VALAT 60620 BETZ",
+      "implantationCommuneInsee": "60069",
+      "implantationCommuneNom": "Betz",
+      "gestionnaire": "LAURENT BENITAH",
+      "collecteur": "sante",
+      "latitude": 49.1552,
+      "longitude": 2.9426,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38337886600032"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38337886600032"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60385-sirene-sante-85241825000019",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "SELARL Benitah Laurent",
+      "adresse": "MAISON MEDICALE DE BETZ RUE DU VALET 60620 BETZ",
+      "implantationCommuneInsee": "60069",
+      "implantationCommuneNom": "Betz",
+      "gestionnaire": "SELARL BENITAH LAURENT",
+      "collecteur": "sante",
+      "latitude": 49.158042955,
+      "longitude": 2.953561648,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85241825000019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85241825000019"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60385-ameli-cabinet-60005-60005-20-marche",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr FLORENTINA FAUREANU (Médecin Généraliste)",
+      "adresse": "20 PLACE DU MARCHE, 60620, Acy-en-Multien",
+      "implantationCommuneInsee": "60005",
+      "implantationCommuneNom": "Acy-en-Multien",
+      "telephone": "06 75 78 70 62",
+      "gestionnaire": "Commune de Acy-en-Multien",
+      "collecteur": "sante",
+      "latitude": 49.1101,
+      "longitude": 2.9537,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60385-ameli-cabinet-60176-60176-23-jeanne-d-arc",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr IRENE BORONCZYK SZPYTMA (Médecin Généraliste)",
+      "adresse": "23 RUE JEANNE D ARC, 60800, Crépy-en-Valois",
+      "implantationCommuneInsee": "60176",
+      "implantationCommuneNom": "Crépy-en-Valois",
+      "telephone": "03 44 59 11 39",
+      "gestionnaire": "Commune de Crépy-en-Valois",
+      "collecteur": "sante",
+      "latitude": 49.2366,
+      "longitude": 2.8998,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60385-ameli-cabinet-60380-60380-33-meaux",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr LEILA MEMET (Médecin Généraliste)",
+      "adresse": "33 RUE DE MEAUX, 60890, Mareuil-sur-Ourcq",
+      "implantationCommuneInsee": "60380",
+      "implantationCommuneNom": "Mareuil-sur-Ourcq",
+      "telephone": "03 44 88 70 03",
+      "gestionnaire": "Commune de Mareuil-sur-Ourcq",
+      "collecteur": "sante",
+      "latitude": 49.1393,
+      "longitude": 3.0719,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60385-sirene-sante-80376645000024",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie Rombaux",
-      "adresse": "8 Place Marius Haussy, 60890 Mareuil-sur-Ourcq",
+      "adresse": "8 PLACE MARIUS HAUSSY 60890 MAREUIL-SUR-OURCQ",
+      "implantationCommuneInsee": "60380",
+      "implantationCommuneNom": "Mareuil-sur-Ourcq",
+      "gestionnaire": "PHARMACIE ROMBAUX",
+      "collecteur": "sante",
+      "latitude": 49.137622916,
+      "longitude": 3.0778269408,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80376645000024"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80376645000024"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60385-finess-600004188",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Rombaux",
+      "adresse": "8 Place Marius Haussy, 60890, Autheuil-en-Valois",
+      "implantationCommuneInsee": "60031",
+      "implantationCommuneNom": "Autheuil-en-Valois",
+      "gestionnaire": "Commune de Autheuil-en-Valois",
+      "collecteur": "sante",
+      "latitude": 49.1781,
+      "longitude": 3.0615,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60385-ameli-pharma-60380-selarl-pharmacie-rombaux-8-place-marius-haussy-60890-mareuil-sur-ourcq",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie ROMBAUX",
+      "adresse": "8 PLACE MARIUS HAUSSY, 60890, Mareuil-sur-Ourcq",
       "implantationCommuneInsee": "60380",
       "implantationCommuneNom": "Mareuil-sur-Ourcq",
       "telephone": "03 44 87 39 97",
-      "horairesTexte": "Mo 14:00-19:00; Tu 09:00-17:00; We-Fr 09:00-12:00,14:00-19:00; Sa 09:00-15:00; Su off",
-      "latitude": 49.137788,
-      "longitude": 3.077394,
+      "gestionnaire": "Commune de Mareuil-sur-Ourcq",
+      "collecteur": "sante",
+      "latitude": 49.1393,
+      "longitude": 3.0719,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9911248212"
-      }
-    },
-    {
-      "idService": "sante-prox-60385-pharmacie-delahaye-servais-60069",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Delahaye Servais",
-      "adresse": "16 Rue de la Libération, 60620 Betz",
-      "implantationCommuneInsee": "60069",
-      "implantationCommuneNom": "Betz",
-      "telephone": "03 44 87 20 18",
-      "horairesTexte": "Mo-Fr 08:45-12:15,14:00-19:30; Sa 08:45-12:15,14:00-17:30; Su off",
-      "latitude": 49.156257,
-      "longitude": 2.954167,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3659118157"
-      }
-    },
-    {
-      "idService": "sante-prox-60385-centre-medical-60069",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Centre médical",
-      "adresse": "60620 Betz",
-      "implantationCommuneInsee": "60069",
-      "implantationCommuneNom": "Betz",
-      "latitude": 49.158088,
-      "longitude": 2.95363,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/177801404"
-      }
-    },
-    {
-      "idService": "sante-prox-60385-pharmacie-g-mougenot-frapin-60005",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie G. Mougenot Frapin",
-      "adresse": "36 Rue de la Libération, 60620 Acy-en-Multien",
-      "implantationCommuneInsee": "60005",
-      "implantationCommuneNom": "Acy-en-Multien",
-      "telephone": "03 44 87 22 63",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:30; Sa 09:00-13:00; Su off",
-      "latitude": 49.1024,
-      "longitude": 2.954487,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3350798754"
-      }
-    },
-    {
-      "idService": "sante-prox-60385-stephanie-bordeaux-60176",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Stéphanie Bordeaux",
-      "adresse": "16 Rue Jean-Jacques Rousseau, 60800 Crépy-en-Valois",
-      "implantationCommuneInsee": "60176",
-      "implantationCommuneNom": "Crépy-en-Valois",
-      "latitude": 49.235259,
-      "longitude": 2.890571,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6164316410"
-      }
-    },
-    {
-      "idService": "sante-prox-60385-hopital-local-de-crepy-en-valois-60176",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Hôpital local de Crépy-en-Valois",
-      "adresse": "60800 Crépy-en-Valois",
-      "implantationCommuneInsee": "60176",
-      "implantationCommuneNom": "Crépy-en-Valois",
-      "telephone": "03 44 59 11 19",
-      "siteWeb": "https://www.hopital-crepyenvalois.fr/maisons-de-retraite/",
-      "latitude": 49.234049,
-      "longitude": 2.888281,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/708827242"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60385-dechetterie-de-betz-60020",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Betz",
-      "adresse": "Rue Beauxis Lagrave, 60620 Antilly",
-      "implantationCommuneInsee": "60020",
-      "implantationCommuneNom": "Antilly",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-betz/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "Verdi",
-      "latitude": 49.15373,
-      "longitude": 2.966397,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3256406074"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60385-decheterie-de-crepy-en-valois-60552",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Crépy-en-Valois",
-      "adresse": "60800 Rouville",
-      "implantationCommuneInsee": "60552",
-      "implantationCommuneNom": "Rouville",
-      "telephone": "03 44 39 54 21",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-crepy-en-valois/",
-      "horairesTexte": "Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.219467,
-      "longitude": 2.898874,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/539633515"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60385-decheterie-de-crepy-en-valois-60176",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Crépy-en-Valois",
-      "adresse": "60800 Crépy-en-Valois",
-      "implantationCommuneInsee": "60176",
-      "implantationCommuneNom": "Crépy-en-Valois",
-      "gestionnaire": "CC du Pays de Valois",
-      "latitude": 49.234092,
-      "longitude": 2.898864,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4914427550"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60385-plateforme-de-compostage-60489",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Plateforme de compostage",
-      "adresse": "60440 Péroy-les-Gombries",
-      "implantationCommuneInsee": "60489",
-      "implantationCommuneNom": "Péroy-les-Gombries",
-      "gestionnaire": "CC du Pays de Valois",
-      "latitude": 49.149185,
-      "longitude": 2.843513,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1169027018"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60385-brigade-de-gendarmerie-betz-60069",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Betz",
-      "adresse": "27 Rue du Valet 60620 Betz",
+      "adresse": "27 rue du Valet 60620 Betz",
       "implantationCommuneInsee": "60069",
       "implantationCommuneNom": "Betz",
       "telephone": "03 44 87 88 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.158592,
-      "longitude": 2.953242,
+      "collecteur": "gendarmerie",
+      "latitude": 49.1552,
+      "longitude": 2.9426,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60385-brigade-de-gendarmerie-crepy-en-valois-60176",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Crépy-en-Valois",
       "adresse": "9 Rue des Erables 60800 Crépy-en-Valois",
@@ -223,16 +284,24 @@
       "implantationCommuneNom": "Crépy-en-Valois",
       "telephone": "03 44 94 50 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.224744,
       "longitude": 2.902291,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60385-brigade-de-gendarmerie-motorisee-crepy-en-valois-60176",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie motorisée - Crépy-en-Valois",
       "adresse": "9 Rue des Erables 60800 Crépy-en-Valois",
@@ -240,100 +309,375 @@
       "implantationCommuneNom": "Crépy-en-Valois",
       "telephone": "03 44 94 28 24",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.224744,
       "longitude": 2.902291,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60385-police-municipale-crepy-en-valois-60176",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Crépy-en-Valois",
       "adresse": "60b Rue de Soissons 60800 Crépy-en-Valois",
       "implantationCommuneInsee": "60176",
       "implantationCommuneNom": "Crépy-en-Valois",
       "telephone": "03 44 59 00 52",
+      "collecteur": "gendarmerie",
       "latitude": 49.234292,
       "longitude": 2.898696,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60385-france-services-betz-60069",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Betz",
-      "adresse": "1 Rue de la Fraternite 60620 Betz",
-      "implantationCommuneInsee": "60069",
-      "implantationCommuneNom": "Betz",
-      "telephone": "03 44 87 44 59",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 09h00 - 12h30 / 13h30 - 17h00",
-        "Mardi : 13h30 - 17h00",
-        "Mercredi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Commune de Betz",
-      "latitude": 49.159855,
-      "longitude": 2.95234,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60385-france-services-crepy-en-valois-60176",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Crépy-en-Valois",
-      "adresse": "24 Avenue du President Kennedy 60800 Crépy-en-Valois",
+      "idService": "culture-prox-60385-bibliotheque-municipale-60176",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale",
+      "adresse": "1 Place Jean-Philippe Rameau, 60800 Crépy-en-Valois",
       "implantationCommuneInsee": "60176",
       "implantationCommuneNom": "Crépy-en-Valois",
-      "telephone": "03 64 23 00 53",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 13h30 - 17h30",
-        "Mardi : 09h00 - 12h00",
-        "Mercredi : 09h00 - 12h00 / 13h00 - 17h30",
-        "Jeudi : 13h30 - 19h00",
-        "Vendredi : 13h30 - 17h30"
-      ],
-      "gestionnaire": "Commune de Crépy-en-Valois",
-      "latitude": 49.226875,
-      "longitude": 2.884891,
+      "telephone": "03 44 87 92 53",
+      "horairesTexte": "Tu,Th 14:00-18:30; We,Fr 10:00-12:30,14:00-18:30; Sa 10:00-12:30,14:00-17:00; Mo,Su off",
+      "collecteur": "culture",
+      "latitude": 49.226326,
+      "longitude": 2.882306,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1160944867"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1160944867"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60385-france-services-nanteuil-le-haudouin-multisites-60446",
+      "idService": "culture-prox-60385-les-toiles-60176",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Les Toiles",
+      "adresse": "Boulevard Victor Hugo, 60800 Crépy-en-Valois",
+      "implantationCommuneInsee": "60176",
+      "implantationCommuneNom": "Crépy-en-Valois",
+      "siteWeb": "https://www.les-toiles-cinemas.fr/",
+      "collecteur": "culture",
+      "latitude": 49.231534,
+      "longitude": 2.890229,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/248028523"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/248028523"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60385-musee-de-l-archerie-et-du-valois-60176",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée de l'archerie et du Valois",
+      "adresse": "60800 Crépy-en-Valois",
+      "implantationCommuneInsee": "60176",
+      "implantationCommuneNom": "Crépy-en-Valois",
+      "telephone": "03 44 59 21 97",
+      "siteWeb": "https://www.musee-archerie-valois.fr/",
+      "collecteur": "culture",
+      "latitude": 49.236709,
+      "longitude": 2.883381,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1160962776"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1160962776"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60385-treuil-a-manege-du-puits-a-daubin-60207",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Treuil à Manège du Puits à Daubin",
+      "adresse": "60123 Éméville",
+      "implantationCommuneInsee": "60207",
+      "implantationCommuneNom": "Éméville",
+      "siteWeb": "https://www.rochesetcarrieres.fr/roches-carri%C3%A8res/le-treuil-%C3%A0-manege/",
+      "collecteur": "culture",
+      "latitude": 49.279407,
+      "longitude": 3.024423,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10753675521"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10753675521"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60385-60005-camping-de-l-ancien-moulin-725",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de l'Ancien Moulin",
+      "adresse": "Route De Rosoy, 60620 Acy-en-Multien",
+      "implantationCommuneInsee": "60005",
+      "implantationCommuneNom": "Acy-en-Multien",
+      "siteWeb": "http://www.campingdelancienmoulin.com",
+      "collecteur": "tourisme",
+      "latitude": 49.101613,
+      "longitude": 2.957557,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60385-60548-le-bois-de-rosoy-159",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Bois de Rosoy",
+      "adresse": "4 chemin des Gendarmes, 60620 Rosoy-en-Multien",
+      "implantationCommuneInsee": "60548",
+      "implantationCommuneNom": "Rosoy-en-Multien",
+      "siteWeb": "https://www.leboisderosoy.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.0975367,
+      "longitude": 2.9997697,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60385-60448-gite-esprit-campagne-762",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gite Esprit Campagne",
+      "adresse": "68 RUE LOUIS FAUSSARD, 60890 Neufchelles",
+      "implantationCommuneInsee": "60448",
+      "implantationCommuneNom": "Neufchelles",
+      "collecteur": "tourisme",
+      "latitude": 49.1134184457748,
+      "longitude": 3.05970919266732,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94082940100014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94082940100014"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60385-60031-le-clos-nicole-459",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Clos Nicole",
+      "adresse": "21 rue Lavoisier, 60890 Autheuil-en-Valois",
+      "implantationCommuneInsee": "60031",
+      "implantationCommuneNom": "Autheuil-en-Valois",
+      "collecteur": "tourisme",
+      "latitude": 49.181166,
+      "longitude": 3.056469,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60385-60020-le-gue-356",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Gué",
+      "adresse": "La Clergie, 60620 Antilly",
+      "implantationCommuneInsee": "60020",
+      "implantationCommuneNom": "Antilly",
+      "collecteur": "tourisme",
+      "latitude": 49.1559097,
+      "longitude": 2.9876482,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60385-60176-office-de-tourisme-du-pays-de-valois-715",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Pays de Valois",
+      "adresse": "82 rue nationale, 60800 Crépy-en-Valois",
+      "implantationCommuneInsee": "60176",
+      "implantationCommuneNom": "Crépy-en-Valois",
+      "siteWeb": "http://www.valois-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.2373598,
+      "longitude": 2.8880185,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60385-60491-office-de-tourisme-pierrefonds-lisieres-de-l-oise-488",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Pierrefonds, Lisières de l'Oise",
+      "adresse": "1 Place de l'Hôtel de Ville, 60350 Pierrefonds",
+      "implantationCommuneInsee": "60491",
+      "implantationCommuneNom": "Pierrefonds",
+      "siteWeb": "https://www.compiegne-pierrefonds.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.3474293,
+      "longitude": 2.9776568,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60385-agence-france-travail-crepy-en-valois-60176",
       "categorie": "Service public & France Services",
-      "nom": "France services - Nanteuil-le-Haudouin (multisites)",
-      "adresse": "7b Rue Ernest Legrand 60440 Nanteuil-le-Haudouin",
-      "implantationCommuneInsee": "60446",
-      "implantationCommuneNom": "Nanteuil-le-Haudouin",
-      "telephone": "03 44 88 37 90",
-      "siteWeb": "https://www.france-services.gouv.fr",
+      "type": "emploi",
+      "nom": "Agence France Travail CREPY EN VALOIS",
+      "adresse": "5 Rue Blaise Pascal 60800 Crépy-en-Valois",
+      "implantationCommuneInsee": "60176",
+      "implantationCommuneNom": "Crépy-en-Valois",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
       "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 13h00 - 17h00"
+        "Lundi au Vendredi : 08h30 - 12h30"
       ],
-      "gestionnaire": "Commune de Nanteuil-le-Haudouin",
-      "latitude": 49.140729,
-      "longitude": 2.811686,
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2366,
+      "longitude": 2.8998,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60385-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-crepy-en-valois-60176",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Crépy-en-Valois",
+      "adresse": "62 route de Soissons 60801 Crépy-en-Valois Cedex",
+      "implantationCommuneInsee": "60176",
+      "implantationCommuneNom": "Crépy-en-Valois",
+      "telephone": "03 44 59 44 00",
+      "siteWeb": "https://www.mlej.fr/",
+      "horaires": [
+        "Lundi : 13h30 - 17h00",
+        "Mardi au Jeudi : 08h30 - 12h30 / 13h30 - 17h30",
+        "Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2366,
+      "longitude": 2.8998,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60385-france-services-attichy-60025",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Attichy",
-      "adresse": "4 Voie industrielle 60350 Attichy",
+      "adresse": "4 voie Industrielle Lisières de l'Oise 60350 Attichy",
       "implantationCommuneInsee": "60025",
       "implantationCommuneNom": "Attichy",
       "telephone": "03 44 42 72 25",
@@ -346,136 +690,133 @@
         "Vendredi : 09h00 - 12h00 / 13h30 - 17h30"
       ],
       "gestionnaire": "Commune de Attichy",
-      "latitude": 49.405818,
-      "longitude": 3.046171,
+      "collecteur": "france-services",
+      "latitude": 49.425,
+      "longitude": 3.0441,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60385-france-services-betz-60069",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Betz",
+      "adresse": "1 rue de la Fraternité 60620 Betz",
+      "implantationCommuneInsee": "60069",
+      "implantationCommuneNom": "Betz",
+      "telephone": "03 44 87 44 59",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 09h00 - 12h30 / 13h30 - 17h00",
+        "Mardi : 13h30 - 17h00",
+        "Mercredi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Betz",
+      "collecteur": "france-services",
+      "latitude": 49.1552,
+      "longitude": 2.9426,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60385-france-services-crepy-en-valois-60176",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Crépy-en-Valois",
+      "adresse": "24 avenue du Président Kennedy 60800 Crépy-en-Valois",
+      "implantationCommuneInsee": "60176",
+      "implantationCommuneNom": "Crépy-en-Valois",
+      "telephone": "03 64 23 00 53",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 13h30 - 17h30",
+        "Mardi : 09h00 - 12h00",
+        "Mercredi : 09h00 - 12h00 / 13h00 - 17h30",
+        "Jeudi : 13h30 - 19h00",
+        "Vendredi : 13h30 - 17h30"
+      ],
+      "gestionnaire": "Commune de Crépy-en-Valois",
+      "collecteur": "france-services",
+      "latitude": 49.2366,
+      "longitude": 2.8998,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60385-france-services-nanteuil-le-haudouin-multisites-60446",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Nanteuil-le-Haudouin (multisites)",
+      "adresse": "7b rue Ernest Legrand 60440 Nanteuil-le-Haudouin",
+      "implantationCommuneInsee": "60446",
+      "implantationCommuneNom": "Nanteuil-le-Haudouin",
+      "telephone": "03 44 88 37 90",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 13h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de Nanteuil-le-Haudouin",
+      "collecteur": "france-services",
+      "latitude": 49.1393,
+      "longitude": 2.813,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60385-point-justice-de-la-france-services-d-attichy-60025",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "Point-justice de la France services d'Attichy",
-      "adresse": "Attichy",
+      "adresse": "60350 Attichy",
       "implantationCommuneInsee": "60025",
       "implantationCommuneNom": "Attichy",
       "telephone": "03 44 42 72 25",
       "gestionnaire": "Commune de Attichy",
-      "latitude": 49.419568,
-      "longitude": 3.043308,
+      "collecteur": "france-services",
+      "latitude": 49.425,
+      "longitude": 3.0441,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60385-agence-france-travail-crepy-en-valois-60176",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail CREPY EN VALOIS",
-      "adresse": "5 Rue Blaise Pascal 60800 Crépy-en-Valois",
-      "implantationCommuneInsee": "60176",
-      "implantationCommuneNom": "Crépy-en-Valois",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.224349,
-      "longitude": 2.915153,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60385-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-crepy-en-valois-60176",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Crépy-en-Valois",
-      "adresse": "62 Rue de Soissons 60800 Crépy-en-Valois",
-      "implantationCommuneInsee": "60176",
-      "implantationCommuneNom": "Crépy-en-Valois",
-      "telephone": "03 44 59 44 00",
-      "siteWeb": "https://www.mlej.fr/",
-      "horaires": [
-        "Lundi : 13h30 - 17h00",
-        "Mardi au Jeudi : 08h30 - 12h30 / 13h30 - 17h30",
-        "Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.234416,
-      "longitude": 2.899926,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60385-treuil-a-manege-du-puits-a-daubin-60207",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Treuil à Manège du Puits à Daubin",
-      "adresse": "60123 Éméville",
-      "implantationCommuneInsee": "60207",
-      "implantationCommuneNom": "Éméville",
-      "siteWeb": "https://www.rochesetcarrieres.fr/roches-carri%C3%A8res/le-treuil-%C3%A0-manege/",
-      "latitude": 49.279407,
-      "longitude": 3.024423,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10753675521"
-      }
-    },
-    {
-      "idService": "culture-prox-60385-les-toiles-60176",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Les Toiles",
-      "adresse": "Boulevard Victor Hugo, 60800 Crépy-en-Valois",
-      "implantationCommuneInsee": "60176",
-      "implantationCommuneNom": "Crépy-en-Valois",
-      "siteWeb": "https://www.les-toiles-cinemas.fr/",
-      "latitude": 49.231534,
-      "longitude": 2.890229,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/248028523"
-      }
-    },
-    {
-      "idService": "culture-prox-60385-bibliotheque-municipale-60176",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "1 Place Jean-Philippe Rameau, 60800 Crépy-en-Valois",
-      "implantationCommuneInsee": "60176",
-      "implantationCommuneNom": "Crépy-en-Valois",
-      "telephone": "03 44 87 92 53",
-      "horairesTexte": "Tu,Th 14:00-18:30; We,Fr 10:00-12:30,14:00-18:30; Sa 10:00-12:30,14:00-17:00; Mo,Su off",
-      "latitude": 49.226326,
-      "longitude": 2.882306,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1160944867"
-      }
-    },
-    {
-      "idService": "culture-prox-60385-musee-de-l-archerie-et-du-valois-60176",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée de l'archerie et du Valois",
-      "adresse": "60800 Crépy-en-Valois",
-      "implantationCommuneInsee": "60176",
-      "implantationCommuneNom": "Crépy-en-Valois",
-      "telephone": "03 44 59 21 97",
-      "siteWeb": "https://www.musee-archerie-valois.fr/",
-      "latitude": 49.236709,
-      "longitude": 2.883381,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1160962776"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

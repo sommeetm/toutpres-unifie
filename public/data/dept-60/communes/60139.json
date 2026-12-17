@@ -12,9 +12,10 @@
     {
       "idService": "mairie-60139-mairie-chambly",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Chambly",
-      "adresse": "Place de l'Hôtel de Ville 60230 Chambly",
+      "adresse": "Place de l'Hôtel-de-Ville 60230 Chambly",
       "implantationCommuneInsee": "60139",
       "implantationCommuneNom": "Chambly",
       "telephone": "01 39 37 44 00",
@@ -28,287 +29,546 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Chambly",
-      "latitude": 49.166542,
-      "longitude": 2.244338,
+      "collecteur": "mairies",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-60139-pharmacie-gambier-3776036657",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Gambier",
-      "adresse": "1 Rue Marc Seguin, 60230 Chambly",
+      "idService": "sante-prox-60139-finess-600010474",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Gcs Hôpital de Chantilly - les Jockeys",
+      "adresse": "12 AV DU GENERAL LECLERC, 60270, Gouvieux",
+      "implantationCommuneInsee": "60282",
+      "implantationCommuneNom": "Gouvieux",
+      "gestionnaire": "Commune de Gouvieux",
+      "collecteur": "sante",
+      "latitude": 49.19,
+      "longitude": 2.4161,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60139-sirene-sante-34826935800043",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hassan Tarraf",
+      "adresse": "12 AVENUE DU GENERAL LECLERC 60500 CHANTILLY",
+      "implantationCommuneInsee": "60141",
+      "implantationCommuneNom": "Chantilly",
+      "gestionnaire": "HASSAN TARRAF",
+      "collecteur": "sante",
+      "latitude": 49.1818900328711,
+      "longitude": 2.45810638520224,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34826935800043"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34826935800043"
+        }
+      ]
+    },
+    {
+      "idService": "maison-sante-60139-60139-120-raymond-joly",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON de SANTE MADELEINE Cabinet du Dr Carole Gourgand",
+      "adresse": "120 RUE RAYMOND JOLY, 60230, Chambly",
       "implantationCommuneInsee": "60139",
       "implantationCommuneNom": "Chambly",
-      "telephone": "01 39 37 20 48",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-18:00; Su off",
-      "latitude": 49.170808,
-      "longitude": 2.246302,
+      "telephone": "03 44 65 74 44",
+      "gestionnaire": "Commune de Chambly",
+      "collecteur": "sante",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3776036657"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-60139-pharmacie-chambly-centre-5486299143",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60139-maison-sante-60086-60086-7-neuve",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON MEDICALE Cabinet du Dr Amelie Pianta",
+      "adresse": "7 RUE NEUVE, 60820, Boran-sur-Oise",
+      "implantationCommuneInsee": "60086",
+      "implantationCommuneNom": "Boran-sur-Oise",
+      "telephone": "03 44 57 69 44",
+      "gestionnaire": "Commune de Boran-sur-Oise",
+      "collecteur": "sante",
+      "latitude": 49.1728,
+      "longitude": 2.3471,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "siret:90987720100014",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Marie Marchand",
+      "adresse": "MAISON DE SANTE MADELEINE BRES 120 RUE RAYMOND JOLY 60230 CHAMBLY",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "gestionnaire": "MARIE MARCHAND (MARIE MARCHAND)",
+      "collecteur": "sante",
+      "latitude": 49.169051644,
+      "longitude": 2.2506159346,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90987720100014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90987720100014"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60139-sirene-sante-84145862300037",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Nathalie Alberic Hartmann (alberic)",
+      "adresse": "LA MAISON MEDICALE 7 RUE NEUVE 60820 BORAN-SUR-OISE",
+      "implantationCommuneInsee": "60086",
+      "implantationCommuneNom": "Boran-sur-Oise",
+      "gestionnaire": "NATHALIE ALBERIC HARTMANN (ALBERIC)",
+      "collecteur": "sante",
+      "latitude": 49.166814040041,
+      "longitude": 2.36119972468498,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84145862300037"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84145862300037"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-cabinet-60139-60139-77-andre-caron",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr CLAUDINE CHICAN (Médecin Généraliste)",
+      "adresse": "77 RUE ANDRE CARON, 60230, Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "telephone": "01 30 28 23 15",
+      "gestionnaire": "Commune de Chambly",
+      "collecteur": "sante",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60139-ameli-cabinet-60450-60450-22-tiburce-lefevre",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr FRANCOIS ALLAY (Médecin Généraliste)",
+      "adresse": "22 PLACE TIBURCE LEFEVRE, 60530, Neuilly-en-Thelle",
+      "implantationCommuneInsee": "60450",
+      "implantationCommuneNom": "Neuilly-en-Thelle",
+      "telephone": "09 79 68 05 44",
+      "gestionnaire": "Commune de Neuilly-en-Thelle",
+      "collecteur": "sante",
+      "latitude": 49.2281,
+      "longitude": 2.2769,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60139-ameli-cabinet-60398-60398-3-ambroise-croizat",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr JEAN YVES GANDOLFO (Médecin Généraliste)",
+      "adresse": "3 RUE AMBROISE CROIZAT, 60530, Le Mesnil-en-Thelle",
+      "implantationCommuneInsee": "60398",
+      "implantationCommuneNom": "Le Mesnil-en-Thelle",
+      "gestionnaire": "Commune de Le Mesnil-en-Thelle",
+      "collecteur": "sante",
+      "latitude": 49.1732,
+      "longitude": 2.2819,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60139-ameli-cabinet-60088-60088-maison-quartier",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MAME COUMBA DIAKHITE (Médecin Généraliste)",
+      "adresse": "MAISON DE QUARTIER, 60540, Bornel",
+      "implantationCommuneInsee": "60088",
+      "implantationCommuneNom": "Bornel",
+      "gestionnaire": "Commune de Bornel",
+      "collecteur": "sante",
+      "latitude": 49.2089,
+      "longitude": 2.1915,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-cabinet-60139-60139-120-raymond-joly",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (4 Médecins Généralistes : Dr RAPHAEL de OLIVEIRA, Dr CAROLE GOURGAND, Dr MELANIE HOULLEMARE…)",
+      "adresse": "120 RUE RAYMOND JOLY, 60230, Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "telephone": "03 44 65 74 44",
+      "gestionnaire": "Commune de Chambly",
+      "collecteur": "sante",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "siret:79769678800018",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Grande Pharmacie des Portes de l'Oise",
+      "adresse": "CTRECOMMERCIAL ZAC DES PORTES DE L OISE 60230 CHAMBLY",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "gestionnaire": "GRANDE PHARMACIE DES PORTES DE L'OISE",
+      "collecteur": "sante",
+      "latitude": 49.156959449,
+      "longitude": 2.2534633847,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79769678800018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79769678800018"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-60139-pharmacie-chambly-centre-79-place-de-l-hotel-de-ville-60230-chambly",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie Chambly Centre",
-      "adresse": "79 Place de l'Hôtel de Ville, 60230 Chambly",
+      "adresse": "79 PLACE DE L HOTEL DE VILLE, 60230, Chambly",
       "implantationCommuneInsee": "60139",
       "implantationCommuneNom": "Chambly",
       "telephone": "01 34 70 50 09",
-      "horairesTexte": "Mo-Fr 09:00-13:00,14:00-19:00; Sa 09:00-13:00,14:00-17:30",
-      "latitude": 49.166531,
-      "longitude": 2.24399,
+      "gestionnaire": "Commune de Chambly",
+      "collecteur": "sante",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5486299143"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-60139-maison-de-sante-madeleine-bres-9178796694",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Maison de Santé Madeleine Brès",
-      "adresse": "60230 Chambly",
+      "idService": "siret:91236929500015",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Chambly Centre",
+      "adresse": "79 PLACE DE L'HOTEL DE VILLE 60230 CHAMBLY",
       "implantationCommuneInsee": "60139",
       "implantationCommuneNom": "Chambly",
-      "telephone": "01 39 99 42 00",
-      "siteWeb": "https://www.ville-chambly.fr/mes-services/solidarite-et-sante/sante/la-maison-de-sante-pluridisciplinaire",
-      "latitude": 49.169452,
-      "longitude": 2.251737,
+      "gestionnaire": "PHARMACIE CHAMBLY CENTRE (PHARMACIE CHAMBLY CENTRE)",
+      "collecteur": "sante",
+      "latitude": 49.166564028,
+      "longitude": 2.2438710011,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9178796694"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91236929500015"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91236929500015"
+        }
+      ]
     },
     {
-      "idService": "sante-60139-chambly-pharma-10924865992",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Chambly Pharma",
-      "adresse": "Rue François Truffaut, 60230 Chambly",
+      "idService": "ameli-pharma-60139-pharmacie-cohen-rue-isaac-newton-60230-chambly",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Cohen",
+      "adresse": "RUE ISAAC NEWTON, 60230, Chambly",
       "implantationCommuneInsee": "60139",
       "implantationCommuneNom": "Chambly",
       "telephone": "01 34 70 51 37",
-      "siteWeb": "https://grandepharmaciedesportesdeloise.pharminfo.fr/",
-      "horairesTexte": "Mo-Sa 09:00-20:00; Su off",
-      "latitude": 49.156104,
-      "longitude": 2.257638,
+      "gestionnaire": "Commune de Chambly",
+      "collecteur": "sante",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10924865992"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-60139-e-leclerc-parapharmacie-10924958650",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "E.Leclerc Parapharmacie",
-      "adresse": "Rue François Truffaut, 60230 Chambly",
-      "implantationCommuneInsee": "60139",
-      "implantationCommuneNom": "Chambly",
-      "telephone": "01 30 28 93 00",
-      "horairesTexte": "Mo-Sa 09:00-20:00; Su off",
-      "latitude": 49.156391,
-      "longitude": 2.258231,
+      "idService": "sante-prox-60139-finess-600002380",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Bornel",
+      "adresse": "48 Rue Pasteur, 60540, Belle-Église",
+      "implantationCommuneInsee": "60060",
+      "implantationCommuneNom": "Belle-Église",
+      "gestionnaire": "Commune de Belle-Église",
+      "collecteur": "sante",
+      "latitude": 49.1886,
+      "longitude": 2.2136,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10924958650"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-60139-centre-de-sante-chambly-13730951660",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Centre de Santé Chambly",
-      "adresse": "60230 Chambly",
-      "implantationCommuneInsee": "60139",
-      "implantationCommuneNom": "Chambly",
-      "telephone": "01 83 93 60 90",
-      "latitude": 49.155404,
-      "longitude": 2.255008,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13730951660"
-      }
-    },
-    {
-      "idService": "sante-prox-60139-pharmacie-du-mesnil-en-thelle-60398",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60139-sirene-sante-91069934700019",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie du Mesnil en Thelle",
-      "adresse": "86 Rue de la Libération, 60530 Le Mesnil-en-Thelle",
+      "adresse": "86 RUE DE LA LIBERATION 60530 LE MESNIL-EN-THELLE",
       "implantationCommuneInsee": "60398",
       "implantationCommuneNom": "Le Mesnil-en-Thelle",
-      "telephone": "03 44 26 61 36",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:30-19:30; Sa 09:00-13:00; Su off",
-      "latitude": 49.17921,
-      "longitude": 2.286205,
+      "gestionnaire": "PHARMACIE DU MESNIL EN THELLE",
+      "collecteur": "sante",
+      "latitude": 49.179168647,
+      "longitude": 2.2863198928,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/220507290"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91069934700019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91069934700019"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60139-professionnel-de-sante-le-mesnil-en-thelle-60398",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Professionnel de santé — Le Mesnil-en-Thelle",
-      "adresse": "60530 Le Mesnil-en-Thelle",
+      "idService": "sante-prox-60139-ameli-pharma-60398-pharmacie-du-mesnil-en-thelle-86-rue-de-la-liberation-60530-le-mesnil-en-thelle",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie du Mesnil-en-Thelle",
+      "adresse": "86 RUE DE LA LIBERATION, 60530, Le Mesnil-en-Thelle",
       "implantationCommuneInsee": "60398",
       "implantationCommuneNom": "Le Mesnil-en-Thelle",
-      "latitude": 49.179612,
-      "longitude": 2.287504,
+      "gestionnaire": "Commune de Le Mesnil-en-Thelle",
+      "collecteur": "sante",
+      "latitude": 49.1732,
+      "longitude": 2.2819,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/220506504"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60139-professionnel-de-sante-neuilly-en-thelle-60450",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Professionnel de santé — Neuilly-en-Thelle",
-      "adresse": "24 Place Tiburce Lefèvre, 60530 Neuilly-en-Thelle",
-      "implantationCommuneInsee": "60450",
-      "implantationCommuneNom": "Neuilly-en-Thelle",
-      "latitude": 49.223298,
-      "longitude": 2.286963,
+      "idService": "finess:600007777",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Gambier",
+      "adresse": "Place Descartes, 60230, Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "gestionnaire": "Commune de Chambly",
+      "collecteur": "sante",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3417401389"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60139-pharmacie-du-chateau-60086",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Château",
-      "adresse": "2 Rue du Château, 60820 Boran-sur-Oise",
-      "implantationCommuneInsee": "60086",
-      "implantationCommuneNom": "Boran-sur-Oise",
-      "telephone": "03 44 21 96 03",
-      "horairesTexte": "Mo 14:30-19:15; Tu-Fr 09:00-12:15,14:30-19:15; Sa 09:00-12:30; Su off",
-      "latitude": 49.167898,
-      "longitude": 2.359344,
+      "idService": "ameli-pharma-60139-pharmacie-gambier-jean-francois-1-rue-marc-seguin-60230-chambly",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Gambier Jean Francois",
+      "adresse": "1 RUE MARC SEGUIN, 60230, Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "telephone": "01 39 37 20 48",
+      "gestionnaire": "Commune de Chambly",
+      "collecteur": "sante",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1843649679"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60139-pharmacie-de-l-eglise-60513",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de l'Église",
-      "adresse": "8 Place de Verdun, 60460 Précy-sur-Oise",
-      "implantationCommuneInsee": "60513",
-      "implantationCommuneNom": "Précy-sur-Oise",
-      "telephone": "03 44 27 70 13",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:30-19:15; Sa 09:00-12:15,14:30-17:00; Su off",
-      "latitude": 49.203677,
-      "longitude": 2.369194,
+      "idService": "finess:600002398",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Trigoulet Masclet Dominique",
+      "adresse": "79 PL DE L HOTEL DE VILLE, 60230, Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "gestionnaire": "Commune de Chambly",
+      "collecteur": "sante",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5254881313"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60139-pharmacie-de-la-place-60010",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Place",
-      "adresse": "5 Place du 8 Mai, 60110 Amblainville",
-      "implantationCommuneInsee": "60010",
-      "implantationCommuneNom": "Amblainville",
-      "telephone": "03 44 22 33 44",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:00; Sa 08:30-12:30,14:00-18:00; Su off",
-      "latitude": 49.200917,
-      "longitude": 2.11791,
+      "idService": "siret:50940625200015",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie Trigoulet - Masclet",
+      "adresse": "79 PLACE DE L'HOTEL DE VILLE 60230 CHAMBLY",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "gestionnaire": "SELARL PHARMACIE TRIGOULET - MASCLET",
+      "collecteur": "sante",
+      "latitude": 49.166564028,
+      "longitude": 2.2438710011,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3359659342"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60139-dechetterie-le-mesnil-en-thelle-60398",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie Le Mesnil-en-Thelle",
-      "adresse": "Route de Chambly, 60530 Le Mesnil-en-Thelle",
-      "implantationCommuneInsee": "60398",
-      "implantationCommuneNom": "Le Mesnil-en-Thelle",
-      "telephone": "08 00 60 20 02",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-mesnil-en-thelle/",
-      "horairesTexte": "Mo 14:00-18:00; Tu-Sa 09:00-12:00,14:00-18:00; Su off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.166282,
-      "longitude": 2.277532,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6579843387"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60139-dechetterie-de-bornel-60517",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Bornel",
-      "adresse": "Rue ZI d'Outreville, 60540 Puiseux-le-Hauberger",
-      "implantationCommuneInsee": "60517",
-      "implantationCommuneNom": "Puiseux-le-Hauberger",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-bornel/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.204586,
-      "longitude": 2.224958,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189798066"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60139-dechetterie-de-neuilly-en-thelle-60450",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Neuilly en Thelle",
-      "adresse": "Route d'Ercuis, 60530 Neuilly-en-Thelle",
-      "implantationCommuneInsee": "60450",
-      "implantationCommuneNom": "Neuilly-en-Thelle",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-neuilly-en-thelle/",
-      "horairesTexte": "Mo 14:00-18:00; Tu-Sa 09:00-12:00,14:00-18:00; Su off; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.230272,
-      "longitude": 2.291977,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189709118"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60139-decheterie-de-amblainville-60010",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Amblainville",
-      "adresse": "60110 Amblainville",
-      "implantationCommuneInsee": "60010",
-      "implantationCommuneNom": "Amblainville",
-      "gestionnaire": "CC des Sablons",
-      "latitude": 49.221343,
-      "longitude": 2.129312,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14087412974"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50940625200015"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50940625200015"
+        }
+      ]
     },
     {
       "idService": "secu-60139-brigade-de-gendarmerie-chambly",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Chambly",
       "adresse": "468 Avenue des Martyrs 60230 Chambly",
@@ -316,94 +576,553 @@
       "implantationCommuneNom": "Chambly",
       "telephone": "01 30 28 29 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.163314,
       "longitude": 2.25263,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-60139-police-municipale-chambly",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Chambly",
-      "adresse": "Place de l'Hôtel de Ville 60230 Chambly",
-      "implantationCommuneInsee": "60139",
-      "implantationCommuneNom": "Chambly",
-      "latitude": 49.166542,
-      "longitude": 2.244338,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60139-police-municipale-bornel-60088",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Bornel",
-      "adresse": "Rue de l'Eglise 60540 Bornel",
-      "implantationCommuneInsee": "60088",
-      "implantationCommuneNom": "Bornel",
-      "latitude": 49.197989,
-      "longitude": 2.207684,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60139-police-municipale-neuilly-en-thelle-60450",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Neuilly-en-Thelle",
-      "adresse": "3 Avenue des 5 Martyrs 60530 Neuilly-en-Thelle",
-      "implantationCommuneInsee": "60450",
-      "implantationCommuneNom": "Neuilly-en-Thelle",
-      "latitude": 49.224179,
-      "longitude": 2.286115,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60139-police-municipale-boran-sur-oise-60086",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Boran-sur-Oise",
       "adresse": "1 Rue de la Comté 60820 Boran-sur-Oise",
       "implantationCommuneInsee": "60086",
       "implantationCommuneNom": "Boran-sur-Oise",
+      "collecteur": "gendarmerie",
       "latitude": 49.166881,
       "longitude": 2.359392,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60139-police-municipale-bornel-60088",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Bornel",
+      "adresse": "Rue de l'Église 60540 Bornel",
+      "implantationCommuneInsee": "60088",
+      "implantationCommuneNom": "Bornel",
+      "collecteur": "gendarmerie",
+      "latitude": 49.2089,
+      "longitude": 2.1915,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-60139-police-municipale-chambly",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Chambly",
+      "adresse": "Place de l'Hôtel-de-Ville Mairie 60230 Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "collecteur": "gendarmerie",
+      "latitude": 49.1743,
+      "longitude": 2.2462,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60139-police-municipale-neuilly-en-thelle-60450",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Neuilly-en-Thelle",
+      "adresse": "3 Avenue des 5 Martyrs 60530 Neuilly-en-Thelle",
+      "implantationCommuneInsee": "60450",
+      "implantationCommuneNom": "Neuilly-en-Thelle",
+      "collecteur": "gendarmerie",
+      "latitude": 49.224179,
+      "longitude": 2.286115,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60139-police-municipale-precy-sur-oise-60513",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Precy-sur-Oise",
-      "adresse": "49b Rue Charles de Gaulle 60460 Précy-sur-Oise",
+      "adresse": "49 bis rue Charles-de-Gaulle 60460 Precy-sur-Oise",
       "implantationCommuneInsee": "60513",
       "implantationCommuneNom": "Précy-sur-Oise",
       "telephone": "03 44 27 30 17",
-      "latitude": 49.206203,
-      "longitude": 2.370131,
+      "collecteur": "gendarmerie",
+      "latitude": 49.2024,
+      "longitude": 2.3616,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60139-bibliotheque-60517",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "64 Rue Grande Rue, 60540 Puiseux-le-Hauberger",
+      "implantationCommuneInsee": "60517",
+      "implantationCommuneNom": "Puiseux-le-Hauberger",
+      "telephone": "03 44 74 90 16",
+      "horairesTexte": "Tu,Th-Fr 15:30-18:00; We 15:00-17:00; Sa 09:00-12:30",
+      "collecteur": "culture",
+      "latitude": 49.215798,
+      "longitude": 2.236775,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/251039871"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/251039871"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60139-bibliotheque-mediatheque-bornel-60088",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Bornel",
+      "adresse": "60540 Bornel",
+      "implantationCommuneInsee": "60088",
+      "implantationCommuneNom": "Bornel",
+      "collecteur": "culture",
+      "latitude": 49.201037,
+      "longitude": 2.203417,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13917023689"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13917023689"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60139-bibliotheque-mediatheque-le-mesnil-en-thelle-60398",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Le Mesnil-en-Thelle",
+      "adresse": "60530 Le Mesnil-en-Thelle",
+      "implantationCommuneInsee": "60398",
+      "implantationCommuneNom": "Le Mesnil-en-Thelle",
+      "collecteur": "culture",
+      "latitude": 49.179488,
+      "longitude": 2.284399,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/220506141"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/220506141"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60139-bibliotheque-mediatheque-neuilly-en-thelle-60450",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Neuilly-en-Thelle",
+      "adresse": "10 Rue Driard, 60530 Neuilly-en-Thelle",
+      "implantationCommuneInsee": "60450",
+      "implantationCommuneNom": "Neuilly-en-Thelle",
+      "collecteur": "culture",
+      "latitude": 49.223085,
+      "longitude": 2.28572,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3417398880"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3417398880"
+        }
+      ]
+    },
+    {
+      "idService": "culture-60139-bibliotheque-marcel-pagnol-5922182417",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Marcel Pagnol",
+      "adresse": "45 Rue Aurélien Cronnier, 60230 Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "telephone": "01 39 37 44 00",
+      "horairesTexte": "Mo off; Tu,Fr 15:00-18:30; We 09:30-12:30,14:00-18:30; Th off; Sa 09:30-12:30,14:00-16:30; Su off",
+      "collecteur": "culture",
+      "latitude": 49.166032,
+      "longitude": 2.246449,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5922182417"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5922182417"
+        }
+      ]
+    },
+    {
+      "idService": "culture-60139-megarama-chambly-406513541",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Megarama Chambly",
+      "adresse": "1 Place Chamblyrama, 60230 Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "siteWeb": "https://chambly.megarama.fr/",
+      "collecteur": "culture",
+      "latitude": 49.160662,
+      "longitude": 2.256143,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/406513541"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/406513541"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60139-60584-camping-de-l-abbatiale-259",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de l'Abbatiale",
+      "adresse": "39 rue Salvador -Allende, 60340 Saint-Leu-d'Esserent",
+      "implantationCommuneInsee": "60584",
+      "implantationCommuneNom": "Saint-Leu-d'Esserent",
+      "siteWeb": "http://www.camping-abbatiale.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.2123419,
+      "longitude": 2.40251759,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42054100500013"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60139-60282-domaine-saint-michel-mont-cesar-267",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Domaine Saint Michel-Mont César",
+      "adresse": "10 avenue de Toutevoie, 60270 Gouvieux",
+      "implantationCommuneInsee": "60282",
+      "implantationCommuneNom": "Gouvieux",
+      "siteWeb": "https://www.lemontcesar.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.199457,
+      "longitude": 2.4038358,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97847123300020"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60139-appartement-de-la-princesse-murat-18",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Appartement de la Princesse Murat",
+      "adresse": "384 Rue du Château de Chambly, 60230 Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "siteWeb": "http://www.chateau-chambly.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.15836,
+      "longitude": 2.22953,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60139-l-ecole-buissonniere-112",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "L'École Buissonnière",
+      "adresse": "95 avenue Aristide Briand, 60230 Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "collecteur": "tourisme",
+      "latitude": 49.16487,
+      "longitude": 2.249,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60139-le-cedre-291",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Cèdre et les Tomettes",
+      "adresse": "63 rue du Château de Chambly, 60230 Chambly",
+      "implantationCommuneInsee": "60139",
+      "implantationCommuneNom": "Chambly",
+      "collecteur": "tourisme",
+      "latitude": 49.159834,
+      "longitude": 2.234093,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60139-60141-bureau-d-information-chantilly-senlis-tourisme-490",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Bureau d'Information Chantilly - Senlis Tourisme",
+      "adresse": "73 Rue du Connétable, 60500 Chantilly",
+      "implantationCommuneInsee": "60141",
+      "implantationCommuneNom": "Chantilly",
+      "siteWeb": "https://www.chantilly-senlis-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.1942207,
+      "longitude": 2.4721592,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60139-60395-office-de-tourisme-vexin-en-pays-de-nacre-540",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Vexin en Pays de Nacre",
+      "adresse": "51 rue Roger Salengro, 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "siteWeb": "https://www.tourisme-vexin-nacre.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.2384547,
+      "longitude": 2.13798649,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60139-agence-france-travail-meru-60395",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail MERU",
+      "adresse": "6 Rue du 8 Mai 1945 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60139-service-de-gestion-comptable-sgc-meru-60395",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service de gestion comptable (SGC) - Méru",
+      "adresse": "17 rue Anatole-France 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "03 44 22 88 45",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15",
+        "Jeudi au Vendredi : 08h45 - 12h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60139-service-des-impots-des-particuliers-sip-meru-60395",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service des impôts des particuliers (SIP) - Méru",
+      "adresse": "17 rue Anatole-France 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "08 09 40 14 01",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15",
+        "Jeudi au Vendredi : 08h45 - 12h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60139-france-services-bornel-60088",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Bornel",
-      "adresse": "Rue de la Mare 60540 Bornel",
+      "adresse": "Place de la Mairie Bureau de Poste 60540 Bornel",
       "implantationCommuneInsee": "60088",
       "implantationCommuneNom": "Bornel",
       "telephone": "03 44 03 60 61",
@@ -415,18 +1134,26 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Bornel",
-      "latitude": 49.192818,
-      "longitude": 2.182626,
+      "collecteur": "france-services",
+      "latitude": 49.2089,
+      "longitude": 2.1915,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60139-france-services-neuilly-en-thelle-60450",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Neuilly-en-Thelle",
-      "adresse": "7 Avenue de l’Europe 60530 Neuilly-en-Thelle",
+      "adresse": "7 avenue de l'Europe 60530 Neuilly-en-Thelle",
       "implantationCommuneInsee": "60450",
       "implantationCommuneNom": "Neuilly-en-Thelle",
       "telephone": "03 44 26 99 53",
@@ -439,60 +1166,74 @@
         "Vendredi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Neuilly-en-Thelle",
-      "latitude": 49.22505,
-      "longitude": 2.296039,
+      "collecteur": "france-services",
+      "latitude": 49.2281,
+      "longitude": 2.2769,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60139-service-de-gestion-comptable-sgc-meru-60395",
+      "idService": "sp-fs-prox-60139-maison-de-justice-et-du-droit-de-meru-et-du-vexin-thelle-sablons-60395",
       "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Méru",
-      "adresse": "17 Rue Anatole France 60110 Méru",
+      "type": "justice",
+      "nom": "Maison de justice et du droit de Méru et du Vexin-Thelle-Sablons",
+      "adresse": "60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
-      "telephone": "03 44 22 88 45",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mardi : 08h45 - 12h15",
-        "Jeudi au Vendredi : 08h45 - 12h15"
-      ],
+      "telephone": "03 44 52 33 90",
       "gestionnaire": "Administration publique",
-      "latitude": 49.234123,
-      "longitude": 2.134511,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60139-service-des-impots-des-particuliers-sip-meru-60395",
+      "idService": "sp-fs-prox-60139-point-justice-maison-de-la-justice-et-du-droit-de-meru-60395",
       "categorie": "Service public & France Services",
-      "nom": "Service des impôts des particuliers (SIP) - Méru",
-      "adresse": "17 Rue Anatole France 60110 Méru",
+      "type": "justice",
+      "nom": "Point-justice Maison de la justice et du droit de Meru",
+      "adresse": "60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mardi : 08h45 - 12h15",
-        "Jeudi au Vendredi : 08h45 - 12h15"
-      ],
+      "telephone": "03 44 52 33 90",
       "gestionnaire": "Administration publique",
-      "latitude": 49.234123,
-      "longitude": 2.134511,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60139-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-meru-60395",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Méru",
-      "adresse": "18 Avenue du 11 Novembre 1918 60110 Méru",
+      "adresse": "18 avenue du 11-Novembre Appartement 106 60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
       "telephone": "32 30",
@@ -502,166 +1243,19 @@
         "Vendredi : 09h00 - 12h00 / 13h00 - 16h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.229772,
-      "longitude": 2.128034,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60139-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-meru-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Méru",
-      "adresse": "7 Rue Aristide Briand 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 52 35 80",
-      "siteWeb": "https://mefsoo.com/la-mef/",
-      "horaires": [
-        "Lundi : 09h00 - 12h00 / 13h30 - 17h00",
-        "Mardi au Mercredi : 08h45 - 12h00 / 13h30 - 17h00",
-        "Jeudi : 08h45 - 12h00",
-        "Vendredi : 08h45 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.233112,
-      "longitude": 2.131539,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60139-agence-france-travail-meru-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail MERU",
-      "adresse": "6 Rue du 8 Mai 1945 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.231823,
-      "longitude": 2.124773,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60139-maison-de-justice-et-du-droit-de-meru-et-du-vexin-thelle-sablons-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Maison de justice et du droit de Méru et du Vexin-Thelle-Sablons",
-      "adresse": "Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 52 33 90",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.238413,
-      "longitude": 2.127055,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-60139-bibliotheque-marcel-pagnol-5922182417",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Marcel Pagnol",
-      "adresse": "45 Rue Aurélien Cronnier, 60230 Chambly",
-      "implantationCommuneInsee": "60139",
-      "implantationCommuneNom": "Chambly",
-      "telephone": "01 39 37 44 00",
-      "horairesTexte": "Mo off; Tu,Fr 15:00-18:30; We 09:30-12:30,14:00-18:30; Th off; Sa 09:30-12:30,14:00-16:30; Su off",
-      "latitude": 49.166032,
-      "longitude": 2.246449,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5922182417"
-      }
-    },
-    {
-      "idService": "culture-60139-megarama-chambly-406513541",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Megarama Chambly",
-      "adresse": "1 Place Chamblyrama, 60230 Chambly",
-      "implantationCommuneInsee": "60139",
-      "implantationCommuneNom": "Chambly",
-      "siteWeb": "https://chambly.megarama.fr/",
-      "latitude": 49.160662,
-      "longitude": 2.256143,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/406513541"
-      }
-    },
-    {
-      "idService": "culture-prox-60139-bibliotheque-mediatheque-le-mesnil-en-thelle-60398",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Le Mesnil-en-Thelle",
-      "adresse": "60530 Le Mesnil-en-Thelle",
-      "implantationCommuneInsee": "60398",
-      "implantationCommuneNom": "Le Mesnil-en-Thelle",
-      "latitude": 49.179488,
-      "longitude": 2.284399,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/220506141"
-      }
-    },
-    {
-      "idService": "culture-prox-60139-bibliotheque-mediatheque-bornel-60088",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Bornel",
-      "adresse": "60540 Bornel",
-      "implantationCommuneInsee": "60088",
-      "implantationCommuneNom": "Bornel",
-      "latitude": 49.201037,
-      "longitude": 2.203417,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13917023689"
-      }
-    },
-    {
-      "idService": "culture-prox-60139-bibliotheque-60517",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque",
-      "adresse": "64 Rue Grande Rue, 60540 Puiseux-le-Hauberger",
-      "implantationCommuneInsee": "60517",
-      "implantationCommuneNom": "Puiseux-le-Hauberger",
-      "telephone": "03 44 74 90 16",
-      "horairesTexte": "Tu,Th-Fr 15:30-18:00; We 15:00-17:00; Sa 09:00-12:30",
-      "latitude": 49.215798,
-      "longitude": 2.236775,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/251039871"
-      }
-    },
-    {
-      "idService": "culture-prox-60139-bibliotheque-mediatheque-neuilly-en-thelle-60450",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Neuilly-en-Thelle",
-      "adresse": "10 Rue Driard, 60530 Neuilly-en-Thelle",
-      "implantationCommuneInsee": "60450",
-      "implantationCommuneNom": "Neuilly-en-Thelle",
-      "latitude": 49.223085,
-      "longitude": 2.28572,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3417398880"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

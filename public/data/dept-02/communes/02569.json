@@ -12,9 +12,10 @@
     {
       "idService": "mairie-02569-mairie-oisy",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Oisy",
-      "adresse": "3 Rue du Midi 02450 Oisy",
+      "adresse": "3 rue du Midi 02450 Oisy",
       "implantationCommuneInsee": "02569",
       "implantationCommuneNom": "Oisy",
       "telephone": "03 23 60 01 87",
@@ -24,214 +25,290 @@
         "Vendredi : 09h00 - 11h30 / 12h30 - 15h00"
       ],
       "gestionnaire": "Commune de Oisy",
-      "latitude": 50.022168,
-      "longitude": 3.669813,
+      "collecteur": "mairies",
+      "latitude": 50.0226,
+      "longitude": 3.6502,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02569-pharmacie-camut-02103",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Camut",
-      "adresse": "47 Rue de la Gare, 02450 Boué",
-      "implantationCommuneInsee": "02103",
-      "implantationCommuneNom": "Boué",
-      "telephone": "03 23 60 00 80",
-      "siteWeb": "https://pharmacie-boue-camut.fr/",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:15-19:00; Sa 09:00-12:30; Su off",
-      "latitude": 50.008106,
-      "longitude": 3.69467,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/191839212"
-      }
-    },
-    {
-      "idService": "sante-prox-02569-maison-de-sante-intercommunale-les-hirondelles-02558",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Maison de santé intercommunale Les Hirondelles",
-      "adresse": "38 Rue André Ridders, 02170 Le Nouvion-en-Thiérache",
+      "idService": "sante-prox-02569-sirene-sante-26020009200013",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier le Nouvion-en-Thierache",
+      "adresse": "40 RUE ANDRE RIDDERS 02170 LE NOUVION-EN-THIERACHE",
       "implantationCommuneInsee": "02558",
       "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "latitude": 50.012822,
-      "longitude": 3.778285,
+      "gestionnaire": "CENTRE HOSPITALIER LE NOUVION-EN-THIERACHE",
+      "collecteur": "sante",
+      "latitude": 50.012046676,
+      "longitude": 3.7782993335,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/939773865"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020009200013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020009200013"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020009200047"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02569-dr-palfroy-02558",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Dr Palfroy",
-      "adresse": "02170 Le Nouvion-en-Thiérache",
+      "idService": "sante-prox-02569-finess-020000055",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier Nouvion en Thierache",
+      "adresse": "40 R ANDRE RIDDERS, 02170, Barzy-en-Thiérache",
+      "implantationCommuneInsee": "02050",
+      "implantationCommuneNom": "Barzy-en-Thiérache",
+      "gestionnaire": "Commune de Barzy-en-Thiérache",
+      "collecteur": "sante",
+      "latitude": 50.0378,
+      "longitude": 3.7522,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02569-finess-020016515",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Santé les Hirondelles",
+      "adresse": "38 R ANDRE RIDDERS, 02170, Barzy-en-Thiérache",
+      "implantationCommuneInsee": "02050",
+      "implantationCommuneNom": "Barzy-en-Thiérache",
+      "gestionnaire": "Commune de Barzy-en-Thiérache",
+      "collecteur": "sante",
+      "latitude": 50.0378,
+      "longitude": 3.7522,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02569-sirene-sante-80902226200012",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Sante Pluridisciplinaire les Hirondelles",
+      "adresse": "38 RUE ANDRE RIDDERS 02170 LE NOUVION-EN-THIERACHE",
       "implantationCommuneInsee": "02558",
       "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "latitude": 50.017041,
-      "longitude": 3.784238,
+      "gestionnaire": "MAISON DE SANTE PLURIDISCIPLINAIRE LES HIRONDELLES",
+      "collecteur": "sante",
+      "latitude": 50.012825312,
+      "longitude": 3.778249912,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/191153959"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80902226200012"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80902226200012"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02569-cabinet-de-kinesitherapie-goemaere-j-p-02558",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Cabinet de Kinésithérapie Goemaere J.P.",
-      "adresse": "02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "latitude": 50.016858,
-      "longitude": 3.786326,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/191153797"
-      }
-    },
-    {
-      "idService": "sante-prox-02569-pharmacie-michel-et-villeneuve-02558",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Michel et Villeneuve",
-      "adresse": "18 Rue Théodore Blot, 02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "telephone": "03 23 97 01 16",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-18:00; Su off",
-      "latitude": 50.016515,
-      "longitude": 3.786644,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/191156554"
-      }
-    },
-    {
-      "idService": "sante-prox-02569-centre-hospitalier-de-guise-02361",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Centre hospitalier de Guise",
-      "adresse": "02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "latitude": 49.902222,
-      "longitude": 3.639905,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/504807569"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02569-dechetterie-wassigny-02830",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie Wassigny",
-      "adresse": "02630 Wassigny",
+      "idService": "sante-prox-02569-ameli-cabinet-02830-02830-8-charles-gaulle",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr HELENE DEROISSART (Médecin Généraliste)",
+      "adresse": "8 RUE CHARLES DE GAULLE, 02630, Wassigny",
       "implantationCommuneInsee": "02830",
       "implantationCommuneNom": "Wassigny",
-      "siteWeb": "https://www.cctso.fr/vos-services-publics/dechetteries/",
-      "horairesTexte": "Apr-Sep Mo-Sa 08:30-11:30,13:30-18:00; Oct-Mar Mo-Sa 08:30-11:30,13:30-17:00; Su off",
-      "gestionnaire": "Communauté de Communes de la Thiérache Sambre et Oise",
-      "latitude": 50.013,
-      "longitude": 3.587071,
+      "telephone": "03 23 07 53 40",
+      "gestionnaire": "Commune de Wassigny",
+      "collecteur": "sante",
+      "latitude": 50.0177,
+      "longitude": 3.6018,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6960930022"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02569-local-communal-02558",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "LOCAL COMMUNAL",
-      "adresse": "02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "telephone": "03 23 97 93 86",
-      "gestionnaire": "COMMUNE",
-      "latitude": 50.012337,
-      "longitude": 3.768289,
+      "idService": "sante-prox-02569-ameli-cabinet-02830-02830-4-maillard",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr NADHIR TOUBA (Médecin Généraliste)",
+      "adresse": "4 RUE MAILLARD, 02630, Wassigny",
+      "implantationCommuneInsee": "02830",
+      "implantationCommuneNom": "Wassigny",
+      "gestionnaire": "Commune de Wassigny",
+      "collecteur": "sante",
+      "latitude": 50.0177,
+      "longitude": 3.6018,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11815803357"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02569-decheterie-de-le-nouvion-en-thierache-02558",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Le Nouvion-en-Thiérache",
-      "adresse": "02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "gestionnaire": "CC de la Thiérache du Centre",
-      "latitude": 50.012432,
-      "longitude": 3.76853,
+      "idService": "sante-prox-02569-ameli-cabinet-02298-02298-785-gard",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (4 Médecins Généralistes : Dr DENISE DESMET, Dr EMMA PAGE, Dr AURELIE GUIDEZ…)",
+      "adresse": "785 RUE DU GARD, 02510, Étreux",
+      "implantationCommuneInsee": "02298",
+      "implantationCommuneNom": "Étreux",
+      "gestionnaire": "Commune de Étreux",
+      "collecteur": "sante",
+      "latitude": 49.9985,
+      "longitude": 3.6554,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2017358479"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02569-dechetterie-de-flavigny-le-grand-et-beaurain-02313",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Flavigny-le-Grand-et-Beaurain",
-      "adresse": "02120 Flavigny-le-Grand-et-Beaurain",
-      "implantationCommuneInsee": "02313",
-      "implantationCommuneNom": "Flavigny-le-Grand-et-Beaurain",
-      "telephone": "03 23 61 32 58",
-      "siteWeb": "https://www.cctso.fr/vos-services-publics/dechetteries/",
-      "horairesTexte": "Apr-Sep Mo-Sa 08:30-11:30,13:30-18:00; Oct-Mar Mo-Sa 08:30-11:30,13:30-17:00; Su off",
-      "gestionnaire": "Communauté de communes de la Thiérache Sambre et Oise",
-      "latitude": 49.907429,
-      "longitude": 3.658644,
+      "idService": "sante-prox-02569-ameli-pharma-02298-pharmacie-pannier-239-rue-eclaireur-de-nice-02510-etreux",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Pannier",
+      "adresse": "239 RUE ECLAIREUR DE NICE, 02510, Étreux",
+      "implantationCommuneInsee": "02298",
+      "implantationCommuneNom": "Étreux",
+      "telephone": "03 23 60 60 42",
+      "gestionnaire": "Commune de Étreux",
+      "collecteur": "sante",
+      "latitude": 49.9985,
+      "longitude": 3.6554,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/986303459"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02569-brigade-de-gendarmerie-wassigny-02830",
+      "idService": "sante-prox-02569-sirene-sante-49489899200016",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Pannier",
+      "adresse": "239 RUE DE L'ECLAIREUR DE NICE 02510 ETREUX",
+      "implantationCommuneInsee": "02298",
+      "implantationCommuneNom": "Étreux",
+      "gestionnaire": "PHARMACIE PANNIER",
+      "collecteur": "sante",
+      "latitude": 49.993285237,
+      "longitude": 3.655395332,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49489899200016"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49489899200016"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02569-ameli-pharma-02830-s-e-l-a-r-l-pharmacie-vanholebeke-1-rue-maillard-02630-wassigny",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "S.e.l.a.r.l. Pharmacie Vanholebeke",
+      "adresse": "1 RUE MAILLARD, 02630, Wassigny",
+      "implantationCommuneInsee": "02830",
+      "implantationCommuneNom": "Wassigny",
+      "telephone": "03 23 60 62 14",
+      "gestionnaire": "Commune de Wassigny",
+      "collecteur": "sante",
+      "latitude": 50.0177,
+      "longitude": 3.6018,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-02569-brigade-de-gendarmerie-bohain-en-vermandois-02095",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Wassigny",
-      "adresse": "44bis Rue Charles de Gaulle 02630 Wassigny",
-      "implantationCommuneInsee": "02830",
-      "implantationCommuneNom": "Wassigny",
-      "telephone": "03 23 08 45 17",
+      "nom": "Brigade de gendarmerie - Bohain-en-Vermandois",
+      "adresse": "169 rue Jean Jaurès 02110 Bohain-en-Vermandois",
+      "implantationCommuneInsee": "02095",
+      "implantationCommuneNom": "Bohain-en-Vermandois",
+      "telephone": "03 23 08 40 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 50.009755,
-      "longitude": 3.603597,
+      "collecteur": "gendarmerie",
+      "latitude": 49.9887,
+      "longitude": 3.464,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-02569-point-justice-de-la-gendarmerie-de-le-nouvion-en-thierache-02558",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Point-justice de la Gendarmerie de Le Nouvion en Thierache",
-      "adresse": "Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "telephone": "03 23 20 65 61",
-      "latitude": 50.027022,
-      "longitude": 3.775938,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02569-brigade-de-gendarmerie-le-nouvion-en-thierache-02558",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Le Nouvion-en-Thiérache",
       "adresse": "Rue Marc Blancpain 02170 Le Nouvion-en-Thiérache",
@@ -239,158 +316,342 @@
       "implantationCommuneNom": "Le Nouvion-en-Thiérache",
       "telephone": "03 23 90 18 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 50.011038,
-      "longitude": 3.779451,
+      "collecteur": "gendarmerie",
+      "latitude": 50.0097,
+      "longitude": 3.808,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02569-brigade-de-gendarmerie-guise-02361",
+      "idService": "secu-prox-02569-brigade-de-gendarmerie-wassigny-02830",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Guise",
-      "adresse": "227 Place de la Gare 02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "telephone": "03 23 66 84 17",
+      "nom": "Brigade de gendarmerie - Wassigny",
+      "adresse": "44 bis rue Charles de Gaulle 02630 Wassigny",
+      "implantationCommuneInsee": "02830",
+      "implantationCommuneNom": "Wassigny",
+      "telephone": "03 23 08 45 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.905849,
-      "longitude": 3.616156,
+      "collecteur": "gendarmerie",
+      "latitude": 50.0177,
+      "longitude": 3.6018,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02569-france-services-le-nouvion-en-thierache-02558",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Le Nouvion-en-Thiérache",
-      "adresse": "1 Rue de l'Église 02170 Le Nouvion-en-Thiérache",
+      "idService": "secu-prox-02569-point-justice-de-la-gendarmerie-de-le-nouvion-en-thierache-02558",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Point-justice de la Gendarmerie de Le Nouvion en Thierache",
+      "adresse": "02170 Le Nouvion-en-Thiérache",
       "implantationCommuneInsee": "02558",
       "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "telephone": "03 23 97 53 90",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 18h00"
-      ],
-      "gestionnaire": "Commune de Le Nouvion-en-Thiérache",
-      "latitude": 50.016288,
-      "longitude": 3.784094,
+      "telephone": "03 23 20 65 61",
+      "collecteur": "gendarmerie",
+      "latitude": 50.0097,
+      "longitude": 3.808,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02569-france-services-guise-02361",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Guise",
-      "adresse": "70 Place d'Armes 02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "telephone": "03 52 62 67 47",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h00",
-        "Vendredi : 09h00 - 12h00 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Commune de Guise",
-      "latitude": 49.900286,
-      "longitude": 3.62738,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02569-france-services-bohain-en-vermandois-02095",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Bohain-en-Vermandois",
-      "adresse": "15 Rue Marcellin Berthelot 02110 Bohain-en-Vermandois",
+      "idService": "culture-prox-02569-bibliotheque-municipale-centre-socio-culturel-fabrice-tupet-02095",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale - Centre socio-culturel Fabrice Tupet",
+      "adresse": "02110 Bohain-en-Vermandois",
       "implantationCommuneInsee": "02095",
       "implantationCommuneNom": "Bohain-en-Vermandois",
-      "telephone": "03 23 67 13 92",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 17h00",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Bohain-en-Vermandois",
-      "latitude": 49.987317,
-      "longitude": 3.455571,
+      "collecteur": "culture",
+      "latitude": 49.985205,
+      "longitude": 3.456838,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/144136412"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/144136412"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02569-france-services-vervins-02789",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Vervins",
-      "adresse": "1 Rue Raoul de Coucy 02140 Vervins",
+      "idService": "culture-prox-02569-bibliotheque-municipale-de-guise-02361",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Théâtre",
+      "nom": "Bibliothèque Municipale de Guise",
+      "adresse": "02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "telephone": "03 23 61 35 36",
+      "siteWeb": "https://www.familistere.com/fr/visiter/que-voir-que-faire-au-familistere/le-musee-de-site",
+      "horairesTexte": "Sep-Jul Tu,Th,Fr 14:30-17:00, Sep-Jul We,Sa 09:30-13:30, Sep-Jul We 12:00-17:30, Sep-Jul Sa 12:00-17:00",
+      "collecteur": "culture",
+      "latitude": 49.903803,
+      "longitude": 3.625784,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5573358461"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5573358461"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02569-cinema-louis-jouvet-02095",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Cinéma Louis Jouvet",
+      "adresse": "02110 Bohain-en-Vermandois",
+      "implantationCommuneInsee": "02095",
+      "implantationCommuneNom": "Bohain-en-Vermandois",
+      "telephone": "03 23 07 13 12",
+      "siteWeb": "https://www.bohainenvermandois.fr/-Cinema-79-.html",
+      "collecteur": "culture",
+      "latitude": 49.98395,
+      "longitude": 3.455849,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7831646897"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7831646897"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02569-mediatheque-municipale-02334",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque municipale",
+      "adresse": "02230 Fresnoy-le-Grand",
+      "implantationCommuneInsee": "02334",
+      "implantationCommuneNom": "Fresnoy-le-Grand",
+      "collecteur": "culture",
+      "latitude": 49.947781,
+      "longitude": 3.417848,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/294381803"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/294381803"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02569-02558-camping-du-bel-etang-502",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping du Bel Etang",
+      "adresse": "20 bis hameau de Marlemperche, 02170 Le Nouvion-en-Thiérache",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "collecteur": "tourisme",
+      "latitude": 50.018849,
+      "longitude": 3.809142,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90376608700014"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02569-02558-domaine-du-lac-de-conde-86",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Domaine du Lac de Condé",
+      "adresse": "Route de Guise promenade d'Orléans, 02170 Le Nouvion-en-Thiérache",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "siteWeb": "https://www.domainedulacdeconde.fr/",
+      "collecteur": "tourisme",
+      "latitude": 50.00596,
+      "longitude": 3.78219,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02569-02548-le-moulin-1841-161",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Moulin 1841",
+      "adresse": "1 rue du Fort, 02450 La Neuville-lès-Dorengt",
+      "implantationCommuneInsee": "02548",
+      "implantationCommuneNom": "La Neuville-lès-Dorengt",
+      "siteWeb": "https://www.gites-de-france-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.9769832,
+      "longitude": 3.6721909,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02569-02269-le-village-53",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Village",
+      "adresse": "10 rue du Calvaire, 02450 Dorengt",
+      "implantationCommuneInsee": "02269",
+      "implantationCommuneNom": "Dorengt",
+      "collecteur": "tourisme",
+      "latitude": 49.97638,
+      "longitude": 3.684571,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02569-02103-un-nid-dans-la-grange-247",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Un Nid dans la Grange",
+      "adresse": "2 ter rue de la laiterie, 02450 Boué",
+      "implantationCommuneInsee": "02103",
+      "implantationCommuneNom": "Boué",
+      "siteWeb": "https://cocoonr.fr/location-court-sejour/boue-02/un-nid-dans-la-grange-4645/?arrival=&departure=&nb_persons=1&nb_children=0",
+      "collecteur": "tourisme",
+      "latitude": 50.01669,
+      "longitude": 3.69944,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02569-02789-boutique-de-l-office-de-tourisme-du-pays-de-thierache-488",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Boutique de l'Office de Tourisme du Pays de Thiérache",
+      "adresse": "7, Avenue du Préau, 02140 Vervins",
       "implantationCommuneInsee": "02789",
       "implantationCommuneNom": "Vervins",
-      "telephone": "03 60 09 80 82",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Commune de Vervins",
-      "latitude": 49.834503,
-      "longitude": 3.906032,
+      "siteWeb": "https://www.tourisme-thierache.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.8340378,
+      "longitude": 3.90340837,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02569-relai-france-travail-guise-02361",
-      "categorie": "Service public & France Services",
-      "nom": "Relai France Travail GUISE",
-      "adresse": "277 Rue de l'Europe 02120 Guise",
+      "idService": "tourisme-prox-02569-02361-bureau-d-information-touristique-de-guise-haute-saison-307",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Bureau d'Information Touristique de Guise (Haute Saison)",
+      "adresse": "6 Rue Chantraine, 02120 Guise",
       "implantationCommuneInsee": "02361",
       "implantationCommuneNom": "Guise",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.906048,
-      "longitude": 3.644639,
+      "siteWeb": "https://www.tourisme-thierache.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.89836,
+      "longitude": 3.62449,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02569-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-guise-02361",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Guise",
-      "adresse": "91 Rue Chantraine 02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00 / 14h00 - 16h00",
-        "Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.897638,
-      "longitude": 3.625258,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02569-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-bohain-en-vermandois-02095",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Bohain-en-Vermandois",
-      "adresse": "6 Rue Marcellin Berthelot 02110 Bohain-en-Vermandois",
+      "adresse": "6 rue Marcellin-Berthelot 02110 Bohain-en-Vermandois",
       "implantationCommuneInsee": "02095",
       "implantationCommuneNom": "Bohain-en-Vermandois",
       "telephone": "03 23 07 26 67",
@@ -401,96 +662,218 @@
         "Mercredi : 13h30 - 17h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.98714,
-      "longitude": 3.457033,
+      "collecteur": "service-public",
+      "latitude": 49.9887,
+      "longitude": 3.464,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02569-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-vervins-02789",
+      "idService": "sp-fs-prox-02569-relai-france-travail-guise-02361",
       "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Vervins",
-      "adresse": "5 Avenue du Préau 02140 Vervins",
-      "implantationCommuneInsee": "02789",
-      "implantationCommuneNom": "Vervins",
-      "telephone": "03 23 06 02 02",
-      "siteWeb": "https://hautsdefrance.cci.fr/cci-aisne/",
+      "type": "emploi",
+      "nom": "Relai France Travail GUISE",
+      "adresse": "277 Rue de l'Europe 02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
       "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
+        "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.834372,
-      "longitude": 3.903831,
+      "collecteur": "service-public",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-02569-familistere-de-guise-02361",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Familistère de Guise",
-      "adresse": "02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "telephone": "03 23 61 35 36",
-      "siteWeb": "https://www.familistere.com/fr/visiter/que-voir-que-faire-au-familistere/le-musee-de-site",
-      "horairesTexte": "Mo-Su 10:00-19:00",
-      "latitude": 49.904178,
-      "longitude": 3.626145,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9011408524"
-      }
-    },
-    {
-      "idService": "culture-prox-02569-bibliotheque-municipale-de-guise-02361",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale de Guise",
-      "adresse": "02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "horairesTexte": "Sep-Jul Tu,Th,Fr 14:30-17:00, Sep-Jul We,Sa 09:30-13:30, Sep-Jul We 12:00-17:30, Sep-Jul Sa 12:00-17:00",
-      "latitude": 49.903831,
-      "longitude": 3.626179,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5573358462"
-      }
-    },
-    {
-      "idService": "culture-prox-02569-theatre-de-guise-02361",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Théâtre de Guise",
-      "adresse": "02120 Guise",
-      "implantationCommuneInsee": "02361",
-      "implantationCommuneNom": "Guise",
-      "latitude": 49.903803,
-      "longitude": 3.625784,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5573358461"
-      }
-    },
-    {
-      "idService": "culture-prox-02569-bibliotheque-municipale-centre-socio-culturel-fabrice-tupet-02095",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale - Centre socio-culturel Fabrice Tupet",
-      "adresse": "02110 Bohain-en-Vermandois",
+      "idService": "sp-fs-prox-02569-france-services-bohain-en-vermandois-02095",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Bohain-en-Vermandois",
+      "adresse": "15 rue Marcellin Berthelot 02110 Bohain-en-Vermandois",
       "implantationCommuneInsee": "02095",
       "implantationCommuneNom": "Bohain-en-Vermandois",
-      "latitude": 49.985205,
-      "longitude": 3.456838,
+      "telephone": "03 23 67 13 92",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 17h00",
+        "Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Bohain-en-Vermandois",
+      "collecteur": "france-services",
+      "latitude": 49.9887,
+      "longitude": 3.464,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/144136412"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02569-france-services-guise-02361",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Guise",
+      "adresse": "70 place d’Armes Passerelle 70 02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "telephone": "03 52 62 67 47",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h00",
+        "Vendredi : 09h00 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Commune de Guise",
+      "collecteur": "france-services",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02569-france-services-le-nouvion-en-thierache-02558",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Le Nouvion-en-Thiérache",
+      "adresse": "1 rue de l'Eglise 02170 Le Nouvion-en-Thiérache",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "telephone": "03 23 97 53 90",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 18h00"
+      ],
+      "gestionnaire": "Commune de Le Nouvion-en-Thiérache",
+      "collecteur": "france-services",
+      "latitude": 50.0097,
+      "longitude": 3.808,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02569-france-services-vervins-02789",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Vervins",
+      "adresse": "1 rue Raoul de Coucy Sous-Préfecture 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 60 09 80 82",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Commune de Vervins",
+      "collecteur": "france-services",
+      "latitude": 49.8371,
+      "longitude": 3.9226,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02569-sous-prefecture-vervins-02789",
+      "categorie": "Service public & France Services",
+      "type": "prefecture",
+      "nom": "Sous-préfecture - Vervins",
+      "adresse": "rue Raoul-de-Coucy 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 60 09 80 82",
+      "siteWeb": "https://www.aisne.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.8371,
+      "longitude": 3.9226,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02569-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-guise-02361",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Guise",
+      "adresse": "91 rue Chantraine 02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "telephone": "36 46",
+      "siteWeb": "https://www.ameli.fr",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 16h00",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.8973,
+      "longitude": 3.6229,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

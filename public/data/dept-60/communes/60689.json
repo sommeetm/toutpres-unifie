@@ -12,9 +12,10 @@
     {
       "idService": "mairie-60689-mairie-villers-sur-coudun",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Villers-sur-Coudun",
-      "adresse": "40 Rue Saint Jean 60150 Villers-sur-Coudun",
+      "adresse": "40 rue Saint-Jean 60150 Villers-sur-Coudun",
       "implantationCommuneInsee": "60689",
       "implantationCommuneNom": "Villers-sur-Coudun",
       "telephone": "03 44 76 21 65",
@@ -27,217 +28,309 @@
         "Vendredi : 15h00 - 17h00"
       ],
       "gestionnaire": "Commune de Villers-sur-Coudun",
-      "latitude": 49.483065,
-      "longitude": 2.80394,
+      "collecteur": "mairies",
+      "latitude": 49.4867,
+      "longitude": 2.8042,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60689-cabinet-medical-60166",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Cabinet Medical",
-      "adresse": "60150 Coudun",
+      "idService": "sante-prox-60689-sirene-sante-79530729700023",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Bertrand Metayer",
+      "adresse": "42 B RUE DE PARIS 60200 COMPIEGNE",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "gestionnaire": "BERTRAND METAYER",
+      "collecteur": "sante",
+      "latitude": 49.413698341265,
+      "longitude": 2.82183328393199,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79530729700023"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79530729700023"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60689-sirene-sante-38464539600019",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Christian Troivaux",
+      "adresse": "CENTRE HOSPITALIER 42 RUE DE PARIS 60200 COMPIEGNE",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "gestionnaire": "CHRISTIAN TROIVAUX",
+      "collecteur": "sante",
+      "latitude": 49.41369942,
+      "longitude": 2.8218332458,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38464539600019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38464539600019"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60689-sirene-sante-51450817500056",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Julien Dollo",
+      "adresse": "RESIDENCE LE CLOS PICARD II APPT 27 387 RUE DU 8 MAI 1945 60280 MARGNY-LES-COMPIEGNE",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "gestionnaire": "JULIEN DOLLO",
+      "collecteur": "sante",
+      "latitude": 49.430397509,
+      "longitude": 2.8237982093,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51450817500056"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51450817500056"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60689-maison-sante-60636-60636-53b-republique",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON MEDICALE Cabinet du Dr Florian Leblond",
+      "adresse": "53B RUE DE LA REPUBLIQUE, 60150, Thourotte",
+      "implantationCommuneInsee": "60636",
+      "implantationCommuneNom": "Thourotte",
+      "telephone": "03 65 98 10 20",
+      "gestionnaire": "Commune de Thourotte",
+      "collecteur": "sante",
+      "latitude": 49.4789,
+      "longitude": 2.8803,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60689-ameli-cabinet-60368-60368-4-petit-marais",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr CATHERINE BOUVIGNIES (Médecin Généraliste)",
+      "adresse": "4 RUE DU PETIT MARAIS, 60150, Longueil-Annel",
+      "implantationCommuneInsee": "60368",
+      "implantationCommuneNom": "Longueil-Annel",
+      "telephone": "03 44 76 02 22",
+      "gestionnaire": "Commune de Longueil-Annel",
+      "collecteur": "sante",
+      "latitude": 49.4665,
+      "longitude": 2.8537,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60689-ameli-cabinet-60636-60636-53b-republique",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr FLORIAN LEBLOND (Médecin Généraliste)",
+      "adresse": "53B RUE DE LA REPUBLIQUE, 60150, Thourotte",
+      "implantationCommuneInsee": "60636",
+      "implantationCommuneNom": "Thourotte",
+      "telephone": "03 65 98 10 20",
+      "gestionnaire": "Commune de Thourotte",
+      "collecteur": "sante",
+      "latitude": 49.4789,
+      "longitude": 2.8803,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60689-ameli-cabinet-60166-60166-399-saint-hilaire",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (3 Médecins Généralistes : Dr ETIENNE GUYON, Dr SYLVIE BISSONNIER, Dr MARC GUILGOT)",
+      "adresse": "399 RUE SAINT HILAIRE, 60150, Coudun",
       "implantationCommuneInsee": "60166",
       "implantationCommuneNom": "Coudun",
-      "latitude": 49.459176,
-      "longitude": 2.815245,
+      "telephone": "03 44 83 12 72",
+      "gestionnaire": "Commune de Coudun",
+      "collecteur": "sante",
+      "latitude": 49.4584,
+      "longitude": 2.8068,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7504395920"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60689-pharmacie-de-l-aronde-60166",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60689-sirene-sante-83287802900020",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie de l'Aronde",
-      "adresse": "527 Rue Saint-Hilaire, 60150 Coudun",
+      "adresse": "377 RUE SAINT-HILAIRE 60150 COUDUN",
+      "implantationCommuneInsee": "60166",
+      "implantationCommuneNom": "Coudun",
+      "gestionnaire": "PHARMACIE DE L'ARONDE",
+      "collecteur": "sante",
+      "latitude": 49.4593295689813,
+      "longitude": 2.81508618548201,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83287802900020"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83287802900020"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60689-ameli-pharma-60166-pharmacie-de-l-aronde-377-rue-saint-hilaire-60150-coudun",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de l'Aronde",
+      "adresse": "377 RUE SAINT-HILAIRE, 60150, Coudun",
       "implantationCommuneInsee": "60166",
       "implantationCommuneNom": "Coudun",
       "telephone": "03 44 83 44 45",
-      "horairesTexte": "Mo 09:00-12:00,14:00-19:00; Tu-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; Su off",
-      "latitude": 49.458214,
-      "longitude": 2.816072,
+      "gestionnaire": "Commune de Coudun",
+      "collecteur": "sante",
+      "latitude": 49.4584,
+      "longitude": 2.8068,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7504395926"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60689-pharmacie-de-longueil-annel-60368",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Longueil-Annel",
-      "adresse": "85 Rue Bernard Bordier, 60150 Longueil-Annel",
+      "idService": "sante-prox-60689-ameli-pharma-60368-selarl-pharmacie-de-longueil-annel-zac-du-champ-sante-croix-60150-longueil-annel",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie de Longueil Annel",
+      "adresse": "ZAC DU CHAMP SANTE CROIX, 60150, Longueil-Annel",
       "implantationCommuneInsee": "60368",
       "implantationCommuneNom": "Longueil-Annel",
       "telephone": "03 44 76 01 56",
-      "horairesTexte": "Mo-Fr 08:45-12:30,14:00-19:15; Sa 08:45-12:30,14:00-18:30; Su off",
-      "latitude": 49.469769,
-      "longitude": 2.861591,
+      "gestionnaire": "Commune de Longueil-Annel",
+      "collecteur": "sante",
+      "latitude": 49.4665,
+      "longitude": 2.8537,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/416115316"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60689-pharmacie-de-la-place-60636",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Place",
-      "adresse": "5 Place de la République, 60150 Thourotte",
-      "implantationCommuneInsee": "60636",
-      "implantationCommuneNom": "Thourotte",
-      "telephone": "03 44 76 02 26",
-      "horairesTexte": "Mo-Fr 08:45-12:15,14:00-19:30; Sa 08:45-12:15,14:00-17:30; Su off",
-      "latitude": 49.477927,
-      "longitude": 2.878781,
+      "idService": "secu-prox-60689-brigade-de-gendarmerie-ressons-sur-matz-60533",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Ressons-sur-Matz",
+      "adresse": "220 rue de Belloy 60490 Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "telephone": "03 44 42 79 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.534,
+      "longitude": 2.7318,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4696197337"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60689-pharmacie-hamik-60636",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Hamik",
-      "adresse": "2 Rue d'Estienne d'Orves, 60150 Thourotte",
-      "implantationCommuneInsee": "60636",
-      "implantationCommuneNom": "Thourotte",
-      "telephone": "03 44 76 51 51",
-      "horairesTexte": "Mo-Fr 08:45-12:15,13:45-19:30; Sa 08:45-12:15,13:45-19:00; Su off",
-      "latitude": 49.480209,
-      "longitude": 2.879904,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4696218492"
-      }
-    },
-    {
-      "idService": "sante-prox-60689-pharmacie-mutualiste-des-deux-vallees-60636",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Mutualiste des Deux Vallées",
-      "adresse": "1 Rue de Vogue, 60150 Thourotte",
-      "implantationCommuneInsee": "60636",
-      "implantationCommuneNom": "Thourotte",
-      "telephone": "03 44 76 00 35",
-      "horairesTexte": "Mo-Fr 09:00-19:00; Sa 09:00-13:00,14:00-17:00; Su off",
-      "latitude": 49.482805,
-      "longitude": 2.882461,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4696218472"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60689-dechetterie-de-thourotte-60636",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Thourotte",
-      "adresse": "Rue des Amours, 60150 Thourotte",
-      "implantationCommuneInsee": "60636",
-      "implantationCommuneNom": "Thourotte",
-      "telephone": "03 44 76 62 75",
-      "siteWeb": "https://www.thourotte.fr/fr/cadre-de-vie/proprete-et-dechets/dechetterie/",
-      "horairesTexte": "Mo-Sa 09:00-12:00,14:30-18:00; Su 09:00-12:00",
-      "gestionnaire": "Gurdebeke",
-      "latitude": 49.47205,
-      "longitude": 2.875494,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1002164379"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60689-dechetterie-de-clairoix-60156",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Clairoix",
-      "adresse": "Rue de Roye, 60280 Clairoix",
-      "implantationCommuneInsee": "60156",
-      "implantationCommuneNom": "Clairoix",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-clairoix/",
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "CA de la Région de Compiègne et de la Basse Automne",
-      "latitude": 49.441175,
-      "longitude": 2.833848,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/257545102"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60689-recyclerie-de-l-agglomeration-du-compiegnois-60382",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Recyclerie de l'Agglomération du Compiègnois",
-      "adresse": "Rue René Caudron, 60280 Margny-lès-Compiègne",
+      "idService": "secu-prox-60689-police-municipale-margny-les-compiegne-60382",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Margny-lès-Compiègne",
+      "adresse": "37 Rue de la Prairie 60280 Margny-lès-Compiègne",
       "implantationCommuneInsee": "60382",
       "implantationCommuneNom": "Margny-lès-Compiègne",
-      "horairesTexte": "Mo-Fr 09:00-12:30,13:30-17:30",
-      "gestionnaire": "CA de la Région de Compiègne et de la Basse Automne",
-      "latitude": 49.437304,
-      "longitude": 2.80071,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5371039679"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60689-decheterie-de-mareuil-la-motte-60379",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Mareuil-la-Motte",
-      "adresse": "60490 Mareuil-la-Motte",
-      "implantationCommuneInsee": "60379",
-      "implantationCommuneNom": "Mareuil-la-Motte",
-      "gestionnaire": "CC du Pays des Sources",
-      "latitude": 49.541857,
-      "longitude": 2.791234,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6619102570"
-      }
-    },
-    {
-      "idService": "secu-prox-60689-police-municipale-thourotte-60636",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Thourotte",
-      "adresse": "18 Rue Jean Jaurès 60150 Thourotte",
-      "implantationCommuneInsee": "60636",
-      "implantationCommuneNom": "Thourotte",
-      "latitude": 49.478471,
-      "longitude": 2.883286,
+      "telephone": "03 44 83 86 60",
+      "collecteur": "gendarmerie",
+      "latitude": 49.422407,
+      "longitude": 2.811497,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-60689-police-municipale-le-plessis-brion-60501",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Le Plessis-Brion",
-      "adresse": "76 Rue Edouard Meunier 60150 Le Plessis-Brion",
-      "implantationCommuneInsee": "60501",
-      "implantationCommuneNom": "Le Plessis-Brion",
-      "telephone": "07 76 77 78 44",
-      "latitude": 49.467395,
-      "longitude": 2.891215,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60689-police-municipale-montmacq-60423",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Montmacq",
       "adresse": "70 Rue du Maréchal Joffre 60150 Montmacq",
@@ -248,58 +341,312 @@
       "horaires": [
         "Lundi au Vendredi : 08h15 - 12h30 / 13h00 - 17h00"
       ],
+      "collecteur": "gendarmerie",
       "latitude": 49.482403,
       "longitude": 2.900412,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60689-police-municipale-cambronne-les-ribecourt-60119",
+      "idService": "secu-prox-60689-police-municipale-thourotte-60636",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
-      "nom": "Police municipale - Cambronne-lès-Ribécourt",
-      "adresse": "120 Rue de la Mairie 60170 Cambronne-lès-Ribécourt",
-      "implantationCommuneInsee": "60119",
-      "implantationCommuneNom": "Cambronne-lès-Ribécourt",
-      "telephone": "03 44 76 70 38",
-      "siteWeb": "https://www.cambronnelesribecourt.com/police-municipale.html",
-      "horaires": [
-        "Lundi au Mardi : 08h00 - 12h00 / 13h00 - 17h45",
-        "Jeudi au Vendredi : 08h00 - 12h00 / 13h00 - 17h45"
-      ],
-      "latitude": 49.506671,
-      "longitude": 2.897144,
+      "nom": "Police municipale - Thourotte",
+      "adresse": "18 Rue Jean Jaurès 60150 Thourotte",
+      "implantationCommuneInsee": "60636",
+      "implantationCommuneNom": "Thourotte",
+      "collecteur": "gendarmerie",
+      "latitude": 49.478471,
+      "longitude": 2.883286,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60689-france-services-ressons-sur-matz-60533",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Ressons-sur-Matz",
-      "adresse": "91 Rue de Compiegne 60490 Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "telephone": "03 44 10 82 43",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 14h00 - 17h00",
-        "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
-      ],
-      "gestionnaire": "Commune de Ressons-sur-Matz",
-      "latitude": 49.537727,
-      "longitude": 2.744856,
+      "idService": "culture-prox-60689-bibliotheque-municipale-60156",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale",
+      "adresse": "1 bis Rue du Général de Gaulle, 60280 Clairoix",
+      "implantationCommuneInsee": "60156",
+      "implantationCommuneNom": "Clairoix",
+      "siteWeb": "https://www.clairoix.fr/services/bibliotheque/",
+      "collecteur": "culture",
+      "latitude": 49.4407,
+      "longitude": 2.846332,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12035982876"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12035982876"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60689-cite-des-bateliers-60368",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Cité des Bateliers",
+      "adresse": "60150 Longueil-Annel",
+      "implantationCommuneInsee": "60368",
+      "implantationCommuneNom": "Longueil-Annel",
+      "siteWeb": "https://www.citedesbateliers.com/",
+      "collecteur": "culture",
+      "latitude": 49.461141,
+      "longitude": 2.860906,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5310803541"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5310803541"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60689-les-chevalets-margnotins-60382",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Les Chevalets Margnotins",
+      "adresse": "60280 Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "siteWeb": "https://chevaletsmargnotins.e-monsite.com",
+      "collecteur": "culture",
+      "latitude": 49.423255,
+      "longitude": 2.819629,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11086701361"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11086701361"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60689-mediatheque-jean-moulin-60382",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Jean Moulin",
+      "adresse": "70 Rue Aimé Dennel, 60280 Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "telephone": "03 44 36 31 55",
+      "siteWeb": "https://www.mediatheque-margnylescompiegne.fr/",
+      "horairesTexte": "Tu,Th 14:00-18:00; We 10:00-12:00,14:00-18:00; Sa 10:00-17:00",
+      "collecteur": "culture",
+      "latitude": 49.422846,
+      "longitude": 2.810453,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/138827841"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/138827841"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60689-60582-cabanes-de-la-reserve-coucoo-cabanes-615",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Cabanes de la Réserve - Coucoo Cabanes",
+      "adresse": "Rue des Étangs, 60170 Saint-Léger-aux-Bois",
+      "implantationCommuneInsee": "60582",
+      "implantationCommuneNom": "Saint-Léger-aux-Bois",
+      "siteWeb": "https://www.cabanesdelareserve.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.48108,
+      "longitude": 2.9497,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60689-60483-camping-aestiva-724",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping Aestiva",
+      "adresse": "24 rue Saint Claude, 60490 Orvillers-Sorel",
+      "implantationCommuneInsee": "60483",
+      "implantationCommuneNom": "Orvillers-Sorel",
+      "siteWeb": "http://camping-sorel.com",
+      "collecteur": "tourisme",
+      "latitude": 49.566949,
+      "longitude": 2.708506,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60689-60654-le-logis-de-vananacurtis-116",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Logis de Vananacurtis",
+      "adresse": "1 rue du Jeu d'Arc, 60490 Vandélicourt",
+      "implantationCommuneInsee": "60654",
+      "implantationCommuneNom": "Vandélicourt",
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.5131573,
+      "longitude": 2.7929784,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60689-60206-maison-elincourt-418",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Maison Elincourt",
+      "adresse": "8 Rue du Maréchal Leclerc, 60157 Élincourt-Sainte-Marguerite",
+      "implantationCommuneInsee": "60206",
+      "implantationCommuneNom": "Élincourt-Sainte-Marguerite",
+      "collecteur": "tourisme",
+      "latitude": 49.521103,
+      "longitude": 2.821341,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60689-60206-maison-elincourt-b-b-chambres-d-hotes-spa-419",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Maison Elincourt B&B / Chambres d'Hôtes Spa",
+      "adresse": "8 Rue du Maréchal Leclerc, 60157 Élincourt-Sainte-Marguerite",
+      "implantationCommuneInsee": "60206",
+      "implantationCommuneNom": "Élincourt-Sainte-Marguerite",
+      "siteWeb": "https://www.maisonelincourt.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.52463,
+      "longitude": 2.81781,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60689-60159-office-de-tourisme-de-l-agglomeration-de-compiegne-484",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme de l'Agglomération de Compiègne",
+      "adresse": "Place de l'Hôtel de Ville BP 9, 60321 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "siteWeb": "https://www.compiegne-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4179084,
+      "longitude": 2.8255018,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60689-60471-office-de-tourisme-du-pays-du-noyonnais-485",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Pays du Noyonnais",
+      "adresse": "Place Bertrand Labarre, 60400 Noyon",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "siteWeb": "https://noyon-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5807214,
+      "longitude": 3.0001338,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60689-agence-france-travail-compiegne-margny-60382",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Agence France Travail COMPIEGNE MARGNY",
       "adresse": "25 Rue Pierre et Marie Curie 60280 Margny-lès-Compiègne",
       "implantationCommuneInsee": "60382",
@@ -310,100 +657,54 @@
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.423723,
-      "longitude": 2.824148,
+      "collecteur": "service-public",
+      "latitude": 49.4315,
+      "longitude": 2.8046,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60689-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-compiegne-60159",
+      "idService": "sp-fs-prox-60689-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-compiegne-60159",
       "categorie": "Service public & France Services",
-      "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Compiegne",
-      "adresse": "3 Rue de l'Anthémis 60200 Compiègne",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Compiègne",
+      "adresse": "12-14 rue Saint-Germain 60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
-      "telephone": "32 30",
-      "siteWeb": "https://www.caf.fr",
+      "telephone": "03 44 36 34 44",
+      "siteWeb": "https://www.ml-compiegne.org/",
       "horaires": [
-        "Lundi au Mercredi : 09h00 - 12h00 / 13h00 - 16h30",
-        "Vendredi : 09h00 - 12h00 / 13h00 - 16h30"
+        "Lundi au Vendredi : 08h45 - 12h15 / 13h30 - 17h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.420816,
-      "longitude": 2.821289,
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60689-point-d-accueil-numerique-compiegne-sous-prefecture-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Point d'accueil numérique - Compiègne (Sous-préfecture)",
-      "adresse": "21 Rue Eugène Jacquet 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 06 12 60",
-      "siteWeb": "https://www.oise.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 11h30 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.415606,
-      "longitude": 2.832128,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60689-sous-prefecture-compiegne-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Sous-préfecture - Compiègne",
-      "adresse": "21 Rue Eugène Jacquet 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 06 12 60",
-      "siteWeb": "https://www.oise.gouv.fr/",
-      "horaires": [
-        "Lundi au Vendredi : 08h00 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.415606,
-      "longitude": 2.832128,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60689-service-de-gestion-comptable-sgc-compiegne-60159",
-      "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Compiègne",
-      "adresse": "6 Rue Winston Churchill 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 40 15 20",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mardi : 08h45 - 12h00",
-        "Jeudi au Vendredi : 08h45 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.411504,
-      "longitude": 2.813575,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60689-service-des-impots-des-entreprises-sie-compiegne-60159",
       "categorie": "Service public & France Services",
+      "type": "finances_publiques",
       "nom": "Service des impôts des entreprises (SIE) - Compiegne",
-      "adresse": "6 Rue Winston Churchill 60200 Compiègne",
+      "adresse": "6 rue Winston-Churchill 60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
       "telephone": "08 06 80 78 07",
@@ -413,99 +714,156 @@
         "Jeudi au Vendredi : 08h45 - 12h00 / 13h15 - 16h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.411504,
-      "longitude": 2.813575,
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60689-service-des-impots-des-particuliers-sip-compiegne-60159",
+      "idService": "sp-fs-prox-60689-france-services-compiegne-puy-du-roy-60159",
       "categorie": "Service public & France Services",
-      "nom": "Service des impôts des particuliers (SIP) - Compiègne",
-      "adresse": "6 Rue Winston Churchill 60200 Compiègne",
+      "type": "france_services",
+      "nom": "France services - Compiegne Puy-du-Roy",
+      "adresse": "5 square du Puy-du-Roy Bureau de Poste de Compiègne - Puy du Roy 60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "telephone": "03 44 09 62 98",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi au Mardi : 08h45 - 12h00",
-        "Jeudi au Vendredi : 08h45 - 12h00"
+        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
       ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.411504,
-      "longitude": 2.813575,
+      "gestionnaire": "Commune de Compiègne",
+      "collecteur": "france-services",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60689-cite-des-bateliers-60368",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Cité des Bateliers",
-      "adresse": "60150 Longueil-Annel",
-      "implantationCommuneInsee": "60368",
-      "implantationCommuneNom": "Longueil-Annel",
-      "siteWeb": "https://www.citedesbateliers.com/",
-      "latitude": 49.461141,
-      "longitude": 2.860906,
+      "idService": "sp-fs-prox-60689-france-services-ressons-sur-matz-60533",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Ressons-sur-Matz",
+      "adresse": "91 rue de Compiègne Maison du conseil départemental 60490 Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "telephone": "03 44 10 82 43",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 14h00 - 17h00",
+        "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "france-services",
+      "latitude": 49.534,
+      "longitude": 2.7318,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5310803541"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60689-bibliotheque-municipale-60156",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "1 bis Rue du Général de Gaulle, 60280 Clairoix",
-      "implantationCommuneInsee": "60156",
-      "implantationCommuneNom": "Clairoix",
-      "siteWeb": "https://www.clairoix.fr/services/bibliotheque/",
-      "latitude": 49.4407,
-      "longitude": 2.846332,
+      "idService": "sp-fs-prox-60689-conseil-de-prud-hommes-de-compiegne-60159",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Conseil de prud'hommes de Compiègne",
+      "adresse": "60200 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "telephone": "03 60 45 60 00",
+      "siteWeb": "https://www.justice.fr/fiche/saisir-conseil-prud-hommes-cph",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12035982876"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60689-mediatheque-jean-moulin-60382",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Jean Moulin",
-      "adresse": "70 Rue Aimé Dennel, 60280 Margny-lès-Compiègne",
-      "implantationCommuneInsee": "60382",
-      "implantationCommuneNom": "Margny-lès-Compiègne",
-      "telephone": "03 44 36 31 55",
-      "siteWeb": "https://www.mediatheque-margnylescompiegne.fr/",
-      "horairesTexte": "Tu,Th 14:00-18:00; We 10:00-12:00,14:00-18:00; Sa 10:00-17:00",
-      "latitude": 49.422846,
-      "longitude": 2.810453,
+      "idService": "sp-fs-prox-60689-tribunal-de-commerce-de-compiegne-60159",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Tribunal de commerce de Compiègne",
+      "adresse": "60200 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "telephone": "03 44 38 51 51",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/138827841"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-60689-les-chevalets-margnotins-60382",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Les Chevalets Margnotins",
-      "adresse": "60280 Margny-lès-Compiègne",
-      "implantationCommuneInsee": "60382",
-      "implantationCommuneNom": "Margny-lès-Compiègne",
-      "siteWeb": "https://chevaletsmargnotins.e-monsite.com",
-      "latitude": 49.423255,
-      "longitude": 2.819629,
+      "idService": "sp-fs-prox-60689-tribunal-judiciaire-de-compiegne-60159",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Tribunal judiciaire de Compiègne",
+      "adresse": "60200 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "telephone": "03 44 38 35 24",
+      "siteWeb": "http://www.justice.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 08h15 - 17h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11086701361"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

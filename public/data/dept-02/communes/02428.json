@@ -12,6 +12,7 @@
     {
       "idService": "mairie-02428-mairie-licy-clignon",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Licy-Clignon",
       "adresse": "6 Rue Principale 02810 Licy-Clignon",
@@ -22,207 +23,294 @@
         "Jeudi : 07h30 - 10h30"
       ],
       "gestionnaire": "Commune de Licy-Clignon",
+      "collecteur": "mairies",
       "latitude": 49.09934,
       "longitude": 3.274004,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02428-pharmacie-de-neuilly-saint-front-02543",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Neuilly-Saint-Front",
-      "adresse": "1 Place de l'Hôtel de Ville, 02470 Neuilly-Saint-Front",
-      "implantationCommuneInsee": "02543",
-      "implantationCommuneNom": "Neuilly-Saint-Front",
-      "telephone": "03 23 71 00 15",
-      "siteWeb": "https://www.pharmanity.com/pharmacie/pharmacie-de-neuilly-saint-front-neuilly-saint-front-ph100",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:30-19:15; Sa 09:00-12:15,14:30-17:00; Su off",
-      "latitude": 49.171059,
-      "longitude": 3.261504,
+      "idService": "sante-prox-02428-sirene-sante-26020863200018",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier de Chateau-Thierry",
+      "adresse": "ROUTE DE VERDILLY 02400 CHATEAU-THIERRY",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "gestionnaire": "CENTRE HOSPITALIER DE CHATEAU-THIERRY",
+      "collecteur": "sante",
+      "latitude": 49.052561192,
+      "longitude": 3.41267715,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5138050343"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020863200018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020863200018"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020863200042"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020863200059"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02428-maison-de-sante-christian-cabrol-02168",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Maison de Santé Christian Cabrol",
-      "adresse": "1 Rue Christian Cabrol, 02400 Château-Thierry",
+      "idService": "sante-prox-02428-sirene-sante-87994680400017",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Laura-Tatiana Butunoi",
+      "adresse": "CENTRE HOSPITALIER JEANNE DE NAVARRE ROUTE DE VERDILLY 02400 CHATEAU-THIERRY",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "gestionnaire": "LAURA-TATIANA BUTUNOI",
+      "collecteur": "sante",
+      "latitude": 49.052018228,
+      "longitude": 3.4110908367,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87994680400017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87994680400017"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02428-maison-sante-02168-02168-3-racine",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison Medicale Jean de la Fontaine",
+      "adresse": "3 RUE RACINE, 02400, Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "telephone": "03 75 05 01 70",
+      "gestionnaire": "Commune de Château-Thierry",
+      "collecteur": "sante",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02428-maison-sante-02168-02168-1-christian-cabrol",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP Christian Cabrol",
+      "adresse": "1 RUE CHRISTIAN CABROL, 02400, Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
       "telephone": "03 23 83 33 44",
-      "latitude": 49.062191,
-      "longitude": 3.392061,
+      "gestionnaire": "Commune de Château-Thierry",
+      "collecteur": "sante",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189331590"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02428-pharmacie-du-golf-02168",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Golf",
-      "adresse": "Avenue de Soissons, 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 23 84 23 84",
-      "siteWeb": "https://pharmacies.giphar.fr/hauts-de-france/aisne/chateau-thierry/pharmacie-du-golf-chateau-thierry-86",
-      "horairesTexte": "Mo-Fr 08:30-19:00; Sa 08:30-18:00; Su off",
-      "latitude": 49.062145,
-      "longitude": 3.39332,
+      "idService": "sante-prox-02428-ameli-cabinet-02339-02339-5-jeu-d-arc",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr GIUSEPPE CHIO (Médecin Généraliste)",
+      "adresse": "5 RUE DU JEU D ARC, 02810, Gandelu",
+      "implantationCommuneInsee": "02339",
+      "implantationCommuneNom": "Gandelu",
+      "gestionnaire": "Commune de Gandelu",
+      "collecteur": "sante",
+      "latitude": 49.0796,
+      "longitude": 3.1782,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11047610480"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02428-pharmacie-de-montreuil-aux-lions-02521",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Montreuil aux Lions",
-      "adresse": "75 Avenue de Paris, 02310 Montreuil-aux-Lions",
-      "implantationCommuneInsee": "02521",
-      "implantationCommuneNom": "Montreuil-aux-Lions",
-      "telephone": "03 23 70 13 00",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:00; Sa 09:00-12:15,14:00-18:30; Su off",
-      "latitude": 49.021132,
-      "longitude": 3.191286,
+      "idService": "sante-prox-02428-ameli-cabinet-02543-02543-4-promenade-filoirs",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr LAETITIA BORGOMANO (Médecin Généraliste)",
+      "adresse": "4 PROMENADE DES FILOIRS, 02470, Neuilly-Saint-Front",
+      "implantationCommuneInsee": "02543",
+      "implantationCommuneNom": "Neuilly-Saint-Front",
+      "gestionnaire": "Commune de Neuilly-Saint-Front",
+      "collecteur": "sante",
+      "latitude": 49.165,
+      "longitude": 3.2666,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2322362379"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02428-pharmacie-saint-ferreol-02168",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Saint-Ferréol",
-      "adresse": "50 Avenue du Général de Gaulle, 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 23 83 12 88",
-      "siteWeb": "https://pharmacie.elsie-sante.fr/187-pharmacie-saint-ferreol-elsie-sante",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:00; Sa 09:00-18:00; Su off",
-      "latitude": 49.034922,
-      "longitude": 3.379999,
+      "idService": "sante-prox-02428-ameli-cabinet-02290-02290-46-hector-papelard",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr PIERRE HAUTIER (Médecin Généraliste)",
+      "adresse": "46 RUE HECTOR PAPELARD, 02400, Essômes-sur-Marne",
+      "implantationCommuneInsee": "02290",
+      "implantationCommuneNom": "Essômes-sur-Marne",
+      "telephone": "06 70 20 92 48",
+      "gestionnaire": "Commune de Essômes-sur-Marne",
+      "collecteur": "sante",
+      "latitude": 49.033,
+      "longitude": 3.3427,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4072548371"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-02428-groupe-medical-du-vivier-02168",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Groupe Médical du Vivier",
-      "adresse": "02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "latitude": 49.045256,
-      "longitude": 3.394459,
+      "idService": "sante-prox-02428-ameli-pharma-02543-pharmacie-de-neuilly-saint-front-1-place-de-l-hotel-de-ville-02470-neuilly-saint-front",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Neuilly Saint Front",
+      "adresse": "1 PLACE DE L HOTEL DE VILLE, 02470, Neuilly-Saint-Front",
+      "implantationCommuneInsee": "02543",
+      "implantationCommuneNom": "Neuilly-Saint-Front",
+      "telephone": "03 23 71 00 15",
+      "gestionnaire": "Commune de Neuilly-Saint-Front",
+      "collecteur": "sante",
+      "latitude": 49.165,
+      "longitude": 3.2666,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/159768007"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02428-decheterie-de-lucy-le-bocage-02443",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Lucy-le-Bocage",
-      "adresse": "02400 Lucy-le-Bocage",
-      "implantationCommuneInsee": "02443",
-      "implantationCommuneNom": "Lucy-le-Bocage",
-      "gestionnaire": "CC du Canton de Charly-sur-Marne",
-      "latitude": 49.047633,
-      "longitude": 3.292836,
+      "idService": "sante-prox-02428-sirene-sante-51217082000017",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Neuilly Saint Front",
+      "adresse": "1 PLACE DE L'HOTEL DE VILLE 02470 NEUILLY-SAINT-FRONT",
+      "implantationCommuneInsee": "02543",
+      "implantationCommuneNom": "Neuilly-Saint-Front",
+      "gestionnaire": "PHARMACIE DE NEUILLY SAINT FRONT",
+      "collecteur": "sante",
+      "latitude": 49.171077701,
+      "longitude": 3.2614344974,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14162807101"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51217082000017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51217082000017"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02428-dechetterie-de-neuilly-saint-front-02467",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Neuilly-Saint-Front",
-      "adresse": "02470 Marizy-Saint-Mard",
-      "implantationCommuneInsee": "02467",
-      "implantationCommuneNom": "Marizy-Saint-Mard",
-      "telephone": "03 23 71 66 50",
-      "siteWeb": "https://booking.carct.fr/index.php/decheterie-de-neuilly-saint-front-particuliers-et-pro-a-partir-du-mois-daout/",
-      "horairesTexte": "\"Sur rendez-vous\"",
-      "gestionnaire": "Communauté d'agglomération de la Région de Château-Thierry",
-      "latitude": 49.190766,
-      "longitude": 3.247666,
+      "idService": "sante-prox-02428-finess-020009031",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Fouchault",
+      "adresse": "1 Place de l'Hôtel de Ville, 02470, Dammard",
+      "implantationCommuneInsee": "02258",
+      "implantationCommuneNom": "Dammard",
+      "gestionnaire": "Commune de Dammard",
+      "collecteur": "sante",
+      "latitude": 49.146,
+      "longitude": 3.1723,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1193709470"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-02428-dechetterie-de-chateau-thierry-02168",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Château-Thierry",
-      "adresse": "17 Rue Augustin Jean Fresnel, 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 23 83 04 92",
-      "siteWeb": "https://booking.carct.fr/index.php/decheterie-de-chateau-thierry-particuliers-et-pro/",
-      "horairesTexte": "\"Sur rendez-vous\"",
-      "gestionnaire": "Communauté de Commune de la Région de Château-Thierry",
-      "latitude": 49.06406,
-      "longitude": 3.393263,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1009989065"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02428-decheterie-de-etampes-sur-marne-02292",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Étampes-sur-Marne",
-      "adresse": "02400 Étampes-sur-Marne",
-      "implantationCommuneInsee": "02292",
-      "implantationCommuneNom": "Étampes-sur-Marne",
-      "gestionnaire": "CA de la Région de Château-Thierry",
-      "latitude": 49.044413,
-      "longitude": 3.401156,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1075284740"
-      }
-    },
-    {
-      "idService": "secu-prox-02428-point-justice-du-commissariat-de-police-de-chateau-thierry-02168",
+      "idService": "secu-prox-02428-gendarmerie-peloton-motorise-chateau-thierry-02168",
       "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Point-justice du Commissariat de police de Château-Thierry",
-      "adresse": "Château-Thierry",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Gendarmerie - Peloton motorisé - Château-Thierry",
+      "adresse": "Autoroute A4, sortie Bezu Saint-Germain 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 23 20 65 61",
-      "latitude": 49.050003,
-      "longitude": 3.383835,
+      "telephone": "03 23 69 02 47",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02428-commissariat-de-police-de-chateau-thierry-02168",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Commissariat de police de Château-Thierry",
-      "adresse": "Avenue de la Mare aux Canes 02400 Château-Thierry",
+      "adresse": "Avenue de la Mare-aux-Canes 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
       "telephone": "03 23 84 26 26",
@@ -230,51 +318,425 @@
       "horaires": [
         "Lundi au Dimanche : 00h00 - 23h59"
       ],
-      "latitude": 49.047785,
-      "longitude": 3.388275,
+      "collecteur": "gendarmerie",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-02428-gendarmerie-peloton-motorise-chateau-thierry-02168",
+      "idService": "secu-prox-02428-point-justice-du-commissariat-de-police-de-chateau-thierry-02168",
       "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Gendarmerie - Peloton motorisé - Château-Thierry",
-      "adresse": "Rue Saint-martin 02400 Château-Thierry",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Point-justice du Commissariat de police de Château-Thierry",
+      "adresse": "02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 23 69 02 47",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.044527,
-      "longitude": 3.394644,
+      "telephone": "03 23 20 65 61",
+      "collecteur": "gendarmerie",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02428-police-municipale-chateau-thierry-02168",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Château-Thierry",
-      "adresse": "16 Place de l'Hôtel de Ville 02400 Château-Thierry",
+      "adresse": "16 place de l'Hôtel-de-Ville 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
       "telephone": "03 23 84 86 86",
-      "latitude": 49.046048,
-      "longitude": 3.402635,
+      "collecteur": "gendarmerie",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02428-centre-des-visiteurs-02168",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Centre des visiteurs",
+      "adresse": "Route du monument, 02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "horairesTexte": "Mo-Su 10:00-12:30,13:30-17:00",
+      "collecteur": "culture",
+      "latitude": 49.041372,
+      "longitude": 3.371659,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14054965571"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14054965571"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02428-maison-de-jean-de-la-fontaine-02168",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Maison de Jean de la Fontaine",
+      "adresse": "02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "telephone": "03 23 85 30 85",
+      "siteWeb": "https://mediatheque-chateau-thierry.c3rb.org/",
+      "collecteur": "culture",
+      "latitude": 49.047171,
+      "longitude": 3.400241,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/721156209"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/721156209"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02428-musee-de-la-memoire-de-belleau-02062",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée de la Mémoire de Belleau",
+      "adresse": "02400 Belleau",
+      "implantationCommuneInsee": "02062",
+      "implantationCommuneNom": "Belleau",
+      "siteWeb": "https://www.musee-memoire-souvenir-belleau.com/",
+      "collecteur": "culture",
+      "latitude": 49.085495,
+      "longitude": 3.29097,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4407223791"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4407223791"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02428-yannick-busigny-02168",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Yannick Busigny",
+      "adresse": "11 Quai Coutellier, 02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "collecteur": "culture",
+      "latitude": 49.04042,
+      "longitude": 3.3969,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1307813756"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1307813756"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02428-02305-le-nid-dans-les-bruyeres-148",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Nid dans les Bruyères",
+      "adresse": "37 rue du Château, 02130 Fère-en-Tardenois",
+      "implantationCommuneInsee": "02305",
+      "implantationCommuneNom": "Fère-en-Tardenois",
+      "siteWeb": "https://leniddanslesbruyeres.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.207104,
+      "longitude": 3.51664,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02428-02818-camping-les-sapins-des-vignobles-269",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping les Sapins des Vignobles",
+      "adresse": "24 rue des Grésillons, 02310 Villiers-Saint-Denis",
+      "implantationCommuneInsee": "02818",
+      "implantationCommuneNom": "Villiers-Saint-Denis",
+      "siteWeb": "https://www.lessapinsdesvignobles.com/",
+      "collecteur": "tourisme",
+      "latitude": 48.986761,
+      "longitude": 3.2710314,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79066031000026"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02428-02375-le-gite-d-hautevesnes-238",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Gîte de Hautevesnes",
+      "adresse": "17 rue du Château, 02810 Hautevesnes",
+      "implantationCommuneInsee": "02375",
+      "implantationCommuneNom": "Hautevesnes",
+      "collecteur": "tourisme",
+      "latitude": 49.1085458,
+      "longitude": 3.2332181,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02428-02375-le-salix-334",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Salix",
+      "adresse": "2 rue du plateau, 02810 Hautevesnes",
+      "implantationCommuneInsee": "02375",
+      "implantationCommuneNom": "Hautevesnes",
+      "collecteur": "tourisme",
+      "latitude": 49.110848,
+      "longitude": 3.23213,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02428-02375-reception-chateau-delacourt-la-demeure-195",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Réception Chateau DELACOURT : la Demeure",
+      "adresse": "18 rue du Château, 02810 Hautevesnes",
+      "implantationCommuneInsee": "02375",
+      "implantationCommuneNom": "Hautevesnes",
+      "siteWeb": "https://reception-chateau-delacourt.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.1080866,
+      "longitude": 3.2347977,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02428-02168-maison-du-tourisme-les-portes-de-la-champagne-ateliers-espace-scenographie-203",
+      "categorie": "Tourisme",
+      "type": "maison_tourisme",
+      "sousType": "Maison du tourisme",
+      "nom": "Maison du Tourisme les Portes de la Champagne : Ateliers & Espace Scénographié",
+      "adresse": "2 Place des États-Unis, 02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "siteWeb": "https://www.lesportesdelachampagne.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.04456,
+      "longitude": 3.4019,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02428-02071-bureau-d-information-touristique-retz-en-valois-530",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Bureau d'Information Touristique Retz en Valois",
+      "adresse": "8 Rue de la Fabrique, 02290 Berny-Rivière",
+      "implantationCommuneInsee": "02071",
+      "implantationCommuneNom": "Berny-Rivière",
+      "siteWeb": "http://www.tourisme-villers-cotterets.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4044472,
+      "longitude": 3.1341396,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02428-02722-office-de-tourisme-du-soissonnais-valois-531",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Soissonnais-Valois",
+      "adresse": "16 Place Fernand Marquigny, 02200 Soissons",
+      "implantationCommuneInsee": "02722",
+      "implantationCommuneNom": "Soissons",
+      "siteWeb": "https://www.soissons-villerscotterets-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.3813326,
+      "longitude": 3.3268641,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02428-agence-france-travail-chateau-thierry-02168",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail CHATEAU THIERRY",
+      "adresse": "56 Avenue de la République 02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02428-service-des-impots-des-particuliers-sip-antenne-chateau-thierry-02168",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service des impôts des particuliers (SIP) - Antenne - Château-Thierry",
+      "adresse": "32 avenue de la République 02400 Château-Thierry",
+      "implantationCommuneInsee": "02168",
+      "implantationCommuneNom": "Château-Thierry",
+      "telephone": "08 09 40 14 01",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02428-france-services-communaute-d-aglomeration-chateau-thierry-neuilly-saint-front-multisites-02543",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Communauté d'aglomération Château-Thierry - Neuilly-Saint-Front (multisites)",
-      "adresse": "76 Rue François Dujardin 02470 Neuilly-Saint-Front",
+      "adresse": "76 rue François Dujardin 02470 Neuilly-Saint-Front",
       "implantationCommuneInsee": "02543",
       "implantationCommuneNom": "Neuilly-Saint-Front",
       "telephone": "03 23 69 75 41",
@@ -284,92 +746,50 @@
         "Jeudi : 09h00 - 12h45 / 13h30 - 17h00"
       ],
       "gestionnaire": "Commune de Neuilly-Saint-Front",
-      "latitude": 49.173967,
-      "longitude": 3.260631,
+      "collecteur": "france-services",
+      "latitude": 49.165,
+      "longitude": 3.2666,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02428-point-justice-de-la-communaute-d-agglomeration-de-chateau-thierry-02168",
-      "categorie": "Service public & France Services",
-      "nom": "Point-justice de la Communauté d'agglomération de Château-Thierry",
-      "adresse": "Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "03 23 69 75 41",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.050003,
-      "longitude": 3.383835,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02428-point-justice-du-centre-social-la-rotonde-de-chateau-thierry-02168",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice du Centre social La Rotonde de Château-Thierry",
-      "adresse": "Château-Thierry",
+      "adresse": "02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
       "telephone": "03 23 20 65 61",
       "gestionnaire": "Administration publique",
-      "latitude": 49.050003,
-      "longitude": 3.383835,
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02428-caisse-d-allocations-familiales-caf-de-l-aisne-accueil-de-chateau-thierry-02168",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse d'allocations familiales (Caf) de l'Aisne - accueil de Château-Thierry",
-      "adresse": "6 Rue de Gerbrois 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "32 30",
-      "siteWeb": "https://www.caf.fr",
-      "horaires": [
-        "Mercredi : 09h00 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.046273,
-      "longitude": 3.394687,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02428-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-chateau-thierry-02168",
-      "categorie": "Service public & France Services",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Château-Thierry",
-      "adresse": "6 Rue de Gerbrois 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Mercredi : 08h30 - 12h30 / 13h30 - 16h30",
-        "Jeudi : 08h30 - 12h30",
-        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.046273,
-      "longitude": 3.394687,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02428-point-d-accueil-numerique-chateau-thierry-sous-prefecture-02168",
       "categorie": "Service public & France Services",
+      "type": "prefecture",
       "nom": "Point d'accueil numérique - Château-Thierry (Sous-préfecture)",
-      "adresse": "28 Rue Saint-crépin 02400 Château-Thierry",
+      "adresse": "28 rue Saint-Crépin Sous-préfecture 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
       "telephone": "03 60 09 80 58",
@@ -382,18 +802,26 @@
         "Vendredi : 09h00 - 12h00 / 13h30 - 16h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.045392,
-      "longitude": 3.397163,
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02428-sous-prefecture-chateau-thierry-02168",
       "categorie": "Service public & France Services",
+      "type": "prefecture",
       "nom": "Sous-préfecture - Château-Thierry",
-      "adresse": "28 Rue Saint-crépin 02400 Château-Thierry",
+      "adresse": "28 rue Saint-Crépin 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
       "telephone": "03 60 09 80 58",
@@ -404,94 +832,77 @@
         "Vendredi : 09h00 - 12h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.045392,
-      "longitude": 3.397163,
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02428-service-des-impots-des-particuliers-sip-antenne-chateau-thierry-02168",
+      "idService": "sp-fs-prox-02428-caisse-d-allocations-familiales-caf-de-l-aisne-accueil-de-chateau-thierry-02168",
       "categorie": "Service public & France Services",
-      "nom": "Service des impôts des particuliers (SIP) - Antenne - Château-Thierry",
-      "adresse": "32 Avenue de la République 02400 Château-Thierry",
+      "type": "protection_sociale",
+      "nom": "Caisse d'allocations familiales (Caf) de l'Aisne - accueil de Château-Thierry",
+      "adresse": "6 rue de Gerbrois 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "telephone": "32 30",
+      "siteWeb": "https://www.caf.fr",
+      "horaires": [
+        "Mercredi : 09h00 - 12h00 / 13h30 - 16h30"
+      ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.040043,
-      "longitude": 3.409243,
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "culture-prox-02428-musee-de-la-memoire-de-belleau-02062",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée de la Mémoire de Belleau",
-      "adresse": "02400 Belleau",
-      "implantationCommuneInsee": "02062",
-      "implantationCommuneNom": "Belleau",
-      "siteWeb": "https://www.musee-memoire-souvenir-belleau.com/",
-      "latitude": 49.085495,
-      "longitude": 3.29097,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4407223791"
-      }
-    },
-    {
-      "idService": "culture-prox-02428-centre-des-visiteurs-02168",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Centre des visiteurs",
-      "adresse": "Route du monument, 02400 Château-Thierry",
+      "idService": "sp-fs-prox-02428-caisse-primaire-d-assurance-maladie-cpam-de-l-aisne-accueil-de-chateau-thierry-02168",
+      "categorie": "Service public & France Services",
+      "type": "protection_sociale",
+      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Aisne - accueil de Château-Thierry",
+      "adresse": "6 rue de Gerbrois 02400 Château-Thierry",
       "implantationCommuneInsee": "02168",
       "implantationCommuneNom": "Château-Thierry",
-      "horairesTexte": "Mo-Su 10:00-12:30,13:30-17:00",
-      "latitude": 49.041372,
-      "longitude": 3.371659,
+      "telephone": "36 46",
+      "siteWeb": "https://www.ameli.fr",
+      "horaires": [
+        "Lundi au Mercredi : 08h30 - 12h30 / 13h30 - 16h30",
+        "Jeudi : 08h30 - 12h30",
+        "Vendredi : 08h30 - 12h30 / 13h30 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.0556,
+      "longitude": 3.3784,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14054965571"
-      }
-    },
-    {
-      "idService": "culture-prox-02428-mediatheque-jean-mace-02114",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Jean Macé",
-      "adresse": "02400 Brasles",
-      "implantationCommuneInsee": "02114",
-      "implantationCommuneNom": "Brasles",
-      "telephone": "03 23 85 30 85",
-      "siteWeb": "https://mediatheque-chateau-thierry.c3rb.org/",
-      "latitude": 49.047171,
-      "longitude": 3.400241,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/721156209"
-      }
-    },
-    {
-      "idService": "culture-prox-02428-maison-de-jean-de-la-fontaine-02168",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Maison de Jean de la Fontaine",
-      "adresse": "12 Rue Jean de La Fontaine, 02400 Château-Thierry",
-      "implantationCommuneInsee": "02168",
-      "implantationCommuneNom": "Château-Thierry",
-      "siteWeb": "https://www.museejeandelafontaine.fr/",
-      "latitude": 49.046753,
-      "longitude": 3.40001,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5425520722"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

@@ -12,9 +12,10 @@
     {
       "idService": "mairie-60575-mairie-sainte-genevieve",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Sainte-Geneviève",
-      "adresse": "2 Rue Maurice Bled 60730 Sainte-Geneviève",
+      "adresse": "2 rue Maurice-Bled 60730 Sainte-Geneviève",
       "implantationCommuneInsee": "60575",
       "implantationCommuneNom": "Sainte-Geneviève",
       "telephone": "03 44 08 28 70",
@@ -24,203 +25,377 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Sainte-Geneviève",
-      "latitude": 49.289218,
-      "longitude": 2.198365,
+      "collecteur": "mairies",
+      "latitude": 49.2871,
+      "longitude": 2.2008,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60575-pharmacie-leclere-jouen-60012",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Leclere Jouen",
-      "adresse": "1 Place Ambroise Croizat, 60570 Andeville",
-      "implantationCommuneInsee": "60012",
-      "implantationCommuneNom": "Andeville",
-      "telephone": "03 44 52 08 16",
-      "horairesTexte": "Mo 14:00-19:15; Tu-Fr 09:00-12:15,14:00-19:15; Sa 09:00-15:00; Su off",
-      "latitude": 49.25931,
-      "longitude": 2.16569,
+      "idService": "sante-prox-60575-finess-600016372",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Gcms Oise Ouest/ville Hôpital",
+      "adresse": "1 R DES FILATURES, 60000, Allonne",
+      "implantationCommuneInsee": "60009",
+      "implantationCommuneNom": "Allonne",
+      "gestionnaire": "Commune de Allonne",
+      "collecteur": "sante",
+      "latitude": 49.3952,
+      "longitude": 2.1157,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11027213697"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60575-pharmacie-de-noailles-60462",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60575-sirene-sante-49040998400021",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Khodja Bahouli",
+      "adresse": "CLINIQUE DU PARC SAINT LAZARE 1 AVENUE JEAN ROSTAND 60000 BEAUVAIS",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "gestionnaire": "KHODJA BAHOULI",
+      "collecteur": "sante",
+      "latitude": 49.4151589866786,
+      "longitude": 2.09904738653531,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49040998400021"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49040998400021"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60575-sirene-sante-48902848000031",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Georges Sognigbe",
+      "adresse": "MAISON MEDICALE 2 RUE DU HUIT MAI 1945 60110 MERU",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "gestionnaire": "GEORGES SOGNIGBE",
+      "collecteur": "sante",
+      "latitude": 49.232627593,
+      "longitude": 2.1259582189,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48902848000031"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48902848000031"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60575-finess-600013668",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP des 3 Communes",
+      "adresse": "50 R HERMINIE, 60250, Angy",
+      "implantationCommuneInsee": "60015",
+      "implantationCommuneNom": "Angy",
+      "gestionnaire": "Commune de Angy",
+      "collecteur": "sante",
+      "latitude": 49.3349,
+      "longitude": 2.3296,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60575-ameli-cabinet-60135-60135-30-bis-grande",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr CATHERINE SOREL (Médecin Généraliste)",
+      "adresse": "30 BIS GRANDE RUE, 60730, Cauvigny",
+      "implantationCommuneInsee": "60135",
+      "implantationCommuneNom": "Cauvigny",
+      "telephone": "03 44 58 61 45",
+      "gestionnaire": "Commune de Cauvigny",
+      "collecteur": "sante",
+      "latitude": 49.3015,
+      "longitude": 2.2394,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60575-ameli-cabinet-60135-60135-6-noailles",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr JEAN CLAUDE FOLY (Médecin Généraliste)",
+      "adresse": "6 RUE DE NOAILLES, 60730, Cauvigny",
+      "implantationCommuneInsee": "60135",
+      "implantationCommuneNom": "Cauvigny",
+      "telephone": "03 44 08 96 58",
+      "gestionnaire": "Commune de Cauvigny",
+      "collecteur": "sante",
+      "latitude": 49.3015,
+      "longitude": 2.2394,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60575-ameli-cabinet-60135-60135-70-route-nationale",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr PATRICE VAGNER (Médecin Généraliste)",
+      "adresse": "70 ROUTE NATIONALE, 60730, Cauvigny",
+      "implantationCommuneInsee": "60135",
+      "implantationCommuneNom": "Cauvigny",
+      "telephone": "03 44 05 27 32",
+      "gestionnaire": "Commune de Cauvigny",
+      "collecteur": "sante",
+      "latitude": 49.3015,
+      "longitude": 2.2394,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60575-ameli-pharma-60462-pharmacie-de-noailles-4-rue-de-paris-60430-noailles",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie de Noailles",
-      "adresse": "4 Rue de Paris, 60430 Noailles",
+      "adresse": "4 RUE DE PARIS, 60430, Noailles",
       "implantationCommuneInsee": "60462",
       "implantationCommuneNom": "Noailles",
-      "telephone": "03 44 03 30 11",
-      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:30; Sa 08:30-17:00; Su off",
-      "latitude": 49.329077,
-      "longitude": 2.199878,
+      "gestionnaire": "Commune de Noailles",
+      "collecteur": "sante",
+      "latitude": 49.3219,
+      "longitude": 2.1924,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2454240487"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60575-pharmacie-saint-george-60651",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Saint-George",
-      "adresse": "30 Grande Rue, 60730 Ully-Saint-Georges",
-      "implantationCommuneInsee": "60651",
-      "implantationCommuneNom": "Ully-Saint-Georges",
-      "telephone": "03 44 27 56 81",
-      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.276925,
-      "longitude": 2.280733,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7531366059"
-      }
-    },
-    {
-      "idService": "sante-prox-60575-pharmacie-de-la-mairie-60395",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Mairie",
-      "adresse": "4 Place de l'Hôtel de Ville, 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 22 41 57",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:15-19:00; Sa 09:00-12:30,14:00-17:00; Su off",
-      "latitude": 49.236361,
-      "longitude": 2.135542,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10924771945"
-      }
-    },
-    {
-      "idService": "sante-prox-60575-pharmacie-lafayette-meru-60395",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Lafayette Meru",
-      "adresse": "9 Boulevard Pablo Picasso, 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 52 18 93",
-      "siteWeb": "https://autourdemoi.pharmacielafayette.com/hauts-de-france/oise/meru/pharmacie-lafayette-meru-224",
-      "horairesTexte": "Mo-Fr 08:30-12:30,13:30-19:30; Sa 08:30-12:30,13:30-18:30; Su off",
-      "latitude": 49.234153,
-      "longitude": 2.126513,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10924832427"
-      }
-    },
-    {
-      "idService": "sante-prox-60575-pharmacie-descampeaux-60313",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Descampeaux",
-      "adresse": "60 Rue du 11 Novembre, 60370 Hermes",
-      "implantationCommuneInsee": "60313",
-      "implantationCommuneNom": "Hermes",
-      "telephone": "03 44 07 50 26",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:15-19:00; Sa 09:00-12:15; Su off",
-      "latitude": 49.353963,
-      "longitude": 2.242602,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2465429767"
-      }
-    },
-    {
-      "idService": "decheterie-60575-dechetterie-de-sainte-genevieve-1189798640",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Sainte-Geneviève",
-      "adresse": "60730 Sainte-Geneviève",
-      "implantationCommuneInsee": "60575",
-      "implantationCommuneNom": "Sainte-Geneviève",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-sainte-genevieve/",
-      "horairesTexte": "Mo 14:00-18:00; Tu-Sa 09:00-12:00,14:00-18:00; Su off; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.279417,
-      "longitude": 2.206889,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189798640"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60575-dechetterie-de-laboissiere-en-thelle-60330",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Laboissière-en-Thelle",
-      "adresse": "60570 Laboissière-en-Thelle",
-      "implantationCommuneInsee": "60330",
-      "implantationCommuneNom": "Laboissière-en-Thelle",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-laboissiere-en-thelle/",
-      "horairesTexte": "Mo 14:00-18:00; Tu,We,Fr,Sa 09:00-12:00,14:00-18:00; Th,Su off; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.282789,
-      "longitude": 2.147395,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/670290967"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60575-decheterie-de-andeville-60012",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Andeville",
-      "adresse": "60570 Andeville",
+      "idService": "sante-prox-60575-sirene-sante-49185067300014",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Leclere",
+      "adresse": "1 PLACE AMBROISE CROIZAT 60570 ANDEVILLE",
       "implantationCommuneInsee": "60012",
       "implantationCommuneNom": "Andeville",
-      "gestionnaire": "CC des Sablons",
-      "latitude": 49.26003,
-      "longitude": 2.159991,
+      "gestionnaire": "PHARMACIE LECLERE",
+      "collecteur": "sante",
+      "latitude": 49.25926853,
+      "longitude": 2.1656857628,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12312202472"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49185067300014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49185067300014"
+        }
+      ]
     },
     {
-      "idService": "secu-60575-police-municipale-sainte-genevieve",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Sainte-Geneviève",
-      "adresse": "1 Rue Maurice Bled 60730 Sainte-Geneviève",
+      "idService": "siret:88452317600011",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Selas Pharmacie Sainte Genevieve",
+      "adresse": "CHT. RTE NATIONALE 1 CTRE. COMMERCIAL DU 60730 SAINTE-GENEVIEVE",
       "implantationCommuneInsee": "60575",
       "implantationCommuneNom": "Sainte-Geneviève",
-      "latitude": 49.289433,
-      "longitude": 2.198489,
+      "gestionnaire": "SELAS PHARMACIE SAINTE GENEVIEVE (SELAS PHARMACIE SAINTE GENEVIEVE)",
+      "collecteur": "sante",
+      "latitude": 49.28652697,
+      "longitude": 2.2008735149,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88452317600011"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88452317600011"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60575-finess-600009880",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Selas Pharmacie Sainte Genevieve",
+      "adresse": "RTE NATIONALE 1, 60730, Cauvigny",
+      "implantationCommuneInsee": "60135",
+      "implantationCommuneNom": "Cauvigny",
+      "gestionnaire": "Commune de Cauvigny",
+      "collecteur": "sante",
+      "latitude": 49.3015,
+      "longitude": 2.2394,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-60575-selas-pharmacie-ste-genevieve-ccal-du-chateau-60730-sainte-genevieve",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELAS Pharmacie STE GENEVIEVE",
+      "adresse": "CCAL DU CHATEAU, 60730, Sainte-Geneviève",
+      "implantationCommuneInsee": "60575",
+      "implantationCommuneNom": "Sainte-Geneviève",
+      "telephone": "03 44 08 60 05",
+      "gestionnaire": "Commune de Sainte-Geneviève",
+      "collecteur": "sante",
+      "latitude": 49.2871,
+      "longitude": 2.2008,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60575-brigade-de-gendarmerie-meru-60395",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Méru",
+      "adresse": "35 Rue Aristide Briand 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "03 44 52 39 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.223597,
+      "longitude": 2.131455,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60575-brigade-de-gendarmerie-noailles-60462",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Noailles",
-      "adresse": "3 Imp les Vignes de Longvilliers 60430 Noailles",
+      "adresse": "3 impasse des Vignes de Longvilliers 60430 Noailles",
       "implantationCommuneInsee": "60462",
       "implantationCommuneNom": "Noailles",
       "telephone": "03 44 03 55 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.329258,
-      "longitude": 2.215424,
+      "collecteur": "gendarmerie",
+      "latitude": 49.3219,
+      "longitude": 2.1924,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60575-police-municipale-bornel-60088",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Bornel",
+      "adresse": "Rue de l'Église 60540 Bornel",
+      "implantationCommuneInsee": "60088",
+      "implantationCommuneNom": "Bornel",
+      "collecteur": "gendarmerie",
+      "latitude": 49.2089,
+      "longitude": 2.1915,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60575-police-municipale-meru-60395",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Méru",
       "adresse": "8 Rue Mimaut 60110 Méru",
@@ -230,149 +405,346 @@
       "horaires": [
         "Lundi au Vendredi : 08h30 - 12h00 / 14h00 - 17h30"
       ],
+      "collecteur": "gendarmerie",
       "latitude": 49.234388,
       "longitude": 2.135862,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60575-brigade-de-gendarmerie-meru-60395",
+      "idService": "secu-60575-police-municipale-sainte-genevieve",
       "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Méru",
-      "adresse": "35 Rue Aristide Briand 60110 Méru",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Sainte-Geneviève",
+      "adresse": "1 Rue Maurice Bled 60730 Sainte-Geneviève",
+      "implantationCommuneInsee": "60575",
+      "implantationCommuneNom": "Sainte-Geneviève",
+      "collecteur": "gendarmerie",
+      "latitude": 49.289433,
+      "longitude": 2.198489,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60575-bibliotheque-mediatheque-meru-60395",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Bibliothèque / Médiathèque — Méru",
+      "adresse": "60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
-      "telephone": "03 44 52 39 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.223597,
-      "longitude": 2.131455,
+      "collecteur": "culture",
+      "latitude": 49.234558,
+      "longitude": 2.135225,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3137303466"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3137303466"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60575-brigade-de-gendarmerie-mouy-60439",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Mouy",
-      "adresse": "1 Rue Fernand Derobert 60250 Mouy",
-      "implantationCommuneInsee": "60439",
-      "implantationCommuneNom": "Mouy",
-      "telephone": "03 44 26 00 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.320855,
-      "longitude": 2.316697,
+      "idService": "culture-prox-60575-corbeil-aux-livres-60162",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Corbeil aux livres",
+      "adresse": "60110 Corbeil-Cerf",
+      "implantationCommuneInsee": "60162",
+      "implantationCommuneNom": "Corbeil-Cerf",
+      "siteWeb": "https://www.facebook.com/profile.php?id=100093241970575",
+      "collecteur": "culture",
+      "latitude": 49.280574,
+      "longitude": 2.104193,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1548951734"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1548951734"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60575-france-services-mouy-60439",
+      "idService": "culture-prox-60575-musee-de-la-nacre-et-de-la-tabletterie-60395",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée de la Nacre et de la Tabletterie",
+      "adresse": "51 Rue Roger Salengro, 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "03 44 22 61 74",
+      "horairesTexte": "Mo,We-Su 14:30-18:30",
+      "collecteur": "culture",
+      "latitude": 49.238463,
+      "longitude": 2.138435,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/147861398"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/147861398"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60575-musee-du-graveur-joly-clare-60504",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée du graveur Joly-Clare",
+      "adresse": "60430 Ponchon",
+      "implantationCommuneInsee": "60504",
+      "implantationCommuneNom": "Ponchon",
+      "collecteur": "culture",
+      "latitude": 49.345408,
+      "longitude": 2.196326,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6253374182"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6253374182"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60575-60155-camping-parc-naturel-de-week-end-176",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping Parc Naturel de Week-End",
+      "adresse": "6 Route de Balagny, 60660 Cires-lès-Mello",
+      "implantationCommuneInsee": "60155",
+      "implantationCommuneNom": "Cires-lès-Mello",
+      "siteWeb": "https://www.parcnatureldeweekend.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.28669,
+      "longitude": 2.35371,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60575-60317-domaine-du-chateau-vert-177",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Domaine du Château Vert",
+      "adresse": "221 rue de Beauvais, 60250 Hondainville",
+      "implantationCommuneInsee": "60317",
+      "implantationCommuneNom": "Hondainville",
+      "siteWeb": "https://www.domaineduchateauvert.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.342129,
+      "longitude": 2.301575,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60575-60330-chez-le-petit-peintre-213",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Chez le Petit Peintre",
+      "adresse": "33 Rue de Méru, 60570 Laboissière-en-Thelle",
+      "implantationCommuneInsee": "60330",
+      "implantationCommuneNom": "Laboissière-en-Thelle",
+      "collecteur": "tourisme",
+      "latitude": 49.286428,
+      "longitude": 2.161488,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60575-hotel-du-nord-764",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Hotel du Nord",
+      "adresse": "93 ROUTE NATIONALE 1, 60730 Sainte-Geneviève",
+      "implantationCommuneInsee": "60575",
+      "implantationCommuneNom": "Sainte-Geneviève",
+      "collecteur": "tourisme",
+      "latitude": 49.28993637,
+      "longitude": 2.2001642175,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92181698900013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92181698900013"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60575-60330-le-gite-du-jardin-des-heures-385",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Gîte du Jardin des Heures",
+      "adresse": "435 Rue Neuve, 60570 Laboissière-en-Thelle",
+      "implantationCommuneInsee": "60330",
+      "implantationCommuneNom": "Laboissière-en-Thelle",
+      "siteWeb": "https://www.gites.fr/d/63182569?searchId=77712833-97d8-405c-a9e2-8387ebdf6632&searchTerm=Laboissi%C3%A8re-en-Thelle%2C+France&includeGroupIds=63182569&pageSize=30&asyncSubscriptions=true&hasGConfig=fa",
+      "collecteur": "tourisme",
+      "latitude": 49.2919989,
+      "longitude": 2.16123189,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60575-60057-office-de-tourisme-beauvais-beauvaisis-489",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Beauvais & Beauvaisis",
+      "adresse": "1 rue Beauregard, 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "siteWeb": "https://visitbeauvais.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4315124,
+      "longitude": 2.0826402,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60575-60395-office-de-tourisme-vexin-en-pays-de-nacre-540",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Vexin en Pays de Nacre",
+      "adresse": "51 rue Roger Salengro, 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "siteWeb": "https://www.tourisme-vexin-nacre.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.2384547,
+      "longitude": 2.13798649,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60575-agence-france-travail-meru-60395",
       "categorie": "Service public & France Services",
-      "nom": "France services - Mouy",
-      "adresse": "10 Rue Jules Ferry 60250 Mouy",
-      "implantationCommuneInsee": "60439",
-      "implantationCommuneNom": "Mouy",
-      "telephone": "03 44 72 72 34",
-      "siteWeb": "https://www.france-services.gouv.fr",
+      "type": "emploi",
+      "nom": "Agence France Travail MERU",
+      "adresse": "6 Rue du 8 Mai 1945 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
       "horaires": [
-        "Lundi au Mardi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Mercredi : 09h00 - 12h00",
-        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Mouy",
-      "latitude": 49.31813,
-      "longitude": 2.32044,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60575-maison-de-justice-et-du-droit-de-meru-et-du-vexin-thelle-sablons-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Maison de justice et du droit de Méru et du Vexin-Thelle-Sablons",
-      "adresse": "Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 52 33 90",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.238413,
-      "longitude": 2.127055,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60575-point-justice-maison-de-la-justice-et-du-droit-de-meru-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Point-justice Maison de la justice et du droit de Meru",
-      "adresse": "Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 52 33 90",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.238413,
-      "longitude": 2.127055,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60575-service-de-gestion-comptable-sgc-meru-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Méru",
-      "adresse": "17 Rue Anatole France 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 22 88 45",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mardi : 08h45 - 12h15",
-        "Jeudi au Vendredi : 08h45 - 12h15"
+        "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.234123,
-      "longitude": 2.134511,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60575-service-des-impots-des-particuliers-sip-meru-60395",
-      "categorie": "Service public & France Services",
-      "nom": "Service des impôts des particuliers (SIP) - Méru",
-      "adresse": "17 Rue Anatole France 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mardi : 08h45 - 12h15",
-        "Jeudi au Vendredi : 08h45 - 12h15"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.234123,
-      "longitude": 2.134511,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60575-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-meru-60395",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Méru",
-      "adresse": "7 Rue Aristide Briand 60110 Méru",
+      "adresse": "5-7 rue Aristide-Briand 60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
       "telephone": "03 44 52 35 80",
@@ -384,38 +756,163 @@
         "Vendredi : 08h45 - 16h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.233112,
-      "longitude": 2.131539,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60575-agence-france-travail-meru-60395",
+      "idService": "sp-fs-prox-60575-service-de-gestion-comptable-sgc-meru-60395",
       "categorie": "Service public & France Services",
-      "nom": "Agence France Travail MERU",
-      "adresse": "6 Rue du 8 Mai 1945 60110 Méru",
+      "type": "finances_publiques",
+      "nom": "Service de gestion comptable (SGC) - Méru",
+      "adresse": "17 rue Anatole-France 60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "telephone": "03 44 22 88 45",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
+        "Lundi au Mardi : 08h45 - 12h15",
+        "Jeudi au Vendredi : 08h45 - 12h15"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.231823,
-      "longitude": 2.124773,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60575-service-des-impots-des-particuliers-sip-meru-60395",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service des impôts des particuliers (SIP) - Méru",
+      "adresse": "17 rue Anatole-France 60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "08 09 40 14 01",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15",
+        "Jeudi au Vendredi : 08h45 - 12h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60575-france-services-mouy-60439",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Mouy",
+      "adresse": "10 rue Jules-Ferry Bureau de Poste de Mouy 60250 Mouy",
+      "implantationCommuneInsee": "60439",
+      "implantationCommuneNom": "Mouy",
+      "telephone": "03 44 72 72 34",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mardi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Mouy",
+      "collecteur": "france-services",
+      "latitude": 49.3193,
+      "longitude": 2.3003,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60575-maison-de-justice-et-du-droit-de-meru-et-du-vexin-thelle-sablons-60395",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Maison de justice et du droit de Méru et du Vexin-Thelle-Sablons",
+      "adresse": "60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "03 44 52 33 90",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60575-point-justice-maison-de-la-justice-et-du-droit-de-meru-60395",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Point-justice Maison de la justice et du droit de Meru",
+      "adresse": "60110 Méru",
+      "implantationCommuneInsee": "60395",
+      "implantationCommuneNom": "Méru",
+      "telephone": "03 44 52 33 90",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60575-caisse-d-allocations-familiales-caf-de-l-oise-accueil-de-meru-60395",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse d'allocations familiales (Caf) de l'Oise - accueil de Méru",
-      "adresse": "18 Avenue du 11 Novembre 1918 60110 Méru",
+      "adresse": "18 avenue du 11-Novembre Appartement 106 60110 Méru",
       "implantationCommuneInsee": "60395",
       "implantationCommuneNom": "Méru",
       "telephone": "32 30",
@@ -425,75 +922,19 @@
         "Vendredi : 09h00 - 12h00 / 13h00 - 16h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.229772,
-      "longitude": 2.128034,
+      "collecteur": "service-public",
+      "latitude": 49.2459,
+      "longitude": 2.1298,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60575-musee-du-graveur-joly-clare-60504",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée du graveur Joly-Clare",
-      "adresse": "60430 Ponchon",
-      "implantationCommuneInsee": "60504",
-      "implantationCommuneNom": "Ponchon",
-      "latitude": 49.345408,
-      "longitude": 2.196326,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6253374182"
-      }
-    },
-    {
-      "idService": "culture-prox-60575-corbeil-aux-livres-60162",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Corbeil aux livres",
-      "adresse": "60110 Corbeil-Cerf",
-      "implantationCommuneInsee": "60162",
-      "implantationCommuneNom": "Corbeil-Cerf",
-      "siteWeb": "https://www.facebook.com/profile.php?id=100093241970575",
-      "latitude": 49.280574,
-      "longitude": 2.104193,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1548951734"
-      }
-    },
-    {
-      "idService": "culture-prox-60575-musee-de-la-nacre-et-de-la-tabletterie-60395",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée de la Nacre et de la Tabletterie",
-      "adresse": "51 Rue Roger Salengro, 60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "telephone": "03 44 22 61 74",
-      "horairesTexte": "Mo,We-Su 14:30-18:30",
-      "latitude": 49.238463,
-      "longitude": 2.138435,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/147861398"
-      }
-    },
-    {
-      "idService": "culture-prox-60575-le-domino-60395",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Le Domino",
-      "adresse": "60110 Méru",
-      "implantationCommuneInsee": "60395",
-      "implantationCommuneNom": "Méru",
-      "latitude": 49.234558,
-      "longitude": 2.135225,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3137303466"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

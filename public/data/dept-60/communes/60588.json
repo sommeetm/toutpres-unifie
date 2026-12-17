@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60588-mairie-saint-maur",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Saint-Maur",
       "adresse": "6 Rue de la Vallée 60210 Saint-Maur",
@@ -24,189 +25,261 @@
         "Mercredi : 10h00 - 12h00"
       ],
       "gestionnaire": "Commune de Saint-Maur",
+      "collecteur": "mairies",
       "latitude": 49.614926,
       "longitude": 1.916493,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60588-la-pharmacie-des-terres-blanches-60387",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60588-finess-600108948",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hôpital Local de Grandvilliers",
+      "adresse": "9 PL BARBIER, 60210, Beaudéduit",
+      "implantationCommuneInsee": "60051",
+      "implantationCommuneNom": "Beaudéduit",
+      "gestionnaire": "Commune de Beaudéduit",
+      "collecteur": "sante",
+      "latitude": 49.6799,
+      "longitude": 2.0629,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60588-sirene-sante-26600024900018",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Service de Soins de Suite et de Readaptation",
+      "adresse": "PLACE DE L'HOTEL DE VILLE 60360 CREVECŒUR-LE-GRAND",
+      "implantationCommuneInsee": "60178",
+      "implantationCommuneNom": "Crèvecœur-le-Grand",
+      "gestionnaire": "CENTRE HOSPITALIER JEAN-BAPTISTE CARON DE CREVECOEUR-LE-GRAND",
+      "collecteur": "sante",
+      "latitude": 49.608154188,
+      "longitude": 2.0774426401,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600024900018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600024900018"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600024900026"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60588-sirene-sante-75184885400061",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Jessica Brazier (rousselin)",
+      "adresse": "MAISON DE SANTEE 84 RUE DU GENERAL LECLERC 60690 MARSEILLE-EN-BEAUVAISIS",
+      "implantationCommuneInsee": "60387",
+      "implantationCommuneNom": "Marseille-en-Beauvaisis",
+      "gestionnaire": "JESSICA BRAZIER (ROUSSELIN)",
+      "collecteur": "sante",
+      "latitude": 49.5755540639764,
+      "longitude": 1.95482797854467,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75184885400061"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75184885400061"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60588-maison-sante-60387-60387-84-general-leclerc",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP MARSEILLE en Cabinet du Dr Myriam Chardon-Abaleo",
+      "adresse": "84 RUE DU GENERAL LECLERC, 60690, Marseille-en-Beauvaisis",
+      "implantationCommuneInsee": "60387",
+      "implantationCommuneNom": "Marseille-en-Beauvaisis",
+      "gestionnaire": "Commune de Marseille-en-Beauvaisis",
+      "collecteur": "sante",
+      "latitude": 49.5774,
+      "longitude": 1.9532,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60588-ameli-cabinet-60286-60286-20-dame-anceline",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ALEXIS GERBITH (Médecin Généraliste)",
+      "adresse": "20 RUE DAME ANCELINE, 60210, Grandvilliers",
+      "implantationCommuneInsee": "60286",
+      "implantationCommuneNom": "Grandvilliers",
+      "telephone": "03 44 46 77 77",
+      "gestionnaire": "Commune de Grandvilliers",
+      "collecteur": "sante",
+      "latitude": 49.6676,
+      "longitude": 1.9265,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60588-ameli-cabinet-60387-60387-2b-boissy",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr DANIEL GROSHENS (Médecin Généraliste)",
+      "adresse": "2B RUE DE BOISSY, 60690, Marseille-en-Beauvaisis",
+      "implantationCommuneInsee": "60387",
+      "implantationCommuneNom": "Marseille-en-Beauvaisis",
+      "telephone": "03 44 46 33 73",
+      "gestionnaire": "Commune de Marseille-en-Beauvaisis",
+      "collecteur": "sante",
+      "latitude": 49.5774,
+      "longitude": 1.9532,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60588-ameli-cabinet-60387-60387-84-general-leclerc",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr MYRIAM CHARDON ABALEO (Médecin Généraliste)",
+      "adresse": "84 RUE DU GENERAL LECLERC, 60690, Marseille-en-Beauvaisis",
+      "implantationCommuneInsee": "60387",
+      "implantationCommuneNom": "Marseille-en-Beauvaisis",
+      "gestionnaire": "Commune de Marseille-en-Beauvaisis",
+      "collecteur": "sante",
+      "latitude": 49.5774,
+      "longitude": 1.9532,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60588-sirene-sante-82951625100016",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "La Pharmacie des Terres Blanches",
-      "adresse": "9 Place Warnault, 60690 Marseille-en-Beauvaisis",
+      "adresse": "9 PLACE WARNAULT 60690 MARSEILLE-EN-BEAUVAISIS",
+      "implantationCommuneInsee": "60387",
+      "implantationCommuneNom": "Marseille-en-Beauvaisis",
+      "gestionnaire": "PHARMACIE ALLAIS-KAMINSKI (LA PHARMACIE DES TERRES BLANCHES)",
+      "collecteur": "sante",
+      "latitude": 49.57439564,
+      "longitude": 1.9557433614,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82951625100016"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82951625100016"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60588-sirene-sante-91938044400019",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Paque Bourel",
+      "adresse": "2 RUE DE ROUEN 60210 GRANDVILLIERS",
+      "implantationCommuneInsee": "60286",
+      "implantationCommuneNom": "Grandvilliers",
+      "gestionnaire": "PHARMACIE PAQUE BOUREL",
+      "collecteur": "sante",
+      "latitude": 49.664406176,
+      "longitude": 1.9394110467,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91938044400019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91938044400019"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60588-ameli-pharma-60387-selarl-pharmacie-des-terres-blanches-9-place-warnault-60690-marseille-en-beauvaisis",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie des TERRES BLANCHES",
+      "adresse": "9 PLACE WARNAULT, 60690, Marseille-en-Beauvaisis",
       "implantationCommuneInsee": "60387",
       "implantationCommuneNom": "Marseille-en-Beauvaisis",
       "telephone": "03 44 46 20 18",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:15; Sa 09:00-12:15,14:00-18:15; Su off",
-      "latitude": 49.574301,
-      "longitude": 1.955683,
+      "gestionnaire": "Commune de Marseille-en-Beauvaisis",
+      "collecteur": "sante",
+      "latitude": 49.5774,
+      "longitude": 1.9532,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3544961777"
-      }
-    },
-    {
-      "idService": "sante-prox-60588-pharmacie-paque-bourel-60286",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Paque Bourel",
-      "adresse": "2 Rue de Rouen, 60210 Grandvilliers",
-      "implantationCommuneInsee": "60286",
-      "implantationCommuneNom": "Grandvilliers",
-      "telephone": "03 44 46 63 07",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:15; Sa 09:00-12:15,14:00-17:00; Su off",
-      "latitude": 49.66446,
-      "longitude": 1.939513,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6010354746"
-      }
-    },
-    {
-      "idService": "sante-prox-60588-pharmacie-de-la-picardie-verte-60295",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de La Picardie Verte",
-      "adresse": "1 Rue de Crèvecoeur, 60210 Halloy",
-      "implantationCommuneInsee": "60295",
-      "implantationCommuneNom": "Halloy",
-      "telephone": "03 44 46 76 37",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-18:00; Su off",
-      "latitude": 49.662435,
-      "longitude": 1.950014,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10935278006"
-      }
-    },
-    {
-      "idService": "sante-prox-60588-pharmacie-couturier-60233",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Couturier",
-      "adresse": "2 Rue de la Maladrerie, 60960 Feuquières",
-      "implantationCommuneInsee": "60233",
-      "implantationCommuneNom": "Feuquières",
-      "telephone": "03 44 46 00 02",
-      "horairesTexte": "Mo 10:00-12:15,14:00-19:00; Tu-Fr 09:15-12:15,14:00-19:00; Sa 09:15-12:15,14:00-17:00; Su off",
-      "latitude": 49.646,
-      "longitude": 1.848477,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1278822214"
-      }
-    },
-    {
-      "idService": "sante-prox-60588-pharmacie-de-la-halle-60271",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie De La Halle",
-      "adresse": "23 Place de la Halle, 60380 Gerberoy",
-      "implantationCommuneInsee": "60271",
-      "implantationCommuneNom": "Gerberoy",
-      "telephone": "03 44 82 30 36",
-      "siteWeb": "https://www.pharmaciedelahallesongeons.fr/pharmacie/info_pratiques",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.549548,
-      "longitude": 1.853293,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7244693386"
-      }
-    },
-    {
-      "idService": "sante-prox-60588-centre-de-reeducation-fonctionnelle-60590",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Centre de Rééducation Fonctionnelle",
-      "adresse": "60860 Saint-Omer-en-Chaussée",
-      "implantationCommuneInsee": "60590",
-      "implantationCommuneNom": "Saint-Omer-en-Chaussée",
-      "latitude": 49.532516,
-      "longitude": 1.986949,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6024879749"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60588-decheterie-de-feuquieres-60233",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Feuquieres",
-      "adresse": "60960 Feuquières",
-      "implantationCommuneInsee": "60233",
-      "implantationCommuneNom": "Feuquières",
-      "telephone": "03 44 13 17 60",
-      "gestionnaire": "Communauté de communes de la Picardie Verte",
-      "latitude": 49.653267,
-      "longitude": 1.857824,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11826574991"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60588-decheterie-de-gremevillers-60288",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Grémevillers",
-      "adresse": "60380 Grémévillers",
-      "implantationCommuneInsee": "60288",
-      "implantationCommuneNom": "Grémévillers",
-      "telephone": "03 44 82 26 83",
-      "gestionnaire": "Communauté de communes de la Picardie Verte",
-      "latitude": 49.553242,
-      "longitude": 1.898199,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11826574992"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60588-dechetterie-de-crevecoeur-le-grand-60178",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Crèvecoeur-le-Grand",
-      "adresse": "Rue des Alouettes, 60360 Crèvecœur-le-Grand",
-      "implantationCommuneInsee": "60178",
-      "implantationCommuneNom": "Crèvecœur-le-Grand",
-      "telephone": "03 44 13 23 48",
-      "siteWeb": "https://www.beauvaisis.fr/collecte-des-dechets/les-dechetteries.html",
-      "horairesTexte": "Mo 09:00-11:50,14:00-17:50; We,Fr 14:00-17:50; Sa 09:00-12:20,14:00-17:20; May-Oct We 09:00-11:50; Tu,Th,Su off",
-      "gestionnaire": "Communauté d'agglomération du Beauvaisis",
-      "latitude": 49.607431,
-      "longitude": 2.094667,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7556321278"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60588-dechetterie-lachapelle-aux-pots-60333",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie Lachapelle-aux-Pots",
-      "adresse": "Rue de la Prairie, 60650 Lachapelle-aux-Pots",
-      "implantationCommuneInsee": "60333",
-      "implantationCommuneNom": "Lachapelle-aux-Pots",
-      "telephone": "03 44 81 35 22",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-la-chapelle-aux-pots/",
-      "horairesTexte": "Mo 14:00-18:00; Tu-Sa 09:00-12:00,14:00-18:00; Su off; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.442749,
-      "longitude": 1.903577,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1139194069"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60588-brigade-de-gendarmerie-grandvilliers-60286",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Grandvilliers",
       "adresse": "57 Rue Eugène de Saint-Fuscien 60210 Grandvilliers",
@@ -214,124 +287,427 @@
       "implantationCommuneNom": "Grandvilliers",
       "telephone": "03 44 13 39 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.660565,
       "longitude": 1.941087,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60588-brigade-de-gendarmerie-marseille-en-beauvaisis-60387",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Marseille-en-Beauvaisis",
+      "adresse": "2 rue du Général Leclerc 60690 Marseille-en-Beauvaisis",
+      "implantationCommuneInsee": "60387",
+      "implantationCommuneNom": "Marseille-en-Beauvaisis",
+      "telephone": "03 44 13 42 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.5774,
+      "longitude": 1.9532,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60588-brigade-de-gendarmerie-songeons-60623",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Songeons",
+      "adresse": "38 rue Jean Touchard 60380 Songeons",
+      "implantationCommuneInsee": "60623",
+      "implantationCommuneNom": "Songeons",
+      "telephone": "03 44 82 82 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.5623,
+      "longitude": 1.8506,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60588-police-municipale-grandvilliers-60286",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Grandvilliers",
       "adresse": "Place Barbier 60210 Grandvilliers",
       "implantationCommuneInsee": "60286",
       "implantationCommuneNom": "Grandvilliers",
-      "latitude": 49.665125,
-      "longitude": 1.940236,
+      "collecteur": "gendarmerie",
+      "latitude": 49.6676,
+      "longitude": 1.9265,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60588-brigade-de-gendarmerie-marseille-en-beauvaisis-60387",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Marseille-en-Beauvaisis",
-      "adresse": "2 Rue du Général Leclerc 60690 Marseille-en-Beauvaisis",
+      "idService": "culture-prox-60588-bibliotheque-mediatheque-marseille-en-beauvaisis-60387",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Marseille-en-Beauvaisis",
+      "adresse": "49 bis Rue du Général Leclerc, 60690 Marseille-en-Beauvaisis",
       "implantationCommuneInsee": "60387",
       "implantationCommuneNom": "Marseille-en-Beauvaisis",
-      "telephone": "03 44 13 42 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.569654,
-      "longitude": 1.961038,
+      "telephone": "03 44 46 15 71",
+      "siteWeb": "https://marseille-en-beauvaisis-pom.c3rb.org/",
+      "horairesTexte": "Mo-Fr 09:30-12:30,13:30-18:00; Sa 10:00-13:00",
+      "collecteur": "culture",
+      "latitude": 49.574256,
+      "longitude": 1.956338,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9906286415"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9906286415"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60588-brigade-de-gendarmerie-songeons-60623",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Songeons",
-      "adresse": "38 Rue Jean Touchard 60380 Songeons",
+      "idService": "culture-prox-60588-bibliotheque-municipale-60178",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Municipale",
+      "adresse": "4 Place de l'Hôtel de Ville, 60360 Crèvecœur-le-Grand",
+      "implantationCommuneInsee": "60178",
+      "implantationCommuneNom": "Crèvecœur-le-Grand",
+      "telephone": "03 44 13 30 02",
+      "siteWeb": "https://crevecoeur-pom.c3rb.org",
+      "horairesTexte": "Tu 16:30-18:30; We 09:00-12:00,14:30-18:00; Th 16:30-18:00; Fr 09:00-11:00,16:30-18:00; Sa 09:00-12:00; Mo,Su off",
+      "collecteur": "culture",
+      "latitude": 49.6084,
+      "longitude": 2.076225,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3643262100"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3643262100"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60588-mediatheque-municipale-de-songeons-60623",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Municipale de Songeons",
+      "adresse": "3 Place du Général de Gaulle, 60380 Songeons",
       "implantationCommuneInsee": "60623",
       "implantationCommuneNom": "Songeons",
-      "telephone": "03 44 82 82 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.547414,
-      "longitude": 1.85171,
+      "telephone": "03 44 82 64 31",
+      "siteWeb": "https://mediatheque-songeons.fr",
+      "horairesTexte": "Mo,Tu off; We,Fr 14:00-18:30; Th,Sa 10:00-12:30; Su off",
+      "collecteur": "culture",
+      "latitude": 49.548131,
+      "longitude": 1.853729,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11192590765"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11192590765"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60588-point-justice-de-la-france-services-de-grandvilliers-60286",
-      "categorie": "Service public & France Services",
-      "nom": "Point-justice de la France services de Grandvilliers",
-      "adresse": "Grandvilliers",
-      "implantationCommuneInsee": "60286",
-      "implantationCommuneNom": "Grandvilliers",
-      "telephone": "03 44 46 75 41",
-      "gestionnaire": "Commune de Grandvilliers",
-      "latitude": 49.665197,
-      "longitude": 1.941376,
+      "idService": "culture-prox-60588-musee-agricole-60314",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée Agricole",
+      "adresse": "186 Rue de Marseille, 60360 Hétomesnil",
+      "implantationCommuneInsee": "60314",
+      "implantationCommuneNom": "Hétomesnil",
+      "telephone": "03 44 46 92 98",
+      "siteWeb": "https://www.musee-hetomesnil.fr/",
+      "collecteur": "culture",
+      "latitude": 49.627682,
+      "longitude": 2.030957,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/441905169"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/441905169"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60588-france-services-grandvilliers-60286",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Grandvilliers",
-      "adresse": "32 Rue Frédéric Petit 60210 Grandvilliers",
-      "implantationCommuneInsee": "60286",
-      "implantationCommuneNom": "Grandvilliers",
-      "telephone": "03 44 46 75 41",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Commune de Grandvilliers",
-      "latitude": 49.666156,
-      "longitude": 1.937855,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60588-france-services-songeons-60623",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Songeons",
-      "adresse": "2 Rue de la Gare 60380 Songeons",
+      "idService": "tourisme-prox-60588-60623-aire-naturelle-de-camping-les-mesanges-661",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Aire Naturelle de Camping les Mésanges",
+      "adresse": "11 hameau de Séronville, 60380 Songeons",
       "implantationCommuneInsee": "60623",
       "implantationCommuneNom": "Songeons",
-      "telephone": "03 44 10 82 05",
+      "collecteur": "tourisme",
+      "latitude": 49.5694705,
+      "longitude": 1.87301836,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60588-60557-camping-au-vieux-moulin-610",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping au Vieux Moulin",
+      "adresse": "Boissy 2 rue Larris, 60690 Roy-Boissy",
+      "implantationCommuneInsee": "60557",
+      "implantationCommuneNom": "Roy-Boissy",
+      "siteWeb": "https://pausevieuxmoulin.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5749701,
+      "longitude": 1.94033351,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60588-60557-au-vieux-moulin-611",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Au Vieux Moulin",
+      "adresse": "4 Rue des Larris, 60690 Roy-Boissy",
+      "implantationCommuneInsee": "60557",
+      "implantationCommuneNom": "Roy-Boissy",
+      "siteWeb": "https://pausevieuxmoulin.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5752386,
+      "longitude": 1.93942064,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60588-60622-la-commanderie-74",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Grand Gîte de la Commanderie",
+      "adresse": "3 Place Publique, 60210 Sommereux",
+      "implantationCommuneInsee": "60622",
+      "implantationCommuneNom": "Sommereux",
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.659072,
+      "longitude": 1.937454,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60588-60303-la-chambre-aux-hortensias-22",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "La Chambre aux Hortensias",
+      "adresse": "1 rue de Brombos, 60210 Hautbos",
+      "implantationCommuneInsee": "60303",
+      "implantationCommuneNom": "Hautbos",
+      "collecteur": "tourisme",
+      "latitude": 49.6316674,
+      "longitude": 1.8733002,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60588-60271-office-de-tourisme-de-la-picardie-verte-651",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme de la Picardie Verte",
+      "adresse": "20 rue du Logis du Roy, 60380 Gerberoy",
+      "implantationCommuneInsee": "60271",
+      "implantationCommuneNom": "Gerberoy",
+      "siteWeb": "https://www.gerberoy-picardieverte.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.5347501,
+      "longitude": 1.84809222,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60588-60577-office-de-tourisme-du-pays-de-bray-482",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Pays de Bray",
+      "adresse": "1, Place de l'abbaye, 60850 Saint-Germer-de-Fly",
+      "implantationCommuneInsee": "60577",
+      "implantationCommuneNom": "Saint-Germer-de-Fly",
+      "siteWeb": "https://www.ot-paysdebray.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.44286,
+      "longitude": 1.78111,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60588-france-services-beauvais-maji-60057",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Beauvais - MAJI",
+      "adresse": "28 rue de Gascogne 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 79 40 62",
       "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi : 14h00 - 17h00",
-        "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
+        "Lundi au Jeudi : 09h30 - 12h00 / 13h30 - 16h30",
+        "Vendredi : 13h30 - 16h30"
       ],
-      "gestionnaire": "Commune de Songeons",
-      "latitude": 49.545741,
-      "longitude": 1.851661,
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "france-services",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60588-france-services-beauvais-malherbe-60057",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Beauvais - Malherbe",
+      "adresse": "6 rue Malherbe 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "telephone": "03 44 79 42 50",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mercredi : 09h00 - 12h30 / 13h45 - 17h00",
+        "Jeudi : 13h45 - 16h45",
+        "Vendredi : 09h00 - 12h30 / 13h45 - 16h45"
+      ],
+      "gestionnaire": "Commune de Beauvais",
+      "collecteur": "france-services",
+      "latitude": 49.4425,
+      "longitude": 2.0877,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60588-france-services-crevecoeur-le-grand-60178",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Crèvecoeur-le-Grand",
-      "adresse": "24 Avenue du Château 60360 Crèvecœur-le-Grand",
+      "adresse": "24 avenue du Château Maison du conseil départemental 60360 Crèvecoeur-le-Grand",
       "implantationCommuneInsee": "60178",
       "implantationCommuneNom": "Crèvecœur-le-Grand",
       "telephone": "03 44 10 82 30",
@@ -341,18 +717,26 @@
         "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
       ],
       "gestionnaire": "Commune de Crèvecœur-le-Grand",
-      "latitude": 49.607923,
-      "longitude": 2.080593,
+      "collecteur": "france-services",
+      "latitude": 49.6103,
+      "longitude": 2.0861,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60588-france-services-formerie-60245",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Formerie",
-      "adresse": "1 Rue du Château 60220 Formerie",
+      "adresse": "1 rue du Château Bureau de Poste 60220 Formerie",
       "implantationCommuneInsee": "60245",
       "implantationCommuneNom": "Formerie",
       "telephone": "03 44 82 97 82",
@@ -361,18 +745,54 @@
         "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 16h30"
       ],
       "gestionnaire": "Commune de Formerie",
-      "latitude": 49.65063,
-      "longitude": 1.730501,
+      "collecteur": "france-services",
+      "latitude": 49.6478,
+      "longitude": 1.7372,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60588-france-services-grandvilliers-60286",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Grandvilliers",
+      "adresse": "32 rue Frédéric-Petit 60210 Grandvilliers",
+      "implantationCommuneInsee": "60286",
+      "implantationCommuneNom": "Grandvilliers",
+      "telephone": "03 44 46 75 41",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Grandvilliers",
+      "collecteur": "france-services",
+      "latitude": 49.6676,
+      "longitude": 1.9265,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60588-france-services-lachapelle-aux-pots-60333",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Lachapelle-aux-Pots",
-      "adresse": "10 Avenue Tristan Klingsor 60650 Lachapelle-aux-Pots",
+      "adresse": "10 avenue Tristan Klingsor Bureau de poste 60650 Lachapelle-aux-Pots",
       "implantationCommuneInsee": "60333",
       "implantationCommuneNom": "Lachapelle-aux-Pots",
       "telephone": "03 44 82 82 77",
@@ -384,125 +804,72 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Lachapelle-aux-Pots",
-      "latitude": 49.448718,
-      "longitude": 1.900465,
+      "collecteur": "france-services",
+      "latitude": 49.4469,
+      "longitude": 1.921,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60588-france-services-beauvais-malice-60057",
+      "idService": "sp-fs-prox-60588-france-services-songeons-60623",
       "categorie": "Service public & France Services",
-      "nom": "France services - Beauvais - Malice",
-      "adresse": "Rue du Docteur Magnier 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 79 38 90",
+      "type": "france_services",
+      "nom": "France services - Songeons",
+      "adresse": "2 rue de la Gare 60380 Songeons",
+      "implantationCommuneInsee": "60623",
+      "implantationCommuneNom": "Songeons",
+      "telephone": "03 44 10 82 05",
       "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi : 13h30 - 17h30",
-        "Mardi au Vendredi : 09h30 - 12h00 / 13h30 - 17h30"
+        "Lundi : 14h00 - 17h00",
+        "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
       ],
-      "gestionnaire": "Commune de Beauvais",
-      "latitude": 49.441021,
-      "longitude": 2.075751,
+      "gestionnaire": "Commune de Songeons",
+      "collecteur": "france-services",
+      "latitude": 49.5623,
+      "longitude": 1.8506,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60588-chambre-d-agriculture-oise-60057",
+      "idService": "sp-fs-prox-60588-point-justice-de-la-france-services-de-grandvilliers-60286",
       "categorie": "Service public & France Services",
-      "nom": "Chambre d'agriculture - Oise",
-      "adresse": "Rue Frère Gagne 60000 Beauvais",
-      "implantationCommuneInsee": "60057",
-      "implantationCommuneNom": "Beauvais",
-      "telephone": "03 44 11 44 11",
-      "siteWeb": "https://www.hautsdefrance.chambres-agriculture.fr",
-      "horaires": [
-        "Lundi au Jeudi : 08h15 - 12h15 / 13h30 - 17h30",
-        "Vendredi : 08h15 - 12h15 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.458243,
-      "longitude": 2.069402,
+      "type": "france_services",
+      "nom": "Point-justice de la France services de Grandvilliers",
+      "adresse": "60210 Grandvilliers",
+      "implantationCommuneInsee": "60286",
+      "implantationCommuneNom": "Grandvilliers",
+      "telephone": "03 44 46 75 41",
+      "gestionnaire": "Commune de Grandvilliers",
+      "collecteur": "france-services",
+      "latitude": 49.6676,
+      "longitude": 1.9265,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60588-bibliotheque-mediatheque-marseille-en-beauvaisis-60387",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Marseille-en-Beauvaisis",
-      "adresse": "49 bis Rue du Général Leclerc, 60690 Marseille-en-Beauvaisis",
-      "implantationCommuneInsee": "60387",
-      "implantationCommuneNom": "Marseille-en-Beauvaisis",
-      "telephone": "03 44 46 15 71",
-      "siteWeb": "https://marseille-en-beauvaisis-pom.c3rb.org/",
-      "horairesTexte": "Mo-Fr 09:30-12:30,13:30-18:00; Sa 10:00-13:00",
-      "latitude": 49.574256,
-      "longitude": 1.956338,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9906286415"
-      }
-    },
-    {
-      "idService": "culture-prox-60588-musee-agricole-60314",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée Agricole",
-      "adresse": "186 Rue de Marseille, 60360 Hétomesnil",
-      "implantationCommuneInsee": "60314",
-      "implantationCommuneNom": "Hétomesnil",
-      "telephone": "03 44 46 92 98",
-      "siteWeb": "https://www.musee-hetomesnil.fr/",
-      "latitude": 49.627682,
-      "longitude": 2.030957,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/441905169"
-      }
-    },
-    {
-      "idService": "culture-prox-60588-mediatheque-municipale-de-songeons-60271",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Municipale de Songeons",
-      "adresse": "3 Place du Général de Gaulle, 60380 Gerberoy",
-      "implantationCommuneInsee": "60271",
-      "implantationCommuneNom": "Gerberoy",
-      "telephone": "03 44 82 64 31",
-      "siteWeb": "https://mediatheque-songeons.fr",
-      "horairesTexte": "Mo,Tu off; We,Fr 14:00-18:30; Th,Sa 10:00-12:30; Su off",
-      "latitude": 49.548131,
-      "longitude": 1.853729,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11192590765"
-      }
-    },
-    {
-      "idService": "culture-prox-60588-bibliotheque-municipale-60178",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale",
-      "adresse": "4 Place de l'Hôtel de Ville, 60360 Crèvecœur-le-Grand",
-      "implantationCommuneInsee": "60178",
-      "implantationCommuneNom": "Crèvecœur-le-Grand",
-      "telephone": "03 44 13 30 02",
-      "siteWeb": "https://crevecoeur-pom.c3rb.org",
-      "horairesTexte": "Tu 16:30-18:30; We 09:00-12:00,14:30-18:00; Th 16:30-18:00; Fr 09:00-11:00,16:30-18:00; Sa 09:00-12:00; Mo,Su off",
-      "latitude": 49.6084,
-      "longitude": 2.076225,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3643262100"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

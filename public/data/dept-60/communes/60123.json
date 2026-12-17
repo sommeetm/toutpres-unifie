@@ -12,6 +12,7 @@
     {
       "idService": "mairie-60123-mairie-campremy",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Campremy",
       "adresse": "11 Rue de l'Ecole 60480 Campremy",
@@ -25,194 +26,265 @@
         "Vendredi : 10h00 - 12h00"
       ],
       "gestionnaire": "Commune de Campremy",
+      "collecteur": "mairies",
       "latitude": 49.571739,
       "longitude": 2.311222,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60123-pharmacie-de-la-halle-60017",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-60123-finess-600100580",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hôpital Local de Crèvecoeur-le-Grand",
+      "adresse": "PL DE L'HOTEL DE VILLE, 60360, Auchy-la-Montagne",
+      "implantationCommuneInsee": "60026",
+      "implantationCommuneNom": "Auchy-la-Montagne",
+      "gestionnaire": "Commune de Auchy-la-Montagne",
+      "collecteur": "sante",
+      "latitude": 49.5742,
+      "longitude": 2.121,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60123-sirene-sante-26600024900018",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Service de Soins de Suite et de Readaptation",
+      "adresse": "PLACE DE L'HOTEL DE VILLE 60360 CREVECŒUR-LE-GRAND",
+      "implantationCommuneInsee": "60178",
+      "implantationCommuneNom": "Crèvecœur-le-Grand",
+      "gestionnaire": "CENTRE HOSPITALIER JEAN-BAPTISTE CARON DE CREVECOEUR-LE-GRAND",
+      "collecteur": "sante",
+      "latitude": 49.608154188,
+      "longitude": 2.0774426401,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600024900018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600024900018"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26600024900026"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60123-finess-600014484",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP de l'Abbaye de Breteuil",
+      "adresse": "5 R TASSART, 60120, Ansauvillers",
+      "implantationCommuneInsee": "60017",
+      "implantationCommuneNom": "Ansauvillers",
+      "gestionnaire": "Commune de Ansauvillers",
+      "collecteur": "sante",
+      "latitude": 49.567,
+      "longitude": 2.3865,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60123-maison-sante-60104-60104-5b-tassart",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP l ABBAYE de BRETEUIL Cabinet du Dr Guillaume Foulloy",
+      "adresse": "5B RUE TASSART, 60120, Breteuil",
+      "implantationCommuneInsee": "60104",
+      "implantationCommuneNom": "Breteuil",
+      "telephone": "03 65 65 75 75",
+      "gestionnaire": "Commune de Breteuil",
+      "collecteur": "sante",
+      "latitude": 49.636,
+      "longitude": 2.2874,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60123-ameli-cabinet-60017-60017-19-henri-sohier",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr BENJAMIN DUCASTELLE (Médecin Généraliste)",
+      "adresse": "19 RUE HENRI SOHIER, 60120, Ansauvillers",
+      "implantationCommuneInsee": "60017",
+      "implantationCommuneNom": "Ansauvillers",
+      "gestionnaire": "Commune de Ansauvillers",
+      "collecteur": "sante",
+      "latitude": 49.567,
+      "longitude": 2.3865,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60123-ameli-cabinet-60470-60470-356-acacias",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr CLAIRE LOJA (Médecin Généraliste)",
+      "adresse": "356 RUE DES ACACIAS, 60480, Noyers-Saint-Martin",
+      "implantationCommuneInsee": "60470",
+      "implantationCommuneNom": "Noyers-Saint-Martin",
+      "telephone": "03 44 48 32 98",
+      "gestionnaire": "Commune de Noyers-Saint-Martin",
+      "collecteur": "sante",
+      "latitude": 49.5492,
+      "longitude": 2.2661,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60123-ameli-cabinet-60104-60104-30b-d-amiens",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (6 Médecins Généralistes : Dr BENOIT FEBWIN, Dr CLAIRE VERMUNT, Dr EMILIE DOUVILLE…)",
+      "adresse": "30B RUE D'AMIENS, 60120, Breteuil",
+      "implantationCommuneInsee": "60104",
+      "implantationCommuneNom": "Breteuil",
+      "telephone": "03 44 07 12 33",
+      "gestionnaire": "Commune de Breteuil",
+      "collecteur": "sante",
+      "latitude": 49.636,
+      "longitude": 2.2874,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60123-finess-600002331",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Bournonville-Galand",
+      "adresse": "2 Rue François Monnet, 60120, Ansauvillers",
+      "implantationCommuneInsee": "60017",
+      "implantationCommuneNom": "Ansauvillers",
+      "gestionnaire": "Commune de Ansauvillers",
+      "collecteur": "sante",
+      "latitude": 49.567,
+      "longitude": 2.3865,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60123-sirene-sante-89989528800012",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie de la Halle",
-      "adresse": "17 Rue de la Halle, 60120 Ansauvillers",
+      "adresse": "17 RUE DE LA HALLE 60120 ANSAUVILLERS",
       "implantationCommuneInsee": "60017",
       "implantationCommuneNom": "Ansauvillers",
-      "telephone": "03 44 51 40 48",
-      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:00; Sa 09:00-12:30; Su off",
-      "latitude": 49.564142,
-      "longitude": 2.385162,
+      "gestionnaire": "PHARMACIE DE LA HALLE",
+      "collecteur": "sante",
+      "latitude": 49.563982567,
+      "longitude": 2.3852924505,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12770102689"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89989528800012"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89989528800012"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-60123-institut-medical-de-breteuil-60104",
-      "categorie": "Santé & urgences",
-      "sousType": "Hôpital / Clinique",
-      "nom": "Institut Médical de Breteuil",
-      "adresse": "60120 Breteuil",
-      "implantationCommuneInsee": "60104",
-      "implantationCommuneNom": "Breteuil",
-      "latitude": 49.630782,
-      "longitude": 2.298093,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/203357819"
-      }
-    },
-    {
-      "idService": "sante-prox-60123-maison-de-sante-pluriprofessionnelle-60104",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Maison de Santé Pluriprofessionnelle",
-      "adresse": "5 bis Rue Tassart, 60120 Breteuil",
-      "implantationCommuneInsee": "60104",
-      "implantationCommuneNom": "Breteuil",
-      "telephone": "03 44 80 69 00",
-      "siteWeb": "https://mspbreteuil60.fr",
-      "latitude": 49.630721,
-      "longitude": 2.296815,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1086234992"
-      }
-    },
-    {
-      "idService": "sante-prox-60123-dr-laurent-joly-60104",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Dr. Laurent Joly",
-      "adresse": "6 Rue François Monnet, 60120 Breteuil",
-      "implantationCommuneInsee": "60104",
-      "implantationCommuneNom": "Breteuil",
-      "telephone": "03 44 80 34 34",
-      "siteWeb": "https://www.doctolib.fr/medecin-generaliste/breteuil/laurent-joly#opening_hours",
-      "latitude": 49.631284,
-      "longitude": 2.293527,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3715632860"
-      }
-    },
-    {
-      "idService": "sante-prox-60123-pharmacie-de-la-noye-60104",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Noye",
-      "adresse": "6 Place de Verdun, 60120 Breteuil",
-      "implantationCommuneInsee": "60104",
-      "implantationCommuneNom": "Breteuil",
-      "telephone": "03 44 80 66 20",
-      "siteWeb": "https://www.facebook.com/pharmaciedelanoyebreteuil",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; Su off",
-      "latitude": 49.631402,
-      "longitude": 2.293601,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3715632850"
-      }
-    },
-    {
-      "idService": "sante-prox-60123-pharmacie-dubernard-60104",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Dubernard",
-      "adresse": "3 Rue de la République, 60120 Breteuil",
-      "implantationCommuneInsee": "60104",
-      "implantationCommuneNom": "Breteuil",
-      "telephone": "03 44 80 42 92",
-      "siteWeb": "https://pharmaciedubernard.pharmavie.fr",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30,14:00-17:00",
-      "latitude": 49.633407,
-      "longitude": 2.295387,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3715631820"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60123-dechetterie-de-ansauvillers-60017",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Ansauvillers",
-      "adresse": "Route de Gannes, 60120 Ansauvillers",
+      "idService": "sante-prox-60123-ameli-pharma-60017-pharmacie-de-la-halle-17-rue-de-la-halle-60120-ansauvillers",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de la Halle",
+      "adresse": "17 RUE DE LA HALLE, 60120, Ansauvillers",
       "implantationCommuneInsee": "60017",
       "implantationCommuneNom": "Ansauvillers",
-      "telephone": "03 44 77 03 88",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-ansauvillers/",
-      "horairesTexte": "Mo 14:00-18:00; Tu,We,Fr,Sa 09:00-12:00,14:00-18:00; Th,Su off; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.567454,
-      "longitude": 2.392694,
+      "gestionnaire": "Commune de Ansauvillers",
+      "collecteur": "sante",
+      "latitude": 49.567,
+      "longitude": 2.3865,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189795740"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60123-dechetterie-de-breteuil-smdo-60058",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Breteuil - SMDO",
-      "adresse": "5 Rue de Chepoix, 60120 Beauvoir",
-      "implantationCommuneInsee": "60058",
-      "implantationCommuneNom": "Beauvoir",
-      "telephone": "03 44 80 72 41",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-breteuil/",
-      "horairesTexte": "Mo 14:00-18:00; Tu-Sa 09:00-12:00,14:00-18:00",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "latitude": 49.626826,
-      "longitude": 2.318125,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3715632212"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60123-dechetterie-de-froissy-60265",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Froissy",
-      "adresse": "Rue du Petit Sorri, 60480 Froissy",
-      "implantationCommuneInsee": "60265",
-      "implantationCommuneNom": "Froissy",
-      "telephone": "03 44 80 17 51",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-froissy/",
-      "horairesTexte": "Mo 14:00-18:00; Tu-Sa 09:00-12:00,14:00-18:00; Su off; PH off",
-      "gestionnaire": "Smdo",
-      "latitude": 49.56299,
-      "longitude": 2.233668,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/629198574"
-      }
-    },
-    {
-      "idService": "decheterie-prox-60123-dechetterie-de-saint-just-en-chaussee-60653",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Saint-Just-en-Chaussée",
-      "adresse": "Rue Sarrail, 60130 Valescourt",
-      "implantationCommuneInsee": "60653",
-      "implantationCommuneNom": "Valescourt",
-      "telephone": "03 44 19 51 03",
-      "siteWeb": "https://saintjustenchaussee.fr/fr/rb/849552/dechetterie-recyclerie",
-      "horairesTexte": "Mar-Oct Mo-We 08:00-12:00; Mar-Oct Tu,Th,Fr,Sa 09:00-12:00; Mar-Oct We,Fr,Sa 14:00-18:00; Nov-Feb Mo,We 08:00-12:00; Nov-Feb Tu,Th,Fr,Sa 09:00-12:00; Nov-Feb Sa 14:00-17:00; Su off",
-      "gestionnaire": "CC du Plateau Picard",
-      "latitude": 49.500415,
-      "longitude": 2.43265,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189786884"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60123-brigade-de-gendarmerie-breteuil-60-60104",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Breteuil (60)",
       "adresse": "36 Rue de Montdidier 60120 Breteuil",
@@ -220,36 +292,77 @@
       "implantationCommuneNom": "Breteuil",
       "telephone": "03 44 80 27 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.630596,
-      "longitude": 2.306292,
+      "collecteur": "gendarmerie",
+      "latitude": 49.636,
+      "longitude": 2.2874,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60123-brigade-de-gendarmerie-froissy-60265",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Froissy",
-      "adresse": "37 Rue de Provinlieu 60480 Froissy",
+      "adresse": "37 rue de Provinlieu 60480 Froissy",
       "implantationCommuneInsee": "60265",
       "implantationCommuneNom": "Froissy",
       "telephone": "03 44 80 68 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.569973,
-      "longitude": 2.224464,
+      "collecteur": "gendarmerie",
+      "latitude": 49.5652,
+      "longitude": 2.2122,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60123-brigade-de-gendarmerie-saint-just-en-chaussee-60581",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Saint-Just-en-Chaussée",
+      "adresse": "25 rue Tailbouis 60130 Saint-Just-en-Chaussée",
+      "implantationCommuneInsee": "60581",
+      "implantationCommuneNom": "Saint-Just-en-Chaussée",
+      "telephone": "03 44 19 45 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.5132,
+      "longitude": 2.4145,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-60123-police-municipale-breteuil-60104",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Breteuil",
-      "adresse": "25 Rue de la République 60120 Breteuil",
+      "adresse": "25 rue de la République 60120 Breteuil",
       "implantationCommuneInsee": "60104",
       "implantationCommuneNom": "Breteuil",
       "telephone": "06 16 95 48 03",
@@ -257,35 +370,381 @@
       "horaires": [
         "Lundi au Vendredi : 08h00 - 12h00 / 13h00 - 18h00"
       ],
-      "latitude": 49.632397,
-      "longitude": 2.294733,
+      "collecteur": "gendarmerie",
+      "latitude": 49.636,
+      "longitude": 2.2874,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-60123-brigade-de-gendarmerie-saint-just-en-chaussee-60581",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Saint-Just-en-Chaussée",
-      "adresse": "25 Rue Tailbouis 60130 Saint-Just-en-Chaussée",
-      "implantationCommuneInsee": "60581",
-      "implantationCommuneNom": "Saint-Just-en-Chaussée",
-      "telephone": "03 44 19 45 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.510127,
-      "longitude": 2.430261,
+      "idService": "culture-prox-60123-bibliotheque-municipale-60701",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale",
+      "adresse": "1 Rue de la Hercherie, 60130 Wavignies",
+      "implantationCommuneInsee": "60701",
+      "implantationCommuneNom": "Wavignies",
+      "collecteur": "culture",
+      "latitude": 49.545716,
+      "longitude": 2.358464,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/664883737"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/664883737"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60123-centre-culturel-jules-verne-60104",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Centre culturel Jules Verne",
+      "adresse": "Place du Jeu de Paume, 60120 Breteuil",
+      "implantationCommuneInsee": "60104",
+      "implantationCommuneNom": "Breteuil",
+      "siteWeb": "https://ville-breteuil.fr/en/rb/1027782/centre-culturel-jules-verne",
+      "collecteur": "culture",
+      "latitude": 49.635784,
+      "longitude": 2.293446,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2801622966"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2801622966"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60123-mediatheque-ecole-de-musique-60104",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Médiathèque / École de musique",
+      "adresse": "4 Rue Quétel, 60120 Breteuil",
+      "implantationCommuneInsee": "60104",
+      "implantationCommuneNom": "Breteuil",
+      "telephone": "03 44 80 90 69",
+      "siteWeb": "https://ville-breteuil.fr/fr/rb/1208560/mediatheque-69",
+      "horairesTexte": "Tu-Fr 09:30-11:30,14:00-17:30; Sa 09:30-11:30",
+      "collecteur": "culture",
+      "latitude": 49.632754,
+      "longitude": 2.295958,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3715630770"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3715630770"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60123-musee-archeologique-de-l-oise-60664",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée Archéologique de l'Oise",
+      "adresse": "60120 Vendeuil-Caply",
+      "implantationCommuneInsee": "60664",
+      "implantationCommuneNom": "Vendeuil-Caply",
+      "telephone": "03 64 58 80 00",
+      "siteWeb": "https://m-a-o.org/fr/",
+      "collecteur": "culture",
+      "latitude": 49.610184,
+      "longitude": 2.297343,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6634451503"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6634451503"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60123-60485-camping-a-la-ferme-de-la-neuve-rue-663",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping à la Ferme de la Neuve Rue",
+      "adresse": "8 la neuve rue, 60480 Oursel-Maison",
+      "implantationCommuneInsee": "60485",
+      "implantationCommuneNom": "Oursel-Maison",
+      "collecteur": "tourisme",
+      "latitude": 49.591501,
+      "longitude": 2.16231329,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60123-60103-flower-camping-de-la-trye-273",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Flower Camping de la Trye",
+      "adresse": "32 Rue de Trye, 60510 Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "siteWeb": "http://www.camping-de-la-trye.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.4048488,
+      "longitude": 2.2587416,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50133699400022"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60123-60133-au-coeur-de-catillon-618",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Au Coeur de Catillon",
+      "adresse": "87 Rue de Beauvais, 60130 Catillon-Fumechon",
+      "implantationCommuneInsee": "60133",
+      "implantationCommuneNom": "Catillon-Fumechon",
+      "siteWeb": "https://aucoeurdecatillon.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.51722,
+      "longitude": 2.36663,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-60123-hors-du-temps-suites-romantiques-bien-etre-579",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Hors du Temps, Suites Romantiques & Bien-Être",
+      "adresse": "7 Rue des Cailloux, 60480 Campremy",
+      "implantationCommuneInsee": "60123",
+      "implantationCommuneNom": "Campremy",
+      "siteWeb": "https://www.horsdutempsadeux.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.56934,
+      "longitude": 2.30885,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60123-60146-le-gros-tilleul-554",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Gros Tilleul",
+      "adresse": "55 Rue Roland Mariage, 60120 Chepoix",
+      "implantationCommuneInsee": "60146",
+      "implantationCommuneNom": "Chepoix",
+      "siteWeb": "https://www.gites.fr/gites_le-gros-tilleul_chepoix_h3575107.htm",
+      "collecteur": "tourisme",
+      "latitude": 49.60592,
+      "longitude": 2.38193,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60123-60057-agence-oise-tourisme-713",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Agence Oise Tourisme",
+      "adresse": "22 place de la préfecture, 60008 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "siteWeb": "https://www.oisetourisme-pro.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.4374991,
+      "longitude": 2.075185,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60123-60057-office-de-tourisme-beauvais-beauvaisis-489",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Beauvais & Beauvaisis",
+      "adresse": "1 rue Beauregard, 60000 Beauvais",
+      "implantationCommuneInsee": "60057",
+      "implantationCommuneNom": "Beauvais",
+      "siteWeb": "https://visitbeauvais.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.4315124,
+      "longitude": 2.0826402,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60123-agence-france-travail-clermont-fitz-james-60234",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail CLERMONT FITZ JAMES",
+      "adresse": "62 rue rosa parks ZA LA CROIX ROUGE 60600 Fitz-James",
+      "implantationCommuneInsee": "60234",
+      "implantationCommuneNom": "Fitz-James",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.3991,
+      "longitude": 2.4293,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60123-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-saint-just-en-chaussee-60581",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Saint-Just-en-Chaussée",
+      "adresse": "8 Impasse de l'Abbaye 60130 Saint-Just-en-Chaussée",
+      "implantationCommuneInsee": "60581",
+      "implantationCommuneNom": "Saint-Just-en-Chaussée",
+      "telephone": "03 44 78 72 00",
+      "siteWeb": "https://www.mlrgpp.org/",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h15 / 14h00 - 17h15",
+        "Vendredi : 09h00 - 12h15 / 14h00 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5132,
+      "longitude": 2.4145,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60123-service-de-gestion-comptable-sgc-saint-just-en-chaussee-60581",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service de gestion comptable (SGC) - Saint-Just-en-Chaussée",
+      "adresse": "11 rue Brunehaut 60130 Saint-Just-en-Chaussée",
+      "implantationCommuneInsee": "60581",
+      "implantationCommuneNom": "Saint-Just-en-Chaussée",
+      "telephone": "03 65 34 00 60",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.5132,
+      "longitude": 2.4145,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60123-france-services-breteuil-60104",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Breteuil",
-      "adresse": "4 Rue Levavasseur 60120 Breteuil",
+      "adresse": "4 rue Raoul-Levavasseur 60120 Breteuil",
       "implantationCommuneInsee": "60104",
       "implantationCommuneNom": "Breteuil",
       "telephone": "03 44 80 08 08",
@@ -294,55 +753,55 @@
         "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
       ],
       "gestionnaire": "Commune de Breteuil",
-      "latitude": 49.631844,
-      "longitude": 2.292717,
+      "collecteur": "france-services",
+      "latitude": 49.636,
+      "longitude": 2.2874,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60123-point-justice-de-la-france-services-de-saint-just-en-chaussee-60581",
+      "idService": "sp-fs-prox-60123-france-services-crevecoeur-le-grand-60178",
       "categorie": "Service public & France Services",
-      "nom": "Point-justice de la France services de Saint-Just en Chaussée",
-      "adresse": "Saint-Just-en-Chaussée",
-      "implantationCommuneInsee": "60581",
-      "implantationCommuneNom": "Saint-Just-en-Chaussée",
-      "telephone": "03 44 10 82 35",
-      "gestionnaire": "Commune de Saint-Just-en-Chaussée",
-      "latitude": 49.512254,
-      "longitude": 2.428343,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60123-france-services-saint-just-en-chaussee-60581",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Saint-Just-en-Chaussée",
-      "adresse": "60 Rue de Paris 60130 Saint-Just-en-Chaussée",
-      "implantationCommuneInsee": "60581",
-      "implantationCommuneNom": "Saint-Just-en-Chaussée",
-      "telephone": "03 44 10 82 35",
+      "type": "france_services",
+      "nom": "France services - Crèvecoeur-le-Grand",
+      "adresse": "24 avenue du Château Maison du conseil départemental 60360 Crèvecoeur-le-Grand",
+      "implantationCommuneInsee": "60178",
+      "implantationCommuneNom": "Crèvecœur-le-Grand",
+      "telephone": "03 44 10 82 30",
       "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
         "Lundi : 14h00 - 17h00",
         "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
       ],
-      "gestionnaire": "Commune de Saint-Just-en-Chaussée",
-      "latitude": 49.504752,
-      "longitude": 2.434864,
+      "gestionnaire": "Commune de Crèvecœur-le-Grand",
+      "collecteur": "france-services",
+      "latitude": 49.6103,
+      "longitude": 2.0861,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-60123-france-services-maignelay-montigny-60374",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Maignelay-Montigny",
-      "adresse": "43 Rue de la Madeleine 60420 Maignelay-Montigny",
+      "adresse": "43 rue de la Madeleine Bureau de Poste de Maignelay-Montigny 60420 Maignelay-Montigny",
       "implantationCommuneInsee": "60374",
       "implantationCommuneNom": "Maignelay-Montigny",
       "telephone": "03 44 77 63 74",
@@ -354,157 +813,72 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Maignelay-Montigny",
-      "latitude": 49.552594,
-      "longitude": 2.522215,
+      "collecteur": "france-services",
+      "latitude": 49.5502,
+      "longitude": 2.5129,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60123-france-services-crevecoeur-le-grand-60178",
+      "idService": "sp-fs-prox-60123-france-services-saint-just-en-chaussee-60581",
       "categorie": "Service public & France Services",
-      "nom": "France services - Crèvecoeur-le-Grand",
-      "adresse": "24 Avenue du Château 60360 Crèvecœur-le-Grand",
-      "implantationCommuneInsee": "60178",
-      "implantationCommuneNom": "Crèvecœur-le-Grand",
-      "telephone": "03 44 10 82 30",
+      "type": "france_services",
+      "nom": "France services - Saint-Just-en-Chaussée",
+      "adresse": "60 rue de Paris 60130 Saint-Just-en-Chaussée",
+      "implantationCommuneInsee": "60581",
+      "implantationCommuneNom": "Saint-Just-en-Chaussée",
+      "telephone": "03 44 10 82 35",
       "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
         "Lundi : 14h00 - 17h00",
         "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
       ],
-      "gestionnaire": "Commune de Crèvecœur-le-Grand",
-      "latitude": 49.607923,
-      "longitude": 2.080593,
+      "gestionnaire": "Commune de Saint-Just-en-Chaussée",
+      "collecteur": "france-services",
+      "latitude": 49.5132,
+      "longitude": 2.4145,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-60123-service-de-gestion-comptable-sgc-saint-just-en-chaussee-60581",
+      "idService": "sp-fs-prox-60123-point-justice-de-la-france-services-de-saint-just-en-chaussee-60581",
       "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Saint-Just-en-Chaussée",
-      "adresse": "11 Rue Brunehaut 60130 Saint-Just-en-Chaussée",
+      "type": "france_services",
+      "nom": "Point-justice de la France services de Saint-Just en Chaussée",
+      "adresse": "60130 Saint-Just-en-Chaussée",
       "implantationCommuneInsee": "60581",
       "implantationCommuneNom": "Saint-Just-en-Chaussée",
-      "telephone": "03 65 34 00 60",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.514878,
-      "longitude": 2.431764,
+      "telephone": "03 44 10 82 35",
+      "gestionnaire": "Commune de Saint-Just-en-Chaussée",
+      "collecteur": "france-services",
+      "latitude": 49.5132,
+      "longitude": 2.4145,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60123-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-saint-just-en-chaussee-60581",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Saint-Just-en-Chaussée",
-      "adresse": "Impasse de l'Abbaye 60130 Saint-Just-en-Chaussée",
-      "implantationCommuneInsee": "60581",
-      "implantationCommuneNom": "Saint-Just-en-Chaussée",
-      "telephone": "03 44 78 72 00",
-      "siteWeb": "https://www.mlrgpp.org/",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h15 / 14h00 - 17h15",
-        "Vendredi : 09h00 - 12h15 / 14h00 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.506176,
-      "longitude": 2.435074,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-60123-agence-france-travail-clermont-fitz-james-60234",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail CLERMONT FITZ JAMES",
-      "adresse": "62 rue rosa parks 60600 Fitz-James",
-      "implantationCommuneInsee": "60234",
-      "implantationCommuneNom": "Fitz-James",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.397655,
-      "longitude": 2.420821,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-60123-bibliotheque-municipale-60701",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "1 Rue de la Hercherie, 60130 Wavignies",
-      "implantationCommuneInsee": "60701",
-      "implantationCommuneNom": "Wavignies",
-      "latitude": 49.545716,
-      "longitude": 2.358464,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/664883737"
-      }
-    },
-    {
-      "idService": "culture-prox-60123-musee-archeologique-de-l-oise-60664",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée Archéologique de l'Oise",
-      "adresse": "60120 Vendeuil-Caply",
-      "implantationCommuneInsee": "60664",
-      "implantationCommuneNom": "Vendeuil-Caply",
-      "telephone": "03 64 58 80 00",
-      "siteWeb": "https://m-a-o.org/fr/",
-      "latitude": 49.610184,
-      "longitude": 2.297343,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6634451503"
-      }
-    },
-    {
-      "idService": "culture-prox-60123-mediatheque-ecole-de-musique-60104",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Médiathèque / École de musique",
-      "adresse": "4 Rue Quétel, 60120 Breteuil",
-      "implantationCommuneInsee": "60104",
-      "implantationCommuneNom": "Breteuil",
-      "telephone": "03 44 80 90 69",
-      "siteWeb": "https://ville-breteuil.fr/fr/rb/1208560/mediatheque-69",
-      "horairesTexte": "Tu-Fr 09:30-11:30,14:00-17:30; Sa 09:30-11:30",
-      "latitude": 49.632754,
-      "longitude": 2.295958,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3715630770"
-      }
-    },
-    {
-      "idService": "culture-prox-60123-centre-culturel-jules-verne-60104",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Centre culturel Jules Verne",
-      "adresse": "Place du Jeu de Paume, 60120 Breteuil",
-      "implantationCommuneInsee": "60104",
-      "implantationCommuneNom": "Breteuil",
-      "siteWeb": "https://ville-breteuil.fr/en/rb/1027782/centre-culturel-jules-verne",
-      "latitude": 49.635784,
-      "longitude": 2.293446,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2801622966"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

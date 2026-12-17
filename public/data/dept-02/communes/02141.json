@@ -12,9 +12,10 @@
     {
       "idService": "mairie-02141-mairie-la-capelle",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - La Capelle",
-      "adresse": "34 Rue du General de Gaulle 02260 La Capelle",
+      "adresse": "34 rue du Général-de-Gaulle 02260 La Capelle",
       "implantationCommuneInsee": "02141",
       "implantationCommuneNom": "La Capelle",
       "telephone": "03 23 97 52 00",
@@ -24,246 +25,542 @@
         "Vendredi : 09h00 - 12h00 / 14h00 - 17h30"
       ],
       "gestionnaire": "Commune de La Capelle",
-      "latitude": 49.973595,
-      "longitude": 3.91673,
+      "collecteur": "mairies",
+      "latitude": 49.9705,
+      "longitude": 3.9146,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sante-02141-pharmacie-principale-5878343099",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
+      "idService": "sante-prox-02141-sirene-sante-26020009200013",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier le Nouvion-en-Thierache",
+      "adresse": "40 RUE ANDRE RIDDERS 02170 LE NOUVION-EN-THIERACHE",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "gestionnaire": "CENTRE HOSPITALIER LE NOUVION-EN-THIERACHE",
+      "collecteur": "sante",
+      "latitude": 50.012046676,
+      "longitude": 3.7782993335,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020009200013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020009200013"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020009200047"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02141-sirene-sante-26020034000065",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hopital de Jour pour Enfants Epsm Ai",
+      "adresse": "145 RUE DE GUISE 02500 HIRSON",
+      "implantationCommuneInsee": "02381",
+      "implantationCommuneNom": "Hirson",
+      "gestionnaire": "ETS PUBLIC SANTE MENTALE DE L'AISNE (EPSMD)",
+      "collecteur": "sante",
+      "latitude": 49.921554436,
+      "longitude": 4.0657024908,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000065"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26020034000065"
+        }
+      ]
+    },
+    {
+      "idService": "siret:43333025500038",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Fabrice Soyez",
+      "adresse": "MAISON DE SANTE AMBROISE PARE 2 RUE SAINTE GENEVIEVE 02260 LA CAPELLE",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "gestionnaire": "FABRICE SOYEZ",
+      "collecteur": "sante",
+      "latitude": 49.9731486974919,
+      "longitude": 3.91828090216246,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43333025500038"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43333025500038"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02141-sirene-sante-32476405900048",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Jean Poussier",
+      "adresse": "4 RUE FOUQUEREAU 02260 CLAIRFONTAINE",
+      "implantationCommuneInsee": "02197",
+      "implantationCommuneNom": "Clairfontaine",
+      "gestionnaire": "JEAN POUSSIER",
+      "collecteur": "sante",
+      "latitude": 49.975772031,
+      "longitude": 4.0126998553,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32476405900048"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32476405900048"
+        }
+      ]
+    },
+    {
+      "idService": "siret:93116056800032",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Jeanne Doyet",
+      "adresse": "MAISON DE SANTE 2 RUE SAINTE GENEVIEVE 02260 LA CAPELLE",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "gestionnaire": "JEANNE DOYET",
+      "collecteur": "sante",
+      "latitude": 49.9731486974919,
+      "longitude": 3.91828090216246,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93116056800032"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93116056800032"
+        }
+      ]
+    },
+    {
+      "idService": "siret:82494369000019",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de la Sante Ann Morgan",
+      "adresse": "2 RUE SAINTE GENEVIEVE 02260 LA CAPELLE",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "gestionnaire": "MAISON DE LA SANTE ANN MORGAN",
+      "collecteur": "sante",
+      "latitude": 49.9731486974919,
+      "longitude": 3.91828090216246,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82494369000019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82494369000019"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020016788",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison de Santé",
+      "adresse": "45 R DU GENERAL DE GAULLE, 02260, La Capelle",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "gestionnaire": "Commune de La Capelle",
+      "collecteur": "sante",
+      "latitude": 49.9705,
+      "longitude": 3.9146,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02141-maison-sante-02558-02558-38-andre-ridders",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON SANTE les HIRONDEL MSP les Hirondelles",
+      "adresse": "38 RUE ANDRE RIDDERS, 02170, Le Nouvion-en-Thiérache",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "telephone": "03 23 90 11 00",
+      "gestionnaire": "Commune de Le Nouvion-en-Thiérache",
+      "collecteur": "sante",
+      "latitude": 50.0097,
+      "longitude": 3.808,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "siret:89382970500019",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Physioben",
+      "adresse": "MAISON DE SANTE PLURIDISCIPLINAIRE 2 RUE SAINTE GENEVIEVE 02260 LA CAPELLE",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "gestionnaire": "PHYSIOBEN",
+      "collecteur": "sante",
+      "latitude": 49.9731486974919,
+      "longitude": 3.91828090216246,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89382970500019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89382970500019"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02141-ameli-cabinet-02558-02558-8-andre-ridders",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr JEAN PIERRE VINCKIER (Médecin Généraliste)",
+      "adresse": "8 RUE ANDRE RIDDERS, 02170, Le Nouvion-en-Thiérache",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "gestionnaire": "Commune de Le Nouvion-en-Thiérache",
+      "collecteur": "sante",
+      "latitude": 50.0097,
+      "longitude": 3.808,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02141-ameli-cabinet-02135-02135-10-douzieme-chasseur",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr KARIM TAGZIRIA (Médecin Généraliste)",
+      "adresse": "10 RUE DU DOUZIEME CHASSEUR, 02620, Buironfosse",
+      "implantationCommuneInsee": "02135",
+      "implantationCommuneNom": "Buironfosse",
+      "gestionnaire": "Commune de Buironfosse",
+      "collecteur": "sante",
+      "latitude": 49.958,
+      "longitude": 3.8371,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-cabinet-02141-02141-2-sainte-genevieve",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (3 Médecins Généralistes : Dr CRISTINA CHILRO, Dr NICOLAS BOURTHOUMIEU, Dr FABRICE SOYEZ)",
+      "adresse": "2 RUE SAINTE GENEVIEVE, 02260, La Capelle",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "telephone": "03 23 97 33 22",
+      "gestionnaire": "Commune de La Capelle",
+      "collecteur": "sante",
+      "latitude": 49.9705,
+      "longitude": 3.9146,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02141-ameli-cabinet-02558-02558-38-andre-ridders",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (5 Médecins Généralistes : Dr EMMA PAGE, Dr AURELIE GUIDEZ, Dr BENEDICTE POULAIN BLEUSE…)",
+      "adresse": "38 RUE ANDRE RIDDERS, 02170, Le Nouvion-en-Thiérache",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "telephone": "03 23 90 11 00",
+      "gestionnaire": "Commune de Le Nouvion-en-Thiérache",
+      "collecteur": "sante",
+      "latitude": 50.0097,
+      "longitude": 3.808,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020002820",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Aubry",
+      "adresse": "44 Rue du General de Gaulle, 02260, La Capelle",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "gestionnaire": "Commune de La Capelle",
+      "collecteur": "sante",
+      "latitude": 49.9705,
+      "longitude": 3.9146,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02141-ameli-pharma-02135-pharmacie-de-buironfosse-rue-du-11-novembre-1918-02620-buironfosse",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Buironfosse",
+      "adresse": "RUE DU 11 NOVEMBRE 1918, 02620, Buironfosse",
+      "implantationCommuneInsee": "02135",
+      "implantationCommuneNom": "Buironfosse",
+      "telephone": "03 23 97 24 35",
+      "gestionnaire": "Commune de Buironfosse",
+      "collecteur": "sante",
+      "latitude": 49.958,
+      "longitude": 3.8371,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02141-finess-020002770",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Buironfosse",
+      "adresse": "8 Rue du 11 Novembre 1918, 02620, Buironfosse",
+      "implantationCommuneInsee": "02135",
+      "implantationCommuneNom": "Buironfosse",
+      "gestionnaire": "Commune de Buironfosse",
+      "collecteur": "sante",
+      "latitude": 49.958,
+      "longitude": 3.8371,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-02141-sirene-sante-89030590700010",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Buironfosse",
+      "adresse": "8 RUE DU 11 NOVEMBRE 1918 02620 BUIRONFOSSE",
+      "implantationCommuneInsee": "02135",
+      "implantationCommuneNom": "Buironfosse",
+      "gestionnaire": "PHARMACIE DE BUIRONFOSSE",
+      "collecteur": "sante",
+      "latitude": 49.964413179,
+      "longitude": 3.8340801582,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89030590700010"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89030590700010"
+        }
+      ]
+    },
+    {
+      "idService": "finess:020002804",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Lazzarano",
+      "adresse": "68 Rue du General de Gaulle, 02260, La Capelle",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "gestionnaire": "Commune de La Capelle",
+      "collecteur": "sante",
+      "latitude": 49.9705,
+      "longitude": 3.9146,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-02141-pharmacie-principale-68-avenue-du-general-de-gaulle-02260-la-capelle",
+      "categorie": "Santé",
+      "type": "pharmacie",
       "nom": "Pharmacie Principale",
-      "adresse": "68 Avenue du Général de Gaulle, 02260 La Capelle",
+      "adresse": "68 AVENUE DU GENERAL DE GAULLE, 02260, La Capelle",
       "implantationCommuneInsee": "02141",
       "implantationCommuneNom": "La Capelle",
       "telephone": "03 23 97 20 65",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.9747,
-      "longitude": 3.916866,
+      "gestionnaire": "Commune de La Capelle",
+      "collecteur": "sante",
+      "latitude": 49.9705,
+      "longitude": 3.9146,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5878343099"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-02141-pharmacie-la-pharma-5878343100",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie La Pharma",
-      "adresse": "44 Avenue du Général de Gaulle, 02260 La Capelle",
+      "idService": "siret:81129072500019",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Principale-Lazzarano",
+      "adresse": "68 RUE DU GENERAL DE GAULLE 02260 LA CAPELLE",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "gestionnaire": "PHARMACIE LAZZARANO",
+      "collecteur": "sante",
+      "latitude": 49.974603556,
+      "longitude": 3.9174334876,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81129072500019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81129072500019"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-02141-selarl-pharmacie-aubry-44-rue-general-de-gaulle-02260-la-capelle",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie Aubry",
+      "adresse": "44 RUE GENERAL DE GAULLE, 02260, La Capelle",
       "implantationCommuneInsee": "02141",
       "implantationCommuneNom": "La Capelle",
       "telephone": "03 23 97 20 37",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.974015,
-      "longitude": 3.916819,
+      "gestionnaire": "Commune de La Capelle",
+      "collecteur": "sante",
+      "latitude": 49.9705,
+      "longitude": 3.9146,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5878343100"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-02141-maison-de-sante-intercommunale-ambroise-pare-704812310",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Maison de santé intercommunale Ambroise Paré",
-      "adresse": "2 Rue Sainte-Geneviève, 02260 La Capelle",
-      "implantationCommuneInsee": "02141",
-      "implantationCommuneNom": "La Capelle",
-      "telephone": "03 23 58 89 89",
-      "siteWeb": "https://www.thieracheducentre.fr/maisons-de-sante/",
-      "latitude": 49.973076,
-      "longitude": 3.918839,
+      "idService": "secu-prox-02141-brigade-de-gendarmerie-hirson-02381",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Hirson",
+      "adresse": "6 rue Camille Desmoulins 02500 Hirson",
+      "implantationCommuneInsee": "02381",
+      "implantationCommuneNom": "Hirson",
+      "telephone": "03 23 58 79 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.938,
+      "longitude": 4.1132,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/704812310"
-      }
-    },
-    {
-      "idService": "sante-prox-02141-pharmacie-d-etreaupont-02295",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie d'Etréaupont",
-      "adresse": "17 Rue du Général de Gaulle, 02580 Étréaupont",
-      "implantationCommuneInsee": "02295",
-      "implantationCommuneNom": "Étréaupont",
-      "telephone": "03 23 97 40 12",
-      "siteWeb": "https://www.pharmacie-detreaupont.fr/",
-      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 09:00-12:30,14:00-19:00; Sa 09:00-13:00; Su off",
-      "latitude": 49.903224,
-      "longitude": 3.914006,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7738357372"
-      }
-    },
-    {
-      "idService": "sante-prox-02141-pharmacie-michel-et-villeneuve-02558",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Michel et Villeneuve",
-      "adresse": "18 Rue Théodore Blot, 02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "telephone": "03 23 97 01 16",
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-12:30,14:00-18:00; Su off",
-      "latitude": 50.016515,
-      "longitude": 3.786644,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/191156554"
-      }
-    },
-    {
-      "idService": "sante-prox-02141-cabinet-de-kinesitherapie-goemaere-j-p-02558",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Cabinet de Kinésithérapie Goemaere J.P.",
-      "adresse": "02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "latitude": 50.016858,
-      "longitude": 3.786326,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/191153797"
-      }
-    },
-    {
-      "idService": "sante-prox-02141-dr-palfroy-02558",
-      "categorie": "Santé & urgences",
-      "sousType": "Professionnel de santé",
-      "nom": "Dr Palfroy",
-      "adresse": "02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "latitude": 50.017041,
-      "longitude": 3.784238,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/191153959"
-      }
-    },
-    {
-      "idService": "sante-prox-02141-maison-de-sante-intercommunale-les-hirondelles-02558",
-      "categorie": "Santé & urgences",
-      "sousType": "Centre / Maison de santé",
-      "nom": "Maison de santé intercommunale Les Hirondelles",
-      "adresse": "38 Rue André Ridders, 02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "latitude": 50.012822,
-      "longitude": 3.778285,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/939773865"
-      }
-    },
-    {
-      "idService": "sante-prox-02141-pharmacie-de-marly-02469",
-      "categorie": "Santé & urgences",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Marly",
-      "adresse": "7 Rue de la Poterie, 02120 Marly-Gomont",
-      "implantationCommuneInsee": "02469",
-      "implantationCommuneNom": "Marly-Gomont",
-      "telephone": "03 23 60 21 84",
-      "siteWeb": "https://www.pharmaciedemarly.fr/",
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off",
-      "latitude": 49.905574,
-      "longitude": 3.790435,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10649913500"
-      }
-    },
-    {
-      "idService": "decheterie-02141-decheterie-de-la-capelle-11815852069",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de la Capelle",
-      "adresse": "02260 La Capelle",
-      "implantationCommuneInsee": "02141",
-      "implantationCommuneNom": "La Capelle",
-      "telephone": "03 23 97 74 94",
-      "gestionnaire": "Communauté de communes de la Thiérache du Centre",
-      "latitude": 49.975984,
-      "longitude": 3.92697,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11815852069"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02141-decheterie-de-lerzy-02418",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Lerzy",
-      "adresse": "02260 Lerzy",
-      "implantationCommuneInsee": "02418",
-      "implantationCommuneNom": "Lerzy",
-      "gestionnaire": "CC de la Thiérache du Centre",
-      "latitude": 49.941005,
-      "longitude": 3.879283,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9737483056"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02141-decheterie-de-papleux-02584",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Papleux",
-      "adresse": "02260 Papleux",
-      "implantationCommuneInsee": "02584",
-      "implantationCommuneNom": "Papleux",
-      "gestionnaire": "CC de la Thiérache du Centre",
-      "latitude": 50.021352,
-      "longitude": 3.884567,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9737481814"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02141-decheterie-de-autreppes-02040",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Autreppes",
-      "adresse": "02580 Autreppes",
-      "implantationCommuneInsee": "02040",
-      "implantationCommuneNom": "Autreppes",
-      "gestionnaire": "CC de la Thiérache du Centre",
-      "latitude": 49.905764,
-      "longitude": 3.856957,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9737473612"
-      }
-    },
-    {
-      "idService": "decheterie-prox-02141-decheterie-de-le-nouvion-en-thierache-02558",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Le Nouvion-en-Thiérache",
-      "adresse": "02170 Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "gestionnaire": "CC de la Thiérache du Centre",
-      "latitude": 50.012432,
-      "longitude": 3.76853,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2017358479"
-      }
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-02141-brigade-de-gendarmerie-la-capelle",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - La Capelle",
       "adresse": "1 Rue Sainte Genevieve 02260 La Capelle",
@@ -271,16 +568,24 @@
       "implantationCommuneNom": "La Capelle",
       "telephone": "03 23 90 10 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.972675,
       "longitude": 3.918819,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02141-brigade-de-gendarmerie-le-nouvion-en-thierache-02558",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Le Nouvion-en-Thiérache",
       "adresse": "Rue Marc Blancpain 02170 Le Nouvion-en-Thiérache",
@@ -288,106 +593,361 @@
       "implantationCommuneNom": "Le Nouvion-en-Thiérache",
       "telephone": "03 23 90 18 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 50.011038,
-      "longitude": 3.779451,
+      "collecteur": "gendarmerie",
+      "latitude": 50.0097,
+      "longitude": 3.808,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-02141-point-justice-de-la-gendarmerie-de-le-nouvion-en-thierache-02558",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Point-justice de la Gendarmerie de Le Nouvion en Thierache",
-      "adresse": "Le Nouvion-en-Thiérache",
-      "implantationCommuneInsee": "02558",
-      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "telephone": "03 23 20 65 61",
-      "latitude": 50.027022,
-      "longitude": 3.775938,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-02141-brigade-de-gendarmerie-hirson-02381",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Hirson",
-      "adresse": "6 Rue Camille Desmoulins 02500 Hirson",
-      "implantationCommuneInsee": "02381",
-      "implantationCommuneNom": "Hirson",
-      "telephone": "03 23 58 79 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.92389,
-      "longitude": 4.076957,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-02141-point-justice-de-la-gendarmerie-de-hirson-02381",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Point-justice de la Gendarmerie de Hirson",
-      "adresse": "Hirson",
+      "adresse": "02500 Hirson",
       "implantationCommuneInsee": "02381",
       "implantationCommuneNom": "Hirson",
       "telephone": "03 23 99 33 03",
-      "latitude": 49.920487,
-      "longitude": 4.080538,
+      "collecteur": "gendarmerie",
+      "latitude": 49.938,
+      "longitude": 4.1132,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02141-france-services-le-nouvion-en-thierache-02558",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Le Nouvion-en-Thiérache",
-      "adresse": "1 Rue de l'Église 02170 Le Nouvion-en-Thiérache",
+      "idService": "secu-prox-02141-point-justice-de-la-gendarmerie-de-le-nouvion-en-thierache-02558",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Point-justice de la Gendarmerie de Le Nouvion en Thierache",
+      "adresse": "02170 Le Nouvion-en-Thiérache",
       "implantationCommuneInsee": "02558",
       "implantationCommuneNom": "Le Nouvion-en-Thiérache",
-      "telephone": "03 23 97 53 90",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 18h00"
-      ],
-      "gestionnaire": "Commune de Le Nouvion-en-Thiérache",
-      "latitude": 50.016288,
-      "longitude": 3.784094,
+      "telephone": "03 23 20 65 61",
+      "collecteur": "gendarmerie",
+      "latitude": 50.0097,
+      "longitude": 3.808,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-02141-france-services-hirson-02381",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Hirson",
-      "adresse": "Place Jules Decamp 02500 Hirson",
+      "idService": "culture-prox-02141-bibliotheque-mediatheque-etreaupont-02295",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Étréaupont",
+      "adresse": "02580 Étréaupont",
+      "implantationCommuneInsee": "02295",
+      "implantationCommuneNom": "Étréaupont",
+      "collecteur": "culture",
+      "latitude": 49.903098,
+      "longitude": 3.915863,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11141898752"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11141898752"
+        }
+      ]
+    },
+    {
+      "idService": "culture-02141-mediatheque-municipale-380462564",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque municipale",
+      "adresse": "Rue des Poilus de Verdun, 02260 La Capelle",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "telephone": "03 23 97 66 39",
+      "siteWeb": "https://www.sains-richaumont.fr/culture/la-mediatheque.html",
+      "horairesTexte": "Mo 09:00-12:00,13:30-17:30; We 09:00-12:00,14:00-18:00; Th 13:30-17:30; Fr 09:00-12:00,13:30-17:30",
+      "collecteur": "culture",
+      "latitude": 49.975401,
+      "longitude": 3.919478,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/380462564"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/380462564"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02141-musee-alfred-desmasure-02381",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée Alfred Desmasure",
+      "adresse": "02500 Hirson",
       "implantationCommuneInsee": "02381",
       "implantationCommuneNom": "Hirson",
-      "telephone": "03 75 31 00 30",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h00 / 14h00 - 17h30",
-        "Vendredi : 08h30 - 12h30 / 14h00 - 17h00"
-      ],
-      "gestionnaire": "Commune de Hirson",
-      "latitude": 49.925402,
-      "longitude": 4.078675,
+      "collecteur": "culture",
+      "latitude": 49.926018,
+      "longitude": 4.079222,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4239502337"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4239502337"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02141-musee-monseigneur-pigneau-de-behaine-02574",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Musée",
+      "nom": "Musée Monseigneur Pigneau de Behaine",
+      "adresse": "02550 Origny-en-Thiérache",
+      "implantationCommuneInsee": "02574",
+      "implantationCommuneNom": "Origny-en-Thiérache",
+      "telephone": "03 23 91 31 10",
+      "collecteur": "culture",
+      "latitude": 49.89621,
+      "longitude": 4.02267,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/381415961"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/381415961"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-02141-sonhir-02381",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Cinéma",
+      "nom": "Sonhir",
+      "adresse": "02500 Hirson",
+      "implantationCommuneInsee": "02381",
+      "implantationCommuneNom": "Hirson",
+      "collecteur": "culture",
+      "latitude": 49.92004,
+      "longitude": 4.084131,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4243513800"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4243513800"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02141-02558-camping-du-lac-de-conde-541",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping du Lac de Condé",
+      "adresse": "Promenade Henri d'Orléans, 02170 Le Nouvion-en-Thiérache",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "siteWeb": "https://www.camping-thierache.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.0097,
+      "longitude": 3.808,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02141-02295-camping-du-val-d-oise-72",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping du Val d'Oise",
+      "adresse": "3 rue du Mont d'Origny, 02580 Étréaupont",
+      "implantationCommuneInsee": "02295",
+      "implantationCommuneNom": "Étréaupont",
+      "siteWeb": "https://sites.google.com/view/camping-le-val-doise/accueil",
+      "collecteur": "tourisme",
+      "latitude": 49.9074774,
+      "longitude": 3.91944602,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02141-02135-le-courtil-2-489",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Courtil 2",
+      "adresse": "8 bis rue du 8 mai 1945, 02620 Buironfosse",
+      "implantationCommuneInsee": "02135",
+      "implantationCommuneNom": "Buironfosse",
+      "collecteur": "tourisme",
+      "latitude": 49.9653088,
+      "longitude": 3.8494562,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-02141-le-premier-quartier-305",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Premier Quartier",
+      "adresse": "14 place de la demi lune, 02260 La Capelle",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "collecteur": "tourisme",
+      "latitude": 49.97618,
+      "longitude": 3.9184809,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-02141-plein-soleil-222",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Plein Soleil",
+      "adresse": "3 rue du Moulin, 02260 La Capelle",
+      "implantationCommuneInsee": "02141",
+      "implantationCommuneNom": "La Capelle",
+      "siteWeb": "https://www.gites-de-france-aisne.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.974709,
+      "longitude": 3.913826,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02141-02789-boutique-de-l-office-de-tourisme-du-pays-de-thierache-488",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Boutique de l'Office de Tourisme du Pays de Thiérache",
+      "adresse": "7, Avenue du Préau, 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "siteWeb": "https://www.tourisme-thierache.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.8340378,
+      "longitude": 3.90340837,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-02141-02361-bureau-d-information-touristique-de-guise-haute-saison-307",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Bureau d'Information Touristique de Guise (Haute Saison)",
+      "adresse": "6 Rue Chantraine, 02120 Guise",
+      "implantationCommuneInsee": "02361",
+      "implantationCommuneNom": "Guise",
+      "siteWeb": "https://www.tourisme-thierache.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.89836,
+      "longitude": 3.62449,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02141-agence-france-travail-hirson-02381",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Agence France Travail HIRSON",
       "adresse": "2 Place Victor Hugo 02500 Hirson",
       "implantationCommuneInsee": "02381",
@@ -398,18 +958,191 @@
         "Lundi au Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.924943,
-      "longitude": 4.080813,
+      "collecteur": "service-public",
+      "latitude": 49.938,
+      "longitude": 4.1132,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02141-service-de-gestion-comptable-sgc-hirson-02381",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service de gestion comptable (SGC) - Hirson",
+      "adresse": "2 avenue Salvador-Allende 02500 Hirson",
+      "implantationCommuneInsee": "02381",
+      "implantationCommuneNom": "Hirson",
+      "telephone": "03 23 99 26 00",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.938,
+      "longitude": 4.1132,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02141-service-des-impots-des-particuliers-sip-hirson-02381",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service des impôts des particuliers (SIP) - Hirson",
+      "adresse": "2 rue Salvador Allende 02500 Hirson",
+      "implantationCommuneInsee": "02381",
+      "implantationCommuneNom": "Hirson",
+      "telephone": "08 09 40 14 01",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.938,
+      "longitude": 4.1132,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02141-france-services-hirson-02381",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Hirson",
+      "adresse": "Place Jules Décamp 02500 Hirson",
+      "implantationCommuneInsee": "02381",
+      "implantationCommuneNom": "Hirson",
+      "telephone": "03 75 31 00 30",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 08h30 - 12h00 / 14h00 - 17h30",
+        "Vendredi : 08h30 - 12h30 / 14h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de Hirson",
+      "collecteur": "france-services",
+      "latitude": 49.938,
+      "longitude": 4.1132,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02141-france-services-le-nouvion-en-thierache-02558",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Le Nouvion-en-Thiérache",
+      "adresse": "1 rue de l'Eglise 02170 Le Nouvion-en-Thiérache",
+      "implantationCommuneInsee": "02558",
+      "implantationCommuneNom": "Le Nouvion-en-Thiérache",
+      "telephone": "03 23 97 53 90",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 18h00"
+      ],
+      "gestionnaire": "Commune de Le Nouvion-en-Thiérache",
+      "collecteur": "france-services",
+      "latitude": 50.0097,
+      "longitude": 3.808,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02141-france-services-vervins-02789",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Vervins",
+      "adresse": "1 rue Raoul de Coucy Sous-Préfecture 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 60 09 80 82",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Commune de Vervins",
+      "collecteur": "france-services",
+      "latitude": 49.8371,
+      "longitude": 3.9226,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-02141-point-justice-du-ccas-de-hirson-02381",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Point-justice du CCAS de Hirson",
+      "adresse": "02500 Hirson",
+      "implantationCommuneInsee": "02381",
+      "implantationCommuneNom": "Hirson",
+      "telephone": "03 23 99 33 03",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.938,
+      "longitude": 4.1132,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-02141-caisse-d-allocations-familiales-caf-de-l-aisne-accueil-de-hirson-02381",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse d'allocations familiales (Caf) de l'Aisne - accueil de Hirson",
-      "adresse": "Rue Pasteur 02500 Hirson",
+      "adresse": "7-9 rue Pasteur 02500 Hirson",
       "implantationCommuneInsee": "02381",
       "implantationCommuneNom": "Hirson",
       "telephone": "32 30",
@@ -419,167 +1152,19 @@
         "Jeudi : 09h00 - 12h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 49.924749,
-      "longitude": 4.080139,
+      "collecteur": "service-public",
+      "latitude": 49.938,
+      "longitude": 4.1132,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02141-point-justice-du-ccas-de-hirson-02381",
-      "categorie": "Service public & France Services",
-      "nom": "Point-justice du CCAS de Hirson",
-      "adresse": "Hirson",
-      "implantationCommuneInsee": "02381",
-      "implantationCommuneNom": "Hirson",
-      "telephone": "03 23 99 33 03",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.920487,
-      "longitude": 4.080538,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02141-service-de-gestion-comptable-sgc-hirson-02381",
-      "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Hirson",
-      "adresse": "2 Rue Salvador Allendé 02500 Hirson",
-      "implantationCommuneInsee": "02381",
-      "implantationCommuneNom": "Hirson",
-      "telephone": "03 23 99 26 00",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.924116,
-      "longitude": 4.092764,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02141-service-des-impots-des-particuliers-sip-hirson-02381",
-      "categorie": "Service public & France Services",
-      "nom": "Service des impôts des particuliers (SIP) - Hirson",
-      "adresse": "2 Rue Salvador Allendé 02500 Hirson",
-      "implantationCommuneInsee": "02381",
-      "implantationCommuneNom": "Hirson",
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.924116,
-      "longitude": 4.092764,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-02141-agence-france-travail-vervins-02789",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail VERVINS",
-      "adresse": "23 Rue Marc l'Escarbot 02140 Vervins",
-      "implantationCommuneInsee": "02789",
-      "implantationCommuneNom": "Vervins",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.839807,
-      "longitude": 3.917323,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-02141-mediatheque-municipale-380462564",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque municipale",
-      "adresse": "Rue des Poilus de Verdun, 02260 La Capelle",
-      "implantationCommuneInsee": "02141",
-      "implantationCommuneNom": "La Capelle",
-      "telephone": "03 23 97 66 39",
-      "siteWeb": "https://www.sains-richaumont.fr/culture/la-mediatheque.html",
-      "horairesTexte": "Mo 09:00-12:00,13:30-17:30; We 09:00-12:00,14:00-18:00; Th 13:30-17:30; Fr 09:00-12:00,13:30-17:30",
-      "latitude": 49.975401,
-      "longitude": 3.919478,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/380462564"
-      }
-    },
-    {
-      "idService": "culture-prox-02141-bibliotheque-mediatheque-etreaupont-02295",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Étréaupont",
-      "adresse": "02580 Étréaupont",
-      "implantationCommuneInsee": "02295",
-      "implantationCommuneNom": "Étréaupont",
-      "latitude": 49.903098,
-      "longitude": 3.915863,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11141898752"
-      }
-    },
-    {
-      "idService": "culture-prox-02141-musee-monseigneur-pigneau-de-behaine-02574",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée Monseigneur Pigneau de Behaine",
-      "adresse": "02550 Origny-en-Thiérache",
-      "implantationCommuneInsee": "02574",
-      "implantationCommuneNom": "Origny-en-Thiérache",
-      "telephone": "03 23 91 31 10",
-      "latitude": 49.89621,
-      "longitude": 4.02267,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/381415961"
-      }
-    },
-    {
-      "idService": "culture-prox-02141-musee-alfred-desmasure-02134",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée Alfred Desmasure",
-      "adresse": "02500 Buire",
-      "implantationCommuneInsee": "02134",
-      "implantationCommuneNom": "Buire",
-      "latitude": 49.926018,
-      "longitude": 4.079222,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4239502337"
-      }
-    },
-    {
-      "idService": "culture-prox-02141-sonhir-02134",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Sonhir",
-      "adresse": "02500 Buire",
-      "implantationCommuneInsee": "02134",
-      "implantationCommuneNom": "Buire",
-      "latitude": 49.92004,
-      "longitude": 4.084131,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4243513800"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }
