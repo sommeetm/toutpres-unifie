@@ -1,5 +1,10 @@
 import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import {
+  dedupeAndSortServices,
+  loadPreviousByCollector,
+  runCollectors,
+} from "./lib/runner.mjs";
 import { collectMairies } from "./collectors/mairies.mjs";
 import { collectSante } from "./collectors/sante.mjs";
 import { collectDecheteries } from "./collectors/decheteries.mjs";
@@ -14,28 +19,19 @@ const GEO_BASE = "https://geo.api.gouv.fr";
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 
 const COLLECTORS = [
-  { name: "mairies", run: collectMairies, critical: true },
-  { name: "sante", run: collectSante, critical: false },
-  { name: "decheteries", run: collectDecheteries, critical: false },
-  { name: "gendarmerie", run: collectGendarmerie, critical: false },
-  { name: "laposte", run: collectLaPoste, critical: false },
-  { name: "france-services", run: collectFranceServices, critical: false },
-  { name: "service-public", run: collectServicePublic, critical: false },
-  { name: "culture", run: collectCulture, critical: false },
-  { name: "tourisme", run: collectTourisme, critical: false },
+  { name: "mairies", run: collectMairies, critical: true, timeoutMs: 300_000 },
+  { name: "sante", run: collectSante, critical: false, timeoutMs: 300_000 },
+  { name: "decheteries", run: collectDecheteries, critical: false, timeoutMs: 300_000 },
+  { name: "gendarmerie", run: collectGendarmerie, critical: false, timeoutMs: 300_000 },
+  { name: "laposte", run: collectLaPoste, critical: false, timeoutMs: 300_000 },
+  { name: "france-services", run: collectFranceServices, critical: false, timeoutMs: 300_000 },
+  { name: "service-public", run: collectServicePublic, critical: false, timeoutMs: 300_000 },
+  { name: "culture", run: collectCulture, critical: false, timeoutMs: 300_000 },
+  { name: "tourisme", run: collectTourisme, critical: false, timeoutMs: 300_000 },
 ];
 
 function cleanText(v) {
   return String(v ?? "").replace(/\s+/g, " ").trim();
-}
-
-function normalizeComparable(v) {
-  return cleanText(v)
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
 }
 
 function slugify(str) {
@@ -81,9 +77,6 @@ async function fetchJson(url, { retries = 4, timeoutMs = 20000 } = {}) {
             Number.isFinite(retryAfterMs) && retryAfterMs > 0
               ? Math.min(retryAfterMs, 15000)
               : Math.min(1000 * 2 ** attempt, 10000) + Math.floor(Math.random() * 400);
-          console.warn(
-            `[fetchJson] tentative ${attempt + 1}/${retries + 1} échouée (${err.message}), nouvel essai dans ${delayMs} ms`
-          );
           await sleep(delayMs);
           continue;
         }
@@ -102,9 +95,6 @@ async function fetchJson(url, { retries = 4, timeoutMs = 20000 } = {}) {
         lastError = wrapped;
         const delayMs =
           Math.min(1000 * 2 ** attempt, 10000) + Math.floor(Math.random() * 400);
-        console.warn(
-          `[fetchJson] tentative ${attempt + 1}/${retries + 1} échouée (${wrapped.message}), nouvel essai dans ${delayMs} ms`
-        );
         await sleep(delayMs);
         continue;
       }
@@ -161,6 +151,7 @@ function compactServiceForPublic(srv) {
   const item = {};
   if (srv.idService || srv.id) item.idService = srv.idService || srv.id;
   if (srv.categorie) item.categorie = srv.categorie;
+  if (srv.type) item.type = srv.type;
   if (srv.sousType) item.sousType = srv.sousType;
   if (srv.nom) item.nom = srv.nom;
   if (srv.adresse) item.adresse = srv.adresse;
@@ -173,10 +164,14 @@ function compactServiceForPublic(srv) {
   if (srv.horairesTexte) item.horairesTexte = srv.horairesTexte;
   if (srv.collectiviteCompetente) item.collectiviteCompetente = srv.collectiviteCompetente;
   if (srv.gestionnaire) item.gestionnaire = srv.gestionnaire;
+  if (srv.collecteur) item.collecteur = srv.collecteur;
   if (typeof srv.latitude === "number" && Number.isFinite(srv.latitude)) item.latitude = srv.latitude;
   if (typeof srv.longitude === "number" && Number.isFinite(srv.longitude)) item.longitude = srv.longitude;
   const src = compactSource(srv.source);
   if (src) item.source = src;
+  if (Array.isArray(srv.sources) && srv.sources.length > 0) {
+    item.sources = srv.sources.map(compactSource).filter(Boolean);
+  }
   return item;
 }
 
@@ -201,24 +196,9 @@ function buildFallbackMairie(c) {
     latitude: c.lat,
     longitude: c.lon,
     source: { type: "api_geo", url: "https://geo.api.gouv.fr/" },
+    sources: [{ type: "api_geo", url: "https://geo.api.gouv.fr/" }],
     dateCollecte: COLLECT_DATE,
   };
-}
-
-function dedupeServices(items) {
-  const seen = new Set();
-  const out = [];
-  for (const srv of items) {
-    const key = [
-      normalizeComparable(srv.nom),
-      normalizeComparable(srv.adresse),
-      cleanText(srv.implantationCommuneInsee || srv.codeInsee || ""),
-    ].join("|");
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(srv);
-  }
-  return out;
 }
 
 async function fetchDeptBase(deptCode) {
@@ -257,46 +237,26 @@ async function processDepartment(deptCode) {
     `dept-${deptCode.toLowerCase()}`
   );
   const communesDir = path.join(outDir, "communes");
+  const snapshotPath = path.join(
+    process.cwd(),
+    "data",
+    "cache",
+    `territoire-${deptCode.toLowerCase()}.json`
+  );
 
   console.log(`Mise à jour territoriale (département ${deptCode})...`);
   const { deptInfo, communesBase } = await fetchDeptBase(deptCode);
 
-  const results = new Map();
-  for (const collector of COLLECTORS) {
-    try {
-      const res = await collector.run(deptCode, communesBase);
-      if (res instanceof Map) {
-        results.set(collector.name, res);
-      } else if (Array.isArray(res)) {
-        const byInsee = new Map();
-        for (const item of res) {
-          const code = cleanText(item?.codeInsee || item?.implantationCommuneInsee || "");
-          if (!code) continue;
-          const list = byInsee.get(code) || [];
-          list.push(item);
-          byInsee.set(code, list);
-        }
-        results.set(collector.name, byInsee);
-      } else {
-        results.set(collector.name, new Map());
-      }
+  const previousByCollector = await loadPreviousByCollector(snapshotPath);
+  const { results, report } = await runCollectors(
+    COLLECTORS,
+    deptCode,
+    communesBase,
+    previousByCollector
+  );
 
-      const mapRef = results.get(collector.name);
-      let countItems = 0;
-      for (const arr of mapRef.values()) {
-        if (Array.isArray(arr)) countItems += arr.length;
-      }
-      console.log(
-        `[${collector.name}] ${countItems} fiches rattachées sur ${mapRef.size} communes.`
-      );
-    } catch (err) {
-      console.warn(
-        `[${collector.name}] Erreur :`,
-        err instanceof Error ? err.message : err
-      );
-      if (collector.critical) throw err;
-      results.set(collector.name, new Map());
-    }
+  for (const r of report) {
+    console.log(`[${r.name}] statut=${r.statut}, entrées=${r.count}`);
   }
 
   await rm(communesDir, { recursive: true, force: true });
@@ -311,6 +271,7 @@ async function processDepartment(deptCode) {
 
   let totalServices = 0;
   const communesIndex = [];
+  const snapshotCommunes = [];
 
   const sortedCommunes = [...communesBase].sort((a, b) =>
     a.nom.localeCompare(b.nom, "fr")
@@ -331,10 +292,10 @@ async function processDepartment(deptCode) {
       }
     }
 
-    const services = dedupeServices(mergedRaw);
+    const services = dedupeAndSortServices(mergedRaw);
     totalServices += services.length;
 
-    await writeJsonAtomic(path.join(communesDir, `${c.code}.json`), {
+    const communePayload = {
       insee: c.code,
       nom: c.nom,
       codePostal: c.codePostal,
@@ -345,7 +306,10 @@ async function processDepartment(deptCode) {
       lat: c.lat,
       lon: c.lon,
       services: services.map(compactServiceForPublic),
-    });
+    };
+
+    await writeJsonAtomic(path.join(communesDir, `${c.code}.json`), communePayload);
+    snapshotCommunes.push(communePayload);
 
     communesIndex.push({
       id: `${slugify(c.nom)}-${c.code}`,
@@ -370,6 +334,12 @@ async function processDepartment(deptCode) {
       totalServices,
     },
     communes: communesIndex,
+  });
+
+  await writeJsonAtomic(snapshotPath, {
+    updatedAt,
+    departement: departementMeta,
+    communes: snapshotCommunes,
   });
 
   console.log(
