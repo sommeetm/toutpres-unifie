@@ -38,7 +38,7 @@ const NEARBY_QUOTAS_BY_TYPE = {
 };
 
 const EXCLUDED_HEALTH_PATTERN =
-  /\b(pole\s+performance|pole\s+ressources\s+humaines|pole\s+strategie|achats|finances|affaires\s+medicales|direction\s+generale|enseignement\s+et\s+soins|ars\b|agence\s+regionale|cpam\b|caisse\s+primaire|assurance\s+maladie|medecine\s+du\s+travail|sante\s+au\s+travail|interentreprises|laboratoire|clinique|dentiste|chirurgien\s+dentiste|infirmier|kinesitherapeute|orthophoniste|veterinaire|ehpad|maison\s+de\s+retraite|pmi\b|vaccination|cegidd|cmp\b|cooperative|agricole|exploitation\s+agricole|scea|gaec|EARL)\b/i;
+  /\b(lotissement|ecole|primaire|maternelle|college|lycee|garderie|halte\s+garderie|creche|mairie|hotel\s+de\s+ville|communaute\s+de\s+communes|pole\s+performance|pole\s+ressources\s+humaines|pole\s+strategie|achats|finances|affaires\s+medicales|direction\s+generale|enseignement\s+et\s+soins|ars\b|agence\s+regionale|cpam\b|caisse\s+primaire|assurance\s+maladie|medecine\s+du\s+travail|sante\s+au\s+travail|interentreprises|laboratoire|clinique|dentiste|chirurgien\s+dentiste|infirmier|kinesitherapeute|orthophoniste|veterinaire|ehpad|maison\s+de\s+retraite|pmi\b|vaccination|cegidd|cmp\b|cooperative|agricole|exploitation\s+agricole|scea|gaec|earl)\b/i;
 
 const HEALTH_ACRONYMS = new Set([
   "CHU",
@@ -191,15 +191,21 @@ function normalizeStreetKey(rawStreet) {
 }
 
 function isExcludedHealthEntry(item) {
-  const combined = [item.nom || "", item.gestionnaire || "", item.adresse || ""]
-    .join(" ")
-    .trim();
-  return EXCLUDED_HEALTH_PATTERN.test(normalizeKeyPart(combined));
+  const nomNorm = normalizeKeyPart(item.nom || "");
+  if (!nomNorm || EXCLUDED_HEALTH_PATTERN.test(nomNorm)) {
+    return true;
+  }
+  return false;
 }
 
 function classifyAllowedHealthType(nomNorm, hint = "") {
-  const combined = `${nomNorm || ""} ${normalizeKeyPart(hint || "")}`.trim();
-  if (!combined || EXCLUDED_HEALTH_PATTERN.test(combined)) {
+  const cleanNom = normalizeKeyPart(nomNorm || "");
+  if (!cleanNom || EXCLUDED_HEALTH_PATTERN.test(cleanNom)) {
+    return null;
+  }
+
+  const combined = `${cleanNom} ${normalizeKeyPart(hint || "")}`.trim();
+  if (EXCLUDED_HEALTH_PATTERN.test(combined)) {
     return null;
   }
 
@@ -212,7 +218,7 @@ function classifyAllowedHealthType(nomNorm, hint = "") {
   }
 
   if (
-    /\b(maison\s+de\s+sante|maison\s+medicale|msp\b|pole\s+de\s+sante|health\s+centre|clinic)\b/.test(
+    /\b(maison\s+de\s+sante|maison\s+medicale|msp\b|pole\s+de\s+sante)\b/.test(
       combined
     )
   ) {
@@ -644,7 +650,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
           retries: 1,
           timeoutMs: 10000,
           label: `SIRENE Santé (${deptCode}, q=${q}, p=${page})`,
-          cacheNamespace: "sirene-sante-v2",
+          cacheNamespace: "sirene-sante-v3",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -799,7 +805,7 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cacheNamespace: "overpass-sante-v1",
+        cacheNamespace: "overpass-sante-v2",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       const json = await res.json();
@@ -928,7 +934,7 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
       retries: 2,
       timeoutMs: 12000,
       label: `Service-Public Santé (${deptCode}, offset=${offset})`,
-      cacheNamespace: "service-public-sante-v5",
+      cacheNamespace: "service-public-sante-v6",
       cacheMaxAgeMs: 24 * 3600 * 1000,
     });
 
