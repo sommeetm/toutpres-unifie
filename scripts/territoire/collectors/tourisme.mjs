@@ -1,12 +1,21 @@
-// collectors/tourisme.mjs : DATAtourisme + Atout France + OpenStreetMap + vignettes libres Wikimedia Commons
-import { cleanText, extractEmail, extractSiteWeb, formatPhoneFr, slugify } from "../lib/formatters.mjs";
+// collectors/tourisme.mjs : DATAtourisme + Atout France + SIRENE (55.xx) + OpenStreetMap + vignettes Wikimedia Commons
+import {
+  cleanText,
+  extractEmail,
+  extractSiteWeb,
+  formatPhoneFr,
+  slugify,
+} from "../lib/formatters.mjs";
 import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
+import { fetchWithRetry } from "../lib/io.mjs";
+import { resolveCommuneByCoords } from "../lib/commune-resolver.mjs";
 import { norm, km, getText, getJson, parseCsv } from "./culture.mjs";
 
 const LABEL = "Tourisme";
 const TODAY = new Date().toISOString().slice(0, 10);
 const MIN_DIRECT = 60;
 const CONCURRENCY = 5;
+
 // [nombre maximal par commune, rayon en km]
 const QUOTAS = {
   office: [2, 45],
@@ -14,10 +23,17 @@ const QUOTAS = {
   hebergement: [3, 25],
   camping: [2, 35],
 };
+
 const ATOUT =
   "https://data.classement.atout-france.fr/static/exportHebergementsClasses/hebergements_classes.csv";
 const DT_PAGE =
   "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques";
+
+const SIRENE_TOURISME_NAF = [
+  "55.10Z", // Hôtels et hébergement similaire
+  "55.20Z", // Hébergement touristique et autre hébergement de courte durée
+  "55.30Z", // Terrains de camping et parcs pour caravanes ou véhicules de loisirs
+];
 
 const ACRONYMS = new Set([
   "EPCI", "CC", "CA", "CU", "SNCF", "RATP", "CHU", "CHS", "EHPAD",
@@ -145,18 +161,20 @@ function isExcludedNatureArea(nom, classes = "") {
 function famille(nom, classes = "") {
   if (isExcludedNatureArea(nom, classes)) return null;
   const n = norm(nom);
+  const c = norm(classes);
   if (/\bmaison du tourisme\b/.test(n)) return "maison_tourisme";
   if (
     /\b(office (de |du )?tourisme|bureau d (information touristique|accueil touristique)|maison de la baie)\b/.test(n) ||
-    /TouristInformationCenter|LocalTouristOffice|visitor_centre/.test(classes)
+    /touristinformationcenter|localtouristoffice|visitor_centre/.test(c)
   ) {
     return "office";
   }
-  if (/\b(Camping|CampingAndCaravanning|camp_site)\b|\bCAMPING\b/.test(classes)) {
+  if (/\bcamping|campingandcaravanning|camp_site|55\.30z\b/.test(c) || /\bcamping\b/.test(n)) {
     return "camping";
   }
   if (
-    /\b(Guesthouse|SelfCateringAccommodation|RentalAccommodation|Hotel|guest_house|chalet|apartment|hotel)\b|HÔTEL/.test(classes)
+    /\b(guesthouse|selfcateringaccommodation|rentalaccommodation|hotel|guest_house|chalet|apartment|55\.10z|55\.20z)\b|h[oô]tel/.test(c) ||
+    /\b(hotel|gite|chambres? d hotes?|meuble de tourisme|residence de tourisme)\b/.test(n)
   ) {
     return "hebergement";
   }
@@ -168,18 +186,18 @@ function detectSousType(nom, classes = "", fam = null) {
   if (/\bmaison du tourisme\b/.test(combined)) return "Maison du tourisme";
   if (
     /\b(office (de |du )?tourisme|bureau d (information|accueil) touristique|maison de la baie)\b/.test(combined) ||
-    /touristinformationcenter|localtouristoffice|visitor_centre/.test(norm(classes))
+    /touristinformationcenter|localtouristoffice|visitor_centre/.test(combined)
   ) {
     return "Office de tourisme";
   }
-  if (/\bcamping\b|camp_site/.test(combined)) return "Camping";
+  if (/\bcamping\b|camp_site|55\.30z/.test(combined)) return "Camping";
   if (/\b(chambres? d hotes?|guesthouse|guest_house)\b/.test(combined)) {
     return "Chambres d'hôtes";
   }
-  if (/\b(gite|meuble|selfcatering|rentalaccommodation|chalet|apartment)\b/.test(combined)) {
+  if (/\b(gite|meuble|selfcatering|rentalaccommodation|chalet|apartment|55\.20z)\b/.test(combined)) {
     return "Gîte / Meublé";
   }
-  if (/\b(hotel|hotellerie)\b/.test(combined)) return "Hôtel";
+  if (/\b(hotel|hotellerie|55\.10z)\b/.test(combined)) return "Hôtel";
 
   if (fam === "hebergement") return "Hébergement touristique";
   if (fam === "camping") return "Camping";
@@ -271,8 +289,8 @@ async function fromDatatourisme(dept) {
     "https://www.data.gouv.fr/api/1/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques/",
     { timeoutMs: 30000 }
   );
-  const url = meta.resources?.find((r) => r.title === "datatourisme-reg-hdf.csv")?.url;
-  if (!url) throw new Error("fichier datatourisme-reg-hdf.csv introuvable");
+  const url = meta.resources?.find((r) => /datatourisme.*hdf.*\.csv$/i.test(r.title || r.name || ""))?.url;
+  if (!url) throw new Error("fichier DATAtourisme HDF introuvable");
   const rows = parseCsv(await getText(url, { timeoutMs: 180000 }));
   const keys = Object.keys(rows[0] || {});
   const col = (re) => keys.find((k) => re.test(k));
@@ -335,7 +353,7 @@ async function fromAtout(dept) {
     throw new Error(`colonnes inattendues : ${keys.join(", ")}`);
   }
   return rows
-    .filter((r) => String(r[c.cp] || "").trim().startsWith(dept) && /CAMPING|HÔTEL/i.test(String(r[c.type] || "")))
+    .filter((r) => String(r[c.cp] || "").trim().startsWith(dept) && /CAMPING|HÔTEL|HOTEL|HÉBERGEMENT/i.test(String(r[c.type] || "")))
     .map((r) => ({
       nom: formatTitleCaseFr(r[c.nom]),
       classes: r[c.type],
@@ -346,6 +364,83 @@ async function fromAtout(dept) {
       source: "atout_france",
       url: "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france",
     }));
+}
+
+async function fromSireneTourisme(dept) {
+  const resultsOut = [];
+  const perPage = 25;
+  const nafParam = SIRENE_TOURISME_NAF.join(",");
+
+  for (let page = 1; page <= 40; page += 1) {
+    const url = `https://recherche-entreprises.api.gouv.fr/search?departement=${encodeURIComponent(
+      dept
+    )}&activite_principale=${encodeURIComponent(
+      nafParam
+    )}&etat_administratif=A&page=${page}&per_page=${perPage}`;
+
+    try {
+      const res = await fetchWithRetry(url, {
+        retries: 2,
+        timeoutMs: 12000,
+        label: `Tourisme SIRENE (${dept}, page=${page})`,
+        cacheNamespace: "tourisme-sirene-v1",
+        cacheMaxAgeMs: 24 * 3600 * 1000,
+      });
+      const json = await res.json();
+      const results = Array.isArray(json.results) ? json.results : [];
+      if (results.length === 0) break;
+
+      for (const unite of results) {
+        const siege = unite.siege || {};
+        const matchingList =
+          Array.isArray(unite.matching_etablissements) &&
+          unite.matching_etablissements.length > 0
+            ? unite.matching_etablissements
+            : [siege];
+
+        for (const etab of matchingList) {
+          const deptEtab = cleanText(etab.departement || siege.departement || "");
+          if (deptEtab && deptEtab !== dept) continue;
+
+          const nomBrut = cleanText(
+            etab.nom_commercial ||
+              etab.enseigne ||
+              unite.nom_complet ||
+              unite.nom_raison_sociale ||
+              ""
+          );
+          if (!nomBrut) continue;
+
+          const naf = cleanText(
+            etab.activite_principale || unite.activite_principale || ""
+          );
+          const codePostal = cleanText(etab.code_postal || siege.code_postal || "");
+          const ville = cleanText(etab.libelle_commune || siege.libelle_commune || "");
+          const adresse = cleanText(etab.adresse || siege.adresse || "");
+
+          resultsOut.push({
+            nom: formatTitleCaseFr(nomBrut),
+            classes: naf,
+            codePostal,
+            ville,
+            codeInsee: cleanText(etab.commune || siege.commune || ""),
+            adresse,
+            latitude: num(etab.latitude ?? siege.latitude),
+            longitude: num(etab.longitude ?? siege.longitude),
+            source: "sirene",
+            url: "https://recherche-entreprises.api.gouv.fr/",
+          });
+        }
+      }
+
+      const totalPages = Number(json.total_pages || 1);
+      if (page >= totalPages) break;
+    } catch {
+      break;
+    }
+  }
+
+  return resultsOut;
 }
 
 async function fromOsm(dept) {
@@ -405,6 +500,7 @@ export async function collectTourisme(deptCode, communesBase) {
   for (const [name, fn] of [
     ["DATAtourisme", fromDatatourisme],
     ["Atout France", fromAtout],
+    ["SIRENE", fromSireneTourisme],
     ["OpenStreetMap", fromOsm],
   ]) {
     const sStart = Date.now();
@@ -427,28 +523,19 @@ export async function collectTourisme(deptCode, communesBase) {
     const fam = famille(r.nom, r.classes);
     if (!fam) return null;
     const sType = detectSousType(r.nom, r.classes, fam);
-    let commune = r.ville && parNom.get(nomCommune(r.ville));
+
+    let commune =
+      (r.codeInsee && parCode.get(r.codeInsee)) ||
+      (r.ville && parNom.get(nomCommune(r.ville))) ||
+      null;
 
     if (!commune && Number.isFinite(r.latitude) && Number.isFinite(r.longitude)) {
-      const coordKey = `${r.latitude.toFixed(3)},${r.longitude.toFixed(3)}`;
-      if (!geoCoordCache.has(coordKey)) {
-        geoCoordCache.set(
-          coordKey,
-          (async () => {
-            try {
-              const found = await getJson(
-                `https://geo.api.gouv.fr/communes?lat=${r.latitude}&lon=${r.longitude}&fields=code`,
-                { retries: 0, timeoutMs: 8000 }
-              );
-              return found[0]?.code || null;
-            } catch {
-              return null;
-            }
-          })()
-        );
-      }
-      const code = await geoCoordCache.get(coordKey);
-      if (code) commune = parCode.get(code);
+      commune = await resolveCommuneByCoords(
+        r.latitude,
+        r.longitude,
+        communesBase,
+        geoCoordCache
+      );
     }
 
     if (!commune) return null;
@@ -509,9 +596,9 @@ export async function collectTourisme(deptCode, communesBase) {
   const direct = [];
   for (const entry of resolvedRows) {
     if (!entry) continue;
-    let { r, fam, sType, commune, adresse, codePostal, latitude, longitude, imageUrl } = entry;
+    const { r, fam, sType, commune, adresse, latitude, longitude, imageUrl } = entry;
     const formattedNom = formatTitleCaseFr(r.nom);
-    codePostal ||= commune.codePostal || "";
+    const codePostal = entry.codePostal || commune.codePostal || "";
     const rue = cleanText((adresse || "").split(codePostal || "§")[0]).replace(/[ ,]+$/, "");
     const adresseComplete = [rue, `${codePostal} ${commune.nom}`.trim()].filter(Boolean).join(", ");
 
