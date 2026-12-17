@@ -1,4 +1,4 @@
-// collectors/sante.mjs : Hôpitaux, Maisons de santé, Médecins & Pharmacies (SIRENE + Service-Public + Ameli/FINESS optionnel)
+// collectors/sante.mjs : Hôpitaux, Maisons de santé, Médecins & Pharmacies (SIRENE + Service-Public + Overpass + cache optionnel)
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -190,30 +190,31 @@ function normalizeStreetKey(rawStreet) {
     .trim();
 }
 
-function classifyAllowedHealthType(nomNorm) {
-  if (!nomNorm || EXCLUDED_HEALTH_PATTERN.test(nomNorm)) {
+function classifyAllowedHealthType(nomNorm, hint = "") {
+  const combined = `${nomNorm || ""} ${normalizeKeyPart(hint || "")}`.trim();
+  if (!combined || EXCLUDED_HEALTH_PATTERN.test(combined)) {
     return null;
   }
 
-  if (/\b(pharmacie|phie|phcie)\b/.test(nomNorm)) {
+  if (/\b(pharmacie|phie|phcie|pharmacy)\b/.test(combined)) {
     return "pharmacie";
   }
 
-  if (/\b(chu\b|ch\b|centre\s+hospitalier|hopital)\b/.test(nomNorm)) {
+  if (/\b(chu\b|ch\b|centre\s+hospitalier|hopital)\b/.test(combined)) {
     return "hopital";
   }
 
   if (
-    /\b(maison\s+de\s+sante|maison\s+medicale|msp\b|pole\s+de\s+sante|sana\s+terra)\b/.test(
-      nomNorm
+    /\b(maison\s+de\s+sante|maison\s+medicale|msp\b|pole\s+de\s+sante|sana\s+terra|health\s+centre|clinic)\b/.test(
+      combined
     )
   ) {
     return "maison_sante";
   }
 
   if (
-    /\b(medecin|docteur|cabinet\s+medical|cabinets\s+medicaux|omnipraticien|generaliste)\b/.test(
-      nomNorm
+    /\b(medecin|docteur|cabinet\s+medical|cabinets\s+medicaux|omnipraticien|generaliste|doctors)\b/.test(
+      combined
     )
   ) {
     return "medecin";
@@ -268,6 +269,10 @@ function applyOfficialHealthOverrides(item) {
   return formattedItem;
 }
 
+function getCommuneCode(c) {
+  return cleanText(c?.code || c?.codeInsee || c?.code_commune || c?.insee || "");
+}
+
 function findNearestCommune(lat, lon, communesBase, maxKm = 6) {
   if (typeof lat !== "number" || typeof lon !== "number") return null;
   let best = null;
@@ -294,14 +299,16 @@ function resolveCommune(
   }
 
   const cleanCp = cleanText(postcode || "");
+  const normCity = normalizeKeyPart(city || "");
+
   if (cleanCp) {
     const cpMatches = communesBase.filter(
       (c) =>
-        c.codePostal === cleanCp || (c.codesPostaux || []).includes(cleanCp)
+        c.codePostal === cleanCp ||
+        (Array.isArray(c.codesPostaux) && c.codesPostaux.includes(cleanCp))
     );
     if (cpMatches.length === 1) return cpMatches[0];
     if (cpMatches.length > 1) {
-      const normCity = normalizeKeyPart(city || "");
       if (normCity) {
         const exactCity = cpMatches.find(
           (c) => normalizeKeyPart(c.nom) === normCity
@@ -314,7 +321,6 @@ function resolveCommune(
     }
   }
 
-  const normCity = normalizeKeyPart(city || "");
   if (normCity) {
     const match = communesBase.find((c) => normalizeKeyPart(c.nom) === normCity);
     if (match) return match;
@@ -346,11 +352,16 @@ function buildItemsFromPreExtracted(
 
   for (const row of ameli) {
     const commune = resolveCommune(
-      { postcode: row.code_postal, city: row.ville },
+      {
+        codeInsee: row.code_insee,
+        postcode: row.code_postal,
+        city: row.ville,
+      },
       communesBase,
       communesByCode
     );
     if (!commune) continue;
+    const communeCode = getCommuneCode(commune);
 
     const cp = cleanText(row.code_postal) || commune.codePostal;
     const voieClean = cleanText(row.voie || "");
@@ -362,12 +373,12 @@ function buildItemsFromPreExtracted(
       [voieClean, cp, commune.nom].filter(Boolean).join(", ")
     );
 
-    if (row.specialite_code === "50") {
+    if (String(row.specialite_code) === "50") {
       const nomPharma =
         raisonSocialeClean ||
         formatHealthTitle([row.prenom, row.nom].filter(Boolean).join(" ")) ||
         "Pharmacie";
-      const id = `ameli-pharma-${commune.code}-${slugify(`${nomPharma}-${adresseAffichee}`)}`;
+      const id = `ameli-pharma-${communeCode}-${slugify(`${nomPharma}-${adresseAffichee}`)}`;
 
       items.push({
         id,
@@ -377,10 +388,10 @@ function buildItemsFromPreExtracted(
         type: "pharmacie",
         nom: nomPharma,
         commune: commune.nom,
-        codeInsee: commune.code,
+        codeInsee: communeCode,
         codePostal: cp,
         adresse: adresseAffichee || `${cp} ${commune.nom}`,
-        implantationCommuneInsee: commune.code,
+        implantationCommuneInsee: communeCode,
         implantationCommuneNom: commune.nom,
         epciCode: commune.epciCode || null,
         communeStrict: true,
@@ -411,20 +422,21 @@ function buildItemsFromPreExtracted(
         dateCollecte: COLLECT_DATE,
         preuves: [
           "Source : Annuaire Santé Ameli (spécialité Pharmacien)",
-          `Code INSEE : ${commune.code}`,
+          `Code INSEE : ${communeCode}`,
         ],
       });
-    } else if (row.specialite_code === "01") {
+    } else if (String(row.specialite_code) === "01") {
       const praticien = cleanText(
         ["Dr", row.prenom, row.nom].filter(Boolean).join(" ")
       );
 
       const streetNorm = normalizeStreetKey(voieClean || commune.nom);
-      const cabKey = `${commune.code}|${streetNorm}`;
+      const cabKey = `${communeCode}|${streetNorm}`;
 
       if (!cabinetsByAddr.has(cabKey)) {
         cabinetsByAddr.set(cabKey, {
           commune,
+          communeCode,
           cp,
           adresse: adresseAffichee || `${cp} ${commune.nom}`,
           voieClean,
@@ -459,7 +471,7 @@ function buildItemsFromPreExtracted(
           ? `Cabinet médical (${praticiensList.length} médecins généralistes : ${praticiensList.slice(0, 3).join(", ")}${praticiensList.length > 3 ? "…" : ""})`
           : `Cabinet médical — Médecin généraliste (${cab.commune.nom})`;
 
-    const cabId = `ameli-cabinet-${cab.commune.code}-${slugify(cabKey)}`;
+    const cabId = `ameli-cabinet-${cab.communeCode}-${slugify(cabKey)}`;
 
     items.push({
       id: cabId,
@@ -469,10 +481,10 @@ function buildItemsFromPreExtracted(
       type: "medecin",
       nom: nomCabinet,
       commune: cab.commune.nom,
-      codeInsee: cab.commune.code,
+      codeInsee: cab.communeCode,
       codePostal: cab.cp,
       adresse: cab.adresse,
-      implantationCommuneInsee: cab.commune.code,
+      implantationCommuneInsee: cab.communeCode,
       implantationCommuneNom: cab.commune.nom,
       epciCode: cab.commune.epciCode || null,
       communeStrict: true,
@@ -503,7 +515,7 @@ function buildItemsFromPreExtracted(
       dateCollecte: COLLECT_DATE,
       preuves: [
         "Source : Annuaire Santé Ameli (spécialité Médecin généraliste)",
-        `Code INSEE : ${cab.commune.code}`,
+        `Code INSEE : ${cab.communeCode}`,
         ...(praticiensList.length > 0
           ? [`Praticiens : ${praticiensList.join(", ")}`]
           : []),
@@ -516,7 +528,7 @@ function buildItemsFromPreExtracted(
       const maisonNom = hasSanaTerra
         ? "Maison médicale Sana Terra"
         : formatHealthTitle(labels[0]);
-      const maisonId = `maison-sante-${cab.commune.code}-${slugify(cabKey)}`;
+      const maisonId = `maison-sante-${cab.communeCode}-${slugify(cabKey)}`;
 
       items.push({
         id: maisonId,
@@ -526,10 +538,10 @@ function buildItemsFromPreExtracted(
         type: "maison_sante",
         nom: maisonNom,
         commune: cab.commune.nom,
-        codeInsee: cab.commune.code,
+        codeInsee: cab.communeCode,
         codePostal: cab.cp,
         adresse: cab.adresse,
-        implantationCommuneInsee: cab.commune.code,
+        implantationCommuneInsee: cab.communeCode,
         implantationCommuneNom: cab.commune.nom,
         epciCode: cab.commune.epciCode || null,
         communeStrict: true,
@@ -560,7 +572,7 @@ function buildItemsFromPreExtracted(
         dateCollecte: COLLECT_DATE,
         preuves: [
           "Source : Annuaire Santé Ameli",
-          `Code INSEE : ${cab.commune.code}`,
+          `Code INSEE : ${cab.communeCode}`,
         ],
       });
     }
@@ -573,11 +585,16 @@ function buildItemsFromPreExtracted(
     if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
     const commune = resolveCommune(
-      { postcode: row.code_postal, city: row.ville },
+      {
+        codeInsee: row.code_insee,
+        postcode: row.code_postal,
+        city: row.ville,
+      },
       communesBase,
       communesByCode
     );
     if (!commune) continue;
+    const communeCode = getCommuneCode(commune);
 
     const cp = cleanText(row.code_postal) || commune.codePostal;
     const voieClean = cleanText(row.voie || "");
@@ -587,7 +604,7 @@ function buildItemsFromPreExtracted(
     const finessNum = cleanText(row.num_finess || "");
     const id = finessNum
       ? `finess-${finessNum}`
-      : `finess-${commune.code}-${slugify(`${nomBrut}-${adresseAffichee}`)}`;
+      : `finess-${communeCode}-${slugify(`${nomBrut}-${adresseAffichee}`)}`;
 
     items.push({
       id,
@@ -597,10 +614,10 @@ function buildItemsFromPreExtracted(
       type,
       nom: nomBrut,
       commune: commune.nom,
-      codeInsee: commune.code,
+      codeInsee: communeCode,
       codePostal: cp,
       adresse: adresseAffichee || `${cp} ${commune.nom}`,
-      implantationCommuneInsee: commune.code,
+      implantationCommuneInsee: communeCode,
       implantationCommuneNom: commune.nom,
       epciCode: commune.epciCode || null,
       communeStrict: true,
@@ -633,7 +650,7 @@ function buildItemsFromPreExtracted(
       preuves: [
         "Source : FINESS Structures (data.gouv.fr)",
         ...(finessNum ? [`FINESS : ${finessNum}`] : []),
-        `Code INSEE : ${commune.code}`,
+        `Code INSEE : ${communeCode}`,
       ],
     });
   }
@@ -691,7 +708,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
                 ""
             );
             const nomNorm = normalizeKeyPart(nom);
-            const type = classifyAllowedHealthType(nomNorm);
+            const type = classifyAllowedHealthType(nomNorm, q);
             if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
             const commune = resolveCommune(
@@ -704,6 +721,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
               communesByCode
             );
             if (!commune) continue;
+            const communeCode = getCommuneCode(commune);
 
             if (siret) seenSiret.add(siret);
             const cp = cleanText(etab.code_postal) || commune.codePostal;
@@ -724,7 +742,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
 
             const id = siret
               ? `sirene-sante-${siret}`
-              : `sirene-sante-${commune.code}-${slugify(nom)}`;
+              : `sirene-sante-${communeCode}-${slugify(nom)}`;
 
             items.push({
               id,
@@ -734,15 +752,16 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
               type,
               nom,
               commune: commune.nom,
-              codeInsee: commune.code,
+              codeInsee: communeCode,
               codePostal: cp,
               adresse,
-              implantationCommuneInsee: commune.code,
+              implantationCommuneInsee: communeCode,
               implantationCommuneNom: commune.nom,
               epciCode: commune.epciCode || null,
               communeStrict: true,
               distanceKm: 0,
-              gestionnaire: cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
+              gestionnaire:
+                cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
               telephone: null,
               email: null,
               siteWeb: null,
@@ -773,7 +792,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
               dateCollecte: COLLECT_DATE,
               preuves: [
                 "Source : Recherche Entreprises / SIRENE",
-                `Code INSEE : ${commune.code}`,
+                `Code INSEE : ${communeCode}`,
                 ...(siret ? [`SIRET : ${siret}`] : []),
               ],
             });
@@ -782,13 +801,142 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
 
         if (results.length < 25) break;
         await sleep(120);
-      } catch {
+      } catch (err) {
+        console.warn(`[Santé SIRENE] ${q} p.${page} : ${err.message}`);
         break;
       }
     }
   }
 
   return items;
+}
+
+async function fetchOsmSante(deptCode, communesBase, communesByCode) {
+  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"="pharmacy"](area.d);nwr["healthcare"~"centre|clinic|doctor|hospital"](area.d);nwr["name"~"pharmacie|maison de sante|maison medicale|sana terra",i](area.d););out center tags;`;
+  const endpoints = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+  ];
+
+  for (const endpoint of endpoints) {
+    try {
+      const res = await fetchWithRetry(endpoint, {
+        retries: 1,
+        timeoutMs: 25000,
+        label: `Overpass Santé (${deptCode})`,
+        fetchOptions: {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+          },
+          body: `data=${encodeURIComponent(query)}`,
+        },
+        cacheNamespace: "overpass-sante-v1",
+        cacheMaxAgeMs: 24 * 3600 * 1000,
+      });
+      const json = await res.json();
+      const elements = Array.isArray(json.elements) ? json.elements : [];
+      const items = [];
+
+      for (const el of elements) {
+        const tags = el.tags || {};
+        const nom = formatHealthTitle(tags.name || tags.official_name || "");
+        const hint =
+          tags.amenity === "pharmacy"
+            ? "pharmacie"
+            : tags.healthcare === "hospital"
+              ? "hopital"
+              : tags.healthcare === "centre" || tags.healthcare === "clinic"
+                ? "maison_sante"
+                : "";
+        const type = classifyAllowedHealthType(normalizeKeyPart(nom), hint);
+        if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
+
+        const lat = el.lat ?? el.center?.lat;
+        const lon = el.lon ?? el.center?.lon;
+        const commune = resolveCommune(
+          {
+            codeInsee: tags["ref:INSEE"],
+            postcode: tags["addr:postcode"],
+            city: tags["addr:city"],
+            lat,
+            lon,
+          },
+          communesBase,
+          communesByCode
+        );
+        if (!commune) continue;
+        const communeCode = getCommuneCode(commune);
+
+        const cp = cleanText(tags["addr:postcode"] || "") || commune.codePostal;
+        const rue = cleanText(
+          [tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" ")
+        );
+        const adresse =
+          cleanText([rue, cp, commune.nom].filter(Boolean).join(", ")) ||
+          `${cp} ${commune.nom}`;
+        const osmId = `${el.type}/${el.id}`;
+        const id = `osm-sante-${communeCode}-${slugify(`${nom}-${osmId}`)}`;
+
+        items.push({
+          id,
+          idService: `osm:${osmId}`,
+          categorie: "Santé",
+          categorieAffichage: "Santé",
+          type,
+          nom,
+          commune: commune.nom,
+          codeInsee: communeCode,
+          codePostal: cp,
+          adresse,
+          implantationCommuneInsee: communeCode,
+          implantationCommuneNom: commune.nom,
+          epciCode: commune.epciCode || null,
+          communeStrict: true,
+          distanceKm: 0,
+          gestionnaire: `Commune de ${commune.nom}`,
+          telephone:
+            formatPhoneFr(tags.phone || tags["contact:phone"] || "") || null,
+          email:
+            extractEmail(tags.email || tags["contact:email"] || "") || null,
+          siteWeb:
+            extractSiteWeb(tags.website || tags["contact:website"] || "") ||
+            null,
+          latitude: typeof lat === "number" ? lat : commune.lat,
+          longitude: typeof lon === "number" ? lon : commune.lon,
+          siret: null,
+          osmId,
+          statutVerification: "confirme",
+          rattachement: "confirme",
+          motifRattachement:
+            "Structure de santé recensée via OpenStreetMap",
+          source: {
+            type: "openstreetmap",
+            url: `https://www.openstreetmap.org/${osmId}`,
+          },
+          sources: [
+            {
+              type: "openstreetmap",
+              url: `https://www.openstreetmap.org/${osmId}`,
+              osmId,
+              dateCollecte: COLLECT_DATE,
+            },
+          ],
+          dateCollecte: COLLECT_DATE,
+          preuves: [
+            `Source : OpenStreetMap (${osmId})`,
+            `Code INSEE : ${communeCode}`,
+          ],
+        });
+      }
+
+      return items;
+    } catch (err) {
+      console.warn(`[Santé Overpass] ${err.message}`);
+    }
+  }
+
+  return [];
 }
 
 async function fetchServicePublicSante(deptCode, communesByCode) {
@@ -819,7 +967,8 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
     if (records.length === 0) break;
 
     for (const r of records) {
-      const insee = cleanText(r.code_insee_commune);
+      const inseeMatch = String(r.code_insee_commune || "").match(/\d{5}/);
+      const insee = inseeMatch ? inseeMatch[0] : "";
       const commune = communesByCode.get(insee);
       if (!commune) continue;
 
@@ -827,7 +976,7 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
       const nomNorm = normalizeKeyPart(nom);
       if (!nomNorm) continue;
 
-      const type = classifyAllowedHealthType(nomNorm);
+      const type = classifyAllowedHealthType(nomNorm, r.type_organisme || "");
       if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
       let telephone = null;
@@ -918,11 +1067,14 @@ function buildDedupeKey(item) {
   ) {
     return item.idService;
   }
+  const streetKey = normalizeStreetKey(item.adresse || "");
+  const nomKey = normalizeKeyPart(item.nom || "");
   return [
     "sante",
     cleanText(item.codeInsee),
     item.type,
-    normalizeStreetKey(item.adresse || item.nom),
+    streetKey || nomKey,
+    item.type === "pharmacie" || item.type === "maison_sante" ? nomKey : "",
   ].join("|");
 }
 
@@ -939,6 +1091,9 @@ function mergeItems(existing, incoming) {
     new Set([...(existing.preuves || []), ...(incoming.preuves || [])])
   );
 
+  if (incoming.nom && incoming.nom.length > (merged.nom || "").length) {
+    merged.nom = incoming.nom;
+  }
   if (!merged.telephone && incoming.telephone)
     merged.telephone = incoming.telephone;
   if (!merged.email && incoming.email) merged.email = incoming.email;
@@ -969,22 +1124,35 @@ function getHealthPriority(type) {
 
 export async function collectSante(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
-  const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
+  const communesByCode = new Map(
+    communesBase.map((c) => [getCommuneCode(c), c]).filter(([k]) => Boolean(k))
+  );
   const byInsee = new Map();
   const dedupeMap = new Map();
 
-  const [rawCache, sireneItems, servicePublicItems] = await Promise.all([
-    readPreExtractedSanteCache(),
-    fetchSireneSante(cleanDept, communesBase, communesByCode),
-    fetchServicePublicSante(cleanDept, communesByCode),
-  ]);
+  const [rawCache, sireneItems, osmItems, servicePublicItems] =
+    await Promise.all([
+      readPreExtractedSanteCache(),
+      fetchSireneSante(cleanDept, communesBase, communesByCode),
+      fetchOsmSante(cleanDept, communesBase, communesByCode),
+      fetchServicePublicSante(cleanDept, communesByCode),
+    ]);
 
   const preExtractedItems = buildItemsFromPreExtracted(
     rawCache,
     communesBase,
     communesByCode
   );
-  const allRaw = [...preExtractedItems, ...sireneItems, ...servicePublicItems];
+  const allRaw = [
+    ...preExtractedItems,
+    ...sireneItems,
+    ...osmItems,
+    ...servicePublicItems,
+  ];
+
+  console.log(
+    `[Santé debug] communesBase=${communesBase.length}, communesByCode=${communesByCode.size}, raw(cache=${preExtractedItems.length}, sirene=${sireneItems.length}, osm=${osmItems.length}, sp=${servicePublicItems.length})`
+  );
 
   for (const rawItem of allRaw) {
     if (!ALLOWED_HEALTH_TYPES.has(rawItem.type)) continue;
@@ -1026,16 +1194,25 @@ export async function collectSante(deptCode, communesBase) {
     (item) => item.statutVerification !== "non_confirme"
   );
 
+  const countByTypeDirect = directItems.reduce(
+    (acc, it) => ({ ...acc, [it.type]: (acc[it.type] || 0) + 1 }),
+    {}
+  );
+  console.log(`[Santé debug] directItems par type :`, countByTypeDirect);
+
   let totalPublished = 0;
   let totalProximite = 0;
 
   for (const commune of communesBase) {
+    const communeCode = getCommuneCode(commune);
+    if (!communeCode) continue;
+
     const localList = directItems
-      .filter((item) => item.codeInsee === commune.code)
+      .filter((item) => item.codeInsee === communeCode)
       .map((item) => ({
         ...item,
         commune: commune.nom,
-        codeInsee: commune.code,
+        codeInsee: communeCode,
         communeStrict: true,
         distanceKm: 0,
       }));
@@ -1044,7 +1221,7 @@ export async function collectSante(deptCode, communesBase) {
     const nearbyList = directItems
       .filter(
         (item) =>
-          item.codeInsee !== commune.code &&
+          item.codeInsee !== communeCode &&
           typeof item.latitude === "number" &&
           typeof item.longitude === "number"
       )
@@ -1071,7 +1248,7 @@ export async function collectSante(deptCode, communesBase) {
           Boolean(commune.epciCode) &&
           Boolean(item.epciCode) &&
           commune.epciCode === item.epciCode;
-        const id = `sante-prox-${commune.code}-${item.id}`;
+        const id = `sante-prox-${communeCode}-${item.id}`;
         const motif = `${sameEpci ? "Même intercommunalité" : "À proximité"} : ${item.implantationCommuneNom || item.commune} (${roundedDist} km)`;
 
         return [
@@ -1080,7 +1257,7 @@ export async function collectSante(deptCode, communesBase) {
             id,
             idService: id,
             commune: commune.nom,
-            codeInsee: commune.code,
+            codeInsee: communeCode,
             communeStrict: false,
             distanceKm: roundedDist,
             rattachement: sameEpci ? "epci" : "proximite",
@@ -1106,13 +1283,13 @@ export async function collectSante(deptCode, communesBase) {
       return a.nom.localeCompare(b.nom, "fr");
     });
 
-    byInsee.set(commune.code, combined);
+    byInsee.set(communeCode, combined);
     totalPublished += combined.length;
     totalProximite += nearbyList.length;
   }
 
   console.log(
-    `[Santé] ${directItems.length} établissements directs, ${totalPublished} fiches publiées (${totalProximite} de proximité) sur ${byInsee.size} communes (Ameli+FINESS: ${preExtractedItems.length}, SIRENE: ${sireneItems.length}, Service-Public: ${servicePublicItems.length}).`
+    `[Santé] ${directItems.length} établissements directs, ${totalPublished} fiches publiées (${totalProximite} de proximité) sur ${byInsee.size} communes.`
   );
 
   return byInsee;
