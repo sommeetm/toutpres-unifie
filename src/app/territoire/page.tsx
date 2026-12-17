@@ -159,11 +159,13 @@ interface GeoCommuneResponseItem {
 }
 
 const SERVICES_PAGE_SIZE = 12;
+const DEFAULT_MAX_DISTANCE_KM = 15;
 
 const DISTANCE_OPTIONS: { value: number | null; label: string; shortLabel: string }[] = [
   { value: null, label: "Tous", shortLabel: "Tous" },
   { value: 5, label: "≤ 5 km", shortLabel: "5 km" },
   { value: 10, label: "≤ 10 km", shortLabel: "10 km" },
+  { value: 15, label: "≤ 15 km", shortLabel: "15 km" },
   { value: 20, label: "≤ 20 km", shortLabel: "20 km" },
   { value: 30, label: "≤ 30 km", shortLabel: "30 km" },
 ];
@@ -1035,7 +1037,9 @@ export default function TerritoirePage() {
   const [remoteCommunes, setRemoteCommunes] = useState<CommuneIndexItem[]>([]);
   const [serviceQuery, setServiceQuery] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
-  const [maxDistanceKm, setMaxDistanceKm] = useState<number | null>(5);
+  const [maxDistanceKm, setMaxDistanceKm] = useState<number | null>(
+    DEFAULT_MAX_DISTANCE_KM
+  );
   const [visibleCount, setVisibleCount] = useState<number>(SERVICES_PAGE_SIZE);
 
   const [userCoords, setUserCoords] = useState<{
@@ -1381,7 +1385,7 @@ export default function TerritoirePage() {
     setCommuneQuery("");
     setRemoteCommunes([]);
     setServiceQuery("");
-    setMaxDistanceKm(5);
+    setMaxDistanceKm(DEFAULT_MAX_DISTANCE_KM);
     setUserCoords(null);
     setGeoInfo(null);
   }
@@ -1398,7 +1402,7 @@ export default function TerritoirePage() {
     setRemoteCommunes([]);
     setServiceQuery("");
     setSelectedCategory("ALL");
-    setMaxDistanceKm(5);
+    setMaxDistanceKm(DEFAULT_MAX_DISTANCE_KM);
     setUserCoords(null);
     setGeoInfo(null);
     setGeoError(null);
@@ -1426,7 +1430,7 @@ export default function TerritoirePage() {
       setCommuneQuery("");
       setRemoteCommunes([]);
       setServiceQuery("");
-      setMaxDistanceKm(5);
+      setMaxDistanceKm(DEFAULT_MAX_DISTANCE_KM);
       setGeoInfo(
         `Commune sélectionnée par position : ${mapped.nom} (${mapped.codePostal})`
       );
