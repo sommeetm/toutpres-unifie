@@ -14,7 +14,8 @@ import {
   Sparkles,
   Square,
 } from "lucide-react";
-import { supabase, type EventItem } from "@/lib/supabase";
+import { supabase } from "@/lib/supabase";
+import { type AdminEventRow } from "@/lib/admin-notifications";
 import {
   SECTORS,
   classifySector,
@@ -100,7 +101,7 @@ function getWeekendDates(offsetWeeks = 0): {
 }
 
 function formatShortWhen(
-  ev: EventItem,
+  ev: AdminEventRow,
   friStr: string,
   satStr: string,
   sunStr: string
@@ -133,7 +134,7 @@ function formatShortWhen(
 }
 
 export default function KitReseauxPage() {
-  const [events, setEvents] = useState<EventItem[]>([]);
+  const [events, setEvents] = useState<AdminEventRow[]>([]);
   const [sectorMap, setSectorMap] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [targetRange, setTargetRange] = useState<TargetRange>("this-weekend");
@@ -187,7 +188,7 @@ export default function KitReseauxPage() {
       if (!active) return;
 
       if (!error && data) {
-        const list = data as EventItem[];
+        const list = data as AdminEventRow[];
         setEvents(list);
         const initialSelection: Record<string, boolean> = {};
         for (const ev of list) {
@@ -218,7 +219,7 @@ export default function KitReseauxPage() {
 
   const generatedPost = useMemo(() => {
     const active = events.filter((ev) => selectedIds[String(ev.id)]);
-    const grouped = createEmptySectorGroups<EventItem>();
+    const grouped = createEmptySectorGroups<AdminEventRow>();
 
     for (const ev of active) {
       const sec = classifySector(ev.commune_name, null, sectorMap, ev.address);
