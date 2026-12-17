@@ -1,14 +1,20 @@
 import {
   cleanText,
   formatPhoneFr,
+  normalizeKeyPart,
   slugify,
 } from "../lib/formatters.mjs";
 import { fetchTextWithRetry, fetchWithRetry } from "../lib/io.mjs";
+import {
+  haversineKm,
+  resolveCommuneByCoords,
+} from "../lib/commune-resolver.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Culture";
 const MAX_PROXIMITY_RADIUS_KM = 25;
 const MAX_PROXIMITY_RESULTS = 4;
+const CONCURRENCY = 6;
 
 // Helpers partagés avec tourisme.mjs
 export function norm(str) {
@@ -22,21 +28,7 @@ export function norm(str) {
 }
 
 export function km(lat1, lon1, lat2, lon2) {
-  if (
-    typeof lat1 !== "number" ||
-    typeof lon1 !== "number" ||
-    typeof lat2 !== "number" ||
-    typeof lon2 !== "number"
-  ) {
-    return Infinity;
-  }
-  const toRad = (deg) => (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return haversineKm(lat1, lon1, lat2, lon2);
 }
 
 export async function getText(url, options = {}) {
@@ -118,6 +110,44 @@ export function parseCsv(text) {
   });
 }
 
+function normalizeNameForDedupe(rawName) {
+  return normalizeKeyPart(rawName || "")
+    .replace(
+      /\b(bibliotheque|mediatheque|musee|cinema|theatre|lieu culturel|le|la|les|de|du|des|d|l)\b/g,
+      " "
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isSameCulturePlace(a, b) {
+  if (a.implantationCommuneInsee !== b.implantationCommuneInsee) return false;
+  const dist = haversineKm(a.latitude, a.longitude, b.latitude, b.longitude);
+  if (dist <= 0.12) return true;
+  const na = normalizeNameForDedupe(a.nom);
+  const nb = normalizeNameForDedupe(b.nom);
+  return Boolean(na && nb) && na === nb && dist <= 0.4;
+}
+
+async function mapWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+
+  async function runWorker() {
+    while (cursor < items.length) {
+      const idx = cursor++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+
+  const workers = Array.from(
+    { length: Math.min(limit, items.length) },
+    () => runWorker()
+  );
+  await Promise.all(workers);
+  return results;
+}
+
 async function fetchOsmCulture(deptCode) {
   const query = `[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"^(library|theatre|cinema|arts_centre)$"](area.d);nwr["tourism"="museum"](area.d););out center tags;`;
   const body = new URLSearchParams({ data: query }).toString();
@@ -125,6 +155,7 @@ async function fetchOsmCulture(deptCode) {
   for (const url of [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
   ]) {
     try {
       const json = await getJson(url, {
@@ -145,25 +176,30 @@ export async function collectCulture(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const byInsee = new Map();
   const directItems = [];
+  const coordCache = new Map();
 
   const elements = await fetchOsmCulture(cleanDept);
 
-  for (const el of elements) {
+  const resolved = await mapWithConcurrency(elements, CONCURRENCY, async (el) => {
     const tags = el.tags || {};
     const lat = typeof el.lat === "number" ? el.lat : el.center?.lat;
     const lon = typeof el.lon === "number" ? el.lon : el.center?.lon;
-    if (typeof lat !== "number" || typeof lon !== "number") continue;
+    if (typeof lat !== "number" || typeof lon !== "number") return null;
 
-    let nearest = null;
-    let minDist = Infinity;
-    for (const c of communesBase) {
-      const d = km(lat, lon, c.lat, c.lon);
-      if (d < minDist) {
-        minDist = d;
-        nearest = c;
-      }
-    }
-    if (!nearest) continue;
+    const commune = await resolveCommuneByCoords(
+      lat,
+      lon,
+      communesBase,
+      coordCache
+    );
+    if (!commune) return null;
+
+    return { el, tags, lat, lon, commune };
+  });
+
+  for (const entry of resolved) {
+    if (!entry) continue;
+    const { el, tags, lat, lon, commune } = entry;
 
     const sousType =
       tags.amenity === "library"
@@ -172,21 +208,23 @@ export async function collectCulture(deptCode, communesBase) {
           ? "Musée"
           : tags.amenity === "cinema"
             ? "Cinéma"
-            : "Lieu culturel";
+            : tags.amenity === "theatre"
+              ? "Théâtre"
+              : "Lieu culturel";
 
-    const nom = cleanText(tags.name || `${sousType} — ${nearest.nom}`);
+    const nom = cleanText(tags.name || `${sousType} — ${commune.nom}`);
     const rue = cleanText(
       [tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" ")
     );
     const adresse = [
       rue,
-      `${nearest.codePostal || ""} ${nearest.nom}`.trim(),
+      `${commune.codePostal || ""} ${commune.nom}`.trim(),
     ]
       .filter(Boolean)
       .join(", ");
 
-    const id = `culture-${nearest.code}-${slugify(`${nom}-${el.id}`)}`;
-    const item = {
+    const id = `culture-${commune.code}-${slugify(`${nom}-${el.id}`)}`;
+    const candidate = {
       id,
       idService: id,
       collecteur: "culture",
@@ -195,13 +233,13 @@ export async function collectCulture(deptCode, communesBase) {
       type: "culture",
       sousType,
       nom,
-      commune: nearest.nom,
-      codeInsee: nearest.code,
-      codePostal: nearest.codePostal || null,
+      commune: commune.nom,
+      codeInsee: commune.code,
+      codePostal: commune.codePostal || null,
       adresse,
-      implantationCommuneInsee: nearest.code,
-      implantationCommuneNom: nearest.nom,
-      epciCode: nearest.epciCode || null,
+      implantationCommuneInsee: commune.code,
+      implantationCommuneNom: commune.nom,
+      epciCode: commune.epciCode || null,
       communeStrict: true,
       distanceKm: 0,
       gestionnaire: null,
@@ -233,10 +271,28 @@ export async function collectCulture(deptCode, communesBase) {
       preuves: [`Source : OpenStreetMap (${el.type}/${el.id})`],
     };
 
-    directItems.push(item);
-    const list = byInsee.get(nearest.code) || [];
+    const existing = directItems.find((item) => isSameCulturePlace(item, candidate));
+    if (existing) {
+      existing.telephone ||= candidate.telephone;
+      existing.siteWeb ||= candidate.siteWeb;
+      existing.horairesTexte ||= candidate.horairesTexte;
+      if (candidate.nom.length > existing.nom.length) {
+        existing.nom = candidate.nom;
+      }
+      existing.preuves = [
+        ...(existing.preuves || []),
+        `Fusionné avec OpenStreetMap (${el.type}/${el.id})`,
+      ];
+      continue;
+    }
+
+    directItems.push(candidate);
+  }
+
+  for (const item of directItems) {
+    const list = byInsee.get(item.implantationCommuneInsee) || [];
     list.push(item);
-    byInsee.set(nearest.code, list);
+    byInsee.set(item.implantationCommuneInsee, list);
   }
 
   for (const commune of communesBase) {
@@ -247,7 +303,7 @@ export async function collectCulture(deptCode, communesBase) {
       .filter((d) => d.implantationCommuneInsee !== commune.code)
       .map((d) => ({
         d,
-        dist: km(commune.lat, commune.lon, d.latitude, d.longitude),
+        dist: haversineKm(commune.lat, commune.lon, d.latitude, d.longitude),
       }))
       .filter((x) => Number.isFinite(x.dist) && x.dist <= MAX_PROXIMITY_RADIUS_KM)
       .sort((a, b) => a.dist - b.dist)
@@ -255,7 +311,9 @@ export async function collectCulture(deptCode, communesBase) {
 
     for (const { d, dist } of nearby) {
       const distanceKm = Math.round(dist * 10) / 10;
-      const proxId = `culture-prox-${commune.code}-${slugify(`${d.nom}-${d.implantationCommuneInsee}`)}`;
+      const proxId = `culture-prox-${commune.code}-${slugify(
+        `${d.nom}-${d.implantationCommuneInsee}`
+      )}`;
       if (seen.has(proxId)) continue;
       seen.add(proxId);
       current.push({
@@ -269,7 +327,7 @@ export async function collectCulture(deptCode, communesBase) {
         rattachement: "proximite",
         motifRattachement: `À proximité : ${d.implantationCommuneNom} (${distanceKm} km)`,
         preuves: [
-          ...d.preuves,
+          ...(d.preuves || []),
           `Rattachement de proximité : ${d.implantationCommuneNom} (${distanceKm} km)`,
         ],
       });
