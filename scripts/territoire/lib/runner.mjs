@@ -93,16 +93,22 @@ export async function runCollectors(
     const prevCount = countMapItems(prevMap);
 
     if (outcome.status === "rejected") {
+      const errMsg = outcome.reason?.message || "erreur";
       if (prevCount === 0) {
-        throw new Error(
-          `[${name}] échec sans cache de repli disponible : ${outcome.reason?.message || "erreur"}`
+        if (critical) {
+          throw new Error(
+            `[${name}] échec critique sans cache de repli disponible : ${errMsg}`
+          );
+        }
+        console.warn(
+          `[Runner] ${name} en échec (${errMsg}) sans cache précédent -> repli sur carte vide.`
         );
-      }
-      if (critical && prevCount === 0) {
-        throw outcome.reason;
+        results.set(name, new Map());
+        report.push({ name, statut: "repli-vide", count: 0 });
+        return;
       }
       console.warn(
-        `[Runner] ${name} en échec (${outcome.reason?.message || "erreur"}) -> repli sur cache précédent (${prevCount} entrées).`
+        `[Runner] ${name} en échec (${errMsg}) -> repli sur cache précédent (${prevCount} entrées).`
       );
       results.set(name, prevMap);
       report.push({ name, statut: "repli-erreur", count: prevCount });
