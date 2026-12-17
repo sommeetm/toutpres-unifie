@@ -29,6 +29,15 @@ function cleanText(v) {
   return String(v ?? "").replace(/\s+/g, " ").trim();
 }
 
+function normalizeComparable(v) {
+  return cleanText(v)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 function slugify(str) {
   return String(str || "")
     .normalize("NFD")
@@ -201,8 +210,8 @@ function dedupeServices(items) {
   const out = [];
   for (const srv of items) {
     const key = [
-      cleanText(srv.nom).toLowerCase(),
-      cleanText(srv.adresse).toLowerCase(),
+      normalizeComparable(srv.nom),
+      normalizeComparable(srv.adresse),
       cleanText(srv.implantationCommuneInsee || srv.codeInsee || ""),
     ].join("|");
     if (seen.has(key)) continue;
@@ -271,6 +280,15 @@ async function processDepartment(deptCode) {
       } else {
         results.set(collector.name, new Map());
       }
+
+      const mapRef = results.get(collector.name);
+      let countItems = 0;
+      for (const arr of mapRef.values()) {
+        if (Array.isArray(arr)) countItems += arr.length;
+      }
+      console.log(
+        `[${collector.name}] ${countItems} fiches rattachées sur ${mapRef.size} communes.`
+      );
     } catch (err) {
       console.warn(
         `[${collector.name}] Erreur :`,
