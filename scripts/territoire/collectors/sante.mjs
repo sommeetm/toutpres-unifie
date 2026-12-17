@@ -29,6 +29,14 @@ const ALLOWED_HEALTH_TYPES = new Set([
   "maison_sante",
 ]);
 
+const ALLOWED_SIRENE_NAF_PREFIXES = [
+  "86.10", // Activités hospitalières
+  "86.21", // Activité des médecins généralistes
+  "86.22", // Activité des médecins spécialistes
+  "86.90", // Autres activités pour la santé humaine (dont maisons / centres / soins)
+  "47.73", // Commerce de détail de produits pharmaceutiques en magasin spécialisé
+];
+
 const MAX_NEARBY_RADIUS_KM = 30;
 const NEARBY_QUOTAS_BY_TYPE = {
   hopital: 2,
@@ -234,6 +242,17 @@ function classifyAllowedHealthType(nomNorm, hint = "") {
   }
 
   return null;
+}
+
+function isAllowedSireneHealthNaf(etab, ent) {
+  const rawNaf = cleanText(
+    etab?.activite_principale || ent?.activite_principale || ""
+  ).toUpperCase();
+  if (!rawNaf) return false;
+  const normalized = rawNaf.replace(/\s+/g, "");
+  return ALLOWED_SIRENE_NAF_PREFIXES.some((prefix) =>
+    normalized.startsWith(prefix)
+  );
 }
 
 function normalizeHealthRecord(item) {
@@ -650,7 +669,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
           retries: 1,
           timeoutMs: 10000,
           label: `SIRENE Santé (${deptCode}, q=${q}, p=${page})`,
-          cacheNamespace: "sirene-sante-v3",
+          cacheNamespace: "sirene-sante-naf-v1",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -669,6 +688,10 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
             if (etab.etat_administratif && etab.etat_administratif !== "A") {
               continue;
             }
+            if (!isAllowedSireneHealthNaf(etab, ent)) {
+              continue;
+            }
+
             const siret = cleanText(etab.siret || "");
             if (siret && seenSiret.has(siret)) continue;
 
