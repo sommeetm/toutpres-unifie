@@ -5,29 +5,16 @@ import {
   slugify,
 } from "../lib/formatters.mjs";
 import { fetchWithRetry } from "../lib/io.mjs";
+import {
+  haversineKm,
+  resolveCommuneByCoords,
+} from "../lib/commune-resolver.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Santé & urgences";
 const MAX_PROXIMITY_RADIUS_KM = 25;
 const MAX_PROXIMITY_RESULTS = 6;
-
-function haversineKm(lat1, lon1, lat2, lon2) {
-  if (
-    typeof lat1 !== "number" ||
-    typeof lon1 !== "number" ||
-    typeof lat2 !== "number" ||
-    typeof lon2 !== "number"
-  ) {
-    return Infinity;
-  }
-  const toRad = (deg) => (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
+const CONCURRENCY = 6;
 
 function roundDistanceKm(dist) {
   return Number.isFinite(dist) ? Math.round(dist * 10) / 10 : null;
@@ -45,16 +32,23 @@ function classifySanteType(amenity, healthcare) {
   if (h === "centre" || h === "clinic" || a === "clinic") {
     return { type: "maison_de_sante", sousType: "Centre / Maison de santé" };
   }
+  if (a === "doctors" || h === "doctor") {
+    return { type: "medecin", sousType: "Médecin / Cabinet médical" };
+  }
+  if (a === "dentist" || h === "dentist") {
+    return { type: "dentaire", sousType: "Chirurgien-dentiste" };
+  }
   return { type: "sante_proximite", sousType: "Professionnel de santé" };
 }
 
 async function fetchOsmSante(deptCode) {
-  const query = `[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"^(pharmacy|hospital|clinic|doctors)$"](area.d);nwr["healthcare"~"^(pharmacy|hospital|clinic|centre)$"](area.d););out center tags;`;
+  const query = `[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"^(pharmacy|hospital|clinic|doctors|dentist)$"](area.d);nwr["healthcare"~"^(pharmacy|hospital|clinic|centre|doctor|dentist|physiotherapist|midwife|nurse|psychotherapist)$"](area.d););out center tags;`;
   const body = new URLSearchParams({ data: query }).toString();
 
   for (const url of [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
   ]) {
     try {
       const res = await fetchWithRetry(url, {
@@ -78,42 +72,60 @@ async function fetchOsmSante(deptCode) {
   return [];
 }
 
+async function mapWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+
+  async function runWorker() {
+    while (cursor < items.length) {
+      const idx = cursor++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+
+  const workers = Array.from(
+    { length: Math.min(limit, items.length) },
+    () => runWorker()
+  );
+  await Promise.all(workers);
+  return results;
+}
+
 export async function collectSante(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const byInsee = new Map();
   const directItems = [];
+  const coordCache = new Map();
 
   const elements = await fetchOsmSante(cleanDept);
 
-  for (const el of elements) {
+  const resolved = await mapWithConcurrency(elements, CONCURRENCY, async (el) => {
     const tags = el.tags || {};
     const lat = typeof el.lat === "number" ? el.lat : el.center?.lat;
     const lon = typeof el.lon === "number" ? el.lon : el.center?.lon;
-    if (typeof lat !== "number" || typeof lon !== "number") continue;
+    if (typeof lat !== "number" || typeof lon !== "number") return null;
 
-    // Associer à la commune la plus proche
-    let nearest = null;
-    let minDist = Infinity;
-    for (const c of communesBase) {
-      const d = haversineKm(lat, lon, c.lat, c.lon);
-      if (d < minDist) {
-        minDist = d;
-        nearest = c;
-      }
-    }
-    if (!nearest) continue;
+    const commune = await resolveCommuneByCoords(lat, lon, communesBase, coordCache);
+    if (!commune) return null;
+
+    return { el, tags, lat, lon, commune };
+  });
+
+  for (const entry of resolved) {
+    if (!entry) continue;
+    const { el, tags, lat, lon, commune } = entry;
 
     const { type, sousType } = classifySanteType(
       tags.amenity || "",
       tags.healthcare || ""
     );
-    const nom = cleanText(tags.name || `${sousType} — ${nearest.nom}`);
+    const nom = cleanText(tags.name || `${sousType} — ${commune.nom}`);
     const rue = cleanText(
       [tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" ")
     );
     const adresse = [
       rue,
-      `${nearest.codePostal || ""} ${nearest.nom}`.trim(),
+      `${commune.codePostal || ""} ${commune.nom}`.trim(),
     ]
       .filter(Boolean)
       .join(", ");
@@ -124,7 +136,7 @@ export async function collectSante(deptCode, communesBase) {
       cleanText(tags.website || tags["contact:website"] || "") || null;
     const horairesTexte = cleanText(tags.opening_hours || "") || null;
 
-    const id = `sante-${nearest.code}-${slugify(`${nom}-${el.id}`)}`;
+    const id = `sante-${commune.code}-${slugify(`${nom}-${el.id}`)}`;
     const item = {
       id,
       idService: id,
@@ -134,13 +146,13 @@ export async function collectSante(deptCode, communesBase) {
       type,
       sousType,
       nom,
-      commune: nearest.nom,
-      codeInsee: nearest.code,
-      codePostal: nearest.codePostal || null,
+      commune: commune.nom,
+      codeInsee: commune.code,
+      codePostal: commune.codePostal || null,
       adresse,
-      implantationCommuneInsee: nearest.code,
-      implantationCommuneNom: nearest.nom,
-      epciCode: nearest.epciCode || null,
+      implantationCommuneInsee: commune.code,
+      implantationCommuneNom: commune.nom,
+      epciCode: commune.epciCode || null,
       communeStrict: true,
       distanceKm: 0,
       gestionnaire: null,
@@ -172,9 +184,9 @@ export async function collectSante(deptCode, communesBase) {
     };
 
     directItems.push(item);
-    const list = byInsee.get(nearest.code) || [];
+    const list = byInsee.get(commune.code) || [];
     list.push(item);
-    byInsee.set(nearest.code, list);
+    byInsee.set(commune.code, list);
   }
 
   // Compléter les communes sans offre directe par proximité (<= 25 km)
