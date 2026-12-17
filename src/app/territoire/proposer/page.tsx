@@ -30,6 +30,17 @@ interface GeoCommuneApiItem {
   };
 }
 
+interface BanFeature {
+  geometry?: {
+    coordinates?: [number, number];
+  };
+  properties?: {
+    label?: string;
+    postcode?: string;
+    citycode?: string;
+  };
+}
+
 const SERVICE_CATEGORIES = [
   "Artisanat & dépannage",
   "Commerce & alimentation de proximité",
@@ -58,7 +69,10 @@ function normalizeText(value: string): string {
     .trim();
 }
 
-function deriveDepartementCode(insee: string | null, cp: string | null): string | null {
+function deriveDepartementCode(
+  insee: string | null,
+  cp: string | null
+): string | null {
   const cleanInsee = (insee || "").trim();
   if (/^(97|98)\d{3}$/.test(cleanInsee)) return cleanInsee.slice(0, 3);
   if (/^\d{5}$/.test(cleanInsee)) return cleanInsee.slice(0, 2);
@@ -70,13 +84,130 @@ function deriveDepartementCode(insee: string | null, cp: string | null): string 
   return null;
 }
 
+function sanitizeWebsiteUrl(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (/^(javascript|data|vbscript|file):/i.test(trimmed)) return null;
+
+  const withProto = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+
+  try {
+    const parsed = new URL(withProto);
+    if (!["http:", "https:"].includes(parsed.protocol)) return null;
+    if (!parsed.hostname || !parsed.hostname.includes(".")) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+async function resolveCommuneFallback(
+  communeNom: string,
+  cp: string | null
+): Promise<CommuneOption | null> {
+  const cleanCp = (cp || "").trim();
+  const cleanNom = communeNom.trim();
+
+  try {
+    const params = new URLSearchParams({
+      fields: "code,nom,codesPostaux,centre",
+      limit: "5",
+    });
+    if (/^\d{5}$/.test(cleanCp)) {
+      params.set("codePostal", cleanCp);
+    }
+    if (cleanNom.length >= 2) {
+      params.set("nom", cleanNom);
+    }
+
+    const res = await fetch(
+      `https://geo.api.gouv.fr/communes?${params.toString()}`,
+      { signal: AbortSignal.timeout(6000) }
+    );
+    if (!res.ok) return null;
+    const data = (await res.json()) as GeoCommuneApiItem[];
+    if (!Array.isArray(data) || data.length === 0) return null;
+
+    const exact =
+      data.find(
+        (d) =>
+          normalizeText(d.nom) === normalizeText(cleanNom) &&
+          (!cleanCp || (d.codesPostaux || []).includes(cleanCp))
+      ) || data[0];
+
+    return {
+      insee: exact.code,
+      nom: exact.nom,
+      codePostal: exact.codesPostaux?.[0] || cleanCp || "",
+      lon: exact.centre?.coordinates?.[0] ?? 0,
+      lat: exact.centre?.coordinates?.[1] ?? 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function geocodeAddressBan(
+  adresse: string,
+  communeNom: string,
+  cp: string | null,
+  insee: string | null
+): Promise<{
+  lat: number | null;
+  lon: number | null;
+  postcode: string | null;
+  citycode: string | null;
+}> {
+  const cleanAddr = adresse.trim();
+  if (!cleanAddr) {
+    return { lat: null, lon: null, postcode: null, citycode: null };
+  }
+
+  try {
+    const query = [cleanAddr, cp || "", communeNom].filter(Boolean).join(" ");
+    const params = new URLSearchParams({
+      q: query,
+      limit: "1",
+    });
+    if (insee && /^\d{5}$/.test(insee)) {
+      params.set("citycode", insee);
+    }
+
+    const res = await fetch(
+      `https://api-adresse.data.gouv.fr/search/?${params.toString()}`,
+      { signal: AbortSignal.timeout(6000) }
+    );
+    if (!res.ok) {
+      return { lat: null, lon: null, postcode: null, citycode: null };
+    }
+
+    const json = (await res.json()) as { features?: BanFeature[] };
+    const first = json?.features?.[0];
+    const lon = first?.geometry?.coordinates?.[0];
+    const lat = first?.geometry?.coordinates?.[1];
+
+    return {
+      lat: typeof lat === "number" && Number.isFinite(lat) ? lat : null,
+      lon: typeof lon === "number" && Number.isFinite(lon) ? lon : null,
+      postcode: first?.properties?.postcode || null,
+      citycode: first?.properties?.citycode || null,
+    };
+  } catch {
+    return { lat: null, lon: null, postcode: null, citycode: null };
+  }
+}
+
 export default function ProposerServicePage() {
   const mountedAtRef = useRef<number>(Date.now());
   const blurTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [communesList, setCommunesList] = useState<CommuneOption[]>([]);
   const [remoteSuggestions, setRemoteSuggestions] = useState<CommuneOption[]>([]);
-  const [selectedCommune, setSelectedCommune] = useState<CommuneOption | null>(null);
+  const [selectedCommune, setSelectedCommune] = useState<CommuneOption | null>(
+    null
+  );
   const [showCommuneDropdown, setShowCommuneDropdown] = useState(false);
 
   const [categorie, setCategorie] = useState(SERVICE_CATEGORIES[0]);
@@ -104,17 +235,26 @@ export default function ProposerServicePage() {
     mountedAtRef.current = Date.now();
     const basePath = getBasePath();
 
-    // Charge un index local initial si présent (ex. /data/somme/index.json), sans bloquer les autres départements
-    fetch(`${basePath}/data/somme/index.json`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json: { communes?: CommuneOption[] } | null) => {
-        if (json?.communes && Array.isArray(json.communes)) {
-          setCommunesList(json.communes);
+    async function loadLocalCommunes() {
+      for (const candidateUrl of [
+        `${basePath}/data/somme/index.json`,
+        `${basePath}/data/dept-80/index.json`,
+      ]) {
+        try {
+          const res = await fetch(candidateUrl);
+          if (!res.ok) continue;
+          const json = (await res.json()) as { communes?: CommuneOption[] };
+          if (Array.isArray(json?.communes) && json.communes.length > 0) {
+            setCommunesList(json.communes);
+            return;
+          }
+        } catch {
+          // Essayer l'URL suivante
         }
-      })
-      .catch(() => {
-        // Chargement silencieux
-      });
+      }
+    }
+
+    loadLocalCommunes();
 
     return () => {
       if (blurTimeoutRef.current) clearTimeout(blurTimeoutRef.current);
@@ -127,8 +267,7 @@ export default function ProposerServicePage() {
     return communesList
       .filter(
         (c) =>
-          normalizeText(c.nom).includes(q) ||
-          c.codePostal.startsWith(q)
+          normalizeText(c.nom).includes(q) || c.codePostal.startsWith(q)
       )
       .slice(0, 7);
   }, [commune, communesList]);
@@ -214,18 +353,26 @@ export default function ProposerServicePage() {
     }
 
     if (Date.now() - mountedAtRef.current < 3000) {
-      setErrorMsg("Merci de prendre quelques instants pour vérifier les informations.");
+      setErrorMsg(
+        "Merci de prendre quelques instants pour vérifier les informations."
+      );
       return;
     }
 
-    const lastSubmit = Number(sessionStorage.getItem("last_service_submit_at") || "0");
+    const lastSubmit = Number(
+      sessionStorage.getItem("last_service_submit_at") || "0"
+    );
     if (Date.now() - lastSubmit < 60000) {
-      setErrorMsg("Vous venez déjà d'envoyer une demande. Patientez une minute.");
+      setErrorMsg(
+        "Vous venez déjà d'envoyer une demande. Patientez une minute."
+      );
       return;
     }
 
     if (!nom.trim() || !commune.trim() || !description.trim()) {
-      setErrorMsg("Veuillez renseigner le nom du service, la commune et la description.");
+      setErrorMsg(
+        "Veuillez renseigner le nom du service, la commune et la description."
+      );
       return;
     }
 
@@ -240,7 +387,7 @@ export default function ProposerServicePage() {
 
     try {
       const cleanCpInput = codePostal.trim() || null;
-      const matched =
+      let matched =
         selectedCommune ||
         communesList.find(
           (c) =>
@@ -254,11 +401,35 @@ export default function ProposerServicePage() {
         ) ||
         null;
 
+      if (!matched) {
+        matched = await resolveCommuneFallback(commune, cleanCpInput);
+      }
+
       const resolvedInsee = matched?.insee ?? null;
       const resolvedNomCommune = matched?.nom ?? commune.trim();
       const resolvedCp = cleanCpInput || matched?.codePostal || null;
-      const resolvedLat = matched?.lat ?? null;
-      const resolvedLon = matched?.lon ?? null;
+      let resolvedLat =
+        typeof matched?.lat === "number" && matched.lat !== 0
+          ? matched.lat
+          : null;
+      let resolvedLon =
+        typeof matched?.lon === "number" && matched.lon !== 0
+          ? matched.lon
+          : null;
+
+      if (adresse.trim()) {
+        const ban = await geocodeAddressBan(
+          adresse,
+          resolvedNomCommune,
+          resolvedCp,
+          resolvedInsee
+        );
+        if (ban.lat !== null && ban.lon !== null) {
+          resolvedLat = ban.lat;
+          resolvedLon = ban.lon;
+        }
+      }
+
       const resolvedDeptCode = deriveDepartementCode(resolvedInsee, resolvedCp);
 
       if (!resolvedDeptCode) {
@@ -269,12 +440,20 @@ export default function ProposerServicePage() {
         return;
       }
 
-      const rawUrl = siteWeb.trim();
-      const cleanUrl = rawUrl
-        ? rawUrl.startsWith("http://") || rawUrl.startsWith("https://")
-          ? rawUrl
-          : `https://${rawUrl}`
-        : null;
+      const cleanUrl = sanitizeWebsiteUrl(siteWeb);
+      if (siteWeb.trim() && !cleanUrl) {
+        setErrorMsg(
+          "L'adresse du site web ou de la page semble invalide (ex: https://exemple.fr)."
+        );
+        setSubmitting(false);
+        return;
+      }
+
+      const cleanSiret = siret.replace(/\s+/g, "").toUpperCase().trim();
+      const validSiret =
+        /^\d{14}$/.test(cleanSiret) || /^W\d{9}$/.test(cleanSiret)
+          ? cleanSiret
+          : null;
 
       const { error: insertError } = await supabase
         .from("territoire_services")
@@ -292,7 +471,7 @@ export default function ProposerServicePage() {
           site_web: cleanUrl,
           horaires_texte: horairesTexte.trim() || null,
           description: description.trim(),
-          siret: siret.replace(/\s+/g, "").trim() || null,
+          siret: validSiret,
           email_contact: emailContact.trim() || null,
           latitude: resolvedLat,
           longitude: resolvedLon,
@@ -300,7 +479,9 @@ export default function ProposerServicePage() {
         });
 
       if (insertError) {
-        throw new Error(insertError.message || "Impossible d'enregistrer la demande.");
+        throw new Error(
+          insertError.message || "Impossible d'enregistrer la demande."
+        );
       }
 
       sessionStorage.setItem("last_service_submit_at", String(Date.now()));
@@ -346,8 +527,9 @@ export default function ProposerServicePage() {
             Référencer un service de proximité
           </h1>
           <p className="text-body text-white/90 mt-1.5 leading-relaxed">
-            Artisan, commerce local, professionnel de santé, association ou permanence :
-            faites connaître votre activité aux habitants de votre commune.
+            Artisan, commerce local, professionnel de santé, association ou
+            permanence : faites connaître votre activité aux habitants de votre
+            commune.
           </p>
         </div>
         <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-somme-lagoon" />
@@ -363,9 +545,12 @@ export default function ProposerServicePage() {
               Demande de référencement envoyée !
             </h2>
             <p className="text-body text-ink-soft leading-relaxed">
-              Merci pour votre contribution. Votre fiche va être vérifiée par notre équipe
-              avant publication sur{" "}
-              <strong className="text-primary">Territoire &amp; Vie pratique</strong>.
+              Merci pour votre contribution. Votre fiche va être vérifiée par
+              notre équipe avant publication sur{" "}
+              <strong className="text-primary">
+                Territoire &amp; Vie pratique
+              </strong>
+              .
             </p>
             <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
               <button
@@ -412,12 +597,16 @@ export default function ProposerServicePage() {
 
             <div className="space-y-4">
               <h2 className="font-display text-small font-extrabold uppercase tracking-wide text-primary flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-amber" aria-hidden /> Identité du service
+                <Sparkles className="w-4 h-4 text-amber" aria-hidden />{" "}
+                Identité du service
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
-                  <label htmlFor="srv-nom" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-nom"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     Nom de la structure ou du professionnel *
                   </label>
                   <input
@@ -433,7 +622,10 @@ export default function ProposerServicePage() {
                 </div>
 
                 <div>
-                  <label htmlFor="srv-cat" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-cat"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     Catégorie *
                   </label>
                   <select
@@ -451,7 +643,10 @@ export default function ProposerServicePage() {
                 </div>
 
                 <div>
-                  <label htmlFor="srv-soustype" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-soustype"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     Spécialité / métier (optionnel)
                   </label>
                   <input
@@ -469,12 +664,19 @@ export default function ProposerServicePage() {
 
             <div className="pt-5 border-t border-line space-y-4">
               <h2 className="font-display text-small font-extrabold uppercase tracking-wide text-primary flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-territoire" aria-hidden /> Implantation &amp; secteur d&apos;intervention
+                <MapPin
+                  className="w-4 h-4 text-territoire"
+                  aria-hidden
+                />{" "}
+                Implantation &amp; secteur d&apos;intervention
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2 relative">
-                  <label htmlFor="srv-commune" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-commune"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     Commune principale *
                   </label>
                   <input
@@ -512,7 +714,9 @@ export default function ProposerServicePage() {
                             <span className="font-display font-bold text-ink">
                               {item.nom}
                             </span>
-                            <span className="text-ink-soft">{item.codePostal}</span>
+                            <span className="text-ink-soft">
+                              {item.codePostal}
+                            </span>
                           </button>
                         </li>
                       ))}
@@ -521,7 +725,10 @@ export default function ProposerServicePage() {
                 </div>
 
                 <div>
-                  <label htmlFor="srv-cp" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-cp"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     Code postal
                   </label>
                   <input
@@ -536,7 +743,10 @@ export default function ProposerServicePage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label htmlFor="srv-adresse" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-adresse"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     Adresse (optionnel si déplacement à domicile)
                   </label>
                   <input
@@ -551,7 +761,10 @@ export default function ProposerServicePage() {
                 </div>
 
                 <div>
-                  <label htmlFor="srv-perimetre" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-perimetre"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     Rayon / secteur (optionnel)
                   </label>
                   <input
@@ -569,12 +782,16 @@ export default function ProposerServicePage() {
 
             <div className="pt-5 border-t border-line space-y-4">
               <h2 className="font-display text-small font-extrabold uppercase tracking-wide text-primary flex items-center gap-1.5">
-                <Phone className="w-4 h-4 text-primary" aria-hidden /> Contact &amp; horaires
+                <Phone className="w-4 h-4 text-primary" aria-hidden /> Contact
+                &amp; horaires
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="srv-tel" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-tel"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     Téléphone public
                   </label>
                   <input
@@ -589,7 +806,10 @@ export default function ProposerServicePage() {
                 </div>
 
                 <div>
-                  <label htmlFor="srv-web" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-web"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     Site web ou page Facebook (optionnel)
                   </label>
                   <input
@@ -604,8 +824,15 @@ export default function ProposerServicePage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label htmlFor="srv-horaires" className="flex items-center gap-1.5 font-display font-bold text-ink mb-1.5">
-                    <Clock className="w-3.5 h-3.5 text-territoire" aria-hidden /> Horaires d&apos;ouverture ou de permanence
+                  <label
+                    htmlFor="srv-horaires"
+                    className="flex items-center gap-1.5 font-display font-bold text-ink mb-1.5"
+                  >
+                    <Clock
+                      className="w-3.5 h-3.5 text-territoire"
+                      aria-hidden
+                    />{" "}
+                    Horaires d&apos;ouverture ou de permanence
                   </label>
                   <input
                     id="srv-horaires"
@@ -619,7 +846,10 @@ export default function ProposerServicePage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label htmlFor="srv-desc" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-desc"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     Présentation des prestations ou services proposés *
                   </label>
                   <textarea
@@ -638,12 +868,16 @@ export default function ProposerServicePage() {
 
             <div className="pt-5 border-t border-line space-y-4">
               <h2 className="font-display text-small font-extrabold uppercase tracking-wide text-primary flex items-center gap-1.5">
-                <Building2 className="w-4 h-4 text-ink-soft" aria-hidden /> Vérification (non affiché publiquement)
+                <Building2 className="w-4 h-4 text-ink-soft" aria-hidden />{" "}
+                Vérification (non affiché publiquement)
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="srv-email" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-email"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     E-mail de contact pour validation
                   </label>
                   <input
@@ -658,7 +892,10 @@ export default function ProposerServicePage() {
                 </div>
 
                 <div>
-                  <label htmlFor="srv-siret" className="block font-display font-bold text-ink mb-1.5">
+                  <label
+                    htmlFor="srv-siret"
+                    className="block font-display font-bold text-ink mb-1.5"
+                  >
                     N° SIRET ou RNA (recommandé)
                   </label>
                   <input
@@ -675,12 +912,15 @@ export default function ProposerServicePage() {
             </div>
 
             {errorMsg && (
-              <p className="text-small font-display font-bold text-danger">{errorMsg}</p>
+              <p className="text-small font-display font-bold text-danger">
+                {errorMsg}
+              </p>
             )}
 
             <div className="pt-3 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <p className="text-small text-ink-soft">
-                Le référencement est 100 % gratuit. Chaque fiche est vérifiée avant mise en ligne.
+                Le référencement est 100 % gratuit. Chaque fiche est vérifiée
+                avant mise en ligne.
               </p>
               <button
                 type="submit"
