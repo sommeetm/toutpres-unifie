@@ -750,10 +750,14 @@ export default function AdminPage() {
             />
             <span>Actualiser</span>
           </button>
-          <Link href="/admin/notifications" className={btnSecondary}>
-            <Network className="w-4 h-4" />
-            <span>Page notifications</span>
-          </Link>
+         <Link href="/admin/kit-reseaux" className={btnSecondary}>
+  <Network className="w-4 h-4" />
+  <span>Kit réseaux</span>
+</Link>
+<Link href="/admin/notifications" className={btnSecondary}>
+  <Bell className="w-4 h-4" />
+  <span>Page notifications</span>
+</Link>
           {activeTab === "events" && (
             <button
               type="button"
