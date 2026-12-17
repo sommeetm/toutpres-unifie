@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { collectMairies } from "./collectors/mairies.mjs";
 import { collectSante } from "./collectors/sante.mjs";
@@ -50,15 +50,9 @@ async function fetchJson(url) {
 
 async function writeJsonAtomic(filePath, data) {
   await mkdir(path.dirname(filePath), { recursive: true });
-  const tmpPath = `${filePath}.tmp`;
+  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
   await writeFile(tmpPath, JSON.stringify(data, null, 2) + "\n", "utf8");
-  await writeFile(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
-  try {
-    const { unlink } = await import("node:fs/promises");
-    await unlink(tmpPath);
-  } catch {
-    // ignore
-  }
+  await rename(tmpPath, filePath);
 }
 
 async function resolveTargetDepartments(args) {
@@ -228,6 +222,7 @@ async function processDepartment(deptCode) {
     }
   }
 
+  await rm(communesDir, { recursive: true, force: true });
   await mkdir(communesDir, { recursive: true });
 
   const updatedAt = new Date().toISOString();
