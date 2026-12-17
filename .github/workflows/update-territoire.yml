@@ -31,9 +31,7 @@ jobs:
         run: npm install
 
       - name: Exécuter la collecte territoire
-        env:
-          DEPARTMENTS_INPUT: ${{ inputs.departements || 'all' }}
-        run: npm run territoire:update -- ${DEPARTMENTS_INPUT}
+        run: npm run territoire:update -- "${{ inputs.departements || 'all' }}"
 
       - name: Valider les fichiers JSON générés
         run: |
@@ -65,7 +63,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "Aucun changement détecté dans public/data/."
           else
-            git commit -m "chore(territoire): mise à jour données départements (${DEPARTMENTS_INPUT:-all})"
+            git commit -m "chore(territoire): mise à jour données départements (${DEPARTMENTS_INPUT})"
             git pull --rebase origin main
             git push origin main
           fi
