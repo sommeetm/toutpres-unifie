@@ -47,6 +47,13 @@ import {
 
 type AdminTab = "notifications" | "events";
 
+const btnPrimary =
+  "inline-flex items-center gap-1.5 bg-sky-700 hover:bg-sky-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer";
+const btnSecondary =
+  "inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold px-3.5 py-2 rounded-xl text-sm transition cursor-pointer";
+const btnSuccess =
+  "inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer";
+
 export default function AdminPage() {
   const [session, setSession] = useState<Session | null>(null);
   const [authChecking, setAuthChecking] = useState(true);
@@ -147,7 +154,8 @@ export default function AdminPage() {
         const limit7Str = getLocalIso(in7Days);
 
         const upcoming = list.filter(
-          (e) => e.status === "published" && String(e.start_date || "") >= todayStr
+          (e) =>
+            e.status === "published" && String(e.start_date || "") >= todayStr
         );
         const soon = upcoming.filter(
           (e) => String(e.start_date || "").slice(0, 10) <= limit7Str
@@ -648,7 +656,7 @@ export default function AdminPage() {
   if (!session) {
     return (
       <div className="max-w-md mx-auto px-4 py-16">
-        <div className="bg-white p-8 rounded-3xl border border-somme-pebble shadow-sm">
+        <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
           <h1 className="text-2xl font-bold text-slate-900">
             Espace Administrateur
           </h1>
@@ -666,7 +674,7 @@ export default function AdminPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white text-slate-900"
               />
             </div>
             <div>
@@ -678,17 +686,13 @@ export default function AdminPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white text-slate-900"
               />
             </div>
             {authError && (
               <p className="text-xs text-red-600 font-medium">{authError}</p>
             )}
-            <button
-              type="submit"
-              disabled={loggingIn}
-              className="w-full bg-somme-sea hover:bg-somme-lagoon text-white font-semibold py-2.5 rounded-xl text-sm transition"
-            >
+            <button type="submit" disabled={loggingIn} className={`${btnPrimary} w-full justify-center py-2.5`}>
               {loggingIn ? "Connexion..." : "Se connecter"}
             </button>
           </form>
@@ -717,12 +721,12 @@ export default function AdminPage() {
   });
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 py-8 space-y-8 text-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-somme-sea hover:underline mb-1"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 hover:underline mb-1"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Retour au portail</span>
@@ -730,7 +734,7 @@ export default function AdminPage() {
           <h1 className="text-2xl font-extrabold text-slate-900">
             Tableau de bord Administrateur
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-600">
             Notifications, alertes météo, workflows et gestion des événements
           </p>
         </div>
@@ -739,18 +743,16 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={loadAllAdminData}
-            className="inline-flex items-center gap-1.5 bg-white border border-slate-300 text-slate-700 px-3.5 py-2 rounded-xl text-sm hover:bg-slate-50"
+            className={btnSecondary}
           >
             <RefreshCw
               className={`w-4 h-4 ${loadingNotifs ? "animate-spin" : ""}`}
             />
             <span>Actualiser</span>
           </button>
-          <Link
-            href="/admin/notifications"
-            className="inline-flex items-center gap-1.5 bg-white border border-slate-300 text-slate-700 font-semibold px-3.5 py-2 rounded-xl text-sm hover:bg-slate-50 transition"
-          >
-            <Network className="w-4 h-4" /> Page notifications
+          <Link href="/admin/notifications" className={btnSecondary}>
+            <Network className="w-4 h-4" />
+            <span>Page notifications</span>
           </Link>
           {activeTab === "events" && (
             <button
@@ -759,29 +761,32 @@ export default function AdminPage() {
                 setEditingEvent(null);
                 setShowCreateForm(!showCreateForm);
               }}
-              className="inline-flex items-center gap-1.5 bg-somme-marsh hover:opacity-95 text-white font-semibold px-4 py-2 rounded-xl text-sm transition"
+              className={btnSuccess}
             >
-              <Plus className="w-4 h-4" /> Ajouter un événement
+              <Plus className="w-4 h-4" />
+              <span>Ajouter un événement</span>
             </button>
           )}
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 bg-white border border-slate-300 text-slate-700 px-3.5 py-2 rounded-xl text-sm hover:bg-slate-50"
+            className={btnSecondary}
           >
-            <LogOut className="w-4 h-4" /> Déconnexion
+            <LogOut className="w-4 h-4" />
+            <span>Déconnexion</span>
           </button>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      {/* Onglets principaux en style bouton */}
+      <div className="flex flex-wrap items-center gap-2.5 border-b border-slate-200 pb-4">
         <button
           type="button"
           onClick={() => setActiveTab("notifications")}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition ${
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer ${
             activeTab === "notifications"
-              ? "bg-somme-sea text-white shadow-xs"
-              : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+              ? "bg-sky-700 text-white shadow-sm hover:bg-sky-800"
+              : "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50"
           }`}
         >
           <Bell className="w-4 h-4" />
@@ -791,10 +796,10 @@ export default function AdminPage() {
         <button
           type="button"
           onClick={() => setActiveTab("events")}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition ${
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer ${
             activeTab === "events"
-              ? "bg-somme-sea text-white shadow-xs"
-              : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+              ? "bg-sky-700 text-white shadow-sm hover:bg-sky-800"
+              : "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50"
           }`}
         >
           <Calendar className="w-4 h-4" />
@@ -817,15 +822,15 @@ export default function AdminPage() {
       {activeTab === "notifications" && (
         <div className="space-y-8">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-somme-pebble">
+            <div className="bg-white p-4 rounded-2xl border border-slate-200">
               <span className="text-xs text-slate-500">
                 Notifications actives
               </span>
-              <p className="text-2xl font-extrabold text-somme-sea mt-1">
+              <p className="text-2xl font-extrabold text-sky-700 mt-1">
                 {activeNotifsCount} / {notifications.length}
               </p>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-somme-pebble">
+            <div className="bg-white p-4 rounded-2xl border border-slate-200">
               <span className="text-xs text-slate-500">
                 Aperçu brique Événements
               </span>
@@ -836,7 +841,7 @@ export default function AdminPage() {
                 {briqueSnapshot.upcomingEventsCount} publiés au total
               </p>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-somme-pebble">
+            <div className="bg-white p-4 rounded-2xl border border-slate-200">
               <span className="text-xs text-slate-500 flex items-center gap-1">
                 <Database className="w-3.5 h-3.5" /> Retours de workflows
               </span>
@@ -848,32 +853,32 @@ export default function AdminPage() {
 
           <form
             onSubmit={handleCreateNotification}
-            className="bg-white p-6 rounded-2xl border border-somme-pebble shadow-sm space-y-4"
+            className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-bold text-lg text-slate-900 flex items-center gap-2">
-                <Plus className="w-5 h-5 text-somme-sea" />
+                <Plus className="w-5 h-5 text-sky-700" />
                 <span>Publier dans la cloche</span>
               </h2>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => applyNotifPreset("weather")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200 text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200 text-xs font-semibold cursor-pointer hover:bg-sky-100"
                 >
                   <CloudSun className="w-3.5 h-3.5" /> Alerte météo
                 </button>
                 <button
                   type="button"
                   onClick={() => applyNotifPreset("workflow")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-semibold cursor-pointer hover:bg-emerald-100"
                 >
                   <Sparkles className="w-3.5 h-3.5" /> Mise à jour workflow
                 </button>
                 <button
                   type="button"
                   onClick={() => applyNotifPreset("agenda_digest")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-semibold cursor-pointer hover:bg-amber-100"
                 >
                   <Calendar className="w-3.5 h-3.5" /> Point agenda auto
                 </button>
@@ -888,7 +893,7 @@ export default function AdminPage() {
                 <select
                   value={kind}
                   onChange={(e) => setKind(e.target.value as NotificationKind)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 >
                   <option value="weather_alert">Alerte météo</option>
                   <option value="workflow">Mise à jour workflow</option>
@@ -905,7 +910,7 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setSeverity(e.target.value as NotificationSeverity)
                   }
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 >
                   <option value="info">Info</option>
                   <option value="vigilance">Vigilance</option>
@@ -922,7 +927,7 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setSourceBrique(e.target.value as SourceBrique)
                   }
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 >
                   <option value="meteo">Météo</option>
                   <option value="agenda">Événements / Agenda</option>
@@ -942,7 +947,7 @@ export default function AdminPage() {
                   value={notifTitle}
                   onChange={(e) => setNotifTitle(e.target.value)}
                   placeholder="Ex. : Vents forts jusqu'à 80 km/h sur le littoral"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
               </div>
 
@@ -956,7 +961,7 @@ export default function AdminPage() {
                   value={itemsCount}
                   onChange={(e) => setItemsCount(e.target.value)}
                   placeholder="Ex. : 18"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
               </div>
 
@@ -970,7 +975,7 @@ export default function AdminPage() {
                   value={notifBody}
                   onChange={(e) => setNotifBody(e.target.value)}
                   placeholder="Détails de l'alerte ou de la mise à jour..."
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
               </div>
 
@@ -982,7 +987,7 @@ export default function AdminPage() {
                   type="text"
                   value={actionLabel}
                   onChange={(e) => setActionLabel(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
               </div>
 
@@ -994,7 +999,7 @@ export default function AdminPage() {
                   type="text"
                   value={actionHref}
                   onChange={(e) => setActionHref(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
               </div>
 
@@ -1006,7 +1011,7 @@ export default function AdminPage() {
                   type="datetime-local"
                   value={expiresAt}
                   onChange={(e) => setExpiresAt(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
               </div>
             </div>
@@ -1025,7 +1030,7 @@ export default function AdminPage() {
               <button
                 type="submit"
                 disabled={submittingNotif}
-                className="inline-flex items-center gap-1.5 bg-somme-sea hover:bg-somme-lagoon text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition"
+                className={`${btnPrimary} px-5 py-2.5`}
               >
                 <Send className="w-4 h-4" />
                 <span>Publier dans la cloche</span>
@@ -1033,7 +1038,7 @@ export default function AdminPage() {
             </div>
           </form>
 
-          <div className="bg-white p-6 rounded-2xl border border-somme-pebble space-y-3">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
             <h2 className="font-bold text-lg text-slate-900">
               Derniers workflows (mises à jour de données)
             </h2>
@@ -1051,7 +1056,7 @@ export default function AdminPage() {
                     <div>
                       <p className="text-sm font-bold text-slate-900">
                         {run.workflow_name}{" "}
-                        <span className="text-somme-sea">
+                        <span className="text-sky-700">
                           - {run.items_updated} occurrence
                           {run.items_updated > 1 ? "s" : ""}
                         </span>
@@ -1066,10 +1071,10 @@ export default function AdminPage() {
                       type="button"
                       disabled={submittingNotif || run.published_to_bell}
                       onClick={() => handlePublishWorkflowRun(run)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold ${
+                      className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
                         run.published_to_bell
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-somme-sea text-white hover:bg-somme-lagoon"
+                          ? "bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-default"
+                          : "bg-sky-700 text-white hover:bg-sky-800"
                       }`}
                     >
                       {run.published_to_bell
@@ -1082,7 +1087,7 @@ export default function AdminPage() {
             )}
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-somme-pebble space-y-3">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
             <h2 className="font-bold text-lg text-slate-900">
               Notifications enregistrées ({notifications.length})
             </h2>
@@ -1130,7 +1135,7 @@ export default function AdminPage() {
                     <button
                       type="button"
                       onClick={() => handleToggleNotifActive(row)}
-                      className="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                      className={`${btnSecondary} px-3 py-1.5 text-xs`}
                     >
                       {row.is_active ? "Désactiver" : "Activer"}
                     </button>
@@ -1139,7 +1144,7 @@ export default function AdminPage() {
                         type="button"
                         onClick={() => handleDeleteNotif(row.id)}
                         title="Supprimer"
-                        className="p-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-100"
+                        className="p-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1155,25 +1160,25 @@ export default function AdminPage() {
       {activeTab === "events" && (
         <div className="space-y-8">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-somme-pebble">
+            <div className="bg-white p-4 rounded-2xl border border-slate-200">
               <span className="text-xs text-slate-500">Événements publiés</span>
-              <p className="text-2xl font-extrabold text-somme-marsh mt-1">
+              <p className="text-2xl font-extrabold text-emerald-700 mt-1">
                 {stats.published}
               </p>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-somme-pebble">
+            <div className="bg-white p-4 rounded-2xl border border-slate-200">
               <span className="text-xs text-slate-500">À vérifier</span>
               <p className="text-2xl font-extrabold text-amber-600 mt-1">
                 {stats.to_verify}
               </p>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-somme-pebble">
+            <div className="bg-white p-4 rounded-2xl border border-slate-200">
               <span className="text-xs text-slate-500">Annulés</span>
               <p className="text-2xl font-extrabold text-red-600 mt-1">
                 {stats.cancelled}
               </p>
             </div>
-            <div className="bg-white p-4 rounded-2xl border border-somme-pebble">
+            <div className="bg-white p-4 rounded-2xl border border-slate-200">
               <span className="text-xs text-slate-500">Expirés / Archivés</span>
               <p className="text-2xl font-extrabold text-slate-600 mt-1">
                 {stats.expired}
@@ -1190,7 +1195,7 @@ export default function AdminPage() {
                 <h2 className="font-bold text-lg text-slate-900">
                   Modifier : {editingEvent.title}
                 </h2>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full">
                   <Lock className="w-3 h-3" /> Sera verrouillé contre
                   l&apos;écrasement automatique
                 </span>
@@ -1208,7 +1213,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setEditingEvent({ ...editingEvent, title: e.target.value })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1225,7 +1230,7 @@ export default function AdminPage() {
                         commune_name: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1242,7 +1247,7 @@ export default function AdminPage() {
                           : null,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   >
                     <option value="">-- Aucune catégorie --</option>
                     {categories.map((c) => (
@@ -1265,7 +1270,7 @@ export default function AdminPage() {
                         venue_name: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -1281,7 +1286,7 @@ export default function AdminPage() {
                         address: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1299,7 +1304,7 @@ export default function AdminPage() {
                       })
                     }
                     placeholder="Ex. : 49.9412"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white font-mono text-xs"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-xs"
                   />
                 </div>
                 <div>
@@ -1317,7 +1322,7 @@ export default function AdminPage() {
                       })
                     }
                     placeholder="Ex. : 2.4876"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white font-mono text-xs"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-xs"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -1350,7 +1355,7 @@ export default function AdminPage() {
                         start_date: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1366,7 +1371,7 @@ export default function AdminPage() {
                         end_date: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1388,7 +1393,7 @@ export default function AdminPage() {
                           : null,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1410,7 +1415,7 @@ export default function AdminPage() {
                           : null,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1436,7 +1441,7 @@ export default function AdminPage() {
                             : null,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   >
                     <option value="true">Gratuit</option>
                     <option value="false">Payant</option>
@@ -1456,7 +1461,7 @@ export default function AdminPage() {
                         price_info: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1472,7 +1477,7 @@ export default function AdminPage() {
                         official_url: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1488,7 +1493,7 @@ export default function AdminPage() {
                         image_url: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -1504,7 +1509,7 @@ export default function AdminPage() {
                         schedule_details: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -1520,7 +1525,7 @@ export default function AdminPage() {
                         description: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
               </div>
@@ -1529,14 +1534,14 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setEditingEvent(null)}
-                  className="px-4 py-2 text-sm text-slate-600"
+                  className="px-4 py-2 text-sm text-slate-600 cursor-pointer"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={savingEdit}
-                  className="bg-somme-sea text-white font-semibold px-5 py-2 rounded-xl text-sm"
+                  className={btnPrimary}
                 >
                   {savingEdit
                     ? "Enregistrement..."
@@ -1549,7 +1554,7 @@ export default function AdminPage() {
           {showCreateForm && (
             <form
               onSubmit={handleCreateEvent}
-              className="bg-white p-6 rounded-2xl border border-somme-pebble shadow-sm space-y-4"
+              className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"
             >
               <h2 className="font-bold text-lg text-slate-900">
                 Publier un événement vérifié
@@ -1561,12 +1566,12 @@ export default function AdminPage() {
                   placeholder="Nom de l'événement *"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
                 <select
                   value={newCategoryId}
                   onChange={(e) => setNewCategoryId(Number(e.target.value))}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -1580,21 +1585,21 @@ export default function AdminPage() {
                   placeholder="Commune *"
                   value={newCommune}
                   onChange={(e) => setNewCommune(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
                 <input
                   type="text"
                   placeholder="Nom du lieu"
                   value={newVenueName}
                   onChange={(e) => setNewVenueName(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
                 <input
                   type="text"
                   placeholder="Adresse postale complète"
                   value={newAddress}
                   onChange={(e) => setNewAddress(e.target.value)}
-                  className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
                 <input
                   type="text"
@@ -1602,7 +1607,7 @@ export default function AdminPage() {
                   placeholder="Latitude GPS (optionnel, défaut : commune)"
                   value={newLatitude}
                   onChange={(e) => setNewLatitude(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 font-mono text-xs"
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-xs"
                 />
                 <input
                   type="text"
@@ -1610,7 +1615,7 @@ export default function AdminPage() {
                   placeholder="Longitude GPS (optionnel, défaut : commune)"
                   value={newLongitude}
                   onChange={(e) => setNewLongitude(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 font-mono text-xs"
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-xs"
                 />
                 <div>
                   <label className="text-xs text-slate-500 block mb-1">
@@ -1621,7 +1626,7 @@ export default function AdminPage() {
                     required
                     value={newStartDate}
                     onChange={(e) => setNewStartDate(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1632,7 +1637,7 @@ export default function AdminPage() {
                     type="date"
                     value={newEndDate}
                     onChange={(e) => setNewEndDate(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1643,7 +1648,7 @@ export default function AdminPage() {
                     type="time"
                     value={newStartTime}
                     onChange={(e) => setNewStartTime(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1654,7 +1659,7 @@ export default function AdminPage() {
                     type="time"
                     value={newEndTime}
                     onChange={(e) => setNewEndTime(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <div>
@@ -1664,7 +1669,7 @@ export default function AdminPage() {
                   <select
                     value={newIsFree}
                     onChange={(e) => setNewIsFree(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   >
                     <option value="true">Gratuit</option>
                     <option value="false">Payant</option>
@@ -1679,7 +1684,7 @@ export default function AdminPage() {
                     type="text"
                     value={newPriceInfo}
                     onChange={(e) => setNewPriceInfo(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                   />
                 </div>
                 <input
@@ -1687,14 +1692,14 @@ export default function AdminPage() {
                   placeholder="Lien officiel"
                   value={newOfficialUrl}
                   onChange={(e) => setNewOfficialUrl(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
                 <input
                   type="url"
                   placeholder="URL d'une photo ou affiche"
                   value={newImageUrl}
                   onChange={(e) => setNewImageUrl(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
                 <textarea
                   required
@@ -1702,22 +1707,18 @@ export default function AdminPage() {
                   placeholder="Description factuelle de l'événement *"
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300"
+                  className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowCreateForm(false)}
-                  className="px-4 py-2 text-sm text-slate-600"
+                  className="px-4 py-2 text-sm text-slate-600 cursor-pointer"
                 >
                   Annuler
                 </button>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="bg-somme-sea text-white font-semibold px-5 py-2 rounded-xl text-sm"
-                >
+                <button type="submit" disabled={saving} className={btnPrimary}>
                   {saving ? "Enregistrement..." : "Publier immédiatement"}
                 </button>
               </div>
@@ -1735,11 +1736,12 @@ export default function AdminPage() {
               ].map((st) => (
                 <button
                   key={st.id}
+                  type="button"
                   onClick={() => setStatusFilter(st.id)}
-                  className={`px-3.5 py-1.5 rounded-full font-medium ${
+                  className={`px-3.5 py-1.5 rounded-full font-semibold transition cursor-pointer ${
                     statusFilter === st.id
-                      ? "bg-somme-sea text-white"
-                      : "bg-white border border-somme-pebble text-slate-700"
+                      ? "bg-sky-700 text-white"
+                      : "bg-white border border-slate-300 text-slate-800 hover:bg-slate-50"
                   }`}
                 >
                   {st.label}
@@ -1754,14 +1756,14 @@ export default function AdminPage() {
                 placeholder="Rechercher titre, ville, catégorie..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white"
+                className="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900"
               />
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-somme-pebble overflow-x-auto">
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-somme-pebble text-xs text-slate-500 uppercase">
+              <thead className="bg-slate-50 border-b border-slate-200 text-xs text-slate-500 uppercase">
                 <tr>
                   <th className="p-4">Événement</th>
                   <th className="p-4">Catégorie</th>
@@ -1850,7 +1852,7 @@ export default function AdminPage() {
                               });
                               window.scrollTo({ top: 0, behavior: "smooth" });
                             }}
-                            className="p-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100"
+                            className="p-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer"
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
@@ -1860,7 +1862,7 @@ export default function AdminPage() {
                             onClick={() =>
                               toggleFeatured(ev.id, Boolean(ev.is_featured))
                             }
-                            className={`p-1.5 rounded-lg border ${
+                            className={`p-1.5 rounded-lg border cursor-pointer ${
                               ev.is_featured
                                 ? "bg-amber-50 border-amber-300 text-amber-600"
                                 : "border-slate-200 text-slate-400"
@@ -1873,7 +1875,7 @@ export default function AdminPage() {
                               type="button"
                               title="Valider et publier"
                               onClick={() => updateStatus(ev.id, "published")}
-                              className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                              className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 cursor-pointer"
                             >
                               <CheckCircle2 className="w-4 h-4" />
                             </button>
@@ -1883,7 +1885,7 @@ export default function AdminPage() {
                               type="button"
                               title="Repasser en vérification"
                               onClick={() => updateStatus(ev.id, "to_verify")}
-                              className="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100"
+                              className="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 cursor-pointer"
                             >
                               <Eye className="w-4 h-4" />
                             </button>
@@ -1892,7 +1894,7 @@ export default function AdminPage() {
                             type="button"
                             title="Marquer comme annulé"
                             onClick={() => updateStatus(ev.id, "cancelled")}
-                            className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
                           >
                             <XCircle className="w-4 h-4" />
                           </button>
@@ -1901,14 +1903,14 @@ export default function AdminPage() {
                               <button
                                 type="button"
                                 onClick={() => confirmDeleteEvent(ev.id)}
-                                className="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-bold"
+                                className="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer"
                               >
                                 Confirmer
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setPendingDeleteId(null)}
-                                className="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold"
+                                className="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer"
                               >
                                 Non
                               </button>
@@ -1918,7 +1920,7 @@ export default function AdminPage() {
                               type="button"
                               title="Supprimer"
                               onClick={() => setPendingDeleteId(ev.id)}
-                              className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100"
+                              className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
