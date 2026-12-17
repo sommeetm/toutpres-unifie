@@ -10,34 +10,484 @@
   "lon": 2.6987,
   "services": [
     {
-      "idService": "7101037c-61c4-43ed-ab93-314ae717785c",
+      "idService": "mairie-60213-mairie-ermenonville",
       "categorie": "Mairie & démarches",
-      "sousType": "Mairie & démarches",
+      "sousType": "Mairie",
       "nom": "Mairie - Ermenonville",
-      "adresse": "[{\"type_adresse\": \"Adresse\", \"complement1\": \"\", \"complement2\": \"\", \"numero_voie\": \"2 place Léon-Radziwill\", \"service_distribution\": \"\", \"code_postal\": \"60950\", \"nom_commune\": \"Ermenonville\", \"pays\": \"France\", \"continent\": \"Europe\", \"longitude\": \"2.6954172\", \"latitude\": \"49.1258772\"}]",
+      "adresse": "2 Place Léon Radziwill 60950 Ermenonville",
       "implantationCommuneInsee": "60213",
       "implantationCommuneNom": "Ermenonville",
-      "telephone": "[{\"valeur\": \"03 44 54 00 15\", \"description\": \"\"}]",
-      "siteWeb": "[{\"libelle\": \"\", \"valeur\": \"https://www.ermenonville.fr/\"}]",
-      "horairesTexte": null,
-      "latitude": 49.1247,
-      "longitude": 2.6987,
-      "source": "Annuaire de l'administration"
+      "telephone": "03 44 54 00 15",
+      "siteWeb": "https://www.ermenonville.fr/",
+      "horaires": [
+        "Lundi : 14h00 - 17h00",
+        "Mardi : 09h00 - 12h00",
+        "Jeudi : 14h00 - 17h00",
+        "Vendredi au Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Ermenonville",
+      "latitude": 49.126051,
+      "longitude": 2.69578,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
     },
     {
-      "idService": "06f416bc-ec76-415e-b780-b6b0a000f7b5",
+      "idService": "sante-prox-60213-grande-pharmacie-du-centre-commercial-60500",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Grande Pharmacie du Centre Commercial",
+      "adresse": "Route de Paris, 60330 Le Plessis-Belleville",
+      "implantationCommuneInsee": "60500",
+      "implantationCommuneNom": "Le Plessis-Belleville",
+      "telephone": "03 44 60 59 26",
+      "horairesTexte": "Mo-Sa 08:30-20:00; Su off",
+      "latitude": 49.098363,
+      "longitude": 2.749852,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10937255526"
+      }
+    },
+    {
+      "idService": "sante-prox-60213-pharmacie-verte-60500",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Verte",
+      "adresse": "2 Rue du Vert Buisson, 60330 Le Plessis-Belleville",
+      "implantationCommuneInsee": "60500",
+      "implantationCommuneNom": "Le Plessis-Belleville",
+      "telephone": "03 44 60 50 32",
+      "horairesTexte": "Mo-Fr 09:00-12:30,14:30-20:00; Sa 09:00-12:30,14:00-17:00; Su off",
+      "latitude": 49.091636,
+      "longitude": 2.751303,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3302555470"
+      }
+    },
+    {
+      "idService": "sante-prox-60213-pharmacie-dufour-60047",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Dufour",
+      "adresse": "4 Place de la République, 60300 Baron",
+      "implantationCommuneInsee": "60047",
+      "implantationCommuneNom": "Baron",
+      "telephone": "03 44 54 22 82",
+      "horairesTexte": "Mo 14:30-19:30; Tu-Fr 09:00-12:15,14:30-19:30; Sa 09:00-12:15,14:30-18:00; Su off",
+      "latitude": 49.172116,
+      "longitude": 2.733907,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5626585275"
+      }
+    },
+    {
+      "idService": "sante-prox-60213-pharmacie-du-haudouin-60446",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie du Haudouin",
+      "adresse": "48 Rue de Paris, 60440 Nanteuil-le-Haudouin",
+      "implantationCommuneInsee": "60446",
+      "implantationCommuneNom": "Nanteuil-le-Haudouin",
+      "telephone": "03 44 88 00 33",
+      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:15; Sa 09:00-12:15; Su off",
+      "latitude": 49.13887,
+      "longitude": 2.80958,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8846042718"
+      }
+    },
+    {
+      "idService": "sante-prox-60213-centre-de-sante-admr-de-plailly-60494",
+      "categorie": "Santé & urgences",
+      "sousType": "Centre / Maison de santé",
+      "nom": "Centre de Santé ADMR de Plailly",
+      "adresse": "12 Rue Anatole Parent, 60128 Plailly",
+      "implantationCommuneInsee": "60494",
+      "implantationCommuneNom": "Plailly",
+      "telephone": "03 10 45 23 25",
+      "siteWeb": "https://www.doctolib.fr/centre-de-sante/plailly/centre-de-sante-admr-plailly",
+      "horairesTexte": "Mo-Th 08:00-13:00,13:30-19:00; Fr 08:00-13:00,13:30-20:00; Sa 08:00-13:30; Su off",
+      "latitude": 49.104479,
+      "longitude": 2.583752,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14111110988"
+      }
+    },
+    {
+      "idService": "sante-prox-60213-centre-hospitalier-specialise-la-nouvelle-forge-60612",
+      "categorie": "Santé & urgences",
+      "sousType": "Hôpital / Clinique",
+      "nom": "Centre hospitalier spécialisé La Nouvelle forge",
+      "adresse": "46-48 Avenue Albert 1er, 60300 Senlis",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "latitude": 49.202917,
+      "longitude": 2.596702,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8602591202"
+      }
+    },
+    {
+      "idService": "decheterie-prox-60213-dechetterie-du-plessis-belleville-60500",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie du Plessis Belleville",
+      "adresse": "Route de Montagny, 60330 Le Plessis-Belleville",
+      "implantationCommuneInsee": "60500",
+      "implantationCommuneNom": "Le Plessis-Belleville",
+      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-le-plessis-belleville/",
+      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "Syndicat Mixte du Département de l'Oise",
+      "latitude": 49.102351,
+      "longitude": 2.752632,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/155271581"
+      }
+    },
+    {
+      "idService": "decheterie-prox-60213-la-muse-bouche-60631",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "La Muse Bouche",
+      "adresse": "60520 Thiers-sur-Thève",
+      "implantationCommuneInsee": "60631",
+      "implantationCommuneNom": "Thiers-sur-Thève",
+      "gestionnaire": "CC Senlis Sud Oise",
+      "latitude": 49.133514,
+      "longitude": 2.572379,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/148158990"
+      }
+    },
+    {
+      "idService": "decheterie-prox-60213-dechetterie-de-barbery-60045",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Barbery",
+      "adresse": "Rue de Meaux, 60810 Barbery",
+      "implantationCommuneInsee": "60045",
+      "implantationCommuneNom": "Barbery",
+      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-barbery/",
+      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
+      "latitude": 49.215356,
+      "longitude": 2.679735,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/162945212"
+      }
+    },
+    {
+      "idService": "decheterie-prox-60213-dechetterie-de-plailly-60494",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Plailly",
+      "adresse": "60128 Plailly",
+      "implantationCommuneInsee": "60494",
+      "implantationCommuneNom": "Plailly",
+      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-plailly/",
+      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "Smdo",
+      "latitude": 49.102123,
+      "longitude": 2.559581,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/270283688"
+      }
+    },
+    {
+      "idService": "secu-prox-60213-police-municipale-le-plessis-belleville-60500",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Police",
+      "nom": "Police municipale - Le Plessis-Belleville",
+      "adresse": "12 Place de l'Eglise 60330 Le Plessis-Belleville",
+      "implantationCommuneInsee": "60500",
+      "implantationCommuneNom": "Le Plessis-Belleville",
+      "telephone": "03 44 70 10 16",
+      "siteWeb": "https://leplessisbelleville.com/police/",
+      "horaires": [
+        "Lundi au Vendredi : 08h00 - 12h00 / 13h00 - 19h00"
+      ],
+      "latitude": 49.094805,
+      "longitude": 2.757061,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-60213-brigade-de-gendarmerie-nanteuil-le-haudouin-60446",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Nanteuil-le-Haudouin",
+      "adresse": "10 Rue de la Croix Verte 60440 Nanteuil-le-Haudouin",
+      "implantationCommuneInsee": "60446",
+      "implantationCommuneNom": "Nanteuil-le-Haudouin",
+      "telephone": "03 44 88 34 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "latitude": 49.137213,
+      "longitude": 2.80284,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-60213-police-municipale-nanteuil-le-haudouin-60446",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Police",
+      "nom": "Police municipale - Nanteuil-le-Haudouin",
+      "adresse": "6 Place de la République 60440 Nanteuil-le-Haudouin",
+      "implantationCommuneInsee": "60446",
+      "implantationCommuneNom": "Nanteuil-le-Haudouin",
+      "latitude": 49.141559,
+      "longitude": 2.808918,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-60213-police-municipale-plailly-60494",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Police",
+      "nom": "Police municipale - Plailly",
+      "adresse": "15 Rue de Paris 60128 Plailly",
+      "implantationCommuneInsee": "60494",
+      "implantationCommuneNom": "Plailly",
+      "latitude": 49.103474,
+      "longitude": 2.583467,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60213-france-services-nanteuil-le-haudouin-multisites-60446",
       "categorie": "Service public & France Services",
-      "sousType": "Service public & France Services",
-      "nom": "Centre communal d'action sociale (CCAS) - Ermenonville",
-      "adresse": "[{\"type_adresse\": \"Adresse\", \"complement1\": \"\", \"complement2\": \"\", \"numero_voie\": \"2 Place Léon Radziwill\", \"service_distribution\": \"\", \"code_postal\": \"60950\", \"nom_commune\": \"Ermenonville\", \"pays\": \"France\", \"continent\": \"Europe\", \"longitude\": \"2.69578\", \"latitude\": \"49.126051\"}]",
-      "implantationCommuneInsee": "60213",
-      "implantationCommuneNom": "Ermenonville",
-      "telephone": "[{\"valeur\": \"+33344540015\", \"description\": \"\"}]",
-      "siteWeb": "[{\"libelle\": \"\", \"valeur\": \"https://www.ermenonville.fr/vie-pratique/solidarite/\"}]",
-      "horairesTexte": null,
-      "latitude": 49.1247,
-      "longitude": 2.6987,
-      "source": "Annuaire de l'administration"
+      "nom": "France services - Nanteuil-le-Haudouin (multisites)",
+      "adresse": "7b Rue Ernest Legrand 60440 Nanteuil-le-Haudouin",
+      "implantationCommuneInsee": "60446",
+      "implantationCommuneNom": "Nanteuil-le-Haudouin",
+      "telephone": "03 44 88 37 90",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 13h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de Nanteuil-le-Haudouin",
+      "latitude": 49.140729,
+      "longitude": 2.811686,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60213-service-de-gestion-comptable-sgc-senlis-60612",
+      "categorie": "Service public & France Services",
+      "nom": "Service de gestion comptable (SGC) - Senlis",
+      "adresse": "Chaussée Brunehaut 60300 Senlis",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "telephone": "03 44 53 05 48",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15",
+        "Jeudi au Vendredi : 08h45 - 12h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.207241,
+      "longitude": 2.597598,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60213-service-des-impots-des-particuliers-sip-senlis-60612",
+      "categorie": "Service public & France Services",
+      "nom": "Service des impôts des particuliers (SIP) - Senlis",
+      "adresse": "Chaussée Brunehaut 60300 Senlis",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "telephone": "08 09 40 14 01",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15",
+        "Jeudi au Vendredi : 08h45 - 12h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.207241,
+      "longitude": 2.597598,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60213-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-senlis-60612",
+      "categorie": "Service public & France Services",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Senlis",
+      "adresse": "Place de la Gare 60300 Senlis",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "telephone": "03 44 59 44 00",
+      "siteWeb": "https://mlej.fr/",
+      "horaires": [
+        "Lundi : 13h30 - 17h00",
+        "Mardi au Jeudi : 08h30 - 12h30 / 13h30 - 17h30",
+        "Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.206063,
+      "longitude": 2.592445,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60213-bureau-d-aide-aux-victimes-du-tribunal-judiciaire-de-senlis-60612",
+      "categorie": "Service public & France Services",
+      "nom": "Bureau d'aide aux victimes du tribunal judiciaire de Senlis",
+      "adresse": "Senlis",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "telephone": "03 44 53 91 00",
+      "siteWeb": "https://francevictimes60.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 13h00 - 17h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.207336,
+      "longitude": 2.587679,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60213-pole-specialise-en-matiere-de-violence-intrafamiliales-du-tribunal-judiciaire-de-senlis-60612",
+      "categorie": "Service public & France Services",
+      "nom": "Pôle spécialisé en matière de violence intrafamiliales du Tribunal judiciaire de Senlis",
+      "adresse": "Senlis",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "gestionnaire": "Administration publique",
+      "latitude": 49.207336,
+      "longitude": 2.587679,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60213-tribunal-judiciaire-de-senlis-60612",
+      "categorie": "Service public & France Services",
+      "nom": "Tribunal judiciaire de Senlis",
+      "adresse": "Senlis",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "telephone": "03 44 53 91 00",
+      "siteWeb": "http://www.justice.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h15 / 13h15 - 17h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.207336,
+      "longitude": 2.587679,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60213-tribunal-pour-enfants-de-senlis-60612",
+      "categorie": "Service public & France Services",
+      "nom": "Tribunal pour enfants de Senlis",
+      "adresse": "Senlis",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "telephone": "03 44 53 91 00",
+      "gestionnaire": "Administration publique",
+      "latitude": 49.207336,
+      "longitude": 2.587679,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "culture-prox-60213-musee-jacquemart-andre-60422",
+      "categorie": "Culture",
+      "sousType": "Musée",
+      "nom": "Musée Jacquemart-André",
+      "adresse": "60300 Montlognon",
+      "implantationCommuneInsee": "60422",
+      "implantationCommuneNom": "Montlognon",
+      "telephone": "03 44 54 04 02",
+      "siteWeb": "https://www.chaalis.fr",
+      "horairesTexte": "Mo-Su 11:00-18:00",
+      "latitude": 49.148238,
+      "longitude": 2.685841,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/165974292"
+      }
+    },
+    {
+      "idService": "culture-prox-60213-bibliotheque-mediatheque-montagny-sainte-felicite-60413",
+      "categorie": "Culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Montagny-Sainte-Félicité",
+      "adresse": "60950 Montagny-Sainte-Félicité",
+      "implantationCommuneInsee": "60413",
+      "implantationCommuneNom": "Montagny-Sainte-Félicité",
+      "latitude": 49.131411,
+      "longitude": 2.73787,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3649292735"
+      }
+    },
+    {
+      "idService": "culture-prox-60213-bibliotheque-mediatheque-mortefontaine-60432",
+      "categorie": "Culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Mortefontaine",
+      "adresse": "60128 Mortefontaine",
+      "implantationCommuneInsee": "60432",
+      "implantationCommuneNom": "Mortefontaine",
+      "latitude": 49.112946,
+      "longitude": 2.597265,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1643630623"
+      }
+    },
+    {
+      "idService": "culture-prox-60213-le-theatre-de-poseidon-60631",
+      "categorie": "Culture",
+      "sousType": "Lieu culturel",
+      "nom": "Le Théâtre de Poséidon",
+      "adresse": "60520 Thiers-sur-Thève",
+      "implantationCommuneInsee": "60631",
+      "implantationCommuneNom": "Thiers-sur-Thève",
+      "latitude": 49.133079,
+      "longitude": 2.572749,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/162786385"
+      }
     }
   ]
 }

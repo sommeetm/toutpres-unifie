@@ -10,19 +10,485 @@
   "lon": 2.1119,
   "services": [
     {
-      "idService": "caa51da0-9bf1-4fed-ac12-d15180a9061a",
+      "idService": "mairie-80317-mairie-fleury",
       "categorie": "Mairie & démarches",
-      "sousType": "Mairie & démarches",
+      "sousType": "Mairie",
       "nom": "Mairie - Fleury",
-      "adresse": "[{\"type_adresse\": \"Adresse\", \"complement1\": \"\", \"complement2\": \"\", \"numero_voie\": \"2 bis rue de Belleuse\", \"service_distribution\": \"\", \"code_postal\": \"80160\", \"nom_commune\": \"Fleury\", \"pays\": \"France\", \"continent\": \"Europe\", \"longitude\": \"2.120931\", \"latitude\": \"49.738774\"}]",
+      "adresse": "2bis Rue de Belleuse 80160 Fleury",
       "implantationCommuneInsee": "80317",
       "implantationCommuneNom": "Fleury",
-      "telephone": "[{\"valeur\": \"03 22 41 30 28\", \"description\": \"\"}]",
-      "siteWeb": null,
-      "horairesTexte": null,
-      "latitude": 49.7394,
-      "longitude": 2.1119,
-      "source": "Annuaire de l'administration"
+      "telephone": "03 22 41 30 28",
+      "horaires": [
+        "Lundi : 14h45 - 17h45",
+        "Jeudi : 08h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Fleury",
+      "latitude": 49.738774,
+      "longitude": 2.120931,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sante-prox-80317-pharmacie-carlier-80211",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Carlier",
+      "adresse": "15 Place du Général de Gaulle, 80160 Conty",
+      "implantationCommuneInsee": "80211",
+      "implantationCommuneNom": "Conty",
+      "telephone": "03 22 41 21 48",
+      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00,14:00-17:00; Su off",
+      "latitude": 49.740603,
+      "longitude": 2.151434,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2021939960"
+      }
+    },
+    {
+      "idService": "sante-prox-80317-cabinet-medical-80211",
+      "categorie": "Santé & urgences",
+      "sousType": "Professionnel de santé",
+      "nom": "Cabinet Médical",
+      "adresse": "80160 Conty",
+      "implantationCommuneInsee": "80211",
+      "implantationCommuneNom": "Conty",
+      "latitude": 49.740966,
+      "longitude": 2.151947,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2034935668"
+      }
+    },
+    {
+      "idService": "sante-prox-80317-pharmacie-de-quevauvillers-80656",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie de Quevauvillers",
+      "adresse": "2 ter Chaussée Thiers, 80710 Quevauvillers",
+      "implantationCommuneInsee": "80656",
+      "implantationCommuneNom": "Quevauvillers",
+      "telephone": "03 22 90 36 50",
+      "siteWeb": "https://www.pharmacie-quevauvillers.fr/",
+      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:30; Sa 08:30-12:30; Su off",
+      "latitude": 49.825387,
+      "longitude": 2.090806,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3424836864"
+      }
+    },
+    {
+      "idService": "sante-prox-80317-pharmacie-fardel-80106",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Fardel",
+      "adresse": "2 Place de la République, 80290 Blangy-sous-Poix",
+      "implantationCommuneInsee": "80106",
+      "implantationCommuneNom": "Blangy-sous-Poix",
+      "telephone": "03 22 90 01 09",
+      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:15; Sa 09:00-12:15,14:00-17:00; Su off",
+      "latitude": 49.774668,
+      "longitude": 1.982705,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6801833541"
+      }
+    },
+    {
+      "idService": "sante-prox-80317-pharmacie-anne-80106",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Anne",
+      "adresse": "4 Place du 11 Novembre, 80290 Blangy-sous-Poix",
+      "implantationCommuneInsee": "80106",
+      "implantationCommuneNom": "Blangy-sous-Poix",
+      "telephone": "03 22 90 96 23",
+      "siteWeb": "https://connect.splayce.eu/ezz012/",
+      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:15; Sa 09:00-12:15,14:00-17:00; Su off",
+      "latitude": 49.775338,
+      "longitude": 1.982036,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8142137747"
+      }
+    },
+    {
+      "idService": "sante-prox-80317-maison-de-sante-pluriprofessionnelle-80106",
+      "categorie": "Santé & urgences",
+      "sousType": "Centre / Maison de santé",
+      "nom": "Maison de santé pluriprofessionnelle",
+      "adresse": "5 Rue du Capitaine Fay, 80290 Blangy-sous-Poix",
+      "implantationCommuneInsee": "80106",
+      "implantationCommuneNom": "Blangy-sous-Poix",
+      "telephone": "03 22 90 11 11",
+      "latitude": 49.775706,
+      "longitude": 1.977804,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/290745096"
+      }
+    },
+    {
+      "idService": "decheterie-prox-80317-decheterie-de-loeuilly-80485",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Loeuilly",
+      "adresse": "80160 Ô-de-Selle",
+      "implantationCommuneInsee": "80485",
+      "implantationCommuneNom": "Ô-de-Selle",
+      "telephone": "03 22 38 95 65",
+      "gestionnaire": "TRINOVAL Syndicat Mixte Interdépartemental de Ramassage et de Traitement des OM de la Picardie Ouest",
+      "latitude": 49.782809,
+      "longitude": 2.185297,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11815803351"
+      }
+    },
+    {
+      "idService": "decheterie-prox-80317-decheterie-de-saleux-80724",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Saleux",
+      "adresse": "80480 Saleux",
+      "implantationCommuneInsee": "80724",
+      "implantationCommuneNom": "Saleux",
+      "gestionnaire": "CA Amiens Métropole",
+      "latitude": 49.854345,
+      "longitude": 2.232908,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13343134635"
+      }
+    },
+    {
+      "idService": "decheterie-prox-80317-dechetterie-de-thieulloy-l-abbaye-80754",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Thieulloy l'Abbaye",
+      "adresse": "80640 Thieulloy-l'Abbaye",
+      "implantationCommuneInsee": "80754",
+      "implantationCommuneNom": "Thieulloy-l'Abbaye",
+      "telephone": "03 22 90 36 60",
+      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:30,13:30-19:00; Su 09:00-13:00",
+      "gestionnaire": "Smirtom Picardie Ouest",
+      "latitude": 49.840353,
+      "longitude": 1.941399,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3679147733"
+      }
+    },
+    {
+      "idService": "decheterie-prox-80317-decheterie-de-salouel-80725",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Salouël",
+      "adresse": "80480 Salouël",
+      "implantationCommuneInsee": "80725",
+      "implantationCommuneNom": "Salouël",
+      "gestionnaire": "CA Amiens Métropole",
+      "latitude": 49.86616,
+      "longitude": 2.239708,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12442194752"
+      }
+    },
+    {
+      "idService": "secu-prox-80317-brigade-de-gendarmerie-poix-de-picardie-80630",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Poix-de-Picardie",
+      "adresse": "Rue de Ménesvillers 80290 Poix-de-Picardie",
+      "implantationCommuneInsee": "80630",
+      "implantationCommuneNom": "Poix-de-Picardie",
+      "telephone": "03 22 90 38 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "latitude": 49.774854,
+      "longitude": 1.99344,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-80317-brigade-de-gendarmerie-saint-sauflieu-80717",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Saint-Sauflieu",
+      "adresse": "80 Route Nationale 80160 Saint-Sauflieu",
+      "implantationCommuneInsee": "80717",
+      "implantationCommuneNom": "Saint-Sauflieu",
+      "telephone": "03 22 42 40 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "latitude": 49.790809,
+      "longitude": 2.25849,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-80317-police-municipale-saleux-80724",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Police",
+      "nom": "Police municipale - Saleux",
+      "adresse": "De Place la République 80480 Saleux",
+      "implantationCommuneInsee": "80724",
+      "implantationCommuneNom": "Saleux",
+      "telephone": "03 22 89 04 11",
+      "latitude": 49.860333,
+      "longitude": 2.240199,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-80317-police-municipale-salouel-80725",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Police",
+      "nom": "Police municipale - Salouël",
+      "adresse": "10 Rue Ferdinand Buisson 80480 Salouël",
+      "implantationCommuneInsee": "80725",
+      "implantationCommuneNom": "Salouël",
+      "telephone": "03 22 33 36 37",
+      "latitude": 49.87022,
+      "longitude": 2.243165,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-80317-point-justice-en-france-services-de-poix-de-picardie-80630",
+      "categorie": "Service public & France Services",
+      "nom": "Point -justice en france services de Poix de Picardie",
+      "adresse": "Poix-de-Picardie",
+      "implantationCommuneInsee": "80630",
+      "implantationCommuneNom": "Poix-de-Picardie",
+      "telephone": "03 22 90 19 65",
+      "horaires": [
+        "Lundi au Dimanche : 00h00 - 00h00"
+      ],
+      "gestionnaire": "Commune de Poix-de-Picardie",
+      "latitude": 49.761537,
+      "longitude": 1.973396,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-80317-france-services-poix-de-picardie-80630",
+      "categorie": "Service public & France Services",
+      "nom": "France services - Poix-de-Picardie",
+      "adresse": "16bis Route d'Aumale 80290 Poix-de-Picardie",
+      "implantationCommuneInsee": "80630",
+      "implantationCommuneNom": "Poix-de-Picardie",
+      "telephone": "03 22 90 19 65",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mardi : 08h30 - 12h00 / 13h30 - 17h00",
+        "Mercredi : 13h30 - 17h00",
+        "Jeudi au Vendredi : 08h30 - 12h00"
+      ],
+      "gestionnaire": "Commune de Poix-de-Picardie",
+      "latitude": 49.779565,
+      "longitude": 1.976714,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-80317-france-services-molliens-dreuil-80554",
+      "categorie": "Service public & France Services",
+      "nom": "France services - Molliens-Dreuil",
+      "adresse": "25 Rue du Général Leclerc 80540 Molliens-Dreuil",
+      "implantationCommuneInsee": "80554",
+      "implantationCommuneNom": "Molliens-Dreuil",
+      "telephone": "03 22 90 70 75",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 09h00 - 12h00 / 13h30 - 17h30",
+        "Mardi : 12h00 - 17h30",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi : 13h30 - 19h00",
+        "Vendredi au Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Molliens-Dreuil",
+      "latitude": 49.883948,
+      "longitude": 2.019811,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-80317-france-services-ailly-sur-noye-80010",
+      "categorie": "Service public & France Services",
+      "nom": "France services - Ailly-sur-Noye",
+      "adresse": "103 Rue Sadi Carnot 80250 Ailly-sur-Noye",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "telephone": "09 75 91 21 65",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
+      ],
+      "gestionnaire": "Commune de Ailly-sur-Noye",
+      "latitude": 49.751092,
+      "longitude": 2.359423,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-80317-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-poix-de-picardie-80630",
+      "categorie": "Service public & France Services",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Poix-de-Picardie",
+      "adresse": "14 Rue Saint Denis 80290 Poix-de-Picardie",
+      "implantationCommuneInsee": "80630",
+      "implantationCommuneNom": "Poix-de-Picardie",
+      "telephone": "03 22 50 04 50",
+      "siteWeb": "http://www.mlifega.fr",
+      "horaires": [
+        "Lundi : 13h30 - 17h30",
+        "Mardi au Jeudi : 08h45 - 12h30 / 13h30 - 17h30",
+        "Vendredi : 08h45 - 12h30 / 13h30 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.774659,
+      "longitude": 1.982871,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-80317-service-de-gestion-comptable-sgc-poix-de-picardie-quevauvillers-80630",
+      "categorie": "Service public & France Services",
+      "nom": "Service de gestion comptable (SGC) - Poix-de-Picardie - Quevauvillers",
+      "adresse": "27 Place de la République 80290 Poix-de-Picardie",
+      "implantationCommuneInsee": "80630",
+      "implantationCommuneNom": "Poix-de-Picardie",
+      "telephone": "03 22 90 00 58",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h30",
+        "Jeudi au Vendredi : 08h45 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.7755,
+      "longitude": 1.980419,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-80317-point-justice-epsm-somme-80261",
+      "categorie": "Service public & France Services",
+      "nom": "Point justice EPSM Somme",
+      "adresse": "Dury",
+      "implantationCommuneInsee": "80261",
+      "implantationCommuneNom": "Dury",
+      "gestionnaire": "Administration publique",
+      "latitude": 49.858514,
+      "longitude": 2.274577,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-80317-cap-emploi-somme-80261",
+      "categorie": "Service public & France Services",
+      "nom": "Cap emploi - Somme",
+      "adresse": "Allée de la Pépinière - Oasis 80480 Dury",
+      "implantationCommuneInsee": "80261",
+      "implantationCommuneNom": "Dury",
+      "telephone": "03 22 89 00 99",
+      "siteWeb": "https://www.capemploi-80.com/",
+      "horaires": [
+        "Lundi : 14h00 - 17h00",
+        "Mardi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.860693,
+      "longitude": 2.279808,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "culture-prox-80317-mediatheque-communautaire-de-conty-80211",
+      "categorie": "Culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Communautaire de Conty",
+      "adresse": "2 Rue des Écoles, 80160 Conty",
+      "implantationCommuneInsee": "80211",
+      "implantationCommuneNom": "Conty",
+      "latitude": 49.739522,
+      "longitude": 2.15312,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2021954663"
+      }
+    },
+    {
+      "idService": "culture-prox-80317-mediatheque-communautaire-de-quevauvillers-80656",
+      "categorie": "Culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Communautaire de Quevauvillers",
+      "adresse": "15 Rue Sainneville, 80710 Quevauvillers",
+      "implantationCommuneInsee": "80656",
+      "implantationCommuneNom": "Quevauvillers",
+      "latitude": 49.822729,
+      "longitude": 2.082928,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9917053176"
+      }
+    },
+    {
+      "idService": "culture-prox-80317-cinema-trianon-80106",
+      "categorie": "Culture",
+      "sousType": "Cinéma",
+      "nom": "Cinéma Trianon",
+      "adresse": "80290 Blangy-sous-Poix",
+      "implantationCommuneInsee": "80106",
+      "implantationCommuneNom": "Blangy-sous-Poix",
+      "latitude": 49.776333,
+      "longitude": 1.980463,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7962123598"
+      }
+    },
+    {
+      "idService": "culture-prox-80317-mediatheque-communautaire-de-poix-de-picardie-80227",
+      "categorie": "Culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Communautaire de Poix-de-Picardie",
+      "adresse": "26 Rue du Viaduc, 80290 Croixrault",
+      "implantationCommuneInsee": "80227",
+      "implantationCommuneNom": "Croixrault",
+      "latitude": 49.779372,
+      "longitude": 1.980938,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/290743594"
+      }
     }
   ]
 }

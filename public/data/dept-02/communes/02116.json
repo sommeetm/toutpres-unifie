@@ -10,19 +10,483 @@
   "lon": 3.9623,
   "services": [
     {
-      "idService": "b7ebb444-c0a7-4308-bf58-24372b8ae272",
+      "idService": "mairie-02116-mairie-braye-en-thierache",
       "categorie": "Mairie & démarches",
-      "sousType": "Mairie & démarches",
+      "sousType": "Mairie",
       "nom": "Mairie - Braye-en-Thiérache",
-      "adresse": "[{\"type_adresse\": \"Adresse\", \"complement1\": \"\", \"complement2\": \"\", \"numero_voie\": \"9 rue Principale\", \"service_distribution\": \"\", \"code_postal\": \"02140\", \"nom_commune\": \"Braye-en-Thiérache\", \"pays\": \"France\", \"continent\": \"Europe\", \"longitude\": \"3.956051\", \"latitude\": \"49.779532\"}]",
+      "adresse": "9 Rue Principale 02140 Braye-en-Thiérache",
       "implantationCommuneInsee": "02116",
       "implantationCommuneNom": "Braye-en-Thiérache",
-      "telephone": "[{\"valeur\": \"03 23 98 12 29\", \"description\": \"\"}]",
-      "siteWeb": null,
-      "horairesTexte": null,
-      "latitude": 49.7665,
-      "longitude": 3.9623,
-      "source": "Annuaire de l'administration"
+      "telephone": "03 23 98 12 29",
+      "horaires": [
+        "Mardi : 16h00 - 18h00",
+        "Vendredi : 09h30 - 12h00"
+      ],
+      "gestionnaire": "Commune de Braye-en-Thiérache",
+      "latitude": 49.779582,
+      "longitude": 3.956149,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sante-prox-02116-maison-de-sante-les-remparts-02789",
+      "categorie": "Santé & urgences",
+      "sousType": "Centre / Maison de santé",
+      "nom": "Maison de santé - Les Remparts",
+      "adresse": "8 Rue Albert Premier, 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "latitude": 49.833659,
+      "longitude": 3.908116,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13045455748"
+      }
+    },
+    {
+      "idService": "sante-prox-02116-centre-hospitalier-de-vervins-02789",
+      "categorie": "Santé & urgences",
+      "sousType": "Hôpital / Clinique",
+      "nom": "Centre Hospitalier de Vervins",
+      "adresse": "20 Place de la Liberté, 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "latitude": 49.832318,
+      "longitude": 3.902786,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1586080138"
+      }
+    },
+    {
+      "idService": "sante-prox-02116-pharmacie-de-la-thierache-02789",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie de la Thiérache",
+      "adresse": "10 Place du Général de Gaulle, 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 23 98 03 68",
+      "siteWeb": "https://pharmaciethierache.mesoigner.fr/",
+      "horairesTexte": "Mo-Fr 08:30-12:15,14:00-19:00; Sa 08:30-12:30",
+      "latitude": 49.834528,
+      "longitude": 3.906988,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1586092891"
+      }
+    },
+    {
+      "idService": "sante-prox-02116-pharmacie-du-marche-02502",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie du Marché",
+      "adresse": "24 Place de l'Hôtel de Ville, 02340 Montcornet",
+      "implantationCommuneInsee": "02502",
+      "implantationCommuneNom": "Montcornet",
+      "telephone": "03 23 21 20 19",
+      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:00; Sa 09:00-12:15,14:00-16:00; Su off",
+      "latitude": 49.695003,
+      "longitude": 4.016086,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4593612075"
+      }
+    },
+    {
+      "idService": "sante-prox-02116-pharmacie-rousseau-02666",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Rousseau",
+      "adresse": "120 Rue Gerard Adolphe Martin, 02360 Rozoy-sur-Serre",
+      "implantationCommuneInsee": "02666",
+      "implantationCommuneNom": "Rozoy-sur-Serre",
+      "telephone": "03 23 98 50 51",
+      "siteWeb": "https://www.sante.fr/pharmacie-dofficine/rozoy-sur-serre/pharmacie-rousseau",
+      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00,14:00-16:00; Su off",
+      "latitude": 49.710985,
+      "longitude": 4.129372,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/320580078"
+      }
+    },
+    {
+      "idService": "sante-prox-02116-maison-de-sante-pluridisciplinaire-02666",
+      "categorie": "Santé & urgences",
+      "sousType": "Professionnel de santé",
+      "nom": "Maison De Santé Pluridisciplinaire",
+      "adresse": "02360 Rozoy-sur-Serre",
+      "implantationCommuneInsee": "02666",
+      "implantationCommuneNom": "Rozoy-sur-Serre",
+      "latitude": 49.70985,
+      "longitude": 4.130593,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/320579176"
+      }
+    },
+    {
+      "idService": "decheterie-prox-02116-dechetterie-de-montcornet-02502",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Montcornet",
+      "adresse": "Route de Vincy, 02340 Montcornet",
+      "implantationCommuneInsee": "02502",
+      "implantationCommuneNom": "Montcornet",
+      "telephone": "03 23 21 13 31",
+      "siteWeb": "https://www.portes-de-thierache.fr/index.php/2018/09/10/dechetteries/",
+      "horairesTexte": "Mo 08:00-12:00,14:00-17:30; Tu,We,Fr,Sa 09:00-12:00,14:00-17:30; Th,Su off",
+      "gestionnaire": "CC des Portes de la Thiérache",
+      "latitude": 49.702498,
+      "longitude": 4.022204,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1193685095"
+      }
+    },
+    {
+      "idService": "decheterie-prox-02116-dechetterie-de-vervins-02341",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Vervins",
+      "adresse": "Rue Enguerrand de Coucy, 02140 Gercy",
+      "implantationCommuneInsee": "02341",
+      "implantationCommuneNom": "Gercy",
+      "telephone": "03 23 98 60 06",
+      "horairesTexte": "Apr 1-Oct 31 Mo-We 09:00-12:00,13:00-18:00; Apr 1-Oct 31 Fr-Sa 09:00-12:00,13:00-18:00; Nov 1-Mar 31 Mo-We 09:00-12:00,13:00-18:00; Nov 1-Mar 31 Fr-Sa 09:00-12:00,13:00-18:00",
+      "gestionnaire": "Communauté de communes de Thiérache du Centre",
+      "latitude": 49.827862,
+      "longitude": 3.887817,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/537007168"
+      }
+    },
+    {
+      "idService": "decheterie-prox-02116-dechetterie-de-vervins-02789",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Vervins",
+      "adresse": "1 Villa Romaine, 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "horairesTexte": "Mo-Tu 09:00-12:00,13:30-17:30; Th-Sa 09:00-12:00,13:30-17:30",
+      "gestionnaire": "Communauté de communes de Thiérache du Centre",
+      "latitude": 49.84239,
+      "longitude": 3.917031,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1419733579"
+      }
+    },
+    {
+      "idService": "decheterie-prox-02116-dechetterie-de-rozoy-sur-serre-02666",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Rozoy-sur-Serre",
+      "adresse": "Rue de la Praille, 02360 Rozoy-sur-Serre",
+      "implantationCommuneInsee": "02666",
+      "implantationCommuneNom": "Rozoy-sur-Serre",
+      "telephone": "03 23 98 16 59",
+      "siteWeb": "https://www.portes-de-thierache.fr/index.php/2018/09/10/dechetteries/",
+      "horairesTexte": "Mo 08:00-12:00,14:00-17:30; Th,Sa 09:00-12:00,14:00-17:30; Tu,We,Fr,Su off",
+      "gestionnaire": "CC des Portes de la Thiérache",
+      "latitude": 49.712759,
+      "longitude": 4.12371,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/430197573"
+      }
+    },
+    {
+      "idService": "secu-prox-02116-point-justice-de-la-gendarmerie-de-vervins-02789",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Gendarmerie",
+      "nom": "Point-justice de la Gendarmerie de Vervins",
+      "adresse": "Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 23 20 65 61",
+      "latitude": 49.834742,
+      "longitude": 3.920497,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-02116-brigade-de-gendarmerie-vervins-02789",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Vervins",
+      "adresse": "14 Rue Marc l'Escarbot 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 23 98 00 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "latitude": 49.836651,
+      "longitude": 3.917346,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-02116-police-municipale-vervins-02789",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Police",
+      "nom": "Police municipale - Vervins",
+      "adresse": "Place du Général de Gaulle 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 23 98 92 07",
+      "latitude": 49.834308,
+      "longitude": 3.906832,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-02116-point-justice-de-la-gendarmerie-montcornet-02502",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Gendarmerie",
+      "nom": "Point-justice de la Gendarmerie Montcornet",
+      "adresse": "Montcornet",
+      "implantationCommuneInsee": "02502",
+      "implantationCommuneNom": "Montcornet",
+      "telephone": "03 23 20 65 61",
+      "latitude": 49.693989,
+      "longitude": 4.016046,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-02116-france-services-vervins-02789",
+      "categorie": "Service public & France Services",
+      "nom": "France services - Vervins",
+      "adresse": "1 Rue Raoul de Coucy 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 60 09 80 82",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Commune de Vervins",
+      "latitude": 49.834503,
+      "longitude": 3.906032,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-02116-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-vervins-02789",
+      "categorie": "Service public & France Services",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Vervins",
+      "adresse": "Place du Général-de-Gaulle Mission Locale de Thiérache 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 23 98 91 48",
+      "siteWeb": "https://www.ml-thierache.org/mission-locale/notre-role/",
+      "horaires": [
+        "Lundi au Jeudi : 08h30 - 12h30 / 13h30 - 17h30",
+        "Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.8371,
+      "longitude": 3.9226,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-02116-point-d-accueil-numerique-vervins-sous-prefecture-02789",
+      "categorie": "Service public & France Services",
+      "nom": "Point d'accueil numérique - Vervins (Sous-préfecture)",
+      "adresse": "Rue Raoul de Coucy 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 60 09 80 82",
+      "siteWeb": "https://www.aisne.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.833706,
+      "longitude": 3.905112,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-02116-sous-prefecture-vervins-02789",
+      "categorie": "Service public & France Services",
+      "nom": "Sous-préfecture - Vervins",
+      "adresse": "Rue Raoul de Coucy 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 60 09 80 82",
+      "siteWeb": "https://www.aisne.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 08h45 - 12h00 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.833706,
+      "longitude": 3.905112,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-02116-chambre-de-commerce-et-d-industrie-cci-02-aisne-agence-de-vervins-02789",
+      "categorie": "Service public & France Services",
+      "nom": "Chambre de commerce et d'industrie (CCI) 02 - Aisne - Agence de Vervins",
+      "adresse": "5 Avenue du Préau 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 23 06 02 02",
+      "siteWeb": "https://hautsdefrance.cci.fr/cci-aisne/",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.834372,
+      "longitude": 3.903831,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-02116-agence-france-travail-vervins-02789",
+      "categorie": "Service public & France Services",
+      "nom": "Agence France Travail VERVINS",
+      "adresse": "23 Rue Marc l'Escarbot 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.839807,
+      "longitude": 3.917323,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-02116-point-justice-du-ccas-de-hirson-02381",
+      "categorie": "Service public & France Services",
+      "nom": "Point-justice du CCAS de Hirson",
+      "adresse": "Hirson",
+      "implantationCommuneInsee": "02381",
+      "implantationCommuneNom": "Hirson",
+      "telephone": "03 23 99 33 03",
+      "gestionnaire": "Administration publique",
+      "latitude": 49.920487,
+      "longitude": 4.080538,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-02116-caisse-d-allocations-familiales-caf-de-l-aisne-accueil-de-hirson-02381",
+      "categorie": "Service public & France Services",
+      "nom": "Caisse d'allocations familiales (Caf) de l'Aisne - accueil de Hirson",
+      "adresse": "Rue Pasteur 02500 Hirson",
+      "implantationCommuneInsee": "02381",
+      "implantationCommuneNom": "Hirson",
+      "telephone": "32 30",
+      "siteWeb": "https://www.caf.fr",
+      "horaires": [
+        "Mardi : 09h00 - 12h00",
+        "Jeudi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.924749,
+      "longitude": 4.080139,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "culture-prox-02116-cinema-piccolo-picollini-02789",
+      "categorie": "Culture",
+      "sousType": "Cinéma",
+      "nom": "Cinéma Piccolo-Picollini",
+      "adresse": "02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "latitude": 49.832825,
+      "longitude": 3.901908,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1586080143"
+      }
+    },
+    {
+      "idService": "culture-prox-02116-musee-de-la-thierache-02789",
+      "categorie": "Culture",
+      "sousType": "Musée",
+      "nom": "Musée de la Thiérache",
+      "adresse": "3 Rue du Traité de Paix, 02140 Vervins",
+      "implantationCommuneInsee": "02789",
+      "implantationCommuneNom": "Vervins",
+      "telephone": "03 23 98 94 51",
+      "siteWeb": "https://musee-de-la-thierache.jimdofree.com/",
+      "horairesTexte": "Mo 13:30-17:30; Tu-Fr 09:00-12:00,13:30-17:30; Sa 09:00-12:00",
+      "latitude": 49.834596,
+      "longitude": 3.906798,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3895217493"
+      }
+    },
+    {
+      "idService": "culture-prox-02116-mediatheque-02502",
+      "categorie": "Culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Mediathèque",
+      "adresse": "18 Place de l'Hôtel de Ville, 02340 Montcornet",
+      "implantationCommuneInsee": "02502",
+      "implantationCommuneNom": "Montcornet",
+      "telephone": "03 23 23 21 23",
+      "latitude": 49.695345,
+      "longitude": 4.015863,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4593612073"
+      }
+    },
+    {
+      "idService": "culture-prox-02116-bibliotheque-mediatheque-fontaine-les-vervins-02321",
+      "categorie": "Culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque / Médiathèque — Fontaine-lès-Vervins",
+      "adresse": "02140 Fontaine-lès-Vervins",
+      "implantationCommuneInsee": "02321",
+      "implantationCommuneNom": "Fontaine-lès-Vervins",
+      "latitude": 49.846098,
+      "longitude": 3.894624,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/336620231"
+      }
     }
   ]
 }

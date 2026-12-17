@@ -10,49 +10,552 @@
   "lon": 2.2563,
   "services": [
     {
-      "idService": "22c60adf-7f2a-421e-b773-33aefbd53460",
-      "categorie": "Service public & France Services",
-      "sousType": "Service public & France Services",
-      "nom": "Centre communal d'action sociale (CCAS) - Hermes",
-      "adresse": "[{\"type_adresse\": \"Adresse\", \"complement1\": \"\", \"complement2\": \"\", \"numero_voie\": \"19 Rue du 11 Novembre\", \"service_distribution\": \"\", \"code_postal\": \"60370\", \"nom_commune\": \"Hermes\", \"pays\": \"France\", \"continent\": \"Europe\", \"longitude\": \"2.245649\", \"latitude\": \"49.356153\"}]",
-      "implantationCommuneInsee": "60313",
-      "implantationCommuneNom": "Hermes",
-      "telephone": "[{\"valeur\": \"+33344075006\", \"description\": \"\"}]",
-      "siteWeb": null,
-      "horairesTexte": null,
-      "latitude": 49.3592,
-      "longitude": 2.2563,
-      "source": "Annuaire de l'administration"
-    },
-    {
-      "idService": "39b3b243-c6fb-4da2-baed-d42717ed9593",
-      "categorie": "Service public & France Services",
-      "sousType": "Service public & France Services",
-      "nom": "Maison du département - Oise - Hermès",
-      "adresse": "[{\"type_adresse\": \"Adresse\", \"complement1\": \"\", \"complement2\": \"Mairie\", \"numero_voie\": \"19 rue du 11 Novembre\", \"service_distribution\": \"\", \"code_postal\": \"60370\", \"nom_commune\": \"Hermès\", \"pays\": \"France\", \"continent\": \"Europe\", \"longitude\": \"2.245649\", \"latitude\": \"49.356153\"}]",
-      "implantationCommuneInsee": "60313",
-      "implantationCommuneNom": "Hermes",
-      "telephone": "[{\"valeur\": \"06 35 36 06 96\", \"description\": \"\"}]",
-      "siteWeb": null,
-      "horairesTexte": null,
-      "latitude": 49.3592,
-      "longitude": 2.2563,
-      "source": "Annuaire de l'administration"
-    },
-    {
-      "idService": "4e7046f5-f15e-4d81-b191-385937583457",
+      "idService": "mairie-60313-mairie-hermes",
       "categorie": "Mairie & démarches",
-      "sousType": "Mairie & démarches",
+      "sousType": "Mairie",
       "nom": "Mairie - Hermes",
-      "adresse": "[{\"type_adresse\": \"Adresse\", \"complement1\": \"\", \"complement2\": \"\", \"numero_voie\": \"17-19 rue du 11-Novembre\", \"service_distribution\": \"\", \"code_postal\": \"60370\", \"nom_commune\": \"Hermes\", \"pays\": \"France\", \"continent\": \"Europe\", \"longitude\": \"2.24514007568\", \"latitude\": \"49.3555984497\"}]",
+      "adresse": "19 Rue du 11 Novembre 60370 Hermes",
       "implantationCommuneInsee": "60313",
       "implantationCommuneNom": "Hermes",
-      "telephone": "[{\"valeur\": \"03 44 07 50 06\", \"description\": \"\"}]",
-      "siteWeb": "[{\"libelle\": \"\", \"valeur\": \"http://www.ville-hermes.fr\"}]",
-      "horairesTexte": null,
-      "latitude": 49.3592,
-      "longitude": 2.2563,
-      "source": "Annuaire de l'administration"
+      "telephone": "03 44 07 50 06",
+      "siteWeb": "http://www.ville-hermes.fr",
+      "horaires": [
+        "Lundi : 09h00 - 12h00",
+        "Mardi au Vendredi : 09h00 - 12h00 / 14h00 - 18h00",
+        "Samedi : 10h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Hermes",
+      "latitude": 49.356153,
+      "longitude": 2.245649,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sante-60313-pharmacie-descampeaux-2465429767",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Descampeaux",
+      "adresse": "60 Rue du 11 Novembre, 60370 Hermes",
+      "implantationCommuneInsee": "60313",
+      "implantationCommuneNom": "Hermes",
+      "telephone": "03 44 07 50 26",
+      "horairesTexte": "Mo-Fr 09:00-12:15,14:15-19:00; Sa 09:00-12:15; Su off",
+      "latitude": 49.353963,
+      "longitude": 2.242602,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2465429767"
+      }
+    },
+    {
+      "idService": "sante-prox-60313-pharmacie-de-la-mairie-60041",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie de la Mairie",
+      "adresse": "Place Maurice Segonds, 60930 Bailleul-sur-Thérain",
+      "implantationCommuneInsee": "60041",
+      "implantationCommuneNom": "Bailleul-sur-Thérain",
+      "telephone": "03 44 03 27 27",
+      "siteWeb": "https://www.evolupharm.fr/pharmacies/pharmacie-de-la-mairie-lefebvre-virginie",
+      "horairesTexte": "Mo-Fr 09:00-12:00,14:30-19:30; Sa 14:00-18:30; Su off",
+      "latitude": 49.383257,
+      "longitude": 2.223978,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11716704408"
+      }
+    },
+    {
+      "idService": "sante-prox-60313-pharmacie-de-noailles-60462",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie de Noailles",
+      "adresse": "4 Rue de Paris, 60430 Noailles",
+      "implantationCommuneInsee": "60462",
+      "implantationCommuneNom": "Noailles",
+      "telephone": "03 44 03 30 11",
+      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:30; Sa 08:30-17:00; Su off",
+      "latitude": 49.329077,
+      "longitude": 2.199878,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2454240487"
+      }
+    },
+    {
+      "idService": "sante-prox-60313-pharmacie-truptil-60103",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Truptil",
+      "adresse": "11 Place du 11 Novembre, 60510 Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "telephone": "03 44 07 90 05",
+      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00,14:00-17:00; Su off",
+      "latitude": 49.408509,
+      "longitude": 2.250774,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/175180747"
+      }
+    },
+    {
+      "idService": "sante-prox-60313-pharmacie-cordier-60103",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Cordier",
+      "adresse": "11 Rue du Général de Gaulle, 60510 Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "telephone": "03 44 07 90 10",
+      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00,14:00-17:00; Su off",
+      "latitude": 49.409467,
+      "longitude": 2.25035,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1858173425"
+      }
+    },
+    {
+      "idService": "sante-prox-60313-pharmacie-vermont-60439",
+      "categorie": "Santé & urgences",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Vermont",
+      "adresse": "15 Place du Docteur Avinin, 60250 Mouy",
+      "implantationCommuneInsee": "60439",
+      "implantationCommuneNom": "Mouy",
+      "telephone": "03 44 56 50 10",
+      "horairesTexte": "Mo-Fr 08:30-12:15,14:00-19:00; Sa 08:30-12:15,14:00-18:00; Su off",
+      "latitude": 49.319821,
+      "longitude": 2.320139,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/236397522"
+      }
+    },
+    {
+      "idService": "sante-prox-60313-centre-maison-de-sante-mouy-60439",
+      "categorie": "Santé & urgences",
+      "sousType": "Centre / Maison de santé",
+      "nom": "Centre / Maison de santé — Mouy",
+      "adresse": "60250 Mouy",
+      "implantationCommuneInsee": "60439",
+      "implantationCommuneNom": "Mouy",
+      "latitude": 49.316859,
+      "longitude": 2.321486,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/236393341"
+      }
+    },
+    {
+      "idService": "decheterie-60313-dechetterie-d-hemers-7556308822",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie d'Hemers",
+      "adresse": "Rue du Moulin de L'Isle, 60370 Hermes",
+      "implantationCommuneInsee": "60313",
+      "implantationCommuneNom": "Hermes",
+      "telephone": "03 44 15 68 03",
+      "siteWeb": "https://www.beauvaisis.fr/collecte-des-dechets/les-dechetteries.html",
+      "horairesTexte": "We 09:00-11:50; Fr 14:00-16:50; Sa 09:00-11:50,14:00-16:50; Mo,Tu,Th,Su off",
+      "gestionnaire": "Communauté d'agglomération du Beauvaisis",
+      "latitude": 49.35114,
+      "longitude": 2.263105,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7556308822"
+      }
+    },
+    {
+      "idService": "decheterie-prox-60313-dechetterie-de-villers-saint-sepulcre-60685",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Villers-Saint-Sépulcre",
+      "adresse": "60134 Villers-Saint-Sépulcre",
+      "implantationCommuneInsee": "60685",
+      "implantationCommuneNom": "Villers-Saint-Sépulcre",
+      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-villers-saint-sepulcre/",
+      "horairesTexte": "Mo 14:00-18:00; Tu,We,Fr,Sa 09:00-12:00,14:00-18:00; Th,Su off; PH off",
+      "gestionnaire": "Smdo",
+      "latitude": 49.360965,
+      "longitude": 2.22381,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1189799813"
+      }
+    },
+    {
+      "idService": "decheterie-prox-60313-dechetterie-intercommunale-de-bailleul-sur-therain-60041",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie Intercommunale de Bailleul-sur-Thérain",
+      "adresse": "60930 Bailleul-sur-Thérain",
+      "implantationCommuneInsee": "60041",
+      "implantationCommuneNom": "Bailleul-sur-Thérain",
+      "telephone": "03 44 15 68 03",
+      "siteWeb": "https://www.beauvaisis.fr/collecte-des-dechets/les-dechetteries.html",
+      "horairesTexte": "Mo 14:00-16:50; Tu,Th-Sa 09:00-12:50,14:00-16:50; We,Su off",
+      "gestionnaire": "Communauté d'agglomération du Beauvaisis",
+      "latitude": 49.390912,
+      "longitude": 2.250155,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1189581588"
+      }
+    },
+    {
+      "idService": "decheterie-prox-60313-dechetterie-de-bury-60116",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Bury",
+      "adresse": "60250 Bury",
+      "implantationCommuneInsee": "60116",
+      "implantationCommuneNom": "Bury",
+      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-bury/",
+      "horairesTexte": "Mo 14:00-18:00; Tu-Sa 09:00-12:00,14:00-18:00; Su off; PH off",
+      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
+      "latitude": 49.314478,
+      "longitude": 2.332583,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/253828220"
+      }
+    },
+    {
+      "idService": "decheterie-prox-60313-dechetterie-de-abbecourt-60002",
+      "categorie": "Déchèterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Abbecourt",
+      "adresse": "Rue du Moulin, 60430 Abbecourt",
+      "implantationCommuneInsee": "60002",
+      "implantationCommuneNom": "Abbecourt",
+      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-abbecourt/",
+      "horairesTexte": "Mo 14:00-18:00; Tu,We,Fr,Sa 09:00-12:00,14:00-18:00; Th,Su off; PH off",
+      "gestionnaire": "Smdo",
+      "latitude": 49.352987,
+      "longitude": 2.142864,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/234417516"
+      }
+    },
+    {
+      "idService": "secu-prox-60313-brigade-de-gendarmerie-noailles-60462",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Noailles",
+      "adresse": "3 Imp les Vignes de Longvilliers 60430 Noailles",
+      "implantationCommuneInsee": "60462",
+      "implantationCommuneNom": "Noailles",
+      "telephone": "03 44 03 55 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "latitude": 49.329258,
+      "longitude": 2.215424,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-60313-brigade-de-gendarmerie-bresles-60103",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Bresles",
+      "adresse": "39 Rue René Coty 60510 Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "telephone": "03 44 07 87 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "latitude": 49.406486,
+      "longitude": 2.239465,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-60313-police-municipale-bresles-60103",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Police",
+      "nom": "Police municipale - Bresles",
+      "adresse": "Cour du Château 60510 Bresles",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "latitude": 49.408884,
+      "longitude": 2.252239,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "secu-prox-60313-brigade-de-gendarmerie-mouy-60439",
+      "categorie": "Gendarmerie & police",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Mouy",
+      "adresse": "1 Rue Fernand Derobert 60250 Mouy",
+      "implantationCommuneInsee": "60439",
+      "implantationCommuneNom": "Mouy",
+      "telephone": "03 44 26 00 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "latitude": 49.320855,
+      "longitude": 2.316697,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60313-france-services-mouy-60439",
+      "categorie": "Service public & France Services",
+      "nom": "France services - Mouy",
+      "adresse": "10 Rue Jules Ferry 60250 Mouy",
+      "implantationCommuneInsee": "60439",
+      "implantationCommuneNom": "Mouy",
+      "telephone": "03 44 72 72 34",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mardi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Mouy",
+      "latitude": 49.31813,
+      "longitude": 2.32044,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60313-france-services-therdonne-60628",
+      "categorie": "Service public & France Services",
+      "nom": "France services - Therdonne",
+      "adresse": "1 Place Amedee Langlet 60510 Therdonne",
+      "implantationCommuneInsee": "60628",
+      "implantationCommuneNom": "Therdonne",
+      "telephone": "03 44 07 73 19",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 09h30 - 12h00 / 14h00 - 19h00",
+        "Mardi : 09h30 - 12h00 / 14h00 - 17h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi : 09h30 - 12h00 / 14h00 - 19h00",
+        "Vendredi : 09h30 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h30 - 12h30"
+      ],
+      "gestionnaire": "Commune de Therdonne",
+      "latitude": 49.418872,
+      "longitude": 2.157774,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60313-france-services-clermont-de-l-oise-60157",
+      "categorie": "Service public & France Services",
+      "nom": "France services - Clermont de l'Oise",
+      "adresse": "Square Marcel Pagnol 60600 Clermont",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "telephone": "07 85 16 23 11",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Clermont",
+      "latitude": 49.384417,
+      "longitude": 2.40183,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60313-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-mouy-60439",
+      "categorie": "Service public & France Services",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Mouy",
+      "adresse": "7 Place du Docteur Avinin 60250 Mouy",
+      "implantationCommuneInsee": "60439",
+      "implantationCommuneNom": "Mouy",
+      "telephone": "03 44 68 27 27",
+      "siteWeb": "https://mission-locale-clermont.fr/",
+      "gestionnaire": "Administration publique",
+      "latitude": 49.319287,
+      "longitude": 2.320459,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60313-service-des-impots-des-entreprises-sie-clermont-de-l-oise-60157",
+      "categorie": "Service public & France Services",
+      "nom": "Service des impôts des entreprises (SIE) - Clermont-de-l'Oise",
+      "adresse": "11 Rue des Sables 60600 Clermont",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "telephone": "08 06 80 78 07",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15 / 13h30 - 16h00",
+        "Jeudi au Vendredi : 08h45 - 12h15 / 13h30 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.382345,
+      "longitude": 2.402645,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60313-tresorerie-hospitaliere-de-clermont-60157",
+      "categorie": "Service public & France Services",
+      "nom": "Trésorerie hospitalière de Clermont",
+      "adresse": "11 Rue des Sables 60600 Clermont",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "telephone": "03 44 19 21 60",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "horaires": [
+        "Lundi au Mardi : 08h45 - 12h15",
+        "Jeudi au Vendredi : 08h45 - 12h15"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.382345,
+      "longitude": 2.402645,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60313-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-clermont-60157",
+      "categorie": "Service public & France Services",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Clermont",
+      "adresse": "3 rue Gérard-Philipe Mission locale du Clermontois du Liancourtois et de la vallée du Thérain 60600 Clermont",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "telephone": "03 44 68 27 27",
+      "siteWeb": "https://mission-locale-clermont.fr/",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00 / 13h30 - 17h00",
+        "Vendredi : 09h00 - 16h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.3782,
+      "longitude": 2.4099,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "sp-fs-prox-60313-sous-prefecture-clermont-de-l-oise-60157",
+      "categorie": "Service public & France Services",
+      "nom": "Sous-préfecture - Clermont-de-l'Oise",
+      "adresse": "6 Rue Georges Fleury 60600 Clermont",
+      "implantationCommuneInsee": "60157",
+      "implantationCommuneNom": "Clermont",
+      "telephone": "03 44 06 12 60",
+      "siteWeb": "https://www.oise.gouv.fr/",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h00",
+        "Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "latitude": 49.376263,
+      "longitude": 2.414121,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      }
+    },
+    {
+      "idService": "culture-60313-bibliotheque-6409630940",
+      "categorie": "Culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "Sente des Écoles, 60370 Hermes",
+      "implantationCommuneInsee": "60313",
+      "implantationCommuneNom": "Hermes",
+      "latitude": 49.355832,
+      "longitude": 2.250677,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6409630940"
+      }
+    },
+    {
+      "idService": "culture-prox-60313-musee-moulin-de-la-brosserie-60574",
+      "categorie": "Culture",
+      "sousType": "Musée",
+      "nom": "Musée-moulin de la Brosserie",
+      "adresse": "60370 Saint-Félix",
+      "implantationCommuneInsee": "60574",
+      "implantationCommuneNom": "Saint-Félix",
+      "telephone": "06 21 14 27 68",
+      "siteWeb": "https://www.moulin-musee-brosserie.fr/",
+      "horairesTexte": "Apr-Dec: Su[1],Su[3] 15:00-01:00",
+      "latitude": 49.343177,
+      "longitude": 2.281601,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2024000466"
+      }
+    },
+    {
+      "idService": "culture-prox-60313-mediatheque-60685",
+      "categorie": "Culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "60134 Villers-Saint-Sépulcre",
+      "implantationCommuneInsee": "60685",
+      "implantationCommuneNom": "Villers-Saint-Sépulcre",
+      "latitude": 49.367083,
+      "longitude": 2.213526,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12284221026"
+      }
+    },
+    {
+      "idService": "culture-prox-60313-mediatheque-benoite-groult-60041",
+      "categorie": "Culture",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Benoîte Groult",
+      "adresse": "Rue du Mont César, 60930 Bailleul-sur-Thérain",
+      "implantationCommuneInsee": "60041",
+      "implantationCommuneNom": "Bailleul-sur-Thérain",
+      "telephone": "03 44 07 31 97",
+      "siteWeb": "https://www.bailleulsurtherain.fr/homepage/culture-sport-et-loisirs/mediatheque-benoite-groult/",
+      "latitude": 49.383883,
+      "longitude": 2.229012,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12282668525"
+      }
+    },
+    {
+      "idService": "culture-prox-60313-musee-du-graveur-joly-clare-60504",
+      "categorie": "Culture",
+      "sousType": "Musée",
+      "nom": "Musée du graveur Joly-Clare",
+      "adresse": "60430 Ponchon",
+      "implantationCommuneInsee": "60504",
+      "implantationCommuneNom": "Ponchon",
+      "latitude": 49.345408,
+      "longitude": 2.196326,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6253374182"
+      }
     }
   ]
 }
