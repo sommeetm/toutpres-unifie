@@ -38,7 +38,7 @@ const NEARBY_QUOTAS_BY_TYPE = {
 };
 
 const EXCLUDED_HEALTH_PATTERN =
-  /\b(pole\s+performance|pole\s+ressources\s+humaines|pole\s+strategie|achats|finances|affaires\s+medicales|direction\s+generale|enseignement\s+et\s+soins|ars\b|agence\s+regionale|cpam\b|caisse\s+primaire|assurance\s+maladie|medecine\s+du\s+travail|sante\s+au\s+travail|interentreprises|laboratoire|clinique|dentiste|chirurgien\s+dentiste|infirmier|kinesitherapeute|orthophoniste|veterinaire|ehpad|maison\s+de\s+retraite|pmi\b|vaccination|cegidd|cmp\b)\b/;
+  /\b(pole\s+performance|pole\s+ressources\s+humaines|pole\s+strategie|achats|finances|affaires\s+medicales|direction\s+generale|enseignement\s+et\s+soins|ars\b|agence\s+regionale|cpam\b|caisse\s+primaire|assurance\s+maladie|medecine\s+du\s+travail|sante\s+au\s+travail|interentreprises|laboratoire|clinique|dentiste|chirurgien\s+dentiste|infirmier|kinesitherapeute|orthophoniste|veterinaire|ehpad|maison\s+de\s+retraite|pmi\b|vaccination|cegidd|cmp\b|cooperative|agricole|exploitation\s+agricole|scea|gaec|EARL)\b/i;
 
 const HEALTH_ACRONYMS = new Set([
   "CHU",
@@ -190,6 +190,13 @@ function normalizeStreetKey(rawStreet) {
     .trim();
 }
 
+function isExcludedHealthEntry(item) {
+  const combined = [item.nom || "", item.gestionnaire || "", item.adresse || ""]
+    .join(" ")
+    .trim();
+  return EXCLUDED_HEALTH_PATTERN.test(normalizeKeyPart(combined));
+}
+
 function classifyAllowedHealthType(nomNorm, hint = "") {
   const combined = `${nomNorm || ""} ${normalizeKeyPart(hint || "")}`.trim();
   if (!combined || EXCLUDED_HEALTH_PATTERN.test(combined)) {
@@ -205,7 +212,7 @@ function classifyAllowedHealthType(nomNorm, hint = "") {
   }
 
   if (
-    /\b(maison\s+de\s+sante|maison\s+medicale|msp\b|pole\s+de\s+sante|sana\s+terra|health\s+centre|clinic)\b/.test(
+    /\b(maison\s+de\s+sante|maison\s+medicale|msp\b|pole\s+de\s+sante|health\s+centre|clinic)\b/.test(
       combined
     )
   ) {
@@ -223,50 +230,12 @@ function classifyAllowedHealthType(nomNorm, hint = "") {
   return null;
 }
 
-function applyOfficialHealthOverrides(item) {
-  const formattedItem = {
+function normalizeHealthRecord(item) {
+  return {
     ...item,
     nom: formatHealthTitle(item.nom),
+    telephone: item.telephone ? formatPhoneFr(item.telephone) || item.telephone : null,
   };
-  const nomNorm = normalizeKeyPart(formattedItem.nom);
-
-  // 1. CHU Amiens-Picardie : nom et adresse officiels
-  if (
-    formattedItem.codeInsee === "80021" &&
-    formattedItem.type === "hopital" &&
-    /\b(chu|centre\s+hospitalier\s+universitaire)\b/.test(nomNorm)
-  ) {
-    return {
-      ...formattedItem,
-      id: "chu-amiens-picardie-80021",
-      idService: "chu-amiens-picardie-80021",
-      nom: "Centre hospitalier universitaire (CHU) Amiens-Picardie",
-      adresse: "1 Rue du Professeur Christian Cabrol, 80000 Amiens",
-      codePostal: "80000",
-      telephone: formattedItem.telephone || "03 22 08 80 00",
-      siteWeb: formattedItem.siteWeb || "https://www.chu-amiens.fr/",
-      latitude: 49.87324,
-      longitude: 2.26348,
-    };
-  }
-
-  // 2. Maison médicale Sana Terra à Hangest-en-Santerre (80413 / CP 80134)
-  if (
-    formattedItem.codeInsee === "80413" &&
-    formattedItem.type === "maison_sante" &&
-    /\bsana\s+terra\b/.test(nomNorm)
-  ) {
-    return {
-      ...formattedItem,
-      id: "maison-medicale-sana-terra-80413",
-      idService: "maison-medicale-sana-terra-80413",
-      nom: "Maison médicale Sana Terra",
-      adresse: "11 Rue du Quesnel, 80134 Hangest-en-Santerre",
-      codePostal: "80134",
-    };
-  }
-
-  return formattedItem;
 }
 
 function getCommuneCode(c) {
@@ -453,7 +422,7 @@ function buildItemsFromPreExtracted(
       const combinedContext = `${complementClean} ${raisonSocialeClean}`.trim();
       const normContext = normalizeKeyPart(combinedContext);
       if (
-        /\b(maison\s+de\s+sante|maison\s+medicale|msp|pole\s+de\s+sante|sana\s+terra)\b/.test(
+        /\b(maison\s+de\s+sante|maison\s+medicale|msp|pole\s+de\s+sante)\b/.test(
           normContext
         )
       ) {
@@ -524,10 +493,7 @@ function buildItemsFromPreExtracted(
 
     if (cab.structureLabels.size > 0) {
       const labels = Array.from(cab.structureLabels);
-      const hasSanaTerra = labels.some((l) => /\bsana\s+terra\b/i.test(l));
-      const maisonNom = hasSanaTerra
-        ? "Maison médicale Sana Terra"
-        : formatHealthTitle(labels[0]);
+      const maisonNom = formatHealthTitle(labels[0]);
       const maisonId = `maison-sante-${cab.communeCode}-${slugify(cabKey)}`;
 
       items.push({
@@ -665,7 +631,6 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
     { q: "pharmacie", maxPages: 8 },
     { q: "maison de sante", maxPages: 4 },
     { q: "maison medicale", maxPages: 4 },
-    { q: "sana terra", maxPages: 1 },
     { q: "centre hospitalier", maxPages: 3 },
   ];
 
@@ -744,7 +709,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
               ? `sirene-sante-${siret}`
               : `sirene-sante-${communeCode}-${slugify(nom)}`;
 
-            items.push({
+            const candidate = {
               id,
               idService: siret ? `siret:${siret}` : id,
               categorie: "Santé",
@@ -795,7 +760,10 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
                 `Code INSEE : ${communeCode}`,
                 ...(siret ? [`SIRET : ${siret}`] : []),
               ],
-            });
+            };
+
+            if (isExcludedHealthEntry(candidate)) continue;
+            items.push(candidate);
           }
         }
 
@@ -812,7 +780,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
 }
 
 async function fetchOsmSante(deptCode, communesBase, communesByCode) {
-  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"="pharmacy"](area.d);nwr["healthcare"~"centre|clinic|doctor|hospital"](area.d);nwr["name"~"pharmacie|maison de sante|maison medicale|sana terra",i](area.d););out center tags;`;
+  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"="pharmacy"](area.d);nwr["healthcare"~"centre|clinic|doctor|hospital"](area.d);nwr["name"~"pharmacie|maison de sante|maison medicale",i](area.d););out center tags;`;
   const endpoints = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
@@ -878,7 +846,7 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
         const osmId = `${el.type}/${el.id}`;
         const id = `osm-sante-${communeCode}-${slugify(`${nom}-${osmId}`)}`;
 
-        items.push({
+        const candidate = {
           id,
           idService: `osm:${osmId}`,
           categorie: "Santé",
@@ -927,7 +895,10 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
             `Source : OpenStreetMap (${osmId})`,
             `Code INSEE : ${communeCode}`,
           ],
-        });
+        };
+
+        if (isExcludedHealthEntry(candidate)) continue;
+        items.push(candidate);
       }
 
       return items;
@@ -1003,7 +974,7 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
 
       const id = `sp-sante-${insee}-${slugify(nom)}`;
 
-      items.push({
+      const candidate = {
         id,
         idService: id,
         categorie: "Santé",
@@ -1050,7 +1021,10 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
           `Code INSEE : ${insee}`,
           ...(email ? [`Courriel : ${email}`] : []),
         ],
-      });
+      };
+
+      if (isExcludedHealthEntry(candidate)) continue;
+      items.push(candidate);
     }
 
     offset += limit;
@@ -1060,13 +1034,6 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
 }
 
 function buildDedupeKey(item) {
-  if (
-    item.idService &&
-    (String(item.idService).startsWith("chu-amiens-picardie") ||
-      String(item.idService).startsWith("maison-medicale-sana-terra"))
-  ) {
-    return item.idService;
-  }
   const streetKey = normalizeStreetKey(item.adresse || "");
   const nomKey = normalizeKeyPart(item.nom || "");
   return [
@@ -1109,7 +1076,7 @@ function mergeItems(existing, incoming) {
   merged.statutVerification = "confirme";
   merged.rattachement = "confirme";
 
-  return applyOfficialHealthOverrides(merged);
+  return normalizeHealthRecord(merged);
 }
 
 function getHealthPriority(type) {
@@ -1143,26 +1110,19 @@ export async function collectSante(deptCode, communesBase) {
     communesBase,
     communesByCode
   );
+
   const allRaw = [
     ...preExtractedItems,
     ...sireneItems,
     ...osmItems,
     ...servicePublicItems,
-  ];
-
-  console.log(
-    `[Santé debug] communesBase=${communesBase.length}, communesByCode=${communesByCode.size}, raw(cache=${preExtractedItems.length}, sirene=${sireneItems.length}, osm=${osmItems.length}, sp=${servicePublicItems.length})`
-  );
+  ].filter((item) => !isExcludedHealthEntry(item));
 
   for (const rawItem of allRaw) {
     if (!ALLOWED_HEALTH_TYPES.has(rawItem.type)) continue;
-    let normalizedItem = applyOfficialHealthOverrides({ ...rawItem });
+    let normalizedItem = normalizeHealthRecord({ ...rawItem });
 
-    const isProtectedOverride =
-      normalizedItem.idService === "chu-amiens-picardie-80021" ||
-      normalizedItem.idService === "maison-medicale-sana-terra-80413";
-
-    if (normalizedItem.adresse && !isProtectedOverride) {
+    if (normalizedItem.adresse) {
       try {
         const banCheck = await geocodeAndVerifyCommune({
           adresse: normalizedItem.adresse,
@@ -1182,6 +1142,8 @@ export async function collectSante(deptCode, communesBase) {
       }
     }
 
+    if (isExcludedHealthEntry(normalizedItem)) continue;
+
     const key = buildDedupeKey(normalizedItem);
     if (dedupeMap.has(key)) {
       dedupeMap.set(key, mergeItems(dedupeMap.get(key), normalizedItem));
@@ -1191,14 +1153,10 @@ export async function collectSante(deptCode, communesBase) {
   }
 
   const directItems = Array.from(dedupeMap.values()).filter(
-    (item) => item.statutVerification !== "non_confirme"
+    (item) =>
+      item.statutVerification !== "non_confirme" &&
+      !isExcludedHealthEntry(item)
   );
-
-  const countByTypeDirect = directItems.reduce(
-    (acc, it) => ({ ...acc, [it.type]: (acc[it.type] || 0) + 1 }),
-    {}
-  );
-  console.log(`[Santé debug] directItems par type :`, countByTypeDirect);
 
   let totalPublished = 0;
   let totalProximite = 0;
