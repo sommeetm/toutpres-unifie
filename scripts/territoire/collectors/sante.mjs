@@ -15,12 +15,7 @@ import { fetchWithRetry, sleep } from "../lib/io.mjs";
 import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
-const RAW_SANTE_CACHE_PATH = path.join(
-  process.cwd(),
-  ".cache",
-  "territoire",
-  "sante-somme-raw.json"
-);
+const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
 
 const ALLOWED_HEALTH_TYPES = new Set([
   "hopital",
@@ -259,12 +254,16 @@ function normalizeHealthRecord(item) {
   return {
     ...item,
     nom: formatHealthTitle(item.nom),
-    telephone: item.telephone ? formatPhoneFr(item.telephone) || item.telephone : null,
+    telephone: item.telephone
+      ? formatPhoneFr(item.telephone) || item.telephone
+      : null,
   };
 }
 
 function getCommuneCode(c) {
-  return cleanText(c?.code || c?.codeInsee || c?.code_commune || c?.insee || "");
+  return cleanText(
+    c?.code || c?.codeInsee || c?.code_commune || c?.insee || ""
+  );
 }
 
 function findNearestCommune(lat, lon, communesBase, maxKm = 6) {
@@ -316,24 +315,37 @@ function resolveCommune(
   }
 
   if (normCity) {
-    const match = communesBase.find((c) => normalizeKeyPart(c.nom) === normCity);
+    const match = communesBase.find(
+      (c) => normalizeKeyPart(c.nom) === normCity
+    );
     if (match) return match;
   }
 
   return null;
 }
 
-async function readPreExtractedSanteCache() {
-  try {
-    const raw = await fs.readFile(RAW_SANTE_CACHE_PATH, "utf-8");
-    const parsed = JSON.parse(raw);
-    return {
-      ameli: Array.isArray(parsed?.ameli) ? parsed.ameli : [],
-      finess: Array.isArray(parsed?.finess) ? parsed.finess : [],
-    };
-  } catch {
-    return { ameli: [], finess: [] };
+async function readPreExtractedSanteCache(deptCode) {
+  const candidates = [
+    path.join(CACHE_DIR, `sante-${String(deptCode || "").toLowerCase()}-raw.json`),
+    ...(String(deptCode) === "80"
+      ? [path.join(CACHE_DIR, "sante-somme-raw.json")]
+      : []),
+  ];
+
+  for (const filePath of candidates) {
+    try {
+      const raw = await fs.readFile(filePath, "utf-8");
+      const parsed = JSON.parse(raw);
+      return {
+        ameli: Array.isArray(parsed?.ameli) ? parsed.ameli : [],
+        finess: Array.isArray(parsed?.finess) ? parsed.finess : [],
+      };
+    } catch {
+      // Essayer la candidate suivante
+    }
   }
+
+  return { ameli: [], finess: [] };
 }
 
 function buildItemsFromPreExtracted(
@@ -867,7 +879,9 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
 
         const cp = cleanText(tags["addr:postcode"] || "") || commune.codePostal;
         const rue = cleanText(
-          [tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" ")
+          [tags["addr:housenumber"], tags["addr:street"]]
+            .filter(Boolean)
+            .join(" ")
         );
         const adresse =
           cleanText([rue, cp, commune.nom].filter(Boolean).join(", ")) ||
@@ -1121,14 +1135,16 @@ function getHealthPriority(type) {
 export async function collectSante(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const communesByCode = new Map(
-    communesBase.map((c) => [getCommuneCode(c), c]).filter(([k]) => Boolean(k))
+    communesBase
+      .map((c) => [getCommuneCode(c), c])
+      .filter(([k]) => Boolean(k))
   );
   const byInsee = new Map();
   const dedupeMap = new Map();
 
   const [rawCache, sireneItems, osmItems, servicePublicItems] =
     await Promise.all([
-      readPreExtractedSanteCache(),
+      readPreExtractedSanteCache(cleanDept),
       fetchSireneSante(cleanDept, communesBase, communesByCode),
       fetchOsmSante(cleanDept, communesBase, communesByCode),
       fetchServicePublicSante(cleanDept, communesByCode),
@@ -1149,28 +1165,7 @@ export async function collectSante(deptCode, communesBase) {
 
   for (const rawItem of allRaw) {
     if (!ALLOWED_HEALTH_TYPES.has(rawItem.type)) continue;
-    let normalizedItem = normalizeHealthRecord({ ...rawItem });
-
-    if (normalizedItem.adresse) {
-      try {
-        const banCheck = await geocodeAndVerifyCommune({
-          adresse: normalizedItem.adresse,
-          codeInsee: normalizedItem.codeInsee,
-          codePostalFallback: normalizedItem.codePostal,
-        });
-
-        normalizedItem = {
-          ...normalizedItem,
-          adresse: banCheck.adresseNormalisee || normalizedItem.adresse,
-          codePostal: banCheck.codePostal || normalizedItem.codePostal || null,
-          latitude: banCheck.latitude ?? normalizedItem.latitude ?? null,
-          longitude: banCheck.longitude ?? normalizedItem.longitude ?? null,
-        };
-      } catch {
-        // Conserver les coordonnées initiales si la BAN ne répond pas
-      }
-    }
-
+    const normalizedItem = normalizeHealthRecord({ ...rawItem });
     if (isExcludedHealthEntry(normalizedItem)) continue;
 
     const key = buildDedupeKey(normalizedItem);
@@ -1181,11 +1176,46 @@ export async function collectSante(deptCode, communesBase) {
     }
   }
 
-  const directItems = Array.from(dedupeMap.values()).filter(
-    (item) =>
-      item.statutVerification !== "non_confirme" &&
-      !isExcludedHealthEntry(item)
-  );
+  const banCache = new Map();
+  const directItems = [];
+
+  for (const item of dedupeMap.values()) {
+    let enriched = item;
+    if (enriched.adresse) {
+      const banKey = `${enriched.codeInsee}|${normalizeKeyPart(enriched.adresse)}`;
+      if (!banCache.has(banKey)) {
+        try {
+          const banCheck = await geocodeAndVerifyCommune({
+            adresse: enriched.adresse,
+            codeInsee: enriched.codeInsee,
+            codePostalFallback: enriched.codePostal,
+          });
+          banCache.set(banKey, banCheck);
+          await sleep(80);
+        } catch {
+          banCache.set(banKey, null);
+        }
+      }
+
+      const banCheck = banCache.get(banKey);
+      if (banCheck) {
+        enriched = {
+          ...enriched,
+          adresse: banCheck.adresseNormalisee || enriched.adresse,
+          codePostal: banCheck.codePostal || enriched.codePostal || null,
+          latitude: banCheck.latitude ?? enriched.latitude ?? null,
+          longitude: banCheck.longitude ?? enriched.longitude ?? null,
+        };
+      }
+    }
+
+    if (
+      enriched.statutVerification !== "non_confirme" &&
+      !isExcludedHealthEntry(enriched)
+    ) {
+      directItems.push(enriched);
+    }
+  }
 
   let totalPublished = 0;
   let totalProximite = 0;
