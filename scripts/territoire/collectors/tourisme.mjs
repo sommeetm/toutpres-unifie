@@ -1,19 +1,19 @@
-// collectors/tourisme.mjs : DATAtourisme (dynamique par région) + Atout France + OpenStreetMap + vignettes Wikimedia Commons
+// collectors/tourisme.mjs : DATAtourisme + Atout France + OpenStreetMap + vignettes libres Wikimedia Commons
 import { cleanText, extractEmail, extractSiteWeb, formatPhoneFr, slugify } from "../lib/formatters.mjs";
 import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
-import {
-  COLLECTOR_DEFAULTS,
-  normalizeDeptCode,
-  resolveDepartementMeta,
-} from "../lib/territoires-config.mjs";
-import { attachProximityServices, haversineKm } from "../lib/proximite.mjs";
-import { norm, getText, getJson, parseCsv } from "./culture.mjs";
+import { norm, km, getText, getJson, parseCsv } from "./culture.mjs";
 
 const LABEL = "Tourisme";
 const TODAY = new Date().toISOString().slice(0, 10);
+const MIN_DIRECT = 60;
 const CONCURRENCY = 5;
-const QUOTAS = COLLECTOR_DEFAULTS.tourismeQuotas;
-
+// [nombre maximal par commune, rayon en km]
+const QUOTAS = {
+  office: [2, 45],
+  maison_tourisme: [1, 45],
+  hebergement: [3, 25],
+  camping: [2, 35],
+};
 const ATOUT =
   "https://data.classement.atout-france.fr/static/exportHebergementsClasses/hebergements_classes.csv";
 const DT_PAGE =
@@ -126,6 +126,7 @@ function formatOpeningHoursFr(raw) {
   return parts.length ? parts.join(" · ") : cleaned;
 }
 
+// Exclut les réserves naturelles sans structure d'accueil (ex. Réserve Naturelle Nationale de l'Étang Saint-Ladre)
 function isExcludedNatureArea(nom, classes = "") {
   const n = norm(nom);
   const c = norm(classes);
@@ -210,6 +211,7 @@ async function mapWithConcurrency(items, limit, worker) {
   return results;
 }
 
+// Récupère une vignette libre de droits (320px) depuis Wikimedia Commons via tag OSM image/wikimedia_commons ou Wikidata
 async function resolveFreeThumbnail({ osmImage, wikimediaCommons, wikidata }, cache) {
   const rawRef = cleanText(osmImage || wikimediaCommons || "");
   let fileTitle = null;
@@ -264,51 +266,47 @@ async function resolveFreeThumbnail({ osmImage, wikimediaCommons, wikidata }, ca
   return task;
 }
 
-async function fromDatatourisme(dept, deptMeta) {
-  const csvTitle = deptMeta?.datatourismeCsvTitle;
-  if (!csvTitle) {
-    return [];
-  }
+async function fromDatatourisme(dept) {
   const meta = await getJson(
     "https://www.data.gouv.fr/api/1/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques/",
     { timeoutMs: 30000 }
   );
-  const url = meta.resources?.find((r) => r.title === csvTitle)?.url;
-  if (!url) throw new Error(`fichier ${csvTitle} introuvable`);
+  const url = meta.resources?.find((r) => r.title === "datatourisme-reg-hdf.csv")?.url;
+  if (!url) throw new Error("fichier datatourisme-reg-hdf.csv introuvable");
   const rows = parseCsv(await getText(url, { timeoutMs: 180000 }));
   const keys = Object.keys(rows[0] || {});
   const col = (re) => keys.find((k) => re.test(k));
   const c = {
-    nom: col(/^nom/),
-    types: col(/categorie/),
-    lat: col(/^latitude/),
-    lon: col(/^longitude/),
-    adresse: col(/^adresse/),
-    lieu: col(/code_postal/),
-    contacts: col(/contact/),
-    horaires: col(/ouverture|horaire/i),
+    nom: col(/^nom/i),
+    types: col(/categorie/i),
+    lat: col(/^latitude/i),
+    lon: col(/^longitude/i),
+    adresse: col(/^adresse/i),
+    lieu: col(/code[_\s]postal/i),
+    contacts: col(/contact/i),
+    horaires: col(/ouverture|horaire|periode/i),
     photo: col(/photo|media|illustration|image/i),
   };
   if (!c.nom || !c.types || !c.lieu) {
     throw new Error(`colonnes inattendues : ${keys.join(", ")}`);
   }
   return rows.flatMap((r) => {
-    const [codePostal = "", ville = ""] = (r[c.lieu] || "").split("#");
-    if (!codePostal.startsWith(dept)) return [];
-    const contacts = r[c.contacts] || "";
-    const rawPhoto = c.photo ? (r[c.photo] || "").match(/https?:\/\/[^\s#|<>]+/)?.[0] : null;
+    const [codePostal = "", ville = ""] = String(r[c.lieu] || "").split("#");
+    if (!codePostal.trim().startsWith(dept)) return [];
+    const contacts = String(r[c.contacts] || "");
+    const rawPhoto = c.photo ? String(r[c.photo] || "").match(/https?:\/\/[^\s#|<>]+/)?.[0] : null;
     return [{
       nom: formatTitleCaseFr(r[c.nom]),
       classes: r[c.types],
-      codePostal,
-      ville,
-      adresse: cleanText((r[c.adresse] || "").replace(/<>|\||#/g, " ")),
+      codePostal: codePostal.trim(),
+      ville: ville.trim(),
+      adresse: cleanText(String(r[c.adresse] || "").replace(/<>|\||#/g, " ")),
       latitude: num(r[c.lat]),
       longitude: num(r[c.lon]),
       telephone: contacts.match(/(\+33|\b0)[\d .]{8,}\d/)?.[0],
       email: contacts.match(/[\w.+-]+@[\w-]+\.[\w.-]+/)?.[0],
       siteWeb: contacts.match(/https?:\/\/[^\s#|<>]+/)?.[0],
-      horairesTexte: c.horaires ? cleanText((r[c.horaires] || "").replace(/<>|\||#/g, " ")) || null : null,
+      horairesTexte: c.horaires ? cleanText(String(r[c.horaires] || "").replace(/<>|\||#/g, " ")) || null : null,
       imageUrl: rawPhoto || null,
       source: "datatourisme",
       url: DT_PAGE,
@@ -326,22 +324,22 @@ async function fromAtout(dept) {
   const keys = Object.keys(rows[0] || {});
   const col = (re) => keys.find((k) => re.test(k));
   const c = {
-    type: col(/typologie/),
-    nom: col(/nom_commercial/),
-    adresse: col(/^adresse/),
-    cp: col(/code_postal/),
-    ville: col(/^commune/),
-    site: col(/site/),
+    type: col(/typologie/i),
+    nom: col(/nom[_\s]commercial/i),
+    adresse: col(/^adresse/i),
+    cp: col(/code[_\s]postal/i),
+    ville: col(/^commune/i),
+    site: col(/site/i),
   };
   if (!c.type || !c.nom || !c.cp) {
     throw new Error(`colonnes inattendues : ${keys.join(", ")}`);
   }
   return rows
-    .filter((r) => String(r[c.cp] || "").startsWith(dept) && /CAMPING|HÔTEL/.test(r[c.type] || ""))
+    .filter((r) => String(r[c.cp] || "").trim().startsWith(dept) && /CAMPING|HÔTEL/i.test(String(r[c.type] || "")))
     .map((r) => ({
       nom: formatTitleCaseFr(r[c.nom]),
       classes: r[c.type],
-      codePostal: r[c.cp],
+      codePostal: String(r[c.cp] || "").trim(),
       ville: r[c.ville],
       adresse: cleanText(r[c.adresse]),
       siteWeb: r[c.site] === "-" ? null : r[c.site],
@@ -357,10 +355,11 @@ async function fromOsm(dept) {
   for (const url of [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
   ]) {
     try {
       json = await getJson(url, { body, retries: 1, timeoutMs: 75000 });
-      break;
+      if (json && Array.isArray(json.elements)) break;
     } catch (err) {
       last = err;
     }
@@ -397,21 +396,20 @@ const coeur = (s) =>
 
 export async function collectTourisme(deptCode, communesBase) {
   const tStart = Date.now();
-  const dept = normalizeDeptCode(deptCode);
-  const deptMeta = await resolveDepartementMeta(dept);
+  const dept = cleanText(deptCode);
   const parCode = new Map(communesBase.map((c) => [c.code, c]));
   const parNom = new Map(communesBase.map((c) => [nomCommune(c.nom), c]));
 
   const tCollect = Date.now();
   const raw = [];
   for (const [name, fn] of [
-    ["DATAtourisme", () => fromDatatourisme(dept, deptMeta)],
-    ["Atout France", () => fromAtout(dept)],
-    ["OpenStreetMap", () => fromOsm(dept)],
+    ["DATAtourisme", fromDatatourisme],
+    ["Atout France", fromAtout],
+    ["OpenStreetMap", fromOsm],
   ]) {
     const sStart = Date.now();
     try {
-      const rows = (await fn()).filter((r) => r.nom && famille(r.nom, r.classes));
+      const rows = (await fn(dept)).filter((r) => r.nom && famille(r.nom, r.classes));
       console.log(`[${LABEL}] ${name} : ${rows.length} lieux retenus (${Date.now() - sStart} ms)`);
       raw.push(...rows);
     } catch (err) {
@@ -531,7 +529,7 @@ export async function collectTourisme(deptCode, communesBase) {
     const twin = direct.find((d) => {
       if (d.famille !== fam || d.codeInsee !== commune.code) return false;
       const autre = coeur(d.nom);
-      const proches = haversineKm(d.latitude, d.longitude, latitude, longitude) < 0.25;
+      const proches = km(d.latitude, d.longitude, latitude, longitude) < 0.25;
       return (
         (nom && nom === autre) ||
         (proches && (fam === "office" || (nom && autre && (nom.includes(autre) || autre.includes(nom)))))
@@ -581,36 +579,45 @@ export async function collectTourisme(deptCode, communesBase) {
   }
   console.log(`[${LABEL}] Phase géocodage/dédup terminée en ${Date.now() - tGeo} ms`);
 
-  if (direct.length < COLLECTOR_DEFAULTS.tourismeMinDirect && deptMeta.regionSlug === "hdf") {
-    throw new Error(
-      `[${LABEL}] collecte dégradée : ${direct.length} lieux directs (< ${COLLECTOR_DEFAULTS.tourismeMinDirect})`
-    );
+  if (direct.length < MIN_DIRECT) {
+    throw new Error(`[${LABEL}] collecte dégradée : ${direct.length} lieux directs (< ${MIN_DIRECT})`);
   }
 
   const tAttach = Date.now();
-  const byInsee = attachProximityServices({
-    communesBase,
-    directItems: direct,
-    quotasByFamily: QUOTAS,
-    maxItems: 50,
-    getFamily: (d) => d.famille,
-    buildProximityItem: ({ commune, item: d, distanceKm, sameEpci }) => {
-      const id = `tourisme-prox-${commune.code}-${d.id.slice(9)}`;
-      const motif = `${sameEpci ? "Même intercommunalité" : "À proximité"} : ${d.implantationCommuneNom} (${distanceKm} km)`;
-      return {
-        ...d,
-        id,
-        idService: id,
-        commune: commune.nom,
-        codeInsee: commune.code,
-        communeStrict: false,
-        distanceKm,
-        rattachement: sameEpci ? "epci" : "proximite",
-        motifRattachement: motif,
-        preuves: [motif],
-      };
-    },
-  });
+  const byInsee = new Map();
+  for (const commune of communesBase) {
+    const count = {};
+    const list = direct
+      .map((d) => ({
+        d,
+        local: d.codeInsee === commune.code,
+        dist: d.codeInsee === commune.code ? 0 : km(commune.lat, commune.lon, d.latitude, d.longitude),
+      }))
+      .sort((a, b) => a.dist - b.dist)
+      .flatMap(({ d, dist, local }) => {
+        const [max, rayon] = QUOTAS[d.famille];
+        if (!local && ((count[d.famille] || 0) >= max || dist > rayon)) return [];
+        count[d.famille] = (count[d.famille] || 0) + 1;
+        if (local) return [d];
+        const epci = Boolean(commune.epciCode) && Boolean(d.epciCode) && commune.epciCode === d.epciCode;
+        const distanceKm = Math.round(dist * 10) / 10;
+        const id = `tourisme-prox-${commune.code}-${d.id.slice(9)}`;
+        const motif = `${epci ? "Même intercommunalité" : "À proximité"} : ${d.implantationCommuneNom} (${distanceKm} km)`;
+        return [{
+          ...d,
+          id,
+          idService: id,
+          commune: commune.nom,
+          codeInsee: commune.code,
+          communeStrict: false,
+          distanceKm,
+          rattachement: epci ? "epci" : "proximite",
+          motifRattachement: motif,
+          preuves: [motif],
+        }];
+      });
+    if (list.length) byInsee.set(commune.code, list);
+  }
   console.log(`[${LABEL}] Phase rattachement terminée en ${Date.now() - tAttach} ms (total : ${Date.now() - tStart} ms)`);
 
   const parFamille = direct.reduce((a, d) => ({ ...a, [d.famille]: (a[d.famille] || 0) + 1 }), {});
