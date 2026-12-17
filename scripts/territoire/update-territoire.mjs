@@ -38,14 +38,73 @@ function slugify(str) {
     .replace(/^-+|-+$/g, "");
 }
 
-async function fetchJson(url) {
-  const res = await fetch(url, {
-    headers: { "User-Agent": "toutpres-unifie-territoire/1.0" },
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} sur ${url}`);
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchJson(url, { retries = 4, timeoutMs = 20000 } = {}) {
+  let lastError = null;
+
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const res = await fetch(url, {
+        signal: controller.signal,
+        headers: {
+          "User-Agent": "toutpres-unifie-territoire/1.0",
+          Accept: "application/json",
+        },
+      });
+      clearTimeout(timer);
+
+      if (!res.ok) {
+        const retryable = [408, 429, 500, 502, 503, 504].includes(res.status);
+        const err = new Error(`HTTP ${res.status} sur ${url}`);
+        if (retryable && attempt < retries) {
+          lastError = err;
+          const retryAfterHeader = res.headers.get("retry-after");
+          const retryAfterMs = retryAfterHeader
+            ? Number(retryAfterHeader) * 1000
+            : NaN;
+          const delayMs =
+            Number.isFinite(retryAfterMs) && retryAfterMs > 0
+              ? Math.min(retryAfterMs, 15000)
+              : Math.min(1000 * 2 ** attempt, 10000) + Math.floor(Math.random() * 400);
+          console.warn(
+            `[fetchJson] tentative ${attempt + 1}/${retries + 1} échouée (${err.message}), nouvel essai dans ${delayMs} ms`
+          );
+          await sleep(delayMs);
+          continue;
+        }
+        throw err;
+      }
+
+      return await res.json();
+    } catch (err) {
+      clearTimeout(timer);
+      const isAbort = err?.name === "AbortError";
+      const wrapped = isAbort
+        ? new Error(`Timeout (${timeoutMs} ms) sur ${url}`)
+        : err;
+
+      if (attempt < retries) {
+        lastError = wrapped;
+        const delayMs =
+          Math.min(1000 * 2 ** attempt, 10000) + Math.floor(Math.random() * 400);
+        console.warn(
+          `[fetchJson] tentative ${attempt + 1}/${retries + 1} échouée (${wrapped.message}), nouvel essai dans ${delayMs} ms`
+        );
+        await sleep(delayMs);
+        continue;
+      }
+
+      throw wrapped || lastError;
+    }
   }
-  return res.json();
+
+  throw lastError || new Error(`Échec fetchJson sur ${url}`);
 }
 
 async function writeJsonAtomic(filePath, data) {
