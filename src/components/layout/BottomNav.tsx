@@ -30,7 +30,7 @@ const ITEMS: {
   {
     key: "services",
     label: "Services",
-    href: "/services/",
+    href: "/territoire/",
     icon: Settings,
     actif: "bg-territoire text-white shadow-xs",
   },
@@ -59,7 +59,9 @@ const ITEMS: {
 
 function detecterUnivers(pathname: string | null, fallback: Univers): Univers {
   if (!pathname) return fallback;
-  if (pathname.startsWith("/services")) return "services";
+  if (pathname.startsWith("/territoire") || pathname.startsWith("/services")) {
+    return "services";
+  }
   if (pathname.startsWith("/balades")) return "balades";
   if (pathname.startsWith("/sortir")) return "agenda";
   if (pathname.startsWith("/meteo")) return "meteo";
