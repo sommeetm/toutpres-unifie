@@ -167,7 +167,11 @@ const AUTO_EXPAND_CATEGORIES = new Set([
   "service-public-france-services",
 ]);
 
-const DISTANCE_OPTIONS: { value: number | null; label: string; shortLabel: string }[] = [
+const DISTANCE_OPTIONS: {
+  value: number | null;
+  label: string;
+  shortLabel: string;
+}[] = [
   { value: null, label: "Tous", shortLabel: "Tous" },
   { value: 5, label: "≤ 5 km", shortLabel: "5 km" },
   { value: 10, label: "≤ 10 km", shortLabel: "10 km" },
@@ -266,6 +270,27 @@ const SYNONYM_GROUPS: string[][] = [
     "veto",
     "psychologue",
     "psychotherapeute",
+  ],
+  ["kine", "kinesitherapeute", "reeducation", "physiotherapie"],
+  ["osteopathe", "osteo", "chiropracteur", "etiopathe"],
+  ["dentiste", "chirurgien dentiste", "orthodontiste"],
+  ["ophtalmo", "ophtalmologue", "opticien", "lunettes"],
+  ["orl", "audioprothesiste", "audition"],
+  ["infirmier", "infirmiere", "soins infirmiers", "cabinet infirmier"],
+  ["sage femme", "gynecologue", "pediatre", "dermatologue"],
+  ["menuisier", "menuiserie", "charpentier", "couvreur", "zingueur"],
+  ["plombier", "plomberie", "chauffagiste", "climaticien"],
+  ["electricien", "electricite", "depannage electrique"],
+  ["macon", "maconnerie", "terrassement", "peintre", "carreleur", "serrurier"],
+  ["garagiste", "garage", "mecanicien", "controle technique", "pneus"],
+  ["notaire", "avocat", "huissier", "comptable", "expert comptable"],
+  [
+    "coiffeur",
+    "coiffure",
+    "estheticienne",
+    "boulanger",
+    "boulangerie",
+    "boucher",
   ],
 ];
 
@@ -1271,12 +1296,28 @@ export default function TerritoirePage() {
     }
     if (serviceQuery.trim().length > 0) {
       const cleanAddr = formatCleanAddress(srv.adresse);
+      const sourceText =
+        typeof srv.source === "string"
+          ? srv.source
+          : srv.source && typeof srv.source === "object"
+            ? `${srv.source.type || ""} ${srv.source.url || ""}`
+            : "";
+      const horairesText = [
+        ...(Array.isArray(srv.horaires) ? srv.horaires : []),
+        srv.horairesTexte || "",
+        Array.isArray(srv.horairesOuverture)
+          ? srv.horairesOuverture.join(" ")
+          : srv.horairesOuverture || "",
+      ].join(" ");
+
       const haystack = normalizeSearch(
-        `${srv.categorie} ${resolveSousType(srv) || ""} ${srv.nom} ${cleanAddr} ${
-          srv.implantationCommuneNom || ""
-        } ${srv.perimetreDesserte || ""} ${srv.collectiviteCompetente || ""} ${
-          srv.gestionnaire || ""
-        }`
+        `${srv.categorie} ${resolveSousType(srv) || ""} ${srv.type || ""} ${
+          srv.famille || ""
+        } ${srv.nom} ${cleanAddr} ${srv.implantationCommuneNom || ""} ${
+          srv.perimetreDesserte || ""
+        } ${srv.collectiviteCompetente || ""} ${srv.gestionnaire || ""} ${
+          srv.telephone || ""
+        } ${srv.siteWeb || ""} ${sourceText} ${horairesText}`
       );
       return matchesQueryTokens(haystack, serviceQuery);
     }
@@ -1305,7 +1346,6 @@ export default function TerritoirePage() {
       intercoKeys.add(getServiceCanonicalKey(rawInterco[i], i));
     }
 
-    // 1. Calculer la vraie distance depuis la géolocalisation (ou le centre de la commune)
     const candidates: DisplayServiceItem[] = [];
     for (let i = 0; i < (communeDetail.services || []).length; i++) {
       const srv = communeDetail.services[i];
@@ -1345,7 +1385,6 @@ export default function TerritoirePage() {
 
     const dedupedAll = dedupeDisplayServices(candidates);
 
-    // 2. Tri strict du plus près au plus éloigné (puis alphabétique si < 50 m)
     dedupedAll.sort((a, b) => {
       const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
       const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
@@ -1358,7 +1397,6 @@ export default function TerritoirePage() {
       );
     });
 
-    // 3. Filtrage par rayon + élargissement auto +5 km pour Déchèterie / Santé / Service public
     if (typeof maxDistanceKm !== "number") {
       return {
         communeServices: dedupedAll,
@@ -1729,7 +1767,7 @@ export default function TerritoirePage() {
                     }
                     placeholder={
                       selectedCommune
-                        ? "Rechercher un service (déchèterie, mairie, poste...)"
+                        ? "Rechercher un service, métier, spécialité (kiné, menuisier, mairie...)"
                         : "Commune ou code postal..."
                     }
                     className={`h-14 w-full pl-12 pr-11 rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
