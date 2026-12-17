@@ -1,35 +1,58 @@
 import {
   cleanText,
   formatPhoneFr,
+  normalizeKeyPart,
   slugify,
 } from "../lib/formatters.mjs";
 import { fetchWithRetry } from "../lib/io.mjs";
+import {
+  haversineKm,
+  resolveCommuneByCoords,
+} from "../lib/commune-resolver.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Déchèterie";
 const MAX_PROXIMITY_RADIUS_KM = 25;
 const MAX_PROXIMITY_RESULTS = 4;
-
-function haversineKm(lat1, lon1, lat2, lon2) {
-  if (
-    typeof lat1 !== "number" ||
-    typeof lon1 !== "number" ||
-    typeof lat2 !== "number" ||
-    typeof lon2 !== "number"
-  ) {
-    return Infinity;
-  }
-  const toRad = (deg) => (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
+const CONCURRENCY = 6;
 
 function roundDistanceKm(dist) {
   return Number.isFinite(dist) ? Math.round(dist * 10) / 10 : null;
+}
+
+function normalizeNameForDedupe(rawName) {
+  return normalizeKeyPart(rawName || "")
+    .replace(/\b(decheterie|centre de recyclage|dechetterie|le|la|les|de|du|des|d|l)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isSameDecheterie(a, b) {
+  if (a.implantationCommuneInsee !== b.implantationCommuneInsee) return false;
+  const dist = haversineKm(a.latitude, a.longitude, b.latitude, b.longitude);
+  if (dist <= 0.15) return true;
+  const na = normalizeNameForDedupe(a.nom);
+  const nb = normalizeNameForDedupe(b.nom);
+  return Boolean(na && nb) && na === nb && dist <= 0.5;
+}
+
+async function mapWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+
+  async function runWorker() {
+    while (cursor < items.length) {
+      const idx = cursor++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+
+  const workers = Array.from(
+    { length: Math.min(limit, items.length) },
+    () => runWorker()
+  );
+  await Promise.all(workers);
+  return results;
 }
 
 async function fetchOsmDecheteries(deptCode) {
@@ -39,6 +62,7 @@ async function fetchOsmDecheteries(deptCode) {
   for (const url of [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
   ]) {
     try {
       const res = await fetchWithRetry(url, {
@@ -66,39 +90,44 @@ export async function collectDecheteries(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const byInsee = new Map();
   const directItems = [];
+  const coordCache = new Map();
 
   const elements = await fetchOsmDecheteries(cleanDept);
 
-  for (const el of elements) {
+  const resolved = await mapWithConcurrency(elements, CONCURRENCY, async (el) => {
     const tags = el.tags || {};
     const lat = typeof el.lat === "number" ? el.lat : el.center?.lat;
     const lon = typeof el.lon === "number" ? el.lon : el.center?.lon;
-    if (typeof lat !== "number" || typeof lon !== "number") continue;
+    if (typeof lat !== "number" || typeof lon !== "number") return null;
 
-    let nearest = null;
-    let minDist = Infinity;
-    for (const c of communesBase) {
-      const d = haversineKm(lat, lon, c.lat, c.lon);
-      if (d < minDist) {
-        minDist = d;
-        nearest = c;
-      }
-    }
-    if (!nearest) continue;
+    const commune = await resolveCommuneByCoords(
+      lat,
+      lon,
+      communesBase,
+      coordCache
+    );
+    if (!commune) return null;
 
-    const nom = cleanText(tags.name || `Déchèterie de ${nearest.nom}`);
+    return { el, tags, lat, lon, commune };
+  });
+
+  for (const entry of resolved) {
+    if (!entry) continue;
+    const { el, tags, lat, lon, commune } = entry;
+
+    const nom = cleanText(tags.name || `Déchèterie de ${commune.nom}`);
     const rue = cleanText(
       [tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" ")
     );
     const adresse = [
       rue,
-      `${nearest.codePostal || ""} ${nearest.nom}`.trim(),
+      `${commune.codePostal || ""} ${commune.nom}`.trim(),
     ]
       .filter(Boolean)
       .join(", ");
 
-    const id = `decheterie-${nearest.code}-${slugify(`${nom}-${el.id}`)}`;
-    const item = {
+    const id = `decheterie-${commune.code}-${slugify(`${nom}-${el.id}`)}`;
+    const candidate = {
       id,
       idService: id,
       collecteur: "decheteries",
@@ -107,16 +136,16 @@ export async function collectDecheteries(deptCode, communesBase) {
       type: "decheterie",
       sousType: "Déchèterie",
       nom,
-      commune: nearest.nom,
-      codeInsee: nearest.code,
-      codePostal: nearest.codePostal || null,
+      commune: commune.nom,
+      codeInsee: commune.code,
+      codePostal: commune.codePostal || null,
       adresse,
-      implantationCommuneInsee: nearest.code,
-      implantationCommuneNom: nearest.nom,
-      epciCode: nearest.epciCode || null,
+      implantationCommuneInsee: commune.code,
+      implantationCommuneNom: commune.nom,
+      epciCode: commune.epciCode || null,
       communeStrict: true,
       distanceKm: 0,
-      gestionnaire: cleanText(tags.operator || "") || nearest.epciNom || null,
+      gestionnaire: cleanText(tags.operator || "") || commune.epciNom || null,
       telephone:
         formatPhoneFr(tags.phone || tags["contact:phone"] || "") || null,
       email: null,
@@ -145,10 +174,29 @@ export async function collectDecheteries(deptCode, communesBase) {
       preuves: [`Source : OpenStreetMap (${el.type}/${el.id})`],
     };
 
-    directItems.push(item);
-    const list = byInsee.get(nearest.code) || [];
+    const existing = directItems.find((item) => isSameDecheterie(item, candidate));
+    if (existing) {
+      existing.telephone ||= candidate.telephone;
+      existing.siteWeb ||= candidate.siteWeb;
+      existing.horairesTexte ||= candidate.horairesTexte;
+      existing.gestionnaire ||= candidate.gestionnaire;
+      if (candidate.nom.length > existing.nom.length) {
+        existing.nom = candidate.nom;
+      }
+      existing.preuves = [
+        ...(existing.preuves || []),
+        `Fusionné avec OpenStreetMap (${el.type}/${el.id})`,
+      ];
+      continue;
+    }
+
+    directItems.push(candidate);
+  }
+
+  for (const item of directItems) {
+    const list = byInsee.get(item.implantationCommuneInsee) || [];
     list.push(item);
-    byInsee.set(nearest.code, list);
+    byInsee.set(item.implantationCommuneInsee, list);
   }
 
   for (const commune of communesBase) {
@@ -185,7 +233,7 @@ export async function collectDecheteries(deptCode, communesBase) {
         rattachement: sameEpci ? "epci" : "proximite",
         motifRattachement: `${sameEpci ? "Même intercommunalité" : "À proximité"} : ${d.implantationCommuneNom} (${distanceKm} km)`,
         preuves: [
-          ...d.preuves,
+          ...(d.preuves || []),
           `Rattachement de proximité : ${d.implantationCommuneNom} (${distanceKm} km)`,
         ],
       });
