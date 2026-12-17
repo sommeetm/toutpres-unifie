@@ -1,6 +1,6 @@
 import { collectServicePublic } from "./service-public.mjs";
 
-// Délègue vers le collecteur unifié Service-Public & France Services
+// Délègue vers le collecteur unifié Service-Public & France Services (réutilise le cache départemental)
 export async function collectFranceServices(deptCode, communesBase) {
   const fullMap = await collectServicePublic(deptCode, communesBase);
   const filtered = new Map();
