@@ -12,6 +12,7 @@
     {
       "idService": "mairie-80409-mairie-hallu",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Hallu",
       "adresse": "2 Rue d’Hattencourt 80320 Hallu",
@@ -23,206 +24,288 @@
         "Jeudi : 17h00 - 18h00"
       ],
       "gestionnaire": "Commune de Hallu",
+      "collecteur": "mairies",
       "latitude": 49.792407,
       "longitude": 2.788627,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80409-sirene-sante-26800020500073",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Cattp Adultes",
+      "adresse": "RUE AMBROISE PARE 80200 PERONNE",
+      "implantationCommuneInsee": "80620",
+      "implantationCommuneNom": "Péronne",
+      "gestionnaire": "CENTRE HOSPITALIER DE PERONNE",
+      "collecteur": "sante",
+      "latitude": 49.934441179,
+      "longitude": 2.9290168541,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800020500073"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800020500073"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800020500131"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80409-finess-800000077",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Centre Hospitalier de Ham",
+      "adresse": "56 R DE VERDUN, 80400, Breuil",
+      "implantationCommuneInsee": "80139",
+      "implantationCommuneNom": "Breuil",
+      "gestionnaire": "Commune de Breuil",
+      "collecteur": "sante",
+      "latitude": 49.7383,
+      "longitude": 2.9475,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "sante-prox-80409-sirene-sante-87912114300017",
       "categorie": "Santé",
+      "type": "maison_sante",
       "nom": "Agathe Bruyer",
-      "adresse": "16ter Avenue Aristide Briand 80320 Chaulnes",
+      "adresse": "MAISON MEDICALE 16 T AVENUE ARISTIDE BRIAND 80320 CHAULNES",
       "implantationCommuneInsee": "80186",
       "implantationCommuneNom": "Chaulnes",
       "gestionnaire": "AGATHE BRUYER",
-      "latitude": 49.812913,
-      "longitude": 2.805017,
+      "collecteur": "sante",
+      "latitude": 49.812993992,
+      "longitude": 2.8051880516,
       "source": {
         "type": "sirene",
         "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87912114300017"
-      }
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87912114300017"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-80409-sirene-sante-53059516400019",
+      "idService": "sante-prox-80409-maison-sante-80186-80186-16t-aristide-briand",
       "categorie": "Santé",
-      "nom": "Estelle Poignet",
-      "adresse": "5 Place du Maréchal Leclerc 80170 Rosières-en-Santerre",
-      "implantationCommuneInsee": "80680",
-      "implantationCommuneNom": "Rosières-en-Santerre",
-      "gestionnaire": "ESTELLE POIGNET",
-      "latitude": 49.812256,
-      "longitude": 2.702484,
+      "type": "maison_sante",
+      "nom": "Maison de Sante",
+      "adresse": "16T AVENUE ARISTIDE BRIAND, 80320, Chaulnes",
+      "implantationCommuneInsee": "80186",
+      "implantationCommuneNom": "Chaulnes",
+      "telephone": "03 22 86 31 02",
+      "gestionnaire": "Commune de Chaulnes",
+      "collecteur": "sante",
+      "latitude": 49.817,
+      "longitude": 2.8015,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53059516400019"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-80409-sirene-sante-80328720000015",
+      "idService": "sante-prox-80409-ameli-cabinet-80186-80186-12-aristide-briand",
       "categorie": "Santé",
-      "nom": "Pharmacie C.duflos",
-      "adresse": "7 Rue Jean Jaurès 80170 Rosières-en-Santerre",
-      "implantationCommuneInsee": "80680",
-      "implantationCommuneNom": "Rosières-en-Santerre",
-      "gestionnaire": "PHARMACIE C.DUFLOS",
-      "latitude": 49.813449,
-      "longitude": 2.702362,
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr HERVE GUYOT (Médecin Généraliste)",
+      "adresse": "12 AVENUE ARISTIDE BRIAND, 80320, Chaulnes",
+      "implantationCommuneInsee": "80186",
+      "implantationCommuneNom": "Chaulnes",
+      "telephone": "09 79 59 23 85",
+      "gestionnaire": "Commune de Chaulnes",
+      "collecteur": "sante",
+      "latitude": 49.817,
+      "longitude": 2.8015,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80328720000015"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-80409-sirene-sante-48021359400017",
+      "idService": "sante-prox-80409-ameli-cabinet-80524-80524-25b-paul-gaillandre",
       "categorie": "Santé",
-      "nom": "Pharmacie Debruyne",
-      "adresse": "1 Place du Maréchal Leclerc 80170 Rosières-en-Santerre",
-      "implantationCommuneInsee": "80680",
-      "implantationCommuneNom": "Rosières-en-Santerre",
-      "gestionnaire": "PHARMACIE DEBRUYNE",
-      "latitude": 49.813074,
-      "longitude": 2.701676,
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr AURELIE LAUMON, Dr MYRIAM KERVERN)",
+      "adresse": "25B RUE PAUL GAILLANDRE, 80170, Méharicourt",
+      "implantationCommuneInsee": "80524",
+      "implantationCommuneNom": "Méharicourt",
+      "gestionnaire": "Commune de Méharicourt",
+      "collecteur": "sante",
+      "latitude": 49.7978,
+      "longitude": 2.7297,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48021359400017"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-80409-sirene-sante-47974525900016",
+      "idService": "sante-prox-80409-ameli-cabinet-80186-80186-16t-aristide-briand",
       "categorie": "Santé",
-      "nom": "Pharmacie Magnier",
-      "adresse": "4 Place du Général Leclerc 80190 Nesle",
-      "implantationCommuneInsee": "80585",
-      "implantationCommuneNom": "Nesle",
-      "gestionnaire": "PHARMACIE MAGNIER",
-      "latitude": 49.757698,
-      "longitude": 2.909851,
+      "type": "medecin",
+      "nom": "Cabinet Médical (5 Médecins Généralistes : Dr ANTOINE HOULLIER, Dr BENOIT FAUSTIN, Dr MARIE CHELLA LEFOLLE…)",
+      "adresse": "16T AVENUE ARISTIDE BRIAND, 80320, Chaulnes",
+      "implantationCommuneInsee": "80186",
+      "implantationCommuneNom": "Chaulnes",
+      "telephone": "03 22 86 31 02",
+      "gestionnaire": "Commune de Chaulnes",
+      "collecteur": "sante",
+      "latitude": 49.817,
+      "longitude": 2.8015,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47974525900016"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-80409-sirene-sante-26800020500107",
+      "idService": "sante-prox-80409-ameli-pharma-80186-pharmacie-deblock-23-rue-odon-dumont-80320-chaulnes",
       "categorie": "Santé",
-      "nom": "Centre Henry Ey",
-      "adresse": "Rue Hector Berlioz 80200 Péronne",
-      "implantationCommuneInsee": "80620",
-      "implantationCommuneNom": "Péronne",
-      "gestionnaire": "CENTRE HOSPITALIER DE PERONNE",
-      "latitude": 49.936753,
-      "longitude": 2.920416,
+      "type": "pharmacie",
+      "nom": "Pharmacie DEBLOCK",
+      "adresse": "23 RUE ODON DUMONT, 80320, Chaulnes",
+      "implantationCommuneInsee": "80186",
+      "implantationCommuneNom": "Chaulnes",
+      "telephone": "03 22 85 40 07",
+      "gestionnaire": "Commune de Chaulnes",
+      "collecteur": "sante",
+      "latitude": 49.817,
+      "longitude": 2.8015,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800020500107"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-80409-sirene-sante-26800020500123",
+      "idService": "sante-prox-80409-ameli-pharma-80186-pharmacie-flament-et-vanysacker-16b-avenue-aristide-briant-80320-chaulnes",
       "categorie": "Santé",
-      "nom": "Service Pedo Psychiatrie",
-      "adresse": "Rue de la Liberté 80200 Péronne",
-      "implantationCommuneInsee": "80620",
-      "implantationCommuneNom": "Péronne",
-      "gestionnaire": "CENTRE HOSPITALIER DE PERONNE",
-      "latitude": 49.935245,
-      "longitude": 2.928576,
+      "type": "pharmacie",
+      "nom": "Pharmacie FLAMENT et VANYSACKER",
+      "adresse": "16B AVENUE ARISTIDE BRIANT, 80320, Chaulnes",
+      "implantationCommuneInsee": "80186",
+      "implantationCommuneNom": "Chaulnes",
+      "telephone": "03 22 85 40 32",
+      "gestionnaire": "Commune de Chaulnes",
+      "collecteur": "sante",
+      "latitude": 49.817,
+      "longitude": 2.8015,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800020500123"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80409-dechetterie-de-rosieres-en-santerre-80680",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Rosières-en-Santerre",
-      "adresse": "80170 Rosières-en-Santerre",
-      "implantationCommuneInsee": "80680",
-      "implantationCommuneNom": "Rosières-en-Santerre",
-      "telephone": "03 22 88 18 17",
-      "siteWeb": "https://terredepicardie.fr/environnement/gestion-des-dechets/informations/",
-      "horairesTexte": "Tu,Th,Fr,Sa 09:00-11:45; Apr-Sep Mo,Tu,Th,Fr 14:00-18:00; Apr-Sep Sa 14:00-17:15; Oct-Mar Mo,Tu,Th,Fr,Sa 14:00-17:00; We,Su off",
-      "gestionnaire": "CC Terre de Picardie",
-      "latitude": 49.834964,
-      "longitude": 2.712403,
+      "idService": "sante-prox-80409-finess-800007080",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Flament-Vanysacker",
+      "adresse": "16bis Avenue Aristide Briand, 80320, Ablaincourt-Pressoir",
+      "implantationCommuneInsee": "80002",
+      "implantationCommuneNom": "Ablaincourt-Pressoir",
+      "gestionnaire": "Commune de Ablaincourt-Pressoir",
+      "collecteur": "sante",
+      "latitude": 49.8412,
+      "longitude": 2.8266,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/534938306"
-      }
-    },
-    {
-      "idService": "decheterie-prox-80409-decheterie-de-nesle-80585",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Nesle",
-      "adresse": "80190 Nesle",
-      "implantationCommuneInsee": "80585",
-      "implantationCommuneNom": "Nesle",
-      "gestionnaire": "Veolia Propreté Nord Normandie",
-      "latitude": 49.765839,
-      "longitude": 2.928013,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11815803353"
-      }
-    },
-    {
-      "idService": "decheterie-prox-80409-decheterie-de-roye-80685",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Roye",
-      "adresse": "80700 Roye",
-      "implantationCommuneInsee": "80685",
-      "implantationCommuneNom": "Roye",
-      "telephone": "03 22 37 50 50",
-      "gestionnaire": "Communauté de communes du Grand Roye",
-      "latitude": 49.701008,
-      "longitude": 2.76536,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11815825266"
-      }
-    },
-    {
-      "idService": "decheterie-prox-80409-decheterie-de-assevillers-80033",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Assevillers",
-      "adresse": "80200 Assevillers",
-      "implantationCommuneInsee": "80033",
-      "implantationCommuneNom": "Assevillers",
-      "gestionnaire": "CC Terre de Picardie",
-      "latitude": 49.886772,
-      "longitude": 2.840428,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11817009789"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80409-brigade-de-gendarmerie-chaulnes-80186",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Chaulnes",
-      "adresse": "6 Rue de Pertain 80320 Chaulnes",
+      "adresse": "6 rue de Pertain 80320 Chaulnes",
       "implantationCommuneInsee": "80186",
       "implantationCommuneNom": "Chaulnes",
       "telephone": "03 22 86 30 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.81529,
-      "longitude": 2.80781,
+      "collecteur": "gendarmerie",
+      "latitude": 49.817,
+      "longitude": 2.8015,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80409-brigade-de-gendarmerie-rosieres-en-santerre-80680",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Rosières-en-Santerre",
       "adresse": "50 Rue Jean Jaurès 80170 Rosières-en-Santerre",
@@ -230,16 +313,49 @@
       "implantationCommuneNom": "Rosières-en-Santerre",
       "telephone": "03 22 37 51 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.815725,
       "longitude": 2.706222,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-80409-brigade-de-gendarmerie-roye-80685",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Roye",
+      "adresse": "Résidence Choiseul 80700 Roye",
+      "implantationCommuneInsee": "80685",
+      "implantationCommuneNom": "Roye",
+      "telephone": "03 22 87 73 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.710118,
+      "longitude": 2.776531,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80409-police-municipale-rosieres-en-santerre-80680",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Rosières-en-Santerre",
       "adresse": "Place du Maréchal Leclerc 80170 Rosières-en-Santerre",
@@ -249,54 +365,506 @@
       "horaires": [
         "Lundi au Vendredi : 08h00 - 12h00 / 13h30 - 17h00"
       ],
+      "collecteur": "gendarmerie",
       "latitude": 49.812931,
       "longitude": 2.702351,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-80409-brigade-de-gendarmerie-roye-80685",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Roye",
-      "adresse": "Résidence Choiseul 80700 Roye",
-      "implantationCommuneInsee": "80685",
-      "implantationCommuneNom": "Roye",
-      "telephone": "03 22 87 73 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.710118,
-      "longitude": 2.776531,
+      "idService": "poste-prox-80409-15273A-80288",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Estrées-Deniécourt",
+      "adresse": "38 CHAUSSEE BRUNEHAUT, 80200 Estrées-Deniécourt",
+      "implantationCommuneInsee": "80288",
+      "implantationCommuneNom": "Estrées-Deniécourt",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "gestionnaire": "Commune de Estrées-Deniécourt",
+      "collecteur": "laposte",
+      "latitude": 49.875126857,
+      "longitude": 2.8238923995,
       "source": {
         "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-80409-france-services-roye-80685",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Roye",
-      "adresse": "Place de la République 80700 Roye",
-      "implantationCommuneInsee": "80685",
-      "implantationCommuneNom": "Roye",
-      "telephone": "03 22 37 15 94",
-      "siteWeb": "https://www.france-services.gouv.fr",
+      "idService": "poste-prox-80409-16077D-80393",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Gruny",
+      "adresse": "RUE DE L EGLISE, 80700 Gruny",
+      "implantationCommuneInsee": "80393",
+      "implantationCommuneNom": "Gruny",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
       "horaires": [
-        "Mardi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
+        "Lundi : 13h30 - 16h30",
+        "Mardi : 13h30 - 16h30",
+        "Jeudi : 13h30 - 16h30",
+        "Vendredi : 14h00 - 19h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : jeudi 24/12/2026, vendredi 25/12/2026, samedi 26/12/2026 (+5)"
       ],
-      "gestionnaire": "Commune de Roye",
-      "latitude": 49.698791,
-      "longitude": 2.792961,
+      "gestionnaire": "Commune de Gruny",
+      "collecteur": "laposte",
+      "latitude": 49.73,
+      "longitude": 2.8201,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80409-14889D-80417",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Harbonnières",
+      "adresse": "PLACE DU JEU DE PAUME, 80131 Harbonnières",
+      "implantationCommuneInsee": "80417",
+      "implantationCommuneNom": "Harbonnières",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 13h30 - 18h30",
+        "Mardi : 13h30 - 18h30",
+        "Mercredi : 13h30 - 18h30",
+        "Jeudi : 13h30 - 18h30",
+        "Vendredi : 13h30 - 17h30",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Harbonnières",
+      "collecteur": "laposte",
+      "latitude": 49.846416816,
+      "longitude": 2.6691373755,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80409-15312A-80509",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Marchélepot-Misery",
+      "adresse": "4 RUE DE LA POSTE, 80200 Marchélepot-Misery",
+      "implantationCommuneInsee": "80509",
+      "implantationCommuneNom": "Marchélepot-Misery",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 15h00 - 18h00",
+        "Mardi : 09h30 - 12h30",
+        "Jeudi : 09h30 - 12h30",
+        "Vendredi : 09h30 - 12h30",
+        "Fermeture exceptionnelle : mercredi 23/12/2026, jeudi 24/12/2026, vendredi 25/12/2026 (+3)"
+      ],
+      "gestionnaire": "Commune de Marchélepot-Misery",
+      "collecteur": "laposte",
+      "latitude": 49.834737513709,
+      "longitude": 2.8672085840767,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80409-15254A-80186",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "CHAULNES BP",
+      "adresse": "1 AVENUE ARISTIDE BRIAND, 80320 Chaulnes",
+      "implantationCommuneInsee": "80186",
+      "implantationCommuneNom": "Chaulnes",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 10h00 - 12h50",
+        "Mercredi : 10h00 - 12h50",
+        "Jeudi : 10h00 - 12h50",
+        "Vendredi : 10h00 - 12h50",
+        "Samedi : 10h00 - 12h50",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, vendredi 01/01/2027 (+1)"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.814642,
+      "longitude": 2.805244,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80409-19013D-80186",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "CHAULNES CAFE DU COMMERCE BURALIST LPP",
+      "adresse": "3 RUE DU TEMPLE, 80320 Chaulnes",
+      "implantationCommuneInsee": "80186",
+      "implantationCommuneNom": "Chaulnes",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 07h00 - 21h00",
+        "Mardi : 07h00 - 21h00",
+        "Mercredi : 07h00 - 21h00",
+        "Jeudi : 07h00 - 13h00",
+        "Vendredi : 07h00 - 21h00",
+        "Samedi : 07h00 - 21h00",
+        "Dimanche : 08h00 - 14h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.8183,
+      "longitude": 2.8007,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80409-15328A-80585",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "NESLE BP",
+      "adresse": "5 RUE DU COUVENT, 80190 Nesle",
+      "implantationCommuneInsee": "80585",
+      "implantationCommuneNom": "Nesle",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Mercredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Jeudi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.756896,
+      "longitude": 2.909489,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80409-15353A-80680",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "ROSIERES EN SANTERRE BP",
+      "adresse": "18 RUE NIGER, 80170 Rosières-en-Santerre",
+      "implantationCommuneInsee": "80680",
+      "implantationCommuneNom": "Rosières-en-Santerre",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Mercredi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Jeudi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.81394,
+      "longitude": 2.700872,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80409-80097-domaine-de-la-canardiere-237",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping au Domaine de la Canardière",
+      "adresse": "3 Grande rue, 80190 Béthencourt-sur-Somme",
+      "implantationCommuneInsee": "80097",
+      "implantationCommuneNom": "Béthencourt-sur-Somme",
+      "siteWeb": "http://www.chalet-somme-peche.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.7951802,
+      "longitude": 2.9667092,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80409-80644-la-violette-608",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "La Violette",
+      "adresse": "Route de Méricourt, 80340 Proyart",
+      "implantationCommuneInsee": "80644",
+      "implantationCommuneNom": "Proyart",
+      "siteWeb": "http://www.mairieproyart.fr/fr/information/51929/camping-municipal-la-violette",
+      "collecteur": "tourisme",
+      "latitude": 49.9051938,
+      "longitude": 2.70227368,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80409-80741-au-depot-498",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Au Dépôt",
+      "adresse": "SOYECOURT 6 bis rue du château, 80200 Soyécourt",
+      "implantationCommuneInsee": "80741",
+      "implantationCommuneNom": "Soyécourt",
+      "collecteur": "tourisme",
+      "latitude": 49.860958,
+      "longitude": 2.7975219,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80409-80339-la-serenite-153",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Sérénité",
+      "adresse": "1 rue de Rouvroy Fouquescourt, 80170 Fouquescourt",
+      "implantationCommuneInsee": "80339",
+      "implantationCommuneNom": "Fouquescourt",
+      "siteWeb": "https://www.booking-somme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.7704561,
+      "longitude": 2.75004319,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80409-80621-les-limacons-428",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Les Limaçons",
+      "adresse": "2 rue des limaçons HYPERCOURT PERTAIN, 80320 Hypercourt",
+      "implantationCommuneInsee": "80621",
+      "implantationCommuneNom": "Hypercourt",
+      "siteWeb": "https://www.booking-somme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.810196,
+      "longitude": 2.8684679,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80409-80620-location-de-velos-office-de-tourisme-peronne-haute-somme-289",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Location de Vélos - Office de Tourisme Péronne Haute Somme",
+      "adresse": "1, rue Louis XI, 80200 Péronne",
+      "implantationCommuneInsee": "80620",
+      "implantationCommuneNom": "Péronne",
+      "siteWeb": "http://www.hautesomme-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.9286952,
+      "longitude": 2.9337407,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80409-80561-office-de-tourisme-du-pays-de-parmentier-663",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Pays de Parmentier",
+      "adresse": "5, place du Général de Gaulle, 80500 Montdidier",
+      "implantationCommuneInsee": "80561",
+      "implantationCommuneNom": "Montdidier",
+      "siteWeb": "https://otparmentier.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.6468541,
+      "longitude": 2.56738261,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80409-chambre-de-commerce-et-d-industrie-cci-80-amiens-picardie-agence-de-peronne-80620",
+      "categorie": "Service public & France Services",
+      "type": "administration_publique",
+      "nom": "Chambre de commerce et d'industrie (CCI) 80 - Amiens-Picardie - Agence de Péronne",
+      "adresse": "7 Rue des Chanoines 80200 Péronne",
+      "implantationCommuneInsee": "80620",
+      "implantationCommuneNom": "Péronne",
+      "telephone": "03 22 73 36 36",
+      "siteWeb": "https://hautsdefrance.cci.fr/amiens-picardie/",
+      "horaires": [
+        "Lundi au Jeudi : 08h30 - 12h00 / 13h30 - 17h00",
+        "Vendredi : 08h30 - 12h00 / 13h30 - 16h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.92711,
+      "longitude": 2.933055,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80409-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-roye-80685",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Roye",
+      "adresse": "12 Boulevard des Glycines 80700 Roye",
+      "implantationCommuneInsee": "80685",
+      "implantationCommuneNom": "Roye",
+      "telephone": "03 22 87 23 82",
+      "siteWeb": "https://www.mlcp.org/",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.707323,
+      "longitude": 2.777712,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80409-france-services-bray-sur-somme-80136",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Bray-sur-Somme",
       "adresse": "Allée des Petits Pas 80340 Bray-sur-Somme",
       "implantationCommuneInsee": "80136",
@@ -309,33 +877,53 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Bray-sur-Somme",
+      "collecteur": "france-services",
       "latitude": 49.940732,
       "longitude": 2.720857,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-80409-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-roye-80685",
+      "idService": "sp-fs-prox-80409-france-services-roye-80685",
       "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Roye",
-      "adresse": "12 Boulevard des Glycines 80700 Roye",
+      "type": "france_services",
+      "nom": "France services - Roye",
+      "adresse": "Place de la République 80700 Roye",
       "implantationCommuneInsee": "80685",
       "implantationCommuneNom": "Roye",
-      "telephone": "03 22 87 23 82",
-      "siteWeb": "https://www.mlcp.org/",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.707323,
-      "longitude": 2.777712,
+      "telephone": "03 22 37 15 94",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Mardi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Roye",
+      "collecteur": "france-services",
+      "latitude": 49.698791,
+      "longitude": 2.792961,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80409-conseil-de-prud-hommes-de-peronne-80620",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Conseil de prud'hommes de Péronne",
       "adresse": "Péronne",
       "implantationCommuneInsee": "80620",
@@ -347,16 +935,24 @@
         "Mardi au Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.927386,
       "longitude": 2.925254,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80409-point-justice-en-maison-des-adolescents-est-somme-peronne-80620",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point justice en Maison des adolescents Est Somme - Péronne",
       "adresse": "Péronne",
       "implantationCommuneInsee": "80620",
@@ -364,16 +960,24 @@
       "telephone": "03 60 03 90 90",
       "siteWeb": "https://www.cdad-somme.fr",
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.927386,
       "longitude": 2.925254,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80409-point-justice-du-tribunal-proximite-de-peronne-80620",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice du Tribunal Proximité de Péronne",
       "adresse": "Péronne",
       "implantationCommuneInsee": "80620",
@@ -381,224 +985,43 @@
       "telephone": "03 22 45 03 51",
       "siteWeb": "https://www.cdad-somme.fr",
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.927386,
       "longitude": 2.925254,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80409-tribunal-de-proximite-de-peronne-80620",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Tribunal de proximité de Péronne",
       "adresse": "Péronne",
       "implantationCommuneInsee": "80620",
       "implantationCommuneNom": "Péronne",
       "telephone": "03 22 84 72 80",
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.927386,
       "longitude": 2.925254,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-80409-chambre-de-commerce-et-d-industrie-cci-80-amiens-picardie-agence-de-peronne-80620",
-      "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 80 - Amiens-Picardie - Agence de Péronne",
-      "adresse": "7 Rue des Chanoines 80200 Péronne",
-      "implantationCommuneInsee": "80620",
-      "implantationCommuneNom": "Péronne",
-      "telephone": "03 22 73 36 36",
-      "siteWeb": "https://hautsdefrance.cci.fr/amiens-picardie/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h00 / 13h30 - 17h00",
-        "Vendredi : 08h30 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.92711,
-      "longitude": 2.933055,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-80409-bibliotheque-municipale-80585",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale",
-      "adresse": "80190 Nesle",
-      "implantationCommuneInsee": "80585",
-      "implantationCommuneNom": "Nesle",
-      "latitude": 49.757476,
-      "longitude": 2.911027,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1829502685"
-      }
-    },
-    {
-      "idService": "culture-prox-80409-theatre-de-l-avre-80685",
-      "categorie": "Culture",
-      "sousType": "Cinéma",
-      "nom": "Théâtre de l'Avre",
-      "adresse": "Boulevard du Général Leclerc, 80700 Roye",
-      "implantationCommuneInsee": "80685",
-      "implantationCommuneNom": "Roye",
-      "telephone": "03 22 88 17 88",
-      "siteWeb": "https://www.cineode.fr/roye/",
-      "latitude": 49.698982,
-      "longitude": 2.791206,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7690717443"
-      }
-    },
-    {
-      "idService": "culture-prox-80409-mediatheque-80415",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque",
-      "adresse": "80134 Hangest-en-Santerre",
-      "implantationCommuneInsee": "80415",
-      "implantationCommuneNom": "Hangest-en-Santerre",
-      "latitude": 49.754058,
-      "longitude": 2.603925,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/362725346"
-      }
-    },
-    {
-      "idService": "culture-prox-80409-musee-des-chemins-de-fer-a-voie-etroite-80593",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée des Chemins de Fer à voie étroite",
-      "adresse": "Hameau de Froissy, 80340 La Neuville-lès-Bray",
-      "implantationCommuneInsee": "80593",
-      "implantationCommuneNom": "La Neuville-lès-Bray",
-      "telephone": "03 22 76 14 60",
-      "siteWeb": "https://www.petittrainhautesomme.fr/",
-      "latitude": 49.923063,
-      "longitude": 2.72924,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/413504867"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80409-80339-la-serenite-153",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "La Sérénité",
-      "adresse": "1 rue de Rouvroy Fouquescourt, 80170 Fouquescourt",
-      "implantationCommuneInsee": "80339",
-      "implantationCommuneNom": "Fouquescourt",
-      "siteWeb": "https://www.booking-somme.com/",
-      "latitude": 49.7704561,
-      "longitude": 2.75004319,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80409-80621-les-limacons-428",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "Les Limaçons",
-      "adresse": "2 rue des limaçons HYPERCOURT PERTAIN, 80320 Hypercourt",
-      "implantationCommuneInsee": "80621",
-      "implantationCommuneNom": "Hypercourt",
-      "siteWeb": "https://www.booking-somme.com/",
-      "latitude": 49.810196,
-      "longitude": 2.8684679,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80409-80741-au-depot-498",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "Au Dépôt",
-      "adresse": "SOYECOURT 6 bis rue du château, 80200 Soyécourt",
-      "implantationCommuneInsee": "80741",
-      "implantationCommuneNom": "Soyécourt",
-      "latitude": 49.860958,
-      "longitude": 2.7975219,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80409-80097-domaine-de-la-canardiere-237",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Camping au Domaine de la Canardière",
-      "adresse": "3 Grande rue, 80190 Béthencourt-sur-Somme",
-      "implantationCommuneInsee": "80097",
-      "implantationCommuneNom": "Béthencourt-sur-Somme",
-      "siteWeb": "http://www.chalet-somme-peche.fr/",
-      "latitude": 49.7951802,
-      "longitude": 2.9667092,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80409-80644-la-violette-608",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "La Violette",
-      "adresse": "Route de Méricourt, 80340 Proyart",
-      "implantationCommuneInsee": "80644",
-      "implantationCommuneNom": "Proyart",
-      "siteWeb": "http://www.mairieproyart.fr/fr/information/51929/camping-municipal-la-violette",
-      "latitude": 49.9051938,
-      "longitude": 2.70227368,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80409-80620-location-de-velos-office-de-tourisme-peronne-haute-somme-289",
-      "categorie": "Tourisme",
-      "sousType": "Office de tourisme",
-      "nom": "Location de Vélos - Office de Tourisme Péronne Haute Somme",
-      "adresse": "1, rue Louis XI, 80200 Péronne",
-      "implantationCommuneInsee": "80620",
-      "implantationCommuneNom": "Péronne",
-      "siteWeb": "http://www.hautesomme-tourisme.com/",
-      "latitude": 49.9286952,
-      "longitude": 2.9337407,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80409-80561-office-de-tourisme-du-pays-de-parmentier-663",
-      "categorie": "Tourisme",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme du Pays de Parmentier",
-      "adresse": "5, place du Général de Gaulle, 80500 Montdidier",
-      "implantationCommuneInsee": "80561",
-      "implantationCommuneNom": "Montdidier",
-      "siteWeb": "https://otparmentier.fr/",
-      "latitude": 49.6468541,
-      "longitude": 2.56738261,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

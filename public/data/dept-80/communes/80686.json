@@ -12,6 +12,7 @@
     {
       "idService": "mairie-80686-mairie-rubempre",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Rubempré",
       "adresse": "4 Rue Richard Vilbert 80260 Rubempré",
@@ -25,256 +26,378 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Rubempré",
+      "collecteur": "mairies",
       "latitude": 50.018627,
       "longitude": 2.384445,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "siret:52010763200066",
-      "categorie": "Santé",
-      "nom": "Mylene Debeauvais",
-      "adresse": "15 Rue Notre-dame 80260 Rubempré",
-      "implantationCommuneInsee": "80686",
-      "implantationCommuneNom": "Rubempré",
-      "gestionnaire": "MYLENE DEBEAUVAIS",
-      "latitude": 50.016605,
-      "longitude": 2.385985,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52010763200066"
-      }
-    },
-    {
-      "idService": "siret:81047080700019",
-      "categorie": "Santé",
-      "nom": "SELARL Pharmacie Louvet",
-      "adresse": "2 Rue de l'Eglise 80260 Rubempré",
-      "implantationCommuneInsee": "80686",
-      "implantationCommuneNom": "Rubempré",
-      "gestionnaire": "SELARL PHARMACIE LOUVET",
-      "latitude": 50.018534,
-      "longitude": 2.3862,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81047080700019"
-      }
-    },
-    {
-      "idService": "sante-prox-80686-sirene-sante-50251980400012",
-      "categorie": "Santé",
-      "nom": "Pharmacie de Villers Bocage",
-      "adresse": "Rue du Château d’Eau 80260 Villers-Bocage",
-      "implantationCommuneInsee": "80798",
-      "implantationCommuneNom": "Villers-Bocage",
-      "gestionnaire": "PHARMACIE DE VILLERS BOCAGE",
-      "latitude": 50.001293,
-      "longitude": 2.315996,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50251980400012"
-      }
-    },
-    {
-      "idService": "sante-prox-80686-sirene-sante-87796678800029",
-      "categorie": "Santé",
-      "nom": "Pharmacie de la Vigne",
-      "adresse": "Rue de la Vigne 80260 Flesselles",
-      "implantationCommuneInsee": "80316",
-      "implantationCommuneNom": "Flesselles",
-      "gestionnaire": "PHARMACIE DE FLESSELLES",
-      "latitude": 50.002332,
-      "longitude": 2.262671,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87796678800029"
-      }
-    },
-    {
-      "idService": "sante-prox-80686-sirene-sante-90946494300010",
-      "categorie": "Santé",
-      "nom": "Pharmacie Lematte-Morgand",
-      "adresse": "15 Porte de Doullens 80600 Beauquesne",
-      "implantationCommuneInsee": "80070",
-      "implantationCommuneNom": "Beauquesne",
-      "gestionnaire": "PHARMACIE LEMATTE-MORGAND",
-      "latitude": 50.090519,
-      "longitude": 2.39647,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90946494300010"
-      }
-    },
-    {
-      "idService": "sante-prox-80686-sirene-sante-80142085200031",
-      "categorie": "Santé",
-      "nom": "Arnaud Grandclaude",
-      "adresse": "619 Rue de Saint Vaast 80260 Flesselles",
-      "implantationCommuneInsee": "80316",
-      "implantationCommuneNom": "Flesselles",
-      "gestionnaire": "ARNAUD GRANDCLAUDE",
-      "latitude": 50.000513,
-      "longitude": 2.251109,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80142085200031"
-      }
-    },
-    {
-      "idService": "sante-prox-80686-sirene-sante-80399547100031",
-      "categorie": "Santé",
-      "nom": "Charline Gonera Theot (gonera)",
-      "adresse": "619 Rue de Saint Vaast 80260 Flesselles",
-      "implantationCommuneInsee": "80316",
-      "implantationCommuneNom": "Flesselles",
-      "gestionnaire": "CHARLINE GONERA THEOT (GONERA)",
-      "latitude": 50.000513,
-      "longitude": 2.251109,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80399547100031"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sante-prox-80686-sirene-sante-50539787700042",
       "categorie": "Santé",
+      "type": "hopital",
       "nom": "Cedric Brochart",
-      "adresse": "44 Avenue de l'Europe 80080 Amiens",
+      "adresse": "44 AVENUE DE L'EUROPE 80080 AMIENS",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "gestionnaire": "CEDRIC BROCHART",
-      "latitude": 49.912585,
-      "longitude": 2.302805,
+      "collecteur": "sante",
+      "latitude": 49.9127572067671,
+      "longitude": 2.30292679787336,
       "source": {
         "type": "sirene",
         "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50539787700042"
-      }
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50539787700042"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-80686-sirene-sante-26800014800059",
+      "idService": "sante-prox-80686-sirene-sante-80209967100116",
       "categorie": "Santé",
-      "nom": "Centre Long Sejour St Victor",
-      "adresse": "354 Boulevard de Beauvillé 80000 Amiens",
+      "type": "hopital",
+      "nom": "Imao",
+      "adresse": "CENTRE IMAGERIE MEDICALE DU MAIL IMMEU 44 AVENUE DE L'EUROPE 80080 AMIENS",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
-      "gestionnaire": "CENTRE HOSPITALIER UNIVERSITAIRE",
-      "latitude": 49.904492,
-      "longitude": 2.316952,
+      "gestionnaire": "IMAO",
+      "collecteur": "sante",
+      "latitude": 49.9127572067671,
+      "longitude": 2.30292679787336,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800014800059"
-      }
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80209967100116"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80209967100116"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80686-dechetterie-de-flesselles-80316",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Flesselles",
-      "adresse": "Rue de la Gare, 80260 Flesselles",
-      "implantationCommuneInsee": "80316",
-      "implantationCommuneNom": "Flesselles",
-      "siteWeb": "https://smirtom-ppn.fr/1-infos-pratiques/18-les-decheteries.html",
-      "horairesTexte": "Tu,We,Fr 09:00-12:00; Apr-Sep Tu,We,Th,Fr 14:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Tu,We,Th,Fr 14:00-17:00; Oct-Mar Sa 10:00-17:00; Mo,Su off; PH off",
-      "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
-      "latitude": 49.991346,
-      "longitude": 2.254878,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189860917"
-      }
-    },
-    {
-      "idService": "decheterie-prox-80686-dechetterie-d-acheux-en-amienois-80003",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie d'Acheux-en-Amiènois",
-      "adresse": "Rue de Varennes, 80560 Acheux-en-Amiénois",
-      "implantationCommuneInsee": "80003",
-      "implantationCommuneNom": "Acheux-en-Amiénois",
-      "telephone": "03 22 75 45 86",
-      "horairesTexte": "Mo,We,Fr 14:00-18:00; Sa 09:00-12:00,14:00-18:00; Tu,Th,Su off",
-      "gestionnaire": "Communauté de communes du Pays du Coquelicot",
-      "latitude": 50.06292,
-      "longitude": 2.534208,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1193501590"
-      }
-    },
-    {
-      "idService": "decheterie-prox-80686-dechetterie-nord-80021",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie Nord",
-      "adresse": "Chemin de Vauvoix, 80000 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "telephone": "03 22 33 12 12",
-      "siteWeb": "http://www.amiens.fr/vie-pratique/environnement/gestion-des-dechets/decheteries/decheteries.html",
-      "horairesTexte": "Apr-Sep Mo,Th 14:00-19:00; Apr-Sep Tu-We,Fr-Sa 09:00-12:30,14:00-19:00; Apr-Sep Su 09:00-12:30; Oct-Mar Mo,Th 14:00-18:00; Oct-Mar Tu-We,Fr-Sa 09:00-12:30,14:00-18:00; Oct-Mar Su 09:00-12:30; Dec 25 off; Jan 1 off; May 1 off",
-      "gestionnaire": "Amiens Métropole",
-      "latitude": 49.912896,
-      "longitude": 2.288801,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/326756020"
-      }
-    },
-    {
-      "idService": "decheterie-prox-80686-decheterie-de-acheux-en-amienois-80003",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Acheux-en-Amiénois",
-      "adresse": "80560 Acheux-en-Amiénois",
-      "implantationCommuneInsee": "80003",
-      "implantationCommuneNom": "Acheux-en-Amiénois",
-      "gestionnaire": "CC du Pays du Coquelicot",
-      "latitude": 50.076048,
-      "longitude": 2.535109,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11212429284"
-      }
-    },
-    {
-      "idService": "secu-prox-80686-brigade-de-gendarmerie-villers-bocage-80-80798",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Villers-Bocage (80)",
-      "adresse": "1 Route de Montonvillers 80260 Villers-Bocage",
+      "idService": "sante-prox-80686-maison-sante-80798-80798-1t-neuve",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison Medicale",
+      "adresse": "1T RUE NEUVE, 80260, Villers-Bocage",
       "implantationCommuneInsee": "80798",
       "implantationCommuneNom": "Villers-Bocage",
-      "telephone": "03 22 93 57 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.997373,
-      "longitude": 2.31016,
+      "telephone": "03 22 93 70 30",
+      "gestionnaire": "Commune de Villers-Bocage",
+      "collecteur": "sante",
+      "latitude": 50.0025,
+      "longitude": 2.3227,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-80686-brigade-de-gendarmerie-beauval-80071",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Beauval",
-      "adresse": "46bis Route Nationale 80630 Beauval",
-      "implantationCommuneInsee": "80071",
-      "implantationCommuneNom": "Beauval",
-      "telephone": "03 22 32 35 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 50.100912,
-      "longitude": 2.331698,
+      "idService": "sante-prox-80686-maison-sante-80661-80661-33-stade",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Maison Medicale",
+      "adresse": "33 RUE DU STADE, 80260, Rainneville",
+      "implantationCommuneInsee": "80661",
+      "implantationCommuneNom": "Rainneville",
+      "telephone": "03 22 93 79 33",
+      "gestionnaire": "Commune de Rainneville",
+      "collecteur": "sante",
+      "latitude": 49.978,
+      "longitude": 2.3625,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "maison-sante-80686-80686-15-notre-dame",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MAISON MEDICALE Cabinet du Dr Nissa Sellami",
+      "adresse": "15 RUE NOTRE DAME, 80260, Rubempré",
+      "implantationCommuneInsee": "80686",
+      "implantationCommuneNom": "Rubempré",
+      "telephone": "03 22 48 15 80",
+      "gestionnaire": "Commune de Rubempré",
+      "collecteur": "sante",
+      "latitude": 50.0178,
+      "longitude": 2.3744,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "siret:52010763200066",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Mylene Debeauvais",
+      "adresse": "MAISON MEDICALE 15 RUE NOTRE-DAME 80260 RUBEMPRE",
+      "implantationCommuneInsee": "80686",
+      "implantationCommuneNom": "Rubempré",
+      "gestionnaire": "MYLENE DEBEAUVAIS",
+      "collecteur": "sante",
+      "latitude": 50.01656928797,
+      "longitude": 2.38597717632704,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52010763200066"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52010763200066"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80686-ameli-cabinet-80746-80746-5b-capitaine",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr SALIHA BOUTARFA (Médecin Généraliste)",
+      "adresse": "5B RUE CAPITAINE, 80260, Talmas",
+      "implantationCommuneInsee": "80746",
+      "implantationCommuneNom": "Talmas",
+      "telephone": "03 22 93 75 17",
+      "gestionnaire": "Commune de Talmas",
+      "collecteur": "sante",
+      "latitude": 50.0433,
+      "longitude": 2.3449,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80686-ameli-cabinet-80661-80661-33-stade",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr LUCILLE ALI, Dr CLAIRE LEPINE)",
+      "adresse": "33 RUE DU STADE, 80260, Rainneville",
+      "implantationCommuneInsee": "80661",
+      "implantationCommuneNom": "Rainneville",
+      "telephone": "03 22 93 79 33",
+      "gestionnaire": "Commune de Rainneville",
+      "collecteur": "sante",
+      "latitude": 49.978,
+      "longitude": 2.3625,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80686-ameli-cabinet-80798-80798-1t-neuve",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr MARC ALBERGE, Dr ERIC DEVAUX)",
+      "adresse": "1T RUE NEUVE, 80260, Villers-Bocage",
+      "implantationCommuneInsee": "80798",
+      "implantationCommuneNom": "Villers-Bocage",
+      "telephone": "03 22 93 70 30",
+      "gestionnaire": "Commune de Villers-Bocage",
+      "collecteur": "sante",
+      "latitude": 50.0025,
+      "longitude": 2.3227,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-cabinet-80686-80686-15-notre-dame",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (2 Médecins Généralistes : Dr NISSA SELLAMI, Dr JEROME THIERRY)",
+      "adresse": "15 RUE NOTRE DAME, 80260, Rubempré",
+      "implantationCommuneInsee": "80686",
+      "implantationCommuneNom": "Rubempré",
+      "telephone": "03 22 48 15 80",
+      "gestionnaire": "Commune de Rubempré",
+      "collecteur": "sante",
+      "latitude": 50.0178,
+      "longitude": 2.3744,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80686-ameli-pharma-80798-pharmacie-de-villers-bocage-rue-du-chateau-d-eau-80260-villers-bocage",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Villers Bocage",
+      "adresse": "RUE DU CHATEAU D'EAU, 80260, Villers-Bocage",
+      "implantationCommuneInsee": "80798",
+      "implantationCommuneNom": "Villers-Bocage",
+      "telephone": "03 22 93 52 20",
+      "gestionnaire": "Commune de Villers-Bocage",
+      "collecteur": "sante",
+      "latitude": 50.0025,
+      "longitude": 2.3227,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80686-sirene-sante-50251980400012",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de Villers Bocage",
+      "adresse": "CENTRE COMMERCIAL RUE DU CHATEAU D'EAU 80260 VILLERS-BOCAGE",
+      "implantationCommuneInsee": "80798",
+      "implantationCommuneNom": "Villers-Bocage",
+      "gestionnaire": "PHARMACIE DE VILLERS BOCAGE",
+      "collecteur": "sante",
+      "latitude": 49.998086933,
+      "longitude": 2.3234815116,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50251980400012"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50251980400012"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80686-ameli-pharma-80070-pharmacie-lematte-morgand-15-porte-de-doullens-80600-beauquesne",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Lematte Morgand",
+      "adresse": "15 PORTE DE DOULLENS, 80600, Beauquesne",
+      "implantationCommuneInsee": "80070",
+      "implantationCommuneNom": "Beauquesne",
+      "gestionnaire": "Commune de Beauquesne",
+      "collecteur": "sante",
+      "latitude": 50.0775,
+      "longitude": 2.3789,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-80686-pharmacie-louvet-2-rue-de-l-eglise-80260-rubempre",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Louvet",
+      "adresse": "2 RUE DE L'EGLISE, 80260, Rubempré",
+      "implantationCommuneInsee": "80686",
+      "implantationCommuneNom": "Rubempré",
+      "telephone": "03 22 93 79 80",
+      "gestionnaire": "Commune de Rubempré",
+      "collecteur": "sante",
+      "latitude": 50.0178,
+      "longitude": 2.3744,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "siret:81047080700019",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie Louvet",
+      "adresse": "2 RUE DE L'EGLISE 80260 RUBEMPRE",
+      "implantationCommuneInsee": "80686",
+      "implantationCommuneNom": "Rubempré",
+      "gestionnaire": "SELARL PHARMACIE LOUVET",
+      "collecteur": "sante",
+      "latitude": 50.018403464,
+      "longitude": 2.3859636133,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81047080700019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81047080700019"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80686-brigade-de-gendarmerie-acheux-en-amienois-80003",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Acheux-en-Amiénois",
       "adresse": "47 Rue de Léalvillers 80560 Acheux-en-Amiénois",
@@ -282,31 +405,585 @@
       "implantationCommuneNom": "Acheux-en-Amiénois",
       "telephone": "03 22 76 72 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 50.070817,
       "longitude": 2.526747,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-80686-brigade-de-gendarmerie-beauval-80071",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Beauval",
+      "adresse": "46bis Route Nationale 80630 Beauval",
+      "implantationCommuneInsee": "80071",
+      "implantationCommuneNom": "Beauval",
+      "telephone": "03 22 32 35 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 50.100912,
+      "longitude": 2.331698,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-80686-brigade-de-gendarmerie-villers-bocage-80-80798",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Villers-Bocage (80)",
+      "adresse": "1 Route de Montonvillers 80260 Villers-Bocage",
+      "implantationCommuneInsee": "80798",
+      "implantationCommuneNom": "Villers-Bocage",
+      "telephone": "03 22 93 57 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.997373,
+      "longitude": 2.31016,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80686-police-municipale-rivery-80674",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Rivery",
       "adresse": "51 Rue Baudrez 80136 Rivery",
       "implantationCommuneInsee": "80674",
       "implantationCommuneNom": "Rivery",
+      "collecteur": "gendarmerie",
       "latitude": 49.900938,
       "longitude": 2.321586,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80686-15235A-80070",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Beauquesne",
+      "adresse": "29 PLACE PUBLIQUE, 80600 Beauquesne",
+      "implantationCommuneInsee": "80070",
+      "implantationCommuneNom": "Beauquesne",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 12h00",
+        "Mardi : 09h00 - 12h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi : 09h00 - 12h00",
+        "Vendredi : 09h00 - 12h00",
+        "Samedi : 10h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Beauquesne",
+      "collecteur": "laposte",
+      "latitude": 50.083153992,
+      "longitude": 2.392072119,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80686-15339A-80639",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Poulainville",
+      "adresse": "PLACE DU 8 MAI, 80260 Poulainville",
+      "implantationCommuneInsee": "80639",
+      "implantationCommuneNom": "Poulainville",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 11h00 - 15h00",
+        "Mardi : 11h00 - 15h00",
+        "Mercredi : 11h00 - 15h00",
+        "Jeudi : 11h00 - 15h00",
+        "Vendredi : 11h00 - 15h00",
+        "Samedi : 10h30 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, vendredi 01/01/2027 (+5)"
+      ],
+      "gestionnaire": "Commune de Poulainville",
+      "collecteur": "laposte",
+      "latitude": 49.946510262,
+      "longitude": 2.3133170394,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80686-15343A-80650",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Querrieu",
+      "adresse": "1 RUE DU FOUR DES CHAMPS, 80115 Querrieu",
+      "implantationCommuneInsee": "80650",
+      "implantationCommuneNom": "Querrieu",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "gestionnaire": "Commune de Querrieu",
+      "collecteur": "laposte",
+      "latitude": 49.938464,
+      "longitude": 2.430715,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste:15355A",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Rubempré",
+      "adresse": "18 RUE RICHARD VILBERT, 80260 Rubempré",
+      "implantationCommuneInsee": "80686",
+      "implantationCommuneNom": "Rubempré",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 16h30 - 19h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi : 16h30 - 19h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Rubempré",
+      "collecteur": "laposte",
+      "latitude": 50.018528915,
+      "longitude": 2.3826662861,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80686-15373A-80766",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Toutencourt",
+      "adresse": "3 RUE LONGUE, 80560 Toutencourt",
+      "implantationCommuneInsee": "80766",
+      "implantationCommuneNom": "Toutencourt",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 12h00",
+        "Mardi : 09h00 - 12h00",
+        "Jeudi : 09h00 - 12h00",
+        "Vendredi : 09h00 - 12h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, vendredi 01/01/2027 (+1)"
+      ],
+      "gestionnaire": "Commune de Toutencourt",
+      "collecteur": "laposte",
+      "latitude": 50.0358,
+      "longitude": 2.4588,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80686-15236A-80071",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "BEAUVAL BP",
+      "adresse": "11 RUE CHARLES CAGNY, 80630 Beauval",
+      "implantationCommuneInsee": "80071",
+      "implantationCommuneNom": "Beauval",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h15 - 11h45",
+        "Mardi : 09h15 - 11h45",
+        "Jeudi : 09h15 - 11h45",
+        "Vendredi : 09h15 - 11h45",
+        "Samedi : 09h00 - 11h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 50.108013,
+      "longitude": 2.333342,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80686-18813D-80071",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "BEAUVAL MAISON DE LA PRESSE BURALI LPP",
+      "adresse": "30 RUE CHARLES CAGNY, 80630 Beauval",
+      "implantationCommuneInsee": "80071",
+      "implantationCommuneNom": "Beauval",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 07h30 - 12h30 / 15h00 - 19h00",
+        "Mardi : 07h30 - 12h30 / 15h00 - 19h00",
+        "Mercredi : 07h30 - 12h30 / 15h00 - 19h00",
+        "Jeudi : 07h30 - 12h30 / 15h00 - 19h00",
+        "Vendredi : 07h30 - 12h30 / 15h00 - 19h00",
+        "Samedi : 07h30 - 12h30 / 15h00 - 19h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 50.1086,
+      "longitude": 2.3346,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80686-15279A-80316",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "FLESSELLES BP",
+      "adresse": "93 PLACE SEPTIME HOUDRON, 80260 Flesselles",
+      "implantationCommuneInsee": "80316",
+      "implantationCommuneNom": "Flesselles",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 13h30 - 16h00",
+        "Mardi : 13h30 - 16h00",
+        "Mercredi : 13h45 - 16h00",
+        "Jeudi : 13h30 - 16h00",
+        "Vendredi : 13h30 - 16h00",
+        "Fermeture exceptionnelle : jeudi 24/12/2026, vendredi 25/12/2026, jeudi 31/12/2026 (+1)"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 50.00293,
+      "longitude": 2.26179,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80686-15376A-80798",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "VILLERS BOCAGE BP",
+      "adresse": "2 RUE DE LA POSTE, 80260 Villers-Bocage",
+      "implantationCommuneInsee": "80798",
+      "implantationCommuneNom": "Villers-Bocage",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi : 09h00 - 12h00",
+        "Vendredi : 09h00 - 12h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.997491,
+      "longitude": 2.318992,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80686-80092-camping-du-chateau-351",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Chateau de Clermont-Tonnerre/camping du Chateau/domaine de Clermont-Tonnerre",
+      "adresse": "11 Rue du Château, 80260 Bertangles",
+      "implantationCommuneInsee": "80092",
+      "implantationCommuneNom": "Bertangles",
+      "siteWeb": "https://www.camping-bertangles.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.971619,
+      "longitude": 2.301138,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91209120400012"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80686-80634-sas-au-paradis-des-pecheurs-596",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "SAS au Paradis des Pêcheurs",
+      "adresse": "Rue du marais RUE DU MARAIS, 80115 Pont-Noyelles",
+      "implantationCommuneInsee": "80634",
+      "implantationCommuneNom": "Pont-Noyelles",
+      "collecteur": "tourisme",
+      "latitude": 49.9347769,
+      "longitude": 2.43886,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80686-80792-du-rosel-68",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Du Rosel",
+      "adresse": "Le Rosel - La Vicogne 4 rue du Chateau d'Eau Le Rosel, 80260 La Vicogne",
+      "implantationCommuneInsee": "80792",
+      "implantationCommuneNom": "La Vicogne",
+      "siteWeb": "https://www.booking-somme.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.0697215,
+      "longitude": 2.3320334,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80686-80798-gite-chez-lulu-752",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gite Chez Lulu",
+      "adresse": "8 RUE DU PETIT BOIS, 80260 Villers-Bocage",
+      "implantationCommuneInsee": "80798",
+      "implantationCommuneNom": "Villers-Bocage",
+      "collecteur": "tourisme",
+      "latitude": 49.9932150634612,
+      "longitude": 2.31801292656339,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79106234200021"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79106234200021"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80686-80746-le-val-fleuri-99",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Le Val Fleuri",
+      "adresse": "7 route du Rosel, 80260 Talmas",
+      "implantationCommuneInsee": "80746",
+      "implantationCommuneNom": "Talmas",
+      "siteWeb": "https://valfleuri80.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.045018,
+      "longitude": 2.363169,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80686-80622-maison-du-tourisme-nievre-et-somme-571",
+      "categorie": "Tourisme",
+      "type": "maison_tourisme",
+      "sousType": "Maison du tourisme",
+      "nom": "Maison du Tourisme Nievre et Somme",
+      "adresse": "5 Chemin de Halage, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "siteWeb": "https://www.nievresomme-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.9470974,
+      "longitude": 2.142333,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80686-80021-office-de-tourisme-d-amiens-metropole-676",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme d'Amiens Métropole",
+      "adresse": "23 place Notre Dame BP11018, 80000 Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "siteWeb": "http://www.amiens-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.895083,
+      "longitude": 2.30138045,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80686-80253-office-de-tourisme-du-territoire-nord-picardie-674",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Territoire Nord Picardie",
+      "adresse": "17 place Thélu, 80600 Doullens",
+      "implantationCommuneInsee": "80253",
+      "implantationCommuneNom": "Doullens",
+      "siteWeb": "https://www.tourisme-territoirenordpicardie.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.1552855,
+      "longitude": 2.34086515,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80686-france-services-acheux-en-amienois-80003",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Acheux-en-Amiénois",
       "adresse": "36 Rue de Léalvillers 80560 Acheux-en-Amiénois",
       "implantationCommuneInsee": "80003",
@@ -319,16 +996,24 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Acheux-en-Amiénois",
+      "collecteur": "france-services",
       "latitude": 50.071214,
       "longitude": 2.527373,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80686-france-services-amiens-nord-80021",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Amiens - Nord",
       "adresse": "39 Avenue de la Paix 80080 Amiens",
       "implantationCommuneInsee": "80021",
@@ -340,78 +1025,118 @@
         "Mardi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
       ],
       "gestionnaire": "Commune de Amiens",
+      "collecteur": "france-services",
       "latitude": 49.911813,
       "longitude": 2.306841,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80686-point-justice-en-france-service-d-amiens-etouvie-80021",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "Point justice en France service d'Amiens (Etouvie)",
       "adresse": "Amiens",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "telephone": "03 22 97 15 82",
       "gestionnaire": "Commune de Amiens",
+      "collecteur": "france-services",
       "latitude": 49.903041,
       "longitude": 2.292605,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-80686-point-justice-du-ccas-de-camon-80164",
-      "categorie": "Service public & France Services",
-      "nom": "Point justice du CCAS de Camon",
-      "adresse": "Camon",
-      "implantationCommuneInsee": "80164",
-      "implantationCommuneNom": "Camon",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.900914,
-      "longitude": 2.356551,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80686-point-justice-de-la-maison-d-arret-d-amiens-80021",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point justice de la Maison d'arrêt d'Amiens",
       "adresse": "Amiens",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "siteWeb": "https://www.cdad-somme.fr",
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.903041,
       "longitude": 2.292605,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80686-point-justice-du-ccas-de-camon-80164",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Point justice du CCAS de Camon",
+      "adresse": "Camon",
+      "implantationCommuneInsee": "80164",
+      "implantationCommuneNom": "Camon",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.900914,
+      "longitude": 2.356551,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80686-point-justice-universite-80021",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point justice Université",
       "adresse": "Amiens",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.903041,
       "longitude": 2.292605,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80686-point-justice-maison-des-adolescents-d-amiens-80021",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice Maison des Adolescents d'Amiens",
       "adresse": "Amiens",
       "implantationCommuneInsee": "80021",
@@ -419,217 +1144,43 @@
       "telephone": "03 22 45 03 51",
       "siteWeb": "https://www.cdad-somme.fr",
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.903041,
       "longitude": 2.292605,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80686-tribunal-de-commerce-d-amiens-80021",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Tribunal de commerce d'Amiens",
       "adresse": "Amiens",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "telephone": "03 22 91 43 23",
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.903041,
       "longitude": 2.292605,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-80686-cite-souterraine-de-naours-80584",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Cité souterraine de Naours",
-      "adresse": "80260 Naours",
-      "implantationCommuneInsee": "80584",
-      "implantationCommuneNom": "Naours",
-      "siteWeb": "https://citesouterrainedenaours.fr/",
-      "latitude": 50.034462,
-      "longitude": 2.281389,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9328267133"
-      }
-    },
-    {
-      "idService": "culture-prox-80686-mediatheque-de-cardonnette-80173",
-      "categorie": "Culture",
-      "sousType": "Lieu culturel",
-      "nom": "Médiathèque de Cardonnette",
-      "adresse": "80260 Cardonnette",
-      "implantationCommuneInsee": "80173",
-      "implantationCommuneNom": "Cardonnette",
-      "telephone": "03 22 97 13 88",
-      "horairesTexte": "Mo 17:00-19:00; We 10:00-12:00,14:00-18:00; Sa 09:00-12:00",
-      "latitude": 49.951278,
-      "longitude": 2.358274,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13684463015"
-      }
-    },
-    {
-      "idService": "culture-prox-80686-bibliotheque-80070",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque",
-      "adresse": "80600 Beauquesne",
-      "implantationCommuneInsee": "80070",
-      "implantationCommuneNom": "Beauquesne",
-      "latitude": 50.089562,
-      "longitude": 2.39785,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6022968955"
-      }
-    },
-    {
-      "idService": "culture-prox-80686-bibliotheque-municipale-de-querrieu-80650",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale de Querrieu",
-      "adresse": "80115 Querrieu",
-      "implantationCommuneInsee": "80650",
-      "implantationCommuneNom": "Querrieu",
-      "latitude": 49.937731,
-      "longitude": 2.428624,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11998628247"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80686-80746-le-val-fleuri-99",
-      "categorie": "Tourisme",
-      "sousType": "Chambres d'hôtes",
-      "nom": "Le Val Fleuri",
-      "adresse": "7 route du Rosel, 80260 Talmas",
-      "implantationCommuneInsee": "80746",
-      "implantationCommuneNom": "Talmas",
-      "siteWeb": "https://valfleuri80.com/",
-      "latitude": 50.045018,
-      "longitude": 2.363169,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80686-80798-gite-chez-lulu-751",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "Gite Chez Lulu",
-      "adresse": "8 RUE DU PETIT BOIS, 80260 Villers-Bocage",
-      "implantationCommuneInsee": "80798",
-      "implantationCommuneNom": "Villers-Bocage",
-      "latitude": 49.9932150634612,
-      "longitude": 2.31801292656339,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79106234200021"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80686-80792-du-rosel-68",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "Du Rosel",
-      "adresse": "Le Rosel - La Vicogne 4 rue du Chateau d'Eau Le Rosel, 80260 La Vicogne",
-      "implantationCommuneInsee": "80792",
-      "implantationCommuneNom": "La Vicogne",
-      "siteWeb": "https://www.booking-somme.com/",
-      "latitude": 50.0697215,
-      "longitude": 2.3320334,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80686-80092-camping-du-chateau-351",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Chateau de Clermont-Tonnerre/camping du Chateau/domaine de Clermont-Tonnerre",
-      "adresse": "11 Rue du Château, 80260 Bertangles",
-      "implantationCommuneInsee": "80092",
-      "implantationCommuneNom": "Bertangles",
-      "siteWeb": "https://www.camping-bertangles.fr/",
-      "latitude": 49.971619,
-      "longitude": 2.301138,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80686-80634-sas-au-paradis-des-pecheurs-596",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "SAS au Paradis des Pêcheurs",
-      "adresse": "Rue du marais RUE DU MARAIS, 80115 Pont-Noyelles",
-      "implantationCommuneInsee": "80634",
-      "implantationCommuneNom": "Pont-Noyelles",
-      "latitude": 49.9347769,
-      "longitude": 2.43886,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80686-80021-office-de-tourisme-d-amiens-metropole-676",
-      "categorie": "Tourisme",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme d'Amiens Métropole",
-      "adresse": "23 place Notre Dame BP11018, 80000 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "siteWeb": "http://www.amiens-tourisme.com/",
-      "latitude": 49.895083,
-      "longitude": 2.30138045,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80686-80253-office-de-tourisme-du-territoire-nord-picardie-674",
-      "categorie": "Tourisme",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme du Territoire Nord Picardie",
-      "adresse": "17 place Thélu, 80600 Doullens",
-      "implantationCommuneInsee": "80253",
-      "implantationCommuneNom": "Doullens",
-      "siteWeb": "https://www.tourisme-territoirenordpicardie.com/",
-      "latitude": 50.1552855,
-      "longitude": 2.34086515,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80686-80622-maison-du-tourisme-nievre-et-somme-571",
-      "categorie": "Tourisme",
-      "sousType": "Maison du tourisme",
-      "nom": "Maison du Tourisme Nievre et Somme",
-      "adresse": "5 Chemin de Halage, 80310 Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "siteWeb": "https://www.nievresomme-tourisme.fr/",
-      "latitude": 49.9470974,
-      "longitude": 2.142333,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

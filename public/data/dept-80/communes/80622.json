@@ -12,6 +12,7 @@
     {
       "idService": "mairie-80622-mairie-picquigny",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Picquigny",
       "adresse": "48 Place du Général de Gaulle 80310 Picquigny",
@@ -26,270 +27,358 @@
         "Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
       ],
       "gestionnaire": "Commune de Picquigny",
+      "collecteur": "mairies",
       "latitude": 49.943903,
       "longitude": 2.143427,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "siret:75183368200022",
-      "categorie": "Santé",
-      "nom": "Pharmacie Demoulin-Leroi",
-      "adresse": "Rue de la Chaussee Tirancourt 80310 Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "gestionnaire": "PHARMACIE DEMOULIN-LEROI",
-      "latitude": 49.94818,
-      "longitude": 2.143446,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75183368200022"
-      }
-    },
-    {
-      "idService": "sante-prox-80622-sirene-sante-10572682200015",
-      "categorie": "Santé",
-      "nom": "Pharmacie Bourgeois",
-      "adresse": "81 Rue Pierre Brossolette 80470 Ailly-sur-Somme",
-      "implantationCommuneInsee": "80011",
-      "implantationCommuneNom": "Ailly-sur-Somme",
-      "gestionnaire": "PHARMACIE BOURGEOIS",
-      "latitude": 49.929848,
-      "longitude": 2.193211,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10572682200015"
-      }
-    },
-    {
-      "idService": "sante-prox-80622-sirene-sante-50360329200015",
-      "categorie": "Santé",
-      "nom": "Pharmacie de l Alisier",
-      "adresse": "3 Rue des Quatre Lemaire 80470 Ailly-sur-Somme",
-      "implantationCommuneInsee": "80011",
-      "implantationCommuneNom": "Ailly-sur-Somme",
-      "gestionnaire": "PHARMACIE DE L ALISIER",
-      "latitude": 49.927255,
-      "longitude": 2.200648,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50360329200015"
-      }
-    },
-    {
-      "idService": "sante-prox-80622-sirene-sante-75050719600012",
-      "categorie": "Santé",
-      "nom": "Pharmacie Pavaut",
-      "adresse": "2 Avenue Jules Ferry 80470 Dreuil-lès-Amiens",
-      "implantationCommuneInsee": "80256",
-      "implantationCommuneNom": "Dreuil-lès-Amiens",
-      "gestionnaire": "PHARMACIE PAVAUT",
-      "latitude": 49.91367,
-      "longitude": 2.231742,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75050719600012"
-      }
-    },
-    {
-      "idService": "sante-prox-80622-sirene-sante-38242849800010",
-      "categorie": "Santé",
-      "nom": "Marielle Cozette",
-      "adresse": "Chemin du Hameau d'Etouvie 80000 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "gestionnaire": "MARIELLE COZETTE",
-      "latitude": 49.915701,
-      "longitude": 2.241666,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38242849800010"
-      }
-    },
-    {
-      "idService": "sante-prox-80622-sirene-sante-97924332600035",
-      "categorie": "Santé",
-      "nom": "Laurene Warlot",
-      "adresse": "4 Place du Pays d'Auge 80000 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "gestionnaire": "LAURENE WARLOT",
-      "latitude": 49.91321,
-      "longitude": 2.254159,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97924332600035"
-      }
-    },
-    {
-      "idService": "sante-prox-80622-sirene-sante-77562852200473",
-      "categorie": "Santé",
-      "nom": "La Nouvelle Forge",
-      "adresse": "51 Rue Sully 80000 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "gestionnaire": "LA NOUVELLE FORGE",
-      "latitude": 49.908665,
-      "longitude": 2.272217,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/77562852200473"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sante-prox-80622-sirene-sante-26800014800125",
       "categorie": "Santé",
-      "nom": "Plateau d'Imagerie Medicale Mutualise Impact (gcs Pimm Impact)",
-      "adresse": "1 Rond-point du Pr Christian Cabrol 80000 Amiens",
+      "type": "hopital",
+      "nom": "Groupe Hospitalier Sud",
+      "adresse": "1 ROND-POINT DU PR CHRISTIAN CABROL 80000 AMIENS",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "gestionnaire": "CENTRE HOSPITALIER UNIVERSITAIRE",
-      "latitude": 49.876182,
-      "longitude": 2.255731,
+      "collecteur": "sante",
+      "latitude": 49.8757585365876,
+      "longitude": 2.25564772877589,
       "source": {
         "type": "sirene",
         "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800014800125"
-      }
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800014800125"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80622-dechetterie-de-la-chaussee-tirancourt-80187",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de la Chaussée-Tirancourt",
-      "adresse": "80310 La Chaussée-Tirancourt",
-      "implantationCommuneInsee": "80187",
-      "implantationCommuneNom": "La Chaussée-Tirancourt",
-      "telephone": "03 22 51 97 50",
-      "horairesTexte": "Apr-Sep Mo,We-Sa 09:00-12:00,14:00-19:00; Apr-Sep Tu,Su off; Oct-Mar Mo,We,Fr,Sa 09:00-12:00,14:00-17:00; Oct-Mar Tu,Th,Su off",
-      "gestionnaire": "TRINOVAL Syndicat Mixte Interdépartemental de Ramassage et de Traitement des OM de la Picardie Ouest",
-      "latitude": 49.957664,
-      "longitude": 2.155882,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1188915656"
-      }
-    },
-    {
-      "idService": "decheterie-prox-80622-dechetterie-ouest-80021",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie Ouest",
-      "adresse": "Rue Micheline Ostermeyer, 80000 Amiens",
+      "idService": "sante-prox-80622-sirene-sante-77562852200473",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "La Nouvelle Forge",
+      "adresse": "51 RUE SULLY 80000 AMIENS",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
-      "telephone": "03 22 33 12 12",
-      "siteWeb": "https://www.amiens.fr/Vivre-a-Amiens/Gestion-des-dechets/Dechetteries",
-      "horairesTexte": "Apr-Sep Mo,Th 14:00-19:00; Apr-Sep Tu-We,Fr-Sa 09:00-12:30,14:00-19:00; Apr-Sep Su 09:00-12:30; Oct-Mar Mo,Th 14:00-18:00; Oct-Mar Tu-We,Fr-Sa 09:00-12:30,14:00-18:00; Oct-Mar Su 09:00-12:30; Dec 25 off; Jan 1 off; May 1 off",
-      "gestionnaire": "Amiens Métropole",
-      "latitude": 49.892733,
-      "longitude": 2.248503,
+      "gestionnaire": "LA NOUVELLE FORGE",
+      "collecteur": "sante",
+      "latitude": 49.9077601168036,
+      "longitude": 2.27155823238508,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/702621376"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/77562852200473"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/77562852200473"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80622-decheterie-de-salouel-80725",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Salouël",
-      "adresse": "80480 Salouël",
-      "implantationCommuneInsee": "80725",
-      "implantationCommuneNom": "Salouël",
-      "gestionnaire": "CA Amiens Métropole",
-      "latitude": 49.86616,
-      "longitude": 2.239708,
+      "idService": "sante-prox-80622-sirene-sante-97924332600035",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Laurene Warlot",
+      "adresse": "MAISON DE SANTE PLURIDISCIPLINAIRE 4 PLACE DU PAYS D'AUGE 80000 AMIENS",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "gestionnaire": "LAURENE WARLOT",
+      "collecteur": "sante",
+      "latitude": 49.9138525637023,
+      "longitude": 2.25296800198356,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12442194752"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97924332600035"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97924332600035"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80622-decheterie-de-saleux-80724",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Saleux",
-      "adresse": "80480 Saleux",
-      "implantationCommuneInsee": "80724",
-      "implantationCommuneNom": "Saleux",
-      "gestionnaire": "CA Amiens Métropole",
-      "latitude": 49.854345,
-      "longitude": 2.232908,
+      "idService": "sante-prox-80622-sirene-sante-38242849800010",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Marielle Cozette",
+      "adresse": "MAISON MEDICALE ETOUVIE PLACE DU PAYS D'AUGE 80000 AMIENS",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "gestionnaire": "MARIELLE COZETTE",
+      "collecteur": "sante",
+      "latitude": 49.913241409,
+      "longitude": 2.2536577615,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13343134635"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38242849800010"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38242849800010"
+        }
+      ]
     },
     {
-      "idService": "secu-80622-brigade-de-gendarmerie-picquigny",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Picquigny",
-      "adresse": "351 Rue Jean Choquet 80310 Picquigny",
+      "idService": "ameli-cabinet-80622-80622-49-general-gaulle",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr BERTRAND CARDON (Médecin Généraliste)",
+      "adresse": "49 PLACE DU GENERAL DE GAULLE, 80310, Picquigny",
       "implantationCommuneInsee": "80622",
       "implantationCommuneNom": "Picquigny",
-      "telephone": "03 22 39 40 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.939506,
-      "longitude": 2.138851,
+      "telephone": "03 22 51 11 11",
+      "gestionnaire": "Commune de Picquigny",
+      "collecteur": "sante",
+      "latitude": 49.9265,
+      "longitude": 2.1374,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-80622-gendarmerie-peloton-motorise-amiens-80021",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Gendarmerie - Peloton motorisé - Amiens",
-      "adresse": "15 Rue Louise Michel 80000 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "telephone": "03 22 69 60 30",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.915004,
-      "longitude": 2.24622,
+      "idService": "ameli-cabinet-80622-80622-154-60e-reg-d-infanterie",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr NATHALIE ROSANT HURTREL (Médecin Généraliste)",
+      "adresse": "154 RUE DU 60E REG D INFANTERIE, 80310, Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "telephone": "03 22 51 33 33",
+      "gestionnaire": "Commune de Picquigny",
+      "collecteur": "sante",
+      "latitude": 49.9265,
+      "longitude": 2.1374,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-80622-police-municipale-pont-de-metz-80632",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Pont-de-Metz",
-      "adresse": "2 Rue du Château 80480 Pont-de-Metz",
-      "implantationCommuneInsee": "80632",
-      "implantationCommuneNom": "Pont-de-Metz",
-      "latitude": 49.881603,
-      "longitude": 2.243648,
+      "idService": "sante-prox-80622-ameli-cabinet-80187-80187-3-eglise",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr PIERRE CHARRIER (Médecin Généraliste)",
+      "adresse": "3 PLACE DE L EGLISE, 80310, La Chaussée-Tirancourt",
+      "implantationCommuneInsee": "80187",
+      "implantationCommuneNom": "La Chaussée-Tirancourt",
+      "telephone": "03 22 51 45 64",
+      "gestionnaire": "Commune de La Chaussée-Tirancourt",
+      "collecteur": "sante",
+      "latitude": 49.9631,
+      "longitude": 2.1647,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-80622-police-municipale-salouel-80725",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Salouël",
-      "adresse": "10 Rue Ferdinand Buisson 80480 Salouël",
-      "implantationCommuneInsee": "80725",
-      "implantationCommuneNom": "Salouël",
-      "telephone": "03 22 33 36 37",
-      "latitude": 49.87022,
-      "longitude": 2.243165,
+      "idService": "sante-prox-80622-ameli-cabinet-80011-80011-124-roger-salengro",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr SIMON LEGUILLE (Médecin Généraliste)",
+      "adresse": "124 RUE ROGER SALENGRO, 80470, Ailly-sur-Somme",
+      "implantationCommuneInsee": "80011",
+      "implantationCommuneNom": "Ailly-sur-Somme",
+      "telephone": "03 22 51 79 27",
+      "gestionnaire": "Commune de Ailly-sur-Somme",
+      "collecteur": "sante",
+      "latitude": 49.9159,
+      "longitude": 2.1851,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80622-ameli-cabinet-80011-80011-24b-jules-ferry",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (4 Médecins Généralistes : Dr ISABELLE JUKIEL, Dr MURIEL COLL ROTGER, Dr CYRIL COLL ROTGER…)",
+      "adresse": "24B RUE JULES FERRY, 80470, Ailly-sur-Somme",
+      "implantationCommuneInsee": "80011",
+      "implantationCommuneNom": "Ailly-sur-Somme",
+      "telephone": "03 22 51 80 08",
+      "gestionnaire": "Commune de Ailly-sur-Somme",
+      "collecteur": "sante",
+      "latitude": 49.9159,
+      "longitude": 2.1851,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80622-ameli-pharma-80011-pharmacie-bourgeois-81-rue-pierre-brossolette-80470-ailly-sur-somme",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Bourgeois",
+      "adresse": "81 RUE PIERRE BROSSOLETTE, 80470, Ailly-sur-Somme",
+      "implantationCommuneInsee": "80011",
+      "implantationCommuneNom": "Ailly-sur-Somme",
+      "telephone": "03 22 51 81 34",
+      "gestionnaire": "Commune de Ailly-sur-Somme",
+      "collecteur": "sante",
+      "latitude": 49.9159,
+      "longitude": 2.1851,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80622-ameli-pharma-80011-pharmacie-de-l-alisier-3-rue-des-quatre-lemaire-80470-ailly-sur-somme",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie de l'ALISIER",
+      "adresse": "3 RUE DES QUATRE LEMAIRE, 80470, Ailly-sur-Somme",
+      "implantationCommuneInsee": "80011",
+      "implantationCommuneNom": "Ailly-sur-Somme",
+      "telephone": "03 22 51 80 02",
+      "gestionnaire": "Commune de Ailly-sur-Somme",
+      "collecteur": "sante",
+      "latitude": 49.9159,
+      "longitude": 2.1851,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-80622-pharmacie-demoulin-leroi-167-rue-de-la-chausse-tirancourt-80310-picquigny",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Demoulin-Leroi",
+      "adresse": "167 RUE DE LA CHAUSSE TIRANCOURT, 80310, Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "telephone": "03 22 51 40 13",
+      "gestionnaire": "Commune de Picquigny",
+      "collecteur": "sante",
+      "latitude": 49.9265,
+      "longitude": 2.1374,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "siret:75183368200022",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Demoulin-Leroi",
+      "adresse": "167 RUE DE LA CHAUSSEE TIRANCOURT 80310 PICQUIGNY",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "gestionnaire": "PHARMACIE DEMOULIN-LEROI",
+      "collecteur": "sante",
+      "latitude": 49.947872032,
+      "longitude": 2.1436307794,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75183368200022"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75183368200022"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80622-finess-800008963",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Pavaut",
+      "adresse": "2 R JULES FERRY, 80470, Ailly-sur-Somme",
+      "implantationCommuneInsee": "80011",
+      "implantationCommuneNom": "Ailly-sur-Somme",
+      "gestionnaire": "Commune de Ailly-sur-Somme",
+      "collecteur": "sante",
+      "latitude": 49.9159,
+      "longitude": 2.1851,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80622-brigade-de-gendarmerie-flixecourt-80318",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Flixecourt",
       "adresse": "28 Rue de Vignacourt 80420 Flixecourt",
@@ -297,16 +386,757 @@
       "implantationCommuneNom": "Flixecourt",
       "telephone": "03 22 39 45 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 50.011902,
       "longitude": 2.087161,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-80622-brigade-de-gendarmerie-picquigny",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Picquigny",
+      "adresse": "351 Rue Jean Choquet 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "telephone": "03 22 39 40 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.939506,
+      "longitude": 2.138851,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-80622-gendarmerie-peloton-motorise-amiens-80021",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Gendarmerie - Peloton motorisé - Amiens",
+      "adresse": "15 Rue Louise Michel 80000 Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "telephone": "03 22 69 60 30",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.915004,
+      "longitude": 2.24622,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-80622-police-municipale-pont-de-metz-80632",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Pont-de-Metz",
+      "adresse": "2 Rue du Château 80480 Pont-de-Metz",
+      "implantationCommuneInsee": "80632",
+      "implantationCommuneNom": "Pont-de-Metz",
+      "collecteur": "gendarmerie",
+      "latitude": 49.881603,
+      "longitude": 2.243648,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-80622-police-municipale-salouel-80725",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Salouël",
+      "adresse": "10 Rue Ferdinand Buisson 80480 Salouël",
+      "implantationCommuneInsee": "80725",
+      "implantationCommuneNom": "Salouël",
+      "telephone": "03 22 33 36 37",
+      "collecteur": "gendarmerie",
+      "latitude": 49.87022,
+      "longitude": 2.243165,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80622-15268A-80256",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Dreuil-lès-Amiens",
+      "adresse": "32 RUE JEAN JAURES, 80470 Dreuil-lès-Amiens",
+      "implantationCommuneInsee": "80256",
+      "implantationCommuneNom": "Dreuil-lès-Amiens",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 08h30 - 12h30",
+        "Mardi : 08h30 - 12h30",
+        "Mercredi : 08h30 - 12h30",
+        "Jeudi : 08h30 - 12h30",
+        "Vendredi : 08h30 - 12h30",
+        "Fermeture exceptionnelle : jeudi 24/12/2026, vendredi 25/12/2026, lundi 28/12/2026 (+4)"
+      ],
+      "gestionnaire": "Commune de Dreuil-lès-Amiens",
+      "collecteur": "laposte",
+      "latitude": 49.915916,
+      "longitude": 2.229546,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80622-17398D-80305",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Ferrières",
+      "adresse": "9 RUE DE LA LIBERATION, 80470 Ferrières",
+      "implantationCommuneInsee": "80305",
+      "implantationCommuneNom": "Ferrières",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Jeudi : 09h00 - 12h00",
+        "Vendredi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : lundi 21/12/2026, mardi 22/12/2026, jeudi 24/12/2026 (+5)"
+      ],
+      "gestionnaire": "Commune de Ferrières",
+      "collecteur": "laposte",
+      "latitude": 49.8914,
+      "longitude": 2.1769,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80622-15295A-80416",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Hangest-sur-Somme",
+      "adresse": "RUE CAHOS, 80310 Hangest-sur-Somme",
+      "implantationCommuneInsee": "80416",
+      "implantationCommuneNom": "Hangest-sur-Somme",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 14h15 - 17h45",
+        "Mardi : 14h15 - 17h45",
+        "Jeudi : 14h15 - 17h45",
+        "Vendredi : 09h00 - 12h30",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Hangest-sur-Somme",
+      "collecteur": "laposte",
+      "latitude": 49.980695,
+      "longitude": 2.06503,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80622-19108D-80554",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Molliens-Dreuil",
+      "adresse": "PLACE DE L EGLISE, 80540 Molliens-Dreuil",
+      "implantationCommuneInsee": "80554",
+      "implantationCommuneNom": "Molliens-Dreuil",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 12h00 / 13h30 - 17h30",
+        "Mardi : 12h00 - 17h30",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi : 13h30 - 19h00",
+        "Vendredi : 09h00 - 12h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, vendredi 01/01/2027 (+1)"
+      ],
+      "gestionnaire": "Commune de Molliens-Dreuil",
+      "collecteur": "laposte",
+      "latitude": 49.884,
+      "longitude": 2.0198,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste:15334A",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Picquigny",
+      "adresse": "79 RUE JEAN JACQUES ROUSSEAUX, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 12h30",
+        "Mardi : 09h00 - 12h30",
+        "Mercredi : 09h00 - 12h30",
+        "Jeudi : 11h30 - 13h00 / 13h30 - 17h30",
+        "Vendredi : 09h00 - 12h30",
+        "Samedi : 09h00 - 12h30",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Picquigny",
+      "collecteur": "laposte",
+      "latitude": 49.942901,
+      "longitude": 2.146742,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80622-15815D-80632",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Pont-de-Metz",
+      "adresse": "2 RUE DU CHATEAU, 80480 Pont-de-Metz",
+      "implantationCommuneInsee": "80632",
+      "implantationCommuneNom": "Pont-de-Metz",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 14h30 - 18h30",
+        "Mardi : 09h30 - 13h00",
+        "Mercredi : 09h30 - 13h00",
+        "Jeudi : 09h30 - 13h00",
+        "Vendredi : 09h30 - 13h00",
+        "Fermeture exceptionnelle : jeudi 24/12/2026, vendredi 25/12/2026, jeudi 31/12/2026 (+1)"
+      ],
+      "gestionnaire": "Commune de Pont-de-Metz",
+      "collecteur": "laposte",
+      "latitude": 49.881603002192,
+      "longitude": 2.2436479999607,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80622-15219A-80011",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "AILLY SUR SOMME BP",
+      "adresse": "30 RUE DES 4 LEMAIRE, 80470 Ailly-sur-Somme",
+      "implantationCommuneInsee": "80011",
+      "implantationCommuneNom": "Ailly-sur-Somme",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Mercredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Jeudi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.926024,
+      "longitude": 2.202059,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80622-15391A-80021",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "AMIENS ETOUVIE BP",
+      "adresse": "11 RUE D ALSACE, 80000 Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Mercredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Jeudi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.913902003055,
+      "longitude": 2.2487204908271,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80622-21188D-80554",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "MOLLIENS DREUIL MOLLINEOIS BURALIS LPP",
+      "adresse": "35 RUE DU GENERAL LECLERC, 80540 Molliens-Dreuil",
+      "implantationCommuneInsee": "80554",
+      "implantationCommuneNom": "Molliens-Dreuil",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 06h00 - 20h00",
+        "Mardi : 06h00 - 20h00",
+        "Mercredi : 06h00 - 20h00",
+        "Jeudi : 06h00 - 20h00",
+        "Vendredi : 06h00 - 20h00",
+        "Samedi : 07h00 - 20h00",
+        "Dimanche : 08h00 - 13h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.883728622088,
+      "longitude": 2.0188049039924,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste:23136D",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "PICQUIGNY CARREFOUR CONTACT LPP",
+      "adresse": "RUE DE LA CHAUSSEE TIRANCOURT, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 08h00 - 20h00",
+        "Mardi : 08h00 - 20h00",
+        "Mercredi : 08h00 - 20h00",
+        "Jeudi : 08h00 - 20h00",
+        "Vendredi : 08h00 - 20h00",
+        "Samedi : 08h00 - 20h00",
+        "Dimanche : 09h00 - 13h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.948197015609,
+      "longitude": 2.1433826658351,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80622-camping-de-l-abime-238",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de l'Abîme",
+      "adresse": "Rue du marais, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "siteWeb": "http://www.campingdelabime-picquigny.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.943264,
+      "longitude": 2.148408,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80811438300017"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80622-80021-camping-des-cygnes-204",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping des Cygnes",
+      "adresse": "111, avenue des Cygnes, 80080 Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "siteWeb": "https://amiens-campingdescygnes.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.920916,
+      "longitude": 2.258833,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80622-aura-castle-581",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Chambres d'hôtes",
+      "nom": "Aura Castle",
+      "adresse": "PICQUIGNY 194 rue Jean-Jacques Rousseaux, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "siteWeb": "https://auracastle.sumupstore.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.943057,
+      "longitude": 2.146783,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80622-80305-corps-de-ferme-charmant-501",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Corps de Ferme Charmant",
+      "adresse": "FERRIERES 1 place Armand Niquet, 80470 Ferrières",
+      "implantationCommuneInsee": "80305",
+      "implantationCommuneNom": "Ferrières",
+      "collecteur": "tourisme",
+      "latitude": 49.892258,
+      "longitude": 2.177855,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80622-cyclo-lodges-570",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Cyclo-Lodges",
+      "adresse": "5 Chemin de Halage, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "siteWeb": "https://www.nievresomme-tourisme.fr/ils-ont-teste/nos-hebergements-insolites-1.html",
+      "collecteur": "tourisme",
+      "latitude": 49.94703,
+      "longitude": 2.14239,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80622-location-de-bateaux-electriques-maison-du-tourisme-nievre-somme-268",
+      "categorie": "Tourisme",
+      "type": "maison_tourisme",
+      "sousType": "Maison du tourisme",
+      "nom": "Location de Bateaux Electriques - Maison du Tourisme Nièvre & Somme",
+      "adresse": "5 chemin de halage, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "siteWeb": "https://www.nievresomme-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.9470738,
+      "longitude": 2.14231737,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80622-location-de-velos-maison-du-tourisme-nievre-somme-267",
+      "categorie": "Tourisme",
+      "type": "maison_tourisme",
+      "sousType": "Maison du tourisme",
+      "nom": "Location de Vélos - Maison du Tourisme Nièvre & Somme",
+      "adresse": "5 chemin de halage, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "siteWeb": "https://www.nievresomme-tourisme.fr/planifier/sur-les-chemins/location-de-velo/ascpic080fs0007h/",
+      "collecteur": "tourisme",
+      "latitude": 49.9470634,
+      "longitude": 2.14231737,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80622-maison-du-tourisme-nievre-et-somme-571",
+      "categorie": "Tourisme",
+      "type": "maison_tourisme",
+      "sousType": "Maison du tourisme",
+      "nom": "Maison du Tourisme Nievre et Somme",
+      "adresse": "5 Chemin de Halage, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "siteWeb": "https://www.nievresomme-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.9470974,
+      "longitude": 2.142333,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80622-80021-office-de-tourisme-d-amiens-metropole-676",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme d'Amiens Métropole",
+      "adresse": "23 place Notre Dame BP11018, 80000 Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "siteWeb": "http://www.amiens-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.895083,
+      "longitude": 2.30138045,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80622-office-de-tourisme-nievre-et-somme-572",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Nièvre et Somme",
+      "adresse": "5 Chemin de Halage, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "siteWeb": "http://www.nievresomme-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.94703,
+      "longitude": 2.14239,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80622-agence-france-travail-amiens-sud-80021",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail AMIENS SUD",
+      "adresse": "1 PLACE DES MAGNOLIAS VILLAGE OASIS 80044 Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.8987,
+      "longitude": 2.2847,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80622-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-amiens-ouest-80021",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Amiens Ouest",
+      "adresse": "30 Avenue de Picardie 80000 Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "telephone": "03 22 69 26 00",
+      "siteWeb": "http://www.mlifega.fr/",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.914315,
+      "longitude": 2.250302,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80622-france-services-amiens-etouvie-80021",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Amiens - Etouvie",
       "adresse": "3 Place du Pays d'Auge 80000 Amiens",
       "implantationCommuneInsee": "80021",
@@ -318,40 +1148,24 @@
         "Mardi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
       ],
       "gestionnaire": "Commune de Amiens",
+      "collecteur": "france-services",
       "latitude": 49.913792,
       "longitude": 2.253445,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-80622-france-services-molliens-dreuil-80554",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Molliens-Dreuil",
-      "adresse": "25 Rue du Général Leclerc 80540 Molliens-Dreuil",
-      "implantationCommuneInsee": "80554",
-      "implantationCommuneNom": "Molliens-Dreuil",
-      "telephone": "03 22 90 70 75",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 09h00 - 12h00 / 13h30 - 17h30",
-        "Mardi : 12h00 - 17h30",
-        "Mercredi : 09h00 - 12h00",
-        "Jeudi : 13h30 - 19h00",
-        "Vendredi au Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Molliens-Dreuil",
-      "latitude": 49.883948,
-      "longitude": 2.019811,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80622-france-services-flixecourt-80318",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Flixecourt",
       "adresse": "Rue de la Catiche 80420 Flixecourt",
       "implantationCommuneInsee": "80318",
@@ -365,16 +1179,56 @@
         "Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
       ],
       "gestionnaire": "Commune de Flixecourt",
+      "collecteur": "france-services",
       "latitude": 50.015507,
       "longitude": 2.082438,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80622-france-services-molliens-dreuil-80554",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Molliens-Dreuil",
+      "adresse": "25 rue du Général Leclerc Mairie 80540 Molliens-Dreuil",
+      "implantationCommuneInsee": "80554",
+      "implantationCommuneNom": "Molliens-Dreuil",
+      "telephone": "03 22 90 70 75",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 09h00 - 12h00 / 13h30 - 17h30",
+        "Mardi : 12h00 - 17h30",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi : 13h30 - 19h00",
+        "Vendredi au Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Molliens-Dreuil",
+      "collecteur": "france-services",
+      "latitude": 49.8797,
+      "longitude": 2.0141,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80622-point-justice-en-france-service-de-flixecourt-80318",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "Point justice en France service de Flixecourt",
       "adresse": "Flixecourt",
       "implantationCommuneInsee": "80318",
@@ -382,33 +1236,24 @@
       "telephone": "06 82 97 50 29",
       "siteWeb": "https://www.cdad-somme.fr",
       "gestionnaire": "Commune de Flixecourt",
+      "collecteur": "france-services",
       "latitude": 50.015907,
       "longitude": 2.071713,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-80622-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-amiens-ouest-80021",
-      "categorie": "Service public & France Services",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Amiens Ouest",
-      "adresse": "30 Avenue de Picardie 80000 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "telephone": "03 22 69 26 00",
-      "siteWeb": "http://www.mlifega.fr/",
-      "gestionnaire": "Administration publique",
-      "latitude": 49.914315,
-      "longitude": 2.250302,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80622-caisse-primaire-d-assurance-maladie-cpam-de-la-somme-accueil-de-flixecourt-80318",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse primaire d'assurance maladie (CPAM) de la Somme - accueil de Flixecourt",
       "adresse": "5 Rue de la Catiche 80420 Flixecourt",
       "implantationCommuneInsee": "80318",
@@ -420,36 +1265,24 @@
         "Jeudi au Vendredi : 08h30 - 12h30 / 13h30 - 17h00"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 50.01514,
       "longitude": 2.082733,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-80622-agence-france-travail-amiens-sud-80021",
-      "categorie": "Service public & France Services",
-      "nom": "Agence France Travail AMIENS SUD",
-      "adresse": "1 PLACE DES MAGNOLIAS VILLAGE OASIS 80044 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 49.8987,
-      "longitude": 2.2847,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80622-mutualite-sociale-agricole-msa-picardie-accueil-de-boves-80021",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Mutualité sociale agricole (MSA) Picardie - accueil de Boves",
       "adresse": "6 rue de l'Île-Mystérieuse 80440 Boves",
       "implantationCommuneInsee": "80021",
@@ -457,233 +1290,19 @@
       "telephone": "03 22 80 60 02",
       "siteWeb": "https://picardie.msa.fr/lfp",
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.8987,
       "longitude": 2.2847,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-80622-bibliotheque-municipale-80011",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale",
-      "adresse": "80470 Ailly-sur-Somme",
-      "implantationCommuneInsee": "80011",
-      "implantationCommuneNom": "Ailly-sur-Somme",
-      "latitude": 49.926372,
-      "longitude": 2.195602,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3004693933"
-      }
-    },
-    {
-      "idService": "culture-prox-80622-bibliotheque-mediatheque-ferrieres-80305",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque / Médiathèque — Ferrières",
-      "adresse": "80470 Ferrières",
-      "implantationCommuneInsee": "80305",
-      "implantationCommuneNom": "Ferrières",
-      "horairesTexte": "We 17:30-19:00",
-      "latitude": 49.891469,
-      "longitude": 2.17736,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/676021783"
-      }
-    },
-    {
-      "idService": "culture-prox-80622-bibliotheque-edouard-david-80021",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Edouard David",
-      "adresse": "80000 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "latitude": 49.91304,
-      "longitude": 2.253234,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3556200256"
-      }
-    },
-    {
-      "idService": "culture-prox-80622-la-comedie-d-amiens-80021",
-      "categorie": "Culture",
-      "sousType": "Théâtre",
-      "nom": "La comedie d'Amiens",
-      "adresse": "80000 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "siteWeb": "https://www.comedie-amiens.fr/",
-      "latitude": 49.908248,
-      "longitude": 2.269579,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13658839771"
-      }
-    },
-    {
-      "idService": "tourisme-80622-camping-de-l-abime-238",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Camping de l'Abîme",
-      "adresse": "Rue du marais, 80310 Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "siteWeb": "http://www.campingdelabime-picquigny.fr/",
-      "latitude": 49.943264,
-      "longitude": 2.148408,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80622-location-de-velos-maison-du-tourisme-nievre-somme-267",
-      "categorie": "Tourisme",
-      "sousType": "Maison du tourisme",
-      "nom": "Location de Vélos - Maison du Tourisme Nièvre & Somme",
-      "adresse": "5 chemin de halage, 80310 Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "siteWeb": "https://www.nievresomme-tourisme.fr/planifier/sur-les-chemins/location-de-velo/ascpic080fs0007h/",
-      "latitude": 49.9470634,
-      "longitude": 2.14231737,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80622-location-de-bateaux-electriques-maison-du-tourisme-nievre-somme-268",
-      "categorie": "Tourisme",
-      "sousType": "Maison du tourisme",
-      "nom": "Location de Bateaux Electriques - Maison du Tourisme Nièvre & Somme",
-      "adresse": "5 chemin de halage, 80310 Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "siteWeb": "https://www.nievresomme-tourisme.fr/",
-      "latitude": 49.9470738,
-      "longitude": 2.14231737,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80622-cyclo-lodges-570",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "Cyclo-Lodges",
-      "adresse": "5 Chemin de Halage, 80310 Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "siteWeb": "https://www.nievresomme-tourisme.fr/ils-ont-teste/nos-hebergements-insolites-1.html",
-      "latitude": 49.94703,
-      "longitude": 2.14239,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80622-maison-du-tourisme-nievre-et-somme-571",
-      "categorie": "Tourisme",
-      "sousType": "Maison du tourisme",
-      "nom": "Maison du Tourisme Nievre et Somme",
-      "adresse": "5 Chemin de Halage, 80310 Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "siteWeb": "https://www.nievresomme-tourisme.fr/",
-      "latitude": 49.9470974,
-      "longitude": 2.142333,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80622-office-de-tourisme-nievre-et-somme-572",
-      "categorie": "Tourisme",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme Nièvre et Somme",
-      "adresse": "5 Chemin de Halage, 80310 Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "siteWeb": "http://www.nievresomme-tourisme.fr/",
-      "latitude": 49.94703,
-      "longitude": 2.14239,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80622-aura-castle-581",
-      "categorie": "Tourisme",
-      "sousType": "Chambres d'hôtes",
-      "nom": "Aura Castle",
-      "adresse": "PICQUIGNY 194 rue Jean-Jacques Rousseaux, 80310 Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "siteWeb": "https://auracastle.sumupstore.com/",
-      "latitude": 49.943057,
-      "longitude": 2.146783,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80622-80305-corps-de-ferme-charmant-501",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "Corps de Ferme Charmant",
-      "adresse": "FERRIERES 1 place Armand Niquet, 80470 Ferrières",
-      "implantationCommuneInsee": "80305",
-      "implantationCommuneNom": "Ferrières",
-      "latitude": 49.892258,
-      "longitude": 2.177855,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80622-80021-camping-des-cygnes-204",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Camping des Cygnes",
-      "adresse": "111, avenue des Cygnes, 80080 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "siteWeb": "https://amiens-campingdescygnes.com/",
-      "latitude": 49.920916,
-      "longitude": 2.258833,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80622-80021-office-de-tourisme-d-amiens-metropole-676",
-      "categorie": "Tourisme",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme d'Amiens Métropole",
-      "adresse": "23 place Notre Dame BP11018, 80000 Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "siteWeb": "http://www.amiens-tourisme.com/",
-      "latitude": 49.895083,
-      "longitude": 2.30138045,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

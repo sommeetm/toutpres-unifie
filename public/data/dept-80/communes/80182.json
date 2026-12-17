@@ -12,6 +12,7 @@
     {
       "idService": "mairie-80182-mairie-cayeux-sur-mer",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Cayeux-sur-Mer",
       "adresse": "138 Rue du Maréchal Foch 80410 Cayeux-sur-Mer",
@@ -24,285 +25,410 @@
         "Samedi : 09h30 - 11h30"
       ],
       "gestionnaire": "Commune de Cayeux-sur-Mer",
+      "collecteur": "mairies",
       "latitude": 50.179167,
       "longitude": 1.493258,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "siret:81320299100028",
-      "categorie": "Santé",
-      "nom": "Pharmacie Centrale",
-      "adresse": "6 Avenue Paul Doumer 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "gestionnaire": "PHARMACIE CENTRALE",
-      "latitude": 50.182228,
-      "longitude": 1.494956,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81320299100028"
-      }
-    },
-    {
-      "idService": "sante-prox-80182-sirene-sante-82203375900025",
-      "categorie": "Santé",
-      "nom": "Clotilde Ruffenach (duriez)",
-      "adresse": "87 Allée des Lilas de Mer 80230 Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "gestionnaire": "CLOTILDE RUFFENACH (DURIEZ)",
-      "latitude": 50.174563,
-      "longitude": 1.631196,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82203375900025"
-      }
-    },
-    {
-      "idService": "sante-prox-80182-sirene-sante-43908139900040",
-      "categorie": "Santé",
-      "nom": "Virginie Gorriez",
-      "adresse": "87 Allée des Lilas de Mer 80230 Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "gestionnaire": "VIRGINIE GORRIEZ",
-      "latitude": 50.174563,
-      "longitude": 1.631196,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43908139900040"
-      }
-    },
-    {
-      "idService": "sante-prox-80182-sirene-sante-45140050100024",
-      "categorie": "Santé",
-      "nom": "Grande Pharmacie de la Baie",
-      "adresse": "109 Allée des Lilas de Mer 80230 Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "gestionnaire": "GRANDE PHARMACIE DE LA BAIE",
-      "latitude": 50.174596,
-      "longitude": 1.631411,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45140050100024"
-      }
-    },
-    {
-      "idService": "sante-prox-80182-sirene-sante-79432964900014",
-      "categorie": "Santé",
-      "nom": "Pharmacie d'Arrest",
-      "adresse": "99 Rue de Catigny 80820 Arrest",
-      "implantationCommuneInsee": "80029",
-      "implantationCommuneNom": "Arrest",
-      "gestionnaire": "PHARMACIE D'ARREST",
-      "latitude": 50.140541,
-      "longitude": 1.61488,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79432964900014"
-      }
-    },
-    {
-      "idService": "sante-prox-80182-sirene-sante-20004030100026",
-      "categorie": "Santé",
-      "nom": "Hopital St Valery",
-      "adresse": "Quai du Romerel 80230 Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL DE LA BAIE DE SOMME (CHIBS)",
-      "latitude": 50.187333,
-      "longitude": 1.634721,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20004030100026"
-      }
-    },
-    {
-      "idService": "sante-prox-80182-sirene-sante-53423051100022",
-      "categorie": "Santé",
-      "nom": "Pharmacie Thuilot",
-      "adresse": "15 Rue Oscar Démarez 80550 Le Crotoy",
-      "implantationCommuneInsee": "80228",
-      "implantationCommuneNom": "Le Crotoy",
-      "gestionnaire": "PHARMACIE THUILOT",
-      "latitude": 50.225795,
-      "longitude": 1.614386,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53423051100022"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sante-prox-80182-sirene-sante-20004030100018",
       "categorie": "Santé",
+      "type": "hopital",
       "nom": "Centre Hospitalier Intercommunal de la Baie de Somme (chibs)",
-      "adresse": "Rue du 8 Mai 1945 80120 Rue",
+      "adresse": "RUE DU HUIT MAI 1945 80120 RUE",
       "implantationCommuneInsee": "80688",
       "implantationCommuneNom": "Rue",
       "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL DE LA BAIE DE SOMME (CHIBS)",
-      "latitude": 50.272446,
-      "longitude": 1.669856,
+      "collecteur": "sante",
+      "latitude": 50.272649158,
+      "longitude": 1.6704009456,
       "source": {
         "type": "sirene",
         "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20004030100018"
-      }
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20004030100018"
+        }
+      ]
     },
     {
-      "idService": "decheterie-80182-decheterie-de-cayeux-sur-mer-13077793484",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Cayeux-sur-Mer",
-      "adresse": "80410 Cayeux-sur-Mer",
+      "idService": "sante-prox-80182-sirene-sante-20004030100026",
+      "categorie": "Santé",
+      "type": "hopital",
+      "nom": "Hopital St Valery",
+      "adresse": "QUAI DU ROMEREL 80230 SAINT-VALERY-SUR-SOMME",
+      "implantationCommuneInsee": "80721",
+      "implantationCommuneNom": "Saint-Valery-sur-Somme",
+      "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL DE LA BAIE DE SOMME (CHIBS)",
+      "collecteur": "sante",
+      "latitude": 50.187047663,
+      "longitude": 1.6320057299,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20004030100026"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20004030100026"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20004030100042"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20004030100091"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80182-sirene-sante-82304841800045",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Marie Sprit (damay)",
+      "adresse": "MAISON DE SANTE PLURIDISCIPLINAIRE ALL DES SALICORNES ET LILAS 80230 SAINT-VALERY-SUR-SOMME",
+      "implantationCommuneInsee": "80721",
+      "implantationCommuneNom": "Saint-Valery-sur-Somme",
+      "gestionnaire": "MARIE SPRIT (DAMAY)",
+      "collecteur": "sante",
+      "latitude": 50.173727375,
+      "longitude": 1.6289416479,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82304841800045"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82304841800045"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80182-sirene-sante-43908139900040",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "Virginie Gorriez",
+      "adresse": "MAISON DE SANTE PLURIDISCIPLINAIRE 87 ALL DU LILAS DE MER 80230 SAINT-VALERY-SUR-SOMME",
+      "implantationCommuneInsee": "80721",
+      "implantationCommuneNom": "Saint-Valery-sur-Somme",
+      "gestionnaire": "VIRGINIE GORRIEZ",
+      "collecteur": "sante",
+      "latitude": 50.175044569,
+      "longitude": 1.6305678719,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43908139900040"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43908139900040"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80182-ameli-cabinet-80721-80721-87-lilas-mer",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr BENOIT MONARD (Médecin Généraliste)",
+      "adresse": "87 ALLEE DES LILAS DE MER, 80230, Saint-Valery-sur-Somme",
+      "implantationCommuneInsee": "80721",
+      "implantationCommuneNom": "Saint-Valery-sur-Somme",
+      "telephone": "03 22 60 27 00",
+      "gestionnaire": "Commune de Saint-Valery-sur-Somme",
+      "collecteur": "sante",
+      "latitude": 50.1743,
+      "longitude": 1.6283,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-cabinet-80182-80182-221-marechal-foch",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr GUILLAUME LEDUC (Médecin Généraliste)",
+      "adresse": "221 RUE DU MARECHAL FOCH, 80410, Cayeux-sur-Mer",
       "implantationCommuneInsee": "80182",
       "implantationCommuneNom": "Cayeux-sur-Mer",
-      "gestionnaire": "CA de la Baie de Somme",
-      "latitude": 50.197172,
-      "longitude": 1.516704,
+      "telephone": "03 22 26 91 08",
+      "gestionnaire": "Commune de Cayeux-sur-Mer",
+      "collecteur": "sante",
+      "latitude": 50.1772,
+      "longitude": 1.5201,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13077793484"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-80182-dechetterie-de-cayeux-sur-mer-265983982",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Cayeux-sur-Mer",
-      "adresse": "80410 Cayeux-sur-Mer",
+      "idService": "ameli-cabinet-80182-80182-190-marechal-foch",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ROMAIN GUYART (Médecin Généraliste)",
+      "adresse": "190 RUE DU MARECHAL FOCH, 80410, Cayeux-sur-Mer",
       "implantationCommuneInsee": "80182",
       "implantationCommuneNom": "Cayeux-sur-Mer",
-      "telephone": "03 22 60 09 99",
-      "siteWeb": "https://www.baiedesommeagglo.fr/quotidien/environnement/gestion-des-dechets/dechetteries/",
-      "horairesTexte": "We,Fr 09:00-12:00; Apr-Sep Mo,Tu 14:00-18:00; Apr-Sep Sa 09:30-12:30,14:00-18:00; Jul-Aug Su 10:00-12:00; Oct-Mar Mo,Tu 14:00-17:00; Oct-Mar Sa 09:30-12:30,14:00-17:00; Th off",
-      "gestionnaire": "Communauté d'agglomération de la Baie de Somme",
-      "latitude": 50.172485,
-      "longitude": 1.517477,
+      "telephone": "03 22 26 00 03",
+      "gestionnaire": "Commune de Cayeux-sur-Mer",
+      "collecteur": "sante",
+      "latitude": 50.1772,
+      "longitude": 1.5201,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/265983982"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80182-decheterie-de-estreb-uf-80287",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Estrébœuf",
-      "adresse": "80230 Estrébœuf",
-      "implantationCommuneInsee": "80287",
-      "implantationCommuneNom": "Estrébœuf",
-      "gestionnaire": "CA de la Baie de Somme",
-      "latitude": 50.154861,
-      "longitude": 1.618683,
+      "idService": "sante-prox-80182-ameli-cabinet-80780-80780-25b-bas",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr THEODORE HENOCQUE (Médecin Généraliste)",
+      "adresse": "25B RUE DE BAS, 80230, Vaudricourt",
+      "implantationCommuneInsee": "80780",
+      "implantationCommuneNom": "Vaudricourt",
+      "gestionnaire": "Commune de Vaudricourt",
+      "collecteur": "sante",
+      "latitude": 50.1137,
+      "longitude": 1.5487,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12108734168"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80182-decheterie-de-saint-valery-sur-somme-80721",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Saint-Valery-sur-Somme",
-      "adresse": "80230 Saint-Valery-sur-Somme",
+      "idService": "sante-prox-80182-ameli-cabinet-80364-80364-d-ault",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (5 Médecins Généralistes : Dr CAROLINE RANGAMA, Dr SIMON ANTIDE, Dr GUILLAUME PIETRASZ…)",
+      "adresse": "RUE D AULT, 80460, Friaucourt",
+      "implantationCommuneInsee": "80364",
+      "implantationCommuneNom": "Friaucourt",
+      "telephone": "03 22 20 18 30",
+      "gestionnaire": "Commune de Friaucourt",
+      "collecteur": "sante",
+      "latitude": 50.0872,
+      "longitude": 1.4759,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80182-sirene-sante-45140050100024",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Grande Pharmacie de la Baie",
+      "adresse": "ZAC DE LA BAIE DE SOMME 109 ALL DU LILAS DE MER 80230 SAINT-VALERY-SUR-SOMME",
       "implantationCommuneInsee": "80721",
       "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "gestionnaire": "CA de la Baie de Somme",
-      "latitude": 50.182906,
-      "longitude": 1.629158,
+      "gestionnaire": "GRANDE PHARMACIE DE LA BAIE",
+      "collecteur": "sante",
+      "latitude": 50.175044569,
+      "longitude": 1.6305678719,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6171083694"
-      }
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45140050100024"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45140050100024"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80182-dechetterie-saint-valery-sur-somme-80721",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie Saint-Valery-sur-Somme",
-      "adresse": "Allée des Salicornes, 80230 Saint-Valery-sur-Somme",
+      "idService": "siret:81320299100028",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Centrale",
+      "adresse": "6-8 6 AVENUE PAUL DOUMER 80410 CAYEUX-SUR-MER",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "gestionnaire": "PHARMACIE CENTRALE",
+      "collecteur": "sante",
+      "latitude": 50.182154588,
+      "longitude": 1.4949225428,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81320299100028"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81320299100028"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80182-sirene-sante-79432964900014",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie d'Arrest",
+      "adresse": "99 RUE DE CATIGNY 80820 ARREST",
+      "implantationCommuneInsee": "80029",
+      "implantationCommuneNom": "Arrest",
+      "gestionnaire": "PHARMACIE D'ARREST",
+      "collecteur": "sante",
+      "latitude": 50.140644071,
+      "longitude": 1.6145205917,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79432964900014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79432964900014"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-80182-pharmacie-des-galets-193-rue-du-marechal-foch-80410-cayeux-sur-mer",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie des Galets",
+      "adresse": "193 RUE DU MARECHAL FOCH, 80410, Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "telephone": "03 22 26 60 30",
+      "gestionnaire": "Commune de Cayeux-sur-Mer",
+      "collecteur": "sante",
+      "latitude": 50.1772,
+      "longitude": 1.5201,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "finess:800007064",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Mercier",
+      "adresse": "8 Avenue Paul Doumer, 80410, Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "gestionnaire": "Commune de Cayeux-sur-Mer",
+      "collecteur": "sante",
+      "latitude": 50.1772,
+      "longitude": 1.5201,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-80182-selarl-pharmacie-centrale-12-avenue-paul-doumer-80410-cayeux-sur-mer",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "SELARL Pharmacie Centrale",
+      "adresse": "12 AVENUE PAUL DOUMER, 80410, Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "telephone": "03 22 26 60 36",
+      "gestionnaire": "Commune de Cayeux-sur-Mer",
+      "collecteur": "sante",
+      "latitude": 50.1772,
+      "longitude": 1.5201,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80182-ameli-pharma-80721-selas-grande-pharmacie-de-la-baie-109-allee-du-lilas-de-mer-80230-saint-valery-sur-somme",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Selas Grande Pharmacie de la Baie",
+      "adresse": "109 ALLEE DU LILAS DE MER, 80230, Saint-Valery-sur-Somme",
       "implantationCommuneInsee": "80721",
       "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "telephone": "03 22 60 09 99",
-      "siteWeb": "https://www.baiedesommeagglo.fr/quotidien/environnement/gestion-des-dechets/dechetteries/",
-      "horairesTexte": "Mo-Tu 09:00-12:00; Apr-Sep We,Fr 14:00-18:00; Apr-Sep Sa 09:30-12:30,14:00-18:00; Jul-Aug Su 10:00-12:00; Oct-Mar We,Fr 14:00-17:00; Oct-Mar Th off; Su off",
-      "gestionnaire": "CA de la Baie de Somme",
-      "latitude": 50.173457,
-      "longitude": 1.632963,
+      "gestionnaire": "Commune de Saint-Valery-sur-Somme",
+      "collecteur": "sante",
+      "latitude": 50.1743,
+      "longitude": 1.6283,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/198842715"
-      }
-    },
-    {
-      "idService": "decheterie-prox-80182-decheterie-de-le-crotoy-80228",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Le Crotoy",
-      "adresse": "80550 Le Crotoy",
-      "implantationCommuneInsee": "80228",
-      "implantationCommuneNom": "Le Crotoy",
-      "gestionnaire": "CC Ponthieu-Marquenterre",
-      "latitude": 50.22859,
-      "longitude": 1.612333,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3260620861"
-      }
-    },
-    {
-      "idService": "secu-prox-80182-brigade-de-gendarmerie-saint-valery-sur-somme-80721",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Saint-Valery-sur-Somme",
-      "adresse": "766 Route de Ribeauville 80230 Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "telephone": "03 22 60 12 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 50.17375,
-      "longitude": 1.628413,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-80182-police-municipale-saint-valery-sur-somme-80721",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Saint-Valery-sur-Somme",
-      "adresse": "19 Place Saint-Martin 80230 Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "latitude": 50.188576,
-      "longitude": 1.629634,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "secu-prox-80182-police-municipale-le-crotoy-80228",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Police",
-      "nom": "Police municipale - Le Crotoy",
-      "adresse": "12 Rue General Leclerc 80550 Le Crotoy",
-      "implantationCommuneInsee": "80228",
-      "implantationCommuneNom": "Le Crotoy",
-      "latitude": 50.214872,
-      "longitude": 1.626034,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80182-brigade-de-gendarmerie-friville-escarbotin-80368",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Friville-Escarbotin",
       "adresse": "9 Rue Frederic Chopin 80130 Friville-Escarbotin",
@@ -310,95 +436,931 @@
       "implantationCommuneNom": "Friville-Escarbotin",
       "telephone": "03 22 61 63 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 50.075125,
       "longitude": 1.541415,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-80182-france-services-saint-valery-sur-somme-80721",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Saint-Valery-sur-Somme",
+      "idService": "secu-prox-80182-brigade-de-gendarmerie-saint-valery-sur-somme-80721",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Saint-Valery-sur-Somme",
+      "adresse": "766 Route de Ribeauville 80230 Saint-Valery-sur-Somme",
+      "implantationCommuneInsee": "80721",
+      "implantationCommuneNom": "Saint-Valery-sur-Somme",
+      "telephone": "03 22 60 12 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 50.17375,
+      "longitude": 1.628413,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-80182-police-municipale-le-crotoy-80228",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Le Crotoy",
+      "adresse": "12 Rue General Leclerc 80550 Le Crotoy",
+      "implantationCommuneInsee": "80228",
+      "implantationCommuneNom": "Le Crotoy",
+      "collecteur": "gendarmerie",
+      "latitude": 50.214872,
+      "longitude": 1.626034,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-80182-police-municipale-saint-valery-sur-somme-80721",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Saint-Valery-sur-Somme",
       "adresse": "19 Place Saint-Martin 80230 Saint-Valery-sur-Somme",
       "implantationCommuneInsee": "80721",
       "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "telephone": "03 75 62 01 65",
-      "siteWeb": "https://www.france-services.gouv.fr/",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Saint-Valery-sur-Somme",
+      "collecteur": "gendarmerie",
       "latitude": 50.188576,
       "longitude": 1.629634,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-80182-point-justice-en-france-service-saint-valery-sur-somme-80721",
-      "categorie": "Service public & France Services",
-      "nom": "Point justice en France service Saint Valery sur Somme",
-      "adresse": "Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "telephone": "03 75 62 01 65",
-      "siteWeb": "https://www.cdad-somme.fr",
-      "gestionnaire": "Commune de Saint-Valery-sur-Somme",
-      "latitude": 50.17511,
-      "longitude": 1.631979,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-80182-france-services-ponthieu-marquenterre-80688",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Ponthieu-Marquenterre",
-      "adresse": "33 bis route du Crotoy Communauté de communes Ponthieu-Marquenterre 80120 Rue",
-      "implantationCommuneInsee": "80688",
-      "implantationCommuneNom": "Rue",
-      "telephone": "03 22 27 27 10",
-      "siteWeb": "https://www.france-services.gouv.fr",
+      "idService": "poste-prox-80182-15225A-80029",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Arrest",
+      "adresse": "PLACE ROBERT BECQUET, 80820 Arrest",
+      "implantationCommuneInsee": "80029",
+      "implantationCommuneNom": "Arrest",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h00 / 14h00 - 17h30"
+        "Lundi : 14h00 - 17h00",
+        "Mardi : 09h00 - 12h00",
+        "Jeudi : 09h00 - 12h00",
+        "Vendredi : 14h00 - 17h00",
+        "Samedi : 09h00 - 10h30",
+        "Fermeture exceptionnelle : jeudi 24/12/2026, vendredi 25/12/2026, samedi 26/12/2026 (+5)"
       ],
-      "gestionnaire": "Commune de Rue",
-      "latitude": 50.2796,
-      "longitude": 1.6697,
+      "gestionnaire": "Commune de Arrest",
+      "collecteur": "laposte",
+      "latitude": 50.128207542,
+      "longitude": 1.6162331693,
       "source": {
         "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-80182-service-de-gestion-comptable-sgc-baie-de-somme-80368",
-      "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Baie de Somme",
-      "adresse": "24 Rue du Maréchal Foch 80130 Friville-Escarbotin",
+      "idService": "poste-prox-80182-16498D-80039",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Ault",
+      "adresse": "27 BIS GRANDE RUE, 80460 Ault",
+      "implantationCommuneInsee": "80039",
+      "implantationCommuneNom": "Ault",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 12h00",
+        "Mardi : 09h00 - 12h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi : 09h00 - 12h00",
+        "Vendredi : 09h00 - 12h00",
+        "Samedi : 10h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, vendredi 01/01/2027 (+1)"
+      ],
+      "gestionnaire": "Commune de Ault",
+      "collecteur": "laposte",
+      "latitude": 50.1013,
+      "longitude": 1.4474,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80182-15302A-80464",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Lanchères",
+      "adresse": "154 RUE DE L ABBE DUCROCQ, 80230 Lanchères",
+      "implantationCommuneInsee": "80464",
+      "implantationCommuneNom": "Lanchères",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 14h00 - 17h30",
+        "Mardi : 14h00 - 17h30",
+        "Jeudi : 14h00 - 17h30",
+        "Vendredi : 14h00 - 17h30",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Lanchères",
+      "collecteur": "laposte",
+      "latitude": 50.157593,
+      "longitude": 1.552577,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80182-14328D-80700",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Saint-Blimont",
+      "adresse": "2 RUE DE L EGLISE, 80960 Saint-Blimont",
+      "implantationCommuneInsee": "80700",
+      "implantationCommuneNom": "Saint-Blimont",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 14h00 - 17h00",
+        "Mardi : 14h00 - 17h00",
+        "Jeudi : 14h00 - 17h00",
+        "Vendredi : 14h00 - 17h00",
+        "Samedi : 09h00 - 11h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Saint-Blimont",
+      "collecteur": "laposte",
+      "latitude": 50.120058725,
+      "longitude": 1.5680046062,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste:15253A",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "CAYEUX SUR MER BP",
+      "adresse": "6 RUE DU DOCTEUR BOURJOT, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Mercredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Jeudi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 50.181859,
+      "longitude": 1.492597,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80182-15285A-80368",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "FRIVILLE ESCARBOTIN",
+      "adresse": "23 RUE ANATOLE FRANCE, 80130 Friville-Escarbotin",
       "implantationCommuneInsee": "80368",
       "implantationCommuneNom": "Friville-Escarbotin",
-      "telephone": "03 22 30 20 69",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
       "horaires": [
-        "Lundi au Mardi : 08h45 - 12h30",
-        "Jeudi au Vendredi : 08h45 - 12h30"
+        "Mardi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Mercredi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Jeudi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 50.087550068,
+      "longitude": 1.5445810516,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80182-15261A-80228",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "LE CROTOY BP",
+      "adresse": "17 RUE JULES VERNE, 80550 Le Crotoy",
+      "implantationCommuneInsee": "80228",
+      "implantationCommuneNom": "Le Crotoy",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h30 - 12h00",
+        "Mercredi : 09h30 - 12h00",
+        "Jeudi : 09h30 - 12h00",
+        "Vendredi : 09h30 - 12h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 50.215884,
+      "longitude": 1.628295,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80182-19012D-80228",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "LE CROTOY CAFE DU PRINTEMPS BURALI LPP",
+      "adresse": "31 RUE DU 8 MAI, 80550 Le Crotoy",
+      "implantationCommuneInsee": "80228",
+      "implantationCommuneNom": "Le Crotoy",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 50.2182,
+      "longitude": 1.6246,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80182-15367A-80721",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "SAINT VALERY SUR SOMME BP",
+      "adresse": "20 RUE DE LA FERTE, 80230 Saint-Valery-sur-Somme",
+      "implantationCommuneInsee": "80721",
+      "implantationCommuneNom": "Saint-Valery-sur-Somme",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Mercredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Jeudi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 50.185301,
+      "longitude": 1.642927,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-la-vieille-eglise-251",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de la Vieille Église",
+      "adresse": "1 route des Canadiens, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "https://www.camping-vieille-eglise.fr/",
+      "collecteur": "tourisme",
+      "latitude": 50.1704721,
+      "longitude": 1.4950142,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/37787243700019"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-le-bois-des-pins-223",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Bois de Pins",
+      "adresse": "Rue Guillaume le Conquérant, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "http://www.campingleboisdepins.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.197,
+      "longitude": 1.515508,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-camping-les-galets-de-la-molliere-692",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping les Galets de la Mollière",
+      "adresse": "Rue Faidherbe, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "https://www.campinglesgaletsdelamolliere.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.202642,
+      "longitude": 1.532008,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-camping-paradis-les-galets-de-la-molliere-239",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping Paradis les Galets de la Mollière",
+      "adresse": "Rue Faidherbe la Mollière, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "http://www.campinglesgaletsdelamolliere.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.202868,
+      "longitude": 1.528033,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-location-de-velos-camping-de-la-maye-609",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Location de Vélos - Camping de la Maye",
+      "adresse": "32 rue du moulin, 80120 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "https://www.campingdelamaye.net/",
+      "collecteur": "tourisme",
+      "latitude": 50.2750831,
+      "longitude": 1.66105621,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-gale-o-loft-508",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gale'O Loft",
+      "adresse": "43 A rue de Saint Valery, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "collecteur": "tourisme",
+      "latitude": 50.18134,
+      "longitude": 1.50395,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-gite-les-oyats-778",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Gite les Oyats",
+      "adresse": "4 BIS RUE DES PILOTES, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "collecteur": "tourisme",
+      "latitude": 50.1831560472732,
+      "longitude": 1.49479154029229,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13049184800011"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13049184800011"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-hidden-bay-hotel-613",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Hidden Bay Hotel",
+      "adresse": "192, rue du Maréchal Foch, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "https://www.hiddenbay.eu/",
+      "collecteur": "tourisme",
+      "latitude": 50.1824662,
+      "longitude": 1.49472561,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-le-neptune-221",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Hôtel le Neptune",
+      "adresse": "204, avenue du Maréchal Foch, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "http://www.hotel-neptune.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.177135,
+      "longitude": 1.493773,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-hotel-restaurant-les-galets-bleus-716",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Hôtel Restaurant les Galets Bleus",
+      "adresse": "982 boulevard du Général Sizaire, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "https://www.hotel-cayeux-baiedesomme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 50.183815,
+      "longitude": 1.493921,
+      "source": {
+        "type": "atout_france",
+        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+      },
+      "sources": [
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-l-hermine-269",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "L'Hermine",
+      "adresse": "2 place Aristide Briand, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "collecteur": "tourisme",
+      "latitude": 50.1833302,
+      "longitude": 1.4940538,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-la-brise-marine-271",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Brise Marine",
+      "adresse": "590 Boulevard du Général Sizai Les Galets D'Opale, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "http://www.cayeuxvuesurmer.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.181106,
+      "longitude": 1.491266,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-la-villa-du-clos-308",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "La Villa du Clos",
+      "adresse": "20 rue de l'Epinette, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "http://www.le-jardin-adele.fr/",
+      "collecteur": "tourisme",
+      "latitude": 50.18394,
+      "longitude": 1.50054,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-le-neptune-restaurant-321",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Le Neptune - Restaurant",
+      "adresse": "204, Rue du Maréchal Foch, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "http://www.hotel-neptune.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.182957,
+      "longitude": 1.494774,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-le-parc-aux-huitres-601",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Le Parc aux Huîtres",
+      "adresse": "Le Hourdel, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "collecteur": "tourisme",
+      "latitude": 50.214937,
+      "longitude": 1.565761,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-les-2-figuiers-44",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Les 2 Figuiers",
+      "adresse": "La Mollière - Cayeux sur Mer 361 rue de la République, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "https://www.booking-somme.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.1981052,
+      "longitude": 1.5280075,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-les-galets-bleus-219",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Hôtel",
+      "nom": "Les Galets Bleus - Restaurant",
+      "adresse": "982 Boulevard du Général Sizaire, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "http://www.hotel-galetsbleus.fr/",
+      "collecteur": "tourisme",
+      "latitude": 50.1844613,
+      "longitude": 1.49423386,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-the-sailor-s-cottage-2-5-personnes-406",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "The Sailor'S Cottage 2/5 Personnes",
+      "adresse": "56 rue de Saint Valery, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "collecteur": "tourisme",
+      "latitude": 50.182929,
+      "longitude": 1.501719,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80182-80464-maison-de-la-baie-de-somme-118",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "La Maison de la Baie de Somme",
+      "adresse": "Carrefour du Hourdel Ferme du Petit Teratu, 80230 Lanchères",
+      "implantationCommuneInsee": "80464",
+      "implantationCommuneNom": "Lanchères",
+      "siteWeb": "http://www.maisondelabaiedesomme.com/",
+      "collecteur": "tourisme",
+      "latitude": 50.1978908,
+      "longitude": 1.55237669,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-80182-office-de-tourisme-baie-de-somme-bureau-de-cayeux-sur-mer-270",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Baie de Somme, Bureau de Cayeux-sur-Mer",
+      "adresse": "2 place Aristide Briand, 80410 Cayeux-sur-Mer",
+      "implantationCommuneInsee": "80182",
+      "implantationCommuneNom": "Cayeux-sur-Mer",
+      "siteWeb": "http://www.tourisme-baiedesomme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 50.1834047,
+      "longitude": 1.49401266,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80182-chambre-de-commerce-et-d-industrie-cci-80-amiens-picardie-agence-de-oust-marest-80613",
+      "categorie": "Service public & France Services",
+      "type": "administration_publique",
+      "nom": "Chambre de commerce et d'industrie (CCI) 80 - Amiens-Picardie - Agence de Oust Marest",
+      "adresse": "1 Rue des Energies Nouvelles 80460 Oust-Marest",
+      "implantationCommuneInsee": "80613",
+      "implantationCommuneNom": "Oust-Marest",
+      "telephone": "03 21 46 00 00",
+      "siteWeb": "https://hautsdefrance.cci.fr/amiens-picardie/",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 50.090901,
-      "longitude": 1.546576,
+      "collecteur": "service-public",
+      "latitude": 50.062716,
+      "longitude": 1.464889,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80182-agence-france-travail-friville-escarbotin-80368",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail FRIVILLE ESCARBOTIN",
+      "adresse": "191bis Rue Henri Barbusse 80130 Friville-Escarbotin",
+      "implantationCommuneInsee": "80368",
+      "implantationCommuneNom": "Friville-Escarbotin",
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 50.081726,
+      "longitude": 1.54391,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80182-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-friville-escarbotin-80368",
       "categorie": "Service public & France Services",
+      "type": "emploi",
       "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Friville-Escarbotin",
       "adresse": "10 Rue Henri Barbusse 80130 Friville-Escarbotin",
       "implantationCommuneInsee": "80368",
@@ -410,36 +1372,135 @@
         "Vendredi : 08h30 - 12h30"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 50.090246,
       "longitude": 1.548482,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-80182-agence-france-travail-friville-escarbotin-80368",
+      "idService": "sp-fs-prox-80182-service-de-gestion-comptable-sgc-baie-de-somme-80368",
       "categorie": "Service public & France Services",
-      "nom": "Agence France Travail FRIVILLE ESCARBOTIN",
-      "adresse": "191bis Rue Henri Barbusse 80130 Friville-Escarbotin",
+      "type": "finances_publiques",
+      "nom": "Service de gestion comptable (SGC) - Baie de Somme",
+      "adresse": "24 Rue du Maréchal Foch 80130 Friville-Escarbotin",
       "implantationCommuneInsee": "80368",
       "implantationCommuneNom": "Friville-Escarbotin",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "telephone": "03 22 30 20 69",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
+        "Lundi au Mardi : 08h45 - 12h30",
+        "Jeudi au Vendredi : 08h45 - 12h30"
       ],
       "gestionnaire": "Administration publique",
-      "latitude": 50.081726,
-      "longitude": 1.54391,
+      "collecteur": "service-public",
+      "latitude": 50.090901,
+      "longitude": 1.546576,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80182-france-services-ponthieu-marquenterre-80688",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Ponthieu-Marquenterre",
+      "adresse": "33 bis route du Crotoy Communauté de communes Ponthieu-Marquenterre 80120 Rue",
+      "implantationCommuneInsee": "80688",
+      "implantationCommuneNom": "Rue",
+      "telephone": "03 22 27 27 10",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h00 / 14h00 - 17h30"
+      ],
+      "gestionnaire": "Commune de Rue",
+      "collecteur": "france-services",
+      "latitude": 50.2796,
+      "longitude": 1.6697,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80182-france-services-saint-valery-sur-somme-80721",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Saint-Valery-sur-Somme",
+      "adresse": "19 Place Saint-Martin 80230 Saint-Valery-sur-Somme",
+      "implantationCommuneInsee": "80721",
+      "implantationCommuneNom": "Saint-Valery-sur-Somme",
+      "telephone": "03 75 62 01 65",
+      "siteWeb": "https://www.france-services.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Saint-Valery-sur-Somme",
+      "collecteur": "france-services",
+      "latitude": 50.188576,
+      "longitude": 1.629634,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80182-point-justice-en-france-service-saint-valery-sur-somme-80721",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "Point justice en France service Saint Valery sur Somme",
+      "adresse": "Saint-Valery-sur-Somme",
+      "implantationCommuneInsee": "80721",
+      "implantationCommuneNom": "Saint-Valery-sur-Somme",
+      "telephone": "03 75 62 01 65",
+      "siteWeb": "https://www.cdad-somme.fr",
+      "gestionnaire": "Commune de Saint-Valery-sur-Somme",
+      "collecteur": "france-services",
+      "latitude": 50.17511,
+      "longitude": 1.631979,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80182-caisse-primaire-d-assurance-maladie-cpam-de-la-somme-accueil-de-friville-escarbotin-80368",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse primaire d'assurance maladie (CPAM) de la Somme - accueil de Friville-Escarbotin",
       "adresse": "71 Rue Voltaire 80130 Friville-Escarbotin",
       "implantationCommuneInsee": "80368",
@@ -451,399 +1512,19 @@
         "Vendredi : 08h30 - 12h30 / 13h30 - 17h30"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 50.078932,
       "longitude": 1.547266,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-80182-chambre-de-commerce-et-d-industrie-cci-80-amiens-picardie-agence-de-oust-marest-80613",
-      "categorie": "Service public & France Services",
-      "nom": "Chambre de commerce et d'industrie (CCI) 80 - Amiens-Picardie - Agence de Oust Marest",
-      "adresse": "1 Rue des Energies Nouvelles 80460 Oust-Marest",
-      "implantationCommuneInsee": "80613",
-      "implantationCommuneNom": "Oust-Marest",
-      "telephone": "03 21 46 00 00",
-      "siteWeb": "https://hautsdefrance.cci.fr/amiens-picardie/",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 50.062716,
-      "longitude": 1.464889,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-80182-maison-de-la-baie-de-somme-et-de-l-oiseau-80464",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Maison de la Baie de Somme et de l'Oiseau",
-      "adresse": "Carrefour du Hourdel, 80230 Lanchères",
-      "implantationCommuneInsee": "80464",
-      "implantationCommuneNom": "Lanchères",
-      "telephone": "03 22 26 93 93",
-      "siteWeb": "https://www.baiedesomme.fr/lieu/1-16-0-maison-de-la-baie-de-somme",
-      "horairesTexte": "Apr-Sep 10:00-18:30; Oct 01-Nov 13 10:00-17:30; Nov 14-Dec 18 Sa,Su 10:00-17:30; Dec 19-31 10:00-17:30",
-      "latitude": 50.197969,
-      "longitude": 1.552431,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/relation/3914231"
-      }
-    },
-    {
-      "idService": "culture-prox-80182-bibliotheque-municipale-80721",
-      "categorie": "Culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "80230 Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "latitude": 50.188399,
-      "longitude": 1.627991,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/291693461"
-      }
-    },
-    {
-      "idService": "culture-prox-80182-porte-de-nevers-80721",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Porte de Nevers",
-      "adresse": "80230 Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "telephone": "03 22 26 61 15",
-      "siteWeb": "http://tourisme-baiedesomme.fr/",
-      "latitude": 50.188249,
-      "longitude": 1.631033,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13827767870"
-      }
-    },
-    {
-      "idService": "culture-prox-80182-musee-picarvie-80721",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée Picarvie",
-      "adresse": "5 Quai du Romerel, 80230 Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "telephone": "03 22 26 94 90",
-      "horairesTexte": "Fr, Sa 10:00-12:30, 13:30-18:00; Su 13:30-18:00",
-      "latitude": 50.186646,
-      "longitude": 1.637137,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1839103477"
-      }
-    },
-    {
-      "idService": "tourisme-80182-les-2-figuiers-44",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "Les 2 Figuiers",
-      "adresse": "La Mollière - Cayeux sur Mer 361 rue de la République, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "https://www.booking-somme.com/",
-      "latitude": 50.1981052,
-      "longitude": 1.5280075,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-les-galets-bleus-219",
-      "categorie": "Tourisme",
-      "sousType": "Hôtel",
-      "nom": "Les Galets Bleus - Restaurant",
-      "adresse": "982 Boulevard du Général Sizaire, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "http://www.hotel-galetsbleus.fr/",
-      "latitude": 50.1844613,
-      "longitude": 1.49423386,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-le-neptune-221",
-      "categorie": "Tourisme",
-      "sousType": "Hôtel",
-      "nom": "Hôtel le Neptune",
-      "adresse": "204, avenue du Maréchal Foch, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "http://www.hotel-neptune.com/",
-      "latitude": 50.177135,
-      "longitude": 1.493773,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-le-bois-des-pins-223",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Camping le Bois de Pins",
-      "adresse": "Rue Guillaume le Conquérant, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "http://www.campingleboisdepins.com/",
-      "latitude": 50.197,
-      "longitude": 1.515508,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-camping-paradis-les-galets-de-la-molliere-239",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Camping Paradis les Galets de la Mollière",
-      "adresse": "Rue Faidherbe la Mollière, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "http://www.campinglesgaletsdelamolliere.com/",
-      "latitude": 50.202868,
-      "longitude": 1.528033,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-la-vieille-eglise-251",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Camping de la Vieille Église",
-      "adresse": "1 route des Canadiens, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "https://www.camping-vieille-eglise.fr/",
-      "latitude": 50.1704721,
-      "longitude": 1.4950142,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-l-hermine-269",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "L'Hermine",
-      "adresse": "2 place Aristide Briand, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "latitude": 50.1833302,
-      "longitude": 1.4940538,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-office-de-tourisme-baie-de-somme-bureau-de-cayeux-sur-mer-270",
-      "categorie": "Tourisme",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme Baie de Somme, Bureau de Cayeux-sur-Mer",
-      "adresse": "2 place Aristide Briand, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "http://www.tourisme-baiedesomme.fr/",
-      "latitude": 50.1834047,
-      "longitude": 1.49401266,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-la-brise-marine-271",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "La Brise Marine",
-      "adresse": "590 Boulevard du Général Sizai Les Galets D'Opale, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "http://www.cayeuxvuesurmer.com/",
-      "latitude": 50.181106,
-      "longitude": 1.491266,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-la-villa-du-clos-308",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "La Villa du Clos",
-      "adresse": "20 rue de l'Epinette, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "http://www.le-jardin-adele.fr/",
-      "latitude": 50.18394,
-      "longitude": 1.50054,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-le-neptune-restaurant-321",
-      "categorie": "Tourisme",
-      "sousType": "Hôtel",
-      "nom": "Le Neptune - Restaurant",
-      "adresse": "204, Rue du Maréchal Foch, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "http://www.hotel-neptune.com/",
-      "latitude": 50.182957,
-      "longitude": 1.494774,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-the-sailor-s-cottage-2-5-personnes-406",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "The Sailor'S Cottage 2/5 Personnes",
-      "adresse": "56 rue de Saint Valery, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "latitude": 50.182929,
-      "longitude": 1.501719,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-gale-o-loft-508",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "Gale'O Loft",
-      "adresse": "43 A rue de Saint Valery, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "latitude": 50.18134,
-      "longitude": 1.50395,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-le-parc-aux-huitres-601",
-      "categorie": "Tourisme",
-      "sousType": "Hôtel",
-      "nom": "Le Parc aux Huîtres",
-      "adresse": "Le Hourdel, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "latitude": 50.214937,
-      "longitude": 1.565761,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-location-de-velos-camping-de-la-maye-609",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Location de Vélos - Camping de la Maye",
-      "adresse": "32 rue du moulin, 80120 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "https://www.campingdelamaye.net/",
-      "latitude": 50.2750831,
-      "longitude": 1.66105621,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-hidden-bay-hotel-613",
-      "categorie": "Tourisme",
-      "sousType": "Hôtel",
-      "nom": "Hidden Bay Hotel",
-      "adresse": "192, rue du Maréchal Foch, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "https://www.hiddenbay.eu/",
-      "latitude": 50.1824662,
-      "longitude": 1.49472561,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-80182-camping-les-galets-de-la-molliere-691",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Camping les Galets de la Mollière",
-      "adresse": "Rue Faidherbe, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "https://www.campinglesgaletsdelamolliere.com/",
-      "latitude": 50.202642,
-      "longitude": 1.532008,
-      "source": {
-        "type": "atout_france",
-        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
-      }
-    },
-    {
-      "idService": "tourisme-80182-hotel-restaurant-les-galets-bleus-715",
-      "categorie": "Tourisme",
-      "sousType": "Hôtel",
-      "nom": "Hôtel Restaurant les Galets Bleus",
-      "adresse": "982 boulevard du Général Sizaire, 80410 Cayeux-sur-Mer",
-      "implantationCommuneInsee": "80182",
-      "implantationCommuneNom": "Cayeux-sur-Mer",
-      "siteWeb": "https://www.hotel-cayeux-baiedesomme.fr/",
-      "latitude": 50.183815,
-      "longitude": 1.493921,
-      "source": {
-        "type": "atout_france",
-        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80182-80464-maison-de-la-baie-de-somme-118",
-      "categorie": "Tourisme",
-      "sousType": "Office de tourisme",
-      "nom": "La Maison de la Baie de Somme",
-      "adresse": "Carrefour du Hourdel Ferme du Petit Teratu, 80230 Lanchères",
-      "implantationCommuneInsee": "80464",
-      "implantationCommuneNom": "Lanchères",
-      "siteWeb": "http://www.maisondelabaiedesomme.com/",
-      "latitude": 50.1978908,
-      "longitude": 1.55237669,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }

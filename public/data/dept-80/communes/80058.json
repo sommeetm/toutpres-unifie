@@ -12,6 +12,7 @@
     {
       "idService": "mairie-80058-mairie-bayonvillers",
       "categorie": "Mairie & démarches",
+      "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Bayonvillers",
       "adresse": "2 Rue d'Harbonnières 80170 Bayonvillers",
@@ -24,192 +25,330 @@
         "Vendredi : 17h30 - 19h00"
       ],
       "gestionnaire": "Commune de Bayonvillers",
+      "collecteur": "mairies",
       "latitude": 49.861302,
       "longitude": 2.628308,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sante-prox-80058-sirene-sante-43754219400026",
-      "categorie": "Santé",
-      "nom": "Pharmacie Voiturier",
-      "adresse": "Rue Caron 80800 Marcelcave",
-      "implantationCommuneInsee": "80507",
-      "implantationCommuneNom": "Marcelcave",
-      "gestionnaire": "SABINE VOITURIER (TOULEMONDE)",
-      "latitude": 49.851927,
-      "longitude": 2.57465,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43754219400026"
-      }
-    },
-    {
-      "idService": "sante-prox-80058-sirene-sante-80328720000015",
-      "categorie": "Santé",
-      "nom": "Pharmacie C.duflos",
-      "adresse": "7 Rue Jean Jaurès 80170 Rosières-en-Santerre",
-      "implantationCommuneInsee": "80680",
-      "implantationCommuneNom": "Rosières-en-Santerre",
-      "gestionnaire": "PHARMACIE C.DUFLOS",
-      "latitude": 49.813449,
-      "longitude": 2.702362,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80328720000015"
-      }
-    },
-    {
-      "idService": "sante-prox-80058-sirene-sante-48021359400017",
-      "categorie": "Santé",
-      "nom": "Pharmacie Debruyne",
-      "adresse": "1 Place du Maréchal Leclerc 80170 Rosières-en-Santerre",
-      "implantationCommuneInsee": "80680",
-      "implantationCommuneNom": "Rosières-en-Santerre",
-      "gestionnaire": "PHARMACIE DEBRUYNE",
-      "latitude": 49.813074,
-      "longitude": 2.701676,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48021359400017"
-      }
-    },
-    {
-      "idService": "sante-prox-80058-sirene-sante-53059516400019",
-      "categorie": "Santé",
-      "nom": "Estelle Poignet",
-      "adresse": "5 Place du Maréchal Leclerc 80170 Rosières-en-Santerre",
-      "implantationCommuneInsee": "80680",
-      "implantationCommuneNom": "Rosières-en-Santerre",
-      "gestionnaire": "ESTELLE POIGNET",
-      "latitude": 49.812256,
-      "longitude": 2.702484,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53059516400019"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sante-prox-80058-sirene-sante-26800007200010",
       "categorie": "Santé",
+      "type": "hopital",
       "nom": "Centre de Long Sejour",
-      "adresse": "33 Rue Gambetta 80800 Corbie",
+      "adresse": "33 RUE GAMBETTA 80800 CORBIE",
       "implantationCommuneInsee": "80212",
       "implantationCommuneNom": "Corbie",
       "gestionnaire": "CENTRE HOSPITALIER",
-      "latitude": 49.913994,
-      "longitude": 2.51473,
+      "collecteur": "sante",
+      "latitude": 49.913971259,
+      "longitude": 2.5147018516,
       "source": {
         "type": "sirene",
         "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800007200010"
-      }
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800007200010"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800007200044"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-80058-sirene-sante-91804284700023",
+      "idService": "sante-prox-80058-finess-800000051",
       "categorie": "Santé",
-      "nom": "Celine Boucher (le Goff)",
-      "adresse": "4 Rue Gabriel Péri 80800 Corbie",
-      "implantationCommuneInsee": "80212",
-      "implantationCommuneNom": "Corbie",
-      "gestionnaire": "CELINE BOUCHER (LE GOFF)",
-      "latitude": 49.908188,
-      "longitude": 2.508543,
+      "type": "hopital",
+      "nom": "Centre Hospitalier de Corbie",
+      "adresse": "33 R GAMBETTA, 80800, Aubigny",
+      "implantationCommuneInsee": "80036",
+      "implantationCommuneNom": "Aubigny",
+      "gestionnaire": "Commune de Aubigny",
+      "collecteur": "sante",
+      "latitude": 49.8893,
+      "longitude": 2.472,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91804284700023"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "sante-prox-80058-sirene-sante-80209967100074",
+      "idService": "sante-prox-80058-finess-800022949",
       "categorie": "Santé",
-      "nom": "Imao",
-      "adresse": "14 Place Norbert Malterre 80110 Moreuil",
-      "implantationCommuneInsee": "80570",
-      "implantationCommuneNom": "Moreuil",
-      "gestionnaire": "IMAO",
-      "latitude": 49.771849,
-      "longitude": 2.482713,
+      "type": "maison_sante",
+      "nom": "Maison de Santé Pluriprofessionnelle Harbonnières",
+      "adresse": "2 PL DU JEU DE PAUME, 80131, Framerville-Rainecourt",
+      "implantationCommuneInsee": "80342",
+      "implantationCommuneNom": "Framerville-Rainecourt",
+      "gestionnaire": "Commune de Framerville-Rainecourt",
+      "collecteur": "sante",
+      "latitude": 49.8641,
+      "longitude": 2.7157,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80209967100074"
-      }
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80058-dechetterie-villers-bretonneux-80799",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie Villers-Bretonneux",
-      "adresse": "Chaussée du Val de Somme, 80800 Villers-Bretonneux",
-      "implantationCommuneInsee": "80799",
-      "implantationCommuneNom": "Villers-Bretonneux",
-      "siteWeb": "https://www.valdesomme.com/competences/environnement-tri-des-dechets-tarification-guide-du-tri/les-dechetteries/",
-      "horairesTexte": "Apr-Oct Tu-Su 09:00-12:00; Apr-Oct Mo-Th,Sa 14:00-18:00; Apr-Oct Fr 14:00-19:00; Nov-Mar Tu-Fr 10:00-12:00; Nov-Mar Sa-Su 10:00-12:00; Nov,Mar Mo-Sa 14:00-18:00; PH off",
-      "gestionnaire": "Veolia",
-      "latitude": 49.863146,
-      "longitude": 2.538591,
+      "idService": "sante-prox-80058-maison-sante-80417-80417-2b-jeu-paume",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP Harbonnieres",
+      "adresse": "2B PLACE DU JEU DE PAUME, 80131, Harbonnières",
+      "implantationCommuneInsee": "80417",
+      "implantationCommuneNom": "Harbonnières",
+      "gestionnaire": "Commune de Harbonnières",
+      "collecteur": "sante",
+      "latitude": 49.8491,
+      "longitude": 2.6708,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1051476569"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80058-dechetterie-de-rosieres-en-santerre-80680",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Rosières-en-Santerre",
-      "adresse": "80170 Rosières-en-Santerre",
+      "idService": "finess:800019424",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "nom": "MSP Rosières-en-Santerre",
+      "adresse": "2 R GEORGE CLEMENCEAU, 80170, Bayonvillers",
+      "implantationCommuneInsee": "80058",
+      "implantationCommuneNom": "Bayonvillers",
+      "gestionnaire": "Commune de Bayonvillers",
+      "collecteur": "sante",
+      "latitude": 49.8649,
+      "longitude": 2.6308,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80058-ameli-cabinet-80680-80680-2-georges-clemenceau",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical — Dr ODILE NADESSANE (Médecin Généraliste)",
+      "adresse": "2 RUE GEORGES CLEMENCEAU, 80170, Rosières-en-Santerre",
       "implantationCommuneInsee": "80680",
       "implantationCommuneNom": "Rosières-en-Santerre",
-      "telephone": "03 22 88 18 17",
-      "siteWeb": "https://terredepicardie.fr/environnement/gestion-des-dechets/informations/",
-      "horairesTexte": "Tu,Th,Fr,Sa 09:00-11:45; Apr-Sep Mo,Tu,Th,Fr 14:00-18:00; Apr-Sep Sa 14:00-17:15; Oct-Mar Mo,Tu,Th,Fr,Sa 14:00-17:00; We,Su off",
-      "gestionnaire": "CC Terre de Picardie",
-      "latitude": 49.834964,
-      "longitude": 2.712403,
+      "gestionnaire": "Commune de Rosières-en-Santerre",
+      "collecteur": "sante",
+      "latitude": 49.8164,
+      "longitude": 2.7018,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/534938306"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80058-decheterie-de-corbie-80212",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Corbie",
-      "adresse": "80800 Corbie",
-      "implantationCommuneInsee": "80212",
-      "implantationCommuneNom": "Corbie",
-      "gestionnaire": "CC du Val de Somme",
-      "latitude": 49.907667,
-      "longitude": 2.517349,
+      "idService": "sante-prox-80058-ameli-cabinet-80417-80417-2b-jeu-paume",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (3 Médecins Généralistes : Dr AGNES LECIGNE, Dr ALEXIS BOISDIN, Dr VALENTINE MOILET)",
+      "adresse": "2B PLACE DU JEU DE PAUME, 80131, Harbonnières",
+      "implantationCommuneInsee": "80417",
+      "implantationCommuneNom": "Harbonnières",
+      "gestionnaire": "Commune de Harbonnières",
+      "collecteur": "sante",
+      "latitude": 49.8491,
+      "longitude": 2.6708,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/965312616"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
-      "idService": "decheterie-prox-80058-dechetterie-de-bray-sur-somme-80136",
-      "categorie": "Déchèterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Bray-sur-Somme",
-      "adresse": "Rue de Corbie, 80340 Bray-sur-Somme",
-      "implantationCommuneInsee": "80136",
-      "implantationCommuneNom": "Bray-sur-Somme",
-      "telephone": "03 22 74 02 38",
-      "horairesTexte": "Mo,We,Fr 14:00-18:00; Sa 09:00-12:00,14:00-18:00; Tu,Th,Su off",
-      "gestionnaire": "Communauté de communes du Pays du Coquelicot",
-      "latitude": 49.939603,
-      "longitude": 2.707993,
+      "idService": "sante-prox-80058-ameli-cabinet-80507-80507-16-hirondelle",
+      "categorie": "Santé",
+      "type": "medecin",
+      "nom": "Cabinet Médical (4 Médecins Généralistes : Dr JESSICA CARRANZA, Dr MATTHIEU COLCHEN, Dr BENOIT TRIAT…)",
+      "adresse": "16 RUE DE L'HIRONDELLE, 80800, Marcelcave",
+      "implantationCommuneInsee": "80507",
+      "implantationCommuneNom": "Marcelcave",
+      "telephone": "03 22 42 31 18",
+      "gestionnaire": "Commune de Marcelcave",
+      "collecteur": "sante",
+      "latitude": 49.8479,
+      "longitude": 2.5687,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1193500310"
-      }
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "finess:800012700",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Debruyne",
+      "adresse": "1 Place du Marèchal Leclerc, 80170, Bayonvillers",
+      "implantationCommuneInsee": "80058",
+      "implantationCommuneNom": "Bayonvillers",
+      "gestionnaire": "Commune de Bayonvillers",
+      "collecteur": "sante",
+      "latitude": 49.8649,
+      "longitude": 2.6308,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "finess:800004368",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Duflos",
+      "adresse": "7 Rue Jean Jaurés, 80170, Bayonvillers",
+      "implantationCommuneInsee": "80058",
+      "implantationCommuneNom": "Bayonvillers",
+      "gestionnaire": "Commune de Bayonvillers",
+      "collecteur": "sante",
+      "latitude": 49.8649,
+      "longitude": 2.6308,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80058-ameli-pharma-80417-pharmacie-huyghe-22-rue-lihons-80131-harbonnieres",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie HUYGHE",
+      "adresse": "22 RUE LIHONS, 80131, Harbonnières",
+      "implantationCommuneInsee": "80417",
+      "implantationCommuneNom": "Harbonnières",
+      "telephone": "03 22 85 80 20",
+      "gestionnaire": "Commune de Harbonnières",
+      "collecteur": "sante",
+      "latitude": 49.8491,
+      "longitude": 2.6708,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80058-sirene-sante-43754219400026",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie Voiturier",
+      "adresse": "37 RUE CARON 80800 MARCELCAVE",
+      "implantationCommuneInsee": "80507",
+      "implantationCommuneNom": "Marcelcave",
+      "gestionnaire": "SABINE VOITURIER (TOULEMONDE)",
+      "collecteur": "sante",
+      "latitude": 49.852239769,
+      "longitude": 2.5747793304,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43754219400026"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43754219400026"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80058-ameli-pharma-80507-pharmacie-voiturier-37-rue-caron-80800-marcelcave",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "nom": "Pharmacie VOITURIER",
+      "adresse": "37 RUE CARON, 80800, Marcelcave",
+      "implantationCommuneInsee": "80507",
+      "implantationCommuneNom": "Marcelcave",
+      "telephone": "03 22 42 30 18",
+      "gestionnaire": "Commune de Marcelcave",
+      "collecteur": "sante",
+      "latitude": 49.8479,
+      "longitude": 2.5687,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80058-brigade-de-gendarmerie-rosieres-en-santerre-80680",
       "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
       "sousType": "Gendarmerie",
       "nom": "Brigade de gendarmerie - Rosières-en-Santerre",
       "adresse": "50 Rue Jean Jaurès 80170 Rosières-en-Santerre",
@@ -217,16 +356,49 @@
       "implantationCommuneNom": "Rosières-en-Santerre",
       "telephone": "03 22 37 51 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
       "latitude": 49.815725,
       "longitude": 2.706222,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-80058-brigade-de-gendarmerie-motorisee-villers-bretonneux-80799",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie motorisée - Villers-Bretonneux",
+      "adresse": "81bis Route d'Amiens 80800 Villers-Bretonneux",
+      "implantationCommuneInsee": "80799",
+      "implantationCommuneNom": "Villers-Bretonneux",
+      "telephone": "03 22 96 38 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.870544,
+      "longitude": 2.504352,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80058-police-municipale-rosieres-en-santerre-80680",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Rosières-en-Santerre",
       "adresse": "Place du Maréchal Leclerc 80170 Rosières-en-Santerre",
@@ -236,16 +408,24 @@
       "horaires": [
         "Lundi au Vendredi : 08h00 - 12h00 / 13h30 - 17h00"
       ],
+      "collecteur": "gendarmerie",
       "latitude": 49.812931,
       "longitude": 2.702351,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80058-police-municipale-villers-bretonneux-80799",
       "categorie": "Gendarmerie & police",
+      "type": "police",
       "sousType": "Police",
       "nom": "Police municipale - Villers-Bretonneux",
       "adresse": "Rue de Melbourne 80800 Villers-Bretonneux",
@@ -256,53 +436,504 @@
       "horaires": [
         "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
       ],
+      "collecteur": "gendarmerie",
       "latitude": 49.866306,
       "longitude": 2.51834,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
-      "idService": "secu-prox-80058-brigade-de-gendarmerie-motorisee-villers-bretonneux-80799",
-      "categorie": "Gendarmerie & police",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie motorisée - Villers-Bretonneux",
-      "adresse": "81bis Route d'Amiens 80800 Villers-Bretonneux",
-      "implantationCommuneInsee": "80799",
-      "implantationCommuneNom": "Villers-Bretonneux",
-      "telephone": "03 22 96 38 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "latitude": 49.870544,
-      "longitude": 2.504352,
+      "idService": "poste-prox-80058-15248A-80162",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Caix",
+      "adresse": "PLACE DU 8 MAI, 80170 Caix",
+      "implantationCommuneInsee": "80162",
+      "implantationCommuneNom": "Caix",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 11h00",
+        "Mardi : 09h00 - 11h00",
+        "Mercredi : 09h00 - 11h00",
+        "Jeudi : 09h00 - 11h00",
+        "Vendredi : 09h00 - 11h00",
+        "Samedi : 09h00 - 11h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, vendredi 01/01/2027 (+1)"
+      ],
+      "gestionnaire": "Commune de Caix",
+      "collecteur": "laposte",
+      "latitude": 49.816957346,
+      "longitude": 2.6462222252,
       "source": {
         "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
     },
     {
-      "idService": "sp-fs-prox-80058-france-services-corbie-80212",
-      "categorie": "Service public & France Services",
-      "nom": "France services - Corbie",
-      "adresse": "84 Rue des Herboristes 80800 Corbie",
+      "idService": "poste-prox-80058-20754D-80400",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Guillaucourt",
+      "adresse": "18 BIS GRANDE RUE, 80170 Guillaucourt",
+      "implantationCommuneInsee": "80400",
+      "implantationCommuneNom": "Guillaucourt",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 14h00 - 18h00",
+        "Jeudi : 14h00 - 18h00",
+        "Samedi : 08h00 - 12h00",
+        "Fermeture exceptionnelle : jeudi 24/12/2026, samedi 26/12/2026, jeudi 31/12/2026 (+1)"
+      ],
+      "gestionnaire": "Commune de Guillaucourt",
+      "collecteur": "laposte",
+      "latitude": 49.842659989652,
+      "longitude": 2.6297549643243,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80058-14889D-80417",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Harbonnières",
+      "adresse": "PLACE DU JEU DE PAUME, 80131 Harbonnières",
+      "implantationCommuneInsee": "80417",
+      "implantationCommuneNom": "Harbonnières",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 13h30 - 18h30",
+        "Mardi : 13h30 - 18h30",
+        "Mercredi : 13h30 - 18h30",
+        "Jeudi : 13h30 - 18h30",
+        "Vendredi : 13h30 - 17h30",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Harbonnières",
+      "collecteur": "laposte",
+      "latitude": 49.846416816,
+      "longitude": 2.6691373755,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80058-15293A-80411",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Le Hamel",
+      "adresse": "79 RUE DU 11 NOVEMBRE, 80800 Le Hamel",
+      "implantationCommuneInsee": "80411",
+      "implantationCommuneNom": "Le Hamel",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 08h00 - 12h00 / 13h30 - 16h30",
+        "Jeudi : 08h00 - 12h00 / 13h30 - 19h00",
+        "Vendredi : 08h00 - 11h00 / 13h30 - 16h30",
+        "Samedi : 08h50 - 11h50",
+        "Fermeture exceptionnelle : mardi 22/12/2026, jeudi 24/12/2026, vendredi 25/12/2026 (+6)"
+      ],
+      "gestionnaire": "Commune de Le Hamel",
+      "collecteur": "laposte",
+      "latitude": 49.899274409,
+      "longitude": 2.5710419461,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80058-15311A-80507",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Marcelcave",
+      "adresse": "6 RUE DE LA MAIRIE, 80800 Marcelcave",
+      "implantationCommuneInsee": "80507",
+      "implantationCommuneNom": "Marcelcave",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 14h30 - 18h00",
+        "Mercredi : 08h30 - 12h00",
+        "Jeudi : 15h30 - 19h00",
+        "Vendredi : 08h30 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Marcelcave",
+      "collecteur": "laposte",
+      "latitude": 49.848760199,
+      "longitude": 2.5733297791,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80058-18168D-80644",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Proyart",
+      "adresse": "3 RUE DE L EGLISE, 80340 Proyart",
+      "implantationCommuneInsee": "80644",
+      "implantationCommuneNom": "Proyart",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 10h00 - 11h45",
+        "Mardi : 15h00 - 17h30",
+        "Mercredi : 15h00 - 17h30",
+        "Jeudi : 09h00 - 11h30",
+        "Vendredi : 15h00 - 17h15",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Proyart",
+      "collecteur": "laposte",
+      "latitude": 49.8869,
+      "longitude": 2.7059,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80058-15358A-80693",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Sailly-Laurette",
+      "adresse": "1 RUE DE MOREUIL, 80800 Sailly-Laurette",
+      "implantationCommuneInsee": "80693",
+      "implantationCommuneNom": "Sailly-Laurette",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Jeudi : 14h00 - 16h30",
+        "Vendredi : 14h00 - 18h00",
+        "Fermeture exceptionnelle : lundi 21/12/2026, mardi 22/12/2026, mercredi 23/12/2026 (+7)"
+      ],
+      "gestionnaire": "Commune de Sailly-Laurette",
+      "collecteur": "laposte",
+      "latitude": 49.911699379,
+      "longitude": 2.6074695899,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-80058-15353A-80680",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "ROSIERES EN SANTERRE BP",
+      "adresse": "18 RUE NIGER, 80170 Rosières-en-Santerre",
+      "implantationCommuneInsee": "80680",
+      "implantationCommuneNom": "Rosières-en-Santerre",
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Mercredi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Jeudi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Vendredi : 09h00 - 12h00 / 14h00 - 17h30",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.81394,
+      "longitude": 2.700872,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80058-80192-le-pont-rouge-et-les-vignes-353",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Pont Rouge et les Vignes",
+      "adresse": "16, rue du Marais, 80800 Chipilly",
+      "implantationCommuneInsee": "80192",
+      "implantationCommuneNom": "Chipilly",
+      "siteWeb": "https://www.camping-vacances-peche-picardie.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.90711,
+      "longitude": 2.6526,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        },
+        {
+          "type": "atout_france",
+          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80058-80184-camping-les-hirondelles-774",
+      "categorie": "Tourisme",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping les Hirondelles",
+      "adresse": "1 IMPASSE DU PRESBYTERE, 80800 Cerisy",
+      "implantationCommuneInsee": "80184",
+      "implantationCommuneNom": "Cerisy",
+      "collecteur": "tourisme",
+      "latitude": 49.906433654,
+      "longitude": 2.637295862,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80195023900013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80195023900013"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80058-80644-au-bon-somme-516",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Au Bon Somme",
+      "adresse": "34 rue de Framerville, 80340 Proyart",
+      "implantationCommuneInsee": "80644",
+      "implantationCommuneNom": "Proyart",
+      "collecteur": "tourisme",
+      "latitude": 49.883704,
+      "longitude": 2.706728,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80058-80784-le-chalet-du-gr-800-773",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Chalet du Gr 800",
+      "adresse": "6 LE CHAMP GENET, 80800 Vaux-sur-Somme",
+      "implantationCommuneInsee": "80784",
+      "implantationCommuneNom": "Vaux-sur-Somme",
+      "collecteur": "tourisme",
+      "latitude": 49.922117016,
+      "longitude": 2.5712420691,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90841216600013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90841216600013"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80058-80694-le-madepie-150",
+      "categorie": "Tourisme",
+      "type": "hebergement",
+      "sousType": "Gîte / Meublé",
+      "nom": "Le Madepie",
+      "adresse": "14 rue de Vaux SAILLY-LE-SEC, 80800 Sailly-le-Sec",
+      "implantationCommuneInsee": "80694",
+      "implantationCommuneNom": "Sailly-le-Sec",
+      "siteWeb": "https://www.booking-somme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.9212597,
+      "longitude": 2.5760311,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80058-80622-maison-du-tourisme-nievre-et-somme-571",
+      "categorie": "Tourisme",
+      "type": "maison_tourisme",
+      "sousType": "Maison du tourisme",
+      "nom": "Maison du Tourisme Nievre et Somme",
+      "adresse": "5 Chemin de Halage, 80310 Picquigny",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "siteWeb": "https://www.nievresomme-tourisme.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.9470974,
+      "longitude": 2.142333,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80058-80010-office-de-tourisme-avre-luce-noye-666",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Avre Luce Noye",
+      "adresse": "1 rue du Docteur Binant, 80250 Ailly-sur-Noye",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "siteWeb": "http://www.tourisme-avrelucenoye.fr/",
+      "collecteur": "tourisme",
+      "latitude": 49.7563283,
+      "longitude": 2.36235077,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80058-80212-office-de-tourisme-du-val-de-somme-680",
+      "categorie": "Tourisme",
+      "type": "office",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Val de Somme",
+      "adresse": "28-30 Place de la République, 80800 Corbie",
       "implantationCommuneInsee": "80212",
       "implantationCommuneNom": "Corbie",
-      "telephone": "03 22 96 29 00",
-      "siteWeb": "https://www.france-services.gouv.fr/",
+      "siteWeb": "http://www.valdesomme-tourisme.com/",
+      "collecteur": "tourisme",
+      "latitude": 49.9086072,
+      "longitude": 2.512404,
+      "source": {
+        "type": "datatourisme",
+        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80058-service-de-gestion-comptable-sgc-albert-80016",
+      "categorie": "Service public & France Services",
+      "type": "finances_publiques",
+      "nom": "Service de gestion comptable (SGC) - Albert",
+      "adresse": "Rue du 8 Mai 1945 80300 Albert",
+      "implantationCommuneInsee": "80016",
+      "implantationCommuneNom": "Albert",
+      "telephone": "03 22 75 06 81",
+      "siteWeb": "https://www.impots.gouv.fr/accueil",
       "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
+        "Lundi au Mardi : 08h45 - 12h30",
+        "Jeudi au Vendredi : 08h45 - 12h30"
       ],
-      "gestionnaire": "Commune de Corbie",
-      "latitude": 49.912659,
-      "longitude": 2.514185,
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 50.000792,
+      "longitude": 2.65522,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80058-france-services-bray-sur-somme-80136",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Bray-sur-Somme",
       "adresse": "Allée des Petits Pas 80340 Bray-sur-Somme",
       "implantationCommuneInsee": "80136",
@@ -315,16 +946,52 @@
         "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Bray-sur-Somme",
+      "collecteur": "france-services",
       "latitude": 49.940732,
       "longitude": 2.720857,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-80058-france-services-corbie-80212",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Corbie",
+      "adresse": "84 Rue des Herboristes 80800 Corbie",
+      "implantationCommuneInsee": "80212",
+      "implantationCommuneNom": "Corbie",
+      "telephone": "03 22 96 29 00",
+      "siteWeb": "https://www.france-services.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de Corbie",
+      "collecteur": "france-services",
+      "latitude": 49.912659,
+      "longitude": 2.514185,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80058-france-services-moreuil-80570",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "France services - Moreuil",
       "adresse": "13 Rue Maurice Garin 80110 Moreuil",
       "implantationCommuneInsee": "80570",
@@ -336,16 +1003,24 @@
         "Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
       ],
       "gestionnaire": "Commune de Moreuil",
+      "collecteur": "france-services",
       "latitude": 49.771479,
       "longitude": 2.488779,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80058-point-justice-en-france-service-de-moreuil-80570",
       "categorie": "Service public & France Services",
+      "type": "france_services",
       "nom": "Point justice en France service de Moreuil",
       "adresse": "Moreuil",
       "implantationCommuneInsee": "80570",
@@ -353,16 +1028,24 @@
       "telephone": "03 60 12 28 10",
       "siteWeb": "https://www.cdad-somme.fr",
       "gestionnaire": "Commune de Moreuil",
+      "collecteur": "france-services",
       "latitude": 49.778513,
       "longitude": 2.474414,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80058-point-justice-du-ccas-de-corbie-80212",
       "categorie": "Service public & France Services",
+      "type": "justice",
       "nom": "Point-justice du CCAS de Corbie",
       "adresse": "Corbie",
       "implantationCommuneInsee": "80212",
@@ -370,16 +1053,24 @@
       "telephone": "03 22 45 03 51",
       "siteWeb": "https://www.cdad-somme.fr",
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.912251,
       "longitude": 2.50516,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80058-caisse-d-allocations-familiales-caf-de-la-somme-accueil-d-albert-80016",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse d'allocations familiales (Caf) de la Somme - accueil d'Albert",
       "adresse": "Avenue Robert Solente 80300 Albert",
       "implantationCommuneInsee": "80016",
@@ -391,16 +1082,24 @@
         "Jeudi : 13h30 - 16h00"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.999054,
       "longitude": 2.657158,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     },
     {
       "idService": "sp-fs-prox-80058-caisse-primaire-d-assurance-maladie-cpam-de-la-somme-accueil-d-albert-80016",
       "categorie": "Service public & France Services",
+      "type": "protection_sociale",
       "nom": "Caisse primaire d'assurance maladie (CPAM) de la Somme - accueil d'Albert",
       "adresse": "107 Avenue Robert Solente 80300 Albert",
       "implantationCommuneInsee": "80016",
@@ -411,228 +1110,19 @@
         "Lundi au Vendredi : 08h30 - 12h30 / 13h30 - 17h00"
       ],
       "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
       "latitude": 49.999251,
       "longitude": 2.656642,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "sp-fs-prox-80058-service-de-gestion-comptable-sgc-albert-80016",
-      "categorie": "Service public & France Services",
-      "nom": "Service de gestion comptable (SGC) - Albert",
-      "adresse": "Rue du 8 Mai 1945 80300 Albert",
-      "implantationCommuneInsee": "80016",
-      "implantationCommuneNom": "Albert",
-      "telephone": "03 22 75 06 81",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mardi : 08h45 - 12h30",
-        "Jeudi au Vendredi : 08h45 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "latitude": 50.000792,
-      "longitude": 2.65522,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      }
-    },
-    {
-      "idService": "culture-prox-80058-franco-australian-museum-80799",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Franco Australian Museum",
-      "adresse": "9 Rue Victoria, 80800 Villers-Bretonneux",
-      "implantationCommuneInsee": "80799",
-      "implantationCommuneNom": "Villers-Bretonneux",
-      "telephone": "03 22 96 80 79",
-      "siteWeb": "https://www.museeaustralien.com",
-      "horairesTexte": "Mo-Sa 09:30-17:30; PH off; Nov 11 09:30-17:30",
-      "latitude": 49.866135,
-      "longitude": 2.517171,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/348993735"
-      }
-    },
-    {
-      "idService": "culture-prox-80058-centre-sir-john-monash-80338",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Centre Sir John Monash",
-      "adresse": "80800 Fouilloy",
-      "implantationCommuneInsee": "80338",
-      "implantationCommuneNom": "Fouilloy",
-      "siteWeb": "https://sjmc.gov.au/",
-      "latitude": 49.887048,
-      "longitude": 2.513354,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/581046894"
-      }
-    },
-    {
-      "idService": "culture-prox-80058-musee-des-chemins-de-fer-a-voie-etroite-80593",
-      "categorie": "Culture",
-      "sousType": "Musée",
-      "nom": "Musée des Chemins de Fer à voie étroite",
-      "adresse": "Hameau de Froissy, 80340 La Neuville-lès-Bray",
-      "implantationCommuneInsee": "80593",
-      "implantationCommuneNom": "La Neuville-lès-Bray",
-      "telephone": "03 22 76 14 60",
-      "siteWeb": "https://www.petittrainhautesomme.fr/",
-      "latitude": 49.923063,
-      "longitude": 2.72924,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/413504867"
-      }
-    },
-    {
-      "idService": "culture-prox-80058-theatre-les-docks-80212",
-      "categorie": "Culture",
-      "sousType": "Théâtre",
-      "nom": "Théâtre Les Docks",
-      "adresse": "30 Place de la République, 80800 Corbie",
-      "implantationCommuneInsee": "80212",
-      "implantationCommuneNom": "Corbie",
-      "telephone": "03 22 96 43 30",
-      "siteWeb": "https://www.mairie-corbie.fr/",
-      "latitude": 49.908871,
-      "longitude": 2.513696,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7180922208"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80058-80192-le-pont-rouge-et-les-vignes-353",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Camping le Pont Rouge et les Vignes",
-      "adresse": "16, rue du Marais, 80800 Chipilly",
-      "implantationCommuneInsee": "80192",
-      "implantationCommuneNom": "Chipilly",
-      "siteWeb": "https://www.camping-vacances-peche-picardie.fr/",
-      "latitude": 49.90711,
-      "longitude": 2.6526,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80058-80192-au-gros-buisson-389",
-      "categorie": "Tourisme",
-      "sousType": "Camping",
-      "nom": "Camping au Gros Buisson",
-      "adresse": "203 Rue du marais, 80800 Chipilly",
-      "implantationCommuneInsee": "80192",
-      "implantationCommuneNom": "Chipilly",
-      "siteWeb": "http://gros.buisson.free.fr/",
-      "latitude": 49.9077919,
-      "longitude": 2.6519279,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80058-80644-au-bon-somme-516",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "Au Bon Somme",
-      "adresse": "34 rue de Framerville, 80340 Proyart",
-      "implantationCommuneInsee": "80644",
-      "implantationCommuneNom": "Proyart",
-      "latitude": 49.883704,
-      "longitude": 2.706728,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80058-80694-le-madepie-150",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "Le Madepie",
-      "adresse": "14 rue de Vaux SAILLY-LE-SEC, 80800 Sailly-le-Sec",
-      "implantationCommuneInsee": "80694",
-      "implantationCommuneNom": "Sailly-le-Sec",
-      "siteWeb": "https://www.booking-somme.com/",
-      "latitude": 49.9212597,
-      "longitude": 2.5760311,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80058-80295-la-grande-maison-73",
-      "categorie": "Tourisme",
-      "sousType": "Gîte / Meublé",
-      "nom": "La Grande Maison",
-      "adresse": "9 place de l'Eglise Etinehem, 80340 Étinehem-Méricourt",
-      "implantationCommuneInsee": "80295",
-      "implantationCommuneNom": "Étinehem-Méricourt",
-      "siteWeb": "https://www.booking-somme.com/",
-      "latitude": 49.9276643,
-      "longitude": 2.6899031,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80058-80212-office-de-tourisme-du-val-de-somme-680",
-      "categorie": "Tourisme",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme du Val de Somme",
-      "adresse": "28-30 Place de la République, 80800 Corbie",
-      "implantationCommuneInsee": "80212",
-      "implantationCommuneNom": "Corbie",
-      "siteWeb": "http://www.valdesomme-tourisme.com/",
-      "latitude": 49.9086072,
-      "longitude": 2.512404,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80058-80010-office-de-tourisme-avre-luce-noye-666",
-      "categorie": "Tourisme",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme Avre Luce Noye",
-      "adresse": "1 rue du Docteur Binant, 80250 Ailly-sur-Noye",
-      "implantationCommuneInsee": "80010",
-      "implantationCommuneNom": "Ailly-sur-Noye",
-      "siteWeb": "http://www.tourisme-avrelucenoye.fr/",
-      "latitude": 49.7563283,
-      "longitude": 2.36235077,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
-    },
-    {
-      "idService": "tourisme-prox-80058-80622-maison-du-tourisme-nievre-et-somme-571",
-      "categorie": "Tourisme",
-      "sousType": "Maison du tourisme",
-      "nom": "Maison du Tourisme Nievre et Somme",
-      "adresse": "5 Chemin de Halage, 80310 Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "siteWeb": "https://www.nievresomme-tourisme.fr/",
-      "latitude": 49.9470974,
-      "longitude": 2.142333,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      }
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
     }
   ]
 }
