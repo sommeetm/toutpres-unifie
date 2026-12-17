@@ -10,6 +10,7 @@ import {
   Copy,
   Link2,
   Link2Off,
+  MapPin,
   RefreshCw,
   Sparkles,
   Square,
@@ -26,20 +27,77 @@ import {
 type PostMode = "no-link" | "with-link";
 type TargetRange = "this-weekend" | "next-weekend";
 
+interface DepartmentMeta {
+  code: string;
+  label: string;
+  hashtag: string;
+}
+
+const DEPARTMENTS_META: Record<string, DepartmentMeta> = {
+  "80": { code: "80", label: "Somme (80)", hashtag: "#Somme" },
+  "62": { code: "62", label: "Pas-de-Calais (62)", hashtag: "#PasDeCalais" },
+  "59": { code: "59", label: "Nord (59)", hashtag: "#Nord" },
+  "02": { code: "02", label: "Aisne (02)", hashtag: "#Aisne" },
+  "60": { code: "60", label: "Oise (60)", hashtag: "#Oise" },
+  other: { code: "other", label: "Autre département", hashtag: "#HautsDeFrance" },
+};
+
+type EventWithDept = AdminEventRow & {
+  department_code?: string | null;
+  code_departement?: string | null;
+};
+
+function detectDepartmentCode(ev: EventWithDept): string {
+  const rawDept = String(ev.department_code ?? ev.code_departement ?? "").trim();
+  if (rawDept) {
+    const normalized = rawDept.toUpperCase() === "2A" || rawDept.toUpperCase() === "2B"
+      ? rawDept.toUpperCase()
+      : rawDept.replace(/\D/g, "").slice(0, 2);
+    if (normalized && DEPARTMENTS_META[normalized]) {
+      return normalized;
+    }
+    if (normalized) {
+      return normalized;
+    }
+  }
+
+  const addr = String(ev.address ?? "");
+  const cpMatch = addr.match(/\b(0[1-9]|[1-8]\d|9[0-5])\d{3}\b/);
+  if (cpMatch) {
+    return cpMatch[1];
+  }
+
+  // Repli fréquent pour l'agenda local Somme si aucun CP n'est renseigné
+  if (ev.commune_name) {
+    return "80";
+  }
+
+  return "other";
+}
+
+function getDepartmentMeta(code: string): DepartmentMeta {
+  if (DEPARTMENTS_META[code]) {
+    return DEPARTMENTS_META[code];
+  }
+  const cleanTag = code.replace(/[^a-zA-Z0-9]/g, "");
+  return {
+    code,
+    label: `Département ${code}`,
+    hashtag: cleanTag ? `#Dept${cleanTag}` : "#HautsDeFrance",
+  };
+}
+
 function toFacebookBold(text: string): string {
   return Array.from(text)
     .map((char) => {
       const code = char.codePointAt(0);
       if (code === undefined) return char;
-      // A-Z -> Mathematical Sans-Serif Bold Capital (U+1D5D4)
       if (code >= 65 && code <= 90) {
         return String.fromCodePoint(0x1d5d4 + (code - 65));
       }
-      // a-z -> Mathematical Sans-Serif Bold Small (U+1D5EE)
       if (code >= 97 && code <= 122) {
         return String.fromCodePoint(0x1d5ee + (code - 97));
       }
-      // 0-9 -> Mathematical Sans-Serif Bold Digits (U+1D7EC)
       if (code >= 48 && code <= 57) {
         return String.fromCodePoint(0x1d7ec + (code - 48));
       }
@@ -62,7 +120,7 @@ function getWeekendDates(offsetWeeks = 0): {
   labelRange: string;
 } {
   const now = new Date();
-  const day = now.getDay(); // 0 = dim, 5 = ven, 6 = sam
+  const day = now.getDay();
   const diffToFri = day === 0 ? -2 : 5 - day;
 
   const fri = new Date(now);
@@ -134,12 +192,15 @@ function formatShortWhen(
 }
 
 export default function KitReseauxPage() {
-  const [events, setEvents] = useState<AdminEventRow[]>([]);
+  const [events, setEvents] = useState<EventWithDept[]>([]);
   const [sectorMap, setSectorMap] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [targetRange, setTargetRange] = useState<TargetRange>("this-weekend");
   const [postMode, setPostMode] = useState<PostMode>("no-link");
   const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({});
+  const [selectedDepartments, setSelectedDepartments] = useState<
+    Record<string, boolean>
+  >({ "80": true });
   const [customText, setCustomText] = useState("");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
@@ -188,13 +249,33 @@ export default function KitReseauxPage() {
       if (!active) return;
 
       if (!error && data) {
-        const list = data as AdminEventRow[];
+        const list = data as EventWithDept[];
         setEvents(list);
+
+        const deptCounts: Record<string, number> = {};
         const initialSelection: Record<string, boolean> = {};
         for (const ev of list) {
-          initialSelection[String(ev.id)] = true;
+          const dept = detectDepartmentCode(ev);
+          deptCounts[dept] = (deptCounts[dept] || 0) + 1;
+          initialSelection[String(ev.id)] = dept === "80";
         }
         setSelectedIds(initialSelection);
+
+        setSelectedDepartments((prev) => {
+          const next: Record<string, boolean> = {};
+          const availableDepts = Object.keys(deptCounts);
+          if (availableDepts.includes("80")) {
+            next["80"] = prev["80"] ?? true;
+            for (const d of availableDepts) {
+              if (d !== "80") next[d] = prev[d] ?? false;
+            }
+          } else {
+            for (const d of availableDepts) {
+              next[d] = prev[d] ?? true;
+            }
+          }
+          return next;
+        });
       }
       setLoading(false);
     }
@@ -205,66 +286,180 @@ export default function KitReseauxPage() {
     };
   }, [weekend.friStr, weekend.sunStr]);
 
+  const departmentCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const ev of events) {
+      const dept = detectDepartmentCode(ev);
+      counts[dept] = (counts[dept] || 0) + 1;
+    }
+    return Object.entries(counts).sort(([a], [b]) => {
+      if (a === "80") return -1;
+      if (b === "80") return 1;
+      return a.localeCompare(b, "fr");
+    });
+  }, [events]);
+
+  const toggleDepartment = (deptCode: string) => {
+    const willSelect = !selectedDepartments[deptCode];
+    setSelectedDepartments((prev) => ({ ...prev, [deptCode]: willSelect }));
+    setSelectedIds((prev) => {
+      const next = { ...prev };
+      for (const ev of events) {
+        if (detectDepartmentCode(ev) === deptCode) {
+          next[String(ev.id)] = willSelect;
+        }
+      }
+      return next;
+    });
+  };
+
+  const setDepartmentsPreset = (mode: "all" | "80-only" | "none") => {
+    const nextDepts: Record<string, boolean> = {};
+    for (const [deptCode] of departmentCounts) {
+      if (mode === "all") nextDepts[deptCode] = true;
+      else if (mode === "80-only") nextDepts[deptCode] = deptCode === "80";
+      else nextDepts[deptCode] = false;
+    }
+    setSelectedDepartments(nextDepts);
+
+    const nextEvents: Record<string, boolean> = {};
+    for (const ev of events) {
+      const dept = detectDepartmentCode(ev);
+      nextEvents[String(ev.id)] = Boolean(nextDepts[dept]);
+    }
+    setSelectedIds(nextEvents);
+  };
+
+  const visibleEvents = useMemo(
+    () =>
+      events.filter((ev) => Boolean(selectedDepartments[detectDepartmentCode(ev)])),
+    [events, selectedDepartments]
+  );
+
   const toggleEvent = (id: string) => {
     setSelectedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const selectAll = (value: boolean) => {
-    const next: Record<string, boolean> = {};
-    for (const ev of events) {
-      next[String(ev.id)] = value;
-    }
-    setSelectedIds(next);
+  const selectAllVisible = (value: boolean) => {
+    setSelectedIds((prev) => {
+      const next = { ...prev };
+      for (const ev of visibleEvents) {
+        next[String(ev.id)] = value;
+      }
+      return next;
+    });
   };
 
-  const generatedPost = useMemo(() => {
-    const active = events.filter((ev) => selectedIds[String(ev.id)]);
-    const grouped = createEmptySectorGroups<AdminEventRow>();
-
-    for (const ev of active) {
-      const sec = classifySector(ev.commune_name, null, sectorMap, ev.address);
-      const targetBucket = grouped[sec] ?? grouped[SECTORS[0].id];
-      targetBucket.push(ev);
+  const activeDepartmentsInPost = useMemo(() => {
+    const set = new Set<string>();
+    for (const ev of events) {
+      const dept = detectDepartmentCode(ev);
+      if (selectedDepartments[dept] && selectedIds[String(ev.id)]) {
+        set.add(dept);
+      }
     }
+    return Array.from(set).sort((a, b) => {
+      if (a === "80") return -1;
+      if (b === "80") return 1;
+      return a.localeCompare(b, "fr");
+    });
+  }, [events, selectedDepartments, selectedIds]);
+
+  const generatedPost = useMemo(() => {
+    const active = events.filter((ev) => {
+      const dept = detectDepartmentCode(ev);
+      return Boolean(selectedDepartments[dept]) && Boolean(selectedIds[String(ev.id)]);
+    });
+
+    const byDept: Record<string, EventWithDept[]> = {};
+    for (const ev of active) {
+      const dept = detectDepartmentCode(ev);
+      if (!byDept[dept]) byDept[dept] = [];
+      byDept[dept].push(ev);
+    }
+
+    const deptCodes = Object.keys(byDept).sort((a, b) => {
+      if (a === "80") return -1;
+      if (b === "80") return 1;
+      return a.localeCompare(b, "fr");
+    });
+
+    const scopeTitle =
+      deptCodes.length === 1
+        ? `LES IDÉES SORTIES DE CE WEEK-END — ${getDepartmentMeta(deptCodes[0]).label.toUpperCase()}`
+        : "LES IDÉES SORTIES DE CE WEEK-END (PAR DÉPARTEMENT)";
 
     const lines: string[] = [];
     lines.push(
-      `📍 ${toFacebookBold(
-        "LES IDÉES SORTIES DE CE WEEK-END DANS LA SOMME"
-      )} (${weekend.labelRange})`
+      `📍 ${toFacebookBold(scopeTitle)} (${weekend.labelRange})`
     );
     lines.push("");
     lines.push(
-      "Associations, marchés, concerts, brocantes ou balades : voici notre sélection de sorties locales près de chez vous dans la Somme 👇"
+      "Associations, marchés, concerts, brocantes ou balades : voici notre sélection triée par département 👇"
     );
 
-    for (const sector of SECTORS) {
-      const list = grouped[sector.id];
-      if (!list || list.length === 0) continue;
+    for (const deptCode of deptCodes) {
+      const meta = getDepartmentMeta(deptCode);
+      const deptEvents = byDept[deptCode] || [];
+      if (deptEvents.length === 0) continue;
 
       lines.push("");
-      lines.push(`${sector.emoji} ${sector.label.toUpperCase()}`);
-      for (const ev of list) {
-        const when = formatShortWhen(
-          ev,
-          weekend.friStr,
-          weekend.satStr,
-          weekend.sunStr
-        );
-        const whenPart = when ? ` (${when})` : "";
-        const boldTitle = toFacebookBold((ev.title || "").trim());
-        const freeTag = ev.is_free ? " • Gratuit" : "";
-        lines.push(`• ${ev.commune_name}${whenPart} : ${boldTitle}${freeTag}`);
+      lines.push(`🗺️ ${toFacebookBold(meta.label.toUpperCase())}`);
+
+      if (deptCode === "80") {
+        const grouped = createEmptySectorGroups<EventWithDept>();
+        for (const ev of deptEvents) {
+          const sec = classifySector(ev.commune_name, null, sectorMap, ev.address);
+          const targetBucket = grouped[sec] ?? grouped[SECTORS[0].id];
+          targetBucket.push(ev);
+        }
+
+        for (const sector of SECTORS) {
+          const list = grouped[sector.id];
+          if (!list || list.length === 0) continue;
+
+          lines.push("");
+          lines.push(`${sector.emoji} ${sector.label.toUpperCase()}`);
+          for (const ev of list) {
+            const when = formatShortWhen(
+              ev,
+              weekend.friStr,
+              weekend.satStr,
+              weekend.sunStr
+            );
+            const whenPart = when ? ` (${when})` : "";
+            const boldTitle = toFacebookBold((ev.title || "").trim());
+            const freeTag = ev.is_free ? " • Gratuit" : "";
+            lines.push(
+              `• ${ev.commune_name}${whenPart} : ${boldTitle}${freeTag}`
+            );
+          }
+        }
+      } else {
+        for (const ev of deptEvents) {
+          const when = formatShortWhen(
+            ev,
+            weekend.friStr,
+            weekend.satStr,
+            weekend.sunStr
+          );
+          const whenPart = when ? ` (${when})` : "";
+          const boldTitle = toFacebookBold((ev.title || "").trim());
+          const freeTag = ev.is_free ? " • Gratuit" : "";
+          lines.push(
+            `• ${ev.commune_name}${whenPart} : ${boldTitle}${freeTag}`
+          );
+        }
       }
     }
 
     lines.push("");
     if (postMode === "no-link") {
       lines.push(
-        "🔎 Horaires complets, adresses précises, carte interactive et détails : retrouvez tout l’agenda « Sortir dans la Somme » via le lien épinglé en haut de notre page !"
+        "🔎 Horaires complets, adresses précises, carte interactive et détails : retrouvez tout l’agenda via le lien épinglé en haut de notre page !"
       );
       lines.push(
-        "📣 Vous organisez un événement associatif ou communal dans la Somme ? Signalez-le gratuitement sur l’agenda !"
+        "📣 Vous organisez un événement associatif ou communal ? Signalez-le gratuitement sur l’agenda !"
       );
     } else {
       lines.push(
@@ -272,13 +467,15 @@ export default function KitReseauxPage() {
       );
     }
 
+    const tags = deptCodes.map((c) => getDepartmentMeta(c).hashtag);
+    if (!tags.includes("#HautsDeFrance")) tags.push("#HautsDeFrance");
+    tags.push("#SortirLocal", "#VieLocale");
+
     lines.push("");
-    lines.push(
-      "#Somme #SortirDansLaSomme #SommeEntreTerreEtMer #HautsDeFrance #VieLocale"
-    );
+    lines.push(tags.join(" "));
 
     return lines.join("\n");
-  }, [events, selectedIds, weekend, postMode, sectorMap]);
+  }, [events, selectedDepartments, selectedIds, weekend, postMode, sectorMap]);
 
   useEffect(() => {
     setCustomText(generatedPost);
@@ -297,9 +494,9 @@ export default function KitReseauxPage() {
     }
   };
 
-  const selectedCount = useMemo(
-    () => events.filter((ev) => selectedIds[String(ev.id)]).length,
-    [events, selectedIds]
+  const selectedVisibleCount = useMemo(
+    () => visibleEvents.filter((ev) => selectedIds[String(ev.id)]).length,
+    [visibleEvents, selectedIds]
   );
 
   return (
@@ -314,11 +511,11 @@ export default function KitReseauxPage() {
           </Link>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-amber-500" />
-            Kit Réseaux — Somme, entre Terre &amp; Mer
+            Kit Réseaux — Publications par département
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Générateur automatique de publications Facebook à partir de
-            l&apos;agenda local (avec gestion du quota de liens).
+            Cochez les départements à inclure sans les mélanger dans le post
+            généré.
           </p>
         </div>
 
@@ -348,7 +545,77 @@ export default function KitReseauxPage() {
         </div>
       </div>
 
-      {/* Sélecteur de mode Facebook (quota 2 liens / mois) */}
+      {/* Sélecteur des départements */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-sky-700" />
+            Départements inclus dans le post
+          </h2>
+          <div className="flex items-center gap-2 text-xs">
+            <button
+              type="button"
+              onClick={() => setDepartmentsPreset("80-only")}
+              className="text-sky-700 hover:underline font-semibold cursor-pointer"
+            >
+              Somme (80) seul
+            </button>
+            <span className="text-slate-300">|</span>
+            <button
+              type="button"
+              onClick={() => setDepartmentsPreset("all")}
+              className="text-sky-700 hover:underline font-semibold cursor-pointer"
+            >
+              Tous
+            </button>
+            <span className="text-slate-300">|</span>
+            <button
+              type="button"
+              onClick={() => setDepartmentsPreset("none")}
+              className="text-slate-500 hover:underline cursor-pointer"
+            >
+              Aucun
+            </button>
+          </div>
+        </div>
+
+        {departmentCounts.length === 0 ? (
+          <p className="text-xs text-slate-500">
+            Aucun département détecté sur cette période.
+          </p>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            {departmentCounts.map(([deptCode, count]) => {
+              const meta = getDepartmentMeta(deptCode);
+              const checked = Boolean(selectedDepartments[deptCode]);
+              return (
+                <button
+                  key={deptCode}
+                  type="button"
+                  onClick={() => toggleDepartment(deptCode)}
+                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                    checked
+                      ? "bg-sky-50 border-sky-700 text-sky-950"
+                      : "bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100"
+                  }`}
+                >
+                  {checked ? (
+                    <CheckSquare className="w-4 h-4 text-sky-700" />
+                  ) : (
+                    <Square className="w-4 h-4 text-slate-400" />
+                  )}
+                  <span>{meta.label}</span>
+                  <span className="px-1.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] text-slate-700">
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Sélecteur de mode Facebook */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <button
           type="button"
@@ -369,8 +636,8 @@ export default function KitReseauxPage() {
             </span>
           </div>
           <p className="text-xs text-slate-600 mt-1.5">
-            Idéal chaque jeudi soir : publie toute la sélection par secteur
-            directement sur Facebook et renvoie vers votre post épinglé.
+            Publie la sélection séparée par département et renvoie vers votre
+            post épinglé.
           </p>
         </button>
 
@@ -393,8 +660,7 @@ export default function KitReseauxPage() {
             </span>
           </div>
           <p className="text-xs text-slate-600 mt-1.5">
-            À réserver aux 2 grands temps forts du mois : intègre l&apos;URL
-            cliquable vers l&apos;agenda complet.
+            Intègre l&apos;URL cliquable vers l&apos;agenda complet.
           </p>
         </button>
       </div>
@@ -411,12 +677,12 @@ export default function KitReseauxPage() {
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-bold text-base text-slate-900 flex items-center gap-2">
               <Calendar className="w-4 h-4 text-sky-700" />
-              Sorties détectées ({selectedCount}/{events.length})
+              Sorties ({selectedVisibleCount}/{visibleEvents.length})
             </h2>
             <div className="flex items-center gap-2 text-xs">
               <button
                 type="button"
-                onClick={() => selectAll(true)}
+                onClick={() => selectAllVisible(true)}
                 className="text-sky-700 hover:underline font-semibold cursor-pointer"
               >
                 Tout
@@ -424,7 +690,7 @@ export default function KitReseauxPage() {
               <span className="text-slate-300">|</span>
               <button
                 type="button"
-                onClick={() => selectAll(false)}
+                onClick={() => selectAllVisible(false)}
                 className="text-slate-500 hover:underline cursor-pointer"
               >
                 Aucun
@@ -443,14 +709,15 @@ export default function KitReseauxPage() {
             <div className="py-10 text-center text-sm text-slate-400">
               Chargement des événements du week-end...
             </div>
-          ) : events.length === 0 ? (
+          ) : visibleEvents.length === 0 ? (
             <div className="py-10 text-center text-sm text-slate-500">
-              Aucun événement publié sur ce week-end pour le moment.
+              Cochez au moins un département avec des événements publiés.
             </div>
           ) : (
             <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
-              {events.map((ev) => {
+              {visibleEvents.map((ev) => {
                 const checked = Boolean(selectedIds[String(ev.id)]);
+                const dept = detectDepartmentCode(ev);
                 return (
                   <button
                     key={ev.id}
@@ -469,7 +736,7 @@ export default function KitReseauxPage() {
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="text-[11px] font-bold uppercase text-sky-700">
-                        {ev.commune_name} • {ev.start_date}
+                        [{dept}] {ev.commune_name} • {ev.start_date}
                       </div>
                       <div className="text-xs font-semibold text-slate-900 line-clamp-2 mt-0.5">
                         {ev.title}
@@ -485,9 +752,19 @@ export default function KitReseauxPage() {
         {/* Colonne droite : aperçu et copie */}
         <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 flex flex-col space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <h2 className="font-bold text-base text-slate-900">
-              Post Facebook prêt à publier
-            </h2>
+            <div>
+              <h2 className="font-bold text-base text-slate-900">
+                Post Facebook prêt à publier
+              </h2>
+              <p className="text-[11px] text-slate-500">
+                Sections générées :{" "}
+                {activeDepartmentsInPost.length > 0
+                  ? activeDepartmentsInPost
+                      .map((d) => getDepartmentMeta(d).label)
+                      .join(" + ")
+                  : "aucun événement sélectionné"}
+              </p>
+            </div>
 
             <div className="flex items-center gap-2">
               <button
@@ -531,8 +808,8 @@ export default function KitReseauxPage() {
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>{customText.length} caractères</span>
             <span>
-              Astuce : ajoutez un visuel carré ou 4:5 (carte ou affiche locale)
-              pour booster la portée.
+              Astuce : pour une page locale (ex. Somme), gardez un seul
+              département coché.
             </span>
           </div>
         </div>
