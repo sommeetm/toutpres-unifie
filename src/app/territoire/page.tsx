@@ -161,6 +161,12 @@ interface GeoCommuneResponseItem {
 const SERVICES_PAGE_SIZE = 12;
 const DEFAULT_MAX_DISTANCE_KM = 15;
 
+const AUTO_EXPAND_CATEGORIES = new Set([
+  "decheterie",
+  "sante",
+  "service-public-france-services",
+]);
+
 const DISTANCE_OPTIONS: { value: number | null; label: string; shortLabel: string }[] = [
   { value: null, label: "Tous", shortLabel: "Tous" },
   { value: 5, label: "≤ 5 km", shortLabel: "5 km" },
@@ -255,6 +261,11 @@ const SYNONYM_GROUPS: string[][] = [
     "maison de sante",
     "medecin",
     "pharmacie",
+    "veterinaire",
+    "clinique veterinaire",
+    "veto",
+    "psychologue",
+    "psychotherapeute",
   ],
 ];
 
@@ -1272,13 +1283,17 @@ export default function TerritoirePage() {
     return true;
   };
 
-  const communeServices = useMemo(() => {
+  const { communeServices, effectiveMaxDistanceKm, wasAutoExpanded } = useMemo(() => {
     if (
       !selectedCommune ||
       !communeDetail ||
       communeDetail.insee !== selectedCommune.insee
     ) {
-      return [] as DisplayServiceItem[];
+      return {
+        communeServices: [] as DisplayServiceItem[],
+        effectiveMaxDistanceKm: maxDistanceKm,
+        wasAutoExpanded: false,
+      };
     }
 
     const refLat = userCoords?.lat ?? selectedCommune.lat;
@@ -1290,7 +1305,8 @@ export default function TerritoirePage() {
       intercoKeys.add(getServiceCanonicalKey(rawInterco[i], i));
     }
 
-    const directItems: DisplayServiceItem[] = [];
+    // 1. Calculer la vraie distance depuis la géolocalisation (ou le centre de la commune)
+    const candidates: DisplayServiceItem[] = [];
     for (let i = 0; i < (communeDetail.services || []).length; i++) {
       const srv = communeDetail.services[i];
       if (!matchesServiceFilters(srv)) continue;
@@ -1303,22 +1319,15 @@ export default function TerritoirePage() {
 
       const isOnCommune = implInsee === selectedCommune.insee;
       const computedKm = distanceKm(refLat, refLon, targetLat, targetLon);
-      const distKm =
-        !userCoords && isOnCommune
+      const distKm = Number.isFinite(computedKm)
+        ? computedKm
+        : !userCoords && isOnCommune
           ? 0
-          : Number.isFinite(computedKm)
-            ? computedKm
-            : typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)
-              ? srv.distanceKm
-              : Number.POSITIVE_INFINITY;
+          : typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)
+            ? srv.distanceKm
+            : Number.POSITIVE_INFINITY;
 
-      if (typeof maxDistanceKm === "number") {
-        if (!Number.isFinite(distKm) || distKm > maxDistanceKm) {
-          continue;
-        }
-      }
-
-      directItems.push({
+      candidates.push({
         ...srv,
         implantationCommuneInsee: implInsee,
         implantationCommuneNom:
@@ -1334,9 +1343,10 @@ export default function TerritoirePage() {
       });
     }
 
-    const deduped = dedupeDisplayServices(directItems);
+    const dedupedAll = dedupeDisplayServices(candidates);
 
-    deduped.sort((a, b) => {
+    // 2. Tri strict du plus près au plus éloigné (puis alphabétique si < 50 m)
+    dedupedAll.sort((a, b) => {
       const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
       const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
       if (Math.abs(dA - dB) > 0.05) {
@@ -1348,7 +1358,43 @@ export default function TerritoirePage() {
       );
     });
 
-    return deduped;
+    // 3. Filtrage par rayon + élargissement auto +5 km pour Déchèterie / Santé / Service public
+    if (typeof maxDistanceKm !== "number") {
+      return {
+        communeServices: dedupedAll,
+        effectiveMaxDistanceKm: null,
+        wasAutoExpanded: false,
+      };
+    }
+
+    const catKey = normalizeCategoryKey(selectedCategory);
+    const canAutoExpand = AUTO_EXPAND_CATEGORIES.has(catKey);
+    let currentLimit = maxDistanceKm;
+    let filtered = dedupedAll.filter(
+      (item) =>
+        typeof item.distanceDepuisSelectionKm === "number" &&
+        Number.isFinite(item.distanceDepuisSelectionKm) &&
+        item.distanceDepuisSelectionKm <= currentLimit
+    );
+
+    if (filtered.length === 0 && canAutoExpand && dedupedAll.length > 0) {
+      const MAX_EXPAND_KM = 100;
+      while (filtered.length === 0 && currentLimit < MAX_EXPAND_KM) {
+        currentLimit += 5;
+        filtered = dedupedAll.filter(
+          (item) =>
+            typeof item.distanceDepuisSelectionKm === "number" &&
+            Number.isFinite(item.distanceDepuisSelectionKm) &&
+            item.distanceDepuisSelectionKm <= currentLimit
+        );
+      }
+    }
+
+    return {
+      communeServices: filtered,
+      effectiveMaxDistanceKm: currentLimit,
+      wasAutoExpanded: currentLimit > maxDistanceKm && filtered.length > 0,
+    };
   }, [
     selectedCommune,
     communeDetail,
@@ -1860,6 +1906,14 @@ export default function TerritoirePage() {
                 {communeServices.length > 1 ? "résultats" : "résultat"}
               </span>
             </div>
+
+            {wasAutoExpanded && (
+              <p className="text-small text-ink-soft bg-sable border border-line rounded-control px-4 py-2">
+                Aucun résultat dans un rayon de {maxDistanceKm} km : recherche
+                élargie automatiquement à{" "}
+                <strong>≤ {effectiveMaxDistanceKm} km</strong>.
+              </p>
+            )}
 
             {communeLoading && (
               <div className="rounded-card bg-surface border border-line p-6 text-body font-semibold text-ink shadow-card">
