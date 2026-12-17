@@ -44,6 +44,7 @@ interface ServiceItem {
   implantationCommuneInsee?: string;
   implantationCommuneNom?: string;
   communeStrict?: boolean;
+  distanceKm?: number | null;
   perimetreDesserte?: string;
   telephone?: string | null;
   siteWeb?: string | null;
@@ -893,6 +894,12 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
   const directionsUrl = buildDirectionsUrl(displayTitle, cleanAddress);
   const communeImplantation =
     srv.implantationCommuneNom || srv.communeOrigineNom || "";
+  const isNearbyService = Boolean(
+    communeImplantation &&
+      srv.implantationCommuneInsee &&
+      srv.communeOrigineInsee &&
+      srv.implantationCommuneInsee !== srv.communeOrigineInsee
+  );
   const distLabel = formatDistanceLabel(srv.distanceDepuisSelectionKm);
   const { bg, text, Icon } = getCategoryVisual(srv.categorie);
 
@@ -943,9 +950,16 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
           </div>
         </div>
 
-        <span className="px-3 py-1 rounded-full bg-primary-tint text-primary text-[13px] font-display font-bold shrink-0">
-          {distLabel ?? "Sur place"}
-        </span>
+        <div className="flex flex-col items-end gap-1 shrink-0">
+          <span className="px-3 py-1 rounded-full bg-primary-tint text-primary text-[13px] font-display font-bold">
+            {distLabel ?? "Sur place"}
+          </span>
+          {isNearbyService && (
+            <span className="text-[12px] text-ink-soft">
+              À {formatDisplayTitle(communeImplantation)}
+            </span>
+          )}
+        </div>
       </div>
 
       <HorairesAccordion
@@ -1284,10 +1298,15 @@ export default function TerritoirePage() {
         typeof srv.longitude === "number" ? srv.longitude : selectedCommune.lon;
 
       const isOnCommune = implInsee === selectedCommune.insee;
+      const computedKm = distanceKm(refLat, refLon, targetLat, targetLon);
       const distKm =
         !userCoords && isOnCommune
           ? 0
-          : distanceKm(refLat, refLon, targetLat, targetLon);
+          : Number.isFinite(computedKm)
+            ? computedKm
+            : typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)
+              ? srv.distanceKm
+              : Number.POSITIVE_INFINITY;
 
       if (typeof maxDistanceKm === "number") {
         if (!Number.isFinite(distKm) || distKm > maxDistanceKm) {
