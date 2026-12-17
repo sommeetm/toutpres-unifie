@@ -1,4 +1,4 @@
-// collectors/laposte.mjs : Bureaux de poste & Agences postales communales (API La Poste + Service-Public + repli cache)
+// collectors/laposte.mjs : Bureaux de poste & Agences postales communales (API La Poste + Service-Public + repli cache par département)
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -14,12 +14,6 @@ import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
 import { km } from "./culture.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
-const RAW_LAPOSTE_CACHE_PATH = path.join(
-  process.cwd(),
-  ".cache",
-  "territoire",
-  "laposte-somme-raw.json"
-);
 
 const ALLOWED_TYPES = new Set([
   "bureau_de_poste",
@@ -28,6 +22,48 @@ const ALLOWED_TYPES = new Set([
 
 const MAX_NEARBY_RADIUS_KM = 30;
 const MAX_NEARBY_PER_COMMUNE = 8;
+
+function getLaPosteCacheCandidates(deptCode) {
+  const dept = cleanText(deptCode).toLowerCase();
+  const cacheDir = path.join(process.cwd(), ".cache", "territoire");
+  const deptSlugMap = {
+    "80": "somme",
+    "60": "oise",
+    "02": "aisne",
+  };
+  const slug = deptSlugMap[dept] || dept;
+
+  return [
+    path.join(cacheDir, `laposte-${dept}-raw.json`),
+    path.join(cacheDir, `laposte-${dept}.json`),
+    path.join(cacheDir, `laposte-${slug}-raw.json`),
+    path.join(cacheDir, `laposte-${slug}.json`),
+    path.join(cacheDir, "laposte-somme-raw.json"),
+  ];
+}
+
+function extractPosteArrayFromParsed(parsed) {
+  if (Array.isArray(parsed)) return parsed;
+  if (!parsed || typeof parsed !== "object") return [];
+  for (const key of ["points_poste", "points", "records", "results", "items", "data"]) {
+    if (Array.isArray(parsed[key])) return parsed[key];
+  }
+  return [];
+}
+
+function belongsToDepartment(item, deptCode) {
+  const dept = cleanText(deptCode);
+  if (!dept || !item || typeof item !== "object") return true;
+  const insee = cleanText(item.code_insee || item.codeInsee || item.insee || "");
+  const cp = cleanText(item.code_postal || item.codePostal || "");
+  if (insee && /^\d{5}$/.test(insee)) {
+    return insee.startsWith(dept);
+  }
+  if (cp && /^\d{5}$/.test(cp)) {
+    return cp.startsWith(dept);
+  }
+  return true;
+}
 
 function classifyPosteType(rawType, rawName) {
   const tNorm = normalizeKeyPart(rawType || "");
@@ -263,14 +299,23 @@ async function fetchServicePublicPoste(deptCode) {
   return points;
 }
 
-async function readOptionalCachePoste() {
-  try {
-    const raw = await fs.readFile(RAW_LAPOSTE_CACHE_PATH, "utf-8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed?.points_poste) ? parsed.points_poste : [];
-  } catch {
-    return [];
+async function readOptionalCachePoste(deptCode) {
+  const candidates = getLaPosteCacheCandidates(deptCode);
+  for (const filePath of candidates) {
+    try {
+      const raw = await fs.readFile(filePath, "utf-8");
+      const parsed = JSON.parse(raw);
+      const list = extractPosteArrayFromParsed(parsed).filter((item) =>
+        belongsToDepartment(item, deptCode)
+      );
+      if (list.length > 0) {
+        return list;
+      }
+    } catch {
+      // Essayer le candidat suivant
+    }
   }
+  return [];
 }
 
 function buildFichePoste(pt, commune, { isLocal, distKm }) {
@@ -354,7 +399,7 @@ export async function collectLaPoste(deptCode, communesBase) {
   const [odsPoints, spPoints, cachePoints] = await Promise.all([
     fetchLaPosteOpenData(cleanDept),
     fetchServicePublicPoste(cleanDept),
-    readOptionalCachePoste(),
+    readOptionalCachePoste(cleanDept),
   ]);
 
   const rawPoints = [...odsPoints, ...spPoints, ...cachePoints];
@@ -387,11 +432,7 @@ export async function collectLaPoste(deptCode, communesBase) {
         : `La Poste - ${communeSite.nom}`);
 
     if (!pointType || !ALLOWED_TYPES.has(pointType)) continue;
-    if (
-      /\brelais\b/.test(
-        normalizeKeyPart(nom)
-      )
-    ) {
+    if (/\brelais\b/.test(normalizeKeyPart(nom))) {
       continue;
     }
 
