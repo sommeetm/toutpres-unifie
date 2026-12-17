@@ -5,13 +5,16 @@ import {
   extractSiteWeb,
   formatPhoneFr,
   formatServicePublicAddress,
+  normalizeKeyPart,
   slugify,
 } from "../lib/formatters.mjs";
 import { fetchWithRetry } from "../lib/io.mjs";
 import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
+import { resolveCommuneByCoords } from "../lib/commune-resolver.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Mairie & démarches";
+const CONCURRENCY = 6;
 
 function extractPrimaryPhone(rawPhone) {
   if (!rawPhone) return null;
@@ -37,6 +40,25 @@ function extractPrimaryPhone(rawPhone) {
   } catch {
     return formatPhoneFr(rawPhone) || null;
   }
+}
+
+async function mapWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+
+  async function runWorker() {
+    while (cursor < items.length) {
+      const idx = cursor++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+
+  const workers = Array.from(
+    { length: Math.min(limit, items.length) },
+    () => runWorker()
+  );
+  await Promise.all(workers);
+  return results;
 }
 
 async function fetchMairiesRecords(deptCode) {
@@ -88,9 +110,13 @@ export async function collectMairies(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
   const byInsee = new Map();
+  const seenKeys = new Set();
+  const banCache = new Map();
+  const coordCache = new Map();
+
   const records = await fetchMairiesRecords(cleanDept);
 
-  for (const r of records) {
+  const enriched = await mapWithConcurrency(records, CONCURRENCY, async (r) => {
     const rawCodes = Array.isArray(r.code_insee_commune)
       ? r.code_insee_commune
       : String(r.code_insee_commune || "").split(/[,;|]+/);
@@ -98,8 +124,19 @@ export async function collectMairies(deptCode, communesBase) {
       .map((c) => cleanText(c))
       .find((c) => /^\d{5}$/.test(c) && communesByCode.has(c));
 
-    const commune = codeInsee ? communesByCode.get(codeInsee) : null;
-    if (!commune) continue;
+    let commune = codeInsee ? communesByCode.get(codeInsee) : null;
+    const rawLat = Number(r.latitude ?? r.geopoint?.lat);
+    const rawLon = Number(r.longitude ?? r.geopoint?.lon);
+
+    if (!commune && Number.isFinite(rawLat) && Number.isFinite(rawLon)) {
+      commune = await resolveCommuneByCoords(
+        rawLat,
+        rawLon,
+        communesBase,
+        coordCache
+      );
+    }
+    if (!commune) return null;
 
     const nom = cleanText(r.nom || `Mairie de ${commune.nom}`);
     const telephone = extractPrimaryPhone(r.telephone);
@@ -113,24 +150,77 @@ export async function collectMairies(deptCode, communesBase) {
       formatServicePublicAddress(r.adresse) ||
       `${commune.codePostal || ""} ${commune.nom}`.trim();
     let codePostal = commune.codePostal || null;
-    let latitude = typeof commune.lat === "number" ? commune.lat : null;
-    let longitude = typeof commune.lon === "number" ? commune.lon : null;
+    let latitude = Number.isFinite(rawLat)
+      ? rawLat
+      : typeof commune.lat === "number"
+        ? commune.lat
+        : null;
+    let longitude = Number.isFinite(rawLon)
+      ? rawLon
+      : typeof commune.lon === "number"
+        ? commune.lon
+        : null;
 
     if (adresse) {
-      try {
-        const ban = await geocodeAndVerifyCommune({
-          adresse,
-          codeInsee: commune.code,
-          codePostalFallback: codePostal,
-        });
+      const banKey = `${commune.code}|${adresse}|${codePostal || ""}`;
+      if (!banCache.has(banKey)) {
+        banCache.set(
+          banKey,
+          (async () => {
+            try {
+              return await geocodeAndVerifyCommune({
+                adresse,
+                codeInsee: commune.code,
+                codePostalFallback: codePostal,
+              });
+            } catch {
+              return null;
+            }
+          })()
+        );
+      }
+
+      const ban = await banCache.get(banKey);
+      if (ban) {
         adresse = ban.adresseNormalisee || adresse;
         codePostal = ban.codePostal || codePostal || null;
         if (typeof ban.latitude === "number") latitude = ban.latitude;
         if (typeof ban.longitude === "number") longitude = ban.longitude;
-      } catch {
-        // Conserver les données initiales
       }
     }
+
+    return {
+      commune,
+      nom,
+      telephone,
+      email,
+      siteWeb,
+      horaires,
+      adresse,
+      codePostal,
+      latitude,
+      longitude,
+    };
+  });
+
+  for (const entry of enriched) {
+    if (!entry) continue;
+    const {
+      commune,
+      nom,
+      telephone,
+      email,
+      siteWeb,
+      horaires,
+      adresse,
+      codePostal,
+      latitude,
+      longitude,
+    } = entry;
+
+    const dedupeKey = `${commune.code}|${normalizeKeyPart(nom)}|${normalizeKeyPart(adresse)}`;
+    if (seenKeys.has(dedupeKey)) continue;
+    seenKeys.add(dedupeKey);
 
     const id = `mairie-${commune.code}-${slugify(nom)}`;
     const item = {
