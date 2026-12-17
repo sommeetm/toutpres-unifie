@@ -1,3 +1,5 @@
+import fs from "node:fs/promises";
+import path from "node:path";
 import {
   cleanText,
   formatPhoneFr,
@@ -12,6 +14,7 @@ import {
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Culture";
+const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
 const MAX_PROXIMITY_RADIUS_KM = 25;
 const MAX_PROXIMITY_RESULTS = 4;
 const CONCURRENCY = 6;
@@ -148,6 +151,36 @@ async function mapWithConcurrency(items, limit, worker) {
   return results;
 }
 
+function getCultureCachePath(deptCode) {
+  return path.join(
+    CACHE_DIR,
+    `culture-osm-${String(deptCode || "").toLowerCase()}.json`
+  );
+}
+
+async function readCultureCache(deptCode) {
+  try {
+    const raw = await fs.readFile(getCultureCachePath(deptCode), "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeCultureCache(deptCode, elements) {
+  try {
+    await fs.mkdir(CACHE_DIR, { recursive: true });
+    await fs.writeFile(
+      getCultureCachePath(deptCode),
+      JSON.stringify(elements, null, 2),
+      "utf8"
+    );
+  } catch {
+    // Cache optionnel
+  }
+}
+
 async function fetchOsmCulture(deptCode) {
   const query = `[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"^(library|theatre|cinema|arts_centre)$"](area.d);nwr["tourism"="museum"](area.d););out center tags;`;
   const body = new URLSearchParams({ data: query }).toString();
@@ -164,11 +197,23 @@ async function fetchOsmCulture(deptCode) {
         timeoutMs: 70000,
         label: `Culture OSM (${deptCode})`,
       });
-      if (Array.isArray(json.elements)) return json.elements;
+      if (Array.isArray(json.elements) && json.elements.length > 0) {
+        await writeCultureCache(deptCode, json.elements);
+        return json.elements;
+      }
     } catch {
       // Essayer l'instance suivante
     }
   }
+
+  const cached = await readCultureCache(deptCode);
+  if (cached.length > 0) {
+    console.warn(
+      `[${CATEGORY_LABEL}] Overpass indisponible -> repli sur cache local (${cached.length} éléments).`
+    );
+    return cached;
+  }
+
   return [];
 }
 
