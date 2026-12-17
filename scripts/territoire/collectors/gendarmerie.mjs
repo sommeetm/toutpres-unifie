@@ -5,36 +5,46 @@ import {
   extractSiteWeb,
   formatPhoneFr,
   formatServicePublicAddress,
+  normalizeKeyPart,
   slugify,
 } from "../lib/formatters.mjs";
 import { fetchWithRetry } from "../lib/io.mjs";
 import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
+import {
+  haversineKm,
+  resolveCommuneByCoords,
+} from "../lib/commune-resolver.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Gendarmerie & police";
 const MAX_PROXIMITY_RADIUS_KM = 25;
 const MAX_PROXIMITY_RESULTS = 4;
+const CONCURRENCY = 6;
 
-function haversineKm(lat1, lon1, lat2, lon2) {
-  if (
-    typeof lat1 !== "number" ||
-    typeof lon1 !== "number" ||
-    typeof lat2 !== "number" ||
-    typeof lon2 !== "number"
-  ) {
-    return Infinity;
-  }
-  const toRad = (deg) => (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
+const POLICE_RE =
+  /\b(commissariat|police\s+municipale|police\s+nationale|hotel\s+de\s+police|poste\s+de\s+police|direction\s+(inter)?departementale\s+de\s+la\s+police|ddsp|dipn|police\s+aux\s+frontieres|\bpaf\b|\bcrs\b|\bpolice\b)\b/i;
+
+const GENDARMERIE_RE =
+  /\b(gendarmerie|brigade\s+(de\s+proximite|territoriale|motorisee|fluviale|aerienne|de\s+recherches)|peloton\s+de\s+surveillance|escadron\s+de\s+gendarmerie|groupement\s+de\s+gendarmerie|maison\s+de\s+protection\s+des\s+familles)\b/i;
 
 function roundDistanceKm(dist) {
   return Number.isFinite(dist) ? Math.round(dist * 10) / 10 : null;
+}
+
+function classifySecurityUnit(nom = "") {
+  const cleaned = cleanText(nom);
+  const nomNorm = normalizeKeyPart(cleaned);
+  if (!nomNorm) return null;
+
+  const isPolice = POLICE_RE.test(nomNorm);
+  const isGendarmerie = GENDARMERIE_RE.test(nomNorm);
+
+  if (!isPolice && !isGendarmerie) return null;
+
+  if (isPolice && !isGendarmerie) {
+    return { type: "police", sousType: "Police" };
+  }
+  return { type: "gendarmerie", sousType: "Gendarmerie" };
 }
 
 function extractPrimaryPhone(rawPhone) {
@@ -61,6 +71,25 @@ function extractPrimaryPhone(rawPhone) {
   } catch {
     return formatPhoneFr(rawPhone) || null;
   }
+}
+
+async function mapWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+
+  async function runWorker() {
+    while (cursor < items.length) {
+      const idx = cursor++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+
+  const workers = Array.from(
+    { length: Math.min(limit, items.length) },
+    () => runWorker()
+  );
+  await Promise.all(workers);
+  return results;
 }
 
 async function fetchSecuriteRecords(deptCode) {
@@ -91,10 +120,7 @@ async function fetchSecuriteRecords(deptCode) {
     if (pageRecords.length === 0) break;
 
     for (const r of pageRecords) {
-      const nomNorm = cleanText(r?.nom || "").toLowerCase();
-      if (
-        /\b(gendarmerie|brigade|commissariat|police)\b/.test(nomNorm)
-      ) {
+      if (classifySecurityUnit(r?.nom || "")) {
         records.push(r);
       }
     }
@@ -110,10 +136,13 @@ export async function collectGendarmerie(deptCode, communesBase) {
   const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
   const byInsee = new Map();
   const directItems = [];
+  const seenKeys = new Set();
+  const banCache = new Map();
+  const coordCache = new Map();
 
   const records = await fetchSecuriteRecords(cleanDept);
 
-  for (const r of records) {
+  const enriched = await mapWithConcurrency(records, CONCURRENCY, async (r) => {
     const rawCodes = Array.isArray(r.code_insee_commune)
       ? r.code_insee_commune
       : String(r.code_insee_commune || "").split(/[,;|]+/);
@@ -121,38 +150,107 @@ export async function collectGendarmerie(deptCode, communesBase) {
       .map((c) => cleanText(c))
       .find((c) => /^\d{5}$/.test(c) && communesByCode.has(c));
 
-    const commune = codeInsee ? communesByCode.get(codeInsee) : null;
-    if (!commune) continue;
+    let commune = codeInsee ? communesByCode.get(codeInsee) : null;
+    const rawLat = Number(r.latitude ?? r.geopoint?.lat);
+    const rawLon = Number(r.longitude ?? r.geopoint?.lon);
+
+    if (!commune && Number.isFinite(rawLat) && Number.isFinite(rawLon)) {
+      commune = await resolveCommuneByCoords(
+        rawLat,
+        rawLon,
+        communesBase,
+        coordCache
+      );
+    }
+    if (!commune) return null;
 
     const nom = cleanText(r.nom || "");
-    if (!nom) continue;
+    const classified = classifySecurityUnit(nom);
+    if (!nom || !classified) return null;
 
-    const isPolice = /\b(commissariat|police)\b/i.test(nom);
-    const type = isPolice ? "police" : "gendarmerie";
-    const sousType = isPolice ? "Police" : "Gendarmerie";
+    const { type, sousType } = classified;
 
     let adresse =
       formatServicePublicAddress(r.adresse) ||
       `${commune.codePostal || ""} ${commune.nom}`.trim();
     let codePostal = commune.codePostal || null;
-    let latitude = typeof commune.lat === "number" ? commune.lat : null;
-    let longitude = typeof commune.lon === "number" ? commune.lon : null;
+    let latitude = Number.isFinite(rawLat)
+      ? rawLat
+      : typeof commune.lat === "number"
+        ? commune.lat
+        : null;
+    let longitude = Number.isFinite(rawLon)
+      ? rawLon
+      : typeof commune.lon === "number"
+        ? commune.lon
+        : null;
 
     if (adresse) {
-      try {
-        const ban = await geocodeAndVerifyCommune({
-          adresse,
-          codeInsee: commune.code,
-          codePostalFallback: codePostal,
-        });
+      const banKey = `${commune.code}|${adresse}|${codePostal || ""}`;
+      if (!banCache.has(banKey)) {
+        banCache.set(
+          banKey,
+          (async () => {
+            try {
+              return await geocodeAndVerifyCommune({
+                adresse,
+                codeInsee: commune.code,
+                codePostalFallback: codePostal,
+              });
+            } catch {
+              return null;
+            }
+          })()
+        );
+      }
+
+      const ban = await banCache.get(banKey);
+      if (ban) {
         adresse = ban.adresseNormalisee || adresse;
         codePostal = ban.codePostal || codePostal || null;
         if (typeof ban.latitude === "number") latitude = ban.latitude;
         if (typeof ban.longitude === "number") longitude = ban.longitude;
-      } catch {
-        // Conserver les coordonnées communales
       }
     }
+
+    return {
+      commune,
+      nom,
+      type,
+      sousType,
+      adresse,
+      codePostal,
+      latitude,
+      longitude,
+      telephone: extractPrimaryPhone(r.telephone),
+      email:
+        extractEmail(r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail) ||
+        null,
+      siteWeb: extractSiteWeb(r.site_internet) || null,
+      horaires: extractHoraires(r.plage_ouverture ?? r.ouverture),
+    };
+  });
+
+  for (const entry of enriched) {
+    if (!entry) continue;
+    const {
+      commune,
+      nom,
+      type,
+      sousType,
+      adresse,
+      codePostal,
+      latitude,
+      longitude,
+      telephone,
+      email,
+      siteWeb,
+      horaires,
+    } = entry;
+
+    const dedupeKey = `${commune.code}|${normalizeKeyPart(nom)}|${normalizeKeyPart(adresse)}`;
+    if (seenKeys.has(dedupeKey)) continue;
+    seenKeys.add(dedupeKey);
 
     const id = `secu-${commune.code}-${slugify(nom)}`;
     const item = {
@@ -174,12 +272,10 @@ export async function collectGendarmerie(deptCode, communesBase) {
       communeStrict: true,
       distanceKm: 0,
       gestionnaire: null,
-      telephone: extractPrimaryPhone(r.telephone),
-      email:
-        extractEmail(r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail) ||
-        null,
-      siteWeb: extractSiteWeb(r.site_internet) || null,
-      horaires: extractHoraires(r.plage_ouverture ?? r.ouverture),
+      telephone,
+      email,
+      siteWeb,
+      horaires,
       latitude,
       longitude,
       siret: null,
@@ -224,7 +320,9 @@ export async function collectGendarmerie(deptCode, communesBase) {
 
     for (const { d, dist } of nearby) {
       const distanceKm = roundDistanceKm(dist);
-      const proxId = `secu-prox-${commune.code}-${slugify(`${d.nom}-${d.implantationCommuneInsee}`)}`;
+      const proxId = `secu-prox-${commune.code}-${slugify(
+        `${d.nom}-${d.implantationCommuneInsee}`
+      )}`;
       if (seen.has(proxId)) continue;
       seen.add(proxId);
       current.push({
@@ -238,7 +336,7 @@ export async function collectGendarmerie(deptCode, communesBase) {
         rattachement: "proximite",
         motifRattachement: `À proximité : ${d.implantationCommuneNom} (${distanceKm} km)`,
         preuves: [
-          ...d.preuves,
+          ...(d.preuves || []),
           `Rattachement de proximité : ${d.implantationCommuneNom} (${distanceKm} km)`,
         ],
       });
@@ -249,8 +347,12 @@ export async function collectGendarmerie(deptCode, communesBase) {
     }
   }
 
+  const policeCount = directItems.filter((x) => x.type === "police").length;
+  const gendarmerieCount = directItems.filter(
+    (x) => x.type === "gendarmerie"
+  ).length;
   console.log(
-    `[${CATEGORY_LABEL}] ${directItems.length} unités directes, ${byInsee.size} communes couvertes.`
+    `[${CATEGORY_LABEL}] ${directItems.length} unités directes (${gendarmerieCount} gendarmerie, ${policeCount} police), ${byInsee.size} communes couvertes.`
   );
   return byInsee;
 }
