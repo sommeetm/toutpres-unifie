@@ -1,4 +1,6 @@
 // collectors/tourisme.mjs : DATAtourisme + Atout France + SIRENE (55.xx + chambres d'hôtes) + OpenStreetMap + vignettes Wikimedia Commons
+import fs from "node:fs/promises";
+import path from "node:path";
 import {
   cleanText,
   extractEmail,
@@ -13,6 +15,7 @@ import { norm, km, getText, getJson, parseCsv } from "./culture.mjs";
 
 const LABEL = "Tourisme";
 const TODAY = new Date().toISOString().slice(0, 10);
+const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
 const MIN_DIRECT = 60;
 const CONCURRENCY = 5;
 
@@ -235,7 +238,6 @@ async function mapWithConcurrency(items, limit, worker) {
   return results;
 }
 
-// Récupère une vignette libre de droits (320px) depuis Wikimedia Commons via tag OSM image/wikimedia_commons ou Wikidata
 async function resolveFreeThumbnail({ osmImage, wikimediaCommons, wikidata }, cache) {
   const rawRef = cleanText(osmImage || wikimediaCommons || "");
   let fileTitle = null;
@@ -492,6 +494,33 @@ async function fromSireneTourisme(dept) {
   return resultsOut;
 }
 
+function getOsmFallbackCachePath(dept) {
+  return path.join(CACHE_DIR, `tourisme-osm-${String(dept || "").toLowerCase()}.json`);
+}
+
+async function readOsmFallbackCache(dept) {
+  try {
+    const raw = await fs.readFile(getOsmFallbackCachePath(dept), "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeOsmFallbackCache(dept, items) {
+  try {
+    await fs.mkdir(CACHE_DIR, { recursive: true });
+    await fs.writeFile(
+      getOsmFallbackCachePath(dept),
+      JSON.stringify(items, null, 2),
+      "utf8"
+    );
+  } catch {
+    // Cache optionnel : ne pas faire échouer la collecte
+  }
+}
+
 async function fromOsm(dept) {
   const query = `[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${dept}"]->.d;(nwr["tourism"="information"]["information"~"^(office|visitor_centre)$"](area.d);nwr["tourism"~"^(camp_site|hotel|guest_house|chalet|apartment)$"]["name"](area.d););out center tags;`;
   const body = new URLSearchParams({ data: query }).toString();
@@ -504,12 +533,24 @@ async function fromOsm(dept) {
     try {
       json = await getJson(url, { body, retries: 1, timeoutMs: 75000 });
       if (json && Array.isArray(json.elements)) break;
+      json = null;
     } catch (err) {
       last = err;
     }
   }
-  if (!json) throw last;
-  return (json.elements || []).flatMap((el) => {
+
+  if (!json) {
+    const cached = await readOsmFallbackCache(dept);
+    if (cached.length > 0) {
+      console.warn(
+        `[${LABEL}] OpenStreetMap en échec (${last?.message || "erreur"}) -> repli sur cache local (${cached.length} lieux)`
+      );
+      return cached;
+    }
+    throw last;
+  }
+
+  const mapped = (json.elements || []).flatMap((el) => {
     const t = el.tags || {};
     if (!t.name || ["private", "no"].includes(t.access)) return [];
     return [{
@@ -532,6 +573,12 @@ async function fromOsm(dept) {
       url: `https://www.openstreetmap.org/${el.type}/${el.id}`,
     }];
   });
+
+  if (mapped.length > 0) {
+    await writeOsmFallbackCache(dept, mapped);
+  }
+
+  return mapped;
 }
 
 const coeur = (s) =>
