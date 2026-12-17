@@ -10,12 +10,17 @@ import {
 } from "../lib/formatters.mjs";
 import { fetchWithRetry } from "../lib/io.mjs";
 import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
+import {
+  haversineKm,
+  resolveCommuneByCoords,
+} from "../lib/commune-resolver.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Service public & France Services";
 const MAX_PROXIMITY_RADIUS_KM = 30;
 const MAX_PROXIMITY_RESULTS = 8;
 const MAX_PAGES = 250;
+const CONCURRENCY = 6;
 
 const FRANCE_SERVICES_RE = /\bfrance\s+services?\b/i;
 const ITINERANT_RE =
@@ -54,23 +59,7 @@ const SERVICE_TYPES = [
   },
 ];
 
-function haversineKm(lat1, lon1, lat2, lon2) {
-  if (
-    typeof lat1 !== "number" ||
-    typeof lon1 !== "number" ||
-    typeof lat2 !== "number" ||
-    typeof lon2 !== "number"
-  ) {
-    return Infinity;
-  }
-  const toRad = (deg) => (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
+const deptRunCache = new Map();
 
 function roundDistanceKm(dist) {
   return Number.isFinite(dist) ? Math.round(dist * 10) / 10 : null;
@@ -161,6 +150,25 @@ function parseCommuneCodes(rawInsee, deptCode) {
   );
 }
 
+async function mapWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+
+  async function runWorker() {
+    while (cursor < items.length) {
+      const idx = cursor++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+
+  const workers = Array.from(
+    { length: Math.min(limit, items.length) },
+    () => runWorker()
+  );
+  await Promise.all(workers);
+  return results;
+}
+
 async function fetchAllRecords(deptCode) {
   const records = [];
   const limit = 100;
@@ -201,65 +209,148 @@ async function fetchAllRecords(deptCode) {
   return records;
 }
 
-export async function collectServicePublic(deptCode, communesBase) {
+async function buildServicePublicMap(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
   const byInsee = new Map();
   const seenKeys = new Set();
+  const banCache = new Map();
+  const coordCache = new Map();
 
   const fixedFranceServices = [];
   const fixedOtherServices = [];
 
   const rawEntries = await fetchAllRecords(cleanDept);
 
-  for (const { record: r, subType } of rawEntries) {
-    const nom = cleanText(r.nom || "");
-    if (!nom) continue;
+  const enrichedEntries = await mapWithConcurrency(
+    rawEntries,
+    CONCURRENCY,
+    async ({ record: r, subType }) => {
+      const nom = cleanText(r.nom || "");
+      if (!nom) return null;
 
-    const codesInsee = parseCommuneCodes(r.code_insee_commune, cleanDept);
-    const primaryCommune =
-      codesInsee.map((code) => communesByCode.get(code)).find(Boolean) || null;
-    if (!primaryCommune) continue;
+      const codesInsee = parseCommuneCodes(r.code_insee_commune, cleanDept);
+      let primaryCommune =
+        codesInsee.map((code) => communesByCode.get(code)).find(Boolean) || null;
 
-    const telephone = extractPrimaryPhone(r.telephone);
-    const email =
-      extractEmail(r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail) ||
-      null;
-    const siteWeb = extractSiteWeb(r.site_internet) || null;
-    const horaires = extractHoraires(r.plage_ouverture ?? r.ouverture);
-    const adresseServicePublic = formatServicePublicAddress(r.adresse);
-
-    let adresse =
-      adresseServicePublic ||
-      `${primaryCommune.codePostal || ""} ${primaryCommune.nom}`.trim() ||
-      null;
-    let codePostal = primaryCommune.codePostal || null;
-    let latitude =
-      typeof primaryCommune.lat === "number" ? primaryCommune.lat : null;
-    let longitude =
-      typeof primaryCommune.lon === "number" ? primaryCommune.lon : null;
-
-    if (adresse) {
-      try {
-        const banCheck = await geocodeAndVerifyCommune({
-          adresse,
-          codeInsee: primaryCommune.code,
-          codePostalFallback: codePostal,
-        });
-        adresse = banCheck.adresseNormalisee || adresse;
-        codePostal = banCheck.codePostal || codePostal || null;
-        if (typeof banCheck.latitude === "number") latitude = banCheck.latitude;
-        if (typeof banCheck.longitude === "number") {
-          longitude = banCheck.longitude;
-        }
-      } catch {
-        // Conserver les données initiales sans inventer de valeur
+      const rawLat = Number(r.latitude ?? r.geopoint?.lat);
+      const rawLon = Number(r.longitude ?? r.geopoint?.lon);
+      if (
+        !primaryCommune &&
+        Number.isFinite(rawLat) &&
+        Number.isFinite(rawLon)
+      ) {
+        primaryCommune = await resolveCommuneByCoords(
+          rawLat,
+          rawLon,
+          communesBase,
+          coordCache
+        );
       }
+
+      if (!primaryCommune) return null;
+
+      const telephone = extractPrimaryPhone(r.telephone);
+      const email =
+        extractEmail(r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail) ||
+        null;
+      const siteWeb = extractSiteWeb(r.site_internet) || null;
+      const horaires = extractHoraires(r.plage_ouverture ?? r.ouverture);
+      const adresseServicePublic = formatServicePublicAddress(r.adresse);
+
+      let adresse =
+        adresseServicePublic ||
+        `${primaryCommune.codePostal || ""} ${primaryCommune.nom}`.trim() ||
+        null;
+      let codePostal = primaryCommune.codePostal || null;
+      let latitude = Number.isFinite(rawLat)
+        ? rawLat
+        : typeof primaryCommune.lat === "number"
+          ? primaryCommune.lat
+          : null;
+      let longitude = Number.isFinite(rawLon)
+        ? rawLon
+        : typeof primaryCommune.lon === "number"
+          ? primaryCommune.lon
+          : null;
+
+      if (adresse) {
+        const banKey = `${primaryCommune.code}|${adresse}|${codePostal || ""}`;
+        if (!banCache.has(banKey)) {
+          banCache.set(
+            banKey,
+            (async () => {
+              try {
+                return await geocodeAndVerifyCommune({
+                  adresse,
+                  codeInsee: primaryCommune.code,
+                  codePostalFallback: codePostal,
+                });
+              } catch {
+                return null;
+              }
+            })()
+          );
+        }
+
+        const banCheck = await banCache.get(banKey);
+        if (banCheck) {
+          adresse = banCheck.adresseNormalisee || adresse;
+          codePostal = banCheck.codePostal || codePostal || null;
+          if (typeof banCheck.latitude === "number") {
+            latitude = banCheck.latitude;
+          }
+          if (typeof banCheck.longitude === "number") {
+            longitude = banCheck.longitude;
+          }
+        }
+      }
+
+      return {
+        r,
+        subType,
+        nom,
+        codesInsee,
+        primaryCommune,
+        telephone,
+        email,
+        siteWeb,
+        horaires,
+        adresse,
+        codePostal,
+        latitude,
+        longitude,
+      };
     }
+  );
+
+  for (const entry of enrichedEntries) {
+    if (!entry) continue;
+    const {
+      r,
+      subType,
+      nom,
+      codesInsee,
+      primaryCommune,
+      telephone,
+      email,
+      siteWeb,
+      horaires,
+      adresse,
+      codePostal,
+      latitude,
+      longitude,
+    } = entry;
 
     const isItinerant = subType === "france_services_itinerant";
     const targetCommunes = isItinerant
-      ? codesInsee.map((code) => communesByCode.get(code)).filter(Boolean)
+      ? Array.from(
+          new Map(
+            [primaryCommune, ...codesInsee.map((code) => communesByCode.get(code))]
+              .filter(Boolean)
+              .map((c) => [c.code, c])
+          ).values()
+        )
       : [primaryCommune];
 
     const gestionnaire =
@@ -482,4 +573,15 @@ export async function collectServicePublic(deptCode, communesBase) {
   );
 
   return byInsee;
+}
+
+export async function collectServicePublic(deptCode, communesBase) {
+  const cleanDept = cleanText(deptCode);
+  const cacheKey = `${cleanDept}:${communesBase.length}`;
+
+  if (!deptRunCache.has(cacheKey)) {
+    deptRunCache.set(cacheKey, buildServicePublicMap(cleanDept, communesBase));
+  }
+
+  return deptRunCache.get(cacheKey);
 }
