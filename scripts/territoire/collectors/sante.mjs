@@ -16,6 +16,7 @@ import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
+const MAX_BAN_BUDGET_MS = 45_000;
 
 const ALLOWED_HEALTH_TYPES = new Set([
   "hopital",
@@ -326,7 +327,10 @@ function resolveCommune(
 
 async function readPreExtractedSanteCache(deptCode) {
   const candidates = [
-    path.join(CACHE_DIR, `sante-${String(deptCode || "").toLowerCase()}-raw.json`),
+    path.join(
+      CACHE_DIR,
+      `sante-${String(deptCode || "").toLowerCase()}-raw.json`
+    ),
     ...(String(deptCode) === "80"
       ? [path.join(CACHE_DIR, "sante-somme-raw.json")]
       : []),
@@ -919,8 +923,7 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
           osmId,
           statutVerification: "confirme",
           rattachement: "confirme",
-          motifRattachement:
-            "Structure de santé recensée via OpenStreetMap",
+          motifRattachement: "Structure de santé recensée via OpenStreetMap",
           source: {
             type: "openstreetmap",
             url: `https://www.openstreetmap.org/${osmId}`,
@@ -967,110 +970,119 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
     );
     const url = `https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?where=${where}&limit=${limit}&offset=${offset}`;
 
-    const res = await fetchWithRetry(url, {
-      retries: 2,
-      timeoutMs: 12000,
-      label: `Service-Public Santé (${deptCode}, offset=${offset})`,
-      cacheNamespace: "service-public-sante-v6",
-      cacheMaxAgeMs: 24 * 3600 * 1000,
-    });
+    try {
+      const res = await fetchWithRetry(url, {
+        retries: 2,
+        timeoutMs: 12000,
+        label: `Service-Public Santé (${deptCode}, offset=${offset})`,
+        cacheNamespace: "service-public-sante-v6",
+        cacheMaxAgeMs: 24 * 3600 * 1000,
+      });
 
-    const json = await res.json();
-    total = json.total_count ?? 0;
-    const records = json.results ?? [];
-    if (records.length === 0) break;
+      const json = await res.json();
+      total = json.total_count ?? 0;
+      const records = json.results ?? [];
+      if (records.length === 0) break;
 
-    for (const r of records) {
-      const inseeMatch = String(r.code_insee_commune || "").match(/\d{5}/);
-      const insee = inseeMatch ? inseeMatch[0] : "";
-      const commune = communesByCode.get(insee);
-      if (!commune) continue;
+      for (const r of records) {
+        const inseeMatch = String(r.code_insee_commune || "").match(/\d{5}/);
+        const insee = inseeMatch ? inseeMatch[0] : "";
+        const commune = communesByCode.get(insee);
+        if (!commune) continue;
 
-      const nom = formatHealthTitle(r.nom || "");
-      const nomNorm = normalizeKeyPart(nom);
-      if (!nomNorm) continue;
+        const nom = formatHealthTitle(r.nom || "");
+        const nomNorm = normalizeKeyPart(nom);
+        if (!nomNorm) continue;
 
-      const type = classifyAllowedHealthType(nomNorm, r.type_organisme || "");
-      if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
+        const type = classifyAllowedHealthType(
+          nomNorm,
+          r.type_organisme || ""
+        );
+        if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
-      let telephone = null;
-      try {
-        const tels =
-          typeof r.telephone === "string"
-            ? JSON.parse(r.telephone)
-            : r.telephone;
-        if (Array.isArray(tels) && tels[0]?.valeur) {
-          telephone = formatPhoneFr(tels[0].valeur) || null;
+        let telephone = null;
+        try {
+          const tels =
+            typeof r.telephone === "string"
+              ? JSON.parse(r.telephone)
+              : r.telephone;
+          if (Array.isArray(tels) && tels[0]?.valeur) {
+            telephone = formatPhoneFr(tels[0].valeur) || null;
+          }
+        } catch {
+          telephone = null;
         }
-      } catch {
-        telephone = null;
-      }
 
-      const email =
-        extractEmail(r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail) ||
-        null;
-      const siteWeb = extractSiteWeb(r.site_internet) || null;
-      const horaires = extractHoraires(r.plage_ouverture ?? r.ouverture);
-      const adresseBrute =
-        formatServicePublicAddress(r.adresse) ||
-        `${commune.codePostal || ""} ${commune.nom}`.trim();
+        const email =
+          extractEmail(
+            r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail
+          ) || null;
+        const siteWeb = extractSiteWeb(r.site_internet) || null;
+        const horaires = extractHoraires(r.plage_ouverture ?? r.ouverture);
+        const adresseBrute =
+          formatServicePublicAddress(r.adresse) ||
+          `${commune.codePostal || ""} ${commune.nom}`.trim();
 
-      const id = `sp-sante-${insee}-${slugify(nom)}`;
+        const id = `sp-sante-${insee}-${slugify(nom)}`;
 
-      const candidate = {
-        id,
-        idService: id,
-        categorie: "Santé",
-        categorieAffichage: "Santé",
-        type,
-        nom,
-        commune: commune.nom,
-        codeInsee: insee,
-        codePostal: commune.codePostal || null,
-        adresse: adresseBrute,
-        implantationCommuneInsee: insee,
-        implantationCommuneNom: commune.nom,
-        epciCode: commune.epciCode || null,
-        communeStrict: true,
-        distanceKm: 0,
-        gestionnaire:
-          cleanText(r.affectataire || "") || `Commune de ${commune.nom}`,
-        telephone,
-        email,
-        siteWeb,
-        latitude: commune.lat,
-        longitude: commune.lon,
-        ...(horaires.length > 0 ? { horaires } : {}),
-        siret: null,
-        osmId: null,
-        statutVerification: "confirme",
-        rattachement: "confirme",
-        motifRattachement:
-          "Établissement de santé recensé par l'Annuaire Service-Public",
-        source: {
-          type: "service_public",
-          url: "https://api-lannuaire.service-public.fr/",
-        },
-        sources: [
-          {
+        const candidate = {
+          id,
+          idService: id,
+          categorie: "Santé",
+          categorieAffichage: "Santé",
+          type,
+          nom,
+          commune: commune.nom,
+          codeInsee: insee,
+          codePostal: commune.codePostal || null,
+          adresse: adresseBrute,
+          implantationCommuneInsee: insee,
+          implantationCommuneNom: commune.nom,
+          epciCode: commune.epciCode || null,
+          communeStrict: true,
+          distanceKm: 0,
+          gestionnaire:
+            cleanText(r.affectataire || "") || `Commune de ${commune.nom}`,
+          telephone,
+          email,
+          siteWeb,
+          latitude: commune.lat,
+          longitude: commune.lon,
+          ...(horaires.length > 0 ? { horaires } : {}),
+          siret: null,
+          osmId: null,
+          statutVerification: "confirme",
+          rattachement: "confirme",
+          motifRattachement:
+            "Établissement de santé recensé par l'Annuaire Service-Public",
+          source: {
             type: "service_public",
             url: "https://api-lannuaire.service-public.fr/",
-            dateCollecte: COLLECT_DATE,
           },
-        ],
-        dateCollecte: COLLECT_DATE,
-        preuves: [
-          "Source : Annuaire Service-Public",
-          `Code INSEE : ${insee}`,
-          ...(email ? [`Courriel : ${email}`] : []),
-        ],
-      };
+          sources: [
+            {
+              type: "service_public",
+              url: "https://api-lannuaire.service-public.fr/",
+              dateCollecte: COLLECT_DATE,
+            },
+          ],
+          dateCollecte: COLLECT_DATE,
+          preuves: [
+            "Source : Annuaire Service-Public",
+            `Code INSEE : ${insee}`,
+            ...(email ? [`Courriel : ${email}`] : []),
+          ],
+        };
 
-      if (isExcludedHealthEntry(candidate)) continue;
-      items.push(candidate);
+        if (isExcludedHealthEntry(candidate)) continue;
+        items.push(candidate);
+      }
+
+      offset += limit;
+    } catch (err) {
+      console.warn(`[Santé Service-Public] offset=${offset} : ${err.message}`);
+      break;
     }
-
-    offset += limit;
   }
 
   return items;
@@ -1178,34 +1190,46 @@ export async function collectSante(deptCode, communesBase) {
 
   const banCache = new Map();
   const directItems = [];
+  const banStartedAt = Date.now();
+  let banBudgetExhausted = false;
 
   for (const item of dedupeMap.values()) {
     let enriched = item;
-    if (enriched.adresse) {
-      const banKey = `${enriched.codeInsee}|${normalizeKeyPart(enriched.adresse)}`;
-      if (!banCache.has(banKey)) {
-        try {
-          const banCheck = await geocodeAndVerifyCommune({
-            adresse: enriched.adresse,
-            codeInsee: enriched.codeInsee,
-            codePostalFallback: enriched.codePostal,
-          });
-          banCache.set(banKey, banCheck);
-          await sleep(80);
-        } catch {
-          banCache.set(banKey, null);
-        }
-      }
+    const hasCoords =
+      typeof enriched.latitude === "number" &&
+      Number.isFinite(enriched.latitude) &&
+      typeof enriched.longitude === "number" &&
+      Number.isFinite(enriched.longitude);
 
-      const banCheck = banCache.get(banKey);
-      if (banCheck) {
-        enriched = {
-          ...enriched,
-          adresse: banCheck.adresseNormalisee || enriched.adresse,
-          codePostal: banCheck.codePostal || enriched.codePostal || null,
-          latitude: banCheck.latitude ?? enriched.latitude ?? null,
-          longitude: banCheck.longitude ?? enriched.longitude ?? null,
-        };
+    if (enriched.adresse && !hasCoords && !banBudgetExhausted) {
+      if (Date.now() - banStartedAt > MAX_BAN_BUDGET_MS) {
+        banBudgetExhausted = true;
+      } else {
+        const banKey = `${enriched.codeInsee}|${normalizeKeyPart(enriched.adresse)}`;
+        if (!banCache.has(banKey)) {
+          try {
+            const banCheck = await geocodeAndVerifyCommune({
+              adresse: enriched.adresse,
+              codeInsee: enriched.codeInsee,
+              codePostalFallback: enriched.codePostal,
+            });
+            banCache.set(banKey, banCheck);
+            await sleep(80);
+          } catch {
+            banCache.set(banKey, null);
+          }
+        }
+
+        const banCheck = banCache.get(banKey);
+        if (banCheck) {
+          enriched = {
+            ...enriched,
+            adresse: banCheck.adresseNormalisee || enriched.adresse,
+            codePostal: banCheck.codePostal || enriched.codePostal || null,
+            latitude: banCheck.latitude ?? enriched.latitude ?? null,
+            longitude: banCheck.longitude ?? enriched.longitude ?? null,
+          };
+        }
       }
     }
 
