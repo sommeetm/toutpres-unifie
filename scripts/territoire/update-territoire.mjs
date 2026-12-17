@@ -1,12 +1,41 @@
-import fs from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { collectMairies } from "./collectors/mairies.mjs";
+import { collectSante } from "./collectors/sante.mjs";
+import { collectDecheteries } from "./collectors/decheteries.mjs";
+import { collectGendarmerie } from "./collectors/gendarmerie.mjs";
+import { collectLaPoste } from "./collectors/laposte.mjs";
+import { collectFranceServices } from "./collectors/france-services.mjs";
+import { collectServicePublic } from "./collectors/service-public.mjs";
+import { collectCulture } from "./collectors/culture.mjs";
+import { collectTourisme } from "./collectors/tourisme.mjs";
 
 const GEO_BASE = "https://geo.api.gouv.fr";
-const ANNUAIRE_API =
-  "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records";
+const COLLECT_DATE = new Date().toISOString().slice(0, 10);
+
+const COLLECTORS = [
+  { name: "mairies", run: collectMairies, critical: true },
+  { name: "sante", run: collectSante, critical: false },
+  { name: "decheteries", run: collectDecheteries, critical: false },
+  { name: "gendarmerie", run: collectGendarmerie, critical: false },
+  { name: "laposte", run: collectLaPoste, critical: false },
+  { name: "france-services", run: collectFranceServices, critical: false },
+  { name: "service-public", run: collectServicePublic, critical: false },
+  { name: "culture", run: collectCulture, critical: false },
+  { name: "tourisme", run: collectTourisme, critical: false },
+];
 
 function cleanText(v) {
   return String(v ?? "").replace(/\s+/g, " ").trim();
+}
+
+function slugify(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 async function fetchJson(url) {
@@ -20,22 +49,27 @@ async function fetchJson(url) {
 }
 
 async function writeJsonAtomic(filePath, data) {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await mkdir(path.dirname(filePath), { recursive: true });
   const tmpPath = `${filePath}.tmp`;
-  await fs.writeFile(tmpPath, JSON.stringify(data, null, 2) + "\n", "utf-8");
-  await fs.rename(tmpPath, filePath);
+  await writeFile(tmpPath, JSON.stringify(data, null, 2) + "\n", "utf8");
+  await writeFile(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
+  try {
+    const { unlink } = await import("node:fs/promises");
+    await unlink(tmpPath);
+  } catch {
+    // ignore
+  }
 }
 
 async function resolveTargetDepartments(args) {
-  const cleaned = args
-    .flatMap((a) => String(a).split(","))
+  const rawList = args.length > 0 ? args : [process.env.TERRITOIRE_DEPT || "80"];
+  const cleaned = rawList
+    .flatMap((a) => String(a).split(/[\s,]+/))
     .map((a) => cleanText(a))
     .filter(Boolean);
 
   if (cleaned.length === 0) {
-    throw new Error(
-      "Indiquez au moins un code département (ex: 80, 62 59) ou 'all'."
-    );
+    throw new Error("Indiquez au moins un code département (ex: 80, 62 59) ou 'all'.");
   }
 
   if (cleaned.some((a) => a.toLowerCase() === "all")) {
@@ -49,186 +83,108 @@ async function resolveTargetDepartments(args) {
   return Array.from(new Set(cleaned));
 }
 
-function mapAnnuaireRecordToService(rec, fallbackCommune) {
-  const nom = cleanText(rec.nom || rec.titre || "");
-  if (!nom) return null;
-
-  let adresse = "";
-  if (Array.isArray(rec.adresse) && rec.adresse.length > 0) {
-    const a = rec.adresse[0];
-    adresse = [
-      a.numero_voie,
-      a.type_voie,
-      a.nom_voie,
-      a.code_postal,
-      a.nom_commune,
-    ]
-      .map(cleanText)
-      .filter(Boolean)
-      .join(" ");
-  } else if (typeof rec.adresse === "string") {
-    adresse = cleanText(rec.adresse);
+function compactSource(src) {
+  if (!src) return undefined;
+  if (typeof src === "string") return { type: src };
+  if (typeof src === "object") {
+    const out = {};
+    if (src.type) out.type = src.type;
+    if (src.url) out.url = src.url;
+    return Object.keys(out).length ? out : undefined;
   }
+  return undefined;
+}
 
-  let telephone = null;
-  if (Array.isArray(rec.telephone) && rec.telephone.length > 0) {
-    telephone =
-      cleanText(rec.telephone[0]?.valeur || rec.telephone[0] || "") || null;
-  } else if (typeof rec.telephone === "string" && rec.telephone.trim()) {
-    telephone = cleanText(rec.telephone);
-  }
+function compactServiceForPublic(srv) {
+  const item = {};
+  if (srv.idService || srv.id) item.idService = srv.idService || srv.id;
+  if (srv.categorie) item.categorie = srv.categorie;
+  if (srv.sousType) item.sousType = srv.sousType;
+  if (srv.nom) item.nom = srv.nom;
+  if (srv.adresse) item.adresse = srv.adresse;
+  if (srv.implantationCommuneInsee) item.implantationCommuneInsee = srv.implantationCommuneInsee;
+  if (srv.implantationCommuneNom) item.implantationCommuneNom = srv.implantationCommuneNom;
+  if (srv.perimetreDesserte) item.perimetreDesserte = srv.perimetreDesserte;
+  if (srv.telephone) item.telephone = srv.telephone;
+  if (srv.siteWeb) item.siteWeb = srv.siteWeb;
+  if (Array.isArray(srv.horaires) && srv.horaires.length > 0) item.horaires = srv.horaires;
+  if (srv.horairesTexte) item.horairesTexte = srv.horairesTexte;
+  if (srv.collectiviteCompetente) item.collectiviteCompetente = srv.collectiviteCompetente;
+  if (srv.gestionnaire) item.gestionnaire = srv.gestionnaire;
+  if (typeof srv.latitude === "number" && Number.isFinite(srv.latitude)) item.latitude = srv.latitude;
+  if (typeof srv.longitude === "number" && Number.isFinite(srv.longitude)) item.longitude = srv.longitude;
+  const src = compactSource(srv.source);
+  if (src) item.source = src;
+  return item;
+}
 
-  let siteWeb = null;
-  if (Array.isArray(rec.site_internet) && rec.site_internet.length > 0) {
-    siteWeb =
-      cleanText(rec.site_internet[0]?.valeur || rec.site_internet[0] || "") ||
-      null;
-  } else if (
-    typeof rec.site_internet === "string" &&
-    rec.site_internet.trim()
-  ) {
-    siteWeb = cleanText(rec.site_internet);
-  }
-
-  let horairesTexte = null;
-  if (
-    typeof rec.plages_ouverture === "string" &&
-    rec.plages_ouverture.trim()
-  ) {
-    horairesTexte = cleanText(rec.plages_ouverture);
-  } else if (
-    Array.isArray(rec.plages_ouverture) &&
-    rec.plages_ouverture.length > 0
-  ) {
-    horairesTexte = rec.plages_ouverture
-      .map((p) => {
-        if (typeof p === "string") return cleanText(p);
-        const debut = cleanText(p?.nom_jour_debut || p?.jour_debut || "");
-        const fin = cleanText(p?.nom_jour_fin || p?.jour_fin || "");
-        const h1 = cleanText(
-          p?.valeur_heure_debut_1 || p?.heure_debut_1 || ""
-        );
-        const f1 = cleanText(p?.valeur_heure_fin_1 || p?.heure_fin_1 || "");
-        const jours = fin && fin !== debut ? `${debut}–${fin}` : debut;
-        const heures = h1 && f1 ? `${h1}–${f1}` : "";
-        return [jours, heures].filter(Boolean).join(" : ");
-      })
-      .filter(Boolean)
-      .join(" · ");
-  }
-
-  const pivotList = Array.isArray(rec.pivot) ? rec.pivot : [];
-  const pivotStr = pivotList
-    .map((p) => JSON.stringify(p).toLowerCase())
-    .join(" ");
-  const lowerNom = nom.toLowerCase();
-
-  let categorie = "Service public & France Services";
-  if (lowerNom.includes("mairie") || pivotStr.includes("mairie")) {
-    categorie = "Mairie & démarches";
-  } else if (
-    lowerNom.includes("gendarmerie") ||
-    lowerNom.includes("commissariat") ||
-    lowerNom.includes("police")
-  ) {
-    categorie = "Police & Gendarmerie";
-  } else if (lowerNom.includes("poste") || pivotStr.includes("poste")) {
-    categorie = "La Poste";
-  } else if (
-    lowerNom.includes("france services") ||
-    pivotStr.includes("france_services")
-  ) {
-    categorie = "Service public & France Services";
-  }
-
-  const lat =
-    typeof rec.latitude === "number"
-      ? rec.latitude
-      : typeof rec.geolocalisation?.lat === "number"
-        ? rec.geolocalisation.lat
-        : fallbackCommune.lat;
-  const lon =
-    typeof rec.longitude === "number"
-      ? rec.longitude
-      : typeof rec.geolocalisation?.lon === "number"
-        ? rec.geolocalisation.lon
-        : fallbackCommune.lon;
-
+function buildFallbackMairie(c) {
   return {
-    idService: cleanText(rec.id || rec.pivot?.[0]?.id || "") || undefined,
-    categorie,
-    sousType: categorie,
-    nom,
-    adresse,
-    implantationCommuneInsee: fallbackCommune.code,
-    implantationCommuneNom: fallbackCommune.nom,
-    telephone,
-    siteWeb,
-    horairesTexte,
-    latitude: lat,
-    longitude: lon,
-    source: "Annuaire de l'administration",
+    id: `mairie-principale-${c.code}`,
+    idService: `mairie-principale-${c.code}`,
+    categorie: "Mairie & démarches",
+    type: "mairie_principale",
+    nom: `Mairie - ${c.nom}`,
+    commune: c.nom,
+    codeInsee: c.code,
+    codePostal: c.codePostal || null,
+    adresse: `${c.codePostal || ""} ${c.nom}`.trim(),
+    implantationCommuneInsee: c.code,
+    implantationCommuneNom: c.nom,
+    communeStrict: true,
+    gestionnaire: `Commune de ${c.nom}`,
+    telephone: null,
+    email: null,
+    siteWeb: null,
+    latitude: c.lat,
+    longitude: c.lon,
+    source: { type: "api_geo", url: "https://geo.api.gouv.fr/" },
+    dateCollecte: COLLECT_DATE,
   };
 }
 
-async function fetchDeptServicesFromAnnuaire(deptCode, communesMap) {
-  const byInsee = new Map();
-  for (const code of communesMap.keys()) {
-    byInsee.set(code, []);
+function dedupeServices(items) {
+  const seen = new Set();
+  const out = [];
+  for (const srv of items) {
+    const key = [
+      cleanText(srv.nom).toLowerCase(),
+      cleanText(srv.adresse).toLowerCase(),
+      cleanText(srv.implantationCommuneInsee || srv.codeInsee || ""),
+    ].join("|");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(srv);
   }
+  return out;
+}
 
-  const allInsee = Array.from(communesMap.keys());
-  const chunkSize = 40;
-  const limit = 100;
-  let totalFetched = 0;
+async function fetchDeptBase(deptCode) {
+  const [deptInfo, rawCommunes] = await Promise.all([
+    fetchJson(`${GEO_BASE}/departements/${encodeURIComponent(deptCode)}?fields=code,nom`),
+    fetchJson(
+      `${GEO_BASE}/departements/${encodeURIComponent(
+        deptCode
+      )}/communes?fields=code,nom,codesPostaux,population,centre,codeEpci,epci&format=json`
+    ),
+  ]);
 
-  for (let i = 0; i < allInsee.length; i += chunkSize) {
-    const chunk = allInsee.slice(i, i + chunkSize);
-    const inList = chunk.map((c) => `"${c}"`).join(",");
-    const whereClause = encodeURIComponent(
-      `code_insee_commune in (${inList})`
-    );
+  const communesBase = (Array.isArray(rawCommunes) ? rawCommunes : []).map((c) => ({
+    code: cleanText(c.code),
+    nom: cleanText(c.nom),
+    codePostal: Array.isArray(c.codesPostaux) ? c.codesPostaux[0] || "" : "",
+    codesPostaux: Array.isArray(c.codesPostaux) ? c.codesPostaux : [],
+    epciCode: cleanText(c.codeEpci || c.epci?.code || "") || null,
+    epciNom: cleanText(c.epci?.nom || "") || null,
+    population: typeof c.population === "number" ? c.population : 0,
+    lat: typeof c.centre?.coordinates?.[1] === "number" ? c.centre.coordinates[1] : 0,
+    lon: typeof c.centre?.coordinates?.[0] === "number" ? c.centre.coordinates[0] : 0,
+  }));
 
-    let offset = 0;
-    while (offset <= 1000) {
-      const url = `${ANNUAIRE_API}?where=${whereClause}&limit=${limit}&offset=${offset}`;
-      try {
-        const payload = await fetchJson(url);
-        const records = Array.isArray(payload?.results) ? payload.results : [];
-        if (records.length === 0) break;
-
-        for (const rec of records) {
-          const rawInsee = rec.code_insee_commune;
-          const insee = cleanText(
-            Array.isArray(rawInsee) ? rawInsee[0] : rawInsee || ""
-          );
-          const commune = communesMap.get(insee);
-          if (!commune) continue;
-          const srv = mapAnnuaireRecordToService(rec, commune);
-          if (srv) {
-            byInsee.get(insee).push(srv);
-            totalFetched += 1;
-          }
-        }
-
-        if (records.length < limit) break;
-        offset += limit;
-      } catch (err) {
-        console.warn(
-          `  Avertissement annuaire (${deptCode}, lot ${
-            Math.floor(i / chunkSize) + 1
-          }, offset ${offset}) :`,
-          err instanceof Error ? err.message : err
-        );
-        break;
-      }
-    }
-  }
-
-  console.log(
-    `  ${totalFetched} fiches annuaire récupérées pour le ${deptCode}.`
-  );
-  return byInsee;
+  return {
+    deptInfo: deptInfo || { code: deptCode, nom: `Département ${deptCode}` },
+    communesBase,
+  };
 }
 
 async function processDepartment(deptCode) {
@@ -240,72 +196,92 @@ async function processDepartment(deptCode) {
   );
   const communesDir = path.join(outDir, "communes");
 
-  const [deptInfo, rawCommunes] = await Promise.all([
-    fetchJson(
-      `${GEO_BASE}/departements/${encodeURIComponent(deptCode)}?fields=code,nom`
-    ),
-    fetchJson(
-      `${GEO_BASE}/departements/${encodeURIComponent(
-        deptCode
-      )}/communes?fields=code,nom,codesPostaux,population,centre,codeEpci,epci&format=json`
-    ),
-  ]);
+  console.log(`Mise à jour territoriale (département ${deptCode})...`);
+  const { deptInfo, communesBase } = await fetchDeptBase(deptCode);
 
-  const communesBase = (Array.isArray(rawCommunes) ? rawCommunes : []).map(
-    (c) => ({
-      code: cleanText(c.code),
-      nom: cleanText(c.nom),
-      codePostal: Array.isArray(c.codesPostaux)
-        ? c.codesPostaux[0] || ""
-        : "",
-      codesPostaux: Array.isArray(c.codesPostaux) ? c.codesPostaux : [],
-      epciCode: cleanText(c.codeEpci || c.epci?.code || "") || null,
-      epciNom: cleanText(c.epci?.nom || "") || null,
-      population: typeof c.population === "number" ? c.population : 0,
-      lat:
-        typeof c.centre?.coordinates?.[1] === "number"
-          ? c.centre.coordinates[1]
-          : 0,
-      lon:
-        typeof c.centre?.coordinates?.[0] === "number"
-          ? c.centre.coordinates[0]
-          : 0,
-    })
-  );
+  const results = new Map();
+  for (const collector of COLLECTORS) {
+    try {
+      const res = await collector.run(deptCode, communesBase);
+      if (res instanceof Map) {
+        results.set(collector.name, res);
+      } else if (Array.isArray(res)) {
+        const byInsee = new Map();
+        for (const item of res) {
+          const code = cleanText(item?.codeInsee || item?.implantationCommuneInsee || "");
+          if (!code) continue;
+          const list = byInsee.get(code) || [];
+          list.push(item);
+          byInsee.set(code, list);
+        }
+        results.set(collector.name, byInsee);
+      } else {
+        results.set(collector.name, new Map());
+      }
+    } catch (err) {
+      console.warn(
+        `[${collector.name}] Erreur :`,
+        err instanceof Error ? err.message : err
+      );
+      if (collector.critical) throw err;
+      results.set(collector.name, new Map());
+    }
+  }
 
-  const communesMap = new Map(communesBase.map((c) => [c.code, c]));
-  const servicesByInsee = await fetchDeptServicesFromAnnuaire(
-    deptCode,
-    communesMap
-  );
+  await mkdir(communesDir, { recursive: true });
 
-  await fs.mkdir(communesDir, { recursive: true });
+  const updatedAt = new Date().toISOString();
+  const departementMeta = {
+    code: deptInfo.code || deptCode,
+    nom: deptInfo.nom || `Département ${deptCode}`,
+    totalCommunes: communesBase.length,
+  };
 
-  const communesIndex = [];
   let totalServices = 0;
+  const communesIndex = [];
 
-  for (const c of communesBase) {
-    const services = servicesByInsee.get(c.code) || [];
+  const sortedCommunes = [...communesBase].sort((a, b) =>
+    a.nom.localeCompare(b.nom, "fr")
+  );
+
+  for (const c of sortedCommunes) {
+    const mergedRaw = [];
+    for (const [collectorName, byInsee] of results.entries()) {
+      let items = byInsee.get(c.code) || [];
+      if (collectorName === "mairies" && items.length === 0) {
+        items = [buildFallbackMairie(c)];
+      }
+      for (const item of items) {
+        mergedRaw.push({
+          ...item,
+          collecteur: item.collecteur || collectorName,
+        });
+      }
+    }
+
+    const services = dedupeServices(mergedRaw);
     totalServices += services.length;
 
     await writeJsonAtomic(path.join(communesDir, `${c.code}.json`), {
       insee: c.code,
       nom: c.nom,
       codePostal: c.codePostal,
-      departementCode: deptInfo?.code || deptCode,
-      departementNom: deptInfo?.nom || `Département ${deptCode}`,
-      epciCode: c.epciCode,
-      epciNom: c.epciNom,
+      departementCode: departementMeta.code,
+      departementNom: departementMeta.nom,
+      epciCode: c.epciCode || null,
+      epciNom: c.epciNom || null,
       lat: c.lat,
       lon: c.lon,
-      services,
+      services: services.map(compactServiceForPublic),
     });
 
     communesIndex.push({
-      id: c.code,
+      id: `${slugify(c.nom)}-${c.code}`,
       insee: c.code,
       nom: c.nom,
       codePostal: c.codePostal,
+      departementCode: departementMeta.code,
+      departementNom: departementMeta.nom,
       epciCode: c.epciCode || undefined,
       epciNom: c.epciNom || undefined,
       population: c.population,
@@ -315,14 +291,10 @@ async function processDepartment(deptCode) {
     });
   }
 
-  communesIndex.sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
-
   await writeJsonAtomic(path.join(outDir, "index.json"), {
-    updatedAt: new Date().toISOString(),
+    updatedAt,
     departement: {
-      code: deptInfo?.code || deptCode,
-      nom: deptInfo?.nom || `Département ${deptCode}`,
-      totalCommunes: communesIndex.length,
+      ...departementMeta,
       totalServices,
     },
     communes: communesIndex,
