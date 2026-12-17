@@ -118,8 +118,7 @@ export async function runCollectors(
     const currentMap = outcome.value instanceof Map ? outcome.value : new Map();
     const currentCount = countMapItems(currentMap);
 
-    const skipVolumeGuard =
-      name === "laposte" || name === "culture" || name === "tourisme";
+    const skipVolumeGuard = name === "laposte" || name === "tourisme";
 
     if (
       !skipVolumeGuard &&
