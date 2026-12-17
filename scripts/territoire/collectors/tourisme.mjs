@@ -1,4 +1,4 @@
-// collectors/tourisme.mjs : DATAtourisme + Atout France + SIRENE (55.xx) + OpenStreetMap + vignettes Wikimedia Commons
+// collectors/tourisme.mjs : DATAtourisme + Atout France + SIRENE (55.xx + chambres d'hôtes) + OpenStreetMap + vignettes Wikimedia Commons
 import {
   cleanText,
   extractEmail,
@@ -33,6 +33,12 @@ const SIRENE_TOURISME_NAF = [
   "55.10Z", // Hôtels et hébergement similaire
   "55.20Z", // Hébergement touristique et autre hébergement de courte durée
   "55.30Z", // Terrains de camping et parcs pour caravanes ou véhicules de loisirs
+];
+
+const SIRENE_EXTRA_QUERIES = [
+  "chambres d hotes",
+  "chambres d'hotes",
+  "maison d hotes",
 ];
 
 const ACRONYMS = new Set([
@@ -142,7 +148,7 @@ function formatOpeningHoursFr(raw) {
   return parts.length ? parts.join(" · ") : cleaned;
 }
 
-// Exclut les réserves naturelles sans structure d'accueil (ex. Réserve Naturelle Nationale de l'Étang Saint-Ladre)
+// Exclut les réserves naturelles sans structure d'accueil
 function isExcludedNatureArea(nom, classes = "") {
   const n = norm(nom);
   const c = norm(classes);
@@ -173,8 +179,8 @@ function famille(nom, classes = "") {
     return "camping";
   }
   if (
-    /\b(guesthouse|selfcateringaccommodation|rentalaccommodation|hotel|guest_house|chalet|apartment|55\.10z|55\.20z)\b|h[oô]tel/.test(c) ||
-    /\b(hotel|gite|chambres? d hotes?|meuble de tourisme|residence de tourisme)\b/.test(n)
+    /\b(guesthouse|selfcateringaccommodation|rentalaccommodation|hotel|guest_house|chalet|apartment|55\.10z|55\.20z|chambres d hotes|maison d hotes)\b|h[oô]tel/.test(c) ||
+    /\b(hotel|gite|chambres? d hotes?|maison d hotes?|meuble de tourisme|residence de tourisme)\b/.test(n)
   ) {
     return "hebergement";
   }
@@ -191,7 +197,7 @@ function detectSousType(nom, classes = "", fam = null) {
     return "Office de tourisme";
   }
   if (/\bcamping\b|camp_site|55\.30z/.test(combined)) return "Camping";
-  if (/\b(chambres? d hotes?|guesthouse|guest_house)\b/.test(combined)) {
+  if (/\b(chambres? d hotes?|maison d hotes?|guesthouse|guest_house)\b/.test(combined)) {
     return "Chambres d'hôtes";
   }
   if (/\b(gite|meuble|selfcatering|rentalaccommodation|chalet|apartment|55\.20z)\b/.test(combined)) {
@@ -353,7 +359,7 @@ async function fromAtout(dept) {
     throw new Error(`colonnes inattendues : ${keys.join(", ")}`);
   }
   return rows
-    .filter((r) => String(r[c.cp] || "").trim().startsWith(dept) && /CAMPING|HÔTEL|HOTEL|HÉBERGEMENT/i.test(String(r[c.type] || "")))
+    .filter((r) => String(r[c.cp] || "").trim().startsWith(dept) && /CAMPING|HÔTEL|HOTEL|HÉBERGEMENT|CHAMBRES/i.test(String(r[c.type] || "")))
     .map((r) => ({
       nom: formatTitleCaseFr(r[c.nom]),
       classes: r[c.type],
@@ -366,8 +372,65 @@ async function fromAtout(dept) {
     }));
 }
 
+function extractSireneEtablissements(json, dept, seenKeys) {
+  const out = [];
+  const results = Array.isArray(json?.results) ? json.results : [];
+  for (const unite of results) {
+    const siege = unite.siege || {};
+    const matchingList =
+      Array.isArray(unite.matching_etablissements) &&
+      unite.matching_etablissements.length > 0
+        ? unite.matching_etablissements
+        : [siege];
+
+    for (const etab of matchingList) {
+      if (etab.etat_administratif && etab.etat_administratif !== "A") continue;
+      const deptEtab = cleanText(etab.departement || siege.departement || "");
+      if (deptEtab && deptEtab !== dept) continue;
+
+      const nomBrut = cleanText(
+        etab.nom_commercial ||
+          (Array.isArray(etab.liste_enseignes) && etab.liste_enseignes[0]) ||
+          etab.enseigne ||
+          unite.nom_complet ||
+          unite.nom_raison_sociale ||
+          ""
+      );
+      if (!nomBrut) continue;
+
+      const naf = cleanText(
+        etab.activite_principale || unite.activite_principale || ""
+      );
+      const codePostal = cleanText(etab.code_postal || siege.code_postal || "");
+      const ville = cleanText(etab.libelle_commune || siege.libelle_commune || "");
+      const adresse = cleanText(etab.adresse || siege.adresse || "");
+      const siret = cleanText(etab.siret || "");
+      const dedupeKey = siret || `${nomBrut.toLowerCase()}|${codePostal}|${ville.toLowerCase()}`;
+      if (seenKeys.has(dedupeKey)) continue;
+      seenKeys.add(dedupeKey);
+
+      out.push({
+        nom: formatTitleCaseFr(nomBrut),
+        classes: `${naf} ${nomBrut}`.trim(),
+        codePostal,
+        ville,
+        codeInsee: cleanText(etab.commune || siege.commune || ""),
+        adresse,
+        latitude: num(etab.latitude ?? siege.latitude),
+        longitude: num(etab.longitude ?? siege.longitude),
+        source: "sirene",
+        url: siret
+          ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
+          : "https://recherche-entreprises.api.gouv.fr/",
+      });
+    }
+  }
+  return out;
+}
+
 async function fromSireneTourisme(dept) {
   const resultsOut = [];
+  const seenKeys = new Set();
   const perPage = 25;
   const nafParam = SIRENE_TOURISME_NAF.join(",");
 
@@ -383,60 +446,46 @@ async function fromSireneTourisme(dept) {
         retries: 2,
         timeoutMs: 12000,
         label: `Tourisme SIRENE (${dept}, page=${page})`,
-        cacheNamespace: "tourisme-sirene-v1",
+        cacheNamespace: "tourisme-sirene-v2",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       const json = await res.json();
-      const results = Array.isArray(json.results) ? json.results : [];
-      if (results.length === 0) break;
-
-      for (const unite of results) {
-        const siege = unite.siege || {};
-        const matchingList =
-          Array.isArray(unite.matching_etablissements) &&
-          unite.matching_etablissements.length > 0
-            ? unite.matching_etablissements
-            : [siege];
-
-        for (const etab of matchingList) {
-          const deptEtab = cleanText(etab.departement || siege.departement || "");
-          if (deptEtab && deptEtab !== dept) continue;
-
-          const nomBrut = cleanText(
-            etab.nom_commercial ||
-              etab.enseigne ||
-              unite.nom_complet ||
-              unite.nom_raison_sociale ||
-              ""
-          );
-          if (!nomBrut) continue;
-
-          const naf = cleanText(
-            etab.activite_principale || unite.activite_principale || ""
-          );
-          const codePostal = cleanText(etab.code_postal || siege.code_postal || "");
-          const ville = cleanText(etab.libelle_commune || siege.libelle_commune || "");
-          const adresse = cleanText(etab.adresse || siege.adresse || "");
-
-          resultsOut.push({
-            nom: formatTitleCaseFr(nomBrut),
-            classes: naf,
-            codePostal,
-            ville,
-            codeInsee: cleanText(etab.commune || siege.commune || ""),
-            adresse,
-            latitude: num(etab.latitude ?? siege.latitude),
-            longitude: num(etab.longitude ?? siege.longitude),
-            source: "sirene",
-            url: "https://recherche-entreprises.api.gouv.fr/",
-          });
-        }
-      }
+      const extracted = extractSireneEtablissements(json, dept, seenKeys);
+      resultsOut.push(...extracted);
 
       const totalPages = Number(json.total_pages || 1);
-      if (page >= totalPages) break;
+      const batchLen = Array.isArray(json.results) ? json.results.length : 0;
+      if (batchLen === 0 || page >= totalPages) break;
     } catch {
       break;
+    }
+  }
+
+  for (const q of SIRENE_EXTRA_QUERIES) {
+    for (let page = 1; page <= 5; page += 1) {
+      const url = `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(
+        q
+      )}&departement=${encodeURIComponent(
+        dept
+      )}&etat_administratif=A&page=${page}&per_page=${perPage}`;
+      try {
+        const res = await fetchWithRetry(url, {
+          retries: 1,
+          timeoutMs: 12000,
+          label: `Tourisme SIRENE q="${q}" (${dept}, page=${page})`,
+          cacheNamespace: "tourisme-sirene-q-v1",
+          cacheMaxAgeMs: 24 * 3600 * 1000,
+        });
+        const json = await res.json();
+        const extracted = extractSireneEtablissements(json, dept, seenKeys);
+        resultsOut.push(...extracted);
+
+        const totalPages = Number(json.total_pages || 1);
+        const batchLen = Array.isArray(json.results) ? json.results.length : 0;
+        if (batchLen === 0 || page >= totalPages) break;
+      } catch {
+        break;
+      }
     }
   }
 
@@ -466,6 +515,8 @@ async function fromOsm(dept) {
     return [{
       nom: formatTitleCaseFr(t.name),
       classes: t.information === "office" ? "TouristInformationCenter" : t.tourism || "",
+      codePostal: cleanText(t["addr:postcode"] || ""),
+      ville: cleanText(t["addr:city"] || ""),
       adresse: cleanText([t["addr:housenumber"], t["addr:street"]].filter(Boolean).join(" ")),
       latitude: el.lat ?? el.center?.lat,
       longitude: el.lon ?? el.center?.lon,
@@ -485,9 +536,31 @@ async function fromOsm(dept) {
 
 const coeur = (s) =>
   norm(s)
-    .replace(/\b(le|la|les|l|de|du|des|d|hotel|camping|gite|chambres?|hotes?)\b/g, " ")
+    .replace(/\b(le|la|les|l|de|du|des|d|hotel|camping|gite|chambres?|maison|hotes?)\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+
+function resolveCommuneForTourisme(r, parCode, parNom, communesBase) {
+  if (r.codeInsee && parCode.has(r.codeInsee)) {
+    return parCode.get(r.codeInsee);
+  }
+  if (r.ville && parNom.has(nomCommune(r.ville))) {
+    return parNom.get(nomCommune(r.ville));
+  }
+  if (r.codePostal) {
+    const cpMatches = communesBase.filter(
+      (c) =>
+        c.codePostal === r.codePostal ||
+        (Array.isArray(c.codesPostaux) && c.codesPostaux.includes(r.codePostal))
+    );
+    if (cpMatches.length === 1) return cpMatches[0];
+    if (cpMatches.length > 1 && r.ville) {
+      const exact = cpMatches.find((c) => nomCommune(c.nom) === nomCommune(r.ville));
+      if (exact) return exact;
+    }
+  }
+  return null;
+}
 
 export async function collectTourisme(deptCode, communesBase) {
   const tStart = Date.now();
@@ -524,10 +597,7 @@ export async function collectTourisme(deptCode, communesBase) {
     if (!fam) return null;
     const sType = detectSousType(r.nom, r.classes, fam);
 
-    let commune =
-      (r.codeInsee && parCode.get(r.codeInsee)) ||
-      (r.ville && parNom.get(nomCommune(r.ville))) ||
-      null;
+    let commune = resolveCommuneForTourisme(r, parCode, parNom, communesBase);
 
     if (!commune && Number.isFinite(r.latitude) && Number.isFinite(r.longitude)) {
       commune = await resolveCommuneByCoords(
@@ -538,9 +608,38 @@ export async function collectTourisme(deptCode, communesBase) {
       );
     }
 
+    let { adresse, codePostal, latitude, longitude } = r;
+
+    if (!commune && (adresse || r.ville || codePostal)) {
+      const probeKey = `probe|${cleanText(adresse || "")}|${cleanText(r.ville || "")}|${cleanText(codePostal || "")}`;
+      if (!banCache.has(probeKey)) {
+        banCache.set(
+          probeKey,
+          (async () => {
+            try {
+              const queryText = [adresse, codePostal, r.ville].filter(Boolean).join(" ").trim();
+              if (!queryText) return null;
+              return await geocodeAndVerifyCommune({
+                adresse: queryText,
+                codePostalFallback: codePostal,
+              });
+            } catch {
+              return null;
+            }
+          })()
+        );
+      }
+      const probeBan = await banCache.get(probeKey);
+      if (probeBan?.codeInsee && parCode.has(probeBan.codeInsee)) {
+        commune = parCode.get(probeBan.codeInsee);
+        codePostal = probeBan.codePostal || codePostal;
+        latitude = Number.isFinite(probeBan.latitude) ? probeBan.latitude : latitude;
+        longitude = Number.isFinite(probeBan.longitude) ? probeBan.longitude : longitude;
+      }
+    }
+
     if (!commune) return null;
 
-    let { adresse, codePostal, latitude, longitude } = r;
     if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
       const banKey = `${commune.code}|${cleanText(adresse || commune.nom)}|${codePostal || commune.codePostal || ""}`;
       if (!banCache.has(banKey)) {
