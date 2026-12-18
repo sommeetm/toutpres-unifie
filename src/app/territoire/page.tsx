@@ -159,8 +159,17 @@ interface GeoCommuneResponseItem {
   };
 }
 
+interface SuggestionItem {
+  key: string;
+  label: string;
+  meta?: string;
+  distanceLabel: string | null;
+  distanceKm: number;
+}
+
 const SERVICES_PAGE_SIZE = 12;
 const DEFAULT_MAX_DISTANCE_KM = 15;
+const MAX_SUGGESTIONS = 8;
 
 const AUTO_EXPAND_CATEGORIES = new Set([
   "decheterie",
@@ -1076,6 +1085,7 @@ export default function TerritoirePage() {
   const [communeQuery, setCommuneQuery] = useState<string>("");
   const [remoteCommunes, setRemoteCommunes] = useState<CommuneIndexItem[]>([]);
   const [serviceQuery, setServiceQuery] = useState<string>("");
+  const [searchFocused, setSearchFocused] = useState<boolean>(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [maxDistanceKm, setMaxDistanceKm] = useState<number | null>(
     DEFAULT_MAX_DISTANCE_KM
@@ -1092,6 +1102,7 @@ export default function TerritoirePage() {
 
   const communeAbortRef = useRef<AbortController | null>(null);
   const syncedLocKeyRef = useRef<string>("");
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const lat = localisation?.lat;
@@ -1553,6 +1564,70 @@ export default function TerritoirePage() {
     matchesServiceFilters,
   ]);
 
+  // Suggestions d'autocomplétion respectant la proximité et le rayon actif
+  const searchSuggestions = useMemo<SuggestionItem[]>(() => {
+    const qNorm = normalizeSearch(serviceQuery);
+    if (!qNorm || !selectedCommune || !communeDetail) return [];
+
+    const seen = new Set<string>();
+    const list: SuggestionItem[] = [];
+
+    for (const item of communeServices) {
+      const dist = item.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      const distLabel = formatDistanceLabel(dist);
+      const sousType = resolveSousType(item);
+      const title = formatDisplayTitle(item.nom);
+
+      // 1. Suggestion sur le sous-type (métier) s'il correspond
+      if (sousType) {
+        const subKey = `sub:${normalizeSearch(sousType)}`;
+        if (
+          !seen.has(subKey) &&
+          (normalizeSearch(sousType).includes(qNorm) ||
+            matchesQueryTokens(normalizeSearch(sousType), serviceQuery))
+        ) {
+          seen.add(subKey);
+          list.push({
+            key: subKey,
+            label: sousType,
+            meta: item.categorie,
+            distanceLabel: distLabel,
+            distanceKm: dist,
+          });
+        }
+      }
+
+      // 2. Suggestion sur le nom du service
+      const titleKey = `nom:${normalizeSearch(title)}`;
+      if (!seen.has(titleKey)) {
+        seen.add(titleKey);
+        list.push({
+          key: titleKey,
+          label: title,
+          meta: sousType || item.categorie,
+          distanceLabel: distLabel,
+          distanceKm: dist,
+        });
+      }
+
+      if (list.length >= MAX_SUGGESTIONS * 2) break;
+    }
+
+    list.sort((a, b) => {
+      const aStarts = normalizeSearch(a.label).startsWith(qNorm) ? 0 : 1;
+      const bStarts = normalizeSearch(b.label).startsWith(qNorm) ? 0 : 1;
+      if (aStarts !== bStarts) return aStarts - bStarts;
+      return a.distanceKm - b.distanceKm;
+    });
+
+    return list.slice(0, MAX_SUGGESTIONS);
+  }, [communeServices, communeDetail, selectedCommune, serviceQuery]);
+
+  const showSuggestions =
+    searchFocused &&
+    serviceQuery.trim().length > 0 &&
+    searchSuggestions.length > 0;
+
   const visibleServices = useMemo(
     () => communeServices.slice(0, visibleCount),
     [communeServices, visibleCount]
@@ -1583,6 +1658,12 @@ export default function TerritoirePage() {
     setUserCoords(null);
     setGeoInfo(null);
     setPickerOpen(false);
+  }
+
+  function handlePickSuggestion(label: string) {
+    setServiceQuery(label);
+    setSearchFocused(false);
+    searchInputRef.current?.blur();
   }
 
   async function selectCommuneByCoords(lat: number, lon: number) {
@@ -1863,25 +1944,77 @@ export default function TerritoirePage() {
 
           <div className="relative">
             <Search
-              className="w-5 h-5 text-ink-soft absolute left-4 top-1/2 -translate-y-1/2"
+              className="w-5 h-5 text-ink-soft absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden
             />
             <input
+              ref={searchInputRef}
               type="text"
               value={serviceQuery}
-              onChange={(e) => setServiceQuery(e.target.value)}
+              onChange={(e) => {
+                setServiceQuery(e.target.value);
+                setSearchFocused(true);
+              }}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  setSearchFocused(false);
+                }
+              }}
+              autoComplete="off"
+              aria-autocomplete="list"
+              aria-expanded={showSuggestions}
               placeholder="Rechercher un service, métier (kiné, menuisier, mairie...)"
               className={`h-12 w-full pl-11 pr-10 rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
             />
             {serviceQuery && (
               <button
                 type="button"
-                onClick={() => setServiceQuery("")}
+                onClick={() => {
+                  setServiceQuery("");
+                  setSearchFocused(false);
+                }}
                 aria-label="Effacer la recherche"
                 className={`min-h-10 min-w-10 flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
               >
                 <X className="w-4 h-4" aria-hidden />
               </button>
+            )}
+
+            {showSuggestions && (
+              <ul
+                role="listbox"
+                aria-label="Suggestions de recherche"
+                className="absolute z-30 left-0 right-0 mt-1.5 rounded-card bg-surface border border-line shadow-card overflow-hidden divide-y divide-line"
+              >
+                {searchSuggestions.map((s) => (
+                  <li key={s.key} role="option" aria-selected={false}>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        handlePickSuggestion(s.label);
+                      }}
+                      className={`w-full px-4 py-2.5 text-left hover:bg-primary-tint transition flex items-center justify-between gap-3 cursor-pointer ${focusClass}`}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-small font-display font-bold text-ink truncate">
+                          {s.label}
+                        </p>
+                        {s.meta && (
+                          <p className="text-xs text-ink-soft truncate">
+                            {s.meta}
+                          </p>
+                        )}
+                      </div>
+                      <span className="shrink-0 text-xs font-display font-bold text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                        {s.distanceLabel ?? "Sur place"}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
 
