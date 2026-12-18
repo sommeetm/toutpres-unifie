@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="flex min-h-dvh flex-col bg-sable pb-20 font-sans text-body text-ink antialiased">
-        <InstallAppBanner />
+        <InstallTopBanner />
         <AppHeader />
 
         <main className="flex-1">{children}</main>
