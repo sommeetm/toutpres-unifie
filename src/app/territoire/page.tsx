@@ -566,6 +566,12 @@ function normalizeSearch(str: string): string {
     .trim();
 }
 
+function normalizePhoneHref(raw?: string | null): string | null {
+  if (!raw) return null;
+  const digits = String(raw).replace(/[^+\d]/g, "");
+  return digits.length >= 8 ? digits : null;
+}
+
 function isServiceOnSelectedCommune(
   srv: {
     implantationCommuneInsee?: string;
@@ -588,7 +594,8 @@ function isServiceOnSelectedCommune(
   const normImpl = normalizeSearch(srv.implantationCommuneNom || "");
   const normOrigin = normalizeSearch(srv.communeOrigineNom || "");
   return Boolean(
-    normSelected && (normImpl === normSelected || (!normImpl && normOrigin === normSelected))
+    normSelected &&
+      (normImpl === normSelected || (!normImpl && normOrigin === normSelected))
   );
 }
 
@@ -966,6 +973,7 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
   const thumbUrl = !imgFailed ? normalizeExternalUrl(srv.imageUrl) : null;
   const cleanAddress = formatCleanAddress(srv.adresse);
   const directionsUrl = buildDirectionsUrl(displayTitle, cleanAddress);
+  const phoneHref = normalizePhoneHref(srv.telephone);
   const communeImplantation =
     srv.implantationCommuneNom || srv.communeOrigineNom || "";
   const isNearbyService = Boolean(
@@ -1042,16 +1050,24 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
         horairesOuverture={srv.horairesOuverture}
       />
 
-      {(srv.telephone || directionsUrl) && (
+      {(phoneHref || directionsUrl) && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
-          {srv.telephone && (
+          {phoneHref ? (
             <a
-              href={`tel:${srv.telephone.replace(/\s+/g, "")}`}
+              href={`tel:${phoneHref}`}
               className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
             >
               <Phone className="w-4 h-4 shrink-0" aria-hidden />
               <span>Appeler</span>
             </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-sable border border-line text-ink-soft text-small font-display font-bold"
+            >
+              <Phone className="w-4 h-4 shrink-0 opacity-60" aria-hidden />
+              <span>N° indisponible</span>
+            </span>
           )}
           {directionsUrl && (
             <a
