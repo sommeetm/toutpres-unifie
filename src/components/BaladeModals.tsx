@@ -14,10 +14,15 @@ import {
   Route,
   AlertTriangle,
   Sparkles,
+  Accessibility,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import VignetteSatellite from "@/components/VignetteSatellite";
-import type { LieuOuBalade, TypeEntite } from "@/types/balade";
+import type {
+  AccessibilitePmr,
+  LieuOuBalade,
+  TypeEntite,
+} from "@/types/balade";
 
 const DEPT_NAMES: Record<string, string> = {
   "80": "Somme (80)",
@@ -218,6 +223,8 @@ export function FicheDetailModal({
     };
   }, [item, allItems, texteDetail]);
 
+  const showPmrBadge = item.pmr === "yes" || item.pmr === "limited";
+
   return (
     <div
       className="fixed inset-0 z-[1200] flex items-end justify-center bg-ink/50 p-0 sm:items-center sm:p-4"
@@ -254,6 +261,18 @@ export function FicheDetailModal({
             {typeof item.denivelePositifM === "number" && (
               <span className="rounded-[14px] bg-sable px-2.5 py-1 font-display text-xs font-bold text-ink">
                 +{item.denivelePositifM} m D+
+              </span>
+            )}
+            {showPmrBadge && (
+              <span
+                className={`inline-flex items-center gap-1 rounded-[14px] px-2.5 py-1 text-xs font-bold ${
+                  item.pmr === "yes"
+                    ? "bg-meteo-tint text-meteo"
+                    : "bg-sable text-ink-soft"
+                }`}
+              >
+                <Accessibility size={13} aria-hidden />
+                {item.pmr === "yes" ? "Accessible PMR" : "PMR partiel"}
               </span>
             )}
             {item.traceApproximatif && (
@@ -304,6 +323,21 @@ export function FicheDetailModal({
             <p className="text-ink-soft">
               Site référencé ({item.categorie.toLowerCase()}). Accessible en
               visite libre toute l&apos;année.
+            </p>
+          )}
+          {showPmrBadge && (
+            <p className="mt-3 flex items-start gap-1.5 text-small text-ink">
+              <Accessibility
+                size={16}
+                aria-hidden
+                className="mt-0.5 flex-none text-meteo"
+              />
+              <span>
+                {item.pmr === "yes"
+                  ? "Aménagement ou accès PMR signalé."
+                  : "Accès PMR partiel ou sous conditions."}
+                {item.pmrNote ? ` ${item.pmrNote}` : ""}
+              </span>
             </p>
           )}
           <p className="mt-3 text-small text-ink-soft">
@@ -457,6 +491,7 @@ export function ProposerLieuModal({
   const [lat, setLat] = useState("");
   const [lon, setLon] = useState("");
   const [distanceKm, setDistanceKm] = useState("");
+  const [pmr, setPmr] = useState<"" | AccessibilitePmr>("");
   const [description, setDescription] = useState("");
   const [auteurNom, setAuteurNom] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -510,7 +545,7 @@ export function ProposerLieuModal({
       : null;
 
     setSubmitting(true);
-    const { error } = await supabase.from("balades_patrimoine_somme").insert({
+    const payload = {
       titre: capFirst(titre),
       type,
       categorie,
@@ -521,7 +556,19 @@ export function ProposerLieuModal({
       description: description.trim() || null,
       auteur_nom: auteurNom.trim() || null,
       statut: "en_attente",
+    };
+
+    let { error } = await supabase.from("balades_patrimoine_somme").insert({
+      ...payload,
+      ...(pmr ? { pmr } : {}),
     });
+
+    if (error && pmr && /column|pmr/i.test(error.message)) {
+      ({ error } = await supabase
+        .from("balades_patrimoine_somme")
+        .insert(payload));
+    }
+
     setSubmitting(false);
 
     if (error) {
@@ -540,6 +587,7 @@ export function ProposerLieuModal({
     setLat("");
     setLon("");
     setDistanceKm("");
+    setPmr("");
     setDescription("");
     setAuteurNom("");
     onClose();
@@ -656,7 +704,7 @@ export function ProposerLieuModal({
               />
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-3">
               <div>
                 <label className="block text-small font-bold text-ink">
                   Commune *
@@ -666,14 +714,14 @@ export function ProposerLieuModal({
                   required
                   value={commune}
                   onChange={(e) => setCommune(e.target.value)}
-                  placeholder="Ex. Amiens, Beauvais, Saint-Quentin..."
+                  placeholder="Ex. Amiens, Beauvais..."
                   className="mt-1 min-h-11 w-full rounded-control border border-line bg-sable px-3 text-body text-ink"
                 />
               </div>
 
               <div>
                 <label className="block text-small font-bold text-ink">
-                  Distance (km, optionnel)
+                  Distance (km, opt.)
                 </label>
                 <input
                   type="text"
@@ -683,6 +731,24 @@ export function ProposerLieuModal({
                   placeholder="Ex. 6.5"
                   className="mt-1 min-h-11 w-full rounded-control border border-line bg-sable px-3 text-body text-ink"
                 />
+              </div>
+
+              <div>
+                <label className="block text-small font-bold text-ink">
+                  Accès PMR (opt.)
+                </label>
+                <select
+                  value={pmr}
+                  onChange={(e) =>
+                    setPmr(e.target.value as "" | AccessibilitePmr)
+                  }
+                  className="mt-1 min-h-11 w-full rounded-control border border-line bg-sable px-3 text-body text-ink"
+                >
+                  <option value="">Non renseigné</option>
+                  <option value="yes">Accessible PMR</option>
+                  <option value="limited">Accès partiel</option>
+                  <option value="no">Non accessible</option>
+                </select>
               </div>
             </div>
 
