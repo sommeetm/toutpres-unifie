@@ -393,9 +393,66 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-function getItemTitle(item: LieuOuBalade): string {
+function getRawItemTitle(item: LieuOuBalade): string {
   const ext = item as BaladeJsonExtension;
   return String(ext.titre || ext.title || ext.name || "Lieu à découvrir").trim();
+}
+
+function isVagueStopLabel(title: string, category?: string): boolean {
+  const normTitle = normalizeStr(title);
+  const normCat = normalizeStr(category || "");
+  if (
+    /^(quartier|gare|halte|chemin|route|rue|avenue|impasse|voie|lotissement|secteur|zone)\b/.test(
+      normTitle
+    )
+  ) {
+    return true;
+  }
+  if (
+    /(quartier|gare|voie|chemin|rue|suburb|neighbourhood)/.test(normCat) &&
+    !/sentier|randonnee|voie verte|veloroute|boucle/.test(normCat)
+  ) {
+    return true;
+  }
+  // Ex. "Saint-Roch" seul sans type ni mot-clé patrimonial
+  const words = normTitle.split(/[\s-]+/).filter(Boolean);
+  if (
+    words.length <= 2 &&
+    !/abbaye|eglise|cathedrale|chateau|musee|parc|bois|foret|baie|moulin|beffroi|citadelle|fort|pont|lac|etang|marais|jardin|chapelle/.test(
+      normTitle
+    ) &&
+    !normCat
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function formatDisplayStopLabel(item: LieuOuBalade): string {
+  const rawTitle = getRawItemTitle(item);
+  const cat = String(item.categorie || "").trim();
+  const commune = String(item.commune || "").trim();
+  const normTitle = normalizeStr(rawTitle);
+  const normCat = normalizeStr(cat);
+
+  if (normCat && !normTitle.includes(normCat) && isVagueStopLabel(rawTitle, cat)) {
+    return `${cat} — ${rawTitle}`;
+  }
+  if (isVagueStopLabel(rawTitle, cat) && commune) {
+    return `${rawTitle} (${commune})`;
+  }
+  return rawTitle;
+}
+
+function getStopSubtitle(leg: RouteLegDetail): string {
+  if (leg.kind === "circuit") {
+    return `Boucle de la fiche${
+      leg.traceApproximatif ? " • tracé indicatif" : ""
+    }`;
+  }
+  if (leg.kind === "return") return "Retour au point de départ";
+  if (leg.kind === "approach") return "Trajet d'approche depuis le départ";
+  return "Étape intermédiaire";
 }
 
 function escapeXml(str: string): string {
@@ -417,7 +474,10 @@ function extractMeasuredElevationGainM(item: LieuOuBalade): number | null {
   ];
   for (const val of candidates) {
     if (typeof val === "number" && Number.isFinite(val) && val >= 0) {
-      return Math.round(val);
+      const rounded = Math.round(val);
+      // Garde-fou contre les valeurs aberrantes sur fiche
+      if (rounded > 3500) return null;
+      return rounded;
     }
   }
   return null;
@@ -447,7 +507,7 @@ function extractCircuitDistanceKm(item: LieuOuBalade): number | null {
     return ext.distance;
   }
 
-  const rawText = `${ext.distance || ""} ${ext.longueur || ""} ${getItemTitle(
+  const rawText = `${ext.distance || ""} ${ext.longueur || ""} ${getRawItemTitle(
     item
   )} ${item.description || ""}`;
   const match = rawText.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
@@ -524,6 +584,7 @@ interface Candidate {
   ficheLevel: LevelId | null;
   isCircuit: boolean;
   isPatrimoine: boolean;
+  isVague: boolean;
   modes: ModePratique[];
   normCat: string;
   normTitleAndCat: string;
@@ -542,7 +603,8 @@ function buildCandidates(items: LieuOuBalade[]): Candidate[] {
       continue;
     }
     const ext = it as BaladeJsonExtension;
-    const title = getItemTitle(it);
+    const rawTitle = getRawItemTitle(it);
+    const title = formatDisplayStopLabel(it);
     const isCircuit = isPrebuiltCircuit(it);
     const dist = extractCircuitDistanceKm(it);
     const rawDiff = normalizeStr(String(ext.difficulte || ""));
@@ -568,7 +630,7 @@ function buildCandidates(items: LieuOuBalade[]): Candidate[] {
 
     out.push({
       item: it,
-      uid: `${ext.id ?? title}@${it.lat.toFixed(5)},${it.lon.toFixed(5)}`,
+      uid: `${ext.id ?? rawTitle}@${it.lat.toFixed(5)},${it.lon.toFixed(5)}`,
       title,
       lat: it.lat,
       lon: it.lon,
@@ -580,6 +642,7 @@ function buildCandidates(items: LieuOuBalade[]): Candidate[] {
           : null,
       isCircuit,
       isPatrimoine: ext.type === "patrimoine",
+      isVague: !isCircuit && isVagueStopLabel(rawTitle, it.categorie),
       modes: getEffectiveModes(it),
       normCat: normalizeStr(it.categorie || ""),
       normTitleAndCat: normalizeStr(`${it.categorie || ""} ${title}`),
@@ -652,7 +715,10 @@ function evaluateRouteDifficulty(params: {
   const measured = loops.filter((s) => s.dplus !== null);
   const elevationGainM =
     measured.length > 0
-      ? Math.round(measured.reduce((sum, s) => sum + (s.dplus ?? 0), 0))
+      ? Math.min(
+          2500,
+          Math.round(measured.reduce((sum, s) => sum + (s.dplus ?? 0), 0))
+        )
       : null;
 
   const kmRank = rankByKm(totalDistanceKm, mode);
@@ -897,6 +963,9 @@ function buildStops(params: {
   const filteredPool = pool.filter(withinRadius);
   if (filteredPool.length === 0) return null;
 
+  const preferredPool = filteredPool.filter((c) => !c.isVague);
+  const effectivePool = preferredPool.length >= 2 ? preferredPool : filteredPool;
+
   const shuffleWithRng = (list: Candidate[]) => {
     const copy = [...list];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -907,13 +976,17 @@ function buildStops(params: {
   };
 
   const circuits = includeExistingLoops
-    ? shuffleWithRng(filteredPool.filter((c) => c.loopKm > 0 || c.isCircuit))
+    ? shuffleWithRng(effectivePool.filter((c) => c.loopKm > 0 || c.isCircuit))
     : [];
   const patrimoineSpots = shuffleWithRng(
-    filteredPool.filter((c) => c.loopKm === 0 && !c.isCircuit && c.isPatrimoine)
+    effectivePool.filter(
+      (c) => c.loopKm === 0 && !c.isCircuit && c.isPatrimoine
+    )
   );
   const natureOrOtherSpots = shuffleWithRng(
-    filteredPool.filter((c) => c.loopKm === 0 && !c.isCircuit && !c.isPatrimoine)
+    effectivePool.filter(
+      (c) => c.loopKm === 0 && !c.isCircuit && !c.isPatrimoine
+    )
   );
 
   const sample: Candidate[] = [];
@@ -975,9 +1048,15 @@ function buildStops(params: {
         }
       }
       if (bestKm <= maxKm) {
-        const bonus =
+        const circuitBonus =
           includeExistingLoops && (c.loopKm > 0 || c.isCircuit) ? -2.0 : 0;
-        options.push({ c, pos: bestPos, km: bestKm, bonus });
+        const vaguePenalty = c.isVague ? 4.0 : 0;
+        options.push({
+          c,
+          pos: bestPos,
+          km: bestKm,
+          bonus: circuitBonus + vaguePenalty,
+        });
       }
     }
     if (options.length === 0) break;
@@ -1237,11 +1316,12 @@ function generateIdea(p: GenerateParams): WalkIdea {
         includeExistingLoops && stops.some((s) => s.loopKm > 0 || s.isCircuit)
           ? -2.0
           : 0;
+      const vaguePenalty = stops.reduce((sum, s) => sum + (s.isVague ? 4.0 : 0), 0);
       found.push({
         stops,
         km,
         legs,
-        score: g * 10 + Math.abs(km - target) + circuitBonus,
+        score: g * 10 + Math.abs(km - target) + circuitBonus + vaguePenalty,
       });
     }
     if (found.length === 0) return null;
@@ -1482,7 +1562,7 @@ function buildGpxXml(idea: WalkIdea): string {
     points.push({
       lat: stop.lat,
       lon: stop.lon,
-      name: `Étape ${idx + 1} : ${getItemTitle(stop)}`,
+      name: `Étape ${idx + 1} : ${formatDisplayStopLabel(stop)}`,
     });
   });
   const wptList = [...points];
@@ -2353,17 +2433,7 @@ export default function WalkGenerator({
                                   : "text-ink-soft"
                               }`}
                             >
-                              {leg.kind === "circuit"
-                                ? `Boucle de la fiche${
-                                    leg.traceApproximatif
-                                      ? " • tracé indicatif"
-                                      : ""
-                                  }`
-                                : leg.kind === "return"
-                                ? "Retour au point de départ"
-                                : leg.kind === "approach"
-                                ? "Trajet d'approche depuis le départ"
-                                : "Étape intermédiaire"}
+                              {getStopSubtitle(leg)}
                             </p>
                           </div>
                           <span
