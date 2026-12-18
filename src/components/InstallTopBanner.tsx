@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Smartphone, X } from "lucide-react";
+import { useLocalisation } from "@/lib/useLocalisation";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -24,10 +25,14 @@ function formatDeCommune(commune?: string | null): string {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 
-  return /^[aeiouyh]/.test(normalized) ? `d'${clean}` : `de ${clean}`;
+  // Élision devant voyelle ou h muet (ex. Amiens -> d'Amiens, Hangest -> d'Hangest)
+  const startsWithVowelOrH = /^[aeiouyh]/.test(normalized);
+  return startsWithVowelOrH ? `d'${clean}` : `de ${clean}`;
 }
 
 export function InstallTopBanner({ commune }: InstallTopBannerProps) {
+  const { localisation } = useLocalisation();
+
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
@@ -112,7 +117,10 @@ export function InstallTopBanner({ commune }: InstallTopBannerProps) {
 
   if (installed || !visible) return null;
 
-  const deCommune = formatDeCommune(commune);
+  const activeCommune =
+    commune ??
+    (localisation.source !== "defaut" ? localisation.commune : undefined);
+  const deCommune = formatDeCommune(activeCommune);
   const brandLabel = deCommune ? `Tout près ${deCommune}` : "Tout près !";
 
   return (
