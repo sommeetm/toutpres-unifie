@@ -88,6 +88,68 @@ const HEALTH_MINOR_WORDS = new Set([
   "ou",
 ]);
 
+function pickRawPhone(record) {
+  if (!record || typeof record !== "object") return "";
+  const candidates = [
+    record.telephone,
+    record.tel,
+    record.phone,
+    record.telephone_standard,
+    record.telephone_accueil,
+    record["contact:phone"],
+    record.num_tel,
+    record.numero_telephone,
+  ];
+  for (const val of candidates) {
+    if (typeof val === "string" && val.trim()) {
+      const trimmed = val.trim();
+      if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          const list = Array.isArray(parsed) ? parsed : [parsed];
+          for (const entry of list) {
+            const candidate =
+              typeof entry === "string" ? entry : entry?.valeur || entry?.value;
+            if (typeof candidate === "string" && candidate.trim()) {
+              return candidate.trim();
+            }
+          }
+        } catch {
+          // ignore
+        }
+      }
+      return trimmed;
+    }
+    if (Array.isArray(val) && val.length > 0) {
+      for (const entry of val) {
+        const candidate =
+          typeof entry === "string" ? entry : entry?.valeur || entry?.value;
+        if (typeof candidate === "string" && candidate.trim()) {
+          return candidate.trim();
+        }
+      }
+    }
+  }
+  return "";
+}
+
+function normalizePhoneSafe(raw) {
+  const cleaned = cleanText(raw || "");
+  if (!cleaned) return null;
+  const formatted = formatPhoneFr(cleaned);
+  if (formatted) return formatted;
+  const digits = cleaned.replace(/[^\d+]/g, "");
+  if (/^(?:\+33|0033|0)[1-9]\d{8}$/.test(digits)) {
+    const national = digits.startsWith("+33")
+      ? `0${digits.slice(3)}`
+      : digits.startsWith("0033")
+        ? `0${digits.slice(4)}`
+        : digits;
+    return national.replace(/(\d{2})(?=\d)/g, "$1 ").trim();
+  }
+  return null;
+}
+
 function expandHealthAbbreviations(rawName) {
   let cleaned = cleanText(String(rawName || ""));
   if (!cleaned) return "";
@@ -311,9 +373,7 @@ function normalizeHealthRecord(item) {
     ...item,
     nom: formattedNom,
     sousType: inferHealthSpecialite({ ...item, nom: formattedNom }),
-    telephone: item.telephone
-      ? formatPhoneFr(item.telephone) || item.telephone
-      : null,
+    telephone: item.telephone ? normalizePhoneSafe(item.telephone) : null,
   };
 }
 
@@ -461,7 +521,7 @@ function buildItemsFromPreExtracted(
     const voieClean = cleanText(row.voie || "");
     const complementClean = cleanText(row.complement || "");
     const raisonSocialeClean = formatHealthTitle(row.raison_sociale || "");
-    const tel = formatPhoneFr(row.telephone || "") || null;
+    const tel = normalizePhoneSafe(pickRawPhone(row));
     const specialiteLabel = resolveAmeliSpecialiteLabel(row);
 
     const adresseAffichee = cleanText(
@@ -735,7 +795,7 @@ function buildItemsFromPreExtracted(
       communeStrict: true,
       distanceKm: 0,
       gestionnaire: `Commune de ${commune.nom}`,
-      telephone: null,
+      telephone: normalizePhoneSafe(pickRawPhone(row)),
       email: null,
       siteWeb: null,
       latitude: commune.lat,
@@ -883,6 +943,8 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
               ? `sirene-sante-${siret}`
               : `sirene-sante-${communeCode}-${slugify(nom)}`;
 
+            const rawPhone = pickRawPhone(etab) || pickRawPhone(ent);
+
             const candidate = {
               id,
               idService: siret ? `siret:${siret}` : id,
@@ -901,7 +963,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
               distanceKm: 0,
               gestionnaire:
                 cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
-              telephone: null,
+              telephone: normalizePhoneSafe(rawPhone),
               email: null,
               siteWeb: null,
               latitude: Number.isFinite(lat) ? lat : commune.lat,
@@ -1056,8 +1118,7 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
           communeStrict: true,
           distanceKm: 0,
           gestionnaire: `Commune de ${commune.nom}`,
-          telephone:
-            formatPhoneFr(tags.phone || tags["contact:phone"] || "") || null,
+          telephone: normalizePhoneSafe(pickRawPhone(tags)),
           email:
             extractEmail(tags.email || tags["contact:email"] || "") || null,
           siteWeb:
@@ -1151,19 +1212,7 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
         );
         if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
-        let telephone = null;
-        try {
-          const tels =
-            typeof r.telephone === "string"
-              ? JSON.parse(r.telephone)
-              : r.telephone;
-          if (Array.isArray(tels) && tels[0]?.valeur) {
-            telephone = formatPhoneFr(tels[0].valeur) || null;
-          }
-        } catch {
-          telephone = null;
-        }
-
+        const telephone = normalizePhoneSafe(pickRawPhone(r));
         const email =
           extractEmail(
             r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail
@@ -1277,8 +1326,9 @@ function mergeItems(existing, incoming) {
   if (!merged.sousType && incoming.sousType) {
     merged.sousType = incoming.sousType;
   }
-  if (!merged.telephone && incoming.telephone)
+  if (!merged.telephone && incoming.telephone) {
     merged.telephone = incoming.telephone;
+  }
   if (!merged.email && incoming.email) merged.email = incoming.email;
   if (!merged.siteWeb && incoming.siteWeb) merged.siteWeb = incoming.siteWeb;
   if (!merged.siret && incoming.siret) merged.siret = incoming.siret;
@@ -1454,6 +1504,51 @@ export async function collectSante(deptCode, communesBase) {
     }
   }
 
+  // Enrichissement des numéros manquants par rapprochement (même commune + adresse/nom ou proximité <= 80 m)
+  const phonePool = directItems.filter((d) => Boolean(d.telephone));
+  let enrichedPhones = 0;
+
+  for (const item of directItems) {
+    if (item.telephone) continue;
+
+    const itemStreet = normalizeStreetKey(item.adresse || "");
+    const itemNom = normalizeKeyPart(item.nom || "");
+
+    const match = phonePool.find((src) => {
+      if (src.codeInsee && item.codeInsee && src.codeInsee !== item.codeInsee) {
+        return false;
+      }
+      const dist = distanceKm(
+        item.latitude,
+        item.longitude,
+        src.latitude,
+        src.longitude
+      );
+      const sameStreet =
+        Boolean(itemStreet) &&
+        normalizeStreetKey(src.adresse || "") === itemStreet;
+      const sameName =
+        Boolean(itemNom) &&
+        (normalizeKeyPart(src.nom || "").includes(itemNom) ||
+          itemNom.includes(normalizeKeyPart(src.nom || "")));
+
+      return (
+        (sameStreet && (sameName || item.type === src.type)) || dist <= 0.08
+      );
+    });
+
+    if (match?.telephone) {
+      item.telephone = match.telephone;
+      enrichedPhones += 1;
+      item.preuves = Array.from(
+        new Set([
+          ...(item.preuves || []),
+          `Téléphone rapproché depuis ${match.idService || match.nom}`,
+        ])
+      );
+    }
+  }
+
   let totalPublished = 0;
   let totalProximite = 0;
 
@@ -1543,7 +1638,7 @@ export async function collectSante(deptCode, communesBase) {
   }
 
   console.log(
-    `[Santé] ${directItems.length} établissements directs, ${totalPublished} fiches publiées (${totalProximite} de proximité) sur ${byInsee.size} communes.`
+    `[Santé] ${directItems.length} établissements directs (${enrichedPhones} tél. rapprochés), ${totalPublished} fiches publiées (${totalProximite} de proximité) sur ${byInsee.size} communes.`
   );
 
   return byInsee;
