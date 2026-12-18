@@ -236,7 +236,7 @@ function distanceKm(lat1, lon1, lat2, lon2) {
 function normalizeStreetKey(rawStreet) {
   return normalizeKeyPart(rawStreet || "")
     .replace(
-      /\b(rue|av|avenue|bd|boulevard|pl|place|all|allee|che|chemin|imp|impasse)\b/g,
+      /\b(rue|av|avenue|bd|boulevard|pl|place|all|allee|che|chemin|imp|impasse|rte|route)\b/g,
       " "
     )
     .replace(/\b(de|du|des|la|le|les|l)\b/g, " ")
@@ -263,7 +263,7 @@ function classifyAllowedHealthType(nomNorm, hint = "") {
     return null;
   }
 
-  if (/\b(veterinaire|clinique\s+veterinaire|veto)\b/.test(combined)) {
+  if (/\b(veterinaire|clinique\s+veterinaire|veto|univet)\b/.test(combined)) {
     return "veterinaire";
   }
 
@@ -776,25 +776,29 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
   const items = [];
   const seenSiret = new Set();
   const queries = [
-    { q: "pharmacie", maxPages: 8 },
-    { q: "maison de sante", maxPages: 4 },
-    { q: "maison medicale", maxPages: 4 },
-    { q: "centre hospitalier", maxPages: 3 },
-    { q: "veterinaire", maxPages: 6 },
-    { q: "clinique veterinaire", maxPages: 4 },
+    { q: "pharmacie", naf: null, maxPages: 8 },
+    { q: "maison de sante", naf: null, maxPages: 4 },
+    { q: "maison medicale", naf: null, maxPages: 4 },
+    { q: "centre hospitalier", naf: null, maxPages: 3 },
+    { q: "veterinaire", naf: "75.00Z", maxPages: 10 },
+    { q: "clinique veterinaire", naf: "75.00Z", maxPages: 6 },
+    { q: "univet", naf: "75.00Z", maxPages: 3 },
   ];
 
-  for (const { q, maxPages } of queries) {
+  for (const { q, naf, maxPages } of queries) {
     for (let page = 1; page <= maxPages; page++) {
       try {
+        const nafParam = naf
+          ? `&activite_principale=${encodeURIComponent(naf)}`
+          : "";
         const url = `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(
           q
-        )}&departement=${encodeURIComponent(deptCode)}&etat_administratif=A&per_page=25&page=${page}`;
+        )}${nafParam}&departement=${encodeURIComponent(deptCode)}&etat_administratif=A&per_page=25&page=${page}`;
         const res = await fetchWithRetry(url, {
           retries: 1,
           timeoutMs: 10000,
           label: `SIRENE Santé (${deptCode}, q=${q}, p=${page})`,
-          cacheNamespace: "sirene-sante-naf-v2",
+          cacheNamespace: "sirene-sante-naf-v3",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -820,14 +824,27 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
             const siret = cleanText(etab.siret || "");
             if (siret && seenSiret.has(siret)) continue;
 
-            const nom = formatHealthTitle(
+            const enseigne =
               (Array.isArray(etab.liste_enseignes) && etab.liste_enseignes[0]) ||
-                etab.nom_commercial ||
-                ent.nom_complet ||
-                ""
+              etab.enseigne_1 ||
+              etab.nom_commercial ||
+              "";
+            const raisonSociale =
+              ent.nom_raison_sociale || ent.nom_complet || "";
+            const nom = formatHealthTitle(
+              enseigne &&
+                normalizeKeyPart(raisonSociale).includes("univet") &&
+                !normalizeKeyPart(enseigne).includes("univet")
+                ? `${enseigne} — ${raisonSociale}`
+                : enseigne || raisonSociale
             );
-            const nomNorm = normalizeKeyPart(nom);
-            const type = classifyAllowedHealthType(nomNorm, q);
+
+            const nomNorm = normalizeKeyPart(`${nom} ${raisonSociale}`);
+            const inferredType =
+              naf === "75.00Z"
+                ? "veterinaire"
+                : classifyAllowedHealthType(nomNorm, q);
+            const type = inferredType;
             if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
             const commune = resolveCommune(
@@ -937,7 +954,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
 }
 
 async function fetchOsmSante(deptCode, communesBase, communesByCode) {
-  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"pharmacy|veterinary"](area.d);nwr["healthcare"~"centre|clinic|doctor|hospital|psychotherapist"](area.d);nwr["name"~"pharmacie|maison de sante|maison medicale|veterinaire|clinique veterinaire",i](area.d););out center tags;`;
+  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"pharmacy|veterinary"](area.d);nwr["healthcare"~"centre|clinic|doctor|hospital|psychotherapist"](area.d);nwr["name"~"pharmacie|maison de sante|maison medicale|veterinaire|clinique veterinaire|univet",i](area.d););out center tags;`;
   const endpoints = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
@@ -956,7 +973,7 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cacheNamespace: "overpass-sante-v3",
+        cacheNamespace: "overpass-sante-v4",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       const json = await res.json();
