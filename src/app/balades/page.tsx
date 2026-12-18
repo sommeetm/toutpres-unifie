@@ -44,7 +44,7 @@ async function loadBalades(): Promise<DonneesBalades> {
       : [];
 
     return {
-      departement: parsed.departement || "Somme (80) • Oise (60) • Aisne (02)",
+      departement: parsed.departement || "",
       departements: parsed.departements || ["80", "60", "02"],
       misAJourLe: parsed.misAJourLe || new Date().toISOString(),
       total: items.length,
@@ -52,7 +52,7 @@ async function loadBalades(): Promise<DonneesBalades> {
     };
   } catch {
     return {
-      departement: "Somme (80) • Oise (60) • Aisne (02)",
+      departement: "",
       departements: ["80", "60", "02"],
       misAJourLe: new Date().toISOString(),
       total: 0,
@@ -75,9 +75,6 @@ export default async function BaladesPage() {
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
       <header className="space-y-2">
-        <p className="text-small font-bold uppercase tracking-wide text-territoire">
-          {data.departement}
-        </p>
         <h1 className="font-display text-h1 font-extrabold text-ink">
           Balades &amp; Patrimoine
         </h1>
