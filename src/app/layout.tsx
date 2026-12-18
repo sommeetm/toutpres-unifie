@@ -107,8 +107,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </Link>
           </nav>
         </footer>
-
-        <WelcomeSlides />
         <BottomNav active="accueil" />
       </body>
     </html>
