@@ -350,6 +350,31 @@ const LOWER_WORDS = new Set([
   "ou",
 ]);
 
+const OSM_DAY_MAP: Record<string, string> = {
+  mo: "Lundi",
+  tu: "Mardi",
+  we: "Mercredi",
+  th: "Jeudi",
+  fr: "Vendredi",
+  sa: "Samedi",
+  su: "Dimanche",
+};
+
+const OSM_MONTH_MAP: Record<string, string> = {
+  jan: "janvier",
+  feb: "février",
+  mar: "mars",
+  apr: "avril",
+  may: "mai",
+  jun: "juin",
+  jul: "juillet",
+  aug: "août",
+  sep: "septembre",
+  oct: "octobre",
+  nov: "novembre",
+  dec: "décembre",
+};
+
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -756,11 +781,68 @@ function buildDirectionsUrl(
   )}`;
 }
 
+function formatTimeTokenFr(raw: string): string {
+  return raw
+    .replace(/\b(\d{1,2}):(\d{2})\b/g, "$1h$2")
+    .replace(/\s*-\s*/g, " - ")
+    .replace(/\s*,\s*/g, " / ")
+    .trim();
+}
+
+function formatHoraireLineFr(ligne: string): string {
+  const clean = ligne.trim();
+  if (!clean) return "";
+
+  if (clean.includes(" : ")) return clean;
+
+  if (/^24\/7$/i.test(clean)) {
+    return "Ouvert 24h/24 et 7j/7";
+  }
+
+  const phMatch = clean.match(/^PH\s+(.+)$/i);
+  if (phMatch) {
+    const val = phMatch[1].trim();
+    if (/^(off|closed)$/i.test(val)) return "Jours fériés : Fermé";
+    return `Jours fériés : ${formatTimeTokenFr(val)}`;
+  }
+
+  const dateMatch = clean.match(
+    /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s+(.+)$/i
+  );
+  if (dateMatch) {
+    const month = OSM_MONTH_MAP[dateMatch[1].toLowerCase()] || dateMatch[1];
+    const day = dateMatch[2];
+    const val = dateMatch[3].trim();
+    const label = `${day} ${month}`;
+    if (/^(off|closed)$/i.test(val)) return `${label} : Fermé`;
+    return `${label} : ${formatTimeTokenFr(val)}`;
+  }
+
+  const dayMatch = clean.match(
+    /^(Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(Mo|Tu|We|Th|Fr|Sa|Su))?\s+(.+)$/i
+  );
+  if (dayMatch) {
+    const startDay = OSM_DAY_MAP[dayMatch[1].toLowerCase()];
+    const endDay = dayMatch[2]
+      ? OSM_DAY_MAP[dayMatch[2].toLowerCase()]
+      : null;
+    const val = dayMatch[3].trim();
+    const label = endDay ? `${startDay} au ${endDay}` : startDay;
+    if (/^(off|closed)$/i.test(val)) return `${label} : Fermé`;
+    return `${label} : ${formatTimeTokenFr(val)}`;
+  }
+
+  return clean
+    .replace(/\boff\b|\bclosed\b/gi, "Fermé")
+    .replace(/\b(\d{1,2}):(\d{2})\b/g, "$1h$2");
+}
+
 function renderHoraireLigne(ligne: string) {
-  const sepIndex = ligne.indexOf(" : ");
+  const formatted = formatHoraireLineFr(ligne);
+  const sepIndex = formatted.indexOf(" : ");
   if (sepIndex > 0) {
-    const jour = ligne.slice(0, sepIndex).trim();
-    const heures = ligne.slice(sepIndex + 3).trim();
+    const jour = formatted.slice(0, sepIndex).trim();
+    const heures = formatted.slice(sepIndex + 3).trim();
     return (
       <>
         <span className="font-bold text-ink">{jour}</span>
@@ -769,7 +851,7 @@ function renderHoraireLigne(ligne: string) {
       </>
     );
   }
-  return <span className="text-ink-soft">{ligne}</span>;
+  return <span className="text-ink-soft">{formatted}</span>;
 }
 
 function getCategoryVisual(categorie: string) {
@@ -893,7 +975,7 @@ function HorairesAccordion({
         </ul>
       ) : (
         <p className="mt-2 rounded-control bg-sable border border-line px-3.5 py-2.5 text-small text-ink-soft leading-snug">
-          {rawText}
+          {formatHoraireLineFr(rawText)}
         </p>
       )}
     </details>
