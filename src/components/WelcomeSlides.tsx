@@ -288,7 +288,9 @@ export default function WelcomeSlides() {
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-xl max-h-[calc(100dvh-6rem)] sm:max-h-[90dvh] flex flex-col rounded-card border border-line bg-surface shadow-card overflow-hidden touch-pan-y select-none sm:select-auto"
       >
-        <div className={`h-1.5 w-full bg-gradient-to-r ${current.accentBar} shrink-0`} />
+        <div
+          className={`h-1.5 w-full bg-gradient-to-r ${current.accentBar} shrink-0`}
+        />
 
         <div
           className={`flex items-center justify-between gap-2.5 border-b px-4 py-3 sm:px-5 sm:py-3.5 shrink-0 transition-colors ${current.headerBg}`}
