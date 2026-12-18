@@ -38,6 +38,83 @@ function countMapItems(mapByInsee) {
   return total;
 }
 
+function serviceKey(srv) {
+  return (
+    (srv?.idService && String(srv.idService).trim()) ||
+    [
+      srv?.categorie || "",
+      srv?.codeInsee || "",
+      slugify(srv?.nom || ""),
+      srv?.codePostal || "",
+    ].join("|")
+  );
+}
+
+function mergeServiceFields(base, incoming) {
+  if (!base) return incoming;
+  if (!incoming) return base;
+
+  const existingSources = Array.isArray(base.sources) ? base.sources : [];
+  const incomingSources = Array.isArray(incoming.sources) ? incoming.sources : [];
+  const mergedSources = [...existingSources];
+
+  for (const src of incomingSources) {
+    if (
+      !mergedSources.some(
+        (s) => s?.type === src?.type && s?.url === src?.url
+      )
+    ) {
+      mergedSources.push(src);
+    }
+  }
+
+  const preferred =
+    incomingSources.length > existingSources.length ? incoming : base;
+
+  return {
+    ...base,
+    ...preferred,
+    collecteur: incoming.collecteur || base.collecteur,
+    telephone: incoming.telephone || base.telephone || null,
+    siteWeb: incoming.siteWeb || base.siteWeb || null,
+    horaires:
+      Array.isArray(incoming.horaires) && incoming.horaires.length > 0
+        ? incoming.horaires
+        : Array.isArray(base.horaires) && base.horaires.length > 0
+          ? base.horaires
+          : [],
+    horairesTexte: incoming.horairesTexte || base.horairesTexte || null,
+    sousType: incoming.sousType || base.sousType || null,
+    sources: mergedSources,
+  };
+}
+
+function mergeMapWithFallback(currentMap, prevMap) {
+  const merged = new Map();
+  const allInsee = new Set([...prevMap.keys(), ...currentMap.keys()]);
+
+  for (const insee of allInsee) {
+    const curList = currentMap.get(insee) || [];
+    const prevList = prevMap.get(insee) || [];
+
+    // Si la commune courante est vide alors que le snapshot avait des entrées, garder le repli
+    if (curList.length === 0 && prevList.length > 0) {
+      merged.set(insee, prevList);
+      continue;
+    }
+
+    const prevByKey = new Map(prevList.map((srv) => [serviceKey(srv), srv]));
+    const hydrated = curList.map((srv) => {
+      const prevSrv = prevByKey.get(serviceKey(srv));
+      return prevSrv ? mergeServiceFields(prevSrv, srv) : srv;
+    });
+
+    merged.set(insee, hydrated);
+  }
+
+  return merged;
+}
+
 export async function loadPreviousByCollector(sourceJsonPath) {
   const byCollector = new Map();
   try {
@@ -120,21 +197,25 @@ export async function runCollectors(
 
     const skipVolumeGuard = name === "laposte" || name === "tourisme";
 
+    // Garde-fou global : couvre aussi les petits volumes (ex. déchèteries tombant à 0)
     if (
       !skipVolumeGuard &&
-      prevCount > 50 &&
-      currentCount < prevCount * 0.7
+      prevCount > 0 &&
+      (currentCount === 0 || (prevCount > 20 && currentCount < prevCount * 0.7))
     ) {
       console.warn(
-        `[Runner] ${name} : volume anormal (${currentCount} vs ${prevCount} précédents, baisse > 30 %) -> repli sur cache précédent.`
+        `[Runner] ${name} : volume anormal (${currentCount} vs ${prevCount} précédents) -> repli sur cache précédent.`
       );
       results.set(name, prevMap);
       report.push({ name, statut: "repli-volume", count: prevCount });
       return;
     }
 
-    results.set(name, currentMap);
-    report.push({ name, statut: "ok", count: currentCount });
+    const hydratedMap =
+      prevCount > 0 ? mergeMapWithFallback(currentMap, prevMap) : currentMap;
+
+    results.set(name, hydratedMap);
+    report.push({ name, statut: "ok", count: countMapItems(hydratedMap) });
   });
 
   return { results, report };
@@ -144,49 +225,12 @@ export function dedupeAndSortServices(services) {
   const seen = new Map();
 
   for (const srv of services) {
-    const key =
-      (srv.idService && String(srv.idService).trim()) ||
-      [
-        srv.categorie || "",
-        srv.codeInsee || "",
-        slugify(srv.nom || ""),
-        srv.codePostal || "",
-      ].join("|");
-
+    const key = serviceKey(srv);
     const existing = seen.get(key);
     if (!existing) {
       seen.set(key, srv);
     } else {
-      const existingSources = Array.isArray(existing.sources) ? existing.sources : [];
-      const incomingSources = Array.isArray(srv.sources) ? srv.sources : [];
-      const mergedSources = [...existingSources];
-
-      for (const src of incomingSources) {
-        if (
-          !mergedSources.some(
-            (s) => s?.type === src?.type && s?.url === src?.url
-          )
-        ) {
-          mergedSources.push(src);
-        }
-      }
-
-      const preferred =
-        incomingSources.length > existingSources.length ? srv : existing;
-
-      seen.set(key, {
-        ...existing,
-        ...preferred,
-        telephone: existing.telephone || srv.telephone || null,
-        siteWeb: existing.siteWeb || srv.siteWeb || null,
-        horaires:
-          existing.horaires && existing.horaires.length > 0
-            ? existing.horaires
-            : srv.horaires,
-        horairesTexte: existing.horairesTexte || srv.horairesTexte || null,
-        sousType: existing.sousType || srv.sousType || null,
-        sources: mergedSources,
-      });
+      seen.set(key, mergeServiceFields(existing, srv));
     }
   }
 
