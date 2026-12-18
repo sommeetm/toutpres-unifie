@@ -1,4 +1,4 @@
-// collectors/decheteries.mjs : Déchèteries (OpenStreetMap + cache local + enrichissement ciblé)
+// collectors/decheteries.mjs : Déchèteries (OpenStreetMap + cache local + repli ADEME SINOE + enrichissement ciblé)
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -123,6 +123,118 @@ async function writeDecheteriesCache(deptCode, elements) {
   } catch {
     // Cache optionnel
   }
+}
+
+async function readSinoeFallback(deptCode, communesBase) {
+  const cleanDept = String(deptCode || "").toLowerCase();
+  const candidates = [
+    path.join(CACHE_DIR, `decheteries-${cleanDept}-raw.json`),
+    ...(cleanDept === "80"
+      ? [path.join(CACHE_DIR, "decheteries-somme-raw.json")]
+      : []),
+  ];
+
+  let rows = [];
+  for (const filePath of candidates) {
+    try {
+      const raw = await fs.readFile(filePath, "utf8");
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed?.decheteries) && parsed.decheteries.length > 0) {
+        rows = parsed.decheteries;
+        console.log(
+          `[${CATEGORY_LABEL}] Repli ADEME SINOE chargé depuis ${path.basename(filePath)} (${rows.length} sites).`
+        );
+        break;
+      }
+    } catch {
+      // Essayer le fichier suivant
+    }
+  }
+
+  if (rows.length === 0) return [];
+
+  const byInsee = new Map(communesBase.map((c) => [c.code, c]));
+  const items = [];
+
+  for (const r of rows) {
+    const insee = cleanText(r.code_insee || "");
+    const commune = byInsee.get(insee);
+    const lat = Number(r.latitude);
+    const lon = Number(r.longitude);
+    const validCoords =
+      Number.isFinite(lat) &&
+      Number.isFinite(lon) &&
+      lat !== 0 &&
+      lon !== 0;
+
+    const finalLat = validCoords ? lat : commune?.lat;
+    const finalLon = validCoords ? lon : commune?.lon;
+    if (
+      typeof finalLat !== "number" ||
+      !Number.isFinite(finalLat) ||
+      typeof finalLon !== "number" ||
+      !Number.isFinite(finalLon)
+    ) {
+      continue;
+    }
+
+    const communeNom = cleanText(r.ville || commune?.nom || "");
+    const communeCp = cleanText(r.code_postal || commune?.codePostal || "");
+    const nom = cleanText(r.nom || `Déchèterie de ${communeNom}`);
+    const rue = cleanText([r.adresse_1, r.adresse_2].filter(Boolean).join(" "));
+    const adresse = [rue, `${communeCp} ${communeNom}`.trim()]
+      .filter(Boolean)
+      .join(", ");
+    const cService = cleanText(r.c_service || slugify(`${nom}-${insee}`));
+    const id = `decheterie-sinoe-${insee || cleanDept}-${slugify(cService)}`;
+
+    items.push({
+      id,
+      idService: id,
+      collecteur: "decheteries",
+      categorie: CATEGORY_LABEL,
+      categorieAffichage: CATEGORY_LABEL,
+      type: "decheterie",
+      sousType: "Déchèterie",
+      nom,
+      commune: commune?.nom || communeNom,
+      codeInsee: commune?.code || insee,
+      codePostal: communeCp || null,
+      adresse,
+      implantationCommuneInsee: commune?.code || insee,
+      implantationCommuneNom: commune?.nom || communeNom,
+      epciCode: commune?.epciCode || null,
+      communeStrict: true,
+      distanceKm: 0,
+      gestionnaire: cleanText(r.acteur_nom || "") || commune?.epciNom || null,
+      telephone: normalizePhoneSafe(r.telephone || ""),
+      email: null,
+      siteWeb: null,
+      horaires: [],
+      horairesTexte: null,
+      latitude: Number(finalLat.toFixed(6)),
+      longitude: Number(finalLon.toFixed(6)),
+      siret: null,
+      statutVerification: "confirme",
+      rattachement: "confirme",
+      motifRattachement: "Déchèterie officielle ADEME SINOE",
+      source: {
+        type: "ademe_sinoe",
+        url: "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma",
+      },
+      sources: [
+        {
+          type: "ademe_sinoe",
+          url: "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma",
+          dateCollecte: COLLECT_DATE,
+        },
+      ],
+      dateCollecte: COLLECT_DATE,
+      preuves: [`Source : ADEME SINOE (${cService})`],
+    });
+  }
+
+  return items;
 }
 
 async function fetchOsmDecheteries(deptCode) {
@@ -403,6 +515,15 @@ export async function collectDecheteries(deptCode, communesBase) {
     }
 
     directItems.push(candidate);
+  }
+
+  // Repli ADEME SINOE si OpenStreetMap + cache OSM n'ont rien remonté
+  if (directItems.length === 0) {
+    const sinoeItems = await readSinoeFallback(cleanDept, communesBase);
+    for (const item of sinoeItems) {
+      const existing = directItems.find((d) => isSameDecheterie(d, item));
+      if (!existing) directItems.push(item);
+    }
   }
 
   await enrichMissingDecheteriesFromOverpass(directItems, cleanDept);
