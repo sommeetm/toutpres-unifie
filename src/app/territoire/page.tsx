@@ -852,9 +852,9 @@ function HorairesAccordion({
     typeof horairesOuverture === "string" ? horairesOuverture : "";
   const rawText = (horairesTexte || fallbackText || "").trim();
   const splitLines =
-    structured.length === 0 && rawText.includes(" · ")
+    structured.length === 0 && rawText
       ? rawText
-          .split(" · ")
+          .split(/\s*(?:·|;)\s*/)
           .map((s) => s.trim())
           .filter(Boolean)
       : structured;
