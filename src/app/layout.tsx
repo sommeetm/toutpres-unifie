@@ -7,19 +7,33 @@ import { InstallTopBanner } from "@/components/InstallTopBanner";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
-  title: "Tout près !",
+  title: {
+    default: "Tout près ! — Sorties, météo, balades et services autour de vous",
+    template: "%s | Tout près !",
+  },
   description:
-    "Sorties, météo, services et balades autour de vous, au même endroit.",
-  manifest: "/manifest.json",
-  icons: {
-    icon: [
-      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
-      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    "Découvrez tout ce qui se passe autour de chez vous : agenda des sorties, idées de balades, météo locale et services utiles.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: "https://toutpres.org",
+    siteName: "Tout près !",
+    title: "Tout près ! — Sorties, météo, balades et services locaux",
+    description:
+      "Agenda des sorties, idées de balades, météo et services de proximité autour de votre commune.",
+    images: [
+      {
+        url: "/icon-512.png", // Idéalement une image 1200x630 dédiée plus tard
+        width: 512,
+        height: 512,
+        alt: "Tout près !",
+      },
     ],
-    apple: [{ url: "/icon-192.png", sizes: "192x192" }],
   },
 };
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
