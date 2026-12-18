@@ -23,11 +23,17 @@ import {
   SlidersHorizontal,
   ChevronDown,
   RotateCcw,
+  Accessibility,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
 import VignetteSatellite from "@/components/VignetteSatellite";
-import type { LieuOuBalade, ModePratique, TypeEntite } from "@/types/balade";
+import type {
+  AccessibilitePmr,
+  LieuOuBalade,
+  ModePratique,
+  TypeEntite,
+} from "@/types/balade";
 
 const CarteBalades = dynamic(() => import("@/components/CarteBalades"), {
   ssr: false,
@@ -71,6 +77,11 @@ function normalizeText(str = ""): string {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+
+function normalizePmrValue(raw: unknown): AccessibilitePmr | undefined {
+  if (raw === "yes" || raw === "limited" || raw === "no") return raw;
+  return undefined;
 }
 
 function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
@@ -155,6 +166,32 @@ function PratiqueBadge({ item }: { item: LieuOuBalade }) {
     <span className="inline-flex items-center gap-1 rounded-[12px] bg-sable px-2.5 py-1 text-[11px] font-bold text-ink">
       <Footprints size={12} aria-hidden />
       À pied
+    </span>
+  );
+}
+
+function PmrBadge({ item }: { item: LieuOuBalade }) {
+  if (item.pmr !== "yes" && item.pmr !== "limited") return null;
+  const isFull = item.pmr === "yes";
+  const label = isFull ? "PMR" : "PMR partiel";
+  const title = item.pmrNote
+    ? `${isFull ? "Accessible PMR" : "Accès PMR partiel"} — ${item.pmrNote}`
+    : isFull
+    ? "Aménagement ou accès PMR signalé"
+    : "Accès PMR partiel ou sous conditions";
+
+  return (
+    <span
+      title={title}
+      aria-label={title}
+      className={`inline-flex items-center gap-1 rounded-[12px] px-2 py-0.5 text-[11px] font-bold ${
+        isFull
+          ? "bg-meteo-tint text-meteo"
+          : "bg-sable text-ink-soft ring-1 ring-line"
+      }`}
+    >
+      <Accessibility size={12} aria-hidden />
+      {label}
     </span>
   );
 }
@@ -272,6 +309,7 @@ export default function BaladesExplorer({
   const [deptFiltre, setDeptFiltre] = useState<string>("tous");
   const [typeFiltre, setTypeFiltre] = useState<"tous" | TypeEntite>("tous");
   const [modeFiltre, setModeFiltre] = useState<"tous" | ModePratique>("tous");
+  const [pmrOnly, setPmrOnly] = useState<boolean>(false);
   const [categorieFiltre, setCategorieFiltre] = useState<string>("toutes");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailItem, setDetailItem] = useState<LieuOuBalade | null>(null);
@@ -288,7 +326,7 @@ export default function BaladesExplorer({
     supabase
       .from("balades_patrimoine_somme")
       .select(
-        "id, titre, type, categorie, commune, lat, lon, distance_km, description"
+        "id, titre, type, categorie, commune, lat, lon, distance_km, description, pmr, pmr_note"
       )
       .eq("statut", "publie")
       .then(({ data }) => {
@@ -297,6 +335,7 @@ export default function BaladesExplorer({
           data.map((row) => {
             const isBaladeRow = row.type === "balade";
             const dept = inferDeptFromCommune(row.commune);
+            const pmr = normalizePmrValue(row.pmr);
             return {
               id: `sb-${row.id}`,
               titre: capFirst(row.titre),
@@ -310,6 +349,10 @@ export default function BaladesExplorer({
               lon: row.lon,
               ...(typeof row.distance_km === "number"
                 ? { distanceKm: row.distance_km }
+                : {}),
+              ...(pmr ? { pmr } : {}),
+              ...(typeof row.pmr_note === "string" && row.pmr_note.trim()
+                ? { pmrNote: row.pmr_note.trim() }
                 : {}),
               ...(row.description ? { description: row.description } : {}),
               source: "Contribution locale",
@@ -426,10 +469,13 @@ export default function BaladesExplorer({
     let pedestre = 0;
     let velo = 0;
     let eau = 0;
+    let pmr = 0;
 
     for (const item of deptScopedItems) {
       if (item.type === "balade") balades += 1;
       else patrimoine += 1;
+
+      if (item.pmr === "yes" || item.pmr === "limited") pmr += 1;
 
       if (typeFiltre !== "tous" && item.type !== typeFiltre) continue;
 
@@ -446,6 +492,7 @@ export default function BaladesExplorer({
       pedestre,
       velo,
       eau,
+      pmr,
     };
   }, [deptScopedItems, typeFiltre]);
 
@@ -467,9 +514,10 @@ export default function BaladesExplorer({
       deptFiltre !== "tous",
       typeFiltre !== "tous",
       modeFiltre !== "tous",
+      pmrOnly,
       categorieFiltre !== "toutes",
     ].filter(Boolean).length;
-  }, [deptFiltre, typeFiltre, modeFiltre, categorieFiltre]);
+  }, [deptFiltre, typeFiltre, modeFiltre, pmrOnly, categorieFiltre]);
 
   const enrichedItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -497,6 +545,9 @@ export default function BaladesExplorer({
         if (modeFiltre !== "tous") {
           const modes = getEffectiveModes(item);
           if (!modes.includes(modeFiltre)) return false;
+        }
+        if (pmrOnly && item.pmr !== "yes" && item.pmr !== "limited") {
+          return false;
         }
         if (categorieFiltre !== "toutes" && item.categorie !== categorieFiltre)
           return false;
@@ -540,6 +591,7 @@ export default function BaladesExplorer({
     query,
     typeFiltre,
     modeFiltre,
+    pmrOnly,
     categorieFiltre,
     activeLocation,
     rayonKm,
@@ -552,6 +604,7 @@ export default function BaladesExplorer({
     deptFiltre,
     typeFiltre,
     modeFiltre,
+    pmrOnly,
     categorieFiltre,
     activeLocation,
     rayonKm,
@@ -579,6 +632,7 @@ export default function BaladesExplorer({
     setDeptFiltre("tous");
     setTypeFiltre("tous");
     setModeFiltre("tous");
+    setPmrOnly(false);
     setCategorieFiltre("toutes");
     setRayonKm(DEFAULT_RAYON_KM);
   };
@@ -694,7 +748,6 @@ export default function BaladesExplorer({
 
         {filtersOpen && (
           <div className="mt-3 space-y-2.5 border-t border-line pt-3">
-            {/* Départements */}
             {availableDepts.length > 1 && (
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
@@ -731,7 +784,6 @@ export default function BaladesExplorer({
               </div>
             )}
 
-            {/* Type + Pratique */}
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
@@ -828,9 +880,24 @@ export default function BaladesExplorer({
                   Sur l&apos;eau ({counts.eau})
                 </button>
               )}
+
+              {counts.pmr > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setPmrOnly((prev) => !prev)}
+                  aria-pressed={pmrOnly}
+                  className={`flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
+                    pmrOnly
+                      ? "bg-meteo text-white"
+                      : "bg-meteo-tint text-meteo border border-meteo/25 hover:brightness-95"
+                  }`}
+                >
+                  <Accessibility size={13} aria-hidden />
+                  PMR ({counts.pmr})
+                </button>
+              )}
             </div>
 
-            {/* Catégories */}
             <div className="flex flex-wrap items-center gap-1.5">
               {categories.map((cat) => (
                 <button
@@ -864,7 +931,6 @@ export default function BaladesExplorer({
         )}
       </section>
 
-      {/* Bandeau actions compact */}
       <section className="flex flex-col justify-between gap-2.5 rounded-card border border-line bg-surface px-4 py-3 shadow-card sm:flex-row sm:items-center">
         <div className="text-xs sm:text-small text-ink-soft">
           <span className="font-bold text-ink">
@@ -903,7 +969,6 @@ export default function BaladesExplorer({
         </div>
       </section>
 
-      {/* Liste des fiches */}
       {displayedItems.length === 0 ? (
         <section className="rounded-card bg-surface p-6 text-center shadow-card">
           <p className="font-display text-card font-extrabold text-ink">
@@ -1028,7 +1093,10 @@ export default function BaladesExplorer({
                           />
                           {item.commune}
                         </p>
-                        <PratiqueBadge item={item} />
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <PmrBadge item={item} />
+                          <PratiqueBadge item={item} />
+                        </div>
                       </div>
 
                       {item.description && (
@@ -1102,7 +1170,6 @@ export default function BaladesExplorer({
         </section>
       )}
 
-      {/* Carte interactive */}
       <section
         ref={mapSectionRef}
         aria-label="Carte des lieux"
@@ -1142,10 +1209,7 @@ export default function BaladesExplorer({
           setDetailItem(place);
         }}
       />
-      <ProposerLieuModal
-        open={false}
-        onClose={() => {}}
-      />
+      <ProposerLieuModal open={false} onClose={() => {}} />
     </div>
   );
 }
