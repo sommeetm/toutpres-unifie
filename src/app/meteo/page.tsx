@@ -1235,12 +1235,12 @@ export default function MeteoPage() {
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-control bg-sable border border-line self-start sm:self-center">
+                <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-sable to-primary-tint/60 self-start sm:self-center shadow-sm">
                   <WeatherIcon
                     icon={secteur.actuel.weather.icon}
                     label={secteur.actuel.weather.label}
                     isNight={isCurrentNight}
-                    className="w-8 h-8"
+                    className="h-14 w-14"
                   />
                 </div>
               </div>
@@ -1397,12 +1397,12 @@ export default function MeteoPage() {
                 {upcomingHourly.map((h, idx) => (
                   <div
                     key={`${h.heure}-${idx}`}
-                    className="min-w-[112px] shrink-0 rounded-control bg-sable p-3.5 text-center border border-line flex flex-col items-center"
+                    className="min-w-[116px] shrink-0 rounded-control bg-sable p-3.5 text-center border border-line flex flex-col items-center"
                   >
                     <span className="text-small font-display font-bold text-ink">
                       {h.heure}
                     </span>
-                    <div className="my-2 p-2 rounded-control bg-surface border border-line">
+                    <div className="my-1.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-white to-primary-tint/50 shadow-sm">
                       <WeatherIcon
                         icon={h.weather.icon}
                         label={h.weather.label}
@@ -1411,7 +1411,7 @@ export default function MeteoPage() {
                           secteur.daily[0]?.leverSoleil,
                           secteur.daily[0]?.coucherSoleil
                         )}
-                        className="w-5 h-5"
+                        className="h-9 w-9"
                       />
                     </div>
                     <span className="font-display text-h2 font-extrabold text-ink leading-tight">
@@ -1450,12 +1450,12 @@ export default function MeteoPage() {
                     <div className="w-32 font-display font-bold text-ink capitalize">
                       {formatDayFr(d.date, idx)}
                     </div>
-                    <div className="flex-1 min-w-[150px] text-ink font-semibold flex items-center gap-2.5">
-                      <span className="p-1.5 rounded-control bg-sable border border-line shrink-0">
+                    <div className="flex-1 min-w-[150px] text-ink font-semibold flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sable/80">
                         <WeatherIcon
                           icon={d.weather.icon}
                           label={d.weather.label}
-                          className="w-4 h-4"
+                          className="h-7 w-7"
                         />
                       </span>
                       <span>{d.weather.label}</span>
