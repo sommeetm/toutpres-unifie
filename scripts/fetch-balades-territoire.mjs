@@ -62,6 +62,37 @@ const xml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const inBox = ([lon, lat]) => lat >= BBOX.s && lat <= BBOX.n && lon >= BBOX.w && lon <= BBOX.e;
 const summarize = (s) => (s.length <= 220 ? s : `${s.slice(0, 219).replace(/\s+\S*$/, '')}…`);
 
+function normalizePmr(raw) {
+  const v = norm(raw);
+  if (!v) return undefined;
+  if (v === 'yes' || v === 'oui' || v === 'true' || v === 'accessible') return 'yes';
+  if (v === 'limited' || v === 'partiel' || v === 'partial') return 'limited';
+  if (v === 'no' || v === 'non' || v === 'false') return 'no';
+  return undefined;
+}
+
+function extractDatatourismePmr(node) {
+  let pmr;
+  let note = '';
+  walk(node, (n) => {
+    if (typeof n !== 'object' || n === null || Array.isArray(n)) return;
+    for (const [k, v] of Object.entries(n)) {
+      if (!/disability|handicap|wheelchair|accessibil/i.test(k)) continue;
+      const raw = typeof v === 'string' ? v : text(v?.label ?? v?.['rdfs:label'] ?? v);
+      const mapped = normalizePmr(raw);
+      if (mapped) {
+        pmr ||= mapped;
+      } else if (/moteur|fauteuil|pmr|mobilite reduite|tourisme et handicap/i.test(`${k} ${raw}`)) {
+        pmr ||= 'yes';
+      }
+      if (!note && raw && raw.length <= 160 && !/^(true|false|yes|no)$/i.test(raw.trim())) {
+        note = clean(raw);
+      }
+    }
+  });
+  return { pmr, pmrNote: note || undefined };
+}
+
 function hashSeed(str = '') {
   let h = 0;
   for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
@@ -528,6 +559,7 @@ async function fromDatatourisme() {
     });
     walk(o, (n) => { if (typeof n === 'string' && /^https?:\/\/.*\.gpx(\?|$)/i.test(n)) gpxUrl ||= n; });
 
+    const { pmr, pmrNote } = extractDatatourismePmr(o);
     const longueurKm = extractTourDistanceKm(o);
     items.push({
       key: `dt:${o.uuid ?? o.uri ?? o['@id'] ?? titre}`,
@@ -537,6 +569,8 @@ async function fromDatatourisme() {
       categorie: route ? routeCategory(`${types} ${titre}`) : placeCategory(titre, types),
       lat: pos.lat, lon: pos.lon, short, long, image: route ? null : image, gpxUrl,
       longueurKm,
+      pmr,
+      pmrNote,
       sources: ['DATAtourisme / Offices de Tourisme'], rank: 80,
     });
   }
@@ -553,6 +587,9 @@ async function fromDatatourisme() {
     walk(full, (n) => { if (typeof n === 'string' && /^https?:\/\/.*\.gpx(\?|$)/i.test(n)) item.gpxUrl ||= n; });
     const distKm = extractTourDistanceKm(full);
     if (distKm && !item.longueurKm) item.longueurKm = distKm;
+    const dtPmr = extractDatatourismePmr(full);
+    if (dtPmr.pmr && !item.pmr) item.pmr = dtPmr.pmr;
+    if (dtPmr.pmrNote && !item.pmrNote) item.pmrNote = dtPmr.pmrNote;
   });
 
   return items;
@@ -660,14 +697,18 @@ async function fromOverpass() {
       const titre = cap(t['name:fr'] || t.name);
       const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
       if (!titre || lat == null) continue;
+      const pmr = normalizePmr(t.wheelchair);
+      const pmrNote = clean(t['wheelchair:description:fr'] || t['wheelchair:description']) || undefined;
 
       if (kind === 'rando_way') {
         const groupKey = norm(titre);
         const entry = waysByName.get(groupKey) || {
           key: `osm-way:${groupKey}`, wayIds: [], titre, route: true, lat, lon,
           categorie: CAT.rando, short: clean(t['description:fr'] || t.description),
-          longueurKm: parseFloat(t.distance) || null, sources: ['OpenStreetMap'], rank: 62,
+          longueurKm: parseFloat(t.distance) || null, pmr, pmrNote, sources: ['OpenStreetMap'], rank: 62,
         };
+        if (pmr && !entry.pmr) entry.pmr = pmr;
+        if (pmrNote && !entry.pmrNote) entry.pmrNote = pmrNote;
         entry.wayIds.push(e.id);
         waysByName.set(groupKey, entry);
         continue;
@@ -679,7 +720,7 @@ async function fromOverpass() {
         key: `osm:${e.id}`, relationId: route ? e.id : undefined, titre, route, lat, lon,
         categorie: isRandoRel ? CAT.rando : route ? routeCategory(`${t.route} ${titre}`) : kind === 'vue' ? CAT.vue : CAT.nature,
         short: clean(t['description:fr'] || t.description),
-        longueurKm: parseFloat(t.distance) || null, sources: ['OpenStreetMap'], rank: isRandoRel ? 65 : 55,
+        longueurKm: parseFloat(t.distance) || null, pmr, pmrNote, sources: ['OpenStreetMap'], rank: isRandoRel ? 65 : 55,
       });
     }
   }
@@ -997,7 +1038,7 @@ function dedupe(items) {
     const twin = refs.map((r) => byRef.get(r)).find(Boolean)
       || (byName.get(name) || []).find((o) => o.lat == null || item.lat == null || km(o, item) < (item.route ? 8 : 1.5));
     if (twin) {
-      for (const f of ['relationId', 'theme', 'lat', 'lon', 'image', 'wpTitle', 'merimee', 'museo', 'long', 'short', 'longueurKm', 'gpxUrl']) twin[f] ||= item[f];
+      for (const f of ['relationId', 'theme', 'lat', 'lon', 'image', 'wpTitle', 'merimee', 'museo', 'long', 'short', 'longueurKm', 'gpxUrl', 'pmr', 'pmrNote']) twin[f] ||= item[f];
       if (item.wayIds?.length) twin.wayIds = [...new Set([...(twin.wayIds || []), ...item.wayIds])];
       twin.sources = [...new Set([...twin.sources, ...item.sources])];
       refs.forEach((r) => byRef.set(r, twin));
@@ -1076,6 +1117,8 @@ async function main() {
     const denivelePositifM = c.route ? (c.denivelePositifM ?? null) : null;
     const deniveleNegatifM = c.route ? (c.deniveleNegatifM ?? null) : null;
     const difficulte = classifyDifficulty(denivelePositifM, distanceKm, c.categorie);
+    const pmr = normalizePmr(c.pmr);
+    const pmrNote = clean(c.pmrNote) || undefined;
 
     let image = c.route ? null : c.image;
     if (!image) {
@@ -1099,6 +1142,8 @@ async function main() {
       ...(denivelePositifM !== null ? { denivelePositifM } : {}),
       ...(deniveleNegatifM !== null ? { deniveleNegatifM } : {}),
       difficulte,
+      ...(pmr ? { pmr } : {}),
+      ...(pmrNote ? { pmrNote } : {}),
       description,
       ...(long.length > description.length ? { descriptionDetaillee: long } : {}),
       image,
