@@ -1,0 +1,49 @@
+name: Refresh Data Météo Somme
+
+on:
+  schedule:
+    # 4 fois par jour (00:15, 06:15, 12:15, 18:15 UTC)
+    # Remplace par "15 */3 * * *" pour 8 fois par jour
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "refresh-meteo-data"
+  cancel-in-progress: false
+
+jobs:
+  refresh-meteo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Refresh Open Data Météo Somme
+        run: node scripts/update-meteo.mjs
+
+      - name: Commit updated JSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/meteo-somme.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): mise à jour auto météo Somme [skip ci]"
+            if ! git pull --rebase origin main; then
+              git checkout --theirs public/data/meteo-somme.json
+              git add public/data/meteo-somme.json
+              git rebase --continue || git rebase --abort
+            fi
+            git push origin HEAD:main
+          else
+            echo "Aucune mise à jour météo à committer."
+          fi
