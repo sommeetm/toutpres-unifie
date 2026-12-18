@@ -3,12 +3,21 @@ import type { CSSProperties, ReactNode } from "react";
 import "./globals.css";
 import AppHeader from "@/components/layout/AppHeader";
 import BottomNav from "@/components/layout/BottomNav";
+import InstallAppBanner from "@/components/InstallAppBanner";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
   title: "Tout près !",
   description:
     "Sorties, météo, services et balades autour de vous, au même endroit.",
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/icon-192.png", sizes: "192x192" }],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -35,6 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="flex min-h-dvh flex-col bg-sable pb-20 font-sans text-body text-ink antialiased">
+        <InstallAppBanner />
         <AppHeader />
 
         <main className="flex-1">{children}</main>
