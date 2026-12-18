@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type TouchEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
+import Link from "next/link";
 import {
+  ArrowUpRight,
   Bike,
+  Building2,
   Calendar,
   ChevronLeft,
   ChevronRight,
@@ -10,6 +13,7 @@ import {
   Compass,
   Footprints,
   MapPin,
+  ShieldCheck,
   Sparkles,
   X,
 } from "lucide-react";
@@ -27,47 +31,54 @@ type HighlightIcon =
   | "bike"
   | "calendar"
   | "cloud"
-  | "map";
+  | "map"
+  | "building"
+  | "shield";
+
+interface SlideHighlight {
+  label: string;
+  detail: string;
+  icon: HighlightIcon;
+  iconBox: string;
+}
 
 interface SlideItem {
   id: number;
   badge: string;
+  accentBar: string;
   headerBg: string;
   badgeStyle: string;
   dotActive: string;
   title: string;
   subtitle: string;
-  highlights: {
-    label: string;
-    detail: string;
-    icon: HighlightIcon;
-    iconBox: string;
-  }[];
+  highlights: SlideHighlight[];
+  quickLinks?: { label: string; href: string }[];
 }
 
 const SLIDES: SlideItem[] = [
   {
     id: 1,
     badge: "Bienvenue sur toutpres.org",
+    accentBar: "from-primary via-meteo to-territoire",
     headerBg: "bg-primary-tint/80 border-primary/20",
     badgeStyle: "bg-surface text-primary border-primary/25",
     dotActive: "bg-primary",
-    title: "Tout près de chez vous",
+    title: "Votre territoire, au même endroit",
     subtitle:
-      "Un point d'entrée simple pour retrouver sorties, balades, patrimoine, services de proximité et météo, conçu pour s'étendre à d'autres territoires.",
+      "Un portail local conçu pour la Somme (80), l'Oise (60) et l'Aisne (02) : sorties, balades, météo et services du quotidien.",
     highlights: [
       {
-        label: "Ancrage local & évolutif",
+        label: "100 % gratuit & sans inscription",
         detail:
-          "Des infos utiles au plus près du terrain, avec une base appelée à s'élargir.",
-        icon: "map",
+          "Aucun compte à créer : ouvrez l'appli, choisissez votre commune et accédez directement aux infos.",
+        icon: "shield",
         iconBox: "bg-territoire text-white border-territoire/20",
       },
       {
-        label: "4 univers au même endroit",
+        label: "Pensé mobile & grand écran",
         detail:
-          "Naviguez facilement d'une brique à l'autre, sur mobile comme sur ordinateur.",
-        icon: "compass",
+          "Position locale, filtres rapides et accès direct aux 4 rubriques essentielles.",
+        icon: "map",
         iconBox: "bg-primary text-white border-primary/20",
       },
     ],
@@ -75,53 +86,63 @@ const SLIDES: SlideItem[] = [
   {
     id: 2,
     badge: "Sortir & Balades",
-    headerBg: "bg-balades-tint/80 border-balades/25",
-    badgeStyle: "bg-surface text-balades border-balades/30",
-    dotActive: "bg-balades",
-    title: "Des idées de sorties, à pied ou à vélo",
+    accentBar: "from-amber via-amber-tint to-balades",
+    headerBg: "bg-amber-tint/70 border-amber/30",
+    badgeStyle: "bg-surface text-amber-ink border-amber/35",
+    dotActive: "bg-amber",
+    title: "Agenda local & parcours nature",
     subtitle:
-      "Consultez l'agenda local ou générez un parcours sur mesure parmi sentiers, sites naturels, patrimoine et tracés GPX.",
+      "Repérez les marchés, concerts et animations du week-end ou composez une balade à pied ou à vélo.",
     highlights: [
       {
-        label: "Agenda & balades sur mesure",
+        label: "Sortir & Agenda",
         detail:
-          "Événements datés, lieux à explorer et générateur de boucles à pied ou à vélo.",
+          "Événements datés, proximité kilométrique et proposition gratuite en 2 minutes.",
+        icon: "calendar",
+        iconBox: "bg-amber text-white border-amber-ink/15",
+      },
+      {
+        label: "Balades & Patrimoine",
+        detail:
+          "Sentiers, sites naturels, générateur de boucles et repères à explorer toute l'année.",
         icon: "footprints",
         iconBox: "bg-balades text-white border-balades/20",
       },
-      {
-        label: "Carte, GPX & itinéraires",
-        detail:
-          "Visualisez les parcours sur la carte et ouvrez le guidage en un clic.",
-        icon: "bike",
-        iconBox: "bg-amber text-white border-amber-ink/15",
-      },
+    ],
+    quickLinks: [
+      { label: "Voir l'agenda", href: "/sortir/" },
+      { label: "Explorer les balades", href: "/balades/" },
     ],
   },
   {
     id: 3,
-    badge: "Services & Météo",
+    badge: "Météo & Services",
+    accentBar: "from-meteo via-primary to-territoire",
     headerBg: "bg-meteo-tint/80 border-meteo/25",
     badgeStyle: "bg-surface text-meteo border-meteo/30",
     dotActive: "bg-meteo",
-    title: "Pratique pour organiser votre journée",
+    title: "Utile au quotidien, minute par minute",
     subtitle:
-      "Gardez à portée de main les repères utiles autour de vous et les prévisions météo pour adapter vos sorties.",
+      "Anticipez vos déplacements avec la météo locale et gardez les coordonnées essentielles à portée de main.",
     highlights: [
-      {
-        label: "Services de proximité",
-        detail:
-          "Retrouvez rapidement les infos et ressources utiles près de chez vous.",
-        icon: "calendar",
-        iconBox: "bg-agenda text-white border-amber-ink/15",
-      },
       {
         label: "Météo locale",
         detail:
-          "Anticipez les conditions du jour avant de partir en balade ou en sortie.",
+          "Créneaux secs, rafales, vigilances et tendance sur 7 jours autour de votre commune.",
         icon: "cloud",
         iconBox: "bg-meteo text-white border-meteo/20",
       },
+      {
+        label: "Services de proximité",
+        detail:
+          "Mairies, déchèteries, santé, La Poste et démarches rattachées à votre secteur.",
+        icon: "building",
+        iconBox: "bg-territoire text-white border-territoire/20",
+      },
+    ],
+    quickLinks: [
+      { label: "Météo locale", href: "/meteo/" },
+      { label: "Services", href: "/territoire/" },
     ],
   },
 ];
@@ -138,6 +159,10 @@ function SlideIcon({ name }: { name: HighlightIcon }) {
       return <CloudSun className="h-4 w-4 shrink-0" aria-hidden />;
     case "map":
       return <MapPin className="h-4 w-4 shrink-0" aria-hidden />;
+    case "building":
+      return <Building2 className="h-4 w-4 shrink-0" aria-hidden />;
+    case "shield":
+      return <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden />;
     default:
       return <Compass className="h-4 w-4 shrink-0" aria-hidden />;
   }
@@ -147,13 +172,30 @@ export default function WelcomeSlides() {
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
   const [dontShowAgain, setDontShowAgain] = useState(false);
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const [logoFailed, setLogoFailed] = useState(false);
 
-  function openSlidesForced() {
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const dontShowRef = useRef(dontShowAgain);
+  dontShowRef.current = dontShowAgain;
+
+  const openSlidesForced = useCallback(() => {
     setStep(0);
     setDontShowAgain(false);
     setVisible(true);
-  }
+  }, []);
+
+  const handleDismiss = useCallback(() => {
+    try {
+      if (dontShowRef.current) {
+        window.localStorage.setItem(STORAGE_KEY, "1");
+      } else {
+        window.localStorage.removeItem(STORAGE_KEY);
+      }
+    } catch {
+      // Ignorer si le stockage local est restreint
+    }
+    setVisible(false);
+  }, []);
 
   useEffect(() => {
     let forceFromQuery = false;
@@ -177,29 +219,12 @@ export default function WelcomeSlides() {
     } catch {
       setVisible(true);
     }
-  }, []);
+  }, [openSlidesForced]);
 
   useEffect(() => {
-    function handleOpenIntro() {
-      openSlidesForced();
-    }
-
-    window.addEventListener(OPEN_INTRO_EVENT, handleOpenIntro);
-    return () => window.removeEventListener(OPEN_INTRO_EVENT, handleOpenIntro);
-  }, []);
-
-  function handleDismiss() {
-    try {
-      if (dontShowAgain) {
-        window.localStorage.setItem(STORAGE_KEY, "1");
-      } else {
-        window.localStorage.removeItem(STORAGE_KEY);
-      }
-    } catch {
-      // Ignorer si le stockage local est restreint
-    }
-    setVisible(false);
-  }
+    window.addEventListener(OPEN_INTRO_EVENT, openSlidesForced);
+    return () => window.removeEventListener(OPEN_INTRO_EVENT, openSlidesForced);
+  }, [openSlidesForced]);
 
   useEffect(() => {
     if (!visible) return;
@@ -214,7 +239,7 @@ export default function WelcomeSlides() {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  });
+  }, [visible, handleDismiss]);
 
   function handleTouchStart(e: TouchEvent<HTMLDivElement>) {
     const touch = e.touches[0];
@@ -249,28 +274,38 @@ export default function WelcomeSlides() {
 
   const current = SLIDES[step];
   const isLast = step === SLIDES.length - 1;
+  const progressPct = ((step + 1) / SLIDES.length) * 100;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-slide-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-3 pb-20 sm:p-4 sm:pb-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-3 pb-20 sm:p-4 sm:pb-4 backdrop-blur-[2px]"
     >
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         className="w-full max-w-xl max-h-[calc(100dvh-6rem)] sm:max-h-[90dvh] flex flex-col rounded-card border border-line bg-surface shadow-card overflow-hidden touch-pan-y select-none sm:select-auto"
       >
+        <div className={`h-1.5 w-full bg-gradient-to-r ${current.accentBar} shrink-0`} />
+
         <div
-          className={`flex items-center justify-between gap-2.5 border-b px-4 py-3 sm:px-5 sm:py-4 shrink-0 transition-colors ${current.headerBg}`}
+          className={`flex items-center justify-between gap-2.5 border-b px-4 py-3 sm:px-5 sm:py-3.5 shrink-0 transition-colors ${current.headerBg}`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <img
-              src="/logo-toutpres.svg"
-              alt="Tout près !"
-              className="h-9 w-9 rounded-full bg-surface p-0.5 border border-line object-contain shrink-0"
-            />
+            {!logoFailed ? (
+              <img
+                src="/logo-toutpres.svg"
+                alt="Tout près !"
+                onError={() => setLogoFailed(true)}
+                className="h-9 w-9 rounded-full bg-surface p-0.5 border border-line object-contain shrink-0"
+              />
+            ) : (
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white shrink-0">
+                <MapPin className="h-4 w-4" aria-hidden />
+              </span>
+            )}
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-display font-extrabold border truncate ${current.badgeStyle}`}
             >
@@ -282,7 +317,7 @@ export default function WelcomeSlides() {
           <button
             type="button"
             onClick={handleDismiss}
-            aria-label="Ignorer la présentation"
+            aria-label="Fermer la présentation"
             className={`min-h-11 min-w-11 inline-flex items-center justify-center rounded-control bg-surface border border-line text-ink hover:bg-sable transition cursor-pointer shrink-0 ${focusClass}`}
           >
             <X className="h-4 w-4" aria-hidden />
@@ -325,31 +360,56 @@ export default function WelcomeSlides() {
             ))}
           </ul>
 
-          <div className="flex items-center justify-between gap-3 pt-0.5">
-            <span className="text-xs font-display font-bold text-ink-soft">
-              Étape {step + 1} sur {SLIDES.length}
-            </span>
-
-            <div
-              className="flex items-center gap-2"
-              role="tablist"
-              aria-label="Slides de présentation"
-            >
-              {SLIDES.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === step}
-                  aria-label={`Aller à la slide ${idx + 1}`}
-                  onClick={() => setStep(idx)}
-                  className={`h-2.5 rounded-full transition-all cursor-pointer ${focusClass} ${
-                    idx === step
-                      ? `w-7 ${current.dotActive}`
-                      : "w-2.5 bg-line hover:bg-ink-soft/40"
-                  }`}
-                />
+          {current.quickLinks && current.quickLinks.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {current.quickLinks.map((ql) => (
+                <Link
+                  key={ql.href}
+                  href={ql.href}
+                  onClick={handleDismiss}
+                  className={`inline-flex items-center gap-1 rounded-full bg-surface hover:bg-sable border border-line px-3 py-1.5 text-xs font-display font-bold text-primary transition ${focusClass}`}
+                >
+                  <span>{ql.label}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
               ))}
+            </div>
+          )}
+
+          <div className="space-y-2 pt-0.5">
+            <div className="h-1 w-full rounded-full bg-line overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${current.dotActive}`}
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xs font-display font-bold text-ink-soft">
+                Étape {step + 1} sur {SLIDES.length}
+              </span>
+
+              <div
+                className="flex items-center gap-2"
+                role="tablist"
+                aria-label="Slides de présentation"
+              >
+                {SLIDES.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === step}
+                    aria-label={`Aller à la slide ${idx + 1}`}
+                    onClick={() => setStep(idx)}
+                    className={`h-2.5 rounded-full transition-all cursor-pointer ${focusClass} ${
+                      idx === step
+                        ? `w-7 ${current.dotActive}`
+                        : "w-2.5 bg-line hover:bg-ink-soft/40"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
 
@@ -371,7 +431,7 @@ export default function WelcomeSlides() {
               onClick={handleDismiss}
               className={`min-h-11 px-3.5 py-2 rounded-control bg-sable hover:bg-line/50 border border-line text-xs sm:text-small font-display font-bold text-ink-soft hover:text-ink transition cursor-pointer ${focusClass}`}
             >
-              Ignorer la présentation
+              Ignorer
             </button>
 
             <div className="flex items-center gap-2">
