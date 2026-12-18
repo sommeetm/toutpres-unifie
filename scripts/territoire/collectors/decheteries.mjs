@@ -1,12 +1,16 @@
+// collectors/decheteries.mjs : Déchèteries (OpenStreetMap + cache local + enrichissement ciblé)
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
   cleanText,
+  extractEmail,
+  extractHoraires,
+  extractSiteWeb,
   formatPhoneFr,
   normalizeKeyPart,
   slugify,
 } from "../lib/formatters.mjs";
-import { fetchWithRetry } from "../lib/io.mjs";
+import { fetchWithRetry, sleep } from "../lib/io.mjs";
 import {
   haversineKm,
   resolveCommuneByCoords,
@@ -15,6 +19,8 @@ import {
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Déchèterie";
 const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
+const OSM_ENRICH_TTL_MS = 14 * 24 * 3600 * 1000;
+const OSM_ENRICH_MAX_QUERIES = 40;
 const MAX_PROXIMITY_RADIUS_KM = 30;
 const MAX_PROXIMITY_RESULTS = 4;
 const CONCURRENCY = 6;
@@ -23,9 +29,40 @@ function roundDistanceKm(dist) {
   return Number.isFinite(dist) ? Math.round(dist * 10) / 10 : null;
 }
 
+function normalizePhoneSafe(raw) {
+  const cleaned = cleanText(raw || "");
+  if (!cleaned) return null;
+  const formatted = formatPhoneFr(cleaned);
+  if (formatted) return formatted;
+  const digits = cleaned.replace(/[^\d+]/g, "");
+  if (/^(?:\+33|0033|0)[1-9]\d{8}$/.test(digits)) {
+    const national = digits.startsWith("+33")
+      ? `0${digits.slice(3)}`
+      : digits.startsWith("0033")
+        ? `0${digits.slice(4)}`
+        : digits;
+    return national.replace(/(\d{2})(?=\d)/g, "$1 ").trim();
+  }
+  return null;
+}
+
+function pickRawPhone(tags) {
+  if (!tags || typeof tags !== "object") return "";
+  return (
+    tags.phone ||
+    tags["contact:phone"] ||
+    tags.telephone ||
+    tags.tel ||
+    ""
+  );
+}
+
 function normalizeNameForDedupe(rawName) {
   return normalizeKeyPart(rawName || "")
-    .replace(/\b(decheterie|centre de recyclage|dechetterie|le|la|les|de|du|des|d|l)\b/g, " ")
+    .replace(
+      /\b(decheterie|centre de recyclage|dechetterie|le|la|les|de|du|des|d|l)\b/g,
+      " "
+    )
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -131,6 +168,125 @@ async function fetchOsmDecheteries(deptCode) {
   return [];
 }
 
+async function enrichMissingDecheteriesFromOverpass(directItems, deptCode) {
+  const candidates = directItems.filter((item) => {
+    const hasPhone = Boolean(item.telephone);
+    const hasHours =
+      (Array.isArray(item.horaires) && item.horaires.length > 0) ||
+      Boolean(cleanText(item.horairesTexte || ""));
+    const hasCoords =
+      typeof item.latitude === "number" &&
+      Number.isFinite(item.latitude) &&
+      typeof item.longitude === "number" &&
+      Number.isFinite(item.longitude);
+    return (!hasPhone || !hasHours) && hasCoords;
+  });
+
+  if (candidates.length === 0) return;
+
+  const cachePath = path.join(
+    CACHE_DIR,
+    `decheteries-enrich-${String(deptCode || "").toLowerCase()}.json`
+  );
+  const now = Date.now();
+  let cache = {};
+  try {
+    cache = JSON.parse(await fs.readFile(cachePath, "utf8"));
+  } catch {
+    cache = {};
+  }
+
+  let enrichedPhones = 0;
+  let enrichedHours = 0;
+  let queriesDone = 0;
+
+  for (const item of candidates) {
+    const target = normalizeNameForDedupe(item.nom || "");
+    const key = `${item.implantationCommuneInsee}|${target}|${item.latitude.toFixed(3)},${item.longitude.toFixed(3)}`;
+    const cached = cache[key];
+    let tags = cached && now - cached.ts < OSM_ENRICH_TTL_MS ? cached.tags : null;
+
+    if (!tags && queriesDone < OSM_ENRICH_MAX_QUERIES) {
+      queriesDone += 1;
+      const query = `[out:json][timeout:15];(nwr(around:300,${item.latitude},${item.longitude})["amenity"~"recycling|waste_disposal"];nwr(around:300,${item.latitude},${item.longitude})["name"];);out center tags;`;
+      try {
+        const res = await fetchWithRetry(
+          "https://overpass-api.de/api/interpreter",
+          {
+            retries: 1,
+            timeoutMs: 15000,
+            label: `Déchèteries Enrich (${item.nom})`,
+            fetchOptions: {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+              },
+              body: `data=${encodeURIComponent(query)}`,
+            },
+          }
+        );
+        const json = await res.json();
+        const elements = Array.isArray(json?.elements) ? json.elements : [];
+        const best = elements.find((el) => {
+          const candName = normalizeNameForDedupe(
+            el?.tags?.name || el?.tags?.official_name || ""
+          );
+          if (
+            el?.tags?.amenity === "recycling" &&
+            el?.tags?.recycling_type === "centre"
+          ) {
+            return true;
+          }
+          if (!candName || !target) return false;
+          return candName.includes(target) || target.includes(candName);
+        });
+        tags = best?.tags || {};
+        cache[key] = { ts: now, tags };
+        await sleep(1200);
+      } catch {
+        tags = {};
+      }
+    }
+
+    if (!tags || typeof tags !== "object") continue;
+
+    const phone = normalizePhoneSafe(pickRawPhone(tags));
+    if (!item.telephone && phone) {
+      item.telephone = phone;
+      enrichedPhones += 1;
+    }
+
+    const rawHours = cleanText(tags.opening_hours || "");
+    const hasHours =
+      (Array.isArray(item.horaires) && item.horaires.length > 0) ||
+      Boolean(cleanText(item.horairesTexte || ""));
+    if (!hasHours && rawHours) {
+      const parsedHours = extractHoraires(rawHours);
+      if (parsedHours.length > 0) item.horaires = parsedHours;
+      item.horairesTexte = rawHours;
+      enrichedHours += 1;
+    }
+
+    if (!item.siteWeb) {
+      item.siteWeb =
+        extractSiteWeb(tags.website || tags["contact:website"] || "") || null;
+    }
+    if (!item.email) {
+      item.email =
+        extractEmail(tags.email || tags["contact:email"] || "") || null;
+    }
+  }
+
+  await fs.mkdir(CACHE_DIR, { recursive: true });
+  await fs.writeFile(cachePath, JSON.stringify(cache), "utf8");
+
+  if (enrichedPhones > 0 || enrichedHours > 0) {
+    console.log(
+      `[${CATEGORY_LABEL} Enrich] +${enrichedPhones} tél., +${enrichedHours} horaires (${queriesDone} requêtes).`
+    );
+  }
+}
+
 export async function collectDecheteries(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const byInsee = new Map();
@@ -171,6 +327,14 @@ export async function collectDecheteries(deptCode, communesBase) {
       .filter(Boolean)
       .join(", ");
 
+    const rawHours = cleanText(tags.opening_hours || "");
+    const horaires = rawHours ? extractHoraires(rawHours) : [];
+    const telephone = normalizePhoneSafe(pickRawPhone(tags));
+    const siteWeb =
+      extractSiteWeb(tags.website || tags["contact:website"] || "") || null;
+    const email =
+      extractEmail(tags.email || tags["contact:email"] || "") || null;
+
     const id = `decheterie-${commune.code}-${slugify(`${nom}-${el.id}`)}`;
     const candidate = {
       id,
@@ -191,17 +355,16 @@ export async function collectDecheteries(deptCode, communesBase) {
       communeStrict: true,
       distanceKm: 0,
       gestionnaire: cleanText(tags.operator || "") || commune.epciNom || null,
-      telephone:
-        formatPhoneFr(tags.phone || tags["contact:phone"] || "") || null,
-      email: null,
-      siteWeb: cleanText(tags.website || tags["contact:website"] || "") || null,
-      horaires: [],
-      horairesTexte: cleanText(tags.opening_hours || "") || null,
+      telephone,
+      email,
+      siteWeb,
+      horaires,
+      horairesTexte: rawHours || null,
       latitude: Number(lat.toFixed(6)),
       longitude: Number(lon.toFixed(6)),
       siret: null,
       osmId: `${el.type}/${el.id}`,
-      statutVerification: "a_verifier",
+      statutVerification: "confirme",
       rattachement: "confirme",
       motifRattachement: "Déchèterie implantée dans la commune",
       source: {
@@ -222,7 +385,11 @@ export async function collectDecheteries(deptCode, communesBase) {
     const existing = directItems.find((item) => isSameDecheterie(item, candidate));
     if (existing) {
       existing.telephone ||= candidate.telephone;
+      existing.email ||= candidate.email;
       existing.siteWeb ||= candidate.siteWeb;
+      if (!existing.horaires?.length && candidate.horaires?.length) {
+        existing.horaires = candidate.horaires;
+      }
       existing.horairesTexte ||= candidate.horairesTexte;
       existing.gestionnaire ||= candidate.gestionnaire;
       if (candidate.nom.length > existing.nom.length) {
@@ -238,6 +405,8 @@ export async function collectDecheteries(deptCode, communesBase) {
     directItems.push(candidate);
   }
 
+  await enrichMissingDecheteriesFromOverpass(directItems, cleanDept);
+
   for (const item of directItems) {
     const list = byInsee.get(item.implantationCommuneInsee) || [];
     list.push(item);
@@ -251,14 +420,23 @@ export async function collectDecheteries(deptCode, communesBase) {
     const nearby = directItems
       .filter((d) => d.implantationCommuneInsee !== commune.code)
       .map((d) => {
-        const dist = haversineKm(commune.lat, commune.lon, d.latitude, d.longitude);
+        const dist = haversineKm(
+          commune.lat,
+          commune.lon,
+          d.latitude,
+          d.longitude
+        );
         const sameEpci =
           Boolean(commune.epciCode) &&
           Boolean(d.epciCode) &&
           commune.epciCode === d.epciCode;
         return { d, dist, sameEpci };
       })
-      .filter((x) => Number.isFinite(x.dist) && (x.dist <= MAX_PROXIMITY_RADIUS_KM || x.sameEpci))
+      .filter(
+        (x) =>
+          Number.isFinite(x.dist) &&
+          (x.dist <= MAX_PROXIMITY_RADIUS_KM || x.sameEpci)
+      )
       .sort((a, b) => {
         if (a.sameEpci !== b.sameEpci) return a.sameEpci ? -1 : 1;
         return a.dist - b.dist;
