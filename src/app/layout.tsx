@@ -5,6 +5,16 @@ import AppHeader from "@/components/layout/AppHeader";
 import BottomNav from "@/components/layout/BottomNav";
 import { InstallTopBanner } from "@/components/InstallTopBanner";
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Tout près !",
+  url: "https://toutpres.org",
+  description:
+    "Portail local : sorties, météo, balades et services autour de vous.",
+  inLanguage: "fr-FR",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
   title: {
@@ -26,14 +36,23 @@ export const metadata: Metadata = {
       "Agenda des sorties, idées de balades, météo et services de proximité autour de votre commune.",
     images: [
       {
-        url: "/icon-512.png", // Idéalement une image 1200x630 dédiée plus tard
+        url: "/icon-512.png",
         width: 512,
         height: 512,
         alt: "Tout près !",
       },
     ],
   },
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/icon-192.png", sizes: "192x192" }],
+  },
 };
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
@@ -55,6 +74,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body className="flex min-h-dvh flex-col bg-sable pb-20 font-sans text-body text-ink antialiased">
