@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   BookOpen,
@@ -1093,7 +1093,6 @@ export default function TerritoirePage() {
   const communeAbortRef = useRef<AbortController | null>(null);
   const syncedLocKeyRef = useRef<string>("");
 
-  // Reprend la commune de référence du bandeau global sans écraser un choix manuel ultérieur
   useEffect(() => {
     const lat = localisation?.lat;
     const lon = localisation?.lon;
@@ -1370,52 +1369,55 @@ export default function TerritoirePage() {
     };
   }, [selectedCommune]);
 
-  const matchesServiceFilters = (srv: ServiceItem) => {
-    if (isNonServiceNaturalArea(srv)) return false;
-    if (!serviceMatchesCategory(srv.categorie, selectedCategory)) return false;
+  const matchesServiceFilters = useCallback(
+    (srv: ServiceItem) => {
+      if (isNonServiceNaturalArea(srv)) return false;
+      if (!serviceMatchesCategory(srv.categorie, selectedCategory)) return false;
 
-    const q = serviceQuery.trim();
-    if (!q) return true;
+      const q = serviceQuery.trim();
+      if (!q) return true;
 
-    const rawBlob = (() => {
-      try {
-        return JSON.stringify(srv);
-      } catch {
-        return "";
-      }
-    })();
+      const rawBlob = (() => {
+        try {
+          return JSON.stringify(srv);
+        } catch {
+          return "";
+        }
+      })();
 
-    const sourceText =
-      typeof srv.source === "string"
-        ? srv.source
-        : srv.source && typeof srv.source === "object"
-          ? `${srv.source.type || ""} ${srv.source.url || ""}`
-          : "";
+      const sourceText =
+        typeof srv.source === "string"
+          ? srv.source
+          : srv.source && typeof srv.source === "object"
+            ? `${srv.source.type || ""} ${srv.source.url || ""}`
+            : "";
 
-    const horairesText = [
-      ...(Array.isArray(srv.horaires) ? srv.horaires : []),
-      srv.horairesTexte || "",
-      Array.isArray(srv.horairesOuverture)
-        ? srv.horairesOuverture.join(" ")
-        : srv.horairesOuverture || "",
-    ].join(" ");
+      const horairesText = [
+        ...(Array.isArray(srv.horaires) ? srv.horaires : []),
+        srv.horairesTexte || "",
+        Array.isArray(srv.horairesOuverture)
+          ? srv.horairesOuverture.join(" ")
+          : srv.horairesOuverture || "",
+      ].join(" ");
 
-    const haystack = normalizeSearch(
-      `${srv.categorie} ${resolveSousType(srv) || ""} ${srv.type || ""} ${
-        srv.famille || ""
-      } ${srv.nom} ${formatCleanAddress(srv.adresse)} ${
-        srv.implantationCommuneNom || ""
-      } ${srv.perimetreDesserte || ""} ${srv.collectiviteCompetente || ""} ${
-        srv.gestionnaire || ""
-      } ${srv.telephone || ""} ${srv.siteWeb || ""} ${sourceText} ${horairesText} ${rawBlob}`
-    );
+      const haystack = normalizeSearch(
+        `${srv.categorie} ${resolveSousType(srv) || ""} ${srv.type || ""} ${
+          srv.famille || ""
+        } ${srv.nom} ${formatCleanAddress(srv.adresse)} ${
+          srv.implantationCommuneNom || ""
+        } ${srv.perimetreDesserte || ""} ${srv.collectiviteCompetente || ""} ${
+          srv.gestionnaire || ""
+        } ${srv.telephone || ""} ${srv.siteWeb || ""} ${sourceText} ${horairesText} ${rawBlob}`
+      );
 
-    const qNorm = normalizeSearch(q);
-    return (
-      matchesQueryTokens(haystack, q) ||
-      (qNorm.length >= 3 && haystack.includes(qNorm))
-    );
-  };
+      const qNorm = normalizeSearch(q);
+      return (
+        matchesQueryTokens(haystack, q) ||
+        (qNorm.length >= 2 && haystack.includes(qNorm))
+      );
+    },
+    [selectedCategory, serviceQuery]
+  );
 
   const { communeServices, effectiveMaxDistanceKm, wasAutoExpanded } = useMemo(() => {
     if (
@@ -1478,7 +1480,21 @@ export default function TerritoirePage() {
 
     const dedupedAll = dedupeDisplayServices(candidates);
 
+    const qNorm = normalizeSearch(serviceQuery);
+    const getMatchScore = (item: DisplayServiceItem) => {
+      if (!qNorm) return 0;
+      const titleNorm = normalizeSearch(item.nom);
+      const subNorm = normalizeSearch(resolveSousType(item) || "");
+      if (titleNorm.startsWith(qNorm) || subNorm.startsWith(qNorm)) return 0;
+      if (titleNorm.includes(qNorm) || subNorm.includes(qNorm)) return 1;
+      return 2;
+    };
+
     dedupedAll.sort((a, b) => {
+      const sA = getMatchScore(a);
+      const sB = getMatchScore(b);
+      if (sA !== sB) return sA - sB;
+
       const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
       const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
       if (Math.abs(dA - dB) > 0.05) {
@@ -1534,6 +1550,7 @@ export default function TerritoirePage() {
     selectedCategory,
     serviceQuery,
     maxDistanceKm,
+    matchesServiceFilters,
   ]);
 
   const visibleServices = useMemo(
@@ -1708,7 +1725,6 @@ export default function TerritoirePage() {
 
       <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6 space-y-5">
         <section className="space-y-4">
-          {/* Ligne compacte : commune active (issue du bandeau) + bouton repliable pour changer */}
           <div className="flex items-center justify-between gap-2 rounded-control bg-surface border border-line px-3.5 py-2 shadow-card">
             <div className="flex items-center gap-2 min-w-0">
               <MapPin className="w-4 h-4 text-territoire shrink-0" aria-hidden />
@@ -1739,7 +1755,6 @@ export default function TerritoirePage() {
             </button>
           </div>
 
-          {/* Sélecteur département / commune replié par défaut */}
           {pickerOpen && (
             <div className="rounded-card bg-surface border border-line p-3.5 shadow-card space-y-2.5">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
@@ -1846,7 +1861,6 @@ export default function TerritoirePage() {
             <p className="text-xs font-semibold text-danger px-1">{geoError}</p>
           )}
 
-          {/* Recherche directe de service / métier */}
           <div className="relative">
             <Search
               className="w-5 h-5 text-ink-soft absolute left-4 top-1/2 -translate-y-1/2"
@@ -1871,7 +1885,6 @@ export default function TerritoirePage() {
             )}
           </div>
 
-          {/* Catégories */}
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-h2 text-ink">Catégories</h2>
