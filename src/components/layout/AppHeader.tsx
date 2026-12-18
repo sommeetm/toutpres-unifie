@@ -85,7 +85,7 @@ function formatTitreBandeau(titre: string, isDefaultLoc: boolean): string {
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase();
       const prep = /^[aeiouyh]/.test(normalized) ? "d'" : "de ";
-      return `Tout près ${prep}${clean}`;
+      return `Tout près ! ${prep}${clean}`;
     }
   );
 }
