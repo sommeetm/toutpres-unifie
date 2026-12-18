@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -9,6 +9,7 @@ import {
   Droplets,
   LocateFixed,
   MapPin,
+  RefreshCw,
   Search,
   ShieldAlert,
   Sparkles,
@@ -57,6 +58,7 @@ interface SecteurMeteo {
   dept?: string;
   zone: string;
   littoral: boolean;
+  observationTime?: string;
   actuel: {
     temp: number;
     ressenti: number;
@@ -156,6 +158,12 @@ function formatCommuneWithDept(nom: string, dept?: string): string {
   return `${nom} (${dept})`;
 }
 
+function formatObservationTime(iso?: string): string {
+  if (!iso) return "";
+  const match = iso.match(/T(\d{2}:\d{2})/);
+  return match ? `Relevé ${match[1]}` : "";
+}
+
 function selectBalancedFamousSpots(
   excludedKeys: Set<string>,
   count = 6
@@ -174,12 +182,10 @@ function selectBalancedFamousSpots(
     }
   }
 
-  // On garde les chefs-lieux en tête tout en variant les villes secondaires connues
   const picked: SpotTarget[] = [];
   const usedIds = new Set<string>();
   const deptOrder = ["80", "60", "02"];
 
-  // 1er passage : ville majeure de chaque département
   for (const dept of deptOrder) {
     if (picked.length >= count) break;
     const pool = byDept[dept];
@@ -193,7 +199,6 @@ function selectBalancedFamousSpots(
     }
   }
 
-  // 2e passage : seconde ville connue par département
   for (const dept of deptOrder) {
     if (picked.length >= count) break;
     const remaining = shuffleArray(
@@ -390,12 +395,13 @@ function buildDynamicVigilances(
 
 async function resolveCityInfo(
   lat: number,
-  lon: number
+  lon: number,
+  signal?: AbortSignal
 ): Promise<{ name: string; dept: string }> {
   try {
     const res = await fetch(
       `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10`,
-      { headers: { Accept: "application/json" } }
+      { headers: { Accept: "application/json" }, cache: "no-store", signal }
     );
     if (!res.ok) return { name: "Ma position", dept: "" };
     const json = await res.json();
@@ -420,23 +426,27 @@ async function fetchWeatherAtCoords(
   dept: string,
   zone: string,
   lat: number,
-  lon: number
+  lon: number,
+  signal?: AbortSignal
 ): Promise<SecteurMeteo> {
   const query = `latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset&timezone=Europe%2FParis&forecast_days=7`;
 
   const airQuery = `latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5&timezone=Europe%2FParis`;
 
   let weatherRes = await fetch(
-    `https://api.open-meteo.com/v1/meteofrance?${query}`
+    `https://api.open-meteo.com/v1/meteofrance?${query}`,
+    { cache: "no-store", signal }
   );
   if (!weatherRes.ok) {
     weatherRes = await fetch(
-      `https://api.open-meteo.com/v1/forecast?${query}`
+      `https://api.open-meteo.com/v1/forecast?${query}`,
+      { cache: "no-store", signal }
     );
   }
 
   const airRes = await fetch(
-    `https://air-quality-api.open-meteo.com/v1/air-quality?${airQuery}`
+    `https://air-quality-api.open-meteo.com/v1/air-quality?${airQuery}`,
+    { cache: "no-store", signal }
   );
 
   if (!weatherRes.ok) {
@@ -503,6 +513,7 @@ async function fetchWeatherAtCoords(
     dept,
     zone,
     littoral: false,
+    observationTime: wJson.current?.time,
     actuel: {
       temp: Math.round(wJson.current?.temperature_2m ?? 0),
       ressenti: Math.round(wJson.current?.apparent_temperature ?? 0),
@@ -529,26 +540,35 @@ async function fetchWeatherAtCoords(
   };
 }
 
-async function fetchGeolocSecteur(lat: number, lon: number): Promise<SecteurMeteo> {
-  const { name, dept } = await resolveCityInfo(lat, lon);
+async function fetchGeolocSecteur(
+  lat: number,
+  lon: number,
+  signal?: AbortSignal
+): Promise<SecteurMeteo> {
+  const { name, dept } = await resolveCityInfo(lat, lon, signal);
   return fetchWeatherAtCoords(
     GEO_ID,
     name,
     dept,
     `Géolocalisation (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`,
     lat,
-    lon
+    lon,
+    signal
   );
 }
 
-async function searchCommunesFr(query: string): Promise<CommuneSuggestion[]> {
+async function searchCommunesFr(
+  query: string,
+  signal?: AbortSignal
+): Promise<CommuneSuggestion[]> {
   const trimmed = query.trim();
   if (trimmed.length < 2) return [];
 
   const res = await fetch(
     `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
       trimmed
-    )}&count=6&language=fr&countryCode=FR`
+    )}&count=6&language=fr&countryCode=FR`,
+    { cache: "no-store", signal }
   );
   if (!res.ok) return [];
   const json = await res.json();
@@ -578,9 +598,13 @@ export default function MeteoPage() {
   const [secteurs, setSecteurs] = useState<SecteurMeteo[]>([]);
   const [selectedId, setSelectedId] = useState<string>("");
   const [loadingInitial, setLoadingInitial] = useState<boolean>(true);
+  const [refreshing, setRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   const [geoSecteur, setGeoSecteur] = useState<SecteurMeteo | null>(null);
+  const [geoCoords, setGeoCoords] = useState<{ lat: number; lon: number } | null>(
+    null
+  );
   const [geoLoading, setGeoLoading] = useState<boolean>(false);
   const [geoError, setGeoError] = useState<string | null>(null);
 
@@ -593,13 +617,23 @@ export default function MeteoPage() {
   const [searchedSecteur, setSearchedSecteur] = useState<SecteurMeteo | null>(
     null
   );
+  const [searchedTarget, setSearchedTarget] = useState<SpotTarget | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-    setLoadingInitial(true);
-    setError(null);
+  const abortRef = useRef<AbortController | null>(null);
 
-    async function loadDynamicSpotsAndWeather() {
+  const loadSpotsAndWeather = useCallback(
+    async (isManualRefresh = false) => {
+      abortRef.current?.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+
+      if (isManualRefresh) {
+        setRefreshing(true);
+      } else {
+        setLoadingInitial(true);
+      }
+      setError(null);
+
       const excludedKeys = new Set<string>();
       let portalSpot: SpotTarget | null = null;
       let portalSpotId = "";
@@ -666,21 +700,19 @@ export default function MeteoPage() {
         }
       }
 
-      const famousPicks = selectBalancedFamousSpots(
-        excludedKeys,
-        portalSpot ? 6 : 6
-      );
+      const famousPicks = selectBalancedFamousSpots(excludedKeys, 6);
       const list: SpotTarget[] = [
         ...(portalSpot ? [portalSpot] : []),
         ...famousPicks,
       ];
 
-      if (cancelled) return;
+      if (controller.signal.aborted) return;
 
       setSpots(list);
 
       if (list.length === 0) {
         setLoadingInitial(false);
+        setRefreshing(false);
         return;
       }
 
@@ -695,16 +727,56 @@ export default function MeteoPage() {
       );
 
       try {
-        const fetched = await Promise.all(
-          list.map((sp) =>
-            fetchWeatherAtCoords(sp.id, sp.nom, sp.dept, sp.zone, sp.lat, sp.lon)
-          )
-        );
-        if (!cancelled) {
+        const extraPromises: Promise<void>[] = [];
+        if (geoCoords) {
+          extraPromises.push(
+            fetchGeolocSecteur(geoCoords.lat, geoCoords.lon, controller.signal)
+              .then((built) => {
+                if (!controller.signal.aborted) setGeoSecteur(built);
+              })
+              .catch(() => {})
+          );
+        }
+        if (searchedTarget) {
+          extraPromises.push(
+            fetchWeatherAtCoords(
+              searchedTarget.id,
+              searchedTarget.nom,
+              searchedTarget.dept,
+              searchedTarget.zone,
+              searchedTarget.lat,
+              searchedTarget.lon,
+              controller.signal
+            )
+              .then((built) => {
+                if (!controller.signal.aborted) setSearchedSecteur(built);
+              })
+              .catch(() => {})
+          );
+        }
+
+        const [fetched] = await Promise.all([
+          Promise.all(
+            list.map((sp) =>
+              fetchWeatherAtCoords(
+                sp.id,
+                sp.nom,
+                sp.dept,
+                sp.zone,
+                sp.lat,
+                sp.lon,
+                controller.signal
+              )
+            )
+          ),
+          ...extraPromises,
+        ]);
+
+        if (!controller.signal.aborted) {
           setSecteurs(fetched);
         }
       } catch (e) {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setError(
             e instanceof Error
               ? e.message
@@ -712,17 +784,21 @@ export default function MeteoPage() {
           );
         }
       } finally {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setLoadingInitial(false);
+          setRefreshing(false);
         }
       }
-    }
+    },
+    [localisation, geoCoords, searchedTarget]
+  );
 
-    loadDynamicSpotsAndWeather();
+  useEffect(() => {
+    loadSpotsAndWeather(false);
     return () => {
-      cancelled = true;
+      abortRef.current?.abort();
     };
-  }, [localisation]);
+  }, [loadSpotsAndWeather]);
 
   useEffect(() => {
     const q = cityQuery.trim();
@@ -732,30 +808,30 @@ export default function MeteoPage() {
       return;
     }
 
-    let cancelled = false;
+    const controller = new AbortController();
     setSearchLoading(true);
     setCityError(null);
 
     const timer = setTimeout(async () => {
       try {
-        const results = await searchCommunesFr(q);
-        if (!cancelled) {
+        const results = await searchCommunesFr(q, controller.signal);
+        if (!controller.signal.aborted) {
           setSuggestions(results);
           setSearchOpen(true);
         }
       } catch {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setSuggestions([]);
         }
       } finally {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setSearchLoading(false);
         }
       }
     }, 280);
 
     return () => {
-      cancelled = true;
+      controller.abort();
       clearTimeout(timer);
     };
   }, [cityQuery]);
@@ -771,15 +847,25 @@ export default function MeteoPage() {
       item
     )} • ${item.latitude.toFixed(2)}°, ${item.longitude.toFixed(2)}°`;
 
+    const target: SpotTarget = {
+      id: SEARCH_ID,
+      nom: item.name,
+      dept,
+      zone: zoneLabel,
+      lat: item.latitude,
+      lon: item.longitude,
+    };
+
     try {
       const built = await fetchWeatherAtCoords(
-        SEARCH_ID,
-        item.name,
-        dept,
-        zoneLabel,
-        item.latitude,
-        item.longitude
+        target.id,
+        target.nom,
+        target.dept,
+        target.zone,
+        target.lat,
+        target.lon
       );
+      setSearchedTarget(target);
       setSearchedSecteur(built);
       setSelectedId(SEARCH_ID);
     } catch (err) {
@@ -824,6 +910,8 @@ export default function MeteoPage() {
     setSuggestions([]);
     setSearchOpen(false);
     setCityError(null);
+    setSearchedTarget(null);
+    setSearchedSecteur(null);
     if (selectedId === SEARCH_ID) {
       setSelectedId(spots[0]?.id ?? "");
     }
@@ -842,11 +930,10 @@ export default function MeteoPage() {
     setGeoLoading(true);
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
+        const coords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
         try {
-          const built = await fetchGeolocSecteur(
-            pos.coords.latitude,
-            pos.coords.longitude
-          );
+          const built = await fetchGeolocSecteur(coords.lat, coords.lon);
+          setGeoCoords(coords);
           setGeoSecteur(built);
           setSelectedId(GEO_ID);
         } catch (err) {
@@ -869,7 +956,7 @@ export default function MeteoPage() {
           setGeoError("Impossible de déterminer votre position actuelle.");
         }
       },
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 }
     );
   }
 
@@ -921,18 +1008,34 @@ export default function MeteoPage() {
     : false;
 
   const upcomingHourly = secteur ? getUpcomingHourly(secteur.hourly, 16) : [];
+  const obsLabel = secteur ? formatObservationTime(secteur.observationTime) : "";
 
   return (
     <div className="bg-sable text-ink font-sans min-h-screen">
       <main className="max-w-6xl mx-auto px-4 py-7 sm:py-9 space-y-6">
-        <div className="rounded-card bg-surface border border-line p-5 sm:p-6 shadow-card">
-          <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-primary leading-tight">
-            Votre météo locale
-          </h1>
-          <p className="text-body text-ink-soft mt-1.5 max-w-2xl leading-relaxed">
-            Prévisions, créneaux secs, vigilances et conditions au fil de la
-            journée.
-          </p>
+        <div className="rounded-card bg-surface border border-line p-5 sm:p-6 shadow-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-primary leading-tight">
+              Votre météo locale
+            </h1>
+            <p className="text-body text-ink-soft mt-1.5 max-w-2xl leading-relaxed">
+              Prévisions, créneaux secs, vigilances et conditions au fil de la
+              journée.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => loadSpotsAndWeather(true)}
+            disabled={refreshing || loadingInitial}
+            className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-sable hover:bg-primary-tint disabled:opacity-50 border border-line text-small font-display font-bold text-ink transition cursor-pointer shrink-0 self-start sm:self-center"
+          >
+            <RefreshCw
+              className={`w-4 h-4 text-primary ${refreshing ? "animate-spin" : ""}`}
+              aria-hidden
+            />
+            {refreshing ? "Actualisation..." : "Actualiser"}
+          </button>
         </div>
 
         {error && (
@@ -958,6 +1061,7 @@ export default function MeteoPage() {
                 </span>
                 <span className="text-small font-semibold text-ink-soft">
                   {secteur.zone}
+                  {obsLabel ? ` • ${obsLabel}` : ""}
                 </span>
               </div>
 
@@ -1116,6 +1220,7 @@ export default function MeteoPage() {
                   <span className="text-small font-display font-extrabold uppercase tracking-wider text-primary">
                     En ce moment •{" "}
                     {formatCommuneWithDept(secteur.nom, secteur.dept)}
+                    {obsLabel ? ` • ${obsLabel}` : ""}
                   </span>
                   <div className="mt-2 flex flex-wrap items-baseline gap-4">
                     <span className="font-display text-[56px] leading-none font-extrabold text-ink">
