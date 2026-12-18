@@ -690,7 +690,10 @@ function buildItemsFromPreExtracted(
   for (const row of finess) {
     const nomBrut = formatHealthTitle(row.denomination || "");
     const nomNorm = normalizeKeyPart(nomBrut);
-    const type = classifyAllowedHealthType(nomNorm, row.categorie_libelle || row.libelle || "");
+    const type = classifyAllowedHealthType(
+      nomNorm,
+      row.categorie_libelle || row.libelle || ""
+    );
     if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
     const commune = resolveCommune(
@@ -1026,6 +1029,11 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
         const osmId = `${el.type}/${el.id}`;
         const id = `osm-sante-${communeCode}-${slugify(`${nom}-${osmId}`)}`;
 
+        const rawOpeningHours = cleanText(tags.opening_hours || "");
+        const osmHoraires = rawOpeningHours
+          ? extractHoraires(rawOpeningHours)
+          : [];
+
         const candidate = {
           id,
           idService: `osm:${osmId}`,
@@ -1055,6 +1063,8 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
           siteWeb:
             extractSiteWeb(tags.website || tags["contact:website"] || "") ||
             null,
+          ...(osmHoraires.length > 0 ? { horaires: osmHoraires } : {}),
+          ...(rawOpeningHours ? { horairesTexte: rawOpeningHours } : {}),
           latitude: typeof lat === "number" ? lat : commune.lat,
           longitude: typeof lon === "number" ? lon : commune.lon,
           siret: null,
@@ -1278,6 +1288,9 @@ function mergeItems(existing, incoming) {
   ) {
     merged.horaires = incoming.horaires;
   }
+  if (!merged.horairesTexte && incoming.horairesTexte) {
+    merged.horairesTexte = incoming.horairesTexte;
+  }
 
   merged.statutVerification = "confirme";
   merged.rattachement = "confirme";
@@ -1393,6 +1406,51 @@ export async function collectSante(deptCode, communesBase) {
         ...enriched,
         sousType: inferHealthSpecialite(enriched),
       });
+    }
+  }
+
+  // Enrichissement des horaires manquants via les nœuds OpenStreetMap correspondants
+  const osmWithHours = osmItems.filter(
+    (o) =>
+      (Array.isArray(o.horaires) && o.horaires.length > 0) ||
+      Boolean(cleanText(o.horairesTexte || ""))
+  );
+
+  for (const item of directItems) {
+    const hasHours =
+      (Array.isArray(item.horaires) && item.horaires.length > 0) ||
+      Boolean(cleanText(item.horairesTexte || ""));
+    if (hasHours) continue;
+
+    const itemNom = normalizeKeyPart(item.nom || "");
+    const match = osmWithHours.find((osm) => {
+      if (osm.type !== item.type) return false;
+      const dist = distanceKm(
+        item.latitude,
+        item.longitude,
+        osm.latitude,
+        osm.longitude
+      );
+      if (dist <= 0.15) return true;
+      if (osm.codeInsee && item.codeInsee && osm.codeInsee === item.codeInsee) {
+        const osmNom = normalizeKeyPart(osm.nom || "");
+        return (
+          (itemNom &&
+            osmNom &&
+            (itemNom.includes(osmNom) || osmNom.includes(itemNom))) ||
+          dist <= 0.5
+        );
+      }
+      return false;
+    });
+
+    if (match) {
+      if (Array.isArray(match.horaires) && match.horaires.length > 0) {
+        item.horaires = match.horaires;
+      }
+      if (match.horairesTexte) {
+        item.horairesTexte = match.horairesTexte;
+      }
     }
   }
 
