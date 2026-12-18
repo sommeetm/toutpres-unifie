@@ -19,6 +19,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: "npm"
+
+      - name: Restaurer le cache GPX et cartes
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/gpx
+            public/maps
+          key: balades-assets-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            balades-assets-${{ runner.os }}-
 
       - name: Collecter les itinéraires et sites (80, 60, 02)
         env:
@@ -26,7 +37,11 @@ jobs:
           DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
           MAX_ITEMS: "1500"
           MAX_ROUTES: "450"
-        run: node scripts/fetch-balades-territoire.mjs
+        run: |
+          if [ -z "$DATATOURISME_API_KEY" ]; then
+            echo "::warning::DATATOURISME_API_KEY est vide ou absente ; exécution en mode repli/sources ouvertes."
+          fi
+          node scripts/fetch-balades-territoire.mjs
 
       - name: Publier les mises à jour si modifiées
         run: |
@@ -35,5 +50,6 @@ jobs:
           git add public/data/balades-patrimoine-somme.json public/gpx public/maps
           if ! git diff --staged --quiet; then
             git commit -m "chore(balades): mise à jour 80, 60, 02"
-            git push
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+            git push origin "HEAD:${GITHUB_REF_NAME:-main}"
           fi
