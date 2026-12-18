@@ -45,25 +45,6 @@ interface PortalNotification {
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const DISMISSED_STORAGE_KEY = "toutpres_dismissed_notifs_v1";
 
-const DEFAULT_NOTIFICATIONS: PortalNotification[] = [
-  {
-    id: "builtin-intro-slides",
-    kind: "intro",
-    severity: "info",
-    title: "Découvrir Tout près ! en slides",
-    body: "Revoir la présentation des univers, balades, agenda, services et météo.",
-    source_brique: "portail",
-    items_count: null,
-    action_label: "Voir les slides",
-    action_href: "/?intro=1",
-    trigger_intro: true,
-    is_active: true,
-    starts_at: "2025-01-01T00:00:00Z",
-    expires_at: null,
-    created_at: "2025-01-01T00:00:00Z",
-  },
-];
-
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
 
@@ -127,9 +108,7 @@ export default function AppHeader({
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [bellOpen, setBellOpen] = useState(false);
-  const [notifications, setNotifications] = useState<PortalNotification[]>(
-    DEFAULT_NOTIFICATIONS
-  );
+  const [notifications, setNotifications] = useState<PortalNotification[]>([]);
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
   const [loadingNotifs, setLoadingNotifs] = useState(false);
 
@@ -177,22 +156,17 @@ export default function AppHeader({
 
         if (!error && Array.isArray(data)) {
           const validRows = (data as PortalNotification[]).filter((row) => {
+            if (!row.is_active) return false;
             if (!row.expires_at) return true;
             return new Date(row.expires_at).getTime() > Date.now();
           });
-
-          const hasIntro = validRows.some(
-            (r) => r.trigger_intro || r.kind === "intro"
-          );
-          setNotifications(
-            hasIntro ? validRows : [...validRows, ...DEFAULT_NOTIFICATIONS]
-          );
+          setNotifications(validRows);
         } else {
-          setNotifications(DEFAULT_NOTIFICATIONS);
+          setNotifications([]);
         }
       } catch {
         if (active) {
-          setNotifications(DEFAULT_NOTIFICATIONS);
+          setNotifications([]);
         }
       } finally {
         if (active) {
@@ -290,7 +264,7 @@ export default function AppHeader({
 
   function handleTriggerNotification(item: PortalNotification) {
     setBellOpen(false);
-    window.location.href = withBasePath(item.action_href || "/?intro=1");
+    window.location.href = withBasePath(item.action_href || "/");
   }
 
   function handleSearchSubmit(e: FormEvent) {
@@ -307,7 +281,7 @@ export default function AppHeader({
   }
 
   const unreadCount = notifications.filter(
-    (n) => !dismissedIds.includes(n.id)
+    (n) => n.is_active && !dismissedIds.includes(n.id)
   ).length;
 
   return (
@@ -555,6 +529,10 @@ export default function AppHeader({
                       <p className="p-4 text-xs text-ink-soft">
                         Chargement des notifications...
                       </p>
+                    ) : notifications.length === 0 ? (
+                      <p className="p-4 text-xs text-ink-soft">
+                        Aucune notification active pour l&apos;instant.
+                      </p>
                     ) : (
                       notifications.map((item) => {
                         const isUnread = !dismissedIds.includes(item.id);
@@ -621,21 +599,14 @@ export default function AppHeader({
                               {item.body}
                             </p>
 
-                            {(item.trigger_intro ||
-                              item.kind === "intro" ||
-                              item.action_href) && (
+                            {item.action_href && (
                               <div className="mt-2 flex items-center justify-end">
                                 <button
                                   type="button"
                                   onClick={() => handleTriggerNotification(item)}
                                   className={`min-h-8 inline-flex items-center gap-1 px-3 py-1 rounded-control bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
                                 >
-                                  <span>
-                                    {item.action_label ||
-                                      (item.trigger_intro || item.kind === "intro"
-                                        ? "Découvrir Tout près"
-                                        : "Ouvrir")}
-                                  </span>
+                                  <span>{item.action_label || "Ouvrir"}</span>
                                   <ExternalLink
                                     className="w-3 h-3"
                                     aria-hidden
