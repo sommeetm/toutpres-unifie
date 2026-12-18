@@ -1,6 +1,7 @@
 export type TypeEntite = "balade" | "patrimoine";
 export type ModePratique = "pedestre" | "velo" | "eau";
 export type TypePratique = "pedestre" | "velo" | "mixte" | "autre";
+export type AccessibilitePmr = "yes" | "limited" | "no";
 
 export interface LieuOuBalade {
   id: string;
@@ -17,6 +18,8 @@ export interface LieuOuBalade {
   denivelePositifM?: number | null;
   deniveleNegatifM?: number | null;
   difficulte?: "facile" | "modere" | "soutenu";
+  pmr?: AccessibilitePmr;
+  pmrNote?: string;
   description?: string;
   descriptionDetaillee?: string;
   image?: string;
