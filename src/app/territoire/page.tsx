@@ -1108,19 +1108,29 @@ export default function TerritoirePage() {
 
     if (!hasCoords || !commune) return;
 
+    const locRecord = localisation as unknown as Record<string, unknown> | undefined;
+    const rawInsee =
+      typeof locRecord?.insee === "string" ? locRecord.insee.trim() : "";
+    const rawCp =
+      typeof locRecord?.codePostal === "string"
+        ? locRecord.codePostal.trim()
+        : "";
+    const rawDept =
+      typeof locRecord?.departement === "string"
+        ? locRecord.departement.trim()
+        : "";
+
     const locKey = `${localisation?.source || ""}|${commune}|${lat.toFixed(4)}|${lon.toFixed(4)}`;
     if (syncedLocKeyRef.current === locKey) return;
     syncedLocKeyRef.current = locKey;
 
-    const insee = localisation?.codeInsee || commune;
-    const cp = localisation?.codePostal || "";
-    const deptCode = resolveDeptCodeFromCommune(insee, cp, localisation?.departement);
+    const deptCode = resolveDeptCodeFromCommune(rawInsee, rawCp, rawDept);
 
     setSelectedCommune({
-      id: insee,
-      insee,
+      id: rawInsee || commune,
+      insee: rawInsee || commune,
       nom: commune,
-      codePostal: cp,
+      codePostal: rawCp,
       departementCode: deptCode,
       lat,
       lon,
@@ -1128,15 +1138,36 @@ export default function TerritoirePage() {
     if (deptCode) setSelectedDept(deptCode);
     setUserCoords({ lat, lon });
     setPickerOpen(false);
-  }, [
-    localisation?.lat,
-    localisation?.lon,
-    localisation?.commune,
-    localisation?.codeInsee,
-    localisation?.codePostal,
-    localisation?.departement,
-    localisation?.source,
-  ]);
+
+    if (!/^\d{5}$/.test(rawInsee)) {
+      const controller = new AbortController();
+      fetch(
+        `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
+          lat
+        )}&lon=${encodeURIComponent(
+          lon
+        )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`,
+        { signal: controller.signal }
+      )
+        .then((res) => (res.ok ? res.json() : []))
+        .then((list: GeoCommuneResponseItem[]) => {
+          const first = Array.isArray(list) ? list[0] : null;
+          if (!first || controller.signal.aborted) return;
+          const mapped = mapGeoCommune(first);
+          setSelectedCommune((prev) =>
+            prev && prev.nom.toLowerCase() === commune.toLowerCase()
+              ? { ...mapped, lat, lon }
+              : prev
+          );
+          if (mapped.departementCode) setSelectedDept(mapped.departementCode);
+        })
+        .catch(() => {
+          // ignore
+        });
+
+      return () => controller.abort();
+    }
+  }, [localisation]);
 
   useEffect(() => {
     setVisibleCount(SERVICES_PAGE_SIZE);
