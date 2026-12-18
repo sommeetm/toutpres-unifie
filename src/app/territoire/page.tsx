@@ -170,6 +170,7 @@ interface SuggestionItem {
 const SERVICES_PAGE_SIZE = 12;
 const DEFAULT_MAX_DISTANCE_KM = 15;
 const MAX_SUGGESTIONS = 8;
+const DETAIL_FETCH_TIMEOUT_MS = 10000;
 
 const AUTO_EXPAND_CATEGORIES = new Set([
   "decheterie",
@@ -1194,6 +1195,8 @@ export default function TerritoirePage() {
 
     setCommuneLoading(true);
     const controller = new AbortController();
+    const geoTimer = setTimeout(() => controller.abort(), DETAIL_FETCH_TIMEOUT_MS);
+
     fetch(
       `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
         lat
@@ -1225,7 +1228,10 @@ export default function TerritoirePage() {
         }
       })
       .catch((err) => {
-        if (err?.name === "AbortError") return;
+        if (err?.name === "AbortError") {
+          setCommuneLoading(false);
+          return;
+        }
         setSelectedCommune({
           id: commune,
           insee: commune,
@@ -1237,9 +1243,13 @@ export default function TerritoirePage() {
         });
         if (deptCode) setSelectedDept(deptCode);
         setCommuneLoading(false);
-      });
+      })
+      .finally(() => clearTimeout(geoTimer));
 
-    return () => controller.abort();
+    return () => {
+      clearTimeout(geoTimer);
+      controller.abort();
+    };
   }, [localisation]);
 
   useEffect(() => {
@@ -1345,7 +1355,7 @@ export default function TerritoirePage() {
 
     const controller = new AbortController();
     communeAbortRef.current = controller;
-    const targetInsee = selectedCommune.insee;
+    const targetInsee = selectedCommune.insee.trim();
     setCommuneLoading(true);
     setCommuneError(null);
 
@@ -1362,14 +1372,37 @@ export default function TerritoirePage() {
         ? `${basePath}/data/dept-${deptCode.toLowerCase()}/communes/${targetInsee}.json?v=${cacheBust}`
         : null;
 
-    Promise.all([
-      staticUrl
-        ? fetch(staticUrl, { cache: "no-store", signal: controller.signal })
+    const withTimeout = async <T,>(
+      promise: Promise<T>,
+      timeoutMs: number,
+      fallback: T
+    ): Promise<T> => {
+      let timer: ReturnType<typeof setTimeout> | null = null;
+      try {
+        return await Promise.race([
+          promise,
+          new Promise<T>((resolve) => {
+            timer = setTimeout(() => resolve(fallback), timeoutMs);
+          }),
+        ]);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    };
+
+    const staticPromise = staticUrl
+      ? withTimeout(
+          fetch(staticUrl, { cache: "no-store", signal: controller.signal })
             .then((res) =>
               res.ok ? (res.json() as Promise<CommuneDetailPayload>) : null
             )
-            .catch(() => null)
-        : Promise.resolve(null),
+            .catch(() => null),
+          DETAIL_FETCH_TIMEOUT_MS,
+          null
+        )
+      : Promise.resolve(null);
+
+    const supabasePromise = withTimeout(
       (async (): Promise<SupabaseServiceRow[]> => {
         if (!supabase || !/^\d{5}$/.test(targetInsee)) return [];
         try {
@@ -1387,9 +1420,15 @@ export default function TerritoirePage() {
           return [];
         }
       })(),
-    ])
+      DETAIL_FETCH_TIMEOUT_MS,
+      [] as SupabaseServiceRow[]
+    );
+
+    let disposed = false;
+
+    Promise.all([staticPromise, supabasePromise])
       .then(([json, dbRows]) => {
-        if (controller.signal.aborted) return;
+        if (disposed || controller.signal.aborted) return;
 
         const extraServices: ServiceItem[] = dbRows.map((row) => ({
           idService: row.id,
@@ -1423,18 +1462,42 @@ export default function TerritoirePage() {
 
         setCommuneDetail({
           ...basePayload,
-          insee: basePayload.insee || targetInsee,
+          insee: (basePayload.insee || targetInsee).trim(),
           services: [...(basePayload.services || []), ...extraServices],
         });
-        setCommuneLoading(false);
       })
       .catch((e) => {
-        if (e?.name === "AbortError") return;
-        setCommuneError(e.message);
-        setCommuneLoading(false);
+        if (disposed || controller.signal.aborted || e?.name === "AbortError") {
+          return;
+        }
+        setCommuneDetail({
+          insee: targetInsee,
+          nom: selectedCommune.nom,
+          codePostal: selectedCommune.codePostal,
+          departementCode: deptCode,
+          departementNom: selectedCommune.departementNom,
+          epciCode: selectedCommune.epciCode || null,
+          epciNom: selectedCommune.epciNom || null,
+          lat: selectedCommune.lat,
+          lon: selectedCommune.lon,
+          services: [],
+        });
+        setCommuneError(
+          typeof e?.message === "string" && e.message
+            ? e.message
+            : "Chargement incomplet des services."
+        );
+      })
+      .finally(() => {
+        if (!disposed) {
+          setCommuneLoading(false);
+        }
       });
 
-    return () => controller.abort();
+    return () => {
+      disposed = true;
+      controller.abort();
+    };
   }, [selectedCommune]);
 
   const activeEpci = useMemo<EpciTerritoire | null>(() => {
@@ -1500,7 +1563,7 @@ export default function TerritoirePage() {
     if (
       !selectedCommune ||
       !communeDetail ||
-      communeDetail.insee !== selectedCommune.insee
+      communeDetail.insee.trim() !== selectedCommune.insee.trim()
     ) {
       return {
         communeServices: [] as DisplayServiceItem[],
@@ -1858,7 +1921,8 @@ export default function TerritoirePage() {
 
   const isWaitingForDetail =
     Boolean(selectedCommune) &&
-    (communeLoading || communeDetail?.insee !== selectedCommune?.insee);
+    communeLoading &&
+    communeDetail?.insee.trim() !== selectedCommune?.insee.trim();
 
   return (
     <div className="bg-sable text-ink font-sans">
