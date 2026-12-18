@@ -20,6 +20,9 @@ import {
   Trees,
   Castle,
   Route,
+  SlidersHorizontal,
+  ChevronDown,
+  RotateCcw,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
@@ -252,6 +255,7 @@ function FallbackCover({ item }: { item: LieuOuBalade }) {
 }
 
 const RAYONS_OPTIONS = [10, 25, 50, 0] as const;
+const DEFAULT_RAYON_KM = 25;
 const PAGE_SIZE = 24;
 
 export default function BaladesExplorer({
@@ -264,14 +268,14 @@ export default function BaladesExplorer({
   const { localisation } = useLocalisation();
   const [communityItems, setCommunityItems] = useState<LieuOuBalade[]>([]);
   const [query, setQuery] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [deptFiltre, setDeptFiltre] = useState<string>("tous");
   const [typeFiltre, setTypeFiltre] = useState<"tous" | TypeEntite>("tous");
   const [modeFiltre, setModeFiltre] = useState<"tous" | ModePratique>("tous");
   const [categorieFiltre, setCategorieFiltre] = useState<string>("toutes");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailItem, setDetailItem] = useState<LieuOuBalade | null>(null);
-  const [openSuggest, setOpenSuggest] = useState(false);
-  const [rayonKm, setRayonKm] = useState<number>(25);
+  const [rayonKm, setRayonKm] = useState<number>(DEFAULT_RAYON_KM);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [brokenImages, setBrokenImages] = useState<Record<string, true>>({});
   const [brokenSatellite, setBrokenSatellite] = useState<Record<string, true>>(
@@ -458,6 +462,15 @@ export default function BaladesExplorer({
     ];
   }, [deptScopedItems, typeFiltre]);
 
+  const activeFiltersCount = useMemo(() => {
+    return [
+      deptFiltre !== "tous",
+      typeFiltre !== "tous",
+      modeFiltre !== "tous",
+      categorieFiltre !== "toutes",
+    ].filter(Boolean).length;
+  }, [deptFiltre, typeFiltre, modeFiltre, categorieFiltre]);
+
   const enrichedItems = useMemo(() => {
     const q = query.trim().toLowerCase();
     const hasCoords =
@@ -561,6 +574,15 @@ export default function BaladesExplorer({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const resetFilters = () => {
+    setQuery("");
+    setDeptFiltre("tous");
+    setTypeFiltre("tous");
+    setModeFiltre("tous");
+    setCategorieFiltre("toutes");
+    setRayonKm(DEFAULT_RAYON_KM);
+  };
+
   const displayedItems = enrichedItems.slice(0, visibleCount);
   const hasCoords =
     activeLocation.fromCoords &&
@@ -568,52 +590,77 @@ export default function BaladesExplorer({
     typeof activeLocation.lon === "number";
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-card bg-surface p-4 shadow-card sm:p-5">
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <label className="relative flex-1">
+    <div className="space-y-4">
+      <section className="rounded-card border border-line bg-surface p-3.5 shadow-card sm:p-4">
+        <div className="flex items-center gap-2">
+          <label className="relative flex-1 min-w-0">
             <span className="sr-only">
               Rechercher une balade, un lieu ou une commune
             </span>
             <Search
-              size={20}
+              size={18}
               aria-hidden
-              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-soft"
             />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher un sentier, un site UNESCO, une commune (80, 60, 02)..."
-              className="min-h-12 w-full rounded-control border border-line bg-sable pl-11 pr-4 text-body text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
+              placeholder="Rechercher un sentier, un site, une commune..."
+              className="min-h-11 w-full rounded-full border border-line bg-sable pl-10 pr-4 text-small text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
             />
           </label>
+
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((prev) => !prev)}
+            aria-expanded={filtersOpen}
+            className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-small font-display font-bold transition cursor-pointer ${
+              filtersOpen || activeFiltersCount > 0
+                ? "border-primary bg-primary-tint text-primary"
+                : "border-line bg-surface text-ink hover:bg-sable"
+            }`}
+          >
+            <SlidersHorizontal size={16} aria-hidden />
+            <span>Filtres</span>
+            {activeFiltersCount > 0 && (
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-extrabold text-white">
+                {activeFiltersCount}
+              </span>
+            )}
+            <ChevronDown
+              size={16}
+              aria-hidden
+              className={`transition-transform duration-200 ${
+                filtersOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
         </div>
 
         {activeLocation.hasLocation ? (
-          <div className="mt-3 flex flex-col justify-between gap-2.5 rounded-control bg-primary-tint px-3.5 py-2.5 text-small text-primary sm:flex-row sm:items-center">
-            <span className="flex items-center gap-2 font-semibold">
-              <CheckCircle2 size={16} aria-hidden className="flex-none" />
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-control bg-primary-tint px-3 py-2 text-xs sm:text-small text-primary">
+            <span className="flex items-center gap-1.5 font-semibold">
+              <CheckCircle2 size={15} aria-hidden className="flex-none" />
               <span>
-                Localisation du bandeau active :{" "}
                 <strong className="font-extrabold">{activeLocation.label}</strong>
               </span>
             </span>
 
             {hasCoords && (
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1">
                 {RAYONS_OPTIONS.map((r) => (
                   <button
                     key={r}
                     type="button"
                     onClick={() => setRayonKm(r)}
-                    className={`rounded-[12px] px-2.5 py-1 text-xs font-bold cursor-pointer ${
+                    className={`rounded-[10px] px-2 py-1 text-xs font-bold cursor-pointer ${
                       rayonKm === r
                         ? "bg-primary text-white"
                         : "bg-surface text-primary hover:bg-white"
                     }`}
                   >
-                    {r === 0 ? "Tout le territoire" : `≤ ${r} km`}
+                    {r === 0 ? "Tout" : `≤ ${r} km`}
                   </button>
                 ))}
               </div>
@@ -622,222 +669,235 @@ export default function BaladesExplorer({
         ) : (
           <div
             role="status"
-            className="mt-3 flex flex-col justify-between gap-2.5 rounded-control border border-amber/40 bg-amber-tint px-4 py-3 text-small text-ink sm:flex-row sm:items-center"
+            className="mt-2.5 flex flex-col justify-between gap-2 rounded-control border border-amber/40 bg-amber-tint px-3.5 py-2 text-xs sm:text-small text-ink sm:flex-row sm:items-center"
           >
-            <div className="flex items-start gap-2.5">
+            <div className="flex items-center gap-2">
               <MapPin
-                size={18}
+                size={16}
                 aria-hidden
-                className="mt-0.5 flex-none text-amber-ink"
+                className="flex-none text-amber-ink"
               />
               <p className="leading-snug">
-                Aucune position ou commune n&apos;est définie :{" "}
-                <strong>géolocalisez-vous</strong> ou{" "}
-                <strong>saisissez une commune depuis le bandeau du haut</strong>{" "}
-                pour trier et filtrer les balades et sites autour de vous.
+                Aucune commune active : utilisez le bandeau du haut pour trier
+                par proximité.
               </p>
             </div>
             <button
               type="button"
               onClick={scrollToTopHeader}
-              className="min-h-10 shrink-0 self-start rounded-control bg-surface px-3 py-1.5 text-xs font-bold text-ink ring-1 ring-line hover:bg-white cursor-pointer sm:self-center"
+              className="min-h-9 shrink-0 self-start rounded-control bg-surface px-2.5 py-1 text-xs font-bold text-ink ring-1 ring-line hover:bg-white cursor-pointer sm:self-center"
             >
-              Aller au bandeau du haut
+              Haut de page
             </button>
           </div>
         )}
 
-        {/* Filtre par département */}
-        {availableDepts.length > 1 && (
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setDeptFiltre("tous");
-                setCategorieFiltre("toutes");
-              }}
-              className={`min-h-10 rounded-full px-3.5 text-small font-bold transition cursor-pointer ${
-                deptFiltre === "tous"
-                  ? "bg-ink text-white"
-                  : "bg-sable text-ink border border-line hover:bg-line/40"
-              }`}
-            >
-              Tous départements ({allItems.length})
-            </button>
-            {availableDepts.map((d) => (
+        {filtersOpen && (
+          <div className="mt-3 space-y-2.5 border-t border-line pt-3">
+            {/* Départements */}
+            {availableDepts.length > 1 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeptFiltre("tous");
+                    setCategorieFiltre("toutes");
+                  }}
+                  className={`min-h-9 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
+                    deptFiltre === "tous"
+                      ? "bg-ink text-white"
+                      : "bg-sable text-ink border border-line hover:bg-line/40"
+                  }`}
+                >
+                  Tous dépts ({allItems.length})
+                </button>
+                {availableDepts.map((d) => (
+                  <button
+                    key={d.code}
+                    type="button"
+                    onClick={() => {
+                      setDeptFiltre(d.code);
+                      setCategorieFiltre("toutes");
+                    }}
+                    className={`min-h-9 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
+                      deptFiltre === d.code
+                        ? "bg-primary text-white"
+                        : "bg-sable text-ink border border-line hover:bg-primary-tint"
+                    }`}
+                  >
+                    {d.label} ({d.count})
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Type + Pratique */}
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
-                key={d.code}
                 type="button"
                 onClick={() => {
-                  setDeptFiltre(d.code);
+                  setTypeFiltre("tous");
                   setCategorieFiltre("toutes");
                 }}
-                className={`min-h-10 rounded-full px-3.5 text-small font-bold transition cursor-pointer ${
-                  deptFiltre === d.code
+                className={`min-h-9 rounded-control px-3 text-xs font-bold cursor-pointer ${
+                  typeFiltre === "tous"
+                    ? "bg-primary text-white"
+                    : "bg-sable text-ink hover:bg-line/50"
+                }`}
+              >
+                Tout ({counts.total})
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTypeFiltre("balade");
+                  setCategorieFiltre("toutes");
+                }}
+                className={`flex min-h-9 items-center gap-1 rounded-control px-3 text-xs font-bold cursor-pointer ${
+                  typeFiltre === "balade"
+                    ? "bg-territoire text-white"
+                    : "bg-territoire-tint text-territoire"
+                }`}
+              >
+                <Compass size={14} aria-hidden />
+                Balades ({counts.balades})
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTypeFiltre("patrimoine");
+                  setCategorieFiltre("toutes");
+                  if (modeFiltre === "eau") setModeFiltre("tous");
+                }}
+                className={`flex min-h-9 items-center gap-1 rounded-control px-3 text-xs font-bold cursor-pointer ${
+                  typeFiltre === "patrimoine"
+                    ? "bg-balades text-white"
+                    : "bg-balades-tint text-balades"
+                }`}
+              >
+                <Landmark size={14} aria-hidden />
+                Patrimoine ({counts.patrimoine})
+              </button>
+
+              <span className="mx-1 hidden h-4 w-px bg-line sm:inline-block" />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setModeFiltre(modeFiltre === "pedestre" ? "tous" : "pedestre")
+                }
+                aria-pressed={modeFiltre === "pedestre"}
+                className={`flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
+                  modeFiltre === "pedestre"
                     ? "bg-primary text-white"
                     : "bg-sable text-ink border border-line hover:bg-primary-tint"
                 }`}
               >
-                {d.label} ({d.count})
+                <Footprints size={13} aria-hidden />
+                À pied ({counts.pedestre})
               </button>
-            ))}
+              <button
+                type="button"
+                onClick={() =>
+                  setModeFiltre(modeFiltre === "velo" ? "tous" : "velo")
+                }
+                aria-pressed={modeFiltre === "velo"}
+                className={`flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
+                  modeFiltre === "velo"
+                    ? "bg-amber text-ink"
+                    : "bg-sable text-ink border border-line hover:bg-amber-tint"
+                }`}
+              >
+                <Bike size={13} aria-hidden />
+                À vélo ({counts.velo})
+              </button>
+              {counts.eau > 0 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setModeFiltre(modeFiltre === "eau" ? "tous" : "eau")
+                  }
+                  aria-pressed={modeFiltre === "eau"}
+                  className={`flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
+                    modeFiltre === "eau"
+                      ? "bg-[#0E7490] text-white"
+                      : "bg-sable text-ink border border-line hover:bg-[#E6F4F8]"
+                  }`}
+                >
+                  <Waves size={13} aria-hidden />
+                  Sur l&apos;eau ({counts.eau})
+                </button>
+              )}
+            </div>
+
+            {/* Catégories */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setCategorieFiltre(cat)}
+                  className={`rounded-[12px] px-2.5 py-1 text-xs font-semibold cursor-pointer ${
+                    categorieFiltre === cat
+                      ? "bg-amber-tint text-amber-ink ring-1 ring-amber"
+                      : "bg-sable text-ink-soft hover:text-ink"
+                  }`}
+                >
+                  {cat === "toutes" ? "Toutes catégories" : cat}
+                </button>
+              ))}
+            </div>
+
+            {(activeFiltersCount > 0 || query.trim().length > 0) && (
+              <div className="flex justify-end pt-1">
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-control px-2.5 text-xs font-bold text-primary hover:bg-primary-tint cursor-pointer"
+                >
+                  <RotateCcw size={13} aria-hidden />
+                  Réinitialiser les filtres
+                </button>
+              </div>
+            )}
           </div>
         )}
-
-        {/* Onglets Balades vs Patrimoine */}
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setTypeFiltre("tous");
-              setCategorieFiltre("toutes");
-            }}
-            className={`min-h-11 rounded-control px-4 text-small font-bold cursor-pointer ${
-              typeFiltre === "tous"
-                ? "bg-primary text-white"
-                : "bg-sable text-ink hover:bg-line/50"
-            }`}
-          >
-            Tout ({counts.total})
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setTypeFiltre("balade");
-              setCategorieFiltre("toutes");
-            }}
-            className={`flex min-h-11 items-center gap-1.5 rounded-control px-4 text-small font-bold cursor-pointer ${
-              typeFiltre === "balade"
-                ? "bg-territoire text-white"
-                : "bg-territoire-tint text-territoire"
-            }`}
-          >
-            <Compass size={16} aria-hidden />
-            Balades &amp; nature ({counts.balades})
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setTypeFiltre("patrimoine");
-              setCategorieFiltre("toutes");
-              if (modeFiltre === "eau") setModeFiltre("tous");
-            }}
-            className={`flex min-h-11 items-center gap-1.5 rounded-control px-4 text-small font-bold cursor-pointer ${
-              typeFiltre === "patrimoine"
-                ? "bg-balades text-white"
-                : "bg-balades-tint text-balades"
-            }`}
-          >
-            <Landmark size={16} aria-hidden />
-            Patrimoine &amp; sites ({counts.patrimoine})
-          </button>
-        </div>
-
-        {/* Filtre par pratique */}
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() =>
-              setModeFiltre(modeFiltre === "pedestre" ? "tous" : "pedestre")
-            }
-            aria-pressed={modeFiltre === "pedestre"}
-            className={`flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-small font-bold transition cursor-pointer ${
-              modeFiltre === "pedestre"
-                ? "bg-primary text-white"
-                : "bg-sable text-ink border border-line hover:bg-primary-tint"
-            }`}
-          >
-            <Footprints size={15} aria-hidden />
-            À pied ({counts.pedestre})
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              setModeFiltre(modeFiltre === "velo" ? "tous" : "velo")
-            }
-            aria-pressed={modeFiltre === "velo"}
-            className={`flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-small font-bold transition cursor-pointer ${
-              modeFiltre === "velo"
-                ? "bg-amber text-ink"
-                : "bg-sable text-ink border border-line hover:bg-amber-tint"
-            }`}
-          >
-            <Bike size={15} aria-hidden />
-            À vélo ({counts.velo})
-          </button>
-          {counts.eau > 0 && (
-            <button
-              type="button"
-              onClick={() =>
-                setModeFiltre(modeFiltre === "eau" ? "tous" : "eau")
-              }
-              aria-pressed={modeFiltre === "eau"}
-              className={`flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-small font-bold transition cursor-pointer ${
-                modeFiltre === "eau"
-                  ? "bg-[#0E7490] text-white"
-                  : "bg-sable text-ink border border-line hover:bg-[#E6F4F8]"
-              }`}
-            >
-              <Waves size={15} aria-hidden />
-              Sur l&apos;eau ({counts.eau})
-            </button>
-          )}
-        </div>
-
-        {/* Filtre par catégorie */}
-        <div className="mt-3 flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategorieFiltre(cat)}
-              className={`rounded-[14px] px-3 py-1.5 text-small font-semibold cursor-pointer ${
-                categorieFiltre === cat
-                  ? "bg-amber-tint text-amber-ink ring-1 ring-amber"
-                  : "bg-sable text-ink-soft hover:text-ink"
-              }`}
-            >
-              {cat === "toutes" ? "Toutes catégories" : cat}
-            </button>
-          ))}
-        </div>
       </section>
 
-      {/* Bandeau actions */}
-      <section className="flex flex-col justify-between gap-3 rounded-card border border-line bg-surface p-4 shadow-card sm:flex-row sm:items-center">
-        <div className="text-small text-ink-soft">
+      {/* Bandeau actions compact */}
+      <section className="flex flex-col justify-between gap-2.5 rounded-card border border-line bg-surface px-4 py-3 shadow-card sm:flex-row sm:items-center">
+        <div className="text-xs sm:text-small text-ink-soft">
           <span className="font-bold text-ink">
             {enrichedItems.length} lieu{enrichedItems.length > 1 ? "x" : ""}{" "}
             &amp; itinéraire{enrichedItems.length > 1 ? "s" : ""}
           </span>
-          {hasCoords && rayonKm > 0 ? ` dans un rayon de ${rayonKm} km` : ""} •
-          Mis à jour le {new Date(misAJourLe).toLocaleDateString("fr-FR")}
+          {hasCoords && rayonKm > 0 ? ` (≤ ${rayonKm} km)` : ""} •{" "}
+          {new Date(misAJourLe).toLocaleDateString("fr-FR")}
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
             onClick={() =>
               mapSectionRef.current?.scrollIntoView({ behavior: "smooth" })
             }
-            className="flex min-h-11 items-center gap-1.5 rounded-control bg-primary-tint px-3.5 text-small font-bold text-primary cursor-pointer"
+            className="flex min-h-9 items-center gap-1.5 rounded-control bg-primary-tint px-3 text-xs font-bold text-primary cursor-pointer"
           >
-            <MapIcon size={16} aria-hidden />
-            Voir la carte
-          </button>
-          <button
-            type="button"
-            onClick={() => setOpenSuggest(true)}
-            className="flex min-h-11 items-center gap-1.5 rounded-control bg-balades-tint px-3.5 text-small font-bold text-balades cursor-pointer"
-          >
-            <PlusCircle size={16} aria-hidden />
-            Faire connaître un lieu
+            <MapIcon size={14} aria-hidden />
+            Carte
           </button>
           <Link
-            href="/agenda"
-            className="flex min-h-11 items-center gap-1.5 rounded-control bg-agenda-tint px-3.5 text-small font-bold text-agenda"
+            href="/balades/proposer/"
+            className="flex min-h-9 items-center gap-1.5 rounded-control bg-balades-tint px-3 text-xs font-bold text-balades"
           >
-            <CalendarDays size={16} aria-hidden />
+            <PlusCircle size={14} aria-hidden />
+            Proposer
+          </Link>
+          <Link
+            href="/agenda"
+            className="flex min-h-9 items-center gap-1.5 rounded-control bg-agenda-tint px-3 text-xs font-bold text-agenda"
+          >
+            <CalendarDays size={14} aria-hidden />
             Sorties datées
           </Link>
         </div>
@@ -853,15 +913,24 @@ export default function BaladesExplorer({
             Essayez d&apos;élargir le rayon de recherche ou de réinitialiser les
             filtres.
           </p>
-          {hasCoords && rayonKm > 0 && (
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            {hasCoords && rayonKm > 0 && (
+              <button
+                type="button"
+                onClick={() => setRayonKm(0)}
+                className="min-h-10 rounded-control bg-primary px-4 text-small font-bold text-white cursor-pointer"
+              >
+                Afficher sur tout le territoire
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => setRayonKm(0)}
-              className="mt-4 min-h-11 rounded-control bg-primary px-4 text-small font-bold text-white cursor-pointer"
+              onClick={resetFilters}
+              className="min-h-10 rounded-control border border-line bg-sable px-4 text-small font-bold text-ink cursor-pointer"
             >
-              Afficher sur tout le territoire
+              Réinitialiser
             </button>
-          )}
+          </div>
         </section>
       ) : (
         <section className="space-y-4">
@@ -1074,8 +1143,8 @@ export default function BaladesExplorer({
         }}
       />
       <ProposerLieuModal
-        open={openSuggest}
-        onClose={() => setOpenSuggest(false)}
+        open={false}
+        onClose={() => {}}
       />
     </div>
   );
