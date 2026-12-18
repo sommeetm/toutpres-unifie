@@ -128,6 +128,9 @@ jobs:
               env = os.environ.copy()
               env["TERRITOIRE_DEPT"] = dept
               for script in scripts:
+                  if not os.path.exists(script):
+                      print(f"::warning::Script introuvable : {script}")
+                      continue
                   res = subprocess.run(["python3", script, dept], env=env)
                   if res.returncode != 0:
                       print(f"::warning::Échec partiel sur {script} (dept {dept}, code {res.returncode})")
@@ -137,7 +140,7 @@ jobs:
         if: steps.targets.outputs.depts != ''
         run: npm run territoire:update -- ${{ steps.targets.outputs.depts }}
 
-      - name: Valider les fichiers JSON générés
+      - name: Valider les fichiers JSON générés (dont déchèteries)
         run: |
           node -e '
             const fs = require("node:fs");
@@ -153,6 +156,20 @@ jobs:
                   throw new Error(`Index invalide dans ${idx}`);
                 }
               }
+              const communesDir = path.join(root, d, "communes");
+              let dechCount = 0;
+              if (fs.existsSync(communesDir)) {
+                for (const file of fs.readdirSync(communesDir)) {
+                  if (!file.endsWith(".json")) continue;
+                  const payload = JSON.parse(fs.readFileSync(path.join(communesDir, file), "utf8"));
+                  if (Array.isArray(payload.services)) {
+                    dechCount += payload.services.filter(
+                      (s) => s.collecteur === "decheteries" || /d[eé]ch[eè]ter/i.test(s.categorie || "")
+                    ).length;
+                  }
+                }
+              }
+              console.log(`[Validation] ${d} : ${dechCount} entrée(s) déchèterie.`);
             }
             console.log(`Validation JSON OK (${dirs.length} département(s) vérifié(s)).`);
           '
