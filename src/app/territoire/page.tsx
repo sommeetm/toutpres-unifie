@@ -1192,7 +1192,6 @@ export default function TerritoirePage() {
       return;
     }
 
-    // Résoudre le code INSEE avant de déclencher le fetch des services
     setCommuneLoading(true);
     const controller = new AbortController();
     fetch(
@@ -1357,9 +1356,10 @@ export default function TerritoirePage() {
       selectedCommune.departementCode
     );
 
+    const cacheBust = Math.floor(Date.now() / (5 * 60 * 1000));
     const staticUrl =
       deptCode && /^\d{5}$/.test(targetInsee)
-        ? `${basePath}/data/dept-${deptCode.toLowerCase()}/communes/${targetInsee}.json`
+        ? `${basePath}/data/dept-${deptCode.toLowerCase()}/communes/${targetInsee}.json?v=${cacheBust}`
         : null;
 
     Promise.all([
