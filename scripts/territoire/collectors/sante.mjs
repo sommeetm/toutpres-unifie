@@ -17,6 +17,8 @@ import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
 const MAX_BAN_BUDGET_MS = 45_000;
+const OSM_ENRICH_TTL_MS = 14 * 24 * 3600 * 1000;
+const OSM_ENRICH_MAX_QUERIES = 60;
 
 const ALLOWED_HEALTH_TYPES = new Set([
   "hopital",
@@ -1291,6 +1293,117 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
   return items;
 }
 
+async function enrichMissingHealthFromOverpass(directItems, deptCode) {
+  const candidates = directItems.filter((item) => {
+    const hasPhone = Boolean(item.telephone);
+    const hasHours =
+      (Array.isArray(item.horaires) && item.horaires.length > 0) ||
+      Boolean(cleanText(item.horairesTexte || ""));
+    const hasCoords =
+      typeof item.latitude === "number" &&
+      Number.isFinite(item.latitude) &&
+      typeof item.longitude === "number" &&
+      Number.isFinite(item.longitude);
+    return (!hasPhone || !hasHours) && hasCoords;
+  });
+
+  if (candidates.length === 0) return 0;
+
+  const cachePath = path.join(
+    CACHE_DIR,
+    `osm-enrich-${String(deptCode || "").toLowerCase()}.json`
+  );
+  const now = Date.now();
+  let cache = {};
+  try {
+    cache = JSON.parse(await fs.readFile(cachePath, "utf8"));
+  } catch {
+    cache = {};
+  }
+
+  let enrichedPhones = 0;
+  let enrichedHours = 0;
+  let queriesDone = 0;
+
+  for (const item of candidates) {
+    const target = normalizeKeyPart(item.nom || "");
+    const key = `${item.codeInsee}|${target}|${item.latitude.toFixed(3)},${item.longitude.toFixed(3)}`;
+    const cached = cache[key];
+    let tags = cached && now - cached.ts < OSM_ENRICH_TTL_MS ? cached.tags : null;
+
+    if (!tags && queriesDone < OSM_ENRICH_MAX_QUERIES) {
+      queriesDone += 1;
+      const query = `[out:json][timeout:15];(nwr(around:250,${item.latitude},${item.longitude})["name"];);out center tags;`;
+      try {
+        const res = await fetchWithRetry("https://overpass-api.de/api/interpreter", {
+          retries: 1,
+          timeoutMs: 15000,
+          label: `Overpass Enrich (${item.nom})`,
+          fetchOptions: {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+            },
+            body: `data=${encodeURIComponent(query)}`,
+          },
+        });
+        const json = await res.json();
+        const elements = Array.isArray(json?.elements) ? json.elements : [];
+        const best = elements.find((el) => {
+          const candName = normalizeKeyPart(
+            el?.tags?.name || el?.tags?.official_name || ""
+          );
+          if (!candName || !target) return false;
+          return (
+            candName.includes(target) ||
+            target.includes(candName) ||
+            (target.includes("univet") && candName.includes("univet"))
+          );
+        });
+        tags = best?.tags || {};
+        cache[key] = { ts: now, tags };
+        await sleep(1200);
+      } catch {
+        tags = {};
+      }
+    }
+
+    if (!tags || typeof tags !== "object") continue;
+
+    const phone = normalizePhoneSafe(pickRawPhone(tags));
+    if (!item.telephone && phone) {
+      item.telephone = phone;
+      enrichedPhones += 1;
+    }
+
+    const rawHours = cleanText(tags.opening_hours || "");
+    const hasHours =
+      (Array.isArray(item.horaires) && item.horaires.length > 0) ||
+      Boolean(cleanText(item.horairesTexte || ""));
+    if (!hasHours && rawHours) {
+      const parsedHours = extractHoraires(rawHours);
+      if (parsedHours.length > 0) item.horaires = parsedHours;
+      item.horairesTexte = rawHours;
+      enrichedHours += 1;
+    }
+
+    if (!item.siteWeb) {
+      item.siteWeb =
+        extractSiteWeb(tags.website || tags["contact:website"] || "") || null;
+    }
+  }
+
+  await fs.mkdir(CACHE_DIR, { recursive: true });
+  await fs.writeFile(cachePath, JSON.stringify(cache), "utf8");
+
+  if (enrichedPhones > 0 || enrichedHours > 0) {
+    console.log(
+      `[Santé Overpass Enrich] +${enrichedPhones} tél., +${enrichedHours} horaires (${queriesDone} requêtes).`
+    );
+  }
+  return enrichedPhones;
+}
+
 function buildDedupeKey(item) {
   const streetKey = normalizeStreetKey(item.adresse || "");
   const nomKey = normalizeKeyPart(item.nom || "");
@@ -1458,6 +1571,9 @@ export async function collectSante(deptCode, communesBase) {
       });
     }
   }
+
+  // Enrichissement ciblé via Overpass (avec cache TTL) sur les fiches sans tél. ou sans horaires
+  await enrichMissingHealthFromOverpass(directItems, cleanDept);
 
   // Enrichissement des horaires manquants via les nœuds OpenStreetMap correspondants
   const osmWithHours = osmItems.filter(
