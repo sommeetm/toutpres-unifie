@@ -1174,47 +1174,73 @@ export default function TerritoirePage() {
 
     const deptCode = resolveDeptCodeFromCommune(rawInsee, rawCp, rawDept);
 
-    setSelectedCommune({
-      id: rawInsee || commune,
-      insee: rawInsee || commune,
-      nom: commune,
-      codePostal: rawCp,
-      departementCode: deptCode,
-      lat,
-      lon,
-    });
-    if (deptCode) setSelectedDept(deptCode);
     setUserCoords({ lat, lon });
     setPickerOpen(false);
+    setCommuneError(null);
 
-    if (!/^\d{5}$/.test(rawInsee)) {
-      const controller = new AbortController();
-      fetch(
-        `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
-          lat
-        )}&lon=${encodeURIComponent(
-          lon
-        )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`,
-        { signal: controller.signal }
-      )
-        .then((res) => (res.ok ? res.json() : []))
-        .then((list: GeoCommuneResponseItem[]) => {
-          const first = Array.isArray(list) ? list[0] : null;
-          if (!first || controller.signal.aborted) return;
-          const mapped = mapGeoCommune(first);
-          setSelectedCommune((prev) =>
-            prev && prev.nom.toLowerCase() === commune.toLowerCase()
-              ? { ...mapped, lat, lon }
-              : prev
-          );
-          if (mapped.departementCode) setSelectedDept(mapped.departementCode);
-        })
-        .catch(() => {
-          // ignore
-        });
-
-      return () => controller.abort();
+    if (/^\d{5}$/.test(rawInsee)) {
+      setSelectedCommune({
+        id: rawInsee,
+        insee: rawInsee,
+        nom: commune,
+        codePostal: rawCp,
+        departementCode: deptCode,
+        lat,
+        lon,
+      });
+      if (deptCode) setSelectedDept(deptCode);
+      return;
     }
+
+    // Résoudre le code INSEE avant de déclencher le fetch des services
+    setCommuneLoading(true);
+    const controller = new AbortController();
+    fetch(
+      `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
+        lat
+      )}&lon=${encodeURIComponent(
+        lon
+      )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`,
+      { signal: controller.signal }
+    )
+      .then((res) => (res.ok ? res.json() : []))
+      .then((list: GeoCommuneResponseItem[]) => {
+        if (controller.signal.aborted) return;
+        const first = Array.isArray(list) ? list[0] : null;
+        if (first) {
+          const mapped = mapGeoCommune(first);
+          setSelectedCommune({ ...mapped, lat, lon });
+          if (mapped.departementCode) setSelectedDept(mapped.departementCode);
+        } else {
+          setSelectedCommune({
+            id: commune,
+            insee: commune,
+            nom: commune,
+            codePostal: rawCp,
+            departementCode: deptCode,
+            lat,
+            lon,
+          });
+          if (deptCode) setSelectedDept(deptCode);
+          setCommuneLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (err?.name === "AbortError") return;
+        setSelectedCommune({
+          id: commune,
+          insee: commune,
+          nom: commune,
+          codePostal: rawCp,
+          departementCode: deptCode,
+          lat,
+          lon,
+        });
+        if (deptCode) setSelectedDept(deptCode);
+        setCommuneLoading(false);
+      });
+
+    return () => controller.abort();
   }, [localisation]);
 
   useEffect(() => {
@@ -1320,19 +1346,20 @@ export default function TerritoirePage() {
 
     const controller = new AbortController();
     communeAbortRef.current = controller;
+    const targetInsee = selectedCommune.insee;
     setCommuneLoading(true);
     setCommuneError(null);
 
     const basePath = getBasePath();
     const deptCode = resolveDeptCodeFromCommune(
-      selectedCommune.insee,
+      targetInsee,
       selectedCommune.codePostal,
       selectedCommune.departementCode
     );
 
     const staticUrl =
-      deptCode && /^\d{5}$/.test(selectedCommune.insee)
-        ? `${basePath}/data/dept-${deptCode.toLowerCase()}/communes/${selectedCommune.insee}.json`
+      deptCode && /^\d{5}$/.test(targetInsee)
+        ? `${basePath}/data/dept-${deptCode.toLowerCase()}/communes/${targetInsee}.json`
         : null;
 
     Promise.all([
@@ -1344,14 +1371,14 @@ export default function TerritoirePage() {
             .catch(() => null)
         : Promise.resolve(null),
       (async (): Promise<SupabaseServiceRow[]> => {
-        if (!supabase || !/^\d{5}$/.test(selectedCommune.insee)) return [];
+        if (!supabase || !/^\d{5}$/.test(targetInsee)) return [];
         try {
           const { data: dbRows, error: dbError } = await supabase
             .from("territoire_services")
             .select(
               "id, commune_insee, commune_nom, categorie, sous_type, nom, adresse, perimetre_desserte, telephone, site_web, horaires_texte, latitude, longitude"
             )
-            .eq("commune_insee", selectedCommune.insee)
+            .eq("commune_insee", targetInsee)
             .eq("status", "published");
 
           if (dbError) return [];
@@ -1370,7 +1397,7 @@ export default function TerritoirePage() {
           sousType: row.sous_type,
           nom: row.nom,
           adresse: row.adresse || "",
-          implantationCommuneInsee: row.commune_insee || selectedCommune.insee,
+          implantationCommuneInsee: row.commune_insee || targetInsee,
           implantationCommuneNom: row.commune_nom || selectedCommune.nom,
           perimetreDesserte: row.perimetre_desserte || undefined,
           telephone: row.telephone,
@@ -1382,7 +1409,7 @@ export default function TerritoirePage() {
         }));
 
         const basePayload: CommuneDetailPayload = json || {
-          insee: selectedCommune.insee,
+          insee: targetInsee,
           nom: selectedCommune.nom,
           codePostal: selectedCommune.codePostal,
           departementCode: deptCode,
@@ -1396,6 +1423,7 @@ export default function TerritoirePage() {
 
         setCommuneDetail({
           ...basePayload,
+          insee: basePayload.insee || targetInsee,
           services: [...(basePayload.services || []), ...extraServices],
         });
         setCommuneLoading(false);
@@ -1828,6 +1856,10 @@ export default function TerritoirePage() {
     departements.find((d) => d.code === activeDeptCode)?.nom ||
     (activeDeptCode ? `Département ${activeDeptCode}` : "");
 
+  const isWaitingForDetail =
+    Boolean(selectedCommune) &&
+    (communeLoading || communeDetail?.insee !== selectedCommune?.insee);
+
   return (
     <div className="bg-sable text-ink font-sans">
       <section className="bg-surface border-b border-line">
@@ -2118,11 +2150,11 @@ export default function TerritoirePage() {
         {!selectedCommune && (
           <section className="rounded-card bg-surface border border-line p-5 text-center space-y-2">
             <p className="text-[16px] font-display font-bold text-ink">
-              Aucune commune définie dans le bandeau.
+              Chargement de votre position…
             </p>
             <p className="text-small text-ink-soft max-w-xl mx-auto">
-              Utilisez le bandeau en haut ou cliquez sur « Choisir » ci-dessus
-              pour afficher les services locaux.
+              Si aucune commune ne s&apos;affiche, utilisez le bandeau en haut
+              ou cliquez sur « Choisir » ci-dessus.
             </p>
           </section>
         )}
@@ -2185,8 +2217,11 @@ export default function TerritoirePage() {
                 Services rattachés à {formatDisplayTitle(selectedCommune.nom)}
               </h2>
               <span className="text-small font-display font-bold text-ink-soft">
-                {communeServices.length}{" "}
-                {communeServices.length > 1 ? "résultats" : "résultat"}
+                {isWaitingForDetail
+                  ? "Chargement…"
+                  : `${communeServices.length} ${
+                      communeServices.length > 1 ? "résultats" : "résultat"
+                    }`}
               </span>
             </div>
 
@@ -2198,48 +2233,50 @@ export default function TerritoirePage() {
               </p>
             )}
 
-            {communeLoading && (
+            {isWaitingForDetail && (
               <div className="rounded-card bg-surface border border-line p-6 text-body font-semibold text-ink shadow-card">
                 Chargement des services de{" "}
                 {formatDisplayTitle(selectedCommune.nom)}...
               </div>
             )}
 
-            {!communeLoading && communeError && (
+            {!isWaitingForDetail && communeError && (
               <div className="rounded-card bg-surface border-2 border-danger p-6 text-body text-danger font-semibold shadow-card">
                 {communeError}
               </div>
             )}
 
-            {!communeLoading && !communeError && visibleServices.length > 0 && (
-              <>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {visibleServices.map((srv, idx) => (
-                    <ServiceCard
-                      key={srv.idService || getServiceCanonicalKey(srv, idx)}
-                      srv={srv}
-                    />
-                  ))}
-                </div>
-
-                {remainingCount > 0 && (
-                  <div className="pt-2 flex justify-center">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setVisibleCount((prev) => prev + SERVICES_PAGE_SIZE)
-                      }
-                      className={`min-h-12 px-6 py-3 rounded-full bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink shadow-card transition cursor-pointer ${focusClass}`}
-                    >
-                      Afficher plus de résultats ({remainingCount}{" "}
-                      {remainingCount > 1 ? "restants" : "restant"})
-                    </button>
+            {!isWaitingForDetail &&
+              !communeError &&
+              visibleServices.length > 0 && (
+                <>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {visibleServices.map((srv, idx) => (
+                      <ServiceCard
+                        key={srv.idService || getServiceCanonicalKey(srv, idx)}
+                        srv={srv}
+                      />
+                    ))}
                   </div>
-                )}
-              </>
-            )}
 
-            {!communeLoading &&
+                  {remainingCount > 0 && (
+                    <div className="pt-2 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisibleCount((prev) => prev + SERVICES_PAGE_SIZE)
+                        }
+                        className={`min-h-12 px-6 py-3 rounded-full bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink shadow-card transition cursor-pointer ${focusClass}`}
+                      >
+                        Afficher plus de résultats ({remainingCount}{" "}
+                        {remainingCount > 1 ? "restants" : "restant"})
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
+
+            {!isWaitingForDetail &&
               !communeError &&
               communeServices.length === 0 && (
                 <div className="rounded-card bg-sable border border-line p-6 text-center space-y-3">
