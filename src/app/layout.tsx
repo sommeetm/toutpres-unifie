@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import "./globals.css";
 import AppHeader from "@/components/layout/AppHeader";
@@ -80,11 +81,31 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="flex min-h-dvh flex-col bg-sable pb-20 font-sans text-body text-ink antialiased">
+      <body className="flex min-h-dvh flex-col bg-sable pb-24 font-sans text-body text-ink antialiased">
         <InstallTopBanner />
         <AppHeader />
 
         <main className="flex-1">{children}</main>
+
+        <footer className="border-t border-line/60 bg-sable px-4 py-2.5 text-center text-xs text-ink-soft">
+          <nav
+            aria-label="Informations légales"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1"
+          >
+            <Link
+              href="/mentions-legales/"
+              className="hover:text-ink hover:underline"
+            >
+              Mentions légales
+            </Link>
+            <Link
+              href="/confidentialite/"
+              className="hover:text-ink hover:underline"
+            >
+              Confidentialité
+            </Link>
+          </nav>
+        </footer>
 
         <BottomNav active="accueil" />
       </body>
