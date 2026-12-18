@@ -7,10 +7,12 @@ on:
         description: "Test à blanc sans modifier la base (true/false)"
         required: true
         default: "true"
+        type: string
       batch_size:
         description: "Nombre d'événements par lot"
         required: true
         default: "20"
+        type: string
   schedule:
     # Exécution automatique 2 fois par jour (05h30 et 17h30 UTC)
     - cron: "30 5,17 * * *"
@@ -18,6 +20,7 @@ on:
 jobs:
   backfill:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,9 +29,30 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: "npm"
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Vérifier les variables requises
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+        run: |
+          if [ -z "${SUPABASE_URL}${NEXT_PUBLIC_SUPABASE_URL}" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::error::Variables Supabase manquantes (URL ou SERVICE_ROLE_KEY)."
+            exit 1
+          fi
+          if [ -z "$SERPER_API_KEY" ]; then
+            echo "::warning::SERPER_API_KEY absente ; le script devra gérer un repli."
+          fi
 
       - name: Run backfill script
         env:
@@ -36,6 +60,6 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
-          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || (inputs.dry_run || 'true') }}
           BATCH_SIZE: ${{ inputs.batch_size || '20' }}
-        run: npx --yes tsx scripts/backfill-images.ts
+        run: npx --no-install tsx scripts/backfill-images.ts || npx --yes tsx scripts/backfill-images.ts
