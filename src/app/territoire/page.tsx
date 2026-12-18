@@ -900,71 +900,6 @@ function HorairesAccordion({
   );
 }
 
-function DetailsAccordion({
-  communeImplantation,
-  implantationCommuneInsee,
-  gestionnaire,
-  sourceText,
-  sourceUrl,
-}: {
-  communeImplantation?: string;
-  implantationCommuneInsee?: string;
-  gestionnaire?: string;
-  sourceText?: string;
-  sourceUrl?: string | null;
-}) {
-  if (!communeImplantation && !gestionnaire && !sourceText) return null;
-
-  return (
-    <details className="group">
-      <summary
-        className={`min-h-11 inline-flex items-center gap-1.5 px-3 py-2 rounded-control bg-sable hover:bg-primary-tint border border-line text-small font-display font-bold text-ink-soft transition cursor-pointer list-none ${focusClass}`}
-      >
-        <span>Détails</span>
-        <ChevronDown
-          className="w-4 h-4 text-ink-soft transition-transform duration-200 group-open:rotate-180"
-          aria-hidden
-        />
-      </summary>
-
-      <div className="mt-2 rounded-control bg-sable border border-line px-3.5 py-2.5 text-small text-ink-soft space-y-1">
-        {communeImplantation && (
-          <p>
-            <span>Implantation :</span>{" "}
-            <strong className="text-ink">
-              {formatDisplayTitle(communeImplantation)}
-              {implantationCommuneInsee ? ` (${implantationCommuneInsee})` : ""}
-            </strong>
-          </p>
-        )}
-        {gestionnaire && (
-          <p>
-            <span>Gestionnaire :</span>{" "}
-            <strong className="text-ink">{formatDisplayTitle(gestionnaire)}</strong>
-          </p>
-        )}
-        {sourceText && (
-          <p className="text-small text-ink-soft">
-            Source :{" "}
-            {sourceUrl ? (
-              <a
-                href={sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`underline text-primary hover:text-ink rounded ${focusClass}`}
-              >
-                {sourceText}
-              </a>
-            ) : (
-              sourceText
-            )}
-          </p>
-        )}
-      </div>
-    </details>
-  );
-}
-
 function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
   const [imgFailed, setImgFailed] = useState(false);
   const displayTitle = formatDisplayTitle(srv.nom);
@@ -984,18 +919,6 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
   );
   const distLabel = formatDistanceLabel(srv.distanceDepuisSelectionKm);
   const { bg, text, Icon } = getCategoryVisual(srv.categorie);
-
-  const sourceText =
-    typeof srv.source === "string"
-      ? srv.source
-      : srv.source && typeof srv.source === "object"
-        ? srv.source.type || ""
-        : "";
-
-  const sourceUrl =
-    typeof srv.source === "object" && srv.source !== null
-      ? normalizeExternalUrl(srv.source.url)
-      : normalizeExternalUrl(srv.urlSource);
 
   return (
     <article className="rounded-card bg-surface border border-line p-5 shadow-card space-y-3.5">
@@ -1083,26 +1006,17 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
         </div>
       )}
 
-      {(cleanUrl || communeImplantation || srv.gestionnaire || sourceText) && (
+      {cleanUrl && (
         <div className="pt-2 border-t border-line flex flex-wrap items-center gap-4 text-small">
-          {cleanUrl && (
-            <a
-              href={cleanUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`min-h-11 inline-flex items-center gap-1 font-semibold text-primary hover:underline rounded ${focusClass}`}
-            >
-              <span>Site officiel</span>
-              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
-            </a>
-          )}
-          <DetailsAccordion
-            communeImplantation={communeImplantation}
-            implantationCommuneInsee={srv.implantationCommuneInsee}
-            gestionnaire={srv.gestionnaire}
-            sourceText={sourceText}
-            sourceUrl={sourceUrl}
-          />
+          <a
+            href={cleanUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`min-h-11 inline-flex items-center gap-1 font-semibold text-primary hover:underline rounded ${focusClass}`}
+          >
+            <span>Site officiel</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
+          </a>
         </div>
       )}
     </article>
