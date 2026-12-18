@@ -10,6 +10,7 @@ import {
   Calendar,
   CheckCircle2,
   CloudSun,
+  Compass,
   Database,
   Eye,
   Lock,
@@ -71,6 +72,7 @@ export default function AdminPage() {
   // --- ÉTAT NOTIFICATIONS & WORKFLOWS ---
   const [notifications, setNotifications] = useState<PortalNotificationRow[]>([]);
   const [workflowRuns, setWorkflowRuns] = useState<WorkflowRunRow[]>([]);
+  const [pendingBaladesCount, setPendingBaladesCount] = useState<number>(0);
   const [briqueSnapshot, setBriqueSnapshot] = useState<BriqueSnapshot>({
     upcomingEventsCount: 0,
     todayOrSoonEventsCount: 0,
@@ -126,7 +128,7 @@ export default function AdminPage() {
 
     try {
       const client = requireSupabase();
-      const [evRes, catRes, notifRes, runsRes] = await Promise.all([
+      const [evRes, catRes, notifRes, runsRes, proposalsRes] = await Promise.all([
         client
           .from("events")
           .select("*, event_categories(categories(id, slug, name))")
@@ -141,6 +143,10 @@ export default function AdminPage() {
           .select("*")
           .order("ran_at", { ascending: false })
           .limit(15),
+        client
+          .from("balade_proposals")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "pending"),
       ]);
 
       if (evRes.error) {
@@ -182,6 +188,10 @@ export default function AdminPage() {
       if (runsRes.data) {
         setWorkflowRuns(runsRes.data as WorkflowRunRow[]);
       }
+
+      if (!proposalsRes.error && typeof proposalsRes.count === "number") {
+        setPendingBaladesCount(proposalsRes.count);
+      }
     } catch (err) {
       setFeedback({ type: "err", text: (err as Error).message });
     } finally {
@@ -215,6 +225,7 @@ export default function AdminPage() {
             setEvents([]);
             setNotifications([]);
             setWorkflowRuns([]);
+            setPendingBaladesCount(0);
           }
         }
       );
@@ -692,7 +703,11 @@ export default function AdminPage() {
             {authError && (
               <p className="text-xs text-red-600 font-medium">{authError}</p>
             )}
-            <button type="submit" disabled={loggingIn} className={`${btnPrimary} w-full justify-center py-2.5`}>
+            <button
+              type="submit"
+              disabled={loggingIn}
+              className={`${btnPrimary} w-full justify-center py-2.5`}
+            >
               {loggingIn ? "Connexion..." : "Se connecter"}
             </button>
           </form>
@@ -735,7 +750,7 @@ export default function AdminPage() {
             Tableau de bord Administrateur
           </h1>
           <p className="text-sm text-slate-600">
-            Notifications, alertes météo, workflows et gestion des événements
+            Notifications, alertes météo, workflows, propositions balades et événements
           </p>
         </div>
 
@@ -750,14 +765,21 @@ export default function AdminPage() {
             />
             <span>Actualiser</span>
           </button>
-         <Link href="/admin/kit-reseaux" className={btnSecondary}>
-  <Network className="w-4 h-4" />
-  <span>Kit réseaux</span>
-</Link>
-<Link href="/admin/notifications" className={btnSecondary}>
-  <Bell className="w-4 h-4" />
-  <span>Page notifications</span>
-</Link>
+          <Link href="/admin/balades" className={btnSecondary}>
+            <Compass className="w-4 h-4" />
+            <span>
+              Propositions balades
+              {pendingBaladesCount > 0 ? ` (${pendingBaladesCount})` : ""}
+            </span>
+          </Link>
+          <Link href="/admin/kit-reseaux" className={btnSecondary}>
+            <Network className="w-4 h-4" />
+            <span>Kit réseaux</span>
+          </Link>
+          <Link href="/admin/notifications" className={btnSecondary}>
+            <Bell className="w-4 h-4" />
+            <span>Page notifications</span>
+          </Link>
           {activeTab === "events" && (
             <button
               type="button"
@@ -771,11 +793,7 @@ export default function AdminPage() {
               <span>Ajouter un événement</span>
             </button>
           )}
-          <button
-            type="button"
-            onClick={handleLogout}
-            className={btnSecondary}
-          >
+          <button type="button" onClick={handleLogout} className={btnSecondary}>
             <LogOut className="w-4 h-4" />
             <span>Déconnexion</span>
           </button>
