@@ -14,6 +14,8 @@ import {
   Plus,
   Navigation,
   CloudRain,
+  SlidersHorizontal,
+  ChevronDown,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
@@ -510,6 +512,7 @@ export default function SortirAgendaPage() {
   const [sortMode, setSortMode] = useState<SortModeType>("date");
   const [radiusFilter, setRadiusFilter] = useState<RadiusFilterType>("all");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const eventsSectionRef = useRef<HTMLElement | null>(null);
 
@@ -890,13 +893,14 @@ export default function SortirAgendaPage() {
       .slice(0, 3);
   }, [events, hasExplicitLocation, distanceByEventId]);
 
-  const hasActiveFilters =
-    selectedCategory !== "all" ||
-    selectedDept !== "all" ||
-    Boolean(selectedCommune) ||
-    Boolean(searchQuery) ||
-    dateFilter !== "all" ||
-    radiusFilter !== "all";
+  const activeFilterCount =
+    (selectedCategory !== "all" ? 1 : 0) +
+    (selectedDept !== "all" ? 1 : 0) +
+    (selectedCommune ? 1 : 0) +
+    (dateFilter !== "all" ? 1 : 0) +
+    (radiusFilter !== "all" ? 1 : 0);
+
+  const hasActiveFilters = activeFilterCount > 0 || Boolean(searchQuery.trim());
 
   const resetFilters = () => {
     setSearchQuery("");
@@ -953,18 +957,13 @@ export default function SortirAgendaPage() {
     searchQuery,
   ]);
 
-  const subLinks = [
+  const quickShortcuts = [
     {
       href: "/sortir/autour-de-moi/",
       label: hasExplicitLocation
-        ? `Autour de moi (${localisation.commune})`
+        ? `Autour (${localisation.commune})`
         : "Autour de moi",
       icon: Navigation,
-    },
-    {
-      href: "/sortir/ce-week-end/",
-      label: "Ce week-end",
-      icon: Calendar,
     },
     {
       href: "/sortir/plan-b-meteo/",
@@ -973,297 +972,254 @@ export default function SortirAgendaPage() {
     },
     {
       href: "/sortir/sortie-surprise/",
-      label: "Sortie surprise",
+      label: "Surprise",
       icon: Sparkles,
     },
   ];
 
   return (
     <div>
+      {/* En-tête compact */}
       <section className="bg-gradient-to-br from-primary via-meteo to-territoire text-white border-b border-primary/30 shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 py-5 sm:py-7">
-          <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-            L&apos;agenda des événements
-          </h1>
-          <p className="text-white/90 mt-1.5 text-body max-w-3xl leading-relaxed">
-            Réderies, marchés, festivals, concerts, expositions, balades ... il
-            se passe toujours quelque chose !
-          </p>
+        <div className="max-w-6xl mx-auto px-4 py-3.5 sm:py-6 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              L&apos;agenda des événements
+            </h1>
+            <p className="text-white/90 mt-1 text-small sm:text-body max-w-2xl leading-snug">
+              Réderies, marchés, concerts, balades… près de chez vous.
+            </p>
+          </div>
+          <Link
+            href="/sortir/proposer/"
+            className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-control bg-surface text-ink hover:bg-sable font-display font-bold text-small shadow-card transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <Plus className="w-4 h-4 text-primary shrink-0" aria-hidden />
+            <span>Proposer</span>
+          </Link>
         </div>
         <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-meteo" />
       </section>
 
-      <section className="pt-6 pb-2 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <nav
-              aria-label="Sous-rubriques de l'agenda"
-              className="flex flex-wrap items-center gap-2"
-            >
-              {subLinks.map(({ href, label, icon: Icon }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-full bg-surface border border-line text-ink hover:border-primary hover:bg-primary-tint/50 font-display text-small font-bold shadow-card transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  <Icon className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                  <span>{label}</span>
-                </Link>
-              ))}
-            </nav>
-
-            <Link
-              href="/sortir/proposer/"
-              className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2 rounded-control bg-primary hover:brightness-110 text-white font-display font-bold text-small shadow-card transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              <Plus className="w-4 h-4 shrink-0" aria-hidden />
-              Proposer un événement
-            </Link>
-          </div>
-
-          <div className="mt-5 bg-surface rounded-card p-3 shadow-card border border-line text-ink grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <div className="sm:col-span-4 flex items-center gap-2 min-h-12 px-3.5 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
+      {/* Barre de recherche compacte + panneau Filtres repliable */}
+      <section className="pt-4 pb-2 px-4">
+        <div className="max-w-6xl mx-auto space-y-2.5">
+          <div className="bg-surface rounded-card p-2.5 shadow-card border border-line text-ink flex flex-col sm:flex-row gap-2">
+            <div className="flex items-center gap-2 min-h-11 px-3 py-2 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition flex-1">
               <Search className="w-4 h-4 text-primary shrink-0" aria-hidden />
               <input
                 type="text"
-                placeholder="Mot-clé (ex: réderie, concert, baie...)"
+                placeholder="Mot-clé (réderie, concert, baie...)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="bg-transparent w-full text-body text-ink focus:outline-none placeholder:text-ink-soft"
               />
             </div>
 
-            <div className="sm:col-span-2 flex items-center gap-2 min-h-12 px-3 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
-              <select
-                aria-label="Filtrer par département"
-                value={selectedDept}
-                onChange={(e) => {
-                  setSelectedDept(e.target.value);
-                  setSelectedCommune("");
-                }}
-                className="bg-transparent w-full text-body text-ink focus:outline-none"
+            <div className="grid grid-cols-2 sm:flex gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setDateFilter((prev) => (prev === "weekend" ? "all" : "weekend"))
+                }
+                aria-pressed={dateFilter === "weekend"}
+                className={`inline-flex items-center justify-center gap-1.5 min-h-11 px-3.5 py-2 rounded-control font-display text-small font-bold transition cursor-pointer ${
+                  dateFilter === "weekend"
+                    ? "bg-amber text-white shadow-card"
+                    : "bg-sable text-ink border border-line hover:bg-agenda-tint"
+                }`}
               >
-                <option value="all">Tous dép.</option>
-                <option value="80">Somme (80)</option>
-                <option value="60">Oise (60)</option>
-                <option value="02">Aisne (02)</option>
-              </select>
-            </div>
-
-            <div className="sm:col-span-3 flex items-center gap-2 min-h-12 px-3.5 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
-              <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
-              <select
-                aria-label="Filtrer par commune"
-                value={selectedCommune}
-                onChange={(e) => setSelectedCommune(e.target.value)}
-                className="bg-transparent w-full text-body text-ink focus:outline-none"
-              >
-                <option value="">
-                  {selectedDept === "all"
-                    ? `Toutes les communes (${totalCommunesCount})`
-                    : `Toutes les communes (${selectedDept})`}
-                </option>
-                {communeGroups.map((group) =>
-                  selectedDept === "all" ? (
-                    <optgroup key={group.deptCode} label={group.label}>
-                      {group.communes.map((c) => (
-                        <option key={`${group.deptCode}-${c}`} value={c}>
-                          {DEPT_NAMES[group.deptCode]
-                            ? `${c} (${group.deptCode})`
-                            : c}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ) : (
-                    group.communes.map((c) => (
-                      <option key={`${group.deptCode}-${c}`} value={c}>
-                        {c}
-                      </option>
-                    ))
-                  )
-                )}
-              </select>
-            </div>
-
-            <div className="sm:col-span-3 flex items-center gap-2 min-h-12 px-3.5 py-2.5 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition">
-              <Calendar className="w-4 h-4 text-amber shrink-0" aria-hidden />
-              <select
-                value={dateFilter}
-                onChange={(e) => setDateFilter(e.target.value as DateFilterType)}
-                className="bg-transparent w-full text-body text-ink focus:outline-none"
-              >
-                <option value="all">Toutes les dates</option>
-                <option value="today">Aujourd’hui</option>
-                <option value="tomorrow">Demain</option>
-                <option value="weekend">Ce week-end</option>
-                <option value="week">Cette semaine</option>
-                <option value="month">Ce mois-ci</option>
-              </select>
-            </div>
-          </div>
-
-          <div
-            role="group"
-            aria-label="Raccourcis de dates"
-            className="mt-3.5 flex flex-wrap items-center gap-2"
-          >
-            {[
-              { id: "all", label: "Tout l'agenda" },
-              { id: "today", label: "Aujourd'hui" },
-              { id: "tomorrow", label: "Demain" },
-              { id: "weekend", label: "Ce week-end" },
-              { id: "week", label: "Cette semaine" },
-              { id: "month", label: "Ce mois-ci" },
-            ].map((tab) => {
-              const active = dateFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setDateFilter(tab.id as DateFilterType)}
-                  className={`min-h-11 px-4 py-2 rounded-full font-display text-small font-bold transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    active
-                      ? "bg-amber text-white shadow-card"
-                      : "bg-surface text-ink border border-line hover:bg-agenda-tint"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div
-            role="group"
-            aria-label="Filtrer par type d'événement"
-            className="mt-3 flex flex-wrap items-center gap-2"
-          >
-            <button
-              type="button"
-              onClick={() => handleSelectCategory("all")}
-              aria-pressed={selectedCategory === "all"}
-              className={`min-h-11 px-4 py-2 rounded-full font-display text-small font-bold transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                selectedCategory === "all"
-                  ? "bg-primary text-white shadow-card"
-                  : "bg-primary-tint text-primary hover:bg-primary/15"
-              }`}
-            >
-              Tous
-            </button>
-
-            {visibleFamilies.map((fam) => {
-              const isSelected = selectedCategory === fam.id;
-              return (
-                <button
-                  key={fam.id}
-                  type="button"
-                  onClick={() => handleSelectCategory(isSelected ? "all" : fam.id)}
-                  aria-pressed={isSelected}
-                  className={`min-h-11 px-4 py-2 rounded-full font-display text-small font-bold transition cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    isSelected
-                      ? "bg-primary text-white shadow-card"
-                      : "bg-primary-tint text-primary hover:bg-primary/15"
-                  }`}
-                >
-                  {fam.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-6xl mx-auto px-4 mt-8 space-y-11">
-        {featuredEvents.length > 0 && (
-          <section>
-            <div className="flex items-center gap-2 mb-4">
-              <Sparkles className="w-5 h-5 text-amber" aria-hidden />
-              <h2 className="font-display text-h2 font-extrabold text-ink">
-                À ne pas manquer
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {featuredEvents.map((ev) => (
-                <EventCard
-                  key={ev.id}
-                  event={ev}
-                  featured
-                  distanceKm={distanceByEventId.get(ev.id)}
-                />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {!loading && !errorMsg && nearbySpotlightEvents.length > 0 && (
-          <section aria-labelledby="nearby-spotlight-heading">
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
-              <div className="flex items-center gap-2 flex-wrap">
-                <Navigation className="w-5 h-5 text-primary" aria-hidden />
-                <h2
-                  id="nearby-spotlight-heading"
-                  className="font-display text-h2 font-extrabold text-ink"
-                >
-                  Près de {localisation.commune}
-                </h2>
-                <span className="text-small font-semibold text-primary bg-primary-tint px-3 py-0.5 rounded-full">
-                  ≤ {NEARBY_SPOTLIGHT_RADIUS_KM} km (02 / 60 / 80)
-                </span>
-              </div>
+                <Calendar className="w-4 h-4 shrink-0" aria-hidden />
+                <span>Ce week-end</span>
+              </button>
 
               <button
                 type="button"
-                onClick={() => {
-                  setRadiusFilter("30");
-                  eventsSectionRef.current?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  });
-                }}
-                className="text-small font-display font-bold text-primary hover:text-ink transition cursor-pointer"
+                onClick={() => setFiltersOpen((prev) => !prev)}
+                aria-expanded={filtersOpen}
+                className={`inline-flex items-center justify-center gap-1.5 min-h-11 px-3.5 py-2 rounded-control font-display text-small font-bold border transition cursor-pointer ${
+                  filtersOpen || activeFilterCount > 0
+                    ? "bg-primary text-white border-primary shadow-card"
+                    : "bg-surface text-ink border-line hover:bg-sable"
+                }`}
               >
-                Filtrer ≤ 30 km →
+                <SlidersHorizontal className="w-4 h-4 shrink-0" aria-hidden />
+                <span>
+                  Filtres{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${
+                    filtersOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden
+                />
               </button>
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {nearbySpotlightEvents.map((ev) => (
-                <EventCard
-                  key={`nearby-${ev.id}`}
-                  event={ev}
-                  distanceKm={distanceByEventId.get(ev.id)}
-                />
-              ))}
+          {/* Raccourcis compacts (wrapping, jamais de scroll horizontal) */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {quickShortcuts.map(({ href, label, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className="inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-full bg-surface border border-line text-ink hover:border-primary font-display text-xs font-bold transition"
+              >
+                <Icon className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden />
+                <span>{label}</span>
+              </Link>
+            ))}
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center min-h-9 px-3 py-1.5 rounded-full bg-primary-tint text-primary font-display text-xs font-bold hover:bg-primary/15 transition cursor-pointer"
+              >
+                Réinitialiser
+              </button>
+            )}
+          </div>
+
+          {/* Panneau dépliable : critères détaillés */}
+          {filtersOpen && (
+            <div className="bg-surface rounded-card p-3.5 shadow-card border border-line space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:col-span-2 gap-2">
+                  <select
+                    aria-label="Filtrer par département"
+                    value={selectedDept}
+                    onChange={(e) => {
+                      setSelectedDept(e.target.value);
+                      setSelectedCommune("");
+                    }}
+                    className="min-h-11 px-3 py-2 bg-sable rounded-control border border-line text-small text-ink focus:outline-none focus:border-primary"
+                  >
+                    <option value="all">Tous dép.</option>
+                    <option value="80">Somme (80)</option>
+                    <option value="60">Oise (60)</option>
+                    <option value="02">Aisne (02)</option>
+                  </select>
+
+                  <select
+                    aria-label="Filtrer par commune"
+                    value={selectedCommune}
+                    onChange={(e) => setSelectedCommune(e.target.value)}
+                    className="min-h-11 px-3 py-2 bg-sable rounded-control border border-line text-small text-ink focus:outline-none focus:border-primary"
+                  >
+                    <option value="">
+                      {selectedDept === "all"
+                        ? `Communes (${totalCommunesCount})`
+                        : `Communes (${selectedDept})`}
+                    </option>
+                    {communeGroups.map((group) =>
+                      selectedDept === "all" ? (
+                        <optgroup key={group.deptCode} label={group.label}>
+                          {group.communes.map((c) => (
+                            <option key={`${group.deptCode}-${c}`} value={c}>
+                              {DEPT_NAMES[group.deptCode]
+                                ? `${c} (${group.deptCode})`
+                                : c}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ) : (
+                        group.communes.map((c) => (
+                          <option key={`${group.deptCode}-${c}`} value={c}>
+                            {c}
+                          </option>
+                        ))
+                      )
+                    )}
+                  </select>
+                </div>
+
+                <select
+                  aria-label="Filtrer par période"
+                  value={dateFilter}
+                  onChange={(e) => setDateFilter(e.target.value as DateFilterType)}
+                  className="min-h-11 px-3 py-2 bg-sable rounded-control border border-line text-small text-ink focus:outline-none focus:border-primary"
+                >
+                  <option value="all">Toutes les dates</option>
+                  <option value="today">Aujourd’hui</option>
+                  <option value="tomorrow">Demain</option>
+                  <option value="weekend">Ce week-end</option>
+                  <option value="week">Cette semaine</option>
+                  <option value="month">Ce mois-ci</option>
+                </select>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleSelectCategory("all")}
+                  aria-pressed={selectedCategory === "all"}
+                  className={`min-h-10 px-3.5 py-1.5 rounded-full font-display text-xs font-bold transition cursor-pointer ${
+                    selectedCategory === "all"
+                      ? "bg-primary text-white"
+                      : "bg-primary-tint text-primary hover:bg-primary/15"
+                  }`}
+                >
+                  Tous thèmes
+                </button>
+
+                {visibleFamilies.map((fam) => {
+                  const isSelected = selectedCategory === fam.id;
+                  return (
+                    <button
+                      key={fam.id}
+                      type="button"
+                      onClick={() =>
+                        handleSelectCategory(isSelected ? "all" : fam.id)
+                      }
+                      aria-pressed={isSelected}
+                      className={`min-h-10 px-3.5 py-1.5 rounded-full font-display text-xs font-bold transition cursor-pointer ${
+                        isSelected
+                          ? "bg-primary text-white"
+                          : "bg-primary-tint text-primary hover:bg-primary/15"
+                      }`}
+                    >
+                      {fam.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </section>
-        )}
+          )}
+        </div>
+      </section>
 
-        <section ref={eventsSectionRef} className="scroll-mt-24">
-          <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
+      <div className="max-w-6xl mx-auto px-4 mt-4 space-y-9">
+        <section ref={eventsSectionRef} className="scroll-mt-20">
+          <div className="flex items-center justify-between flex-wrap gap-2 mb-3.5">
             <div className="flex items-center flex-wrap gap-2">
               <h2 className="font-display text-h2 font-extrabold text-ink">
                 Prochains événements ({filteredEvents.length})
                 {resultsContextText && (
-                  <span className="font-semibold text-primary"> {resultsContextText}</span>
+                  <span className="font-semibold text-primary">
+                    {" "}
+                    {resultsContextText}
+                  </span>
                 )}
               </h2>
               {hasActiveFilters && (
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="text-small font-semibold text-primary hover:text-ink bg-surface border border-line px-3 py-1 rounded-full transition cursor-pointer"
+                  className="text-xs font-semibold text-primary hover:text-ink bg-surface border border-line px-3 py-1 rounded-full transition cursor-pointer"
                 >
-                  Effacer les filtres
+                  Effacer
                 </button>
               )}
             </div>
 
-            <div className="flex items-center flex-wrap gap-2.5">
+            <div className="flex items-center flex-wrap gap-2">
               {hasExplicitLocation && (
                 <select
                   aria-label="Filtrer par rayon kilométrique"
                   value={radiusFilter}
-                  onChange={(e) => setRadiusFilter(e.target.value as RadiusFilterType)}
+                  onChange={(e) =>
+                    setRadiusFilter(e.target.value as RadiusFilterType)
+                  }
                   className="min-h-10 px-3 py-1.5 rounded-control bg-surface border border-line text-small text-ink focus:outline-none focus:border-primary"
                 >
                   <option value="all">Tous rayons</option>
@@ -1286,17 +1242,11 @@ export default function SortirAgendaPage() {
                 )}
                 <option value="date">Plus proches dates</option>
               </select>
-
-              {filteredEvents.length > 0 && (
-                <span className="text-small text-ink-soft">
-                  {visibleEvents.length} affichés sur {filteredEvents.length}
-                </span>
-              )}
             </div>
           </div>
 
           {loading ? (
-            <div className="text-center py-16 text-ink-soft text-body">
+            <div className="text-center py-12 text-ink-soft text-body">
               Chargement des événements...
             </div>
           ) : errorMsg ? (
@@ -1304,12 +1254,9 @@ export default function SortirAgendaPage() {
               {errorMsg}
             </div>
           ) : filteredEvents.length === 0 ? (
-            <div className="bg-surface rounded-card border border-line p-10 text-center shadow-card">
+            <div className="bg-surface rounded-card border border-line p-8 text-center shadow-card">
               <p className="text-ink text-body font-semibold">
                 Aucun événement publié ne correspond à ces critères pour le moment.
-              </p>
-              <p className="text-small text-ink-soft mt-1">
-                Essayez d’élargir vos filtres ou publiez vos premiers événements depuis l’espace administrateur.
               </p>
               {hasActiveFilters && (
                 <button
@@ -1323,7 +1270,7 @@ export default function SortirAgendaPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {visibleEvents.map((ev) => (
                   <EventCard
                     key={ev.id}
@@ -1334,17 +1281,20 @@ export default function SortirAgendaPage() {
               </div>
 
               {filteredEvents.length > visibleCount && (
-                <div className="mt-8 flex flex-col items-center gap-3">
+                <div className="mt-7 flex flex-col items-center gap-3">
                   <p className="text-small text-ink-soft">
-                    Affichage de {visibleEvents.length} sur {filteredEvents.length} événements
+                    Affichage de {visibleEvents.length} sur {filteredEvents.length}{" "}
+                    événements
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <button
                       type="button"
-                      onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
+                      onClick={() =>
+                        setVisibleCount((prev) => prev + LOAD_MORE_STEP)
+                      }
                       className="min-h-11 px-5 py-2.5 rounded-control bg-primary text-white font-display text-small font-bold hover:brightness-110 transition shadow-card cursor-pointer"
                     >
-                      Afficher plus d’événements ({filteredEvents.length - visibleCount} restants)
+                      Afficher plus ({filteredEvents.length - visibleCount} restants)
                     </button>
 
                     <button
@@ -1360,6 +1310,70 @@ export default function SortirAgendaPage() {
             </>
           )}
         </section>
+
+        {!loading && !errorMsg && nearbySpotlightEvents.length > 0 && (
+          <section aria-labelledby="nearby-spotlight-heading">
+            <div className="flex items-center justify-between flex-wrap gap-2 mb-3.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                <Navigation className="w-5 h-5 text-primary" aria-hidden />
+                <h2
+                  id="nearby-spotlight-heading"
+                  className="font-display text-h2 font-extrabold text-ink"
+                >
+                  Près de {localisation.commune}
+                </h2>
+                <span className="text-xs font-semibold text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                  ≤ {NEARBY_SPOTLIGHT_RADIUS_KM} km
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setRadiusFilter("30");
+                  eventsSectionRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  });
+                }}
+                className="text-small font-display font-bold text-primary hover:text-ink transition cursor-pointer"
+              >
+                Filtrer ≤ 30 km →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {nearbySpotlightEvents.map((ev) => (
+                <EventCard
+                  key={`nearby-${ev.id}`}
+                  event={ev}
+                  distanceKm={distanceByEventId.get(ev.id)}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {featuredEvents.length > 0 && (
+          <section>
+            <div className="flex items-center gap-2 mb-3.5">
+              <Sparkles className="w-5 h-5 text-amber" aria-hidden />
+              <h2 className="font-display text-h2 font-extrabold text-ink">
+                À ne pas manquer
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {featuredEvents.map((ev) => (
+                <EventCard
+                  key={ev.id}
+                  event={ev}
+                  featured
+                  distanceKm={distanceByEventId.get(ev.id)}
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
@@ -1388,7 +1402,7 @@ function EventCard({
         featured ? "border-amber ring-2 ring-amber/50" : "border-line"
       }`}
     >
-      <div className="relative aspect-video bg-agenda-tint flex items-center justify-center overflow-hidden">
+      <div className="relative max-h-44 sm:max-h-none sm:aspect-video bg-agenda-tint flex items-center justify-center overflow-hidden">
         {event.image_url ? (
           <img
             src={event.image_url}
@@ -1398,7 +1412,10 @@ function EventCard({
           />
         ) : (
           <div className="text-center p-4">
-            <Calendar className="w-8 h-8 text-primary mx-auto opacity-75" aria-hidden />
+            <Calendar
+              className="w-8 h-8 text-primary mx-auto opacity-75"
+              aria-hidden
+            />
             <span className="text-small text-primary font-display font-bold mt-1 block">
               {event.commune_name}
             </span>
