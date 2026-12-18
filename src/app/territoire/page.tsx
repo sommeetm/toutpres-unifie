@@ -566,6 +566,32 @@ function normalizeSearch(str: string): string {
     .trim();
 }
 
+function isServiceOnSelectedCommune(
+  srv: {
+    implantationCommuneInsee?: string;
+    implantationCommuneNom?: string;
+    communeOrigineInsee?: string;
+    communeOrigineNom?: string;
+  },
+  selectedCommune: CommuneIndexItem
+): boolean {
+  const implInsee = (srv.implantationCommuneInsee || "").trim();
+  const originInsee = (srv.communeOrigineInsee || "").trim();
+  if (
+    /^\d{5}$/.test(selectedCommune.insee) &&
+    (implInsee === selectedCommune.insee ||
+      (!implInsee && originInsee === selectedCommune.insee))
+  ) {
+    return true;
+  }
+  const normSelected = normalizeSearch(selectedCommune.nom);
+  const normImpl = normalizeSearch(srv.implantationCommuneNom || "");
+  const normOrigin = normalizeSearch(srv.communeOrigineNom || "");
+  return Boolean(
+    normSelected && (normImpl === normSelected || (!normImpl && normOrigin === normSelected))
+  );
+}
+
 function normalizeCategoryKey(cat: string): string {
   const norm = normalizeSearch(cat);
   if (!norm) return "";
@@ -1458,17 +1484,29 @@ export default function TerritoirePage() {
       if (!matchesServiceFilters(srv)) continue;
 
       const implInsee = srv.implantationCommuneInsee || selectedCommune.insee;
+      const implNom = srv.implantationCommuneNom || selectedCommune.nom;
+      const isOnCommune = isServiceOnSelectedCommune(
+        {
+          implantationCommuneInsee: implInsee,
+          implantationCommuneNom: implNom,
+          communeOrigineInsee: selectedCommune.insee,
+          communeOrigineNom: selectedCommune.nom,
+        },
+        selectedCommune
+      );
+
       const targetLat =
         typeof srv.latitude === "number" ? srv.latitude : selectedCommune.lat;
       const targetLon =
         typeof srv.longitude === "number" ? srv.longitude : selectedCommune.lon;
 
-      const isOnCommune = implInsee === selectedCommune.insee;
       const computedKm = distanceKm(refLat, refLon, targetLat, targetLon);
-      const distKm = Number.isFinite(computedKm)
-        ? computedKm
-        : !userCoords && isOnCommune
-          ? 0
+      const distKm = isOnCommune
+        ? Number.isFinite(computedKm)
+          ? Math.min(computedKm, 0.4)
+          : 0
+        : Number.isFinite(computedKm)
+          ? computedKm
           : typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)
             ? srv.distanceKm
             : Number.POSITIVE_INFINITY;
@@ -1476,8 +1514,7 @@ export default function TerritoirePage() {
       candidates.push({
         ...srv,
         implantationCommuneInsee: implInsee,
-        implantationCommuneNom:
-          srv.implantationCommuneNom || selectedCommune.nom,
+        implantationCommuneNom: implNom,
         communeOrigineNom: selectedCommune.nom,
         communeOrigineCp: selectedCommune.codePostal,
         communeOrigineInsee: selectedCommune.insee,
@@ -1506,6 +1543,10 @@ export default function TerritoirePage() {
       const sB = getMatchScore(b);
       if (sA !== sB) return sA - sB;
 
+      const onCommuneA = isServiceOnSelectedCommune(a, selectedCommune) ? 0 : 1;
+      const onCommuneB = isServiceOnSelectedCommune(b, selectedCommune) ? 0 : 1;
+      if (onCommuneA !== onCommuneB) return onCommuneA - onCommuneB;
+
       const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
       const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
       if (Math.abs(dA - dB) > 0.05) {
@@ -1528,23 +1569,23 @@ export default function TerritoirePage() {
     const catKey = normalizeCategoryKey(selectedCategory);
     const canAutoExpand = AUTO_EXPAND_CATEGORIES.has(catKey);
     let currentLimit = maxDistanceKm;
-    let filtered = dedupedAll.filter(
-      (item) =>
-        typeof item.distanceDepuisSelectionKm === "number" &&
-        Number.isFinite(item.distanceDepuisSelectionKm) &&
-        item.distanceDepuisSelectionKm <= currentLimit
-    );
+    const filterByLimit = (limit: number) =>
+      dedupedAll.filter((item) => {
+        if (isServiceOnSelectedCommune(item, selectedCommune)) return true;
+        return (
+          typeof item.distanceDepuisSelectionKm === "number" &&
+          Number.isFinite(item.distanceDepuisSelectionKm) &&
+          item.distanceDepuisSelectionKm <= limit
+        );
+      });
+
+    let filtered = filterByLimit(currentLimit);
 
     if (filtered.length === 0 && canAutoExpand && dedupedAll.length > 0) {
       const MAX_EXPAND_KM = 100;
       while (filtered.length === 0 && currentLimit < MAX_EXPAND_KM) {
         currentLimit += 5;
-        filtered = dedupedAll.filter(
-          (item) =>
-            typeof item.distanceDepuisSelectionKm === "number" &&
-            Number.isFinite(item.distanceDepuisSelectionKm) &&
-            item.distanceDepuisSelectionKm <= currentLimit
-        );
+        filtered = filterByLimit(currentLimit);
       }
     }
 
@@ -1564,7 +1605,6 @@ export default function TerritoirePage() {
     matchesServiceFilters,
   ]);
 
-  // Suggestions d'autocomplétion respectant la proximité et le rayon actif
   const searchSuggestions = useMemo<SuggestionItem[]>(() => {
     const qNorm = normalizeSearch(serviceQuery);
     if (!qNorm || !selectedCommune || !communeDetail) return [];
@@ -1578,7 +1618,6 @@ export default function TerritoirePage() {
       const sousType = resolveSousType(item);
       const title = formatDisplayTitle(item.nom);
 
-      // 1. Suggestion sur le sous-type (métier) s'il correspond
       if (sousType) {
         const subKey = `sub:${normalizeSearch(sousType)}`;
         if (
@@ -1597,7 +1636,6 @@ export default function TerritoirePage() {
         }
       }
 
-      // 2. Suggestion sur le nom du service
       const titleKey = `nom:${normalizeSearch(title)}`;
       if (!seen.has(titleKey)) {
         seen.add(titleKey);
