@@ -1058,7 +1058,7 @@ export default function BaladesExplorer({
             Proposer
           </Link>
           <Link
-            href="/agenda"
+            href="/sortir/"
             className="flex min-h-9 items-center gap-1.5 rounded-control bg-agenda-tint px-3 text-xs font-bold text-agenda"
           >
             <CalendarDays size={14} aria-hidden />
