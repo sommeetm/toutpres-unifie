@@ -90,9 +90,9 @@ const SLIDES: SlideItem[] = [
     headerBg: "bg-amber-tint/70 border-amber/30",
     badgeStyle: "bg-surface text-amber-ink border-amber/35",
     dotActive: "bg-amber",
-    title: "Agenda local & parcours nature",
+    title: "Tout près de chez vous",
     subtitle:
-      "Repérez les marchés, concerts et animations du week-end ou composez une balade à pied ou à vélo.",
+      "Sorties, balades, météo et services du quotidien : tout ce qu'il faut près de votre commune, au même endroit.",
     highlights: [
       {
         label: "Sortir & Agenda",
