@@ -49,11 +49,6 @@ const FicheDetailModal = dynamic(
   { ssr: false }
 );
 
-const ProposerLieuModal = dynamic(
-  () => import("@/components/BaladeModals").then((m) => m.ProposerLieuModal),
-  { ssr: false }
-);
-
 const DEPT_LABELS: Record<string, string> = {
   "80": "Somme",
   "60": "Oise",
@@ -82,6 +77,45 @@ function normalizeText(str = ""): string {
 function normalizePmrValue(raw: unknown): AccessibilitePmr | undefined {
   if (raw === "yes" || raw === "limited" || raw === "no") return raw;
   return undefined;
+}
+
+function mapProposalCategory(category?: string | null): {
+  type: TypeEntite;
+  categorie: string;
+  pratique: LieuOuBalade["pratique"];
+  modes: ModePratique[];
+} {
+  const c = (category || "").toLowerCase();
+  if (c === "velo") {
+    return {
+      type: "balade",
+      categorie: "Itinéraire vélo",
+      pratique: "velo",
+      modes: ["velo"],
+    };
+  }
+  if (c === "patrimoine") {
+    return {
+      type: "patrimoine",
+      categorie: "Patrimoine & mémoire",
+      pratique: "mixte",
+      modes: ["pedestre", "velo"],
+    };
+  }
+  if (c === "nature") {
+    return {
+      type: "balade",
+      categorie: "Site naturel",
+      pratique: "pedestre",
+      modes: ["pedestre"],
+    };
+  }
+  return {
+    type: "balade",
+    categorie: "Randonnée pédestre",
+    pratique: "pedestre",
+    modes: ["pedestre"],
+  };
 }
 
 function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
@@ -304,6 +338,7 @@ export default function BaladesExplorer({
 }) {
   const { localisation } = useLocalisation();
   const [communityItems, setCommunityItems] = useState<LieuOuBalade[]>([]);
+  const [approvedProposals, setApprovedProposals] = useState<LieuOuBalade[]>([]);
   const [query, setQuery] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [deptFiltre, setDeptFiltre] = useState<string>("tous");
@@ -323,6 +358,7 @@ export default function BaladesExplorer({
 
   useEffect(() => {
     if (!supabase) return;
+
     supabase
       .from("balades_patrimoine_somme")
       .select(
@@ -360,14 +396,76 @@ export default function BaladesExplorer({
           })
         );
       });
+
+    supabase
+      .from("balade_proposals")
+      .select(
+        "id, title, category, commune_name, departement_code, latitude, longitude, distance_km, pmr, pmr_note, description, gpx_url, official_url"
+      )
+      .eq("status", "approved")
+      .then(({ data }) => {
+        if (!Array.isArray(data)) return;
+        const mapped: LieuOuBalade[] = [];
+        for (const row of data) {
+          if (
+            typeof row.latitude !== "number" ||
+            typeof row.longitude !== "number" ||
+            !Number.isFinite(row.latitude) ||
+            !Number.isFinite(row.longitude)
+          ) {
+            continue;
+          }
+          const meta = mapProposalCategory(row.category);
+          const dept =
+            row.departement_code || inferDeptFromCommune(row.commune_name);
+          const pmr = normalizePmrValue(row.pmr);
+          mapped.push({
+            id: `prop-${row.id}`,
+            titre: capFirst(row.title),
+            type: meta.type,
+            categorie: meta.categorie,
+            pratique: meta.pratique,
+            modes: meta.modes,
+            commune: row.commune_name,
+            ...(dept ? { departement: dept } : {}),
+            lat: row.latitude,
+            lon: row.longitude,
+            ...(typeof row.distance_km === "number"
+              ? { distanceKm: row.distance_km }
+              : {}),
+            ...(pmr ? { pmr } : {}),
+            ...(typeof row.pmr_note === "string" && row.pmr_note.trim()
+              ? { pmrNote: row.pmr_note.trim() }
+              : {}),
+            ...(row.description ? { description: row.description } : {}),
+            ...(row.gpx_url ? { gpx: row.gpx_url } : {}),
+            ...(row.official_url ? { url: row.official_url } : {}),
+            source: "Proposition validée",
+          });
+        }
+        setApprovedProposals(mapped);
+      });
   }, []);
 
   const allItems = useMemo(() => {
-    return [...communityItems, ...initialItems].map((it) => ({
-      ...it,
-      departement: it.departement || inferDeptFromCommune(it.commune),
-    }));
-  }, [communityItems, initialItems]);
+    const merged = [...approvedProposals, ...communityItems, ...initialItems];
+    const seen = new Set<string>();
+    const deduped: LieuOuBalade[] = [];
+
+    for (const it of merged) {
+      const key = `${normalizeText(it.titre)}|${normalizeText(
+        (it.commune || "").replace(/\(\s*\d{5}\s*\)/g, "")
+      )}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      deduped.push({
+        ...it,
+        departement: it.departement || inferDeptFromCommune(it.commune),
+      });
+    }
+
+    return deduped;
+  }, [approvedProposals, communityItems, initialItems]);
 
   const activeLocation = useMemo(() => {
     const rawCommune = (localisation?.commune || "").trim();
@@ -1209,7 +1307,6 @@ export default function BaladesExplorer({
           setDetailItem(place);
         }}
       />
-      <ProposerLieuModal open={false} onClose={() => {}} />
     </div>
   );
 }
