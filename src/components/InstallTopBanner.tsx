@@ -8,10 +8,26 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
+interface InstallTopBannerProps {
+  commune?: string;
+}
+
 const DISMISS_KEY = "toutpres_install_banner_dismissed_until";
 const DISMISS_DAYS = 7;
 
-export function InstallTopBanner() {
+function formatDeCommune(commune?: string | null): string {
+  const clean = String(commune || "").trim();
+  if (!clean) return "";
+
+  const normalized = clean
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+  return /^[aeiouyh]/.test(normalized) ? `d'${clean}` : `de ${clean}`;
+}
+
+export function InstallTopBanner({ commune }: InstallTopBannerProps) {
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
@@ -96,10 +112,13 @@ export function InstallTopBanner() {
 
   if (installed || !visible) return null;
 
+  const deCommune = formatDeCommune(commune);
+  const brandLabel = deCommune ? `Tout près ${deCommune}` : "Tout près !";
+
   return (
     <div
       role="region"
-      aria-label="Installation de l'application Tout près !"
+      aria-label={`Installation de l'application ${brandLabel}`}
       className={`md:hidden grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
         expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
       }`}
@@ -113,7 +132,7 @@ export function InstallTopBanner() {
               </div>
               <div className="min-w-0">
                 <p className="font-display font-extrabold text-small sm:text-body text-ink leading-snug">
-                  Installer Tout près ! sur votre téléphone
+                  Installer {brandLabel} sur votre téléphone
                 </p>
                 <p className="text-small text-ink-soft hidden sm:block">
                   Accès direct à l&apos;agenda, la météo, les services et les
