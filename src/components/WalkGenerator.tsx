@@ -135,7 +135,7 @@ function withBasePath(url: string): string {
   return `${BASE_PATH}${clean}`;
 }
 
-const DEFAULT_DATA_URL = withBasePath("/data/balades-patrimoine-somme.json");
+const DEFAULT_DATA_URL = withBasePath("/data/balades-patrimoine-territoire.json");
 
 const MODE_CFG: Record<
   ModePratique,
@@ -414,7 +414,6 @@ function isVagueStopLabel(title: string, category?: string): boolean {
   ) {
     return true;
   }
-  // Ex. "Saint-Roch" seul sans type ni mot-clé patrimonial
   const words = normTitle.split(/[\s-]+/).filter(Boolean);
   if (
     words.length <= 2 &&
@@ -475,7 +474,6 @@ function extractMeasuredElevationGainM(item: LieuOuBalade): number | null {
   for (const val of candidates) {
     if (typeof val === "number" && Number.isFinite(val) && val >= 0) {
       const rounded = Math.round(val);
-      // Garde-fou contre les valeurs aberrantes sur fiche
       if (rounded > 3500) return null;
       return rounded;
     }
@@ -1685,10 +1683,7 @@ export default function WalkGenerator({
       new Set(
         items
           .map((it) => it.commune)
-          .filter(
-            (c): c is string =>
-              Boolean(c && c !== "Somme" && c !== "Territoire")
-          )
+          .filter((c): c is string => Boolean(c && c !== "Territoire"))
       )
     ).sort((a, b) => a.localeCompare(b, "fr"));
   }, [items, communes]);
@@ -1696,10 +1691,7 @@ export default function WalkGenerator({
   const initialCommune = useMemo(() => {
     if (localisation?.commune) return localisation.commune.trim();
     if (defaultCommune) return defaultCommune;
-    const amiensMatch = availableCommunes.find((c) =>
-      normalizeStr(c).startsWith("amiens")
-    );
-    return amiensMatch || availableCommunes[0] || "";
+    return availableCommunes[0] || "";
   }, [localisation, defaultCommune, availableCommunes]);
 
   const portalCoords = useMemo(() => {
@@ -2066,7 +2058,7 @@ export default function WalkGenerator({
                     setGpsCoords(null);
                     setOrigin(e.target.value);
                   }}
-                  placeholder="Choisir ou saisir une commune (80, 60, 02)..."
+                  placeholder="Choisir ou saisir une commune..."
                   className="min-h-12 flex-1 min-w-0 px-3.5 py-2.5 rounded-control bg-sable border border-line text-body text-ink focus:outline-none focus:border-primary"
                 />
                 <button
