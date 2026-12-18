@@ -8,6 +8,16 @@ on:
         required: true
         default: "all"
         type: string
+      batch_size:
+        description: "Taille de lot si 'all' (0 = tout en une fois, recommandé: 20)"
+        required: false
+        default: "0"
+        type: string
+      batch_index:
+        description: "Index du lot à exécuter (0, 1, 2...)"
+        required: false
+        default: "0"
+        type: string
   schedule:
     # Tous les lundis à 03h00 UTC
     - cron: "0 3 * * 1"
@@ -18,34 +28,56 @@ permissions:
 jobs:
   update-territoire:
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     outputs:
       pushed: ${{ steps.publish.outputs.pushed }}
     steps:
       - name: Checkout du dépôt
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
 
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
+
+      - name: Restaurer le cache des snapshots et collecteurs Territoire
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/cache
+            .cache/territoire
+          key: territoire-cache-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            territoire-cache-${{ runner.os }}-
 
       - name: Installer les dépendances
-        run: npm install
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
 
-      - name: Pré-collecte Python (santé, La Poste, gendarmerie, déchèteries, France Services)
+      - name: Résoudre la liste des départements cibles
+        id: targets
         env:
           DEPARTMENTS_INPUT: ${{ inputs.departements || 'all' }}
+          BATCH_SIZE_INPUT: ${{ inputs.batch_size || '0' }}
+          BATCH_INDEX_INPUT: ${{ inputs.batch_index || '0' }}
         run: |
           python3 - << 'EOF'
           import json
           import os
           import re
-          import subprocess
           import urllib.request
 
           raw_input = (os.environ.get("DEPARTMENTS_INPUT") or "all").strip()
@@ -62,6 +94,29 @@ jobs:
           else:
               dept_codes = list(dict.fromkeys(tokens))
 
+          batch_size = int(os.environ.get("BATCH_SIZE_INPUT") or "0")
+          batch_index = int(os.environ.get("BATCH_INDEX_INPUT") or "0")
+          if batch_size > 0:
+              start = batch_index * batch_size
+              end = start + batch_size
+              dept_codes = dept_codes[start:end]
+
+          target_str = " ".join(dept_codes)
+          print(f"Départements retenus ({len(dept_codes)}) : {target_str}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"depts={target_str}\n")
+          EOF
+
+      - name: Pré-collecte Python (santé, La Poste, gendarmerie, déchèteries, France Services)
+        if: steps.targets.outputs.depts != ''
+        env:
+          DEPT_LIST: ${{ steps.targets.outputs.depts }}
+        run: |
+          python3 - << 'EOF'
+          import os
+          import subprocess
+
+          dept_codes = [d for d in (os.environ.get("DEPT_LIST") or "").split() if d]
           scripts = [
               "scripts/territoire/fetch-sante-sources.py",
               "scripts/territoire/fetch-laposte-sources.py",
@@ -75,11 +130,14 @@ jobs:
               env = os.environ.copy()
               env["TERRITOIRE_DEPT"] = dept
               for script in scripts:
-                  subprocess.run(["python3", script, dept], check=True, env=env)
+                  res = subprocess.run(["python3", script, dept], env=env)
+                  if res.returncode != 0:
+                      print(f"::warning::Échec partiel sur {script} (dept {dept}, code {res.returncode})")
           EOF
 
       - name: Exécuter la collecte territoire
-        run: npm run territoire:update -- "${{ inputs.departements || 'all' }}"
+        if: steps.targets.outputs.depts != ''
+        run: npm run territoire:update -- ${{ steps.targets.outputs.depts }}
 
       - name: Valider les fichiers JSON générés
         run: |
@@ -104,17 +162,22 @@ jobs:
       - name: Publier les mises à jour sur le dépôt
         id: publish
         env:
-          DEPARTMENTS_INPUT: ${{ inputs.departements || 'all' }}
+          DEPT_LABEL: ${{ steps.targets.outputs.depts || inputs.departements || 'all' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin main
+          git checkout main
+          git rebase origin/main
+
           git add public/data/
           if git diff --staged --quiet; then
             echo "Aucun changement détecté dans public/data/."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "chore(territoire): mise à jour données départements (${DEPARTMENTS_INPUT})"
-            git pull --rebase origin main
+            git commit -m "chore(territoire): mise à jour données départements (${DEPT_LABEL})"
+            git pull --rebase --autostash origin main
             git push origin main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
