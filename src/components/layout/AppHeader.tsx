@@ -74,6 +74,22 @@ function withBasePath(href: string): string {
   return `${BASE_PATH}${href.startsWith("/") ? href : `/${href}`}`;
 }
 
+function formatTitreBandeau(titre: string, isDefaultLoc: boolean): string {
+  if (isDefaultLoc) return titre;
+  return titre.replace(
+    /Tout près\s*!?\s+à\s+(.+)$/i,
+    (_, commune: string) => {
+      const clean = commune.trim();
+      const normalized = clean
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+      const prep = /^[aeiouyh]/.test(normalized) ? "d'" : "de ";
+      return `Tout près ${prep}${clean}`;
+    }
+  );
+}
+
 function getBriqueIcon(brique: PortalNotification["source_brique"]) {
   switch (brique) {
     case "agenda":
@@ -124,6 +140,7 @@ export default function AppHeader({
   const communeBoutonLabel = isDefaultLoc
     ? "Choisir ma commune"
     : localisation.commune;
+  const titreBandeauAffiche = formatTitreBandeau(titreBandeau, isDefaultLoc);
 
   useEffect(() => {
     try {
@@ -300,12 +317,12 @@ export default function AppHeader({
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <Link
               href="/"
-              aria-label={titreBandeau}
+              aria-label={titreBandeauAffiche}
               className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center bg-white/10 ${focusClass}`}
             >
               <img
                 src={withBasePath("/logo-toutpres.svg")}
-                alt={titreBandeau}
+                alt={titreBandeauAffiche}
                 className="w-9 h-9 lg:w-10 lg:h-10 rounded-full object-cover"
               />
             </Link>
@@ -315,7 +332,7 @@ export default function AppHeader({
                 href="/"
                 className={`block font-display text-base sm:text-xl lg:text-2xl font-extrabold leading-tight tracking-tight text-white hover:text-amber-tint transition truncate ${focusClass}`}
               >
-                {titreBandeau}
+                {titreBandeauAffiche}
               </Link>
               {attacheTerritoriale && (
                 <p className="text-[11px] sm:text-xs font-medium text-white/85 truncate leading-snug">
