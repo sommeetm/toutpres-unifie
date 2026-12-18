@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  Accessibility,
   Bike,
   Check,
   Compass,
@@ -19,7 +20,11 @@ import {
   Waves,
 } from "lucide-react";
 import { useLocalisation } from "@/lib/useLocalisation";
-import type { LieuOuBalade, ModePratique } from "@/types/balade";
+import type {
+  AccessibilitePmr,
+  LieuOuBalade,
+  ModePratique,
+} from "@/types/balade";
 
 export interface RouteLegDetail {
   id: string;
@@ -83,6 +88,8 @@ type BaladeJsonExtension = LieuOuBalade & {
   elevationGainM?: number | null;
   denivele_positif?: number | null;
   difficulte?: Exclude<DifficultyLevelId, "all"> | string | null;
+  pmr?: AccessibilitePmr;
+  pmrNote?: string;
   gpx?: string;
   image?: string;
   traceApproximatif?: boolean;
@@ -580,6 +587,7 @@ interface Candidate {
   loopKm: number;
   dplus: number | null;
   ficheLevel: LevelId | null;
+  isPmr: boolean;
   isCircuit: boolean;
   isPatrimoine: boolean;
   isVague: boolean;
@@ -638,6 +646,7 @@ function buildCandidates(items: LieuOuBalade[]): Candidate[] {
         rawDiff === "facile" || rawDiff === "modere" || rawDiff === "soutenu"
           ? rawDiff
           : null,
+      isPmr: ext.pmr === "yes" || ext.pmr === "limited",
       isCircuit,
       isPatrimoine: ext.type === "patrimoine",
       isVague: !isCircuit && isVagueStopLabel(rawTitle, it.categorie),
@@ -1171,11 +1180,19 @@ interface GenerateParams {
   difficultyId: DifficultyLevelId;
   ambianceId: Ambiance["id"];
   includeExistingLoops: boolean;
+  pmrOnly: boolean;
   seed: number;
 }
 
 function generateIdea(p: GenerateParams): WalkIdea {
-  const { candidates, mode, difficultyId, includeExistingLoops, seed } = p;
+  const {
+    candidates,
+    mode,
+    difficultyId,
+    includeExistingLoops,
+    pmrOnly,
+    seed,
+  } = p;
   const cfg = MODE_CFG[mode];
   const amb = AMBIANCES.find((a) => a.id === p.ambianceId) ?? AMBIANCES[0];
   const dur =
@@ -1217,11 +1234,21 @@ function generateIdea(p: GenerateParams): WalkIdea {
     km < win.min ? win.min - km : km > win.max ? km - win.max : 0;
 
   const hasRadiusLimit = Number.isFinite(radiusPreset.maxRadiusKm);
-  const modePool = candidates.filter(
+  const modePoolAll = candidates.filter(
     (c) =>
       modeAllows(c, mode, includeExistingLoops) &&
       (includeExistingLoops || (!c.isCircuit && c.loopKm === 0))
   );
+  const pmrPool = modePoolAll.filter((c) => c.isPmr);
+  const modePool =
+    pmrOnly && pmrPool.length > 0 ? pmrPool : modePoolAll;
+
+  if (pmrOnly && pmrPool.length === 0) {
+    notes.push(
+      "Aucun lieu avec accès PMR signalé dans ce mode : critère PMR ignoré."
+    );
+  }
+
   const radiusPool = hasRadiusLimit
     ? modePool.filter(
         (c) =>
@@ -1253,7 +1280,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
 
   const rng = mulberry32(
     hashString(
-      `${mode}|${start.label}|${p.durationId}|${p.radiusId}|${difficultyId}|${p.ambianceId}|${includeExistingLoops}`
+      `${mode}|${start.label}|${p.durationId}|${p.radiusId}|${difficultyId}|${p.ambianceId}|${includeExistingLoops}|${pmrOnly}`
     ) ^ Math.imul(seed + 1, 0x9e3779b1)
   );
 
@@ -1521,7 +1548,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
     : undefined;
 
   return {
-    id: `walk-${mode}-${start.label}-${p.durationId}-${p.radiusId}-${difficultyId}-${p.ambianceId}-${includeExistingLoops}-${seed}`,
+    id: `walk-${mode}-${start.label}-${p.durationId}-${p.radiusId}-${difficultyId}-${p.ambianceId}-${includeExistingLoops}-${pmrOnly}-${seed}`,
     mode,
     title,
     startLabel: start.label,
@@ -1676,6 +1703,10 @@ export default function WalkGenerator({
   }, [propItems, fetchedItems]);
 
   const candidates = useMemo(() => buildCandidates(items), [items]);
+  const pmrCount = useMemo(
+    () => candidates.filter((c) => c.isPmr).length,
+    [candidates]
+  );
 
   const availableCommunes = useMemo(() => {
     if (communes.length > 0) return communes;
@@ -1725,6 +1756,7 @@ export default function WalkGenerator({
   const [ambianceId, setAmbianceId] = useState<Ambiance["id"]>("all");
   const [includeExistingLoops, setIncludeExistingLoops] =
     useState<boolean>(true);
+  const [pmrOnly, setPmrOnly] = useState<boolean>(false);
   const [seed, setSeed] = useState(0);
 
   const [gpxDownloading, setGpxDownloading] = useState(false);
@@ -1848,6 +1880,7 @@ export default function WalkGenerator({
         difficultyId,
         ambianceId,
         includeExistingLoops,
+        pmrOnly,
         seed,
       }),
     [
@@ -1862,6 +1895,7 @@ export default function WalkGenerator({
       difficultyId,
       ambianceId,
       includeExistingLoops,
+      pmrOnly,
       seed,
     ]
   );
@@ -2248,7 +2282,7 @@ export default function WalkGenerator({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-            <div className="lg:col-span-7 space-y-1.5">
+            <div className="lg:col-span-6 space-y-1.5">
               <span className="text-small font-display font-bold text-ink">
                 Ambiance recherchée
               </span>
@@ -2274,7 +2308,7 @@ export default function WalkGenerator({
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label
                 htmlFor="walk-include-loops"
                 className={`flex items-start gap-3 rounded-control border p-3.5 transition cursor-pointer ${
@@ -2296,14 +2330,44 @@ export default function WalkGenerator({
                       className="w-4 h-4 text-emerald-700 shrink-0"
                       aria-hidden
                     />
-                    <span>Inclure les boucles &amp; sentiers existants</span>
+                    <span>Inclure les boucles &amp; sentiers</span>
                   </span>
                   <span className="block text-[12px] text-emerald-900/80 leading-snug">
-                    Intègre en priorité les circuits balisés et randonnées GPX
-                    du secteur (à pied, à vélo ou sur l&apos;eau).
+                    Circuits balisés et GPX du secteur.
                   </span>
                 </span>
               </label>
+
+              {pmrCount > 0 && (
+                <label
+                  htmlFor="walk-pmr-only"
+                  className={`flex items-start gap-3 rounded-control border p-3.5 transition cursor-pointer ${
+                    pmrOnly
+                      ? "bg-meteo-tint border-meteo/40 text-ink"
+                      : "bg-sable border-line text-ink-soft hover:text-ink"
+                  }`}
+                >
+                  <input
+                    id="walk-pmr-only"
+                    type="checkbox"
+                    checked={pmrOnly}
+                    onChange={(e) => setPmrOnly(e.target.checked)}
+                    className="mt-0.5 h-5 w-5 shrink-0 rounded border-line accent-meteo cursor-pointer"
+                  />
+                  <span className="space-y-0.5">
+                    <span className="flex items-center gap-1.5 text-small font-display font-bold text-meteo">
+                      <Accessibility
+                        className="w-4 h-4 shrink-0"
+                        aria-hidden
+                      />
+                      <span>Accès PMR signalé ({pmrCount})</span>
+                    </span>
+                    <span className="block text-[12px] text-ink-soft leading-snug">
+                      Lieux ou sentiers avec info PMR.
+                    </span>
+                  </span>
+                </label>
+              )}
             </div>
           </div>
 
