@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import "./globals.css";
 import AppHeader from "@/components/layout/AppHeader";
 import BottomNav from "@/components/layout/BottomNav";
-import InstallAppBanner from "@/components/InstallAppBanner";
+import { InstallTopBanner } from "@/components/InstallTopBanner";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
