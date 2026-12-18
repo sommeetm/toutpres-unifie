@@ -1,8 +1,25 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { Metadata } from "next";
 import BaladesExplorer from "@/components/BaladesExplorer";
 import WalkGenerator from "@/components/WalkGenerator";
 import type { DonneesBalades, LieuOuBalade, TypeEntite } from "@/types/balade";
+
+export const metadata: Metadata = {
+  title: "Balades et patrimoine",
+  description:
+    "Sentiers, sites naturels, belvédères et lieux patrimoniaux accessibles toute l'année dans la Somme (80), l'Oise (60) et l'Aisne (02).",
+  alternates: {
+    canonical: "/balades/",
+  },
+  openGraph: {
+    title: "Balades et patrimoine | Tout près !",
+    description:
+      "Sentiers, sites naturels, belvédères et lieux patrimoniaux accessibles toute l'année dans la Somme, l'Oise et l'Aisne.",
+    url: "https://toutpres.org/balades/",
+    type: "website",
+  },
+};
 
 const CATEGORIES_BALADE_KEYWORDS = [
   "sentier",
