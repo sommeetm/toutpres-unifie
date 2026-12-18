@@ -14,8 +14,10 @@ import {
 } from "@/lib/localisation";
 
 export function useLocalisation() {
-  const [localisation, setLocalisation] =
-    useState<LocalisationActive>(LOCALISATION_DEFAUT);
+  const [localisation, setLocalisation] = useState<LocalisationActive>(() => {
+    if (typeof window === "undefined") return LOCALISATION_DEFAUT;
+    return lireLocalisationSauvegardee() ?? LOCALISATION_DEFAUT;
+  });
   const [chargementGps, setChargementGps] = useState(false);
 
   useEffect(() => {
@@ -36,6 +38,13 @@ export function useLocalisation() {
     let cancelled = false;
 
     async function trySilentGps() {
+      // Si l'utilisateur a forcé une commune manuellement, on ne l'écrase pas
+      // par un GPS silencieux au changement de page/brique.
+      const currentSaved = lireLocalisationSauvegardee();
+      if (currentSaved?.source === "manuel") {
+        return;
+      }
+
       if (typeof window === "undefined" || !("geolocation" in navigator)) return;
       if (
         !("permissions" in navigator) ||
@@ -57,6 +66,12 @@ export function useLocalisation() {
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
           if (cancelled) return;
+          // Re-vérifier au cas où l'utilisateur a choisi une commune entre-temps
+          if (lireLocalisationSauvegardee()?.source === "manuel") {
+            setChargementGps(false);
+            return;
+          }
+
           const resolved = await resoudreDepuisCoordonnees(
             pos.coords.latitude,
             pos.coords.longitude,
