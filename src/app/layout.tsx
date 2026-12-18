@@ -5,7 +5,7 @@ import "./globals.css";
 import AppHeader from "@/components/layout/AppHeader";
 import BottomNav from "@/components/layout/BottomNav";
 import { InstallTopBanner } from "@/components/InstallTopBanner";
-import WelcomeSlides from "@/components/WelcomeSlides";
+//import WelcomeSlides from "@/components/WelcomeSlides";
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
