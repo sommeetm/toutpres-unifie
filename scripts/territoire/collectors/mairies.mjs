@@ -19,7 +19,7 @@ const CONCURRENCY = 6;
 
 const SP_BASE =
   "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records";
-const SP_CACHE_NS = "service-public-mairies-v4";
+const SP_CACHE_NS = "service-public-mairies-v5";
 const SP_CACHE_MS = 6 * 3600 * 1000;
 
 const OVERPASS_ENDPOINTS = [
@@ -158,47 +158,25 @@ function isMairieRecord(record) {
   );
 }
 
-async function fetchMairiesRecords(deptCode) {
+async function fetchSpPage(whereClause, deptCode, labelSuffix) {
   const records = [];
   const seenIds = new Set();
   const limit = 100;
   let offset = 0;
   let total = Infinity;
   let pages = 0;
-  let accepted = 0;
-  let rejected = 0;
-  let partial = false;
 
-  while (offset < total && pages < 120) {
-    if (offset + limit > 10000) {
-      warn(
-        `SP : fenêtre Opendatasoft (10 000) atteinte pour le département ${deptCode}.`
-      );
-      break;
-    }
+  while (offset < total && pages < 120 && offset + limit <= 10000) {
     pages += 1;
-    const where = encodeURIComponent(
-      `startswith(code_insee_commune, "${deptCode}")`
-    );
-    const url = `${SP_BASE}?where=${where}&limit=${limit}&offset=${offset}`;
-
-    let json;
-    try {
-      const res = await fetchWithRetry(url, {
-        retries: 2,
-        timeoutMs: 12000,
-        label: `Mairies (${deptCode}, offset=${offset})`,
-        cacheNamespace: SP_CACHE_NS,
-        cacheMaxAgeMs: SP_CACHE_MS,
-      });
-      json = await res.json();
-    } catch (err) {
-      if (pages === 1) throw err;
-      partial = true;
-      warn(`SP : arrêt partiel à offset=${offset} (${err?.message || err}).`);
-      break;
-    }
-
+    const url = `${SP_BASE}?where=${encodeURIComponent(whereClause)}&limit=${limit}&offset=${offset}`;
+    const res = await fetchWithRetry(url, {
+      retries: 2,
+      timeoutMs: 12000,
+      label: `Mairies ${labelSuffix} (${deptCode}, offset=${offset})`,
+      cacheNamespace: SP_CACHE_NS,
+      cacheMaxAgeMs: SP_CACHE_MS,
+    });
+    const json = await res.json();
     total = json.total_count ?? 0;
     const pageRecords = Array.isArray(json.results) ? json.results : [];
     if (pageRecords.length === 0) break;
@@ -209,22 +187,42 @@ async function fetchMairiesRecords(deptCode) {
         if (seenIds.has(rid)) continue;
         seenIds.add(rid);
       }
-
-      if (isMairieRecord(r)) {
-        accepted += 1;
-        records.push(r);
-      } else {
-        rejected += 1;
-      }
+      if (isMairieRecord(r)) records.push(r);
     }
-
     offset += limit;
   }
-
-  log(
-    `SP : ${accepted} retenues, ${rejected} rejetées, ${pages} pages${partial ? " [PARTIEL]" : ""}.`
-  );
   return records;
+}
+
+async function fetchMairiesRecords(deptCode) {
+  const [deptRecords, annexRecords] = await Promise.allSettled([
+    fetchSpPage(
+      `startswith(code_insee_commune, "${deptCode}")`,
+      deptCode,
+      "dept"
+    ),
+    fetchSpPage(
+      `startswith(code_insee_commune, "${deptCode}") AND (search(nom, "proximité") OR search(nom, "secteur") OR search(nom, "quartier") OR search(nom, "annexe") OR search(nom, "antenne"))`,
+      deptCode,
+      "annexes"
+    ),
+  ]);
+
+  const merged = new Map();
+  for (const res of [deptRecords, annexRecords]) {
+    if (res.status !== "fulfilled") continue;
+    for (const r of res.value) {
+      const key = r?.id ?? r?._id ?? `${r?.nom}|${r?.code_insee_commune}`;
+      if (!merged.has(key)) merged.set(key, r);
+    }
+  }
+
+  if (merged.size === 0 && deptRecords.status === "rejected") {
+    throw deptRecords.reason;
+  }
+
+  log(`SP : ${merged.size} fiches mairies/annexes retenues.`);
+  return [...merged.values()];
 }
 
 function buildOverpassDeptQuery(deptCode, serverTimeoutS) {
@@ -275,23 +273,9 @@ async function fetchOsmMairiesRecords(deptCode) {
           break;
         }
 
-        let json;
-        try {
-          json = JSON.parse(rawText);
-        } catch {
-          warn(
-            `Overpass réponse non-JSON (${endpoint}) : ${rawText.slice(0, 80).replace(/\s+/g, " ")}`
-          );
-          break;
-        }
-
+        const json = JSON.parse(rawText);
         const elements = Array.isArray(json?.elements) ? json.elements : [];
-        const remark = json?.remark ? String(json.remark).slice(0, 200) : null;
-
-        if (remark) {
-          warn(
-            `Overpass remark (${endpoint}) : ${remark} (${elements.length} éléments).`
-          );
+        if (json?.remark) {
           if (!bestElements || elements.length > bestElements.length) {
             bestElements = elements;
           }
@@ -317,14 +301,7 @@ async function fetchOsmMairiesRecords(deptCode) {
     }
   }
 
-  if (bestElements && bestElements.length > 0) {
-    warn(
-      `Overpass : utilisation d'un résultat partiel (${bestElements.length} éléments).`
-    );
-    return mapOsmElements(bestElements);
-  }
-
-  return [];
+  return bestElements ? mapOsmElements(bestElements) : [];
 }
 
 function mapOsmElements(elements) {
@@ -661,12 +638,8 @@ export async function collectMairies(deptCode, communesBase) {
     ]);
   }
 
-  const sousTypeSummary = [...sousTypeCounts.entries()]
-    .map(([k, v]) => `${k}:${v}`)
-    .join(", ");
-
   log(
-    `${byInsee.size} communes couvertes (SP: ${spRecords.length}, OSM: ${osmRecords.length}, rejetées sans commune: ${droppedNoCommune}) [${sousTypeSummary}].`
+    `${byInsee.size} communes couvertes (SP: ${spRecords.length}, OSM: ${osmRecords.length}, rejetées sans commune: ${droppedNoCommune}).`
   );
   return byInsee;
 }
