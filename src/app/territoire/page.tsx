@@ -1217,7 +1217,16 @@ export default function TerritoirePage() {
     setPickerOpen(false);
     setCommuneError(null);
 
-    // Toujours refléter la commune issue du bandeau (ne pas figer sur l'ancienne commune)
+    // Vider communeDetail si on change de commune pour ne jamais afficher un état périmé
+    setCommuneDetail((prev) =>
+      prev &&
+      isInseeCode(prev.insee) &&
+      rawInsee &&
+      prev.insee === rawInsee
+        ? prev
+        : null
+    );
+
     setSelectedCommune((prev) => {
       const sameCommune =
         prev &&
@@ -1245,7 +1254,6 @@ export default function TerritoirePage() {
     if (deptCode) setSelectedDept(deptCode);
     if (hasCoords) {
       setUserCoords({ lat, lon });
-      if (isInseeCode(rawInsee)) return;
     }
 
     const controller = new AbortController();
@@ -1282,7 +1290,13 @@ export default function TerritoirePage() {
         const mapped = mapGeoCommune(first);
         const finalLat = hasCoords ? lat : mapped.lat;
         const finalLon = hasCoords ? lon : mapped.lon;
-        setSelectedCommune({ ...mapped, lat: finalLat, lon: finalLon });
+
+        setSelectedCommune((prev) => {
+          if (prev && normalizeSearch(prev.nom) !== normalizeSearch(cleanName)) {
+            return prev;
+          }
+          return { ...mapped, lat: finalLat, lon: finalLon };
+        });
         if (finalLat && finalLon) {
           setUserCoords({ lat: finalLat, lon: finalLon });
         }
