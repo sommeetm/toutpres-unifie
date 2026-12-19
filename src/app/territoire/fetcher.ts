@@ -21,8 +21,9 @@ interface CommuneSnapshotPayload {
 }
 
 const indexCache = new Map<string, DeptIndexEntry[]>();
+const missingIndexCache = new Set<string>();
 const communeCache = new Map<string, ServiceItem[]>();
-const MAX_COMMUNE_CACHE = 80;
+const MAX_COMMUNE_CACHE = 120;
 const NEIGHBOR_CONCURRENCY = 6;
 
 export function distanceKm(
@@ -55,42 +56,54 @@ function getBasePath(): string {
   return (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 }
 
-function rememberCommune(insee: string, services: ServiceItem[]) {
+function rememberCommune(cacheKey: string, services: ServiceItem[]) {
   if (communeCache.size >= MAX_COMMUNE_CACHE) {
     const firstKey = communeCache.keys().next().value;
     if (firstKey) communeCache.delete(firstKey);
   }
-  communeCache.set(insee, services);
+  communeCache.set(cacheKey, services);
 }
 
 async function loadDeptIndex(deptCode: string): Promise<DeptIndexEntry[]> {
-  const key = deptCode.toLowerCase();
+  const key = deptCode.trim().toLowerCase();
+  if (!key) return [];
   if (indexCache.has(key)) return indexCache.get(key)!;
+  if (missingIndexCache.has(key)) return [];
+
   try {
     const res = await fetch(`${getBasePath()}/data/territoire/dept-${key}/index.json`, {
       cache: "force-cache",
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      missingIndexCache.add(key);
+      return [];
+    }
     const data = (await res.json()) as DeptIndexPayload;
     const rows = Array.isArray(data?.communes) ? data.communes : [];
     indexCache.set(key, rows);
     return rows;
   } catch {
+    missingIndexCache.add(key);
     return [];
   }
 }
 
 async function loadCommuneServices(deptCode: string, insee: string): Promise<ServiceItem[]> {
-  if (communeCache.has(insee)) return communeCache.get(insee)!;
+  const dept = deptCode.trim().toLowerCase();
+  const code = insee.trim().toUpperCase();
+  if (!dept || !code) return [];
+  const cacheKey = `${dept}:${code}`;
+  if (communeCache.has(cacheKey)) return communeCache.get(cacheKey)!;
+
   try {
     const res = await fetch(
-      `${getBasePath()}/data/territoire/dept-${deptCode.toLowerCase()}/communes/${insee}.json`,
+      `${getBasePath()}/data/territoire/dept-${dept}/communes/${code}.json`,
       { cache: "force-cache" }
     );
     if (!res.ok) return [];
     const data = (await res.json()) as CommuneSnapshotPayload;
     const rows = Array.isArray(data?.services) ? data.services : [];
-    rememberCommune(insee, rows);
+    rememberCommune(cacheKey, rows);
     return rows;
   } catch {
     return [];
@@ -106,7 +119,6 @@ export async function getTerritoryServices(
   const dept = commune.departementCode;
   const ownServices = await loadCommuneServices(dept, commune.insee);
 
-  // Chargement des communes voisines dans le rayon (uniquement si un rayon est défini)
   let neighborServices: ServiceItem[] = [];
   if (typeof maxDistanceKm === "number" && maxDistanceKm > 0) {
     const index = await loadDeptIndex(dept);
@@ -179,5 +191,8 @@ export async function getTerritoryServices(
       return a.nom.localeCompare(b.nom, "fr");
     });
 
-  return { items: filtered, fromSnapshot: ownServices.length > 0 || neighborServices.length > 0 };
+  return {
+    items: filtered,
+    fromSnapshot: ownServices.length > 0 || neighborServices.length > 0,
+  };
 }
