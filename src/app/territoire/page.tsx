@@ -227,11 +227,17 @@ const SYNONYM_GROUPS: string[][] = [
   [
     "mairie",
     "quartier",
+    "secteur",
+    "proximite",
     "annexe",
     "antenne",
     "demarches",
     "etat civil",
     "hotel de ville",
+    "mairie annexe",
+    "mairie de quartier",
+    "mairie de secteur",
+    "mairie de proximite",
   ],
   [
     "bibliotheque",
@@ -490,6 +496,37 @@ function formatDisplayTitle(raw?: string | null): string {
   return out.charAt(0).toUpperCase() + out.slice(1);
 }
 
+function normalizeSearch(str: string): string {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/dechetterr+/g, "decheter")
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getMairieRank(srv: ServiceItem): number {
+  const text = normalizeSearch(
+    `${srv.nom} ${srv.sousType || ""} ${srv.type || ""} ${srv.categorie}`
+  );
+  const isMairie =
+    text.includes("mairie") ||
+    text.includes("hotel de ville") ||
+    text.includes("annexe") ||
+    text.includes("quartier") ||
+    text.includes("secteur") ||
+    text.includes("proximite");
+  if (!isMairie) return 99;
+  if (text.includes("hotel de ville")) return 0;
+  if (text.includes("proximite")) return 1;
+  if (text.includes("quartier")) return 2;
+  if (text.includes("secteur")) return 3;
+  if (text.includes("annexe") || text.includes("antenne")) return 4;
+  return 5;
+}
+
 function isNonServiceNaturalArea(srv: ServiceItem): boolean {
   const normFam = normalizeSearch(srv.famille || srv.type || "");
   const normSousType = normalizeSearch(srv.sousType || "");
@@ -510,7 +547,16 @@ function resolveSousType(srv: ServiceItem): string | null {
   if (srv.sousType && srv.sousType.trim()) {
     return formatDisplayTitle(srv.sousType);
   }
+  const normNom = normalizeSearch(srv.nom);
   const normCat = normalizeSearch(srv.categorie);
+
+  if (normNom.includes("hotel de ville")) return "Hôtel de Ville";
+  if (normNom.includes("mairie de proximite")) return "Mairie de proximité";
+  if (normNom.includes("mairie de quartier")) return "Mairie de quartier";
+  if (normNom.includes("mairie de secteur")) return "Mairie de secteur";
+  if (normNom.includes("mairie annexe") || normNom.includes("annexe mairie")) {
+    return "Mairie annexe";
+  }
   if (normCat.includes("tourisme")) {
     return "Lieu touristique";
   }
@@ -587,17 +633,6 @@ function formatDistanceLabel(km?: number): string | null {
   return `${km.toFixed(1).replace(".", ",")} km`;
 }
 
-function normalizeSearch(str: string): string {
-  return String(str || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/dechetterr+/g, "decheter")
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function normalizePhoneHref(raw?: string | null): string | null {
   if (!raw) return null;
   const digits = String(raw).replace(/[^+\d]/g, "");
@@ -662,7 +697,13 @@ function normalizeCategoryKey(cat: string): string {
   if (norm.includes("tourisme")) {
     return "tourisme";
   }
-  if (norm.includes("mairie")) {
+  if (
+    norm.includes("mairie") ||
+    norm.includes("hotel de ville") ||
+    norm.includes("proximite") ||
+    norm.includes("secteur") ||
+    norm.includes("quartier")
+  ) {
     return "mairie";
   }
   if (
@@ -1718,6 +1759,8 @@ export default function TerritoirePage() {
       return 2;
     };
 
+    const isMairieFilter = normalizeCategoryKey(selectedCategory) === "mairie";
+
     dedupedAll.sort((a, b) => {
       const sA = getMatchScore(a);
       const sB = getMatchScore(b);
@@ -1726,6 +1769,12 @@ export default function TerritoirePage() {
       const onCommuneA = isServiceOnSelectedCommune(a, selectedCommune) ? 0 : 1;
       const onCommuneB = isServiceOnSelectedCommune(b, selectedCommune) ? 0 : 1;
       if (onCommuneA !== onCommuneB) return onCommuneA - onCommuneB;
+
+      if (isMairieFilter) {
+        const mA = getMairieRank(a);
+        const mB = getMairieRank(b);
+        if (mA !== mB) return mA - mB;
+      }
 
       const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
       const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
