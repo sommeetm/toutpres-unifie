@@ -187,16 +187,26 @@ export default function AppHeader({
     const trimmed = communeQuery.trim();
     if (trimmed.length < 2) {
       setCommuneResults([]);
+      setSearchingCommune(false);
       return;
     }
 
     let cancelled = false;
     setSearchingCommune(true);
     const timer = window.setTimeout(async () => {
-      const found = await rechercherCommunes(trimmed);
-      if (!cancelled) {
-        setCommuneResults(found);
-        setSearchingCommune(false);
+      try {
+        const found = await rechercherCommunes(trimmed);
+        if (!cancelled) {
+          setCommuneResults(Array.isArray(found) ? found : []);
+        }
+      } catch {
+        if (!cancelled) {
+          setCommuneResults([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setSearchingCommune(false);
+        }
       }
     }, 250);
 
@@ -378,6 +388,8 @@ export default function AppHeader({
                     type="button"
                     onClick={() => {
                       demanderGeolocalisation();
+                      setCommuneQuery("");
+                      setCommuneResults([]);
                       setLocOpen(false);
                     }}
                     disabled={chargementGps}
