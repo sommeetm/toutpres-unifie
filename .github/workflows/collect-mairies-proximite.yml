@@ -2,34 +2,14 @@ name: Collecte mairies de proximité (HdF)
 
 on:
   workflow_dispatch:
-    inputs:
-      mode:
-        description: "Mode d'exécution"
-        type: choice
-        default: probe
-        options:
-          - probe
-          - collect
-      departements:
-        description: "Départements séparés par des virgules"
-        type: string
-        default: "80,60,02,59,62"
-      min_items:
-        description: "Seuil minimum d'items injectables"
-        type: string
-        default: "10"
-      official_hosts:
-        description: "Hôtes officiels additionnels (virgules)"
-        type: string
-        default: ""
   schedule:
     - cron: "0 4 * * 1"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  collect:
+  collect-and-merge:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -40,38 +20,33 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Vérifier la présence du script
-        run: test -f scripts/territoire/collect-mairies-proximite.mjs
-
-      - name: Sondage API (--probe)
-        if: ${{ inputs.mode == 'probe' }}
+      - name: 1. Collecter les mairies de proximité
         env:
-          TERRITOIRE_DEPTS: ${{ inputs.departements }}
-        run: |
-          node scripts/territoire/collect-mairies-proximite.mjs --probe | tee probe-output.txt
-
-      - name: Collecte complète
-        if: ${{ inputs.mode != 'probe' }}
-        env:
-          TERRITOIRE_DEPTS: ${{ inputs.departements }}
-          OUT_DIR: "artifacts-out/mairies-proximite"
-          MIN_ITEMS: ${{ inputs.min_items }}
-          OFFICIAL_HOSTS: ${{ inputs.official_hosts }}
+          TERRITOIRE_DEPTS: "80,60,02,59,62"
+          OUT_DIR: "tmp-mairies-proximite"
+          MIN_ITEMS: "1"
         run: |
           node scripts/territoire/collect-mairies-proximite.mjs
 
-      - name: Publier l'artefact de sondage
-        if: ${{ always() && inputs.mode == 'probe' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: mairies-proximite-probe
-          path: probe-output.txt
-          if-no-files-found: ignore
+      - name: 2. Fusionner dans les JSON des communes (ajout seul)
+        env:
+          MAIRIES_PROX_FILE: "tmp-mairies-proximite/mairies-proximite-hdf.json"
+        run: |
+          for dept in 80 60 02 59 62; do
+            node scripts/territoire/merge-mairies-proximite.mjs --dept "$dept"
+          done
 
-      - name: Publier les JSON collectés
-        if: ${{ always() && inputs.mode != 'probe' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: mairies-proximite-hdf
-          path: artifacts-out/mairies-proximite/*.json
-          if-no-files-found: ignore
+      - name: 3. Nettoyer le dossier temporaire
+        run: rm -rf tmp-mairies-proximite
+
+      - name: 4. Commit & Push si des communes ont été enrichies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/
+          if git diff --cached --quiet; then
+            echo "Aucun ajout à committer."
+          else
+            git commit -m "chore(data): ajout automatique des mairies de proximité"
+            git push
+          fi
