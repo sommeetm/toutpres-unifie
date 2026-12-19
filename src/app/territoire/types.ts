@@ -40,13 +40,8 @@ export interface ServiceItem {
   isManual?: boolean;
 }
 
-export type SourceAdapter = "service_public" | "sirene" | "overpass";
-
-export interface ApiSourceConfig {
-  id: string;
-  category: CategoryId;
-  label: string;
-  enabled: boolean;
-  adapter: SourceAdapter;
-  params: Record<string, unknown>;
+export interface TerritorySnapshot {
+  updatedAt: string;
+  departementCode: string;
+  services: ServiceItem[];
 }
