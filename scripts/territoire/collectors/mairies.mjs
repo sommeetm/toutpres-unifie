@@ -16,6 +16,25 @@ const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Mairie & démarches";
 const CONCURRENCY = 6;
 
+function normalizeText(value) {
+  return cleanText(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function detectMairieSousType(nom) {
+  const n = normalizeText(nom);
+  if (n.includes("hotel de ville")) return "Hôtel de Ville";
+  if (n.includes("proximite")) return "Mairie de proximité";
+  if (n.includes("quartier")) return "Mairie de quartier";
+  if (n.includes("secteur")) return "Mairie de secteur";
+  if (n.includes("deleguee")) return "Mairie déléguée";
+  if (n.includes("annexe") || n.includes("antenne")) return "Mairie annexe";
+  if (n.includes("arrondissement")) return "Mairie d'arrondissement";
+  return "Mairie";
+}
+
 function extractPrimaryPhone(rawPhone) {
   if (!rawPhone) return null;
   try {
@@ -61,6 +80,32 @@ async function mapWithConcurrency(items, limit, worker) {
   return results;
 }
 
+function isMairieRecord(r) {
+  const nomNorm = normalizeText(r?.nom);
+  if (!nomNorm) return false;
+
+  const pivotNorm = normalizeText(
+    Array.isArray(r?.pivot)
+      ? r.pivot.map((p) => (typeof p === "string" ? p : p?.type_service_local || "")).join(" ")
+      : r?.pivot || ""
+  );
+
+  // Exclure uniquement les organismes qui ne sont clairement pas des mairies
+  if (/\b(gendarmerie|commissariat|police nationale|la poste|bureau de poste|agence postale)\b/.test(nomNorm)) {
+    return false;
+  }
+
+  // Inclure par pivot officiel si présent
+  if (/\b(mairie|mairie_com|mairie_annexe|mairie_deleguee|mairie_secteur|mairie_quartier)\b/.test(pivotNorm)) {
+    return true;
+  }
+
+  // Inclure par nom normalisé (sans accents)
+  return /\b(mairie|hotel de ville|mairie annexe|mairie de quartier|mairie de secteur|mairie de proximite|mairie deleguee|mairie d arrondissement|antenne mairie|antenne de mairie|bureau municipal|annexe municipale)\b/.test(
+    nomNorm
+  );
+}
+
 async function fetchMairiesRecords(deptCode) {
   const records = [];
   const limit = 100;
@@ -79,7 +124,7 @@ async function fetchMairiesRecords(deptCode) {
       retries: 2,
       timeoutMs: 12000,
       label: `Mairies (${deptCode}, offset=${offset})`,
-      cacheNamespace: "service-public-mairies-v1",
+      cacheNamespace: "service-public-mairies-v2",
       cacheMaxAgeMs: 24 * 3600 * 1000,
     });
 
@@ -89,13 +134,7 @@ async function fetchMairiesRecords(deptCode) {
     if (pageRecords.length === 0) break;
 
     for (const r of pageRecords) {
-      const nomNorm = cleanText(r?.nom || "").toLowerCase();
-      if (
-        /\b(mairie|hotel de ville|mairie annexe|mairie de quartier)\b/.test(
-          nomNorm
-        ) &&
-        !/\b(france services|gendarmerie|police|poste)\b/.test(nomNorm)
-      ) {
+      if (isMairieRecord(r)) {
         records.push(r);
       }
     }
@@ -222,6 +261,7 @@ export async function collectMairies(deptCode, communesBase) {
     if (seenKeys.has(dedupeKey)) continue;
     seenKeys.add(dedupeKey);
 
+    const sousType = detectMairieSousType(nom);
     const id = `mairie-${commune.code}-${slugify(nom)}`;
     const item = {
       id,
@@ -230,7 +270,7 @@ export async function collectMairies(deptCode, communesBase) {
       categorie: CATEGORY_LABEL,
       categorieAffichage: CATEGORY_LABEL,
       type: "mairie",
-      sousType: "Mairie",
+      sousType,
       nom,
       commune: commune.nom,
       codeInsee: commune.code,
@@ -252,7 +292,7 @@ export async function collectMairies(deptCode, communesBase) {
       osmId: null,
       statutVerification: "confirme",
       rattachement: "confirme",
-      motifRattachement: "Mairie implantée dans la commune",
+      motifRattachement: `${sousType} implantée dans la commune`,
       source: {
         type: "service_public",
         url: "https://api-lannuaire.service-public.fr/",
