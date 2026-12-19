@@ -254,7 +254,7 @@ export default function ProposerBaladePage() {
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Ex. : Sentier des étangs de Hangest"
+                placeholder="Ex. : Sentier des étangs"
                 className={`w-full min-h-11 px-3.5 rounded-control bg-sable border border-line text-body font-sans text-ink ${focusClass}`}
               />
             </label>
@@ -288,7 +288,7 @@ export default function ProposerBaladePage() {
                   setCommuneName(e.target.value);
                   setCommuneInsee("");
                 }}
-                placeholder="Ex. : Hangest-en-Santerre"
+                placeholder="Ex. : Nom de la commune"
                 className={`w-full min-h-11 px-3.5 rounded-control bg-sable border border-line text-body font-sans text-ink ${focusClass}`}
               />
               {geoSuggestions.length > 0 && (
@@ -386,7 +386,7 @@ export default function ProposerBaladePage() {
                 inputMode="decimal"
                 value={latitude}
                 onChange={(e) => setLatitude(e.target.value)}
-                placeholder="49.7523"
+                placeholder="Ex. : 49.8941"
                 className={`w-full min-h-11 px-3.5 rounded-control bg-sable border border-line text-body font-sans text-ink ${focusClass}`}
               />
             </label>
@@ -398,7 +398,7 @@ export default function ProposerBaladePage() {
                 inputMode="decimal"
                 value={longitude}
                 onChange={(e) => setLongitude(e.target.value)}
-                placeholder="2.6031"
+                placeholder="Ex. : 2.2958"
                 className={`w-full min-h-11 px-3.5 rounded-control bg-sable border border-line text-body font-sans text-ink ${focusClass}`}
               />
             </label>
