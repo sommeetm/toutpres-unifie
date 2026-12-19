@@ -1147,6 +1147,8 @@ export default function TerritoirePage() {
     const lat = localisation?.lat;
     const lon = localisation?.lon;
     const commune = localisation?.commune?.trim();
+    if (!commune) return;
+
     const hasCoords =
       typeof lat === "number" &&
       typeof lon === "number" &&
@@ -1155,68 +1157,94 @@ export default function TerritoirePage() {
       lat !== 0 &&
       lon !== 0;
 
-    if (!hasCoords || !commune) return;
-
     const locRecord = localisation as unknown as Record<string, unknown> | undefined;
     const rawInsee =
-      typeof locRecord?.insee === "string" ? locRecord.insee.trim() : "";
+      typeof locRecord?.insee === "string"
+        ? locRecord.insee.trim()
+        : typeof locRecord?.code_insee === "string"
+          ? locRecord.code_insee.trim()
+          : "";
     const rawCp =
       typeof locRecord?.codePostal === "string"
         ? locRecord.codePostal.trim()
-        : "";
+        : typeof locRecord?.cp === "string"
+          ? locRecord.cp.trim()
+          : "";
     const rawDept =
       typeof locRecord?.departement === "string"
         ? locRecord.departement.trim()
         : "";
 
-    const locKey = `${localisation?.source || ""}|${commune}|${lat.toFixed(4)}|${lon.toFixed(4)}`;
+    const locKey = `${localisation?.source || ""}|${commune}|${rawInsee}|${
+      hasCoords ? `${lat.toFixed(4)}|${lon.toFixed(4)}` : "no-coords"
+    }`;
     if (syncedLocKeyRef.current === locKey) return;
     syncedLocKeyRef.current = locKey;
 
     const deptCode = resolveDeptCodeFromCommune(rawInsee, rawCp, rawDept);
 
-    setUserCoords({ lat, lon });
     setPickerOpen(false);
     setCommuneError(null);
 
-    if (/^\d{5}$/.test(rawInsee)) {
-      setSelectedCommune({
-        id: rawInsee,
-        insee: rawInsee,
-        nom: commune,
-        codePostal: rawCp,
-        departementCode: deptCode,
-        lat,
-        lon,
-      });
-      if (deptCode) setSelectedDept(deptCode);
-      return;
-    }
+    if (hasCoords) {
+      setUserCoords({ lat, lon });
 
-    setCommuneLoading(true);
-    const controller = new AbortController();
-    const geoTimer = setTimeout(() => controller.abort(), DETAIL_FETCH_TIMEOUT_MS);
+      if (/^\d{5}$/.test(rawInsee)) {
+        setSelectedCommune({
+          id: rawInsee,
+          insee: rawInsee,
+          nom: commune,
+          codePostal: rawCp,
+          departementCode: deptCode,
+          lat,
+          lon,
+        });
+        if (deptCode) setSelectedDept(deptCode);
+        return;
+      }
 
-    fetch(
-      `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
-        lat
-      )}&lon=${encodeURIComponent(
-        lon
-      )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`,
-      { signal: controller.signal }
-    )
-      .then((res) => (res.ok ? res.json() : []))
-      .then((list: GeoCommuneResponseItem[]) => {
-        if (controller.signal.aborted) return;
-        const first = Array.isArray(list) ? list[0] : null;
-        if (first) {
-          const mapped = mapGeoCommune(first);
-          setSelectedCommune({ ...mapped, lat, lon });
-          if (mapped.departementCode) setSelectedDept(mapped.departementCode);
-        } else {
+      setCommuneLoading(true);
+      const controller = new AbortController();
+      const geoTimer = setTimeout(
+        () => controller.abort(),
+        DETAIL_FETCH_TIMEOUT_MS
+      );
+
+      fetch(
+        `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
+          lat
+        )}&lon=${encodeURIComponent(
+          lon
+        )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`,
+        { signal: controller.signal }
+      )
+        .then((res) => (res.ok ? res.json() : []))
+        .then((list: GeoCommuneResponseItem[]) => {
+          if (controller.signal.aborted) return;
+          const first = Array.isArray(list) ? list[0] : null;
+          if (first) {
+            const mapped = mapGeoCommune(first);
+            setSelectedCommune({ ...mapped, lat, lon });
+            if (mapped.departementCode) setSelectedDept(mapped.departementCode);
+          } else {
+            setSelectedCommune({
+              id: rawInsee || commune,
+              insee: rawInsee || commune,
+              nom: commune,
+              codePostal: rawCp,
+              departementCode: deptCode,
+              lat,
+              lon,
+            });
+            if (deptCode) setSelectedDept(deptCode);
+            setCommuneLoading(false);
+          }
+        })
+        .catch(() => {
+          if (controller.signal.aborted) return;
           setSelectedCommune({
-            id: commune,
-            insee: commune,
+            id: rawInsee || commune,
+            insee: rawInsee || commune,
             nom: commune,
             codePostal: rawCp,
             departementCode: deptCode,
@@ -1225,21 +1253,69 @@ export default function TerritoirePage() {
           });
           if (deptCode) setSelectedDept(deptCode);
           setCommuneLoading(false);
+        })
+        .finally(() => clearTimeout(geoTimer));
+
+      return () => {
+        clearTimeout(geoTimer);
+        controller.abort();
+      };
+    }
+
+    setCommuneLoading(true);
+    const controller = new AbortController();
+    const geoTimer = setTimeout(
+      () => controller.abort(),
+      DETAIL_FETCH_TIMEOUT_MS
+    );
+
+    const cleanName = commune.replace(/\(\s*\d{5}\s*\)/g, "").trim();
+    const params = new URLSearchParams({
+      nom: cleanName,
+      fields: "code,nom,codesPostaux,population,centre,epci,departement",
+      boost: "population",
+      limit: "1",
+    });
+    if (deptCode) params.set("codeDepartement", deptCode);
+
+    fetch(`https://geo.api.gouv.fr/communes?${params.toString()}`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((list: GeoCommuneResponseItem[]) => {
+        if (controller.signal.aborted) return;
+        const first = Array.isArray(list) ? list[0] : null;
+        if (first) {
+          const mapped = mapGeoCommune(first);
+          setSelectedCommune(mapped);
+          if (mapped.lat && mapped.lon) {
+            setUserCoords({ lat: mapped.lat, lon: mapped.lon });
+          }
+          if (mapped.departementCode) setSelectedDept(mapped.departementCode);
+        } else {
+          setSelectedCommune({
+            id: rawInsee || cleanName,
+            insee: rawInsee || cleanName,
+            nom: cleanName,
+            codePostal: rawCp,
+            departementCode: deptCode,
+            lat: 0,
+            lon: 0,
+          });
+          if (deptCode) setSelectedDept(deptCode);
+          setCommuneLoading(false);
         }
       })
-      .catch((err) => {
-        if (err?.name === "AbortError") {
-          setCommuneLoading(false);
-          return;
-        }
+      .catch(() => {
+        if (controller.signal.aborted) return;
         setSelectedCommune({
-          id: commune,
-          insee: commune,
-          nom: commune,
+          id: rawInsee || cleanName,
+          insee: rawInsee || cleanName,
+          nom: cleanName,
           codePostal: rawCp,
           departementCode: deptCode,
-          lat,
-          lon,
+          lat: 0,
+          lon: 0,
         });
         if (deptCode) setSelectedDept(deptCode);
         setCommuneLoading(false);
