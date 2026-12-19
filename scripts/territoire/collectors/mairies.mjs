@@ -16,6 +16,12 @@ const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Mairie & démarches";
 const CONCURRENCY = 6;
 
+const OVERPASS_ENDPOINTS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://lz4.overpass-api.fr/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+];
+
 function normalizeText(value) {
   return cleanText(value || "")
     .normalize("NFD")
@@ -86,21 +92,30 @@ function isMairieRecord(r) {
 
   const pivotNorm = normalizeText(
     Array.isArray(r?.pivot)
-      ? r.pivot.map((p) => (typeof p === "string" ? p : p?.type_service_local || "")).join(" ")
+      ? r.pivot
+          .map((p) =>
+            typeof p === "string" ? p : p?.type_service_local || ""
+          )
+          .join(" ")
       : r?.pivot || ""
   );
 
-  // Exclure uniquement les organismes qui ne sont clairement pas des mairies
-  if (/\b(gendarmerie|commissariat|police nationale|la poste|bureau de poste|agence postale)\b/.test(nomNorm)) {
+  if (
+    /\b(gendarmerie|commissariat|police nationale|la poste|bureau de poste|agence postale)\b/.test(
+      nomNorm
+    )
+  ) {
     return false;
   }
 
-  // Inclure par pivot officiel si présent
-  if (/\b(mairie|mairie_com|mairie_annexe|mairie_deleguee|mairie_secteur|mairie_quartier)\b/.test(pivotNorm)) {
+  if (
+    /\b(mairie|mairie_com|mairie_annexe|mairie_deleguee|mairie_secteur|mairie_quartier)\b/.test(
+      pivotNorm
+    )
+  ) {
     return true;
   }
 
-  // Inclure par nom normalisé (sans accents)
   return /\b(mairie|hotel de ville|mairie annexe|mairie de quartier|mairie de secteur|mairie de proximite|mairie deleguee|mairie d arrondissement|antenne mairie|antenne de mairie|bureau municipal|annexe municipale)\b/.test(
     nomNorm
   );
@@ -124,7 +139,7 @@ async function fetchMairiesRecords(deptCode) {
       retries: 2,
       timeoutMs: 12000,
       label: `Mairies (${deptCode}, offset=${offset})`,
-      cacheNamespace: "service-public-mairies-v2",
+      cacheNamespace: "service-public-mairies-v3",
       cacheMaxAgeMs: 24 * 3600 * 1000,
     });
 
@@ -145,6 +160,86 @@ async function fetchMairiesRecords(deptCode) {
   return records;
 }
 
+function buildOverpassQuery(deptCode) {
+  const safeDept = String(deptCode).replace(/[^0-9A-Za-z]/g, "");
+  return `
+[out:json][timeout:30];
+area["admin_level"="6"]["ref:INSEE"="${safeDept}"]->.dept;
+(
+  nwr["amenity"="townhall"](area.dept);
+  nwr["office"="government"]["name"~"(mairie|hôtel de ville|hotel de ville|annexe|proximité|proximite|quartier|secteur|déléguée|deleguee)",i](area.dept);
+);
+out center tags;
+`.trim();
+}
+
+async function fetchOsmMairiesRecords(deptCode) {
+  const query = buildOverpassQuery(deptCode);
+
+  for (const endpoint of OVERPASS_ENDPOINTS) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 30000);
+      let res;
+      try {
+        res = await fetch(endpoint, {
+          method: "POST",
+          signal: controller.signal,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent": "toutpres-unifie-territoire/1.0",
+          },
+          body: `data=${encodeURIComponent(query)}`,
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+
+      if (!res.ok) continue;
+      const json = await res.json();
+      const elements = Array.isArray(json?.elements) ? json.elements : [];
+
+      return elements
+        .map((el) => {
+          const tags = el?.tags || {};
+          const nom = cleanText(tags.name || "");
+          if (!nom) return null;
+          if (!isMairieRecord({ nom })) return null;
+
+          const lat = Number(el?.lat ?? el?.center?.lat);
+          const lon = Number(el?.lon ?? el?.center?.lon);
+          const street = [tags["addr:housenumber"], tags["addr:street"]]
+            .filter(Boolean)
+            .join(" ");
+          const cityPart = [tags["addr:postcode"], tags["addr:city"]]
+            .filter(Boolean)
+            .join(" ");
+          const adresse = [street, cityPart].filter(Boolean).join(", ");
+
+          return {
+            nom,
+            code_insee_commune:
+              tags["ref:INSEE"] || tags["addr:insee"] || null,
+            latitude: Number.isFinite(lat) ? lat : null,
+            longitude: Number.isFinite(lon) ? lon : null,
+            telephone: tags.phone || tags["contact:phone"] || null,
+            adresse_courriel: tags.email || tags["contact:email"] || null,
+            site_internet: tags.website || tags["contact:website"] || null,
+            plage_ouverture: tags.opening_hours || null,
+            adresse: adresse || null,
+            osmId: `${el.type}/${el.id}`,
+            sourceType: "openstreetmap",
+          };
+        })
+        .filter(Boolean);
+    } catch {
+      // Essayer le miroir Overpass suivant
+    }
+  }
+
+  return [];
+}
+
 export async function collectMairies(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
@@ -153,7 +248,12 @@ export async function collectMairies(deptCode, communesBase) {
   const banCache = new Map();
   const coordCache = new Map();
 
-  const records = await fetchMairiesRecords(cleanDept);
+  const [spRecords, osmRecords] = await Promise.all([
+    fetchMairiesRecords(cleanDept),
+    fetchOsmMairiesRecords(cleanDept),
+  ]);
+
+  const records = [...spRecords, ...osmRecords];
 
   const enriched = await mapWithConcurrency(records, CONCURRENCY, async (r) => {
     const rawCodes = Array.isArray(r.code_insee_commune)
@@ -183,10 +283,14 @@ export async function collectMairies(deptCode, communesBase) {
       extractEmail(r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail) ||
       null;
     const siteWeb = extractSiteWeb(r.site_internet) || null;
-    const horaires = extractHoraires(r.plage_ouverture ?? r.ouverture);
+    const horaires = Array.isArray(r.plage_ouverture)
+      ? r.plage_ouverture
+      : extractHoraires(r.plage_ouverture ?? r.ouverture);
 
     let adresse =
-      formatServicePublicAddress(r.adresse) ||
+      (typeof r.adresse === "string"
+        ? cleanText(r.adresse)
+        : formatServicePublicAddress(r.adresse)) ||
       `${commune.codePostal || ""} ${commune.nom}`.trim();
     let codePostal = commune.codePostal || null;
     let latitude = Number.isFinite(rawLat)
@@ -200,7 +304,7 @@ export async function collectMairies(deptCode, communesBase) {
         ? commune.lon
         : null;
 
-    if (adresse) {
+    if (adresse && r.sourceType !== "openstreetmap") {
       const banKey = `${commune.code}|${adresse}|${codePostal || ""}`;
       if (!banCache.has(banKey)) {
         banCache.set(
@@ -239,6 +343,8 @@ export async function collectMairies(deptCode, communesBase) {
       codePostal,
       latitude,
       longitude,
+      osmId: r.osmId || null,
+      sourceType: r.sourceType || "service_public",
     };
   });
 
@@ -255,6 +361,8 @@ export async function collectMairies(deptCode, communesBase) {
       codePostal,
       latitude,
       longitude,
+      osmId,
+      sourceType,
     } = entry;
 
     const dedupeKey = `${commune.code}|${normalizeKeyPart(nom)}|${normalizeKeyPart(adresse)}`;
@@ -263,6 +371,11 @@ export async function collectMairies(deptCode, communesBase) {
 
     const sousType = detectMairieSousType(nom);
     const id = `mairie-${commune.code}-${slugify(nom)}`;
+    const sourceUrl =
+      sourceType === "openstreetmap"
+        ? "https://www.openstreetmap.org/"
+        : "https://api-lannuaire.service-public.fr/";
+
     const item = {
       id,
       idService: id,
@@ -289,21 +402,12 @@ export async function collectMairies(deptCode, communesBase) {
       latitude,
       longitude,
       siret: null,
-      osmId: null,
+      osmId,
       statutVerification: "confirme",
       rattachement: "confirme",
       motifRattachement: `${sousType} implantée dans la commune`,
-      source: {
-        type: "service_public",
-        url: "https://api-lannuaire.service-public.fr/",
-      },
-      sources: [
-        {
-          type: "service_public",
-          url: "https://api-lannuaire.service-public.fr/",
-          dateCollecte: COLLECT_DATE,
-        },
-      ],
+      source: { type: sourceType, url: sourceUrl },
+      sources: [{ type: sourceType, url: sourceUrl, dateCollecte: COLLECT_DATE }],
       dateCollecte: COLLECT_DATE,
       preuves: [`Code INSEE : ${commune.code}`],
     };
@@ -313,7 +417,6 @@ export async function collectMairies(deptCode, communesBase) {
     byInsee.set(commune.code, list);
   }
 
-  // Repli minimal pour toute commune sans fiche trouvée dans l'annuaire
   for (const commune of communesBase) {
     if (byInsee.has(commune.code)) continue;
     const nom = `Mairie de ${commune.nom}`;
@@ -349,10 +452,7 @@ export async function collectMairies(deptCode, communesBase) {
         statutVerification: "a_verifier",
         rattachement: "confirme",
         motifRattachement: "Commune référencée (API Géo)",
-        source: {
-          type: "geo_api_gouv",
-          url: "https://geo.api.gouv.fr/",
-        },
+        source: { type: "geo_api_gouv", url: "https://geo.api.gouv.fr/" },
         sources: [
           {
             type: "geo_api_gouv",
@@ -366,6 +466,8 @@ export async function collectMairies(deptCode, communesBase) {
     ]);
   }
 
-  console.log(`[${CATEGORY_LABEL}] ${byInsee.size} communes couvertes.`);
+  console.log(
+    `[${CATEGORY_LABEL}] ${byInsee.size} communes couvertes (SP: ${spRecords.length}, OSM: ${osmRecords.length}).`
+  );
   return byInsee;
 }
