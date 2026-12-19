@@ -1,0 +1,33 @@
+name: Nettoyer JSON communes
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "data/communes_raw/**/*.json"
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Nettoyer les fichiers communes
+        run: node scripts/nettoyer-communes.mjs
+
+      - name: Commit si changements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/communes_clean _rapport_nettoyage.json
+          git diff --staged --quiet || git commit -m "chore(data): nettoyage et déduplication des JSON communes"
+          git push
