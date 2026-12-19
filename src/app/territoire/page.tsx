@@ -1976,11 +1976,12 @@ export default function TerritoirePage() {
     departements.find((d) => d.code === activeDeptCode)?.nom ||
     (activeDeptCode ? `Département ${activeDeptCode}` : "");
 
+  const currentCommune = selectedCommune;
   const isWaitingForDetail =
-    Boolean(selectedCommune) &&
+    currentCommune !== null &&
     communeLoading &&
     (!communeDetail ||
-      !doesDetailMatchSelectedCommune(communeDetail, selectedCommune));
+      !doesDetailMatchSelectedCommune(communeDetail, currentCommune));
 
   return (
     <div className="bg-sable text-ink font-sans">
