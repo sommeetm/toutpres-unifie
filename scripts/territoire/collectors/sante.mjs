@@ -1,4 +1,4 @@
-// collectors/sante.mjs : Hôpitaux, Maisons de santé, Médecins, Vétérinaires & Pharmacies (SIRENE + Service-Public + Overpass + cache optionnel)
+// collectors/sante.mjs : Hôpitaux, Maisons de santé, Médecins, Dentistes, Vétérinaires & Pharmacies (SIRENE + Service-Public + Overpass + cache optionnel)
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -23,6 +23,7 @@ const OSM_ENRICH_MAX_QUERIES = 60;
 const ALLOWED_HEALTH_TYPES = new Set([
   "hopital",
   "medecin",
+  "dentiste",
   "pharmacie",
   "maison_sante",
   "veterinaire",
@@ -32,6 +33,7 @@ const ALLOWED_SIRENE_NAF_PREFIXES = [
   "86.10", // Activités hospitalières
   "86.21", // Activité des médecins généralistes
   "86.22", // Activité des médecins spécialistes
+  "86.23", // Pratique dentaire
   "86.90", // Autres activités pour la santé humaine (dont maisons / centres / soins / psy)
   "47.73", // Commerce de détail de produits pharmaceutiques en magasin spécialisé
   "75.00", // Activités vétérinaires
@@ -42,12 +44,13 @@ const NEARBY_QUOTAS_BY_TYPE = {
   hopital: 2,
   maison_sante: 2,
   medecin: 3,
+  dentiste: 3,
   pharmacie: 3,
   veterinaire: 2,
 };
 
 const EXCLUDED_HEALTH_PATTERN =
-  /\b(lotissement|ecole|primaire|maternelle|college|lycee|garderie|halte\s+garderie|creche|mairie|hotel\s+de\s+ville|communaute\s+de\s+communes|pole\s+performance|pole\s+ressources\s+humaines|pole\s+strategie|achats|finances|affaires\s+medicales|direction\s+generale|enseignement\s+et\s+soins|ars\b|agence\s+regionale|cpam\b|caisse\s+primaire|assurance\s+maladie|medecine\s+du\s+travail|sante\s+au\s+travail|interentreprises|laboratoire|dentiste|chirurgien\s+dentiste|infirmier|kinesitherapeute|orthophoniste|ehpad|maison\s+de\s+retraite|pmi\b|vaccination|cegidd|cmp\b|cooperative|agricole|exploitation\s+agricole|scea|gaec|earl)\b/i;
+  /\b(lotissement|ecole|primaire|maternelle|college|lycee|garderie|halte\s+garderie|creche|mairie|hotel\s+de\s+ville|communaute\s+de\s+communes|pole\s+performance|pole\s+ressources\s+humaines|pole\s+strategie|achats|finances|affaires\s+medicales|direction\s+generale|enseignement\s+et\s+soins|ars\b|agence\s+regionale|cpam\b|caisse\s+primaire|assurance\s+maladie|medecine\s+du\s+travail|sante\s+au\s+travail|interentreprises|laboratoire|infirmier|kinesitherapeute|orthophoniste|ehpad|maison\s+de\s+retraite|pmi\b|vaccination|cegidd|cmp\b|cooperative|agricole|exploitation\s+agricole|scea|gaec|earl)\b/i;
 
 const HEALTH_ACRONYMS = new Set([
   "CHU",
@@ -247,6 +250,14 @@ function inferHealthSpecialite(item) {
     `${item?.nom || ""} ${item?.motifRattachement || ""} ${item?.type || ""}`
   );
 
+  if (
+    item?.type === "dentiste" ||
+    /\b(dentiste|chirurgien\s+dentiste|cabinet\s+dentaire|centre\s+dentaire|dentaire|orthodontiste)\b/.test(
+      combinedNorm
+    )
+  ) {
+    return "Chirurgien-dentiste";
+  }
   if (/\b(psychotherapeute|psychotherapie|psychologue|psychologie)\b/.test(combinedNorm)) {
     return "Psychothérapeute / Psychologue";
   }
@@ -325,6 +336,14 @@ function classifyAllowedHealthType(nomNorm, hint = "") {
   const combined = `${cleanNom} ${normalizeKeyPart(hint || "")}`.trim();
   if (EXCLUDED_HEALTH_PATTERN.test(combined)) {
     return null;
+  }
+
+  if (
+    /\b(dentiste|chirurgien\s+dentiste|cabinet\s+dentaire|centre\s+dentaire|dentaire|orthodontiste|dentist)\b/.test(
+      combined
+    )
+  ) {
+    return "dentiste";
   }
 
   if (/\b(veterinaire|clinique\s+veterinaire|veto|univet)\b/.test(combined)) {
@@ -479,6 +498,7 @@ function resolveAmeliSpecialiteLabel(row) {
   const code = String(row?.specialite_code || "").trim();
   const mapByCode = {
     "01": "Médecin généraliste",
+    "19": "Chirurgien-dentiste",
     "50": "Pharmacie",
     "73": "Psychiatrie",
     "75": "Psychologue",
@@ -489,6 +509,9 @@ function resolveAmeliSpecialiteLabel(row) {
   const textNorm = normalizeKeyPart(
     `${row?.raison_sociale || ""} ${row?.complement || ""} ${row?.profession || ""}`
   );
+  if (/\b(dentiste|chirurgien\s+dentiste|dentaire|orthodontiste)\b/.test(textNorm)) {
+    return "Chirurgien-dentiste";
+  }
   if (/\b(psychotherapeute|psychotherapie|psychologue|psychologie)\b/.test(textNorm)) {
     return "Psychothérapeute / Psychologue";
   }
@@ -580,6 +603,67 @@ function buildItemsFromPreExtracted(
         dateCollecte: COLLECT_DATE,
         preuves: [
           "Source : Annuaire Santé Ameli (spécialité Pharmacien)",
+          `Code INSEE : ${communeCode}`,
+        ],
+      });
+    } else if (
+      String(row.specialite_code) === "19" ||
+      /\b(dentiste|chirurgien\s+dentiste|dentaire|orthodontiste)\b/.test(
+        normalizeKeyPart(`${specialiteLabel} ${row.raison_sociale || ""} ${row.complement || ""}`)
+      )
+    ) {
+      const praticien = cleanText(
+        ["Dr", row.prenom, row.nom].filter(Boolean).join(" ")
+      );
+      const nomDentiste =
+        praticien ||
+        raisonSocialeClean ||
+        `Cabinet dentaire — ${commune.nom}`;
+      const id = `ameli-dentiste-${communeCode}-${slugify(`${nomDentiste}-${adresseAffichee}`)}`;
+
+      items.push({
+        id,
+        idService: id,
+        categorie: "Santé",
+        categorieAffichage: "Santé",
+        type: "dentiste",
+        sousType: specialiteLabel || "Chirurgien-dentiste",
+        nom: nomDentiste,
+        commune: commune.nom,
+        codeInsee: communeCode,
+        codePostal: cp,
+        adresse: adresseAffichee || `${cp} ${commune.nom}`,
+        implantationCommuneInsee: communeCode,
+        implantationCommuneNom: commune.nom,
+        epciCode: commune.epciCode || null,
+        communeStrict: true,
+        distanceKm: 0,
+        gestionnaire: `Commune de ${commune.nom}`,
+        telephone: tel,
+        email: null,
+        siteWeb: null,
+        latitude: commune.lat,
+        longitude: commune.lon,
+        siret: null,
+        osmId: null,
+        statutVerification: "confirme",
+        rattachement: "confirme",
+        motifRattachement:
+          "Chirurgien-dentiste recensé dans l'Annuaire Santé Ameli (data.gouv.fr)",
+        source: {
+          type: "ameli",
+          url: "https://www.data.gouv.fr/datasets/annuaire-sante-ameli",
+        },
+        sources: [
+          {
+            type: "ameli",
+            url: "https://www.data.gouv.fr/datasets/annuaire-sante-ameli",
+            dateCollecte: COLLECT_DATE,
+          },
+        ],
+        dateCollecte: COLLECT_DATE,
+        preuves: [
+          "Source : Annuaire Santé Ameli (Chirurgien-dentiste)",
           `Code INSEE : ${communeCode}`,
         ],
       });
@@ -842,6 +926,9 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
   const seenSiret = new Set();
   const queries = [
     { q: "pharmacie", naf: null, maxPages: 8 },
+    { q: "dentiste", naf: "86.23Z", maxPages: 10 },
+    { q: "chirurgien dentiste", naf: "86.23Z", maxPages: 10 },
+    { q: "cabinet dentaire", naf: "86.23Z", maxPages: 6 },
     { q: "maison de sante", naf: null, maxPages: 4 },
     { q: "maison medicale", naf: null, maxPages: 4 },
     { q: "centre hospitalier", naf: null, maxPages: 3 },
@@ -863,7 +950,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
           retries: 1,
           timeoutMs: 10000,
           label: `SIRENE Santé (${deptCode}, q=${q}, p=${page})`,
-          cacheNamespace: "sirene-sante-naf-v3",
+          cacheNamespace: "sirene-sante-naf-v4",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -908,7 +995,9 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
             const inferredType =
               naf === "75.00Z"
                 ? "veterinaire"
-                : classifyAllowedHealthType(nomNorm, q);
+                : naf === "86.23Z"
+                  ? "dentiste"
+                  : classifyAllowedHealthType(nomNorm, q);
             const type = inferredType;
             if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
@@ -1021,7 +1110,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
 }
 
 async function fetchOsmSante(deptCode, communesBase, communesByCode) {
-  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"pharmacy|veterinary"](area.d);nwr["healthcare"~"centre|clinic|doctor|hospital|psychotherapist"](area.d);nwr["name"~"pharmacie|maison de sante|maison medicale|veterinaire|clinique veterinaire|univet",i](area.d););out center tags;`;
+  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"pharmacy|veterinary|dentist"](area.d);nwr["healthcare"~"centre|clinic|doctor|dentist|hospital|psychotherapist"](area.d);nwr["name"~"pharmacie|dentiste|dentaire|maison de sante|maison medicale|veterinaire|clinique veterinaire|univet",i](area.d););out center tags;`;
   const endpoints = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
@@ -1040,7 +1129,7 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cacheNamespace: "overpass-sante-v4",
+        cacheNamespace: "overpass-sante-v5",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       const json = await res.json();
@@ -1051,17 +1140,19 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
         const tags = el.tags || {};
         const nom = formatHealthTitle(tags.name || tags.official_name || "");
         const hint =
-          tags.amenity === "veterinary"
-            ? "veterinaire"
-            : tags.amenity === "pharmacy"
-              ? "pharmacie"
-              : tags.healthcare === "hospital"
-                ? "hopital"
-                : tags.healthcare === "centre" || tags.healthcare === "clinic"
-                  ? "maison_sante"
-                  : tags.healthcare === "psychotherapist"
-                    ? "psychotherapeute"
-                    : "";
+          tags.amenity === "dentist" || tags.healthcare === "dentist"
+            ? "dentiste"
+            : tags.amenity === "veterinary"
+              ? "veterinaire"
+              : tags.amenity === "pharmacy"
+                ? "pharmacie"
+                : tags.healthcare === "hospital"
+                  ? "hopital"
+                  : tags.healthcare === "centre" || tags.healthcare === "clinic"
+                    ? "maison_sante"
+                    : tags.healthcare === "psychotherapist"
+                      ? "psychotherapeute"
+                      : "";
         const type = classifyAllowedHealthType(normalizeKeyPart(nom), hint);
         if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
@@ -1106,9 +1197,11 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
           type,
           specialite:
             tags["healthcare:speciality"] ||
-            (tags.healthcare === "psychotherapist"
-              ? "Psychothérapeute / Psychologue"
-              : ""),
+            (type === "dentiste"
+              ? "Chirurgien-dentiste"
+              : tags.healthcare === "psychotherapist"
+                ? "Psychothérapeute / Psychologue"
+                : ""),
           nom,
           commune: commune.nom,
           codeInsee: communeCode,
@@ -1414,6 +1507,7 @@ function buildDedupeKey(item) {
     streetKey || nomKey,
     item.type === "pharmacie" ||
     item.type === "maison_sante" ||
+    item.type === "dentiste" ||
     item.type === "veterinaire"
       ? nomKey
       : "",
@@ -1466,8 +1560,9 @@ function getHealthPriority(type) {
     hopital: 0,
     maison_sante: 1,
     medecin: 2,
-    pharmacie: 3,
-    veterinaire: 4,
+    dentiste: 3,
+    pharmacie: 4,
+    veterinaire: 5,
   };
   return order[type] ?? 99;
 }
