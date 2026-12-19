@@ -36,16 +36,17 @@ export interface ServiceItem {
   sourceLabel: string;
   sourceUrl?: string;
   distanceKm?: number;
-  prioriteEpci?: boolean; // Utilisé pour mettre en avant les déchèteries de l'EPCI
+  prioriteEpci?: boolean;
+  isManual?: boolean;
 }
+
+export type SourceAdapter = "service_public" | "sirene" | "overpass";
 
 export interface ApiSourceConfig {
   id: string;
   category: CategoryId;
   label: string;
   enabled: boolean;
-  /** Type de connecteur supporté par fetcher.ts */
-  adapter: "service_public" | "sirene" | "overpass" | "geodata";
-  /** Paramètres propres à l'adapter (librement modifiables) */
+  adapter: SourceAdapter;
   params: Record<string, unknown>;
 }
