@@ -3,28 +3,34 @@ import path from "node:path";
 
 const ROOT_DIR = process.cwd();
 const OUT_ROOT = path.join(ROOT_DIR, "public", "data", "territoire");
+const CONFIG_PATH = path.join(ROOT_DIR, "config", "territoires-departements.json");
 
-const DEPARTEMENTS = (process.env.DEPARTEMENTS || "80")
-  .split(",")
-  .map((s) => s.trim())
-  .filter(Boolean);
-
-const REQUEST_TIMEOUT_MS = 20000;
-const SIRENE_CONCURRENCY = 4;
+const REQUEST_TIMEOUT_MS = 25000;
+const MAX_RETRIES = 3;
+const SIRENE_CONCURRENCY = 3;
 const MAX_SIRENE_PER_NAF_PER_COMMUNE = 12;
+const SKIP_EXISTING_DAYS = Math.max(0, Number(process.env.SKIP_EXISTING_DAYS || "0") || 0);
 
 const HEALTH_NAFS = [
-  "86.10Z", // Hôpitaux / cliniques
-  "86.21Z", // Médecins généralistes
+  "86.10Z",
+  "86.21Z",
   "86.22A",
   "86.22B",
-  "86.22C", // Spécialistes
-  "86.23Z", // Dentistes
+  "86.22C",
+  "86.23Z",
   "86.90E",
-  "86.90F", // Paramédical / kinés
-  "47.73Z", // Pharmacies
-  "75.00Z", // Vétérinaires
+  "86.90F",
+  "47.73Z",
+  "75.00Z",
 ];
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function normalizeDeptCode(code) {
+  return String(code || "").trim().toUpperCase();
+}
 
 function normalizeText(str) {
   return String(str || "")
@@ -46,17 +52,61 @@ function compactObject(obj) {
   return out;
 }
 
-async function fetchJson(url, init = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+async function resolveDepartments() {
+  if (process.env.DEPARTEMENTS && process.env.DEPARTEMENTS.trim()) {
+    return process.env.DEPARTEMENTS.split(",")
+      .map(normalizeDeptCode)
+      .filter(Boolean);
+  }
   try {
-    const res = await fetch(url, { ...init, signal: ctrl.signal });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} sur ${url}`);
+    const raw = await fs.readFile(CONFIG_PATH, "utf8");
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed?.enabledDepartments)) {
+      return parsed.enabledDepartments.map(normalizeDeptCode).filter(Boolean);
     }
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
+  } catch {
+    // repli par défaut
+  }
+  return ["80", "60", "02", "59", "62"];
+}
+
+async function fetchJsonWithRetry(url, init = {}, timeoutMs = REQUEST_TIMEOUT_MS, retries = MAX_RETRIES) {
+  let lastErr;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { ...init, signal: ctrl.signal });
+      if (res.status === 429 || res.status >= 500) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} sur ${url}`);
+      }
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries) {
+        await sleep(800 * 2 ** attempt + Math.floor(Math.random() * 400));
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastErr;
+}
+
+async function shouldSkipDept(deptDir) {
+  if (SKIP_EXISTING_DAYS <= 0) return false;
+  try {
+    const raw = await fs.readFile(path.join(deptDir, "index.json"), "utf8");
+    const parsed = JSON.parse(raw);
+    const ts = Date.parse(parsed?.updatedAt || "");
+    if (!Number.isFinite(ts)) return false;
+    const ageDays = (Date.now() - ts) / (1000 * 60 * 60 * 24);
+    return ageDays < SKIP_EXISTING_DAYS;
+  } catch {
+    return false;
   }
 }
 
@@ -67,7 +117,7 @@ async function fetchCommunesDept(deptCode) {
       fields: "code,nom,codesPostaux,centre,epci",
       format: "json",
     }).toString();
-  const rows = await fetchJson(url);
+  const rows = await fetchJsonWithRetry(url);
   return (Array.isArray(rows) ? rows : [])
     .map((c) => ({
       insee: String(c.code || "").trim(),
@@ -77,12 +127,19 @@ async function fetchCommunesDept(deptCode) {
       lat: Number(c.centre?.coordinates?.[1] ?? 0),
       lon: Number(c.centre?.coordinates?.[0] ?? 0),
     }))
-    .filter((c) => /^\d{5}$/.test(c.insee) && c.nom);
+    .filter((c) => /^[0-9A-Z]{5}$/.test(c.insee) && c.nom);
 }
 
 function extractInsee(raw, fallbackInsee) {
-  const m = String(raw || "").match(/\b\d{5}\b/);
-  return m ? m[0] : fallbackInsee;
+  const m = String(raw || "").match(/\b(?:2[AB]|[0-9]{2,3})[0-9A-Z]{2,3}\b/i);
+  return m ? m[0].toUpperCase() : fallbackInsee;
+}
+
+function servicePublicWhere(deptCode, filterExpr) {
+  if (/^97[1-6]$/.test(deptCode)) {
+    return `startswith(code_insee_commune, "${deptCode}") AND (${filterExpr})`;
+  }
+  return `startswith(code_insee_commune, "${deptCode}") AND (${filterExpr})`;
 }
 
 async function fetchServicePublicDept(deptCode, filterExpr, category, sourceLabel) {
@@ -91,16 +148,15 @@ async function fetchServicePublicDept(deptCode, filterExpr, category, sourceLabe
   let offset = 0;
 
   while (true) {
-    const where = `startswith(code_insee_commune, "${deptCode}") AND (${filterExpr})`;
     const url =
       "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?" +
       new URLSearchParams({
-        where,
+        where: servicePublicWhere(deptCode, filterExpr),
         limit: String(limit),
         offset: String(offset),
       }).toString();
 
-    const json = await fetchJson(url);
+    const json = await fetchJsonWithRetry(url);
     const rows = Array.isArray(json?.results) ? json.results : [];
     if (rows.length === 0) break;
 
@@ -130,19 +186,30 @@ async function fetchServicePublicDept(deptCode, filterExpr, category, sourceLabe
     }
 
     offset += rows.length;
-    if (rows.length < limit || offset >= 1000) break;
+    if (rows.length < limit || offset >= 1500) break;
   }
 
   return items;
 }
 
-function computeDeptBbox(communes) {
+function splitCommunesIntoTiles(communes, maxPerTile = 180) {
+  const valid = communes.filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon) && (c.lat !== 0 || c.lon !== 0));
+  if (valid.length <= maxPerTile) return [valid];
+
+  const sorted = [...valid].sort((a, b) => (a.lat - b.lat) || (a.lon - b.lon));
+  const tiles = [];
+  for (let i = 0; i < sorted.length; i += maxPerTile) {
+    tiles.push(sorted.slice(i, i + maxPerTile));
+  }
+  return tiles;
+}
+
+function computeBbox(communes) {
   let minLat = Infinity;
   let maxLat = -Infinity;
   let minLon = Infinity;
   let maxLon = -Infinity;
   for (const c of communes) {
-    if (!Number.isFinite(c.lat) || !Number.isFinite(c.lon)) continue;
     if (c.lat < minLat) minLat = c.lat;
     if (c.lat > maxLat) maxLat = c.lat;
     if (c.lon < minLon) minLon = c.lon;
@@ -169,59 +236,70 @@ function nearestCommuneInsee(lat, lon, communes) {
 }
 
 async function fetchOverpassDept(communes, selectors, category, sourceLabel) {
-  if (communes.length === 0) return [];
-  const bbox = computeDeptBbox(communes);
-  const query = `[out:json][timeout:45];(${selectors
-    .map((sel) => `${sel}(${bbox});`)
-    .join("")});out center tags;`;
+  const tiles = splitCommunesIntoTiles(communes, 180);
+  if (tiles.length === 0) return [];
 
-  const json = await fetchJson(
-    "https://overpass-api.de/api/interpreter",
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `data=${encodeURIComponent(query)}`,
-    },
-    50000
-  );
-
-  const els = Array.isArray(json?.elements) ? json.elements : [];
   const byInsee = new Map(communes.map((c) => [c.insee, c]));
   const items = [];
 
-  for (const el of els) {
-    const t = el?.tags || {};
-    const nom = String(t.name || t.official_name || "").trim();
-    if (!nom) continue;
-    const lat = Number(el.lat ?? el.center?.lat);
-    const lon = Number(el.lon ?? el.center?.lon);
-    const codeInsee =
-      (t["ref:INSEE"] && /^\d{5}$/.test(t["ref:INSEE"]) ? t["ref:INSEE"] : null) ||
-      nearestCommuneInsee(lat, lon, communes);
-    if (!codeInsee || !byInsee.has(codeInsee)) continue;
+  for (const tile of tiles) {
+    const bbox = computeBbox(tile);
+    const query = `[out:json][timeout:45];(${selectors
+      .map((sel) => `${sel}(${bbox});`)
+      .join("")});out center tags;`;
 
-    const addr = [t["addr:housenumber"], t["addr:street"], t["addr:postcode"], t["addr:city"]]
-      .filter(Boolean)
-      .join(" ");
+    try {
+      const json = await fetchJsonWithRetry(
+        "https://overpass-api.de/api/interpreter",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: `data=${encodeURIComponent(query)}`,
+        },
+        55000,
+        2
+      );
 
-    items.push(
-      compactObject({
-        id: `osm-${category}-${el.type}-${el.id}`,
-        category,
-        sousType: t["healthcare:speciality"] || t.healthcare || t.tourism || t.amenity,
-        nom,
-        adresse: addr,
-        commune: t["addr:city"] || byInsee.get(codeInsee).nom,
-        codeInsee,
-        telephone: t.phone || t["contact:phone"] || null,
-        siteWeb: t.website || t["contact:website"] || null,
-        horairesTexte: t.opening_hours || null,
-        lat: Number.isFinite(lat) ? lat : null,
-        lon: Number.isFinite(lon) ? lon : null,
-        sourceLabel,
-        sourceUrl: `https://www.openstreetmap.org/${el.type}/${el.id}`,
-      })
-    );
+      const els = Array.isArray(json?.elements) ? json.elements : [];
+      for (const el of els) {
+        const t = el?.tags || {};
+        const nom = String(t.name || t.official_name || "").trim();
+        if (!nom) continue;
+        const lat = Number(el.lat ?? el.center?.lat);
+        const lon = Number(el.lon ?? el.center?.lon);
+        const refInsee = t["ref:INSEE"] ? String(t["ref:INSEE"]).trim().toUpperCase() : "";
+        const codeInsee =
+          (byInsee.has(refInsee) ? refInsee : null) ||
+          nearestCommuneInsee(lat, lon, communes);
+        if (!codeInsee || !byInsee.has(codeInsee)) continue;
+
+        const addr = [t["addr:housenumber"], t["addr:street"], t["addr:postcode"], t["addr:city"]]
+          .filter(Boolean)
+          .join(" ");
+
+        items.push(
+          compactObject({
+            id: `osm-${category}-${el.type}-${el.id}`,
+            category,
+            sousType: t["healthcare:speciality"] || t.healthcare || t.tourism || t.amenity,
+            nom,
+            adresse: addr,
+            commune: t["addr:city"] || byInsee.get(codeInsee).nom,
+            codeInsee,
+            telephone: t.phone || t["contact:phone"] || null,
+            siteWeb: t.website || t["contact:website"] || null,
+            horairesTexte: t.opening_hours || null,
+            lat: Number.isFinite(lat) ? lat : null,
+            lon: Number.isFinite(lon) ? lon : null,
+            sourceLabel,
+            sourceUrl: `https://www.openstreetmap.org/${el.type}/${el.id}`,
+          })
+        );
+      }
+    } catch (err) {
+      console.warn(`[territoire] Overpass ${category} tuile ignorée: ${err.message}`);
+    }
+    await sleep(600);
   }
 
   return items;
@@ -242,12 +320,12 @@ async function fetchSireneHealthForCommune(commune, allowedInsee) {
       }).toString();
 
     try {
-      const json = await fetchJson(url, {}, 12000);
+      const json = await fetchJsonWithRetry(url, {}, 15000, 1);
       const results = Array.isArray(json?.results) ? json.results : [];
       for (const ent of results) {
         const etab = ent?.siege;
         if (!etab) continue;
-        const codeInsee = String(etab.commune || "").trim();
+        const codeInsee = String(etab.commune || "").trim().toUpperCase();
         if (codeInsee && !allowedInsee.has(codeInsee)) continue;
         const nom = String(ent.nom_complet || ent.nom_raison_sociale || "").trim();
         if (!nom) continue;
@@ -297,28 +375,29 @@ function dedupeItems(items) {
   return out;
 }
 
-async function buildDepartment(deptCode) {
+async function buildDepartment(rawDeptCode) {
+  const deptCode = normalizeDeptCode(rawDeptCode);
+  const deptDir = path.join(OUT_ROOT, `dept-${deptCode.toLowerCase()}`);
+  const communesDir = path.join(deptDir, "communes");
+
+  if (await shouldSkipDept(deptDir)) {
+    console.log(`[territoire] Département ${deptCode} ignoré (snapshot récent).`);
+    return;
+  }
+
   console.log(`[territoire] Département ${deptCode} : récupération des communes...`);
   const communes = await fetchCommunesDept(deptCode);
   const allowedInsee = new Set(communes.map((c) => c.insee));
 
-  const deptDir = path.join(OUT_ROOT, `dept-${deptCode.toLowerCase()}`);
-  const communesDir = path.join(deptDir, "communes");
   await fs.mkdir(communesDir, { recursive: true });
 
-  // 1. Index léger du département
-  const indexPayload = {
-    updatedAt: new Date().toISOString(),
-    departementCode: deptCode,
-    communes,
-  };
+  const updatedAt = new Date().toISOString();
   await fs.writeFile(
     path.join(deptDir, "index.json"),
-    JSON.stringify(indexPayload),
+    JSON.stringify({ updatedAt, departementCode: deptCode, communes }),
     "utf8"
   );
 
-  // 2. Collecte Service-Public & Overpass
   const sources = [
     {
       name: "mairies-sp",
@@ -403,7 +482,6 @@ async function buildDepartment(deptCode) {
     }
   }
 
-  // 3. Collecte Santé (SIRENE) dédupliquée par code postal avec concurrence limitée
   const cpTargets = new Map();
   for (const c of communes) {
     if (c.codePostal && !cpTargets.has(c.codePostal)) {
@@ -418,6 +496,7 @@ async function buildDepartment(deptCode) {
       const c = cpList[cursor++];
       const rows = await fetchSireneHealthForCommune(c, allowedInsee);
       collected.push(...rows);
+      await sleep(120);
     }
   }
 
@@ -425,37 +504,29 @@ async function buildDepartment(deptCode) {
     Array.from({ length: Math.min(SIRENE_CONCURRENCY, cpList.length) }, () => sireneWorker())
   );
 
-  // 4. Regroupement et écriture d'un JSON compact par commune
   const grouped = new Map(communes.map((c) => [c.insee, []]));
   const epciByInsee = new Map(communes.map((c) => [c.insee, c.epciCode]));
 
   for (const item of dedupeItems(collected)) {
     const insee = item.codeInsee;
     if (!insee || !grouped.has(insee)) continue;
-    const epciCode = epciByInsee.get(insee);
-    grouped.get(insee).push(compactObject({ ...item, epciCode }));
+    grouped.get(insee).push(compactObject({ ...item, epciCode: epciByInsee.get(insee) }));
   }
 
   for (const c of communes) {
-    const payload = {
-      insee: c.insee,
-      updatedAt: indexPayload.updatedAt,
-      services: grouped.get(c.insee) || [],
-    };
     await fs.writeFile(
       path.join(communesDir, `${c.insee}.json`),
-      JSON.stringify(payload),
+      JSON.stringify({ insee: c.insee, updatedAt, services: grouped.get(c.insee) || [] }),
       "utf8"
     );
   }
 
-  console.log(
-    `[territoire] Département ${deptCode} terminé : ${communes.length} communes écrites.`
-  );
+  console.log(`[territoire] Département ${deptCode} terminé : ${communes.length} communes écrites.`);
 }
 
 async function main() {
-  for (const deptCode of DEPARTEMENTS) {
+  const departments = await resolveDepartments();
+  for (const deptCode of departments) {
     await buildDepartment(deptCode);
   }
 }
