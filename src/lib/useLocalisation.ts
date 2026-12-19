@@ -30,16 +30,28 @@ export function useLocalisation() {
       const customEvent = event as CustomEvent<LocalisationActive>;
       if (customEvent.detail) {
         setLocalisation(customEvent.detail);
+        return;
+      }
+      const latest = lireLocalisationSauvegardee();
+      if (latest) {
+        setLocalisation(latest);
+      }
+    }
+
+    function onStorage(event: StorageEvent) {
+      if (event.key === null) return;
+      const latest = lireLocalisationSauvegardee();
+      if (latest) {
+        setLocalisation(latest);
       }
     }
 
     window.addEventListener(LOC_EVENT_NAME, onLocChanged);
+    window.addEventListener("storage", onStorage);
 
     let cancelled = false;
 
     async function trySilentGps() {
-      // Si l'utilisateur a forcé une commune manuellement, on ne l'écrase pas
-      // par un GPS silencieux au changement de page/brique.
       const currentSaved = lireLocalisationSauvegardee();
       if (currentSaved?.source === "manuel") {
         return;
@@ -66,7 +78,6 @@ export function useLocalisation() {
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
           if (cancelled) return;
-          // Re-vérifier au cas où l'utilisateur a choisi une commune entre-temps
           if (lireLocalisationSauvegardee()?.source === "manuel") {
             setChargementGps(false);
             return;
@@ -95,6 +106,7 @@ export function useLocalisation() {
     return () => {
       cancelled = true;
       window.removeEventListener(LOC_EVENT_NAME, onLocChanged);
+      window.removeEventListener("storage", onStorage);
     };
   }, []);
 
