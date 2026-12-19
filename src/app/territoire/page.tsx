@@ -1209,7 +1209,6 @@ export default function TerritoirePage() {
       hasCoords ? `${lat.toFixed(4)}|${lon.toFixed(4)}` : "no-coords"
     }`;
     if (syncedLocKeyRef.current === locKey) return;
-    syncedLocKeyRef.current = locKey;
 
     const deptCode = resolveDeptCodeFromCommune(rawInsee, rawCp, rawDept);
     const cleanName = commune.replace(/\(\s*\d{5}\s*\)/g, "").trim();
@@ -1217,7 +1216,6 @@ export default function TerritoirePage() {
     setPickerOpen(false);
     setCommuneError(null);
 
-    // Vider communeDetail si on change de commune pour ne jamais afficher un état périmé
     setCommuneDetail((prev) =>
       prev &&
       isInseeCode(prev.insee) &&
@@ -1256,6 +1254,10 @@ export default function TerritoirePage() {
       setUserCoords({ lat, lon });
     }
 
+    if (isInseeCode(rawInsee) && rawInsee !== rawCp) {
+      syncedLocKeyRef.current = locKey;
+    }
+
     const controller = new AbortController();
     const geoTimer = setTimeout(
       () => controller.abort(),
@@ -1288,6 +1290,7 @@ export default function TerritoirePage() {
         const first = Array.isArray(list) ? list[0] : null;
         if (!first) return;
         const mapped = mapGeoCommune(first);
+        syncedLocKeyRef.current = locKey;
         const finalLat = hasCoords ? lat : mapped.lat;
         const finalLon = hasCoords ? lon : mapped.lon;
 
@@ -1303,7 +1306,7 @@ export default function TerritoirePage() {
         if (mapped.departementCode) setSelectedDept(mapped.departementCode);
       })
       .catch(() => {
-        // On conserve la commune déjà posée de façon synchrone
+        // Ne pas verrouiller locKey si l'appel a été annulé ou a échoué
       })
       .finally(() => clearTimeout(geoTimer));
 
