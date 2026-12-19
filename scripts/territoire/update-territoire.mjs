@@ -1,4 +1,4 @@
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
   dedupeAndSortServices,
@@ -16,7 +16,6 @@ import { collectCulture } from "./collectors/culture.mjs";
 import { collectTourisme } from "./collectors/tourisme.mjs";
 
 const GEO_BASE = "https://geo.api.gouv.fr";
-const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 
 const COLLECTORS = [
   { name: "mairies", run: collectMairies, critical: true, timeoutMs: 300_000 },
@@ -106,6 +105,15 @@ async function fetchJson(url, { retries = 4, timeoutMs = 20000 } = {}) {
   throw lastError || new Error(`Échec fetchJson sur ${url}`);
 }
 
+async function readJsonIfExists(filePath) {
+  try {
+    const raw = await readFile(filePath, "utf8");
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
 async function writeJsonAtomic(filePath, data) {
   await mkdir(path.dirname(filePath), { recursive: true });
   const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
@@ -175,7 +183,7 @@ function compactServiceForPublic(srv) {
   return item;
 }
 
-function buildFallbackMairie(c) {
+function buildFallbackMairie(c, collectDate) {
   return {
     id: `mairie-principale-${c.code}`,
     idService: `mairie-principale-${c.code}`,
@@ -197,7 +205,7 @@ function buildFallbackMairie(c) {
     longitude: c.lon,
     source: { type: "api_geo", url: "https://geo.api.gouv.fr/" },
     sources: [{ type: "api_geo", url: "https://geo.api.gouv.fr/" }],
-    dateCollecte: COLLECT_DATE,
+    dateCollecte: collectDate,
   };
 }
 
@@ -237,12 +245,15 @@ async function processDepartment(deptCode) {
     `dept-${deptCode.toLowerCase()}`
   );
   const communesDir = path.join(outDir, "communes");
+  const indexPath = path.join(outDir, "index.json");
   const snapshotPath = path.join(
     process.cwd(),
     "data",
     "cache",
     `territoire-${deptCode.toLowerCase()}.json`
   );
+
+  const collectDate = new Date().toISOString().slice(0, 10);
 
   console.log(`Mise à jour territoriale (département ${deptCode})...`);
   const { deptInfo, communesBase } = await fetchDeptBase(deptCode);
@@ -262,7 +273,7 @@ async function processDepartment(deptCode) {
   await rm(communesDir, { recursive: true, force: true });
   await mkdir(communesDir, { recursive: true });
 
-  const updatedAt = new Date().toISOString();
+  const nowIso = new Date().toISOString();
   const departementMeta = {
     code: deptInfo.code || deptCode,
     nom: deptInfo.nom || `Département ${deptCode}`,
@@ -282,7 +293,7 @@ async function processDepartment(deptCode) {
     for (const [collectorName, byInsee] of results.entries()) {
       let items = byInsee.get(c.code) || [];
       if (collectorName === "mairies" && items.length === 0) {
-        items = [buildFallbackMairie(c)];
+        items = [buildFallbackMairie(c, collectDate)];
       }
       for (const item of items) {
         mergedRaw.push({
@@ -327,20 +338,44 @@ async function processDepartment(deptCode) {
     });
   }
 
-  await writeJsonAtomic(path.join(outDir, "index.json"), {
-    updatedAt,
-    departement: {
-      ...departementMeta,
-      totalServices,
-    },
-    communes: communesIndex,
-  });
+  const nextDepartement = {
+    ...departementMeta,
+    totalServices,
+  };
 
-  await writeJsonAtomic(snapshotPath, {
-    updatedAt,
-    departement: departementMeta,
-    communes: snapshotCommunes,
-  });
+  const prevIndex = await readJsonIfExists(indexPath);
+  const isSameIndex =
+    prevIndex !== null &&
+    JSON.stringify(prevIndex.departement ?? null) === JSON.stringify(nextDepartement) &&
+    JSON.stringify(prevIndex.communes ?? null) === JSON.stringify(communesIndex);
+
+  const indexUpdatedAt = isSameIndex && prevIndex?.updatedAt ? prevIndex.updatedAt : nowIso;
+
+  if (!isSameIndex) {
+    await writeJsonAtomic(indexPath, {
+      updatedAt: indexUpdatedAt,
+      departement: nextDepartement,
+      communes: communesIndex,
+    });
+  } else {
+    console.log(`[dept-${deptCode}] index.json inchangé (updatedAt conservé).`);
+  }
+
+  const prevSnapshot = await readJsonIfExists(snapshotPath);
+  const isSameSnapshot =
+    prevSnapshot !== null &&
+    JSON.stringify(prevSnapshot.departement ?? null) === JSON.stringify(departementMeta) &&
+    JSON.stringify(prevSnapshot.communes ?? null) === JSON.stringify(snapshotCommunes);
+
+  if (!isSameSnapshot) {
+    await writeJsonAtomic(snapshotPath, {
+      updatedAt: nowIso,
+      departement: departementMeta,
+      communes: snapshotCommunes,
+    });
+  } else {
+    console.log(`[dept-${deptCode}] snapshot cache inchangé.`);
+  }
 
   console.log(
     `Département ${deptCode} terminé : ${communesIndex.length} communes, ${totalServices} services.`
