@@ -65,6 +65,7 @@ export default function TerritoirePage() {
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [loading, setLoading] = useState(false);
 
+  // Synchronisation avec la commune du bandeau (AppHeader)
   useEffect(() => {
     const name = localisation?.commune?.trim();
     if (!name) return;
@@ -80,7 +81,11 @@ export default function TerritoirePage() {
       .then((list: GeoCommune[]) => {
         if (!active || !Array.isArray(list) || !list[0]) return;
         const mapped = mapGeo(list[0]);
-        if (typeof localisation?.lat === "number" && typeof localisation?.lon === "number" && localisation.lat !== 0) {
+        if (
+          typeof localisation?.lat === "number" &&
+          typeof localisation?.lon === "number" &&
+          localisation.lat !== 0
+        ) {
           mapped.lat = localisation.lat;
           mapped.lon = localisation.lon;
         }
@@ -92,6 +97,7 @@ export default function TerritoirePage() {
     };
   }, [localisation]);
 
+  // Autocomplétion des communes
   useEffect(() => {
     const q = communeQuery.trim();
     if (normalizeText(q).length < 2) {
@@ -113,11 +119,14 @@ export default function TerritoirePage() {
         if (!res.ok) return;
         const list = (await res.json()) as GeoCommune[];
         setCommuneSuggestions((Array.isArray(list) ? list : []).map(mapGeo));
-      } catch {}
+      } catch {
+        // ignorer
+      }
     }, 180);
     return () => clearTimeout(timer);
   }, [communeQuery]);
 
+  // Communes membres de l'EPCI (pour prioriser les déchèteries intercommunales)
   useEffect(() => {
     if (!commune?.epciCode) {
       setEpciInseeSet(new Set());
@@ -136,6 +145,7 @@ export default function TerritoirePage() {
     };
   }, [commune?.epciCode]);
 
+  // Chargement des services depuis le snapshot local (et cache mémoire)
   useEffect(() => {
     if (!commune) return;
     let active = true;
@@ -197,7 +207,9 @@ export default function TerritoirePage() {
           <div className="flex items-center gap-2 min-w-0">
             <MapPin className="w-4 h-4 text-territoire shrink-0" aria-hidden />
             <span className="text-small font-display font-bold text-ink truncate">
-              {commune ? `${commune.nom}${commune.codePostal ? ` (${commune.codePostal})` : ""}` : "Position du bandeau"}
+              {commune
+                ? `${commune.nom}${commune.codePostal ? ` (${commune.codePostal})` : ""}`
+                : "Position du bandeau"}
             </span>
           </div>
           <button
@@ -206,7 +218,10 @@ export default function TerritoirePage() {
             className={`min-h-9 px-3 rounded-full text-xs font-display font-bold text-primary hover:bg-primary-tint inline-flex items-center gap-1 cursor-pointer ${focusClass}`}
           >
             <span>{commune ? "Autre commune" : "Choisir"}</span>
-            <ChevronDown className={`w-3.5 h-3.5 transition-transform ${pickerOpen ? "rotate-180" : ""}`} aria-hidden />
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform ${pickerOpen ? "rotate-180" : ""}`}
+              aria-hidden
+            />
           </button>
         </div>
 
@@ -266,7 +281,7 @@ export default function TerritoirePage() {
           />
         </div>
 
-        {/* Catégories en pictogrammes (identique à la page d'origine) */}
+        {/* Catégories en pictogrammes */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-display text-h2 text-ink">Catégories</h2>
@@ -370,7 +385,9 @@ export default function TerritoirePage() {
             {commune ? `Services rattachés à ${commune.nom}` : "Services"}
           </h2>
           <span className="text-small font-display font-bold text-ink-soft">
-            {loading ? "Chargement…" : `${filtered.length} ${filtered.length > 1 ? "résultats" : "résultat"}`}
+            {loading
+              ? "Chargement…"
+              : `${filtered.length} ${filtered.length > 1 ? "résultats" : "résultat"}`}
           </span>
         </div>
 
