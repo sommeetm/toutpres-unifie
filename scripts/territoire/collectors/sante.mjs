@@ -19,6 +19,7 @@ const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
 const MAX_BAN_BUDGET_MS = 45_000;
 const OSM_ENRICH_TTL_MS = 14 * 24 * 3600 * 1000;
 const OSM_ENRICH_MAX_QUERIES = 60;
+const MAX_DENTISTE_CP_QUERIES = 120;
 
 const ALLOWED_HEALTH_TYPES = new Set([
   "hopital",
@@ -921,6 +922,149 @@ function buildItemsFromPreExtracted(
   return items;
 }
 
+function ingestSireneResults(
+  results,
+  { naf, q, communesBase, communesByCode, seenSiret, items }
+) {
+  for (const ent of results) {
+    const etabs = [
+      ...(ent.siege ? [ent.siege] : []),
+      ...(Array.isArray(ent.matching_etablissements)
+        ? ent.matching_etablissements
+        : []),
+    ];
+
+    for (const etab of etabs) {
+      if (etab.etat_administratif && etab.etat_administratif !== "A") {
+        continue;
+      }
+      if (!isAllowedSireneHealthNaf(etab, ent)) {
+        continue;
+      }
+
+      const siret = cleanText(etab.siret || "");
+      if (siret && seenSiret.has(siret)) continue;
+
+      const enseigne =
+        (Array.isArray(etab.liste_enseignes) && etab.liste_enseignes[0]) ||
+        etab.enseigne_1 ||
+        etab.nom_commercial ||
+        "";
+      const raisonSociale = ent.nom_raison_sociale || ent.nom_complet || "";
+      const nom = formatHealthTitle(
+        enseigne &&
+          normalizeKeyPart(raisonSociale).includes("univet") &&
+          !normalizeKeyPart(enseigne).includes("univet")
+          ? `${enseigne} — ${raisonSociale}`
+          : enseigne || raisonSociale
+      );
+
+      const nomNorm = normalizeKeyPart(`${nom} ${raisonSociale}`);
+      const type =
+        naf === "75.00Z"
+          ? "veterinaire"
+          : naf === "86.23Z"
+            ? "dentiste"
+            : classifyAllowedHealthType(nomNorm, q);
+      if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
+
+      const commune = resolveCommune(
+        {
+          codeInsee: etab.commune || ent.siege?.commune,
+          postcode: etab.code_postal,
+          city: etab.libelle_commune,
+        },
+        communesBase,
+        communesByCode
+      );
+      if (!commune) continue;
+      const communeCode = getCommuneCode(commune);
+
+      if (siret) seenSiret.add(siret);
+      const cp = cleanText(etab.code_postal) || commune.codePostal;
+      const adresse =
+        cleanText(etab.adresse || "") || `${cp} ${commune.nom}`.trim();
+      const lat =
+        typeof etab.latitude === "string"
+          ? Number(etab.latitude)
+          : typeof etab.latitude === "number"
+            ? etab.latitude
+            : commune.lat;
+      const lon =
+        typeof etab.longitude === "string"
+          ? Number(etab.longitude)
+          : typeof etab.longitude === "number"
+            ? etab.longitude
+            : commune.lon;
+
+      const id = siret
+        ? `sirene-sante-${siret}`
+        : `sirene-sante-${communeCode}-${slugify(nom)}`;
+
+      const rawPhone = pickRawPhone(etab) || pickRawPhone(ent);
+
+      const candidate = {
+        id,
+        idService: siret ? `siret:${siret}` : id,
+        categorie: "Santé",
+        categorieAffichage: "Santé",
+        type,
+        nom,
+        commune: commune.nom,
+        codeInsee: communeCode,
+        codePostal: cp,
+        adresse,
+        implantationCommuneInsee: communeCode,
+        implantationCommuneNom: commune.nom,
+        epciCode: commune.epciCode || null,
+        communeStrict: true,
+        distanceKm: 0,
+        gestionnaire:
+          cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
+        telephone: normalizePhoneSafe(rawPhone),
+        email: null,
+        siteWeb: null,
+        latitude: Number.isFinite(lat) ? lat : commune.lat,
+        longitude: Number.isFinite(lon) ? lon : commune.lon,
+        siret: siret || null,
+        osmId: null,
+        statutVerification: "confirme",
+        rattachement: "confirme",
+        motifRattachement:
+          "Établissement de santé actif recensé dans SIRENE",
+        source: {
+          type: "sirene",
+          url: siret
+            ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
+            : "https://recherche-entreprises.api.gouv.fr/",
+        },
+        sources: [
+          {
+            type: "sirene",
+            url: siret
+              ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
+              : "https://recherche-entreprises.api.gouv.fr/",
+            ...(siret ? { siret } : {}),
+            dateCollecte: COLLECT_DATE,
+          },
+        ],
+        dateCollecte: COLLECT_DATE,
+        preuves: [
+          "Source : Recherche Entreprises / SIRENE",
+          `Code INSEE : ${communeCode}`,
+          ...(siret ? [`SIRET : ${siret}`] : []),
+        ],
+      };
+
+      if (isExcludedHealthEntry(candidate)) continue;
+      items.push({
+        ...candidate,
+        sousType: inferHealthSpecialite(candidate),
+      });
+    }
+  }
+}
+
 async function fetchSireneSante(deptCode, communesBase, communesByCode) {
   const items = [];
   const seenSiret = new Set();
@@ -957,150 +1101,67 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
         const results = Array.isArray(json.results) ? json.results : [];
         if (results.length === 0) break;
 
-        for (const ent of results) {
-          const etabs = [
-            ...(ent.siege ? [ent.siege] : []),
-            ...(Array.isArray(ent.matching_etablissements)
-              ? ent.matching_etablissements
-              : []),
-          ];
-
-          for (const etab of etabs) {
-            if (etab.etat_administratif && etab.etat_administratif !== "A") {
-              continue;
-            }
-            if (!isAllowedSireneHealthNaf(etab, ent)) {
-              continue;
-            }
-
-            const siret = cleanText(etab.siret || "");
-            if (siret && seenSiret.has(siret)) continue;
-
-            const enseigne =
-              (Array.isArray(etab.liste_enseignes) && etab.liste_enseignes[0]) ||
-              etab.enseigne_1 ||
-              etab.nom_commercial ||
-              "";
-            const raisonSociale =
-              ent.nom_raison_sociale || ent.nom_complet || "";
-            const nom = formatHealthTitle(
-              enseigne &&
-                normalizeKeyPart(raisonSociale).includes("univet") &&
-                !normalizeKeyPart(enseigne).includes("univet")
-                ? `${enseigne} — ${raisonSociale}`
-                : enseigne || raisonSociale
-            );
-
-            const nomNorm = normalizeKeyPart(`${nom} ${raisonSociale}`);
-            const inferredType =
-              naf === "75.00Z"
-                ? "veterinaire"
-                : naf === "86.23Z"
-                  ? "dentiste"
-                  : classifyAllowedHealthType(nomNorm, q);
-            const type = inferredType;
-            if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
-
-            const commune = resolveCommune(
-              {
-                codeInsee: etab.commune || ent.siege?.commune,
-                postcode: etab.code_postal,
-                city: etab.libelle_commune,
-              },
-              communesBase,
-              communesByCode
-            );
-            if (!commune) continue;
-            const communeCode = getCommuneCode(commune);
-
-            if (siret) seenSiret.add(siret);
-            const cp = cleanText(etab.code_postal) || commune.codePostal;
-            const adresse =
-              cleanText(etab.adresse || "") || `${cp} ${commune.nom}`.trim();
-            const lat =
-              typeof etab.latitude === "string"
-                ? Number(etab.latitude)
-                : typeof etab.latitude === "number"
-                  ? etab.latitude
-                  : commune.lat;
-            const lon =
-              typeof etab.longitude === "string"
-                ? Number(etab.longitude)
-                : typeof etab.longitude === "number"
-                  ? etab.longitude
-                  : commune.lon;
-
-            const id = siret
-              ? `sirene-sante-${siret}`
-              : `sirene-sante-${communeCode}-${slugify(nom)}`;
-
-            const rawPhone = pickRawPhone(etab) || pickRawPhone(ent);
-
-            const candidate = {
-              id,
-              idService: siret ? `siret:${siret}` : id,
-              categorie: "Santé",
-              categorieAffichage: "Santé",
-              type,
-              nom,
-              commune: commune.nom,
-              codeInsee: communeCode,
-              codePostal: cp,
-              adresse,
-              implantationCommuneInsee: communeCode,
-              implantationCommuneNom: commune.nom,
-              epciCode: commune.epciCode || null,
-              communeStrict: true,
-              distanceKm: 0,
-              gestionnaire:
-                cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
-              telephone: normalizePhoneSafe(rawPhone),
-              email: null,
-              siteWeb: null,
-              latitude: Number.isFinite(lat) ? lat : commune.lat,
-              longitude: Number.isFinite(lon) ? lon : commune.lon,
-              siret: siret || null,
-              osmId: null,
-              statutVerification: "confirme",
-              rattachement: "confirme",
-              motifRattachement:
-                "Établissement de santé actif recensé dans SIRENE",
-              source: {
-                type: "sirene",
-                url: siret
-                  ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
-                  : "https://recherche-entreprises.api.gouv.fr/",
-              },
-              sources: [
-                {
-                  type: "sirene",
-                  url: siret
-                    ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
-                    : "https://recherche-entreprises.api.gouv.fr/",
-                  ...(siret ? { siret } : {}),
-                  dateCollecte: COLLECT_DATE,
-                },
-              ],
-              dateCollecte: COLLECT_DATE,
-              preuves: [
-                "Source : Recherche Entreprises / SIRENE",
-                `Code INSEE : ${communeCode}`,
-                ...(siret ? [`SIRET : ${siret}`] : []),
-              ],
-            };
-
-            if (isExcludedHealthEntry(candidate)) continue;
-            items.push({
-              ...candidate,
-              sousType: inferHealthSpecialite(candidate),
-            });
-          }
-        }
+        ingestSireneResults(results, {
+          naf,
+          q,
+          communesBase,
+          communesByCode,
+          seenSiret,
+          items,
+        });
 
         if (results.length < 25) break;
         await sleep(120);
       } catch (err) {
         console.warn(`[Santé SIRENE] ${q} p.${page} : ${err.message}`);
+        break;
+      }
+    }
+  }
+
+  // Passe générique par code postal issu de communesBase pour le NAF 86.23Z (cabinets individuels / SELARL)
+  const dentistePostcodes = Array.from(
+    new Set(
+      communesBase
+        .flatMap((c) => [
+          c?.codePostal,
+          ...(Array.isArray(c?.codesPostaux) ? c.codesPostaux : []),
+        ])
+        .map((cp) => cleanText(cp || ""))
+        .filter((cp) => /^\d{5}$/.test(cp))
+    )
+  ).slice(0, MAX_DENTISTE_CP_QUERIES);
+
+  for (const cp of dentistePostcodes) {
+    for (let page = 1; page <= 4; page++) {
+      try {
+        const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=86.23Z&code_postal=${encodeURIComponent(
+          cp
+        )}&etat_administratif=A&per_page=25&page=${page}`;
+        const res = await fetchWithRetry(url, {
+          retries: 1,
+          timeoutMs: 10000,
+          label: `SIRENE Dentistes (${cp}, p=${page})`,
+          cacheNamespace: "sirene-sante-naf-v4",
+          cacheMaxAgeMs: 24 * 3600 * 1000,
+        });
+        const json = await res.json();
+        const results = Array.isArray(json.results) ? json.results : [];
+        if (results.length === 0) break;
+
+        ingestSireneResults(results, {
+          naf: "86.23Z",
+          q: "dentiste",
+          communesBase,
+          communesByCode,
+          seenSiret,
+          items,
+        });
+
+        if (results.length < 25) break;
+        await sleep(120);
+      } catch (err) {
+        console.warn(`[Santé SIRENE] cp=${cp} p.${page} : ${err.message}`);
         break;
       }
     }
@@ -1597,6 +1658,14 @@ export async function collectSante(deptCode, communesBase) {
     ...osmItems,
     ...servicePublicItems,
   ].filter((item) => !isExcludedHealthEntry(item));
+
+  console.log("[Santé sources]", {
+    preExtracted: preExtractedItems.length,
+    sirene: sireneItems.length,
+    osm: osmItems.length,
+    servicePublic: servicePublicItems.length,
+    afterFilter: allRaw.length,
+  });
 
   for (const rawItem of allRaw) {
     if (!ALLOWED_HEALTH_TYPES.has(rawItem.type)) continue;
