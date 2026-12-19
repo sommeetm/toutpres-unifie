@@ -1,0 +1,45 @@
+name: Refresh Territoire Snapshot
+
+on:
+  schedule:
+    - cron: "0 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      departements:
+        description: "Liste de départements séparés par virgule (ex: 80,60,02,59,62)"
+        required: false
+        default: "80,60,02,59,62"
+
+permissions:
+  contents: write
+
+jobs:
+  build-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        dept: ["80", "60", "02", "59", "62"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Générer le snapshot territoire
+        env:
+          DEPARTEMENTS: ${{ github.event.inputs.departements || matrix.dept }}
+        run: node scripts/build-territoire-snapshot.mjs
+
+      - name: Commiter si modifié
+        run: |
+          if [ -n "$(git status --porcelain public/data/territoire)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/territoire
+            git commit -m "chore(territoire): refresh snapshot (${{ matrix.dept }})"
+            git pull --rebase --autostash origin HEAD
+            git push
+          fi
