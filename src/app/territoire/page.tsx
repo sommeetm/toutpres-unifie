@@ -1182,143 +1182,72 @@ export default function TerritoirePage() {
     syncedLocKeyRef.current = locKey;
 
     const deptCode = resolveDeptCodeFromCommune(rawInsee, rawCp, rawDept);
+    const cleanName = commune.replace(/\(\s*\d{5}\s*\)/g, "").trim();
 
     setPickerOpen(false);
     setCommuneError(null);
 
+    // Déblocage immédiat : évite de rester bloqué sur "Chargement de votre position…"
+    setSelectedCommune((prev) => {
+      if (prev && prev.nom.toLowerCase() === cleanName.toLowerCase()) {
+        return prev;
+      }
+      return {
+        id: rawInsee || cleanName,
+        insee: rawInsee || cleanName,
+        nom: cleanName,
+        codePostal: rawCp,
+        departementCode: deptCode,
+        lat: hasCoords ? lat : 0,
+        lon: hasCoords ? lon : 0,
+      };
+    });
+    if (deptCode) setSelectedDept(deptCode);
     if (hasCoords) {
       setUserCoords({ lat, lon });
-
-      if (/^\d{5}$/.test(rawInsee)) {
-        setSelectedCommune({
-          id: rawInsee,
-          insee: rawInsee,
-          nom: commune,
-          codePostal: rawCp,
-          departementCode: deptCode,
-          lat,
-          lon,
-        });
-        if (deptCode) setSelectedDept(deptCode);
-        return;
-      }
-
-      setCommuneLoading(true);
-      const controller = new AbortController();
-      const geoTimer = setTimeout(
-        () => controller.abort(),
-        DETAIL_FETCH_TIMEOUT_MS
-      );
-
-      fetch(
-        `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
-          lat
-        )}&lon=${encodeURIComponent(
-          lon
-        )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`,
-        { signal: controller.signal }
-      )
-        .then((res) => (res.ok ? res.json() : []))
-        .then((list: GeoCommuneResponseItem[]) => {
-          if (controller.signal.aborted) return;
-          const first = Array.isArray(list) ? list[0] : null;
-          if (first) {
-            const mapped = mapGeoCommune(first);
-            setSelectedCommune({ ...mapped, lat, lon });
-            if (mapped.departementCode) setSelectedDept(mapped.departementCode);
-          } else {
-            setSelectedCommune({
-              id: rawInsee || commune,
-              insee: rawInsee || commune,
-              nom: commune,
-              codePostal: rawCp,
-              departementCode: deptCode,
-              lat,
-              lon,
-            });
-            if (deptCode) setSelectedDept(deptCode);
-            setCommuneLoading(false);
-          }
-        })
-        .catch(() => {
-          if (controller.signal.aborted) return;
-          setSelectedCommune({
-            id: rawInsee || commune,
-            insee: rawInsee || commune,
-            nom: commune,
-            codePostal: rawCp,
-            departementCode: deptCode,
-            lat,
-            lon,
-          });
-          if (deptCode) setSelectedDept(deptCode);
-          setCommuneLoading(false);
-        })
-        .finally(() => clearTimeout(geoTimer));
-
-      return () => {
-        clearTimeout(geoTimer);
-        controller.abort();
-      };
+      if (/^\d{5}$/.test(rawInsee)) return;
     }
 
-    setCommuneLoading(true);
     const controller = new AbortController();
     const geoTimer = setTimeout(
       () => controller.abort(),
       DETAIL_FETCH_TIMEOUT_MS
     );
 
-    const cleanName = commune.replace(/\(\s*\d{5}\s*\)/g, "").trim();
-    const params = new URLSearchParams({
-      nom: cleanName,
-      fields: "code,nom,codesPostaux,population,centre,epci,departement",
-      boost: "population",
-      limit: "1",
-    });
-    if (deptCode) params.set("codeDepartement", deptCode);
+    const geoUrl = hasCoords
+      ? `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
+          lat
+        )}&lon=${encodeURIComponent(
+          lon
+        )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`
+      : (() => {
+          const params = new URLSearchParams({
+            nom: cleanName,
+            fields: "code,nom,codesPostaux,population,centre,epci,departement",
+            boost: "population",
+            limit: "1",
+          });
+          if (deptCode) params.set("codeDepartement", deptCode);
+          return `https://geo.api.gouv.fr/communes?${params.toString()}`;
+        })();
 
-    fetch(`https://geo.api.gouv.fr/communes?${params.toString()}`, {
-      signal: controller.signal,
-    })
+    fetch(geoUrl, { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : []))
       .then((list: GeoCommuneResponseItem[]) => {
         if (controller.signal.aborted) return;
         const first = Array.isArray(list) ? list[0] : null;
-        if (first) {
-          const mapped = mapGeoCommune(first);
-          setSelectedCommune(mapped);
-          if (mapped.lat && mapped.lon) {
-            setUserCoords({ lat: mapped.lat, lon: mapped.lon });
-          }
-          if (mapped.departementCode) setSelectedDept(mapped.departementCode);
-        } else {
-          setSelectedCommune({
-            id: rawInsee || cleanName,
-            insee: rawInsee || cleanName,
-            nom: cleanName,
-            codePostal: rawCp,
-            departementCode: deptCode,
-            lat: 0,
-            lon: 0,
-          });
-          if (deptCode) setSelectedDept(deptCode);
-          setCommuneLoading(false);
+        if (!first) return;
+        const mapped = mapGeoCommune(first);
+        const finalLat = hasCoords ? lat : mapped.lat;
+        const finalLon = hasCoords ? lon : mapped.lon;
+        setSelectedCommune({ ...mapped, lat: finalLat, lon: finalLon });
+        if (finalLat && finalLon) {
+          setUserCoords({ lat: finalLat, lon: finalLon });
         }
+        if (mapped.departementCode) setSelectedDept(mapped.departementCode);
       })
       .catch(() => {
-        if (controller.signal.aborted) return;
-        setSelectedCommune({
-          id: rawInsee || cleanName,
-          insee: rawInsee || cleanName,
-          nom: cleanName,
-          codePostal: rawCp,
-          departementCode: deptCode,
-          lat: 0,
-          lon: 0,
-        });
-        if (deptCode) setSelectedDept(deptCode);
-        setCommuneLoading(false);
+        // On conserve la commune déjà posée de façon synchrone
       })
       .finally(() => clearTimeout(geoTimer));
 
