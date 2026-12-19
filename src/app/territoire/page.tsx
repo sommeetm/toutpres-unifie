@@ -560,7 +560,9 @@ function isNonServiceNaturalArea(srv: ServiceItem): boolean {
   return false;
 }
 
-function resolveSousType(srv: ServiceItem): string | null {
+function resolveSousType(
+  srv: Pick<ServiceItem, "categorie" | "nom" | "sousType" | "type" | "adresse">
+): string | null {
   if (srv.sousType && srv.sousType.trim()) {
     return formatDisplayTitle(srv.sousType);
   }
@@ -1716,6 +1718,9 @@ out center tags;
 `.trim()
       : null;
 
+    const fallbackAddress =
+      `${selectedCommune.codePostal} ${selectedCommune.nom}`.trim();
+
     (async () => {
       const items: ServiceItem[] = [];
 
@@ -1758,6 +1763,7 @@ out center tags;
                 ? r.adresse
                 : JSON.stringify(r?.adresse || "")
             );
+            const resolvedAddr = addr || fallbackAddress;
             const lat =
               typeof r?.latitude === "number"
                 ? r.latitude
@@ -1774,14 +1780,13 @@ out center tags;
             items.push({
               idService: String(r?.id || `sp-${insee}-${slugifyLike(nom)}`),
               categorie: "Mairie & démarches",
+              adresse: resolvedAddr,
               sousType: resolveSousType({
                 categorie: "Mairie & démarches",
                 nom,
+                adresse: resolvedAddr,
               }),
               nom,
-              adresse:
-                addr ||
-                `${selectedCommune.codePostal} ${selectedCommune.nom}`.trim(),
               implantationCommuneInsee: insee,
               implantationCommuneNom: selectedCommune.nom,
               siteWeb:
@@ -1834,18 +1839,18 @@ out center tags;
               ]
                 .filter(Boolean)
                 .join(", ");
+              const resolvedAddr = addr || fallbackAddress;
 
               items.push({
                 idService: `osm-${el.type}-${el.id}`,
                 categorie: "Mairie & démarches",
+                adresse: resolvedAddr,
                 sousType: resolveSousType({
                   categorie: "Mairie & démarches",
                   nom,
+                  adresse: resolvedAddr,
                 }),
                 nom,
-                adresse:
-                  addr ||
-                  `${selectedCommune.codePostal} ${selectedCommune.nom}`.trim(),
                 implantationCommuneInsee: insee,
                 implantationCommuneNom: selectedCommune.nom,
                 siteWeb: normalizeExternalUrl(
