@@ -1205,7 +1205,7 @@ export default function TerritoirePage() {
           ? locRecord.departement.trim()
           : "";
 
-    const locKey = `${localisation?.source || ""}|${commune}|${rawInsee}|${rawCp}|${rawDept}|${
+    const locKey = `${localisation?.source || ""}|${normalizeSearch(commune)}|${rawInsee}|${rawCp}|${rawDept}|${
       hasCoords ? `${lat.toFixed(4)}|${lon.toFixed(4)}` : "no-coords"
     }`;
     if (syncedLocKeyRef.current === locKey) return;
@@ -1217,25 +1217,28 @@ export default function TerritoirePage() {
     setPickerOpen(false);
     setCommuneError(null);
 
-    // Déblocage immédiat sans écraser des coordonnées valides déjà résolues
+    // Toujours refléter la commune issue du bandeau (ne pas figer sur l'ancienne commune)
     setSelectedCommune((prev) => {
-      if (
+      const sameCommune =
         prev &&
-        isInseeCode(prev.insee) &&
         normalizeSearch(prev.nom) === normalizeSearch(cleanName) &&
-        prev.lat !== 0 &&
-        prev.lon !== 0
-      ) {
-        return prev;
-      }
+        isInseeCode(prev.insee);
       return {
-        id: rawInsee || cleanName,
-        insee: rawInsee || cleanName,
+        id: isInseeCode(rawInsee)
+          ? rawInsee
+          : sameCommune
+            ? prev.insee
+            : cleanName,
+        insee: isInseeCode(rawInsee)
+          ? rawInsee
+          : sameCommune
+            ? prev.insee
+            : cleanName,
         nom: cleanName,
-        codePostal: rawCp,
-        departementCode: deptCode,
-        lat: hasCoords ? lat : prev?.lat ?? 0,
-        lon: hasCoords ? lon : prev?.lon ?? 0,
+        codePostal: rawCp || (sameCommune ? prev.codePostal : ""),
+        departementCode: deptCode || (sameCommune ? prev.departementCode : ""),
+        lat: hasCoords ? lat : sameCommune ? prev.lat : 0,
+        lon: hasCoords ? lon : sameCommune ? prev.lon : 0,
       };
     });
 
