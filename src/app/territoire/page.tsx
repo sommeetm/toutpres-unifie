@@ -524,24 +524,39 @@ function slugifyLike(str: string): string {
   return normalizeSearch(str).replace(/\s+/g, "-");
 }
 
+function isStrictMairieService(srv: ServiceItem): boolean {
+  const nom = normalizeSearch(srv.nom || "");
+  const sousType = normalizeSearch(srv.sousType || "");
+  const type = normalizeSearch(srv.type || "");
+  const text = `${nom} ${sousType} ${type}`;
+
+  // Exclure explicitement les administrations, agences, établissements et services non-mairie
+  if (
+    /\b(cnfpt|ars|agence regionale|prefecture|sous prefecture|conseil departemental|conseil regional|urssaf|caf|cpam|france travail|pole emploi|tresorerie|finances publiques|gendarmerie|commissariat|police|la poste|bureau de poste|agence postale|hopital|clinique|tribunal|rectorat|inspection academique|chambre de commerce|chambre des metiers|chambre d agriculture|maison de sante|mediatheque|bibliotheque|musee|office de tourisme)\b/.test(
+      nom
+    )
+  ) {
+    return false;
+  }
+
+  return /\b(mairie|hotel de ville|mairie annexe|mairie de quartier|mairie de secteur|mairie de proximite|mairie deleguee|mairie d arrondissement|antenne mairie|antenne de mairie|annexe municipale)\b/.test(
+    text
+  );
+}
+
 function getMairieRank(srv: ServiceItem): number {
   const text = normalizeSearch(
-    `${srv.nom} ${srv.sousType || ""} ${srv.type || ""} ${srv.categorie}`
+    `${srv.nom} ${srv.sousType || ""} ${srv.type || ""}`
   );
-  const isMairie =
-    text.includes("mairie") ||
-    text.includes("hotel de ville") ||
-    text.includes("annexe") ||
-    text.includes("quartier") ||
-    text.includes("secteur") ||
-    text.includes("proximite");
-  if (!isMairie) return 99;
   if (text.includes("hotel de ville")) return 0;
-  if (text.includes("proximite")) return 1;
-  if (text.includes("quartier")) return 2;
+  if (/^mairie\s*[-–—]/.test(text) || /^mairie de\s+/.test(text)) return 1;
+  if (text.includes("proximite")) return 2;
   if (text.includes("secteur")) return 3;
-  if (text.includes("annexe") || text.includes("antenne")) return 4;
-  return 5;
+  if (text.includes("quartier")) return 4;
+  if (text.includes("deleguee")) return 5;
+  if (text.includes("annexe") || text.includes("antenne")) return 6;
+  if (text.includes("arrondissement")) return 7;
+  return 8;
 }
 
 function isNonServiceNaturalArea(srv: ServiceItem): boolean {
@@ -573,6 +588,7 @@ function resolveSousType(
   if (normNom.includes("mairie de proximite")) return "Mairie de proximité";
   if (normNom.includes("mairie de quartier")) return "Mairie de quartier";
   if (normNom.includes("mairie de secteur")) return "Mairie de secteur";
+  if (normNom.includes("mairie deleguee")) return "Mairie déléguée";
   if (normNom.includes("mairie annexe") || normNom.includes("annexe mairie")) {
     return "Mairie annexe";
   }
@@ -739,12 +755,15 @@ function normalizeCategoryKey(cat: string): string {
 }
 
 function serviceMatchesCategory(
-  serviceCategorie: string,
+  srv: ServiceItem,
   filterCategory: string
 ): boolean {
   if (!filterCategory || filterCategory === "ALL") return true;
-  const srvKey = normalizeCategoryKey(serviceCategorie);
   const filterKey = normalizeCategoryKey(filterCategory);
+  if (filterKey === "mairie") {
+    return isStrictMairieService(srv);
+  }
+  const srvKey = normalizeCategoryKey(srv.categorie);
   if (!srvKey || !filterKey) return false;
   if (srvKey === filterKey) return true;
   return srvKey.startsWith(filterKey) || filterKey.startsWith(srvKey);
@@ -1401,7 +1420,9 @@ export default function TerritoirePage() {
     if (!catParam) return;
 
     const matched = QUICK_CATEGORIES.find(
-      (cat) => cat.id !== "ALL" && serviceMatchesCategory(cat.id, catParam)
+      (cat) =>
+        cat.id !== "ALL" &&
+        normalizeCategoryKey(cat.id) === normalizeCategoryKey(catParam)
     );
     if (matched) {
       setSelectedCategory(matched.id);
@@ -1473,7 +1494,6 @@ export default function TerritoirePage() {
     };
   }, [communeQuery, selectedDept]);
 
-  // Chargement de l'index départemental pour la recherche de communes voisines
   useEffect(() => {
     const deptCode = selectedCommune
       ? resolveDeptCodeFromCommune(
@@ -1508,7 +1528,6 @@ export default function TerritoirePage() {
     return () => controller.abort();
   }, [selectedCommune, selectedDept]);
 
-  // Chargement de la commune sélectionnée (JSON statique + Supabase)
   useEffect(() => {
     if (communeAbortRef.current) {
       communeAbortRef.current.abort();
@@ -1684,7 +1703,6 @@ export default function TerritoirePage() {
     };
   }, [selectedCommune]);
 
-  // Récupération dynamique des mairies de proximité / annexes selon la commune sélectionnée
   useEffect(() => {
     if (!selectedCommune || !isInseeCode(selectedCommune.insee)) {
       setLiveCommuneMairies(null);
@@ -1731,53 +1749,13 @@ out center tags;
           const rows = Array.isArray(spJson?.results) ? spJson.results : [];
           for (const r of rows) {
             const nom = String(r?.nom || "").trim();
-            const pivotText = Array.isArray(r?.pivot)
-              ? r.pivot
-                  .map((p: unknown) =>
-                    typeof p === "string"
-                      ? p
-                      : (p as { type_service_local?: string })
-                          ?.type_service_local || ""
-                  )
-                  .join(" ")
-              : String(r?.pivot || "");
-            const hay = normalizeSearch(`${nom} ${pivotText}`);
-            if (
-              !hay ||
-              /\b(gendarmerie|commissariat|police nationale|la poste)\b/.test(
-                hay
-              )
-            ) {
-              continue;
-            }
-            if (
-              !/\b(mairie|hotel de ville|proximite|secteur|quartier|annexe|antenne|deleguee)\b/.test(
-                hay
-              )
-            ) {
-              continue;
-            }
-
             const addr = formatCleanAddress(
               typeof r?.adresse === "string"
                 ? r.adresse
                 : JSON.stringify(r?.adresse || "")
             );
             const resolvedAddr = addr || fallbackAddress;
-            const lat =
-              typeof r?.latitude === "number"
-                ? r.latitude
-                : typeof r?.geopoint?.lat === "number"
-                  ? r.geopoint.lat
-                  : null;
-            const lon =
-              typeof r?.longitude === "number"
-                ? r.longitude
-                : typeof r?.geopoint?.lon === "number"
-                  ? r.geopoint.lon
-                  : null;
-
-            items.push({
+            const candidate: ServiceItem = {
               idService: String(r?.id || `sp-${insee}-${slugifyLike(nom)}`),
               categorie: "Mairie & démarches",
               adresse: resolvedAddr,
@@ -1798,10 +1776,23 @@ out center tags;
               horaires: Array.isArray(r?.plage_ouverture)
                 ? r.plage_ouverture
                 : undefined,
-              latitude: lat,
-              longitude: lon,
+              latitude:
+                typeof r?.latitude === "number"
+                  ? r.latitude
+                  : typeof r?.geopoint?.lat === "number"
+                    ? r.geopoint.lat
+                    : null,
+              longitude:
+                typeof r?.longitude === "number"
+                  ? r.longitude
+                  : typeof r?.geopoint?.lon === "number"
+                    ? r.geopoint.lon
+                    : null,
               source: "Service-Public (temps réel)",
-            });
+            };
+
+            if (!isStrictMairieService(candidate)) continue;
+            items.push(candidate);
           }
         }
       } catch {
@@ -1841,7 +1832,7 @@ out center tags;
                 .join(", ");
               const resolvedAddr = addr || fallbackAddress;
 
-              items.push({
+              const candidate: ServiceItem = {
                 idService: `osm-${el.type}-${el.id}`,
                 categorie: "Mairie & démarches",
                 adresse: resolvedAddr,
@@ -1860,7 +1851,10 @@ out center tags;
                 latitude: Number.isFinite(lat) ? lat : null,
                 longitude: Number.isFinite(lon) ? lon : null,
                 source: "OpenStreetMap (temps réel)",
-              });
+              };
+
+              if (!isStrictMairieService(candidate)) continue;
+              items.push(candidate);
             }
           }
         } catch {
@@ -1883,7 +1877,6 @@ out center tags;
     return () => controller.abort();
   }, [selectedCommune]);
 
-  // Chargement des communes voisines dans le rayon sélectionné (ex. 20 km)
   useEffect(() => {
     if (
       !selectedCommune ||
@@ -1991,7 +1984,7 @@ out center tags;
   const matchesServiceFilters = useCallback(
     (srv: ServiceItem) => {
       if (isNonServiceNaturalArea(srv)) return false;
-      if (!serviceMatchesCategory(srv.categorie, selectedCategory)) return false;
+      if (!serviceMatchesCategory(srv, selectedCategory)) return false;
 
       const q = serviceQuery.trim();
       if (!q) return true;
