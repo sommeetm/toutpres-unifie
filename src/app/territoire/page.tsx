@@ -520,6 +520,10 @@ function normalizeSearch(str: string): string {
     .trim();
 }
 
+function slugifyLike(str: string): string {
+  return normalizeSearch(str).replace(/\s+/g, "-");
+}
+
 function getMairieRank(srv: ServiceItem): number {
   const text = normalizeSearch(
     `${srv.nom} ${srv.sousType || ""} ${srv.type || ""} ${srv.categorie}`
@@ -1192,6 +1196,8 @@ export default function TerritoirePage() {
   const [communeDetail, setCommuneDetail] = useState<CommuneDetailPayload | null>(
     null
   );
+  const [liveCommuneMairies, setLiveCommuneMairies] =
+    useState<CommuneDetailPayload | null>(null);
   const [deptIndexCommunes, setDeptIndexCommunes] = useState<CommuneIndexItem[]>(
     []
   );
@@ -1510,6 +1516,7 @@ export default function TerritoirePage() {
     if (!selectedCommune) {
       detailRequestIdRef.current += 1;
       setCommuneDetail(null);
+      setLiveCommuneMairies(null);
       setNeighborDetails([]);
       setCommuneLoading(false);
       setCommuneError(null);
@@ -1675,6 +1682,202 @@ export default function TerritoirePage() {
     };
   }, [selectedCommune]);
 
+  // Récupération dynamique des mairies de proximité / annexes selon la commune sélectionnée
+  useEffect(() => {
+    if (!selectedCommune || !isInseeCode(selectedCommune.insee)) {
+      setLiveCommuneMairies(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    const insee = selectedCommune.insee.trim();
+    const hasCoords =
+      typeof selectedCommune.lat === "number" &&
+      typeof selectedCommune.lon === "number" &&
+      Number.isFinite(selectedCommune.lat) &&
+      Number.isFinite(selectedCommune.lon) &&
+      (selectedCommune.lat !== 0 || selectedCommune.lon !== 0);
+
+    const spUrl =
+      "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?" +
+      new URLSearchParams({
+        where: `code_insee_commune="${insee}"`,
+        limit: "100",
+      }).toString();
+
+    const overpassQuery = hasCoords
+      ? `
+[out:json][timeout:15];
+(
+  nwr["amenity"="townhall"](around:8000,${selectedCommune.lat},${selectedCommune.lon});
+  nwr["office"="government"]["name"~"(mairie|hôtel de ville|hotel de ville|proximité|proximite|secteur|quartier|annexe|antenne|déléguée|deleguee)",i](around:8000,${selectedCommune.lat},${selectedCommune.lon});
+);
+out center tags;
+`.trim()
+      : null;
+
+    (async () => {
+      const items: ServiceItem[] = [];
+
+      try {
+        const spRes = await fetch(spUrl, { signal: controller.signal });
+        if (spRes.ok) {
+          const spJson = await spRes.json();
+          const rows = Array.isArray(spJson?.results) ? spJson.results : [];
+          for (const r of rows) {
+            const nom = String(r?.nom || "").trim();
+            const pivotText = Array.isArray(r?.pivot)
+              ? r.pivot
+                  .map((p: unknown) =>
+                    typeof p === "string"
+                      ? p
+                      : (p as { type_service_local?: string })
+                          ?.type_service_local || ""
+                  )
+                  .join(" ")
+              : String(r?.pivot || "");
+            const hay = normalizeSearch(`${nom} ${pivotText}`);
+            if (
+              !hay ||
+              /\b(gendarmerie|commissariat|police nationale|la poste)\b/.test(
+                hay
+              )
+            ) {
+              continue;
+            }
+            if (
+              !/\b(mairie|hotel de ville|proximite|secteur|quartier|annexe|antenne|deleguee)\b/.test(
+                hay
+              )
+            ) {
+              continue;
+            }
+
+            const addr = formatCleanAddress(
+              typeof r?.adresse === "string"
+                ? r.adresse
+                : JSON.stringify(r?.adresse || "")
+            );
+            const lat =
+              typeof r?.latitude === "number"
+                ? r.latitude
+                : typeof r?.geopoint?.lat === "number"
+                  ? r.geopoint.lat
+                  : null;
+            const lon =
+              typeof r?.longitude === "number"
+                ? r.longitude
+                : typeof r?.geopoint?.lon === "number"
+                  ? r.geopoint.lon
+                  : null;
+
+            items.push({
+              idService: String(r?.id || `sp-${insee}-${slugifyLike(nom)}`),
+              categorie: "Mairie & démarches",
+              sousType: resolveSousType({
+                categorie: "Mairie & démarches",
+                nom,
+              }),
+              nom,
+              adresse:
+                addr ||
+                `${selectedCommune.codePostal} ${selectedCommune.nom}`.trim(),
+              implantationCommuneInsee: insee,
+              implantationCommuneNom: selectedCommune.nom,
+              siteWeb:
+                normalizeExternalUrl(
+                  typeof r?.site_internet === "string"
+                    ? r.site_internet
+                    : JSON.stringify(r?.site_internet || "")
+                ) || undefined,
+              horaires: Array.isArray(r?.plage_ouverture)
+                ? r.plage_ouverture
+                : undefined,
+              latitude: lat,
+              longitude: lon,
+              source: "Service-Public (temps réel)",
+            });
+          }
+        }
+      } catch {
+        // ignorer
+      }
+
+      if (overpassQuery) {
+        try {
+          const osmRes = await fetch("https://overpass-api.de/api/interpreter", {
+            method: "POST",
+            signal: controller.signal,
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `data=${encodeURIComponent(overpassQuery)}`,
+          });
+          if (osmRes.ok) {
+            const osmJson = await osmRes.json();
+            const els = Array.isArray(osmJson?.elements)
+              ? osmJson.elements
+              : [];
+            for (const el of els) {
+              const tags = el?.tags || {};
+              const nom = String(
+                tags.name || tags.official_name || ""
+              ).trim();
+              if (!nom) continue;
+              const lat = Number(el?.lat ?? el?.center?.lat);
+              const lon = Number(el?.lon ?? el?.center?.lon);
+              const addr = [
+                [tags["addr:housenumber"], tags["addr:street"]]
+                  .filter(Boolean)
+                  .join(" "),
+                [tags["addr:postcode"], tags["addr:city"]]
+                  .filter(Boolean)
+                  .join(" "),
+              ]
+                .filter(Boolean)
+                .join(", ");
+
+              items.push({
+                idService: `osm-${el.type}-${el.id}`,
+                categorie: "Mairie & démarches",
+                sousType: resolveSousType({
+                  categorie: "Mairie & démarches",
+                  nom,
+                }),
+                nom,
+                adresse:
+                  addr ||
+                  `${selectedCommune.codePostal} ${selectedCommune.nom}`.trim(),
+                implantationCommuneInsee: insee,
+                implantationCommuneNom: selectedCommune.nom,
+                siteWeb: normalizeExternalUrl(
+                  tags.website || tags["contact:website"]
+                ),
+                horairesTexte: tags.opening_hours || null,
+                latitude: Number.isFinite(lat) ? lat : null,
+                longitude: Number.isFinite(lon) ? lon : null,
+                source: "OpenStreetMap (temps réel)",
+              });
+            }
+          }
+        } catch {
+          // ignorer
+        }
+      }
+
+      if (!controller.signal.aborted) {
+        setLiveCommuneMairies({
+          insee,
+          nom: selectedCommune.nom,
+          codePostal: selectedCommune.codePostal,
+          lat: selectedCommune.lat,
+          lon: selectedCommune.lon,
+          services: items,
+        });
+      }
+    })();
+
+    return () => controller.abort();
+  }, [selectedCommune]);
+
   // Chargement des communes voisines dans le rayon sélectionné (ex. 20 km)
   useEffect(() => {
     if (
@@ -1689,7 +1892,11 @@ export default function TerritoirePage() {
 
     const refLat = userCoords?.lat ?? selectedCommune.lat;
     const refLon = userCoords?.lon ?? selectedCommune.lon;
-    if (!Number.isFinite(refLat) || !Number.isFinite(refLon) || (refLat === 0 && refLon === 0)) {
+    if (
+      !Number.isFinite(refLat) ||
+      !Number.isFinite(refLon) ||
+      (refLat === 0 && refLon === 0)
+    ) {
       setNeighborDetails([]);
       return;
     }
@@ -1701,7 +1908,9 @@ export default function TerritoirePage() {
         commune: c,
         dist: distanceKm(refLat, refLon, c.lat, c.lon),
       }))
-      .filter((entry) => Number.isFinite(entry.dist) && entry.dist <= maxDistanceKm)
+      .filter(
+        (entry) => Number.isFinite(entry.dist) && entry.dist <= maxDistanceKm
+      )
       .sort((a, b) => a.dist - b.dist)
       .slice(0, MAX_NEIGHBOR_COMMUNES);
 
@@ -1848,6 +2057,10 @@ export default function TerritoirePage() {
 
     const payloads: CommuneDetailPayload[] = [
       communeDetail,
+      ...(liveCommuneMairies &&
+      doesDetailMatchSelectedCommune(liveCommuneMairies, selectedCommune)
+        ? [liveCommuneMairies]
+        : []),
       ...neighborDetails.filter((d) => d.insee !== communeDetail.insee),
     ];
 
@@ -1984,6 +2197,7 @@ export default function TerritoirePage() {
   }, [
     selectedCommune,
     communeDetail,
+    liveCommuneMairies,
     neighborDetails,
     activeEpci,
     userCoords,
