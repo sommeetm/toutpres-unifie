@@ -62,6 +62,10 @@ function firstFinite(...values) {
   return values.find((v) => Number.isFinite(v)) ?? NaN;
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function detectMairieSousType(nom) {
   const n = normalizeText(nom);
   if (n.includes("hotel de ville")) return "Hôtel de Ville";
@@ -149,7 +153,7 @@ function isMairieRecord(record) {
     return true;
   }
 
-  return /\b(mairie|hotel de ville|mairie annexe|mairie de quartier|mairie de secteur|mairie de proximite|mairie deleguee|mairie d arrondissement|antenne mairie|antenne de mairie|bureau municipal|annexe municipale)\b/.test(
+  return /\b(mairie|hotel de ville|mairie annexe|mairie de quartier|mairie de secteur|mairie de proximite|mairie deleguee|mairie d arrondissement|antenne mairie|antenne de mairie|bureau municipal|annexe municipale|maison de la proximite|espace mairie)\b/.test(
     nomNorm
   );
 }
@@ -167,7 +171,9 @@ async function fetchMairiesRecords(deptCode) {
 
   while (offset < total && pages < 120) {
     if (offset + limit > 10000) {
-      warn(`SP : fenêtre Opendatasoft (10 000) atteinte pour le département ${deptCode}.`);
+      warn(
+        `SP : fenêtre Opendatasoft (10 000) atteinte pour le département ${deptCode}.`
+      );
       break;
     }
     pages += 1;
@@ -228,7 +234,7 @@ function buildOverpassDeptQuery(deptCode, serverTimeoutS) {
 area["admin_level"="6"]["ref:INSEE"="${safeDept}"]->.dept;
 (
   nwr["amenity"="townhall"](area.dept);
-  nwr["office"="government"]["name"~"(mairie|hôtel de ville|hotel de ville|annexe|proximité|proximite|quartier|secteur|déléguée|deleguee|antenne|bureau municipal)",i](area.dept);
+  nwr["office"="government"]["name"~"(mairie|hôtel de ville|hotel de ville|annexe|proximité|proximite|quartier|secteur|déléguée|deleguee|antenne|bureau municipal|maison de la proximité)",i](area.dept);
   nwr["amenity"="community_centre"]["name"~"mairie",i](area.dept);
 );
 out center tags;
@@ -236,55 +242,85 @@ out center tags;
 }
 
 async function fetchOsmMairiesRecords(deptCode) {
-  const query = buildOverpassDeptQuery(deptCode, 40);
+  const query = buildOverpassDeptQuery(deptCode, 30);
   let bestElements = null;
 
   for (const endpoint of OVERPASS_ENDPOINTS) {
-    const t0 = Date.now();
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const t0 = Date.now();
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 35000);
 
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-          "User-Agent": "toutpres-unifie-territoire/1.0",
-        },
-        body: `data=${encodeURIComponent(query)}`,
-      });
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          signal: controller.signal,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Accept: "application/json",
+            "User-Agent": "toutpres-unifie-territoire/1.0",
+          },
+          body: `data=${encodeURIComponent(query)}`,
+        });
 
-      if (!res.ok) {
-        warn(`Overpass KO (${endpoint}) : HTTP ${res.status} en ${Date.now() - t0} ms.`);
-        continue;
-      }
-
-      const json = await res.json();
-      const elements = Array.isArray(json?.elements) ? json.elements : [];
-      const remark = json?.remark ? String(json.remark).slice(0, 200) : null;
-
-      if (remark) {
-        warn(`Overpass remark (${endpoint}) : ${remark} (${elements.length} éléments).`);
-        if (!bestElements || elements.length > bestElements.length) {
-          bestElements = elements;
+        const rawText = await res.text();
+        if (!res.ok) {
+          warn(
+            `Overpass KO (${endpoint}, essai ${attempt + 1}/2) : HTTP ${res.status} en ${Date.now() - t0} ms.`
+          );
+          if ([429, 502, 503, 504].includes(res.status) && attempt === 0) {
+            await sleep(2500 + Math.floor(Math.random() * 1500));
+            continue;
+          }
+          break;
         }
-        continue;
-      }
 
-      log(`Overpass OK (${endpoint}) : ${elements.length} éléments en ${Date.now() - t0} ms.`);
-      return mapOsmElements(elements);
-    } catch (err) {
-      warn(
-        `Overpass erreur (${endpoint}) : ${err?.name === "AbortError" ? "timeout client" : err?.message || err}`
-      );
-    } finally {
-      clearTimeout(timer);
+        let json;
+        try {
+          json = JSON.parse(rawText);
+        } catch {
+          warn(
+            `Overpass réponse non-JSON (${endpoint}) : ${rawText.slice(0, 80).replace(/\s+/g, " ")}`
+          );
+          break;
+        }
+
+        const elements = Array.isArray(json?.elements) ? json.elements : [];
+        const remark = json?.remark ? String(json.remark).slice(0, 200) : null;
+
+        if (remark) {
+          warn(
+            `Overpass remark (${endpoint}) : ${remark} (${elements.length} éléments).`
+          );
+          if (!bestElements || elements.length > bestElements.length) {
+            bestElements = elements;
+          }
+          break;
+        }
+
+        log(
+          `Overpass OK (${endpoint}) : ${elements.length} éléments en ${Date.now() - t0} ms.`
+        );
+        return mapOsmElements(elements);
+      } catch (err) {
+        warn(
+          `Overpass erreur (${endpoint}, essai ${attempt + 1}/2) : ${err?.name === "AbortError" ? "timeout client" : err?.message || err}`
+        );
+        if (attempt === 0) {
+          await sleep(1500);
+          continue;
+        }
+        break;
+      } finally {
+        clearTimeout(timer);
+      }
     }
   }
 
   if (bestElements && bestElements.length > 0) {
-    warn(`Overpass : utilisation d'un résultat partiel (${bestElements.length} éléments).`);
+    warn(
+      `Overpass : utilisation d'un résultat partiel (${bestElements.length} éléments).`
+    );
     return mapOsmElements(bestElements);
   }
 
@@ -296,7 +332,9 @@ function mapOsmElements(elements) {
 
   for (const el of elements) {
     const tags = el?.tags || {};
-    const nom = cleanText(tags.name || tags.official_name || tags.alt_name || "");
+    const nom = cleanText(
+      tags.name || tags.official_name || tags.alt_name || ""
+    );
     const isTownhall = tags.amenity === "townhall";
     if (!isTownhall && !isMairieRecord({ nom })) continue;
 
@@ -376,7 +414,8 @@ function buildMairieItem({
     osmId,
     statutVerification,
     rattachement: "confirme",
-    motifRattachement: motifRattachement || `${sousType} implantée dans la commune`,
+    motifRattachement:
+      motifRattachement || `${sousType} implantée dans la commune`,
     source: sources[0],
     sources,
     dateCollecte: COLLECT_DATE,
@@ -530,6 +569,8 @@ export async function collectMairies(deptCode, communesBase) {
     };
   });
 
+  const sousTypeCounts = new Map();
+
   for (const entry of enriched) {
     if (!entry) continue;
     const { commune, nom, adresse, sourceType, osmId } = entry;
@@ -548,7 +589,12 @@ export async function collectMairies(deptCode, communesBase) {
           (entry.ownCoords &&
             typeof s.latitude === "number" &&
             typeof s.longitude === "number" &&
-            distanceKm(entry.latitude, entry.longitude, s.latitude, s.longitude) < 0.08)
+            distanceKm(
+              entry.latitude,
+              entry.longitude,
+              s.latitude,
+              s.longitude
+            ) < 0.08)
       );
       if (near) {
         near.sources.push(sourceFor("openstreetmap", osmId));
@@ -563,6 +609,8 @@ export async function collectMairies(deptCode, communesBase) {
       id = `${id}-${shortHash(dedupeKey)}`;
     }
     usedIds.add(id);
+
+    sousTypeCounts.set(sousType, (sousTypeCounts.get(sousType) || 0) + 1);
 
     siblings.push(
       buildMairieItem({
@@ -589,6 +637,7 @@ export async function collectMairies(deptCode, communesBase) {
     if (byInsee.has(commune.code)) continue;
     const nom = `Mairie de ${commune.nom}`;
     const id = `mairie-${commune.code}-${slugify(nom)}`;
+    sousTypeCounts.set("Mairie", (sousTypeCounts.get("Mairie") || 0) + 1);
     byInsee.set(commune.code, [
       buildMairieItem({
         id,
@@ -612,8 +661,12 @@ export async function collectMairies(deptCode, communesBase) {
     ]);
   }
 
+  const sousTypeSummary = [...sousTypeCounts.entries()]
+    .map(([k, v]) => `${k}:${v}`)
+    .join(", ");
+
   log(
-    `${byInsee.size} communes couvertes (SP: ${spRecords.length}, OSM: ${osmRecords.length}, rejetées sans commune: ${droppedNoCommune}).`
+    `${byInsee.size} communes couvertes (SP: ${spRecords.length}, OSM: ${osmRecords.length}, rejetées sans commune: ${droppedNoCommune}) [${sousTypeSummary}].`
   );
   return byInsee;
 }
