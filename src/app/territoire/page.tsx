@@ -530,7 +530,6 @@ function isStrictMairieService(srv: ServiceItem): boolean {
   const type = normalizeSearch(srv.type || "");
   const text = `${nom} ${sousType} ${type}`;
 
-  // Exclure explicitement les administrations, agences, établissements et services non-mairie
   if (
     /\b(cnfpt|ars|agence regionale|prefecture|sous prefecture|conseil departemental|conseil regional|urssaf|caf|cpam|france travail|pole emploi|tresorerie|finances publiques|gendarmerie|commissariat|police|la poste|bureau de poste|agence postale|hopital|clinique|tribunal|rectorat|inspection academique|chambre de commerce|chambre des metiers|chambre d agriculture|maison de sante|mediatheque|bibliotheque|musee|office de tourisme)\b/.test(
       nom
@@ -578,9 +577,6 @@ function isNonServiceNaturalArea(srv: ServiceItem): boolean {
 function resolveSousType(
   srv: Pick<ServiceItem, "categorie" | "nom" | "sousType" | "type" | "adresse">
 ): string | null {
-  if (srv.sousType && srv.sousType.trim()) {
-    return formatDisplayTitle(srv.sousType);
-  }
   const normNom = normalizeSearch(srv.nom);
   const normCat = normalizeSearch(srv.categorie);
 
@@ -592,6 +588,18 @@ function resolveSousType(
   if (normNom.includes("mairie annexe") || normNom.includes("annexe mairie")) {
     return "Mairie annexe";
   }
+
+  if (srv.sousType && srv.sousType.trim()) {
+    const formatted = formatDisplayTitle(srv.sousType);
+    if (
+      normalizeSearch(formatted) === "hotel" &&
+      normNom.includes("hotel de ville")
+    ) {
+      return "Hôtel de Ville";
+    }
+    return formatted;
+  }
+
   if (normCat.includes("tourisme")) {
     return "Lieu touristique";
   }
@@ -1101,7 +1109,9 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
       srv.implantationCommuneInsee !== srv.communeOrigineInsee
   );
   const distLabel = formatDistanceLabel(srv.distanceDepuisSelectionKm);
-  const { bg, text, Icon } = getCategoryVisual(srv.categorie);
+  const { bg, text, Icon } = getCategoryVisual(
+    isStrictMairieService(srv) ? "Mairie & démarches" : srv.categorie
+  );
 
   return (
     <article className="rounded-card bg-surface border border-line p-5 shadow-card space-y-3.5">
@@ -1721,16 +1731,16 @@ export default function TerritoirePage() {
     const spUrl =
       "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?" +
       new URLSearchParams({
-        where: `code_insee_commune="${insee}"`,
+        where: `code_insee_commune="${insee}" AND (search(nom, "mairie") OR search(nom, "hôtel de ville") OR search(nom, "proximité") OR search(nom, "secteur") OR search(nom, "quartier"))`,
         limit: "100",
       }).toString();
 
     const overpassQuery = hasCoords
       ? `
-[out:json][timeout:15];
+[out:json][timeout:20];
 (
   nwr["amenity"="townhall"](around:8000,${selectedCommune.lat},${selectedCommune.lon});
-  nwr["office"="government"]["name"~"(mairie|hôtel de ville|hotel de ville|proximité|proximite|secteur|quartier|annexe|antenne|déléguée|deleguee)",i](around:8000,${selectedCommune.lat},${selectedCommune.lon});
+  nwr["name"~"(mairie|hôtel de ville|hotel de ville)",i](around:8000,${selectedCommune.lat},${selectedCommune.lon});
 );
 out center tags;
 `.trim()
