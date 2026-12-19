@@ -1,39 +1,68 @@
 "use client";
 
-import { ExternalLink, MapPin, Navigation, Phone } from "lucide-react";
-import type { ServiceItem } from "./types";
+import {
+  BookOpen,
+  Building2,
+  Cross,
+  ExternalLink,
+  Info,
+  Mail,
+  MapPin,
+  Navigation,
+  Phone,
+  Shield,
+  Trash2,
+} from "lucide-react";
+import { CATEGORIES } from "./sources.library";
+import type { CategoryId, ServiceItem } from "./types";
 
-function phoneHref(raw?: string | null): string | null {
-  if (!raw) return null;
-  const digits = raw.replace(/[^+\d]/g, "");
-  return digits.length >= 8 ? digits : null;
+export function CategoryIcon({ id, className }: { id: "ALL" | CategoryId; className?: string }) {
+  switch (id) {
+    case "mairie":
+      return <Building2 className={className} aria-hidden />;
+    case "decheterie":
+      return <Trash2 className={className} aria-hidden />;
+    case "sante":
+      return <Cross className={className} aria-hidden />;
+    case "poste":
+      return <Mail className={className} aria-hidden />;
+    case "securite":
+      return <Shield className={className} aria-hidden />;
+    case "service_public":
+      return <Info className={className} aria-hidden />;
+    case "culture":
+      return <BookOpen className={className} aria-hidden />;
+    default:
+      return <MapPin className={className} aria-hidden />;
+  }
 }
 
 export function ServiceCard({ srv }: { srv: ServiceItem }) {
-  const tel = phoneHref(srv.telephone);
-  const mapsQuery = encodeURIComponent(
+  const cat = CATEGORIES.find((c) => c.id === srv.category) ?? CATEGORIES[0];
+  const telDigits = srv.telephone ? srv.telephone.replace(/[^+\d]/g, "") : "";
+  const telHref = telDigits.length >= 8 ? `tel:${telDigits}` : null;
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     srv.adresse ? `${srv.nom}, ${srv.adresse}` : `${srv.nom}, ${srv.commune}`
-  );
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+  )}`;
 
   return (
     <article className="rounded-card bg-surface border border-line p-5 shadow-card space-y-3">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="font-display text-card font-bold text-ink leading-snug">
-            {srv.nom}
-          </h3>
-          {srv.sousType && (
-            <p className="text-small font-semibold text-territoire mt-0.5">
-              {srv.sousType}
-            </p>
-          )}
-          {srv.adresse && (
-            <p className="text-small text-ink-soft mt-0.5 flex items-start gap-1.5">
-              <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-ink-soft" aria-hidden />
-              <span>{srv.adresse}</span>
-            </p>
-          )}
+        <div className="flex items-start gap-3 min-w-0">
+          <span
+            className={`w-11 h-11 rounded-[14px] ${cat.bg} ${cat.text} flex items-center justify-center shrink-0`}
+          >
+            <CategoryIcon id={srv.category} className="w-5 h-5" />
+          </span>
+          <div className="min-w-0">
+            <h3 className="font-display text-card font-bold text-ink leading-snug">
+              {srv.nom}
+            </h3>
+            {srv.sousType && (
+              <p className="text-small font-semibold text-territoire mt-0.5">{srv.sousType}</p>
+            )}
+            {srv.adresse && <p className="text-small text-ink-soft mt-0.5">{srv.adresse}</p>}
+          </div>
         </div>
 
         <div className="flex flex-col items-end gap-1 shrink-0">
@@ -56,10 +85,10 @@ export function ServiceCard({ srv }: { srv: ServiceItem }) {
         </p>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
-        {tel ? (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {telHref ? (
           <a
-            href={`tel:${tel}`}
+            href={telHref}
             className="min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition"
           >
             <Phone className="w-4 h-4" aria-hidden />
@@ -91,7 +120,7 @@ export function ServiceCard({ srv }: { srv: ServiceItem }) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
           >
-            <span>Site</span>
+            <span>Site officiel</span>
             <ExternalLink className="w-3.5 h-3.5" aria-hidden />
           </a>
         )}
