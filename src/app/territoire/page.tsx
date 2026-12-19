@@ -383,12 +383,18 @@ function getBasePath(): string {
   return (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 }
 
+function isInseeCode(val?: string | null): boolean {
+  return typeof val === "string" && /^\d{5}$/.test(val.trim());
+}
+
 function resolveDeptCodeFromCommune(
   insee?: string | null,
   codePostal?: string | null,
   explicitDept?: string | null
 ): string {
-  if (explicitDept && explicitDept.trim()) return explicitDept.trim();
+  if (explicitDept && /^[0-9A-Za-z]{2,3}$/.test(explicitDept.trim())) {
+    return explicitDept.trim();
+  }
   const cleanInsee = (insee || "").trim();
   if (/^(97|98)\d{3}$/.test(cleanInsee)) return cleanInsee.slice(0, 3);
   if (/^\d{5}$/.test(cleanInsee)) return cleanInsee.slice(0, 2);
@@ -610,7 +616,7 @@ function isServiceOnSelectedCommune(
   const implInsee = (srv.implantationCommuneInsee || "").trim();
   const originInsee = (srv.communeOrigineInsee || "").trim();
   if (
-    /^\d{5}$/.test(selectedCommune.insee) &&
+    isInseeCode(selectedCommune.insee) &&
     (implInsee === selectedCommune.insee ||
       (!implInsee && originInsee === selectedCommune.insee))
   ) {
@@ -622,6 +628,21 @@ function isServiceOnSelectedCommune(
   return Boolean(
     normSelected &&
       (normImpl === normSelected || (!normImpl && normOrigin === normSelected))
+  );
+}
+
+function doesDetailMatchSelectedCommune(
+  detail: CommuneDetailPayload,
+  selected: CommuneIndexItem
+): boolean {
+  const detailInsee = detail.insee.trim();
+  const selectedInsee = selected.insee.trim();
+  if (isInseeCode(detailInsee) && isInseeCode(selectedInsee)) {
+    return detailInsee === selectedInsee;
+  }
+  return (
+    Boolean(detail.nom && selected.nom) &&
+    normalizeSearch(detail.nom) === normalizeSearch(selected.nom)
   );
 }
 
@@ -1141,7 +1162,14 @@ export default function TerritoirePage() {
 
   const communeAbortRef = useRef<AbortController | null>(null);
   const syncedLocKeyRef = useRef<string>("");
+  const detailRequestIdRef = useRef<number>(0);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      syncedLocKeyRef.current = "";
+    };
+  }, []);
 
   useEffect(() => {
     const lat = localisation?.lat;
@@ -1171,11 +1199,13 @@ export default function TerritoirePage() {
           ? locRecord.cp.trim()
           : "";
     const rawDept =
-      typeof locRecord?.departement === "string"
-        ? locRecord.departement.trim()
-        : "";
+      typeof locRecord?.codeDepartement === "string"
+        ? locRecord.codeDepartement.trim()
+        : typeof locRecord?.departement === "string"
+          ? locRecord.departement.trim()
+          : "";
 
-    const locKey = `${localisation?.source || ""}|${commune}|${rawInsee}|${
+    const locKey = `${localisation?.source || ""}|${commune}|${rawInsee}|${rawCp}|${rawDept}|${
       hasCoords ? `${lat.toFixed(4)}|${lon.toFixed(4)}` : "no-coords"
     }`;
     if (syncedLocKeyRef.current === locKey) return;
@@ -1187,9 +1217,15 @@ export default function TerritoirePage() {
     setPickerOpen(false);
     setCommuneError(null);
 
-    // Déblocage immédiat : évite de rester bloqué sur "Chargement de votre position…"
+    // Déblocage immédiat sans écraser des coordonnées valides déjà résolues
     setSelectedCommune((prev) => {
-      if (prev && prev.nom.toLowerCase() === cleanName.toLowerCase()) {
+      if (
+        prev &&
+        isInseeCode(prev.insee) &&
+        normalizeSearch(prev.nom) === normalizeSearch(cleanName) &&
+        prev.lat !== 0 &&
+        prev.lon !== 0
+      ) {
         return prev;
       }
       return {
@@ -1198,14 +1234,15 @@ export default function TerritoirePage() {
         nom: cleanName,
         codePostal: rawCp,
         departementCode: deptCode,
-        lat: hasCoords ? lat : 0,
-        lon: hasCoords ? lon : 0,
+        lat: hasCoords ? lat : prev?.lat ?? 0,
+        lon: hasCoords ? lon : prev?.lon ?? 0,
       };
     });
+
     if (deptCode) setSelectedDept(deptCode);
     if (hasCoords) {
       setUserCoords({ lat, lon });
-      if (/^\d{5}$/.test(rawInsee)) return;
+      if (isInseeCode(rawInsee)) return;
     }
 
     const controller = new AbortController();
@@ -1227,7 +1264,9 @@ export default function TerritoirePage() {
             boost: "population",
             limit: "1",
           });
-          if (deptCode) params.set("codeDepartement", deptCode);
+          if (deptCode && /^\d{2,3}$/.test(deptCode)) {
+            params.set("codeDepartement", deptCode);
+          }
           return `https://geo.api.gouv.fr/communes?${params.toString()}`;
         })();
 
@@ -1352,12 +1391,14 @@ export default function TerritoirePage() {
     }
 
     if (!selectedCommune) {
+      detailRequestIdRef.current += 1;
       setCommuneDetail(null);
       setCommuneLoading(false);
       setCommuneError(null);
       return;
     }
 
+    const requestId = ++detailRequestIdRef.current;
     const controller = new AbortController();
     communeAbortRef.current = controller;
     const targetInsee = selectedCommune.insee.trim();
@@ -1373,7 +1414,7 @@ export default function TerritoirePage() {
 
     const cacheBust = Math.floor(Date.now() / (5 * 60 * 1000));
     const staticUrl =
-      deptCode && /^\d{5}$/.test(targetInsee)
+      deptCode && isInseeCode(targetInsee)
         ? `${basePath}/data/dept-${deptCode.toLowerCase()}/communes/${targetInsee}.json?v=${cacheBust}`
         : null;
 
@@ -1409,7 +1450,7 @@ export default function TerritoirePage() {
 
     const supabasePromise = withTimeout(
       (async (): Promise<SupabaseServiceRow[]> => {
-        if (!supabase || !/^\d{5}$/.test(targetInsee)) return [];
+        if (!supabase || !isInseeCode(targetInsee)) return [];
         try {
           const { data: dbRows, error: dbError } = await supabase
             .from("territoire_services")
@@ -1433,7 +1474,13 @@ export default function TerritoirePage() {
 
     Promise.all([staticPromise, supabasePromise])
       .then(([json, dbRows]) => {
-        if (disposed || controller.signal.aborted) return;
+        if (
+          disposed ||
+          controller.signal.aborted ||
+          requestId !== detailRequestIdRef.current
+        ) {
+          return;
+        }
 
         const extraServices: ServiceItem[] = dbRows.map((row) => ({
           idService: row.id,
@@ -1472,7 +1519,12 @@ export default function TerritoirePage() {
         });
       })
       .catch((e) => {
-        if (disposed || controller.signal.aborted || e?.name === "AbortError") {
+        if (
+          disposed ||
+          controller.signal.aborted ||
+          e?.name === "AbortError" ||
+          requestId !== detailRequestIdRef.current
+        ) {
           return;
         }
         setCommuneDetail({
@@ -1494,7 +1546,7 @@ export default function TerritoirePage() {
         );
       })
       .finally(() => {
-        if (!disposed) {
+        if (!disposed && requestId === detailRequestIdRef.current) {
           setCommuneLoading(false);
         }
       });
@@ -1568,7 +1620,7 @@ export default function TerritoirePage() {
     if (
       !selectedCommune ||
       !communeDetail ||
-      communeDetail.insee.trim() !== selectedCommune.insee.trim()
+      !doesDetailMatchSelectedCommune(communeDetail, selectedCommune)
     ) {
       return {
         communeServices: [] as DisplayServiceItem[],
@@ -1927,7 +1979,8 @@ export default function TerritoirePage() {
   const isWaitingForDetail =
     Boolean(selectedCommune) &&
     communeLoading &&
-    communeDetail?.insee.trim() !== selectedCommune?.insee.trim();
+    (!communeDetail ||
+      !doesDetailMatchSelectedCommune(communeDetail, selectedCommune));
 
   return (
     <div className="bg-sable text-ink font-sans">
