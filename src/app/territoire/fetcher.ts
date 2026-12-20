@@ -32,7 +32,9 @@ export function distanceKm(
   lat2?: number | null,
   lon2?: number | null
 ): number {
-  if (typeof lat2 !== "number" || typeof lon2 !== "number") return Number.POSITIVE_INFINITY;
+  if (typeof lat2 !== "number" || typeof lon2 !== "number") {
+    return Number.POSITIVE_INFINITY;
+  }
   const toRad = (d: number) => (d * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
   const dLon = toRad(lon2 - lon1);
@@ -64,26 +66,43 @@ function rememberCommune(cacheKey: string, services: ServiceItem[]) {
   communeCache.set(cacheKey, services);
 }
 
+function inferCategoryFromServicePublic(nom: string, typeLabel?: string): CategoryId {
+  const n = normalizeText(`${nom} ${typeLabel || ""}`);
+  if (n.includes("decheter")) return "decheterie";
+  if (n.includes("france services") || n.includes("msap")) return "service_public";
+  if (n.includes("gendarmerie") || n.includes("commissariat") || n.includes("police")) {
+    return "securite";
+  }
+  if (n.includes("poste") || n.includes("courrier")) return "poste";
+  if (n.includes("office de tourisme") || n.includes("tourisme")) return "tourisme";
+  if (n.includes("bibliotheque") || n.includes("mediatheque") || n.includes("conservatoire")) {
+    return "culture";
+  }
+  if (n.includes("hopital") || n.includes("clinique") || n.includes("sante") || n.includes("ars")) {
+    return "sante";
+  }
+  return "mairie";
+}
+
 async function loadDeptIndex(deptCode: string): Promise<DeptIndexEntry[]> {
   const key = deptCode.trim().toLowerCase();
   if (!key) return [];
   if (indexCache.has(key)) return indexCache.get(key)!;
-  if (missingIndexCache.has(key)) return [];
 
   try {
     const res = await fetch(`${getBasePath()}/data/territoire/dept-${key}/index.json`, {
-      cache: "force-cache",
+      cache: missingIndexCache.has(key) ? "no-store" : "force-cache",
     });
     if (!res.ok) {
       missingIndexCache.add(key);
       return [];
     }
+    missingIndexCache.delete(key);
     const data = (await res.json()) as DeptIndexPayload;
     const rows = Array.isArray(data?.communes) ? data.communes : [];
     indexCache.set(key, rows);
     return rows;
   } catch {
-    missingIndexCache.add(key);
     return [];
   }
 }
@@ -98,15 +117,60 @@ async function loadCommuneServices(deptCode: string, insee: string): Promise<Ser
   try {
     const res = await fetch(
       `${getBasePath()}/data/territoire/dept-${dept}/communes/${code}.json`,
-      { cache: "force-cache" }
+      { cache: "no-store" }
     );
     if (!res.ok) return [];
     const data = (await res.json()) as CommuneSnapshotPayload;
     const rows = Array.isArray(data?.services) ? data.services : [];
-    rememberCommune(cacheKey, rows);
+    if (rows.length > 0) {
+      rememberCommune(cacheKey, rows);
+    }
     return rows;
   } catch {
     return [];
+  }
+}
+
+async function fetchFallbackServicePublicCommune(commune: CommuneRef): Promise<ServiceItem[]> {
+  if (!/^[0-9A-Z]{5}$/i.test(commune.insee)) return [];
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const url =
+      "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?" +
+      new URLSearchParams({
+        where: `code_insee_commune="${commune.insee.trim().toUpperCase()}"`,
+        limit: "60",
+      }).toString();
+    const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+    if (!res.ok) return [];
+    const json = await res.json();
+    const rows = Array.isArray(json?.results) ? json.results : [];
+    return rows
+      .map((r: Record<string, unknown>, i: number) => {
+        const nom = String(r.nom || "").trim();
+        if (!nom) return null;
+        const lat = typeof r.latitude === "number" ? r.latitude : null;
+        const lon = typeof r.longitude === "number" ? r.longitude : null;
+        return {
+          id: `live-sp-${String(r.id || i)}`,
+          category: inferCategoryFromServicePublic(nom, String(r.pivot || "")),
+          nom,
+          adresse: typeof r.adresse === "string" ? r.adresse : "",
+          commune: String(r.nom_commune || commune.nom),
+          codeInsee: commune.insee,
+          telephone: typeof r.telephone === "string" ? r.telephone : null,
+          siteWeb: typeof r.site_internet === "string" ? r.site_internet : null,
+          lat,
+          lon,
+          sourceLabel: "Service-Public (repli direct)",
+        } satisfies ServiceItem;
+      })
+      .filter((x): x is ServiceItem => Boolean(x));
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -142,12 +206,21 @@ export async function getTerritoryServices(
       }
     }
     await Promise.all(
-      Array.from({ length: Math.min(NEIGHBOR_CONCURRENCY, neighborInsees.length) }, () => worker())
+      Array.from(
+        { length: Math.min(NEIGHBOR_CONCURRENCY, neighborInsees.length) },
+        () => worker()
+      )
     );
     neighborServices = batches.flat();
   }
 
-  const raw = [...MANUAL_SERVICES, ...ownServices, ...neighborServices];
+  let fromSnapshot = ownServices.length > 0 || neighborServices.length > 0;
+  let fallbackServices: ServiceItem[] = [];
+  if (!fromSnapshot) {
+    fallbackServices = await fetchFallbackServicePublicCommune(commune);
+  }
+
+  const raw = [...MANUAL_SERVICES, ...ownServices, ...neighborServices, ...fallbackServices];
   const seen = new Set<string>();
   const out: ServiceItem[] = [];
 
@@ -193,6 +266,6 @@ export async function getTerritoryServices(
 
   return {
     items: filtered,
-    fromSnapshot: ownServices.length > 0 || neighborServices.length > 0,
+    fromSnapshot,
   };
 }
