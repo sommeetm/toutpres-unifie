@@ -24,6 +24,7 @@
     "maxExpandDistanceKm": 100,
     "expandStepKm": 5,
     "maxSuggestions": 8,
+    "servicePublicMairieLimit": 50,
     "detailFetchTimeoutMs": 10000,
     "neighborFetchConcurrency": 6,
     "maxNeighborCommunes": 45,
@@ -60,6 +61,49 @@
     { "id": "Tourisme", "label": "Tourisme" },
     { "id": "Culture", "label": "Culture" }
   ],
+  "searchConfig": {
+    "excludedOrgPattern": "\\b(cnfpt|ars|agence regionale|prefecture|sous prefecture|conseil departemental|conseil regional|urssaf|caf|cpam|france travail|pole emploi|tresorerie|finances publiques|gendarmerie|commissariat|police|la poste|bureau de poste|agence postale|hopital|clinique|tribunal|rectorat|inspection academique|chambre de commerce|chambre des metiers|chambre d agriculture|maison de sante|mediatheque|bibliotheque|musee|office de tourisme|camping|selarl|scp|scm)\\b",
+    "ignoredCategoryLabels": ["sante"],
+    "defaultTourismLabel": "Lieu touristique",
+    "personNameMinParts": 2,
+    "personNameMaxParts": 4,
+    "distanceTieThresholdKm": 0.2
+  },
+  "mairieMatchers": {
+    "excludedOrgPattern": "\\b(cnfpt|ars|agence regionale|prefecture|sous prefecture|conseil departemental|conseil regional|urssaf|caf|cpam|france travail|pole emploi|tresorerie|finances publiques|gendarmerie|commissariat|police|la poste|bureau de poste|agence postale|hopital|clinique|tribunal|rectorat|inspection academique|chambre de commerce|chambre des metiers|chambre d agriculture|maison de sante|mediatheque|bibliotheque|musee|office de tourisme)\\b",
+    "strictMairiePattern": "\\b(mairie|hotel de ville|mairie annexe|mairie de quartier|mairie de secteur|mairie de proximite|mairie deleguee|mairie d arrondissement|antenne mairie|antenne de mairie|annexe municipale|bureau municipal|secteur (centre|nord|est|ouest|sud))\\b",
+    "servicePublicWhereKeywords": [
+      "mairie",
+      "hôtel de ville",
+      "proximité",
+      "secteur",
+      "quartier",
+      "annexe",
+      "antenne"
+    ],
+    "overpassNameRegex": "(mairie|hôtel de ville|hotel de ville|proximité|proximite|secteur)",
+    "sousTypeRules": [
+      { "pattern": "hotel de ville", "label": "Hôtel de Ville" },
+      { "pattern": "mairie de proximite", "label": "Mairie de proximité" },
+      { "pattern": "mairie de secteur", "label": "Mairie de secteur" },
+      { "pattern": "mairie de quartier", "label": "Mairie de quartier" },
+      { "pattern": "mairie deleguee", "label": "Mairie déléguée" },
+      { "pattern": "mairie annexe|annexe mairie", "label": "Mairie annexe" }
+    ],
+    "rankRules": [
+      { "pattern": "hotel de ville", "rank": 0 },
+      { "pattern": "proximite|secteur", "rank": 2 },
+      { "pattern": "quartier", "rank": 3 },
+      { "pattern": "deleguee", "rank": 4 },
+      { "pattern": "annexe|antenne", "rank": 5 },
+      { "pattern": "arrondissement", "rank": 6 }
+    ],
+    "primaryMairiePrefixPattern": "^mairie\\s*[-–—]|^mairie de\\s+",
+    "antennaTokensPattern": "proximite|secteur|quartier|annexe|antenne|deleguee",
+    "primaryMairieRank": 1,
+    "fallbackMairieRank": 7,
+    "hotelToken": "hotel"
+  },
   "synonymGroups": [
     ["decheterie", "dechetter", "dechets", "dechet", "environnement", "ordures", "recyclage"],
     ["gendarmerie", "commissariat", "police", "police municipale", "securite", "brigade"],
