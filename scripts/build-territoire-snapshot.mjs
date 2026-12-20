@@ -64,6 +64,17 @@ function isSourceEnabled(cfg, sourceKey) {
   return Boolean(cfg?.sources?.[sourceKey]?.enabled);
 }
 
+function formatErrorDetail(err) {
+  if (!err) return "erreur inconnue";
+  const parts = [err.name, err.message];
+  const cause = err.cause;
+  if (cause && typeof cause === "object") {
+    if (cause.code) parts.push(`code=${cause.code}`);
+    if (cause.message && cause.message !== err.message) parts.push(cause.message);
+  }
+  return parts.filter(Boolean).join(" · ");
+}
+
 function parseJsonIfArrayString(value) {
   if (Array.isArray(value)) return value;
   if (typeof value !== "string") return null;
@@ -326,11 +337,30 @@ function getOverpassEndpoints(cfg) {
   return Array.from(new Set([...list, ...single].filter(Boolean)));
 }
 
-async function fetchOverpassTileWithFallback(endpoints, query, cfg) {
-  let lastErr;
-  for (const endpoint of endpoints) {
+function createOverpassState(cfg) {
+  const streakLimit = Math.max(1, Number(cfg?.limits?.overpassDeadMirrorStreak ?? 3) || 3);
+  return {
+    streakLimit,
+    failStreaks: new Map(),
+    disabledMirrors: new Set(),
+    loggedDisabled: new Set(),
+  };
+}
+
+async function fetchOverpassTileWithFallback(endpoints, query, cfg, state) {
+  const deadStreakLimit = state?.streakLimit ?? 3;
+  const fallbackRetries = Math.max(0, Number(cfg?.limits?.overpassFallbackRetries ?? 0) || 0);
+  const primaryRetries = Math.max(0, Number(cfg?.limits?.overpassRetries ?? 1) || 1);
+  const timeoutMs = Math.min(Number(cfg?.limits?.overpassTimeoutMs ?? 30000) || 30000, 35000);
+  const failures = [];
+
+  for (let i = 0; i < endpoints.length; i++) {
+    const endpoint = endpoints[i];
+    if (state?.disabledMirrors.has(endpoint)) continue;
+
+    const retries = i === 0 ? primaryRetries : fallbackRetries;
     try {
-      return await fetchJsonWithRetry(
+      const json = await fetchJsonWithRetry(
         endpoint,
         {
           method: "POST",
@@ -340,34 +370,57 @@ async function fetchOverpassTileWithFallback(endpoints, query, cfg) {
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cfg.limits.overpassTimeoutMs,
-        cfg.limits.overpassRetries
+        timeoutMs,
+        retries
       );
+      state?.failStreaks.set(endpoint, 0);
+      return json;
     } catch (err) {
-      lastErr = err;
+      const detail = formatErrorDetail(err);
+      failures.push(`${new URL(endpoint).host}: ${detail}`);
+      const nextStreak = (state?.failStreaks.get(endpoint) || 0) + 1;
+      state?.failStreaks.set(endpoint, nextStreak);
+      if (state && nextStreak >= deadStreakLimit) {
+        state.disabledMirrors.add(endpoint);
+        if (!state.loggedDisabled.has(endpoint)) {
+          state.loggedDisabled.add(endpoint);
+          console.warn(`[territoire] Miroir Overpass désactivé après ${nextStreak} échecs : ${endpoint}`);
+        }
+      }
     }
   }
-  throw lastErr || new Error("Aucun miroir Overpass disponible");
+
+  throw new Error(failures.length ? failures.join(" | ") : "Aucun miroir Overpass disponible");
 }
 
-async function fetchOverpassDept(communes, selectors, category, sourceLabel, cfg) {
+async function fetchOverpassDept(communes, selectors, category, sourceLabel, cfg, state = null) {
   const tiles = splitCommunesIntoTiles(communes, cfg.limits.overpassTileMaxCommunes);
   if (tiles.length === 0) return [];
   const endpoints = getOverpassEndpoints(cfg);
   if (endpoints.length === 0) return [];
 
+  const activeState = state || createOverpassState(cfg);
+  if (activeState.disabledMirrors.size >= endpoints.length) {
+    return [];
+  }
+
   const byInsee = new Map(communes.map((c) => [c.insee, c]));
   const items = [];
 
   for (const tile of tiles) {
+    if (activeState.disabledMirrors.size >= endpoints.length) {
+      console.warn(`[territoire] Overpass ${category} : tous les miroirs sont hors service, abandon.`);
+      break;
+    }
+
     const bbox = computeBbox(tile, cfg.limits.overpassBboxPaddingDeg);
-    const timeoutSec = Math.max(10, Math.round(cfg.limits.overpassTimeoutMs / 1000) - 10);
+    const timeoutSec = Math.max(10, Math.round(Math.min(cfg.limits.overpassTimeoutMs, 35000) / 1000) - 5);
     const query = `[out:json][timeout:${timeoutSec}];(${selectors
       .map((sel) => `${sel}(${bbox});`)
       .join("")});out center tags;`;
 
     try {
-      const json = await fetchOverpassTileWithFallback(endpoints, query, cfg);
+      const json = await fetchOverpassTileWithFallback(endpoints, query, cfg, activeState);
 
       const els = Array.isArray(json?.elements) ? json.elements : [];
       for (const el of els) {
@@ -594,6 +647,7 @@ async function runCheckMode(insee, cfg) {
   };
   const allowedInsee = new Set(communes.map((c) => c.insee));
   const sampleLimit = cfg.limits?.checkSampleLimit || 5;
+  const overpassState = createOverpassState(cfg);
 
   console.log(`[check] Commune cible : ${commune.nom} (${commune.insee}, CP ${commune.codePostal || "n/a"})`);
 
@@ -618,7 +672,8 @@ async function runCheckMode(insee, cfg) {
           cfg.overpassSelectors.decheterie,
           "decheterie",
           "OpenStreetMap",
-          cfg
+          cfg,
+          overpassState
         ),
     ],
     ["sirene", () => fetchSireneHealthForCommune(commune, allowedInsee, cfg)],
@@ -640,7 +695,7 @@ async function runCheckMode(insee, cfg) {
       );
     } catch (err) {
       const ms = Date.now() - t0;
-      console.warn(`[check] ${key} (enabled=${enabled}) : ERREUR en ${ms}ms — ${err.message}`);
+      console.warn(`[check] ${key} (enabled=${enabled}) : ERREUR en ${ms}ms — ${formatErrorDetail(err)}`);
     }
   }
 }
@@ -685,12 +740,13 @@ async function buildDepartment(rawDeptCode, cfg) {
         );
         collected.push(...rows);
       } catch (err) {
-        console.warn(`[territoire] ${deptCode} · sp-${category} ignoré: ${err.message}`);
+        console.warn(`[territoire] ${deptCode} · sp-${category} ignoré: ${formatErrorDetail(err)}`);
       }
     }
   }
 
   if (isSourceEnabled(cfg, "overpass")) {
+    const overpassState = createOverpassState(cfg);
     for (const [category, selectors] of Object.entries(cfg.overpassSelectors)) {
       try {
         const rows = await fetchOverpassDept(
@@ -698,11 +754,12 @@ async function buildDepartment(rawDeptCode, cfg) {
           selectors,
           category,
           cfg.sources.overpass?.label || "OpenStreetMap",
-          cfg
+          cfg,
+          overpassState
         );
         collected.push(...rows);
       } catch (err) {
-        console.warn(`[territoire] ${deptCode} · osm-${category} ignoré: ${err.message}`);
+        console.warn(`[territoire] ${deptCode} · osm-${category} ignoré: ${formatErrorDetail(err)}`);
       }
     }
   }
@@ -749,7 +806,7 @@ async function buildDepartment(rawDeptCode, cfg) {
           const rows = await fn(c, cfg);
           collected.push(...rows);
         } catch (err) {
-          console.warn(`[territoire] ${deptCode} · ${key} (${c.insee}) ignoré: ${err.message}`);
+          console.warn(`[territoire] ${deptCode} · ${key} (${c.insee}) ignoré: ${formatErrorDetail(err)}`);
         }
         await sleep(cfg.limits.sireneWorkerDelayMs);
       }
