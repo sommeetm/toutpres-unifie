@@ -1,4 +1,4 @@
-import territoryConfig from "../../../config/territoire.config.json";
+import territoryConfig from "../../config/territoire.config.json";
 import { MANUAL_SERVICES } from "./manual.services";
 import type { CategoryId, CommuneRef, ServiceItem } from "./types";
 
