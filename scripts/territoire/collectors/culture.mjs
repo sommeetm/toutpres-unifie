@@ -9,7 +9,7 @@ import {
   normalizeKeyPart,
   slugify,
 } from "../lib/formatters.mjs";
-import { fetchTextWithRetry, fetchWithRetry } from "../lib/io.mjs";
+import { fetchTextWithRetry, fetchWithRetry, sleep } from "../lib/io.mjs";
 import {
   haversineKm,
   resolveCommuneByCoords,
@@ -25,8 +25,18 @@ const CONCURRENCY = 6;
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
+  "https://lz4.overpass-api.fr/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
 ];
+const overpassDeadEndpoints = new Set();
+
+function formatErrorMessage(err) {
+  if (err instanceof Error && err.message) return err.message;
+  if (err && typeof err === "object" && "message" in err && err.message) {
+    return String(err.message);
+  }
+  return String(err ?? "erreur inconnue");
+}
 
 // Helpers partagés avec tourisme.mjs
 export function norm(str) {
@@ -73,7 +83,12 @@ export async function getJson(url, options = {}) {
     cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
     fetchOptions,
   });
-  return res.json();
+  const text = await res.text();
+  const trimmed = text.trim();
+  if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+    throw new Error(`Réponse non-JSON (${trimmed.slice(0, 40).replace(/\s+/g, " ")})`);
+  }
+  return JSON.parse(trimmed);
 }
 
 export function parseCsv(text) {
@@ -224,11 +239,12 @@ async function writeCultureCache(deptCode, elements) {
 async function queryOverpass(query, label) {
   const body = new URLSearchParams({ data: query }).toString();
   for (const url of OVERPASS_ENDPOINTS) {
+    if (overpassDeadEndpoints.has(url)) continue;
     try {
       const json = await getJson(url, {
         body,
-        retries: 1,
-        timeoutMs: 70000,
+        retries: 0,
+        timeoutMs: 35000,
         label,
         cacheNamespace: "culture-overpass-v2",
         cacheMaxAgeMs: 24 * 3600 * 1000,
@@ -236,8 +252,13 @@ async function queryOverpass(query, label) {
       if (Array.isArray(json.elements) && json.elements.length > 0) {
         return json.elements;
       }
-    } catch {
-      // Essayer l'instance suivante
+    } catch (err) {
+      const msg = formatErrorMessage(err);
+      console.warn(`[${CATEGORY_LABEL} OSM] ${url} : ${msg}`);
+      if (/\b(429|502|503|504|non-json|timeout|aborted|fetch failed)\b/i.test(msg)) {
+        overpassDeadEndpoints.add(url);
+      }
+      await sleep(400);
     }
   }
   return [];
@@ -257,8 +278,9 @@ async function fetchOsmCulture(deptCode, communesBase) {
   }
 
   for (let i = 0; i < selectors.length; i++) {
+    if (overpassDeadEndpoints.size >= OVERPASS_ENDPOINTS.length) break;
     const elements = await queryOverpass(
-      `[out:json][timeout:60];${selectors[i]}`,
+      `[out:json][timeout:30];${selectors[i]}`,
       `Culture OSM (${deptCode}, stratégie ${i + 1})`
     );
     if (elements.length > 0) {
