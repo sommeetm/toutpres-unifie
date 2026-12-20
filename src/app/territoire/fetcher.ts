@@ -151,7 +151,7 @@ async function fetchFallbackServicePublicCommune(commune: CommuneRef): Promise<S
     const json = await res.json();
     const rows = Array.isArray(json?.results) ? json.results : [];
     return rows
-      .map((r: Record<string, unknown>, i: number) => {
+      .map((r: Record<string, unknown>, i: number): ServiceItem | null => {
         const nom = String(r.nom || "").trim();
         if (!nom) return null;
         return {
@@ -166,9 +166,9 @@ async function fetchFallbackServicePublicCommune(commune: CommuneRef): Promise<S
           lat: typeof r.latitude === "number" ? r.latitude : null,
           lon: typeof r.longitude === "number" ? r.longitude : null,
           sourceLabel: "Service-Public",
-        } satisfies ServiceItem;
+        };
       })
-      .filter((x): x is ServiceItem => Boolean(x));
+      .filter((x: ServiceItem | null): x is ServiceItem => x !== null);
   } catch {
     return [];
   } finally {
