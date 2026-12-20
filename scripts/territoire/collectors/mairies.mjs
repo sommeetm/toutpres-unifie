@@ -24,12 +24,22 @@ const SP_CACHE_MS = 6 * 3600 * 1000;
 
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
   "https://lz4.overpass-api.fr/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
 ];
+const overpassDeadEndpoints = new Set();
 
 const log = (...args) => console.log("[mairies]", ...args);
 const warn = (...args) => console.warn("[mairies]", ...args);
+
+function formatErrorMessage(err) {
+  if (err instanceof Error && err.message) return err.message;
+  if (err && typeof err === "object" && "message" in err && err.message) {
+    return String(err.message);
+  }
+  return String(err ?? "erreur inconnue");
+}
 
 function normalizeText(value) {
   return cleanText(value || "")
@@ -240,64 +250,69 @@ out center tags;
 }
 
 async function fetchOsmMairiesRecords(deptCode) {
-  const query = buildOverpassDeptQuery(deptCode, 30);
+  const query = buildOverpassDeptQuery(deptCode, 25);
   let bestElements = null;
 
   for (const endpoint of OVERPASS_ENDPOINTS) {
-    for (let attempt = 0; attempt < 2; attempt += 1) {
-      const t0 = Date.now();
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 35000);
+    if (overpassDeadEndpoints.has(endpoint)) continue;
+    const t0 = Date.now();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
 
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          signal: controller.signal,
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            Accept: "application/json",
-            "User-Agent": "toutpres-unifie-territoire/1.0",
-          },
-          body: `data=${encodeURIComponent(query)}`,
-        });
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Accept: "application/json",
+          "User-Agent": "toutpres-unifie-territoire/1.0",
+        },
+        body: `data=${encodeURIComponent(query)}`,
+      });
 
-        const rawText = await res.text();
-        if (!res.ok) {
-          warn(
-            `Overpass KO (${endpoint}, essai ${attempt + 1}/2) : HTTP ${res.status} en ${Date.now() - t0} ms.`
-          );
-          if ([429, 502, 503, 504].includes(res.status) && attempt === 0) {
-            await sleep(2500 + Math.floor(Math.random() * 1500));
-            continue;
-          }
-          break;
+      const rawText = await res.text();
+      if (!res.ok) {
+        const msg = `HTTP ${res.status} en ${Date.now() - t0} ms`;
+        warn(`Overpass KO (${endpoint}) : ${msg}`);
+        if ([429, 502, 503, 504].includes(res.status)) {
+          overpassDeadEndpoints.add(endpoint);
         }
-
-        const json = JSON.parse(rawText);
-        const elements = Array.isArray(json?.elements) ? json.elements : [];
-        if (json?.remark) {
-          if (!bestElements || elements.length > bestElements.length) {
-            bestElements = elements;
-          }
-          break;
-        }
-
-        log(
-          `Overpass OK (${endpoint}) : ${elements.length} éléments en ${Date.now() - t0} ms.`
-        );
-        return mapOsmElements(elements);
-      } catch (err) {
-        warn(
-          `Overpass erreur (${endpoint}, essai ${attempt + 1}/2) : ${err?.name === "AbortError" ? "timeout client" : err?.message || err}`
-        );
-        if (attempt === 0) {
-          await sleep(1500);
-          continue;
-        }
-        break;
-      } finally {
-        clearTimeout(timer);
+        continue;
       }
+
+      const trimmed = rawText.trim();
+      if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+        warn(
+          `Overpass non-JSON (${endpoint}) : ${trimmed.slice(0, 40).replace(/\s+/g, " ")}`
+        );
+        overpassDeadEndpoints.add(endpoint);
+        continue;
+      }
+
+      const json = JSON.parse(trimmed);
+      const elements = Array.isArray(json?.elements) ? json.elements : [];
+      if (json?.remark) {
+        if (!bestElements || elements.length > bestElements.length) {
+          bestElements = elements;
+        }
+        continue;
+      }
+
+      log(
+        `Overpass OK (${endpoint}) : ${elements.length} éléments en ${Date.now() - t0} ms.`
+      );
+      return mapOsmElements(elements);
+    } catch (err) {
+      const isAbort = err?.name === "AbortError";
+      const msg = isAbort ? "timeout client" : formatErrorMessage(err);
+      warn(`Overpass erreur (${endpoint}) : ${msg}`);
+      if (isAbort || /\b(fetch failed|429|502|503|504|timeout|aborted)\b/i.test(msg)) {
+        overpassDeadEndpoints.add(endpoint);
+      }
+      await sleep(500);
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -427,11 +442,11 @@ export async function collectMairies(deptCode, communesBase) {
   const spRecords =
     spRes.status === "fulfilled"
       ? spRes.value
-      : (warn("SP en échec :", spRes.reason?.message || spRes.reason), []);
+      : (warn("SP en échec :", formatErrorMessage(spRes.reason)), []);
   const osmRecords =
     osmRes.status === "fulfilled"
       ? osmRes.value
-      : (warn("OSM en échec :", osmRes.reason?.message || osmRes.reason), []);
+      : (warn("OSM en échec :", formatErrorMessage(osmRes.reason)), []);
 
   if (spRes.status === "rejected" && osmRes.status === "rejected") {
     throw spRes.reason;
