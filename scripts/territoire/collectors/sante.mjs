@@ -20,6 +20,10 @@ const MAX_BAN_BUDGET_MS = 45_000;
 const OSM_ENRICH_TTL_MS = 14 * 24 * 3600 * 1000;
 const OSM_ENRICH_MAX_QUERIES = 60;
 const MAX_DENTISTE_CP_QUERIES = 120;
+const OVERPASS_ENDPOINTS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+];
 
 const ALLOWED_HEALTH_TYPES = new Set([
   "hopital",
@@ -1177,19 +1181,13 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
   return items;
 }
 
-async function fetchOsmSante(deptCode, communesBase, communesByCode) {
-  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"pharmacy|veterinary|dentist"](area.d);nwr["healthcare"~"centre|clinic|doctor|dentist|hospital|psychotherapist"](area.d);nwr["name"~"pharmacie|dentiste|dentaire|maison de sante|maison medicale|veterinaire|clinique veterinaire|univet",i](area.d););out center tags;`;
-  const endpoints = [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.private.coffee/api/interpreter",
-  ];
-
-  for (const endpoint of endpoints) {
+async function fetchOverpassWithFallback(query, label, options = {}) {
+  for (const endpoint of OVERPASS_ENDPOINTS) {
     try {
       const res = await fetchWithRetry(endpoint, {
-        retries: 1,
-        timeoutMs: 25000,
-        label: `Overpass Santé (${deptCode})`,
+        retries: options.retries ?? 1,
+        timeoutMs: options.timeoutMs ?? 25000,
+        label,
         fetchOptions: {
           method: "POST",
           headers: {
@@ -1197,139 +1195,158 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cacheNamespace: "overpass-sante-v5",
-        cacheMaxAgeMs: 24 * 3600 * 1000,
+        ...(options.cacheNamespace
+          ? {
+              cacheNamespace: options.cacheNamespace,
+              cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
+            }
+          : {}),
       });
-      const json = await res.json();
-      const elements = Array.isArray(json.elements) ? json.elements : [];
-      const items = [];
-
-      for (const el of elements) {
-        const tags = el.tags || {};
-        const nom = formatHealthTitle(tags.name || tags.official_name || "");
-        const hint =
-          tags.amenity === "dentist" || tags.healthcare === "dentist"
-            ? "dentiste"
-            : tags.amenity === "veterinary"
-              ? "veterinaire"
-              : tags.amenity === "pharmacy"
-                ? "pharmacie"
-                : tags.healthcare === "hospital"
-                  ? "hopital"
-                  : tags.healthcare === "centre" || tags.healthcare === "clinic"
-                    ? "maison_sante"
-                    : tags.healthcare === "psychotherapist"
-                      ? "psychotherapeute"
-                      : "";
-        const type = classifyAllowedHealthType(normalizeKeyPart(nom), hint);
-        if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
-
-        const lat = el.lat ?? el.center?.lat;
-        const lon = el.lon ?? el.center?.lon;
-        const commune = resolveCommune(
-          {
-            codeInsee: tags["ref:INSEE"],
-            postcode: tags["addr:postcode"],
-            city: tags["addr:city"],
-            lat,
-            lon,
-          },
-          communesBase,
-          communesByCode
-        );
-        if (!commune) continue;
-        const communeCode = getCommuneCode(commune);
-
-        const cp = cleanText(tags["addr:postcode"] || "") || commune.codePostal;
-        const rue = cleanText(
-          [tags["addr:housenumber"], tags["addr:street"]]
-            .filter(Boolean)
-            .join(" ")
-        );
-        const adresse =
-          cleanText([rue, cp, commune.nom].filter(Boolean).join(", ")) ||
-          `${cp} ${commune.nom}`;
-        const osmId = `${el.type}/${el.id}`;
-        const id = `osm-sante-${communeCode}-${slugify(`${nom}-${osmId}`)}`;
-
-        const rawOpeningHours = cleanText(tags.opening_hours || "");
-        const osmHoraires = rawOpeningHours
-          ? extractHoraires(rawOpeningHours)
-          : [];
-
-        const candidate = {
-          id,
-          idService: `osm:${osmId}`,
-          categorie: "Santé",
-          categorieAffichage: "Santé",
-          type,
-          specialite:
-            tags["healthcare:speciality"] ||
-            (type === "dentiste"
-              ? "Chirurgien-dentiste"
-              : tags.healthcare === "psychotherapist"
-                ? "Psychothérapeute / Psychologue"
-                : ""),
-          nom,
-          commune: commune.nom,
-          codeInsee: communeCode,
-          codePostal: cp,
-          adresse,
-          implantationCommuneInsee: communeCode,
-          implantationCommuneNom: commune.nom,
-          epciCode: commune.epciCode || null,
-          communeStrict: true,
-          distanceKm: 0,
-          gestionnaire: `Commune de ${commune.nom}`,
-          telephone: normalizePhoneSafe(pickRawPhone(tags)),
-          email:
-            extractEmail(tags.email || tags["contact:email"] || "") || null,
-          siteWeb:
-            extractSiteWeb(tags.website || tags["contact:website"] || "") ||
-            null,
-          ...(osmHoraires.length > 0 ? { horaires: osmHoraires } : {}),
-          ...(rawOpeningHours ? { horairesTexte: rawOpeningHours } : {}),
-          latitude: typeof lat === "number" ? lat : commune.lat,
-          longitude: typeof lon === "number" ? lon : commune.lon,
-          rpps: null,
-          siret: null,
-          osmId,
-          statutVerification: "confirme",
-          rattachement: "confirme",
-          motifRattachement: "Structure de santé recensée via OpenStreetMap",
-          source: {
-            type: "openstreetmap",
-            url: `https://www.openstreetmap.org/${osmId}`,
-          },
-          sources: [
-            {
-              type: "openstreetmap",
-              url: `https://www.openstreetmap.org/${osmId}`,
-              osmId,
-              dateCollecte: COLLECT_DATE,
-            },
-          ],
-          dateCollecte: COLLECT_DATE,
-          preuves: [
-            `Source : OpenStreetMap (${osmId})`,
-            `Code INSEE : ${communeCode}`,
-          ],
-        };
-
-        if (isExcludedHealthEntry(candidate)) continue;
-        items.push({
-          ...candidate,
-          sousType: inferHealthSpecialite(candidate),
-        });
-      }
-
-      return items;
+      return await res.json();
     } catch (err) {
-      console.warn(`[Santé Overpass] ${err.message}`);
+      console.warn(`[Overpass ${label}] ${endpoint} : ${err.message}`);
     }
   }
+  return null;
+}
 
-  return [];
+async function fetchOsmSante(deptCode, communesBase, communesByCode) {
+  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"pharmacy|veterinary|dentist"](area.d);nwr["healthcare"~"centre|clinic|doctor|dentist|hospital|psychotherapist"](area.d);nwr["name"~"pharmacie|dentiste|dentaire|maison de sante|maison medicale|veterinaire|clinique veterinaire|univet",i](area.d););out center tags;`;
+  const json = await fetchOverpassWithFallback(
+    query,
+    `Overpass Santé (${deptCode})`,
+    {
+      retries: 1,
+      timeoutMs: 25000,
+      cacheNamespace: "overpass-sante-v5",
+      cacheMaxAgeMs: 24 * 3600 * 1000,
+    }
+  );
+  if (!json) return [];
+
+  const elements = Array.isArray(json.elements) ? json.elements : [];
+  const items = [];
+
+  for (const el of elements) {
+    const tags = el.tags || {};
+    const nom = formatHealthTitle(tags.name || tags.official_name || "");
+    const hint =
+      tags.amenity === "dentist" || tags.healthcare === "dentist"
+        ? "dentiste"
+        : tags.amenity === "veterinary"
+          ? "veterinaire"
+          : tags.amenity === "pharmacy"
+            ? "pharmacie"
+            : tags.healthcare === "hospital"
+              ? "hopital"
+              : tags.healthcare === "centre" || tags.healthcare === "clinic"
+                ? "maison_sante"
+                : tags.healthcare === "psychotherapist"
+                  ? "psychotherapeute"
+                  : "";
+    const type = classifyAllowedHealthType(normalizeKeyPart(nom), hint);
+    if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
+
+    const lat = el.lat ?? el.center?.lat;
+    const lon = el.lon ?? el.center?.lon;
+    const commune = resolveCommune(
+      {
+        codeInsee: tags["ref:INSEE"],
+        postcode: tags["addr:postcode"],
+        city: tags["addr:city"],
+        lat,
+        lon,
+      },
+      communesBase,
+      communesByCode
+    );
+    if (!commune) continue;
+    const communeCode = getCommuneCode(commune);
+
+    const cp = cleanText(tags["addr:postcode"] || "") || commune.codePostal;
+    const rue = cleanText(
+      [tags["addr:housenumber"], tags["addr:street"]]
+        .filter(Boolean)
+        .join(" ")
+    );
+    const adresse =
+      cleanText([rue, cp, commune.nom].filter(Boolean).join(", ")) ||
+      `${cp} ${commune.nom}`;
+    const osmId = `${el.type}/${el.id}`;
+    const id = `osm-sante-${communeCode}-${slugify(`${nom}-${osmId}`)}`;
+
+    const rawOpeningHours = cleanText(tags.opening_hours || "");
+    const osmHoraires = rawOpeningHours
+      ? extractHoraires(rawOpeningHours)
+      : [];
+
+    const candidate = {
+      id,
+      idService: `osm:${osmId}`,
+      categorie: "Santé",
+      categorieAffichage: "Santé",
+      type,
+      specialite:
+        tags["healthcare:speciality"] ||
+        (type === "dentiste"
+          ? "Chirurgien-dentiste"
+          : tags.healthcare === "psychotherapist"
+            ? "Psychothérapeute / Psychologue"
+            : ""),
+      nom,
+      commune: commune.nom,
+      codeInsee: communeCode,
+      codePostal: cp,
+      adresse,
+      implantationCommuneInsee: communeCode,
+      implantationCommuneNom: commune.nom,
+      epciCode: commune.epciCode || null,
+      communeStrict: true,
+      distanceKm: 0,
+      gestionnaire: `Commune de ${commune.nom}`,
+      telephone: normalizePhoneSafe(pickRawPhone(tags)),
+      email:
+        extractEmail(tags.email || tags["contact:email"] || "") || null,
+      siteWeb:
+        extractSiteWeb(tags.website || tags["contact:website"] || "") ||
+        null,
+      ...(osmHoraires.length > 0 ? { horaires: osmHoraires } : {}),
+      ...(rawOpeningHours ? { horairesTexte: rawOpeningHours } : {}),
+      latitude: typeof lat === "number" ? lat : commune.lat,
+      longitude: typeof lon === "number" ? lon : commune.lon,
+      rpps: null,
+      siret: null,
+      osmId,
+      statutVerification: "confirme",
+      rattachement: "confirme",
+      motifRattachement: "Structure de santé recensée via OpenStreetMap",
+      source: {
+        type: "openstreetmap",
+        url: `https://www.openstreetmap.org/${osmId}`,
+      },
+      sources: [
+        {
+          type: "openstreetmap",
+          url: `https://www.openstreetmap.org/${osmId}`,
+          osmId,
+          dateCollecte: COLLECT_DATE,
+        },
+      ],
+      dateCollecte: COLLECT_DATE,
+      preuves: [
+        `Source : OpenStreetMap (${osmId})`,
+        `Code INSEE : ${communeCode}`,
+      ],
+    };
+
+    if (isExcludedHealthEntry(candidate)) continue;
+    items.push({
+      ...candidate,
+      sousType: inferHealthSpecialite(candidate),
+    });
+  }
+
+  return items;
 }
 
 async function fetchServicePublicSante(deptCode, communesByCode) {
@@ -1487,6 +1504,7 @@ async function enrichMissingHealthFromOverpass(directItems, deptCode) {
   let enrichedPhones = 0;
   let enrichedHours = 0;
   let queriesDone = 0;
+  let consecutiveFailures = 0;
 
   for (const item of candidates) {
     const target = normalizeKeyPart(item.nom || "");
@@ -1494,23 +1512,24 @@ async function enrichMissingHealthFromOverpass(directItems, deptCode) {
     const cached = cache[key];
     let tags = cached && now - cached.ts < OSM_ENRICH_TTL_MS ? cached.tags : null;
 
-    if (!tags && queriesDone < OSM_ENRICH_MAX_QUERIES) {
+    if (
+      !tags &&
+      queriesDone < OSM_ENRICH_MAX_QUERIES &&
+      consecutiveFailures < 3
+    ) {
       queriesDone += 1;
       const query = `[out:json][timeout:15];(nwr(around:250,${item.latitude},${item.longitude})["name"];);out center tags;`;
-      try {
-        const res = await fetchWithRetry("https://overpass-api.de/api/interpreter", {
-          retries: 1,
-          timeoutMs: 15000,
-          label: `Overpass Enrich (${item.nom})`,
-          fetchOptions: {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-            },
-            body: `data=${encodeURIComponent(query)}`,
-          },
-        });
-        const json = await res.json();
+      const json = await fetchOverpassWithFallback(
+        query,
+        `Enrich (${item.nom})`,
+        {
+          retries: 0,
+          timeoutMs: 12000,
+        }
+      );
+
+      if (json) {
+        consecutiveFailures = 0;
         const elements = Array.isArray(json?.elements) ? json.elements : [];
         const best = elements.find((el) => {
           const candName = normalizeKeyPart(
@@ -1526,7 +1545,8 @@ async function enrichMissingHealthFromOverpass(directItems, deptCode) {
         tags = best?.tags || {};
         cache[key] = { ts: now, tags };
         await sleep(1200);
-      } catch {
+      } else {
+        consecutiveFailures += 1;
         tags = {};
       }
     }
