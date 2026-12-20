@@ -18,21 +18,30 @@
     "geoApiBase": "https://geo.api.gouv.fr",
     "servicePublicRecords": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
     "overpassInterpreter": "https://overpass-api.de/api/interpreter",
+    "overpassInterpreters": [
+      "https://overpass-api.de/api/interpreter",
+      "https://overpass.private.coffee/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter",
+      "https://lz4.overpass-api.fr/api/interpreter"
+    ],
     "sireneSearch": "https://recherche-entreprises.api.gouv.fr/search",
     "annuaireEntreprisesBase": "https://annuaire-entreprises.data.gouv.fr/etablissement",
     "osmBase": "https://www.openstreetmap.org",
     "googleMapsSearch": "https://www.google.com/maps/search/",
-    "laposteRecords": "https://datanova.laposte.fr/api/explore/v2.1/catalog/datasets/laposte_poincont2/records",
+    "laposteRecords": "https://datanova.laposte.fr/api/explore/v2.1/catalog/datasets/laposte-poincont2/records",
     "ademeDataFair": "https://data.ademe.fr/data-fair/api/v1/datasets",
+    "atoutFranceCsv": "https://data.classement.atout-france.fr/static/exportHebergementsClasses/hebergements_classes.csv",
     "cultureRecords": "https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets",
     "dataGouvApi": "https://www.data.gouv.fr/api/1"
   },
   "limits": {
     "requestTimeoutMs": 25000,
-    "overpassTimeoutMs": 55000,
+    "overpassTimeoutMs": 35000,
+    "overpassRetries": 1,
+    "overpassFallbackRetries": 0,
+    "overpassDeadMirrorStreak": 3,
     "fallbackTimeoutMs": 8000,
     "maxRetries": 3,
-    "overpassRetries": 2,
     "sireneRetries": 1,
     "sireneConcurrency": 3,
     "maxSirenePerNafPerCommune": 12,
@@ -69,11 +78,25 @@
     "47.73Z",
     "75.00Z"
   ],
+  "tourismNafs": [
+    "55.10Z",
+    "55.20Z",
+    "55.30Z"
+  ],
+  "cultureNafs": [
+    "91.01Z",
+    "91.02Z",
+    "90.04Z",
+    "59.14Z",
+    "85.52Z"
+  ],
   "servicePublicFilters": {
     "mairie": "search(nom, \"mairie\") OR search(nom, \"hôtel de ville\") OR search(nom, \"proximité\") OR search(nom, \"quartier\")",
     "service_public": "search(nom, \"France Services\") OR search(nom, \"MSAP\")",
     "securite": "search(nom, \"gendarmerie\") OR search(nom, \"commissariat\") OR search(nom, \"police municipale\")",
-    "poste": "search(nom, \"La Poste\") OR search(nom, \"agence postale\") OR search(nom, \"relais poste\")"
+    "poste": "search(nom, \"La Poste\") OR search(nom, \"agence postale\") OR search(nom, \"relais poste\")",
+    "culture": "search(nom, \"bibliothèque\") OR search(nom, \"médiathèque\") OR search(nom, \"musée\") OR search(nom, \"cinéma\") OR search(nom, \"théâtre\") OR search(nom, \"conservatoire\")",
+    "tourisme": "search(nom, \"office de tourisme\") OR search(nom, \"tourisme\")"
   },
   "overpassSelectors": {
     "decheterie": [
@@ -97,7 +120,7 @@
       "enabled": true,
       "kind": "servicePublic",
       "label": "Service-Public",
-      "categories": ["mairie", "service_public", "securite", "poste"]
+      "categories": ["mairie", "service_public", "securite", "poste", "culture", "tourisme"]
     },
     "overpass": {
       "enabled": true,
@@ -109,21 +132,21 @@
       "enabled": true,
       "kind": "sirene",
       "label": "SIRENE",
-      "categories": ["sante"]
+      "categories": ["sante", "tourisme", "culture"]
     },
     "laposte": {
       "enabled": false,
       "kind": "laposte",
       "label": "La Poste",
       "categories": ["poste"],
-      "queryField": "code_insee_commune"
+      "queryField": "code_postal"
     },
     "sinoe": {
       "enabled": false,
       "kind": "sinoe",
       "label": "SINOE ADEME",
       "categories": ["decheterie"],
-      "datasetId": "sinoe-(r)-annuaire-des-decheteries"
+      "datasetId": "sinoe-(r)-annuaire-des-decheteries-dma"
     },
     "culture": {
       "enabled": false,
