@@ -3,22 +3,21 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, LayoutGrid, MapPin, Plus, Search, X } from "lucide-react";
+import territoryConfig from "../../../config/territoire.config.json";
 import { useLocalisation } from "@/lib/useLocalisation";
 import { CATEGORIES } from "./sources.library";
 import { getTerritoryServices, normalizeText } from "./fetcher";
 import { CategoryIcon, ServiceCard } from "./ServiceCard";
 import type { CategoryId, CommuneRef, ServiceItem } from "./types";
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = territoryConfig.limits.pageSize;
 
-const DISTANCE_OPTIONS: { value: number | null; label: string; shortLabel: string }[] = [
-  { value: null, label: "Tous", shortLabel: "Tous" },
-  { value: 5, label: "≤ 5 km", shortLabel: "5 km" },
-  { value: 10, label: "≤ 10 km", shortLabel: "10 km" },
-  { value: 15, label: "≤ 15 km", shortLabel: "15 km" },
-  { value: 20, label: "≤ 20 km", shortLabel: "20 km" },
-  { value: 30, label: "≤ 30 km", shortLabel: "30 km" },
-];
+const DISTANCE_OPTIONS: { value: number | null; label: string; shortLabel: string }[] =
+  territoryConfig.limits.distanceOptionsKm.map((v) => ({
+    value: v,
+    label: v === null ? "Tous" : `≤ ${v} km`,
+    shortLabel: v === null ? "Tous" : `${v} km`,
+  }));
 
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -33,9 +32,10 @@ interface GeoCommune {
 }
 
 function mapGeo(g: GeoCommune): CommuneRef {
+  const overseasRe = new RegExp(`^(${territoryConfig.departments.overseasPrefixes.join("|")})`);
   const dept =
     g.departement?.code ||
-    (/^(97|98)/.test(g.code) ? g.code.slice(0, 3) : g.code.slice(0, 2));
+    (overseasRe.test(g.code) ? g.code.slice(0, 3) : g.code.slice(0, 2));
   return {
     insee: g.code,
     nom: g.nom,
@@ -58,7 +58,9 @@ export default function TerritoirePage() {
   const [communeSuggestions, setCommuneSuggestions] = useState<CommuneRef[]>([]);
 
   const [category, setCategory] = useState<"ALL" | CategoryId>("ALL");
-  const [maxDistanceKm, setMaxDistanceKm] = useState<number | null>(15);
+  const [maxDistanceKm, setMaxDistanceKm] = useState<number | null>(
+    territoryConfig.limits.defaultRadiusKm
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -76,7 +78,7 @@ export default function TerritoirePage() {
       boost: "population",
       limit: "1",
     });
-    fetch(`https://geo.api.gouv.fr/communes?${params.toString()}`)
+    fetch(`${territoryConfig.endpoints.geoApiBase}/communes?${params.toString()}`)
       .then((r) => (r.ok ? r.json() : []))
       .then((list: GeoCommune[]) => {
         if (!active || !Array.isArray(list) || !list[0]) return;
@@ -103,25 +105,26 @@ export default function TerritoirePage() {
       setCommuneSuggestions([]);
       return;
     }
+    const cpRe = new RegExp(territoryConfig.departments.postalCodePattern);
     const timer = setTimeout(async () => {
       const params = new URLSearchParams({
         fields: "code,nom,codesPostaux,centre,epci,departement",
-        limit: "6",
+        limit: String(territoryConfig.limits.communeAutocompleteLimit),
       });
-      if (/^\d{4,5}$/.test(q)) params.set("codePostal", q);
+      if (cpRe.test(q)) params.set("codePostal", q);
       else {
         params.set("nom", q);
         params.set("boost", "population");
       }
       try {
-        const res = await fetch(`https://geo.api.gouv.fr/communes?${params.toString()}`);
+        const res = await fetch(`${territoryConfig.endpoints.geoApiBase}/communes?${params.toString()}`);
         if (!res.ok) return;
         const list = (await res.json()) as GeoCommune[];
         setCommuneSuggestions((Array.isArray(list) ? list : []).map(mapGeo));
       } catch {
         // ignorer
       }
-    }, 180);
+    }, territoryConfig.limits.communeAutocompleteDebounceMs);
     return () => clearTimeout(timer);
   }, [communeQuery]);
 
@@ -131,7 +134,9 @@ export default function TerritoirePage() {
       return;
     }
     let active = true;
-    fetch(`https://geo.api.gouv.fr/epcis/${encodeURIComponent(commune.epciCode)}/communes?fields=code`)
+    fetch(
+      `${territoryConfig.endpoints.geoApiBase}/epcis/${encodeURIComponent(commune.epciCode)}/communes?fields=code`
+    )
       .then((r) => (r.ok ? r.json() : []))
       .then((rows: { code?: string }[]) => {
         if (!active || !Array.isArray(rows)) return;
@@ -191,7 +196,7 @@ export default function TerritoirePage() {
             </p>
           </div>
           <Link
-            href="/territoire/proposer/"
+            href={territoryConfig.paths.proposeRoute}
             className={`min-h-10 w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber text-white text-small font-display font-bold hover:brightness-95 transition ${focusClass}`}
           >
             <Plus className="w-4 h-4" aria-hidden />
