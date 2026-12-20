@@ -21,6 +21,18 @@ interface CommuneSnapshotPayload {
   services: ServiceItem[];
 }
 
+interface ServicePublicAddressEntry {
+  numero_voie?: string;
+  complement1?: string;
+  complement2?: string;
+  code_postal?: string;
+  nom_commune?: string;
+}
+
+interface ServicePublicPhoneEntry {
+  valeur?: string;
+}
+
 const indexCache = new Map<string, DeptIndexEntry[]>();
 const missingIndexCache = new Set<string>();
 const communeCache = new Map<string, ServiceItem[]>();
@@ -66,6 +78,49 @@ function rememberCommune(cacheKey: string, services: ServiceItem[]) {
     if (firstKey) communeCache.delete(firstKey);
   }
   communeCache.set(cacheKey, services);
+}
+
+function parseJsonArray<T>(raw: unknown): T[] | null {
+  if (Array.isArray(raw)) return raw as T[];
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith("[")) return null;
+  try {
+    const parsed = JSON.parse(trimmed);
+    return Array.isArray(parsed) ? (parsed as T[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+function formatFallbackAddress(rawAddress: unknown): string {
+  const entries = parseJsonArray<ServicePublicAddressEntry>(rawAddress);
+  if (!entries || entries.length === 0) {
+    return typeof rawAddress === "string" ? rawAddress.trim() : "";
+  }
+  const first = entries[0] || {};
+  return [
+    first.numero_voie,
+    first.complement1,
+    first.complement2,
+    first.code_postal,
+    first.nom_commune,
+  ]
+    .map((v) => String(v || "").trim())
+    .filter(Boolean)
+    .join(" ");
+}
+
+function formatFallbackPhone(rawPhone: unknown): string | null {
+  const entries = parseJsonArray<ServicePublicPhoneEntry>(rawPhone);
+  if (!entries || entries.length === 0) {
+    return typeof rawPhone === "string" && !rawPhone.trim().startsWith("[")
+      ? rawPhone.trim()
+      : null;
+  }
+  const first = entries.find((entry) => entry && entry.valeur) || entries[0];
+  const value = String(first?.valeur || "").trim();
+  return value || null;
 }
 
 function inferCategoryFromServicePublic(nom: string, typeLabel?: string): CategoryId {
@@ -158,14 +213,14 @@ async function fetchFallbackServicePublicCommune(commune: CommuneRef): Promise<S
           id: `live-sp-${String(r.id || i)}`,
           category: inferCategoryFromServicePublic(nom, String(r.pivot || "")),
           nom,
-          adresse: typeof r.adresse === "string" ? r.adresse : "",
+          adresse: formatFallbackAddress(r.adresse),
           commune: String(r.nom_commune || commune.nom),
           codeInsee: code,
-          telephone: typeof r.telephone === "string" ? r.telephone : null,
+          telephone: formatFallbackPhone(r.telephone),
           siteWeb: typeof r.site_internet === "string" ? r.site_internet : null,
           lat: typeof r.latitude === "number" ? r.latitude : null,
           lon: typeof r.longitude === "number" ? r.longitude : null,
-          sourceLabel: "Service-Public",
+          sourceLabel: territoryConfig.sources?.servicePublic?.label || "Service-Public",
         };
       })
       .filter((x: ServiceItem | null): x is ServiceItem => x !== null);
