@@ -92,6 +92,9 @@ interface DisplayServiceItem extends ServiceItem {
   niveauAffichage: 1 | 2 | 3;
   isIntercommunalManaged?: boolean;
   distanceDepuisSelectionKm?: number;
+  _cleanAddress?: string;
+  _searchHaystack?: string;
+  _canonicalKey?: string;
 }
 
 interface GroupementTerritoire {
@@ -197,6 +200,7 @@ const DETAIL_FETCH_TIMEOUT_MS = UI_LIMITS.detailFetchTimeoutMs;
 const NEIGHBOR_FETCH_CONCURRENCY = UI_LIMITS.neighborFetchConcurrency;
 const MAX_NEIGHBOR_COMMUNES = UI_LIMITS.maxNeighborCommunes;
 const CACHE_BUST_WINDOW_MS = UI_LIMITS.cacheBustWindowMs;
+const SEARCH_DEBOUNCE_MS = 120;
 
 const AUTO_EXPAND_CATEGORIES = new Set<string>(
   territoireUiConfig.autoExpandCategories
@@ -355,8 +359,14 @@ function formatDisplayTitle(raw?: string | null): string {
   return out.charAt(0).toUpperCase() + out.slice(1);
 }
 
+const normalizeCache = new Map<string, string>();
+
 function normalizeSearch(str: string): string {
-  return String(str || "")
+  if (!str) return "";
+  const cached = normalizeCache.get(str);
+  if (cached !== undefined) return cached;
+
+  const out = String(str)
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
@@ -365,6 +375,10 @@ function normalizeSearch(str: string): string {
     .replace(/[^a-z0-9\s-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+
+  if (normalizeCache.size > 4000) normalizeCache.clear();
+  normalizeCache.set(str, out);
+  return out;
 }
 
 function slugifyLike(str: string): string {
@@ -461,46 +475,6 @@ function isPersonLikeTitle(raw?: string | null): boolean {
   );
 }
 
-function buildServiceHaystack(srv: ServiceItem): string {
-  const sourceText =
-    typeof srv.source === "string"
-      ? srv.source
-      : srv.source && typeof srv.source === "object"
-        ? `${srv.source.type || ""} ${srv.source.url || ""}`
-        : "";
-
-  const horairesText = [
-    ...(Array.isArray(srv.horaires) ? srv.horaires : []),
-    srv.horairesTexte || "",
-    Array.isArray(srv.horairesOuverture)
-      ? srv.horairesOuverture.join(" ")
-      : srv.horairesOuverture || "",
-  ].join(" ");
-
-  return normalizeSearch(
-    `${srv.rpps || ""} ${srv.siret || ""} ${srv.categorie} ${
-      resolveSousType(srv) || ""
-    } ${srv.type || ""} ${srv.famille || ""} ${srv.nom} ${formatCleanAddress(
-      srv.adresse
-    )} ${srv.implantationCommuneNom || ""} ${srv.perimetreDesserte || ""} ${
-      srv.collectiviteCompetente || ""
-    } ${srv.gestionnaire || ""} ${sourceText} ${horairesText}`
-  );
-}
-
-function getMetierSearchLabel(srv: ServiceItem): string | null {
-  if (isNonDiffusibleService(srv) || isPersonLikeTitle(srv.nom)) return null;
-  const sousType = resolveSousType(srv);
-  if (sousType && !isPersonLikeTitle(sousType)) {
-    return sousType;
-  }
-  const cat = (srv.categorie || "").trim();
-  if (cat && !IGNORED_CATEGORY_LABELS.has(normalizeSearch(cat))) {
-    return formatDisplayTitle(cat);
-  }
-  return null;
-}
-
 function formatCleanAddress(raw?: string | null): string {
   if (!raw) return "";
   const trimmed = String(raw).trim();
@@ -538,6 +512,26 @@ function formatCleanAddress(raw?: string | null): string {
   }
 
   return trimmed.replace(/\s+/g, " ").trim();
+}
+
+function buildServiceHaystack(srv: ServiceItem, cleanAddress: string): string {
+  const sousType = resolveSousType(srv) || "";
+  return normalizeSearch(
+    `${srv.categorie} ${sousType} ${srv.type || ""} ${srv.famille || ""} ${srv.nom} ${cleanAddress} ${srv.implantationCommuneNom || ""}`
+  );
+}
+
+function getMetierSearchLabel(srv: ServiceItem): string | null {
+  if (isNonDiffusibleService(srv) || isPersonLikeTitle(srv.nom)) return null;
+  const sousType = resolveSousType(srv);
+  if (sousType && !isPersonLikeTitle(sousType)) {
+    return sousType;
+  }
+  const cat = (srv.categorie || "").trim();
+  if (cat && !IGNORED_CATEGORY_LABELS.has(normalizeSearch(cat))) {
+    return formatDisplayTitle(cat);
+  }
+  return null;
 }
 
 function distanceKm(
@@ -674,6 +668,7 @@ function serviceMatchesCategory(
 
 function getServiceCanonicalKey(
   srv: ServiceItem,
+  cleanAddress: string,
   fallbackIndex = 0
 ): string {
   const rpps = (srv.rpps || "").trim();
@@ -684,7 +679,7 @@ function getServiceCanonicalKey(
   const siret = (srv.siret || "").trim();
   const inseeKey = (srv.implantationCommuneInsee || "").trim() || "sans-insee";
   const nomKey = normalizeSearch(srv.nom) || "service";
-  const addrKey = normalizeSearch(formatCleanAddress(srv.adresse));
+  const addrKey = normalizeSearch(cleanAddress);
 
   if (/^\d{14}$/.test(siret)) {
     return `siret:${siret}|${inseeKey}|${normalizeSearch(srv.type || "")}|${nomKey}`;
@@ -703,7 +698,7 @@ function getServiceCanonicalKey(
 
 function expandTokenWithSynonyms(token: string): string[] {
   const clean = normalizeSearch(token);
-  if (!clean) return [];
+  if (!clean || clean.length < 2) return clean ? [clean] : [];
   const expanded = new Set<string>([clean]);
 
   for (const group of SYNONYM_GROUPS) {
@@ -718,29 +713,22 @@ function expandTokenWithSynonyms(token: string): string[] {
   return Array.from(expanded);
 }
 
-function includesTermAsWord(haystack: string, term: string): boolean {
-  const cleanTerm = normalizeSearch(term);
-  if (!cleanTerm) return false;
-
-  const words = haystack.split(/[\s-]+/).filter(Boolean);
-
-  if (/^\d+$/.test(cleanTerm)) {
-    return words.some((w) => /^\d+$/.test(w) && w.startsWith(cleanTerm));
-  }
-
-  const termWords = cleanTerm.split(" ").filter(Boolean);
-  return termWords.every((tw) => words.some((w) => w.startsWith(tw)));
-}
-
-function matchesQueryTokens(haystack: string, rawQuery: string): boolean {
+function matchesPrefixTokens(text: string, rawQuery: string): boolean {
   const normQuery = normalizeSearch(rawQuery);
   if (!normQuery) return true;
-  if (includesTermAsWord(haystack, normQuery)) return true;
 
+  const words = text.split(/[\s-]+/).filter(Boolean);
   const tokens = normQuery.split(" ").filter(Boolean);
+
   return tokens.every((tok) => {
     const variants = expandTokenWithSynonyms(tok);
-    return variants.some((v) => includesTermAsWord(haystack, v));
+    return variants.some((v) => {
+      if (/^\d+$/.test(v)) {
+        return words.some((w) => /^\d+$/.test(w) && w.startsWith(v));
+      }
+      const vParts = v.split(" ").filter(Boolean);
+      return vParts.every((vp) => words.some((w) => w.startsWith(vp)));
+    });
   });
 }
 
@@ -752,7 +740,7 @@ function dedupeDisplayServices(
 
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
-    const key = getServiceCanonicalKey(item, i);
+    const key = item._canonicalKey || getServiceCanonicalKey(item, item._cleanAddress || "", i);
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(item);
@@ -1001,7 +989,7 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
   const displaySousType = resolveSousType(srv);
   const cleanUrl = normalizeExternalUrl(srv.siteWeb);
   const thumbUrl = !imgFailed ? normalizeExternalUrl(srv.imageUrl) : null;
-  const cleanAddress = formatCleanAddress(srv.adresse);
+  const cleanAddress = srv._cleanAddress ?? formatCleanAddress(srv.adresse);
   const directionsUrl = buildDirectionsUrl(displayTitle, cleanAddress);
   const phoneHref = normalizePhoneHref(srv.telephone);
   const communeImplantation =
@@ -1148,6 +1136,7 @@ export default function TerritoirePage() {
   const [communeQuery, setCommuneQuery] = useState<string>("");
   const [remoteCommunes, setRemoteCommunes] = useState<CommuneIndexItem[]>([]);
   const [serviceQuery, setServiceQuery] = useState<string>("");
+  const [debouncedQuery, setDebouncedQuery] = useState<string>("");
   const [searchFocused, setSearchFocused] = useState<boolean>(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [maxDistanceKm, setMaxDistanceKm] = useState<number | null>(
@@ -1167,6 +1156,13 @@ export default function TerritoirePage() {
   const syncedLocKeyRef = useRef<string>("");
   const detailRequestIdRef = useRef<number>(0);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(serviceQuery);
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [serviceQuery]);
 
   useEffect(() => {
     return () => {
@@ -1322,7 +1318,7 @@ export default function TerritoirePage() {
   }, [
     selectedCommune?.insee,
     selectedCategory,
-    serviceQuery,
+    debouncedQuery,
     maxDistanceKm,
     userCoords,
   ]);
@@ -1916,283 +1912,233 @@ out center tags;
     };
   }, [selectedCommune]);
 
-  const matchesServiceFilters = useCallback(
-    (srv: ServiceItem, includeTextQuery = true) => {
+  const matchesCategoryAndBaseFilters = useCallback(
+    (srv: ServiceItem) => {
       if (isNonServiceNaturalArea(srv) || isNonDiffusibleService(srv)) {
         return false;
       }
-      if (!serviceMatchesCategory(srv, selectedCategory)) return false;
-
-      const q = serviceQuery.trim();
-      if (!includeTextQuery || !q) return true;
-
-      const haystack = buildServiceHaystack(srv);
-      const qNorm = normalizeSearch(q);
-      return (
-        matchesQueryTokens(haystack, q) ||
-        (qNorm.length >= 2 && haystack.includes(qNorm))
-      );
+      return serviceMatchesCategory(srv, selectedCategory);
     },
-    [selectedCategory, serviceQuery]
+    [selectedCategory]
   );
 
-  const buildRankedServices = useCallback(
-    (includeTextQuery: boolean) => {
-      if (
-        !selectedCommune ||
-        !communeDetail ||
-        !doesDetailMatchSelectedCommune(communeDetail, selectedCommune)
-      ) {
-        return {
-          items: [] as DisplayServiceItem[],
-          effectiveMaxDistanceKm: maxDistanceKm,
-          wasAutoExpanded: false,
-        };
-      }
+  // Pool de base indépendant de la saisie texte (évite de recalculer tout le territoire à chaque lettre)
+  const baseRankedServices = useMemo(() => {
+    if (
+      !selectedCommune ||
+      !communeDetail ||
+      !doesDetailMatchSelectedCommune(communeDetail, selectedCommune)
+    ) {
+      return {
+        items: [] as DisplayServiceItem[],
+        effectiveMaxDistanceKm: maxDistanceKm,
+        wasAutoExpanded: false,
+      };
+    }
 
-      const refLat = userCoords?.lat ?? selectedCommune.lat;
-      const refLon = userCoords?.lon ?? selectedCommune.lon;
+    const refLat = userCoords?.lat ?? selectedCommune.lat;
+    const refLon = userCoords?.lon ?? selectedCommune.lon;
 
-      const rawInterco = activeEpci?.servicesIntercommunaux || [];
-      const intercoKeys = new Set<string>();
-      for (let i = 0; i < rawInterco.length; i++) {
-        intercoKeys.add(getServiceCanonicalKey(rawInterco[i], i));
-      }
+    const rawInterco = activeEpci?.servicesIntercommunaux || [];
+    const intercoKeys = new Set<string>();
+    for (let i = 0; i < rawInterco.length; i++) {
+      intercoKeys.add(
+        getServiceCanonicalKey(
+          rawInterco[i],
+          formatCleanAddress(rawInterco[i].adresse),
+          i
+        )
+      );
+    }
 
-      const payloads: CommuneDetailPayload[] = [
-        communeDetail,
-        ...(liveCommuneMairies &&
-        doesDetailMatchSelectedCommune(liveCommuneMairies, selectedCommune)
-          ? [liveCommuneMairies]
-          : []),
-        ...neighborDetails.filter((d) => d.insee !== communeDetail.insee),
-      ];
+    const payloads: CommuneDetailPayload[] = [
+      communeDetail,
+      ...(liveCommuneMairies &&
+      doesDetailMatchSelectedCommune(liveCommuneMairies, selectedCommune)
+        ? [liveCommuneMairies]
+        : []),
+      ...neighborDetails.filter((d) => d.insee !== communeDetail.insee),
+    ];
 
-      const candidates: DisplayServiceItem[] = [];
-      for (const payload of payloads) {
-        const originInsee = (payload.insee || "").trim();
-        const originNom = payload.nom || "";
-        const originCp = payload.codePostal || "";
+    const candidates: DisplayServiceItem[] = [];
+    for (const payload of payloads) {
+      const originInsee = (payload.insee || "").trim();
+      const originNom = payload.nom || "";
+      const originCp = payload.codePostal || "";
 
-        for (let i = 0; i < (payload.services || []).length; i++) {
-          const srv = payload.services[i];
-          if (!matchesServiceFilters(srv, includeTextQuery)) continue;
+      for (let i = 0; i < (payload.services || []).length; i++) {
+        const srv = payload.services[i];
+        if (!matchesCategoryAndBaseFilters(srv)) continue;
 
-          const implInsee = srv.implantationCommuneInsee || originInsee;
-          const implNom = srv.implantationCommuneNom || originNom;
-          const isOnCommune = isServiceOnSelectedCommune(
-            {
-              implantationCommuneInsee: implInsee,
-              implantationCommuneNom: implNom,
-              communeOrigineInsee: originInsee,
-              communeOrigineNom: originNom,
-            },
-            selectedCommune
-          );
-
-          const targetLat =
-            typeof srv.latitude === "number" ? srv.latitude : payload.lat;
-          const targetLon =
-            typeof srv.longitude === "number" ? srv.longitude : payload.lon;
-
-          const computedKm = distanceKm(refLat, refLon, targetLat, targetLon);
-          const distKm = isOnCommune
-            ? Number.isFinite(computedKm)
-              ? Math.min(computedKm, 0.4)
-              : 0
-            : Number.isFinite(computedKm)
-              ? computedKm
-              : typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)
-                ? srv.distanceKm
-                : Number.POSITIVE_INFINITY;
-
-          candidates.push({
-            ...srv,
+        const implInsee = srv.implantationCommuneInsee || originInsee;
+        const implNom = srv.implantationCommuneNom || originNom;
+        const isOnCommune = isServiceOnSelectedCommune(
+          {
             implantationCommuneInsee: implInsee,
             implantationCommuneNom: implNom,
-            communeOrigineNom: originNom,
-            communeOrigineCp: originCp,
             communeOrigineInsee: originInsee,
-            niveauAffichage: isOnCommune ? 1 : 2,
-            isIntercommunalManaged: intercoKeys.has(
-              getServiceCanonicalKey(srv, i)
-            ),
-            distanceDepuisSelectionKm: distKm,
-          });
-        }
+            communeOrigineNom: originNom,
+          },
+          selectedCommune
+        );
+
+        const targetLat =
+          typeof srv.latitude === "number" ? srv.latitude : payload.lat;
+        const targetLon =
+          typeof srv.longitude === "number" ? srv.longitude : payload.lon;
+
+        const computedKm = distanceKm(refLat, refLon, targetLat, targetLon);
+        const distKm = isOnCommune
+          ? Number.isFinite(computedKm)
+            ? Math.min(computedKm, 0.4)
+            : 0
+          : Number.isFinite(computedKm)
+            ? computedKm
+            : typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)
+              ? srv.distanceKm
+              : Number.POSITIVE_INFINITY;
+
+        const cleanAddress = formatCleanAddress(srv.adresse);
+        const canonicalKey = getServiceCanonicalKey(srv, cleanAddress, i);
+
+        candidates.push({
+          ...srv,
+          implantationCommuneInsee: implInsee,
+          implantationCommuneNom: implNom,
+          communeOrigineNom: originNom,
+          communeOrigineCp: originCp,
+          communeOrigineInsee: originInsee,
+          niveauAffichage: isOnCommune ? 1 : 2,
+          isIntercommunalManaged: intercoKeys.has(canonicalKey),
+          distanceDepuisSelectionKm: distKm,
+          _cleanAddress: cleanAddress,
+          _searchHaystack: buildServiceHaystack(srv, cleanAddress),
+          _canonicalKey: canonicalKey,
+        });
+      }
+    }
+
+    const dedupedAll = dedupeDisplayServices(candidates);
+    const isMairieFilter = normalizeCategoryKey(selectedCategory) === "mairie";
+
+    dedupedAll.sort((a, b) => {
+      const onCommuneA = isServiceOnSelectedCommune(a, selectedCommune) ? 0 : 1;
+      const onCommuneB = isServiceOnSelectedCommune(b, selectedCommune) ? 0 : 1;
+      if (onCommuneA !== onCommuneB) return onCommuneA - onCommuneB;
+
+      if (isMairieFilter) {
+        const mA = getMairieRank(a);
+        const mB = getMairieRank(b);
+        if (mA !== mB) return mA - mB;
       }
 
-      const dedupedAll = dedupeDisplayServices(candidates);
+      const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      if (Math.abs(dA - dB) > 0.05) {
+        return dA - dB;
+      }
+      return formatDisplayTitle(a.nom).localeCompare(
+        formatDisplayTitle(b.nom),
+        "fr"
+      );
+    });
 
-      const qNorm = normalizeSearch(serviceQuery);
-      const getMatchScore = (item: DisplayServiceItem) => {
-        if (!includeTextQuery || !qNorm) return 0;
-        const titleNorm = normalizeSearch(item.nom);
-        const subNorm = normalizeSearch(resolveSousType(item) || "");
-        if (titleNorm.startsWith(qNorm) || subNorm.startsWith(qNorm)) return 0;
-        if (titleNorm.includes(qNorm) || subNorm.includes(qNorm)) return 1;
-        return 2;
+    if (typeof maxDistanceKm !== "number") {
+      return {
+        items: dedupedAll,
+        effectiveMaxDistanceKm: null,
+        wasAutoExpanded: false,
       };
+    }
 
-      const isMairieFilter = normalizeCategoryKey(selectedCategory) === "mairie";
-
-      dedupedAll.sort((a, b) => {
-        const sA = getMatchScore(a);
-        const sB = getMatchScore(b);
-        if (sA !== sB) return sA - sB;
-
-        const onCommuneA = isServiceOnSelectedCommune(a, selectedCommune) ? 0 : 1;
-        const onCommuneB = isServiceOnSelectedCommune(b, selectedCommune) ? 0 : 1;
-        if (onCommuneA !== onCommuneB) return onCommuneA - onCommuneB;
-
-        if (isMairieFilter) {
-          const mA = getMairieRank(a);
-          const mB = getMairieRank(b);
-          if (mA !== mB) return mA - mB;
-        }
-
-        const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-        const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-        if (Math.abs(dA - dB) > 0.05) {
-          return dA - dB;
-        }
-        return formatDisplayTitle(a.nom).localeCompare(
-          formatDisplayTitle(b.nom),
-          "fr"
+    const catKey = normalizeCategoryKey(selectedCategory);
+    const canAutoExpand = AUTO_EXPAND_CATEGORIES.has(catKey);
+    let currentLimit = maxDistanceKm;
+    const filterByLimit = (limit: number) =>
+      dedupedAll.filter((item) => {
+        if (isServiceOnSelectedCommune(item, selectedCommune)) return true;
+        return (
+          typeof item.distanceDepuisSelectionKm === "number" &&
+          Number.isFinite(item.distanceDepuisSelectionKm) &&
+          item.distanceDepuisSelectionKm <= limit
         );
       });
 
-      if (typeof maxDistanceKm !== "number") {
-        return {
-          items: dedupedAll,
-          effectiveMaxDistanceKm: null,
-          wasAutoExpanded: false,
-        };
+    let filtered = filterByLimit(currentLimit);
+
+    if (filtered.length === 0 && canAutoExpand && dedupedAll.length > 0) {
+      const maxExpandKm = UI_LIMITS.maxExpandDistanceKm;
+      const stepKm = UI_LIMITS.expandStepKm;
+      while (filtered.length === 0 && currentLimit < maxExpandKm) {
+        currentLimit += stepKm;
+        filtered = filterByLimit(currentLimit);
       }
+    }
 
-      const catKey = normalizeCategoryKey(selectedCategory);
-      const canAutoExpand = AUTO_EXPAND_CATEGORIES.has(catKey);
-      let currentLimit = maxDistanceKm;
-      const filterByLimit = (limit: number) =>
-        dedupedAll.filter((item) => {
-          if (isServiceOnSelectedCommune(item, selectedCommune)) return true;
-          return (
-            typeof item.distanceDepuisSelectionKm === "number" &&
-            Number.isFinite(item.distanceDepuisSelectionKm) &&
-            item.distanceDepuisSelectionKm <= limit
-          );
-        });
-
-      let filtered = filterByLimit(currentLimit);
-
-      if (filtered.length === 0 && canAutoExpand && dedupedAll.length > 0) {
-        const maxExpandKm = UI_LIMITS.maxExpandDistanceKm;
-        const stepKm = UI_LIMITS.expandStepKm;
-        while (filtered.length === 0 && currentLimit < maxExpandKm) {
-          currentLimit += stepKm;
-          filtered = filterByLimit(currentLimit);
-        }
-      }
-
-      return {
-        items: filtered,
-        effectiveMaxDistanceKm: currentLimit,
-        wasAutoExpanded: currentLimit > maxDistanceKm && filtered.length > 0,
-      };
-    },
-    [
-      selectedCommune,
-      communeDetail,
-      liveCommuneMairies,
-      neighborDetails,
-      activeEpci,
-      userCoords,
-      selectedCategory,
-      serviceQuery,
-      maxDistanceKm,
-      matchesServiceFilters,
-    ]
-  );
-
-  const { communeServices, effectiveMaxDistanceKm, wasAutoExpanded } = useMemo(() => {
-    const res = buildRankedServices(true);
     return {
-      communeServices: res.items,
-      effectiveMaxDistanceKm: res.effectiveMaxDistanceKm,
-      wasAutoExpanded: res.wasAutoExpanded,
+      items: filtered,
+      effectiveMaxDistanceKm: currentLimit,
+      wasAutoExpanded: currentLimit > maxDistanceKm && filtered.length > 0,
     };
-  }, [buildRankedServices]);
+  }, [
+    selectedCommune,
+    communeDetail,
+    liveCommuneMairies,
+    neighborDetails,
+    activeEpci,
+    userCoords,
+    selectedCategory,
+    maxDistanceKm,
+    matchesCategoryAndBaseFilters,
+  ]);
 
-  const suggestionPoolServices = useMemo(() => {
-    return buildRankedServices(false).items;
-  }, [buildRankedServices]);
+  const { effectiveMaxDistanceKm, wasAutoExpanded } = baseRankedServices;
 
+  // Index de métiers calculé une seule fois par périmètre (jamais sur chaque lettre)
   const metierIndex = useMemo(() => {
-    if (!selectedCommune || !communeDetail) return [];
     const map = new Map<
       string,
       {
         label: string;
+        normLabel: string;
         meta: string;
         distanceKm: number;
         count: number;
-        haystack: string;
       }
     >();
 
-    for (const item of suggestionPoolServices) {
+    for (const item of baseRankedServices.items) {
       const label = getMetierSearchLabel(item);
       if (!label) continue;
       const normLabel = normalizeSearch(label);
       const dist = item.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      const itemHaystack = buildServiceHaystack(item);
       const prev = map.get(normLabel);
       if (!prev) {
         map.set(normLabel, {
           label,
+          normLabel,
           meta: item.categorie,
           distanceKm: dist,
           count: 1,
-          haystack: itemHaystack,
         });
       } else {
         prev.count += 1;
         if (dist < prev.distanceKm) prev.distanceKm = dist;
-        prev.haystack = `${prev.haystack} ${itemHaystack}`;
       }
     }
     return Array.from(map.values());
-  }, [suggestionPoolServices, communeDetail, selectedCommune]);
+  }, [baseRankedServices.items]);
 
+  // Suggestions strictes : préfixe/mots du libellé métier ou synonyme de métier (pas de bruit)
   const searchSuggestions = useMemo<SuggestionItem[]>(() => {
     const qNorm = normalizeSearch(serviceQuery);
-    if (!qNorm || metierIndex.length === 0) return [];
+    if (qNorm.length < 2 || metierIndex.length === 0) return [];
 
     return metierIndex
-      .filter((entry) => {
-        const n = normalizeSearch(entry.label);
-        return (
-          n.includes(qNorm) ||
-          matchesQueryTokens(n, serviceQuery) ||
-          matchesQueryTokens(entry.haystack, serviceQuery) ||
-          (qNorm.length >= 2 && entry.haystack.includes(qNorm))
-        );
-      })
+      .filter((entry) => matchesPrefixTokens(entry.normLabel, serviceQuery))
       .sort((a, b) => {
-        const aLabelMatch =
-          normalizeSearch(a.label).includes(qNorm) ||
-          matchesQueryTokens(normalizeSearch(a.label), serviceQuery)
-            ? 0
-            : 1;
-        const bLabelMatch =
-          normalizeSearch(b.label).includes(qNorm) ||
-          matchesQueryTokens(normalizeSearch(b.label), serviceQuery)
-            ? 0
-            : 1;
-        if (aLabelMatch !== bLabelMatch) return aLabelMatch - bLabelMatch;
-
-        const aStarts = normalizeSearch(a.label).startsWith(qNorm) ? 0 : 1;
-        const bStarts = normalizeSearch(b.label).startsWith(qNorm) ? 0 : 1;
+        const aStarts = a.normLabel.startsWith(qNorm) ? 0 : 1;
+        const bStarts = b.normLabel.startsWith(qNorm) ? 0 : 1;
         if (aStarts !== bStarts) return aStarts - bStarts;
         if (Math.abs(a.distanceKm - b.distanceKm) > UI_SEARCH.distanceTieThresholdKm) {
           return a.distanceKm - b.distanceKm;
@@ -2201,7 +2147,7 @@ out center tags;
       })
       .slice(0, MAX_SUGGESTIONS)
       .map((entry) => ({
-        key: `metier:${normalizeSearch(entry.label)}`,
+        key: `metier:${entry.normLabel}`,
         label: entry.label,
         meta: `${entry.meta} · ${entry.count}`,
         distanceLabel: formatDistanceLabel(entry.distanceKm),
@@ -2211,8 +2157,40 @@ out center tags;
 
   const showSuggestions =
     searchFocused &&
-    serviceQuery.trim().length > 0 &&
+    normalizeSearch(serviceQuery).length >= 2 &&
     searchSuggestions.length > 0;
+
+  // Filtrage texte rapide sur le pool déjà trié et dédupliqué
+  const communeServices = useMemo(() => {
+    const q = debouncedQuery.trim();
+    if (!q) return baseRankedServices.items;
+
+    const qNorm = normalizeSearch(q);
+    const matched = baseRankedServices.items.filter((item) => {
+      const hay = item._searchHaystack || "";
+      return (
+        matchesPrefixTokens(hay, q) ||
+        (qNorm.length >= 3 && hay.includes(qNorm))
+      );
+    });
+
+    const getMatchScore = (item: DisplayServiceItem) => {
+      const titleNorm = normalizeSearch(item.nom);
+      const subNorm = normalizeSearch(resolveSousType(item) || "");
+      if (titleNorm.startsWith(qNorm) || subNorm.startsWith(qNorm)) return 0;
+      if (titleNorm.includes(qNorm) || subNorm.includes(qNorm)) return 1;
+      return 2;
+    };
+
+    return [...matched].sort((a, b) => {
+      const sA = getMatchScore(a);
+      const sB = getMatchScore(b);
+      if (sA !== sB) return sA - sB;
+      const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      return dA - dB;
+    });
+  }, [baseRankedServices.items, debouncedQuery]);
 
   const visibleServices = useMemo(
     () => communeServices.slice(0, visibleCount),
@@ -2237,6 +2215,7 @@ out center tags;
     setCommuneQuery("");
     setRemoteCommunes([]);
     setServiceQuery("");
+    setDebouncedQuery("");
     setMaxDistanceKm(DEFAULT_MAX_DISTANCE_KM);
     setUserCoords(null);
     setGeoInfo(null);
@@ -2245,6 +2224,7 @@ out center tags;
 
   function handlePickSuggestion(label: string) {
     setServiceQuery(label);
+    setDebouncedQuery(label);
     setSearchFocused(false);
     searchInputRef.current?.blur();
   }
@@ -2268,6 +2248,7 @@ out center tags;
       setCommuneQuery("");
       setRemoteCommunes([]);
       setServiceQuery("");
+      setDebouncedQuery("");
       setMaxDistanceKm(DEFAULT_MAX_DISTANCE_KM);
       setPickerOpen(false);
       setGeoInfo(
@@ -2562,6 +2543,7 @@ out center tags;
                 type="button"
                 onClick={() => {
                   setServiceQuery("");
+                  setDebouncedQuery("");
                   setSearchFocused(false);
                 }}
                 aria-label="Effacer la recherche"
@@ -2616,6 +2598,7 @@ out center tags;
                   onClick={() => {
                     setSelectedCategory("ALL");
                     setServiceQuery("");
+                    setDebouncedQuery("");
                     setMaxDistanceKm(null);
                   }}
                   className={`min-h-9 px-3 text-small font-display font-bold text-primary hover:underline rounded-control cursor-pointer ${focusClass}`}
@@ -2760,7 +2743,7 @@ out center tags;
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {visibleServices.map((srv, idx) => (
                       <ServiceCard
-                        key={srv.idService || getServiceCanonicalKey(srv, idx)}
+                        key={srv._canonicalKey || srv.idService || String(idx)}
                         srv={srv}
                       />
                     ))}
@@ -2796,6 +2779,7 @@ out center tags;
                     onClick={() => {
                       setSelectedCategory("ALL");
                       setServiceQuery("");
+                      setDebouncedQuery("");
                       setMaxDistanceKm(null);
                     }}
                     className={`min-h-12 px-5 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
