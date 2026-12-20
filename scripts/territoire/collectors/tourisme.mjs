@@ -9,7 +9,7 @@ import {
   slugify,
 } from "../lib/formatters.mjs";
 import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
-import { fetchWithRetry } from "../lib/io.mjs";
+import { fetchWithRetry, sleep } from "../lib/io.mjs";
 import { resolveCommuneByCoords } from "../lib/commune-resolver.mjs";
 import { norm, km, getText, getJson, parseCsv } from "./culture.mjs";
 
@@ -18,6 +18,21 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
 const MIN_DIRECT = 60;
 const CONCURRENCY = 5;
+
+const OVERPASS_ENDPOINTS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+];
+const overpassDeadEndpoints = new Set();
+
+function formatErrorMessage(err) {
+  if (err instanceof Error && err.message) return err.message;
+  if (err && typeof err === "object" && "message" in err && err.message) {
+    return String(err.message);
+  }
+  return String(err ?? "erreur inconnue");
+}
 
 // [nombre maximal par commune, rayon en km]
 const QUOTAS = {
@@ -522,20 +537,32 @@ async function writeOsmFallbackCache(dept, items) {
 }
 
 async function fromOsm(dept) {
-  const query = `[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${dept}"]->.d;(nwr["tourism"="information"]["information"~"^(office|visitor_centre)$"](area.d);nwr["tourism"~"^(camp_site|hotel|guest_house|chalet|apartment)$"]["name"](area.d););out center tags;`;
+  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${dept}"]->.d;(nwr["tourism"="information"]["information"~"^(office|visitor_centre)$"](area.d);nwr["tourism"~"^(camp_site|hotel|guest_house|chalet|apartment)$"]["name"](area.d););out center tags;`;
   const body = new URLSearchParams({ data: query }).toString();
-  let json, last;
-  for (const url of [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.private.coffee/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
-  ]) {
+  let json = null;
+  let last = null;
+
+  for (const url of OVERPASS_ENDPOINTS) {
+    if (overpassDeadEndpoints.has(url)) continue;
     try {
-      json = await getJson(url, { body, retries: 1, timeoutMs: 75000 });
+      json = await getJson(url, {
+        body,
+        retries: 0,
+        timeoutMs: 55000,
+        label: `Tourisme OSM (${dept})`,
+        cacheNamespace: "tourisme-osm-v2",
+        cacheMaxAgeMs: 24 * 3600 * 1000,
+      });
       if (json && Array.isArray(json.elements)) break;
       json = null;
     } catch (err) {
       last = err;
+      const msg = formatErrorMessage(err);
+      console.warn(`[${LABEL} OSM] ${url} : ${msg}`);
+      if (/\b(429|502|503|504|non-json|timeout|aborted|fetch failed)\b/i.test(msg)) {
+        overpassDeadEndpoints.add(url);
+      }
+      await sleep(400);
     }
   }
 
@@ -543,11 +570,11 @@ async function fromOsm(dept) {
     const cached = await readOsmFallbackCache(dept);
     if (cached.length > 0) {
       console.warn(
-        `[${LABEL}] OpenStreetMap en échec (${last?.message || "erreur"}) -> repli sur cache local (${cached.length} lieux)`
+        `[${LABEL}] OpenStreetMap en échec (${formatErrorMessage(last)}) -> repli sur cache local (${cached.length} lieux)`
       );
       return cached;
     }
-    throw last;
+    throw last || new Error("Overpass indisponible");
   }
 
   const mapped = (json.elements || []).flatMap((el) => {
@@ -629,7 +656,7 @@ export async function collectTourisme(deptCode, communesBase) {
       console.log(`[${LABEL}] ${name} : ${rows.length} lieux retenus (${Date.now() - sStart} ms)`);
       raw.push(...rows);
     } catch (err) {
-      console.warn(`[${LABEL}] ${name} indisponible (${Date.now() - sStart} ms) : ${err.message}`);
+      console.warn(`[${LABEL}] ${name} indisponible (${Date.now() - sStart} ms) : ${formatErrorMessage(err)}`);
     }
   }
   console.log(`[${LABEL}] Phase collecte terminée en ${Date.now() - tCollect} ms`);
