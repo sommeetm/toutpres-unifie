@@ -17,13 +17,14 @@ import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
 const MAX_BAN_BUDGET_MS = 45_000;
-const OSM_ENRICH_TTL_MS = 14 * 24 * 3600 * 1000;
+const OSM_ENRICH_TTL_MS = 30 * 24 * 3600 * 1000;
 const OSM_ENRICH_MAX_QUERIES = 60;
 const MAX_DENTISTE_CP_QUERIES = 120;
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
 ];
+const overpassDeadEndpoints = new Set();
 
 const ALLOWED_HEALTH_TYPES = new Set([
   "hopital",
@@ -97,6 +98,14 @@ const HEALTH_MINOR_WORDS = new Set([
   "et",
   "ou",
 ]);
+
+function formatErrorMessage(err) {
+  if (err instanceof Error && err.message) return err.message;
+  if (err && typeof err === "object" && "message" in err && err.message) {
+    return String(err.message);
+  }
+  return String(err ?? "erreur inconnue");
+}
 
 function pickRawPhone(record) {
   if (!record || typeof record !== "object") return "";
@@ -1125,7 +1134,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
         if (results.length < 25) break;
         await sleep(120);
       } catch (err) {
-        console.warn(`[Santé SIRENE] ${q} p.${page} : ${err.message}`);
+        console.warn(`[Santé SIRENE] ${q} p.${page} : ${formatErrorMessage(err)}`);
         break;
       }
     }
@@ -1172,7 +1181,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
         if (results.length < 25) break;
         await sleep(120);
       } catch (err) {
-        console.warn(`[Santé SIRENE] cp=${cp} p.${page} : ${err.message}`);
+        console.warn(`[Santé SIRENE] cp=${cp} p.${page} : ${formatErrorMessage(err)}`);
         break;
       }
     }
@@ -1183,10 +1192,11 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
 
 async function fetchOverpassWithFallback(query, label, options = {}) {
   for (const endpoint of OVERPASS_ENDPOINTS) {
+    if (overpassDeadEndpoints.has(endpoint)) continue;
     try {
       const res = await fetchWithRetry(endpoint, {
-        retries: options.retries ?? 1,
-        timeoutMs: options.timeoutMs ?? 25000,
+        retries: options.retries ?? 0,
+        timeoutMs: options.timeoutMs ?? 20000,
         label,
         fetchOptions: {
           method: "POST",
@@ -1202,9 +1212,18 @@ async function fetchOverpassWithFallback(query, label, options = {}) {
             }
           : {}),
       });
-      return await res.json();
+      const text = await res.text();
+      const trimmed = text.trim();
+      if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+        throw new Error(`Réponse non-JSON (${trimmed.slice(0, 40)})`);
+      }
+      return JSON.parse(trimmed);
     } catch (err) {
-      console.warn(`[Overpass ${label}] ${endpoint} : ${err.message}`);
+      const msg = formatErrorMessage(err);
+      console.warn(`[Overpass ${label}] ${endpoint} : ${msg}`);
+      if (/\b(429|502|503|504|non-json|timeout|aborted)\b/i.test(msg)) {
+        overpassDeadEndpoints.add(endpoint);
+      }
     }
   }
   return null;
@@ -1465,7 +1484,9 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
 
       offset += limit;
     } catch (err) {
-      console.warn(`[Santé Service-Public] offset=${offset} : ${err.message}`);
+      console.warn(
+        `[Santé Service-Public] offset=${offset} : ${formatErrorMessage(err)}`
+      );
       break;
     }
   }
@@ -1474,6 +1495,10 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
 }
 
 async function enrichMissingHealthFromOverpass(directItems, deptCode) {
+  if (overpassDeadEndpoints.size >= OVERPASS_ENDPOINTS.length) {
+    return 0;
+  }
+
   const candidates = directItems.filter((item) => {
     const hasPhone = Boolean(item.telephone);
     const hasHours =
@@ -1515,7 +1540,8 @@ async function enrichMissingHealthFromOverpass(directItems, deptCode) {
     if (
       !tags &&
       queriesDone < OSM_ENRICH_MAX_QUERIES &&
-      consecutiveFailures < 3
+      consecutiveFailures < 3 &&
+      overpassDeadEndpoints.size < OVERPASS_ENDPOINTS.length
     ) {
       queriesDone += 1;
       const query = `[out:json][timeout:15];(nwr(around:250,${item.latitude},${item.longitude})["name"];);out center tags;`;
@@ -1544,7 +1570,7 @@ async function enrichMissingHealthFromOverpass(directItems, deptCode) {
         });
         tags = best?.tags || {};
         cache[key] = { ts: now, tags };
-        await sleep(1200);
+        await sleep(1800);
       } else {
         consecutiveFailures += 1;
         tags = {};
