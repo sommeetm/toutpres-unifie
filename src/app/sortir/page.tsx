@@ -1,2943 +1,1601 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  BookOpen,
-  Building2,
-  ChevronDown,
-  Clock,
-  Cross,
-  ExternalLink,
-  Info,
-  LayoutGrid,
-  LocateFixed,
-  Mail,
+  Calendar,
   MapPin,
-  Navigation,
-  Phone,
-  Plus,
   Search,
-  Shield,
-  Trash2,
-  X,
+  Sparkles,
+  Tag,
+  Info,
+  ArrowRight,
+  Clock,
+  Plus,
+  Navigation,
+  CloudRain,
+  SlidersHorizontal,
+  ChevronDown,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
-import territoireUiConfig from "@/config/territoire-ui.config.json";
 
-type RattachementStatut =
-  | "confirme"
-  | "epci"
-  | "a_verifier"
-  | "non_confirme"
-  | "inconnu";
+export interface EventCategoryLink {
+  categories?:
+    | { id?: number | string; slug?: string; name?: string }
+    | Array<{ id?: number | string; slug?: string; name?: string }>
+    | null;
+}
 
-type SourceInfo = string | { type?: string; url?: string };
-
-interface ServiceItem {
-  idService?: string;
-  rpps?: string | null;
-  siret?: string | null;
-  categorie: string;
-  type?: string;
-  famille?: string;
-  sousType?: string | null;
-  nom: string;
-  adresse: string;
-  implantationCommuneInsee?: string;
-  implantationCommuneNom?: string;
-  communeStrict?: boolean;
-  distanceKm?: number | null;
-  perimetreDesserte?: string;
-  telephone?: string | null;
-  siteWeb?: string | null;
-  imageUrl?: string | null;
-  horaires?: string[];
-  horairesTexte?: string | null;
-  horairesOuverture?: string | string[] | null;
-  collectiviteCompetente?: string;
-  gestionnaire?: string;
+export interface EventItem {
+  id: string;
+  slug: string;
+  title: string;
+  description?: string | null;
+  start_date: string;
+  end_date?: string | null;
+  start_time?: string | null;
+  end_time?: string | null;
+  commune_name: string;
+  code_departement?: string | null;
   latitude?: number | null;
   longitude?: number | null;
-  rattachement?: RattachementStatut;
-  motifRattachement?: string;
-  source?: SourceInfo;
-  urlSource?: string;
-  dateVerification?: string;
-  fiabilite?: string;
-  preuves?: string[];
+  venue_name?: string | null;
+  image_url?: string | null;
+  is_free?: boolean | null;
+  price_details?: string | null;
+  price_info?: string | null;
+  price_min?: number | null;
+  is_featured?: boolean | null;
+  event_categories?: EventCategoryLink[] | null;
 }
 
-interface SupabaseServiceRow {
+interface Category {
+  id: number | string;
+  slug: string;
+  name: string;
+}
+
+interface CategoryFamily {
   id: string;
-  commune_insee: string | null;
-  commune_nom: string;
-  categorie: string;
-  sous_type: string | null;
-  nom: string;
-  adresse: string | null;
-  perimetre_desserte: string | null;
-  telephone: string | null;
-  site_web: string | null;
-  horaires_texte: string | null;
-  latitude: number | null;
-  longitude: number | null;
-}
-
-interface DisplayServiceItem extends ServiceItem {
-  communeOrigineNom: string;
-  communeOrigineCp: string;
-  communeOrigineInsee: string;
-  niveauAffichage: 1 | 2 | 3;
-  isIntercommunalManaged?: boolean;
-  distanceDepuisSelectionKm?: number;
-}
-
-interface GroupementTerritoire {
-  id?: string;
-  nom: string;
-  nature?: string;
-  competences?: string[];
-}
-
-interface CommuneIndexItem {
-  id: string;
-  insee: string;
-  nom: string;
-  codePostal: string;
-  departementCode?: string;
-  departementNom?: string;
-  epciCode?: string;
-  epciNom?: string;
-  groupements?: GroupementTerritoire[];
-  population?: number;
-  secteur?: string;
-  lat: number;
-  lon: number;
-}
-
-interface DeptIndexPayload {
-  updatedAt?: string;
-  departement?: {
-    code: string;
-    nom: string;
-    totalCommunes?: number;
-    totalServices?: number;
-  };
-  communes: CommuneIndexItem[];
-}
-
-interface CommuneDetailPayload {
-  insee: string;
-  nom: string;
-  codePostal: string;
-  departementCode?: string;
-  departementNom?: string;
-  epciCode?: string | null;
-  epciNom?: string | null;
-  lat: number;
-  lon: number;
-  services: ServiceItem[];
-}
-
-interface EpciTerritoire {
-  code: string;
-  nom: string;
-  nature?: string;
-  communesMembresInsee?: string[];
-  competences?: string[];
-  servicesIntercommunaux?: ServiceItem[];
-}
-
-interface DepartementOption {
-  code: string;
-  nom: string;
-}
-
-interface GeoCommuneResponseItem {
-  code: string;
-  nom: string;
-  codesPostaux?: string[];
-  population?: number;
-  centre?: {
-    coordinates?: [number, number];
-  };
-  epci?: {
-    code?: string;
-    nom?: string;
-  };
-  departement?: {
-    code?: string;
-    nom?: string;
-  };
-}
-
-interface SuggestionItem {
-  key: string;
   label: string;
-  meta?: string;
-  distanceLabel: string | null;
-  distanceKm: number;
+  matchTokens: string[];
 }
 
-const UI_PATHS = territoireUiConfig.paths;
-const UI_ENDPOINTS = territoireUiConfig.endpoints;
-const UI_SUPABASE = territoireUiConfig.supabase;
-const UI_LIMITS = territoireUiConfig.limits;
-const UI_SEARCH = territoireUiConfig.searchConfig;
-const UI_MAIRIES = territoireUiConfig.mairieMatchers;
+type DateFilterType = "all" | "today" | "tomorrow" | "weekend" | "week" | "month";
+type SortModeType = "proximity" | "date";
+type RadiusFilterType = "all" | "15" | "30" | "60";
+type TariffDisplayKind = "price" | "info" | "none";
 
-const SERVICES_PAGE_SIZE = UI_LIMITS.servicesPageSize;
-const DEFAULT_MAX_DISTANCE_KM = UI_LIMITS.defaultMaxDistanceKm;
-const MAX_SUGGESTIONS = UI_LIMITS.maxSuggestions;
-const SERVICE_PUBLIC_MAIRIE_LIMIT =
-  UI_LIMITS.servicePublicMairieLimit ?? UI_LIMITS.servicePublicLimit;
-const DETAIL_FETCH_TIMEOUT_MS = UI_LIMITS.detailFetchTimeoutMs;
-const NEIGHBOR_FETCH_CONCURRENCY = UI_LIMITS.neighborFetchConcurrency;
-const MAX_NEIGHBOR_COMMUNES = UI_LIMITS.maxNeighborCommunes;
-const CACHE_BUST_WINDOW_MS = UI_LIMITS.cacheBustWindowMs;
-
-const AUTO_EXPAND_CATEGORIES = new Set<string>(
-  territoireUiConfig.autoExpandCategories
-);
-
-const DISTANCE_OPTIONS: {
-  value: number | null;
-  label: string;
-  shortLabel: string;
-}[] = territoireUiConfig.distanceOptions;
-
-const QUICK_CATEGORIES: { id: string; label: string }[] =
-  territoireUiConfig.quickCategories;
-
-const SYNONYM_GROUPS: string[][] = territoireUiConfig.synonymGroups;
-const UPPER_ACRONYMS = new Set<string>(
-  territoireUiConfig.upperAcronyms.map((s) => s.toUpperCase())
-);
-const LOWER_WORDS = new Set<string>(
-  territoireUiConfig.lowerWords.map((s) => s.toLowerCase())
-);
-const OSM_DAY_MAP: Record<string, string> = territoireUiConfig.osmDayMap;
-const OSM_MONTH_MAP: Record<string, string> = territoireUiConfig.osmMonthMap;
-
-const SEARCH_EXCLUDED_ORG_RE = new RegExp(UI_SEARCH.excludedOrgPattern, "i");
-const IGNORED_CATEGORY_LABELS = new Set<string>(
-  UI_SEARCH.ignoredCategoryLabels.map((s) => s.toLowerCase())
-);
-
-const MAIRIE_EXCLUDED_ORG_RE = new RegExp(UI_MAIRIES.excludedOrgPattern, "i");
-const STRICT_MAIRIE_RE = new RegExp(UI_MAIRIES.strictMairiePattern, "i");
-const PRIMARY_MAIRIE_PREFIX_RE = new RegExp(
-  UI_MAIRIES.primaryMairiePrefixPattern
-);
-const ANTENNA_TOKENS_RE = new RegExp(UI_MAIRIES.antennaTokensPattern);
-const MAIRIE_RANK_RULES = UI_MAIRIES.rankRules.map((r) => ({
-  re: new RegExp(r.pattern),
-  rank: r.rank,
-}));
-const MAIRIE_SOUSTYPE_RULES = UI_MAIRIES.sousTypeRules.map((r) => ({
-  re: new RegExp(r.pattern),
-  label: r.label,
-}));
-
-const focusClass =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-
-function getBasePath(): string {
-  return (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
+interface TariffBadgeData {
+  kind: TariffDisplayKind;
+  text: string;
 }
 
-function isInseeCode(val?: string | null): boolean {
-  return typeof val === "string" && /^\d{5}$/.test(val.trim());
+const LONG_EVENT_THRESHOLD_DAYS = 30;
+const INITIAL_VISIBLE_COUNT = 24;
+const LOAD_MORE_STEP = 24;
+const NEARBY_SPOTLIGHT_RADIUS_KM = 25;
+const NEARBY_SPOTLIGHT_MAX_ITEMS = 6;
+const MISSING_COORD_PENALTY_KM = 80;
+const TIME_WEIGHT_KM_PER_DAY = 1.5;
+const LONG_EVENT_PENALTY_KM = 20;
+
+const DEPT_ORDER = ["80", "60", "02"] as const;
+const DEPT_NAMES: Record<string, string> = {
+  "02": "Aisne",
+  "60": "Oise",
+  "80": "Somme",
+};
+
+function normalizeDept(code?: string | null): string {
+  const clean = String(code ?? "").trim();
+  if (!clean) return "";
+  return clean.length === 1 ? `0${clean}` : clean;
 }
 
-function resolveDeptCodeFromCommune(
-  insee?: string | null,
-  codePostal?: string | null,
-  explicitDept?: string | null
-): string {
-  if (explicitDept && /^[0-9A-Za-z]{2,3}$/.test(explicitDept.trim())) {
-    return explicitDept.trim();
-  }
-  const cleanInsee = (insee || "").trim();
-  if (/^(97|98)\d{3}$/.test(cleanInsee)) return cleanInsee.slice(0, 3);
-  if (/^\d{5}$/.test(cleanInsee)) return cleanInsee.slice(0, 2);
-
-  const cleanCp = (codePostal || "").trim();
-  if (/^(97|98)\d{3}$/.test(cleanCp)) return cleanCp.slice(0, 3);
-  if (/^\d{5}$/.test(cleanCp)) return cleanCp.slice(0, 2);
-
-  return "";
+function isValidCoord(val: unknown): val is number {
+  return typeof val === "number" && Number.isFinite(val) && val !== 0;
 }
 
-function mapGeoCommune(item: GeoCommuneResponseItem): CommuneIndexItem {
-  const deptCode = resolveDeptCodeFromCommune(
-    item.code,
-    item.codesPostaux?.[0],
-    item.departement?.code
-  );
-  return {
-    id: item.code,
-    insee: item.code,
-    nom: item.nom,
-    codePostal: item.codesPostaux?.[0] || "",
-    departementCode: deptCode,
-    departementNom:
-      item.departement?.nom || (deptCode ? `Département ${deptCode}` : ""),
-    epciCode: item.epci?.code,
-    epciNom: item.epci?.nom,
-    population: item.population || 0,
-    lon: item.centre?.coordinates?.[0] ?? 0,
-    lat: item.centre?.coordinates?.[1] ?? 0,
-  };
-}
-
-function formatDisplayTitle(raw?: string | null): string {
-  const cleaned = String(raw ?? "").replace(/\s+/g, " ").trim();
-  if (!cleaned) return "";
-
-  const isAllUpper =
-    cleaned === cleaned.toUpperCase() && /[A-ZÀ-ÖØ-Þ]/.test(cleaned);
-
-  const fixPart = (part: string, isFirst: boolean, isLast: boolean): string => {
-    const upper = part.toUpperCase();
-    if (UPPER_ACRONYMS.has(upper)) return upper;
-
-    const base = isAllUpper ? part.toLowerCase() : part;
-    const normWord = base
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
-
-    if (!isFirst && !isLast && LOWER_WORDS.has(normWord)) {
-      return base.toLowerCase();
-    }
-    return base.charAt(0).toUpperCase() + base.slice(1);
-  };
-
-  const out = cleaned
-    .split(/\s+/)
-    .map((token, idx, arr) => {
-      const isFirst = idx === 0;
-      const isLast = idx === arr.length - 1;
-      const elision = token.match(/^([a-zA-ZÀ-ÿ]+['’])(.+)$/);
-      if (elision) {
-        const prefix = elision[1];
-        const rest = elision[2];
-        const prefixNorm = prefix
-          .slice(0, -1)
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .toLowerCase();
-        const fixedPrefix =
-          !isFirst && LOWER_WORDS.has(prefixNorm)
-            ? `${prefixNorm}${prefix.slice(-1)}`
-            : `${prefix.charAt(0).toUpperCase()}${prefix.slice(1).toLowerCase()}`;
-        const fixedRest = rest
-          .split("-")
-          .map((p, pIdx, pArr) =>
-            fixPart(p, false, isLast && pIdx === pArr.length - 1)
-          )
-          .join("-");
-        return `${fixedPrefix}${fixedRest}`;
-      }
-
-      return token
-        .split("-")
-        .map((p, pIdx, pArr) =>
-          fixPart(p, isFirst && pIdx === 0, isLast && pIdx === pArr.length - 1)
-        )
-        .join("-");
-    })
-    .join(" ");
-
-  return out.charAt(0).toUpperCase() + out.slice(1);
-}
-
-function normalizeSearch(str: string): string {
-  return String(str || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/dechetterr+/g, "decheter")
-    .replace(/\broute\s+departementale\b/g, "route")
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function slugifyLike(str: string): string {
-  return normalizeSearch(str).replace(/\s+/g, "-");
-}
-
-function isStrictMairieService(srv: ServiceItem): boolean {
-  const nom = normalizeSearch(srv.nom || "");
-  const sousType = normalizeSearch(srv.sousType || "");
-  const type = normalizeSearch(srv.type || "");
-  const text = `${nom} ${sousType} ${type}`;
-
-  if (MAIRIE_EXCLUDED_ORG_RE.test(nom)) return false;
-  return STRICT_MAIRIE_RE.test(text);
-}
-
-function getMairieRank(srv: ServiceItem): number {
-  const text = normalizeSearch(
-    `${srv.nom} ${srv.sousType || ""} ${srv.type || ""}`
-  );
-  if (MAIRIE_RANK_RULES[0]?.re.test(text)) return MAIRIE_RANK_RULES[0].rank;
-
-  if (PRIMARY_MAIRIE_PREFIX_RE.test(text)) {
-    return ANTENNA_TOKENS_RE.test(text)
-      ? UI_MAIRIES.rankRules.find((r) => r.rank === 2)?.rank ?? 2
-      : UI_MAIRIES.primaryMairieRank;
-  }
-
-  for (const rule of MAIRIE_RANK_RULES.slice(1)) {
-    if (rule.re.test(text)) return rule.rank;
-  }
-  return UI_MAIRIES.fallbackMairieRank;
-}
-
-function isNonServiceNaturalArea(srv: ServiceItem): boolean {
-  const normFam = normalizeSearch(srv.famille || srv.type || "");
-  const normSousType = normalizeSearch(srv.sousType || "");
-  const normNom = normalizeSearch(srv.nom);
-  if (normFam === "nature" || normSousType === "espace nature") return true;
-  if (
-    /\b(reserve naturelle|espace naturel sensible)\b/.test(normNom) &&
-    !/\b(office|maison du tourisme|maison de la baie|camping|gite|hotel|chambres? d hotes?)\b/.test(
-      normNom
-    )
-  ) {
-    return true;
-  }
-  return false;
-}
-
-function resolveSousType(
-  srv: Pick<ServiceItem, "categorie" | "nom" | "sousType" | "type" | "adresse">
-): string | null {
-  const normNom = normalizeSearch(srv.nom);
-  const normCat = normalizeSearch(srv.categorie);
-
-  for (const rule of MAIRIE_SOUSTYPE_RULES) {
-    if (rule.re.test(normNom)) return rule.label;
-  }
-
-  if (srv.sousType && srv.sousType.trim()) {
-    const formatted = formatDisplayTitle(srv.sousType);
-    if (
-      normalizeSearch(formatted) === UI_MAIRIES.hotelToken &&
-      MAIRIE_RANK_RULES[0]?.re.test(normNom)
-    ) {
-      return MAIRIE_SOUSTYPE_RULES[0]?.label ?? formatted;
-    }
-    return formatted;
-  }
-
-  if (normCat.includes("tourisme")) {
-    return UI_SEARCH.defaultTourismLabel;
-  }
-  return null;
-}
-
-function isPersonLikeTitle(raw?: string | null): boolean {
-  const s = String(raw || "").trim();
-  if (!s) return false;
-  if (SEARCH_EXCLUDED_ORG_RE.test(normalizeSearch(s))) return false;
-  const parts = s.split(/\s+/).filter(Boolean);
-  return (
-    parts.length >= UI_SEARCH.personNameMinParts &&
-    parts.length <= UI_SEARCH.personNameMaxParts &&
-    !/\d/.test(s)
-  );
-}
-
-function getMetierSearchLabel(srv: ServiceItem): string | null {
-  const sousType = resolveSousType(srv);
-  if (sousType && !isPersonLikeTitle(sousType)) {
-    return sousType;
-  }
-  const cat = (srv.categorie || "").trim();
-  if (cat && !IGNORED_CATEGORY_LABELS.has(normalizeSearch(cat))) {
-    return formatDisplayTitle(cat);
-  }
-  return null;
-}
-
-function formatCleanAddress(raw?: string | null): string {
-  if (!raw) return "";
-  const trimmed = String(raw).trim();
-  if (!trimmed) return "";
-
-  if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
-    try {
-      const parsed = JSON.parse(trimmed);
-      const list = Array.isArray(parsed) ? parsed : [parsed];
-      const formatted = list
-        .map((entry) => {
-          if (!entry || typeof entry !== "object") return "";
-          return [
-            entry.numero_voie,
-            entry.type_voie,
-            entry.nom_voie,
-            entry.complement1,
-            entry.complement2,
-            entry.code_postal,
-            entry.nom_commune,
-          ]
-            .filter((part) => typeof part === "string" && part.trim().length > 0)
-            .join(" ")
-            .trim();
-        })
-        .filter(Boolean)
-        .join(" — ");
-
-      if (formatted) {
-        return formatted.replace(/\s+/g, " ").trim();
-      }
-    } catch {
-      // ignore
-    }
-  }
-
-  return trimmed.replace(/\s+/g, " ").trim();
-}
-
-function hasStreetAddress(cleanAddress: string, communeNom?: string): boolean {
-  const norm = normalizeSearch(cleanAddress);
-  if (!norm) return false;
-
-  const withoutCp = norm.replace(/\b\d{5}\b/g, " ").trim();
-  const normCommune = normalizeSearch(communeNom || "");
-  const withoutCommune = normCommune
-    ? withoutCp.replace(new RegExp(`\\b${normCommune}\\b`, "g"), " ").trim()
-    : withoutCp;
-
-  if (!withoutCommune) return false;
-  return /\b(rue|avenue|av|boulevard|bd|bvd|route|rte|place|pl|chemin|chem|impasse|imp|allee|all|quai|qu|square|sq|cours|passage|clos|sentier|voie|lotissement|za|zi|parc)\b/.test(
-    withoutCommune
-  );
-}
-
-function normalizeAddressForDedupe(raw?: string | null): string {
-  let s = normalizeSearch(formatCleanAddress(raw));
-  if (!s) return "";
-
-  s = s.replace(/\b\d{5}\b/g, " ");
-  s = s.replace(/\bcedex\b/g, " ");
-  s = s
-    .replace(
-      /\b(rte|route|rue|av|ave|avenue|bd|bvd|boulevard|pl|place|ch|chem|chemin|imp|impasse|all|allee|sq|square|qu|quai)\b/g,
-      "voie"
-    )
-    .replace(/\b(de|du|des|la|le|les|l)\b/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  return s;
-}
-
-function distanceKm(
-  lat1?: number | null,
-  lon1?: number | null,
-  lat2?: number | null,
-  lon2?: number | null
+function haversineKm(
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number
 ): number {
-  if (
-    typeof lat1 !== "number" ||
-    typeof lon1 !== "number" ||
-    typeof lat2 !== "number" ||
-    typeof lon2 !== "number"
-  ) {
-    return Number.POSITIVE_INFINITY;
-  }
+  const R = 6371;
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
   const dLon = toRad(lon2 - lon1);
   const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) *
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
 }
 
-function formatDistanceLabel(km?: number): string | null {
-  if (typeof km !== "number" || !Number.isFinite(km) || km < 0.1) return null;
-  if (km < 1) {
-    return `${Math.round(km * 1000)} m`;
+function formatDistanceLabel(km: number): string {
+  if (!Number.isFinite(km) || km < 0) return "";
+  if (km < 1) return "à < 1 km";
+  if (km < 10) return `à ${km.toFixed(1).replace(".", ",")} km`;
+  return `à ${Math.round(km)} km`;
+}
+
+function getDaysUntilEvent(ev: EventItem, todayStr: string): number {
+  const today = parseLocalDate(todayStr);
+  const start = parseLocalDate(ev.start_date);
+  const end = parseLocalDate(getEffectiveEndDate(ev));
+
+  if (start.getTime() <= today.getTime() && end.getTime() >= today.getTime()) {
+    return 0;
   }
-  return `${km.toFixed(1).replace(".", ",")} km`;
-}
-
-function normalizePhoneHref(raw?: string | null): string | null {
-  if (!raw) return null;
-  const digits = String(raw).replace(/[^+\d]/g, "");
-  return digits.length >= 8 ? digits : null;
-}
-
-function isServiceOnSelectedCommune(
-  srv: {
-    implantationCommuneInsee?: string;
-    implantationCommuneNom?: string;
-    communeOrigineInsee?: string;
-    communeOrigineNom?: string;
-  },
-  selectedCommune: CommuneIndexItem
-): boolean {
-  const implInsee = (srv.implantationCommuneInsee || "").trim();
-  const originInsee = (srv.communeOrigineInsee || "").trim();
-  if (
-    isInseeCode(selectedCommune.insee) &&
-    (implInsee === selectedCommune.insee ||
-      (!implInsee && originInsee === selectedCommune.insee))
-  ) {
-    return true;
-  }
-  const normSelected = normalizeSearch(selectedCommune.nom);
-  const normImpl = normalizeSearch(srv.implantationCommuneNom || "");
-  const normOrigin = normalizeSearch(srv.communeOrigineNom || "");
-  return Boolean(
-    normSelected &&
-      (normImpl === normSelected || (!normImpl && normOrigin === normSelected))
+  return Math.max(
+    0,
+    Math.round((start.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
   );
 }
 
-function doesDetailMatchSelectedCommune(
-  detail: CommuneDetailPayload,
-  selected: CommuneIndexItem
-): boolean {
-  const detailInsee = detail.insee.trim();
-  const selectedInsee = selected.insee.trim();
-  if (isInseeCode(detailInsee) && isInseeCode(selectedInsee)) {
-    return detailInsee === selectedInsee;
-  }
+function getProximityAndTimeScore(
+  ev: EventItem,
+  distKm: number | undefined,
+  todayStr: string
+): number {
+  const effectiveDist =
+    typeof distKm === "number" && Number.isFinite(distKm)
+      ? distKm
+      : MISSING_COORD_PENALTY_KM;
+  const daysUntil = getDaysUntilEvent(ev, todayStr);
+  const isLong =
+    getDurationDays(ev.start_date, ev.end_date) > LONG_EVENT_THRESHOLD_DAYS;
+
   return (
-    Boolean(detail.nom && selected.nom) &&
-    normalizeSearch(detail.nom) === normalizeSearch(selected.nom)
+    effectiveDist +
+    daysUntil * TIME_WEIGHT_KM_PER_DAY +
+    (isLong ? LONG_EVENT_PENALTY_KM : 0)
   );
 }
 
-function normalizeCategoryKey(cat: string): string {
-  const norm = normalizeSearch(cat);
-  if (!norm) return "";
-  if (norm === "all") return "all";
-  if (norm.includes("decheter") || norm.includes("recycl")) {
-    return "decheterie";
-  }
-  if (norm.includes("sante") || norm.includes("urgence")) {
-    return "sante";
-  }
-  if (norm.includes("gendarmerie") || norm.includes("police")) {
-    return "gendarmerie";
-  }
-  if (norm.includes("tourisme")) {
-    return "tourisme";
-  }
-  if (
-    norm.includes("mairie") ||
-    norm.includes("hotel de ville") ||
-    norm.includes("proximite") ||
-    norm.includes("secteur") ||
-    norm.includes("quartier")
-  ) {
-    return "mairie";
-  }
-  if (
-    norm.includes("bibliotheque") ||
-    norm.includes("mediatheque") ||
-    norm.includes("culture")
-  ) {
-    return "bibliotheque-culture";
-  }
-  if (norm.includes("service public") || norm.includes("france services")) {
-    return "service-public-france-services";
-  }
-  return norm.replace(/s\b/g, "");
+function compareByDateFallback(a: EventItem, b: EventItem): number {
+  const aEnd = a.end_date || a.start_date;
+  const bEnd = b.end_date || b.start_date;
+  const aLong = getDurationDays(a.start_date, aEnd) > LONG_EVENT_THRESHOLD_DAYS;
+  const bLong = getDurationDays(b.start_date, bEnd) > LONG_EVENT_THRESHOLD_DAYS;
+
+  if (aLong !== bLong) return aLong ? 1 : -1;
+  if (!aLong && !bLong) return a.start_date.localeCompare(b.start_date);
+  return aEnd.localeCompare(bEnd);
 }
 
-function serviceMatchesCategory(
-  srv: ServiceItem,
-  filterCategory: string
-): boolean {
-  if (!filterCategory || filterCategory === "ALL") return true;
-  const filterKey = normalizeCategoryKey(filterCategory);
-  if (filterKey === "mairie") {
-    return isStrictMairieService(srv);
-  }
-  const srvKey = normalizeCategoryKey(srv.categorie);
-  if (!srvKey || !filterKey) return false;
-  if (srvKey === filterKey) return true;
-  return srvKey.startsWith(filterKey) || filterKey.startsWith(srvKey);
+const CATEGORY_FAMILIES: CategoryFamily[] = [
+  {
+    id: "marches-brocantes",
+    label: "Marchés & brocantes",
+    matchTokens: ["marche", "noel", "brocante", "rederie", "vide-grenier", "vide grenier"],
+  },
+  {
+    id: "concerts-fetes",
+    label: "Concerts & fêtes",
+    matchTokens: ["festival", "fete", "concert", "spectacle"],
+  },
+  {
+    id: "culture-patrimoine",
+    label: "Culture & patrimoine",
+    matchTokens: ["exposition", "expo", "culturel", "patrimoine", "visite", "monument"],
+  },
+  {
+    id: "nature-sport",
+    label: "Nature & sport",
+    matchTokens: ["nature", "randonnee", "plein air", "sport", "sportif"],
+  },
+  {
+    id: "famille",
+    label: "Famille & enfants",
+    matchTokens: ["familial", "famille", "enfant"],
+  },
+  {
+    id: "terroir",
+    label: "Terroir & gastronomie",
+    matchTokens: ["gastronomie", "terroir"],
+  },
+  {
+    id: "vie-locale",
+    label: "Vie locale & salons",
+    matchTokens: ["salon", "professionnel", "associatif", "association", "autre"],
+  },
+];
+
+function getLocalIsoDate(d = new Date()): string {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
-function getServiceCanonicalKey(
-  srv: ServiceItem,
-  fallbackIndex = 0
-): string {
-  const rpps = (srv.rpps || "").trim();
-  if (/^\d{11}$/.test(rpps)) {
-    return `rpps:${rpps}`;
-  }
-
-  const siret = (srv.siret || "").trim();
-  const inseeKey = (srv.implantationCommuneInsee || "").trim() || "sans-insee";
-  const nomKey = normalizeSearch(srv.nom) || "service";
-  const addrKey = normalizeAddressForDedupe(srv.adresse);
-
-  if (/^\d{14}$/.test(siret)) {
-    return `siret:${siret}|${inseeKey}|${normalizeSearch(srv.type || "")}|${nomKey}`;
-  }
-
-  if (addrKey) {
-    return `${nomKey}|${addrKey}|${inseeKey}`;
-  }
-  if (srv.idService && srv.idService.trim()) {
-    return `${nomKey}|${inseeKey}|${srv.idService.trim()}`;
-  }
-  return `${nomKey}|${inseeKey}|${normalizeSearch(
-    srv.telephone || ""
-  )}|${normalizeSearch(srv.siteWeb || "")}|${fallbackIndex}`;
+function getEffectiveEndDate(ev: Pick<EventItem, "start_date" | "end_date">): string {
+  return ev.end_date || ev.start_date;
 }
 
-function getServiceCompletenessScore(srv: ServiceItem): number {
-  let score = 0;
-  if (/^\d{11}$/.test((srv.rpps || "").trim())) score += 10;
-  if (/^\d{14}$/.test((srv.siret || "").trim())) score += 6;
-  if (normalizePhoneHref(srv.telephone)) score += 3;
-  if (normalizeExternalUrl(srv.siteWeb)) score += 2;
-  if (
-    (Array.isArray(srv.horaires) && srv.horaires.length > 0) ||
-    Boolean((srv.horairesTexte || "").trim())
-  ) {
-    score += 2;
-  }
-  if (typeof srv.latitude === "number" && typeof srv.longitude === "number") {
-    score += 1;
-  }
-  return score;
+function parseLocalDate(dateStr: string): Date {
+  const clean = String(dateStr || "").slice(0, 10);
+  const [y, m, d] = clean.split("-").map(Number);
+  return new Date(y || 2026, (m || 1) - 1, d || 1);
 }
 
-function expandTokenWithSynonyms(token: string): string[] {
-  const clean = normalizeSearch(token);
-  if (!clean) return [];
-  const expanded = new Set<string>([clean]);
-
-  for (const group of SYNONYM_GROUPS) {
-    const normalizedGroup = group.map((g) => normalizeSearch(g));
-    if (normalizedGroup.some((g) => g.startsWith(clean))) {
-      for (const g of normalizedGroup) {
-        expanded.add(g);
-      }
-    }
-  }
-
-  return Array.from(expanded);
+function getDurationDays(startStr: string, endStr?: string | null): number {
+  const start = parseLocalDate(startStr);
+  const end = parseLocalDate(endStr || startStr);
+  return Math.max(0, Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)));
 }
 
-function includesTermAsWord(haystack: string, term: string): boolean {
-  const cleanTerm = normalizeSearch(term);
-  if (!cleanTerm) return false;
+function formatEventDateDisplay(
+  startStr: string,
+  endStr?: string | null
+): {
+  label: string;
+  isLongTerm: boolean;
+  isRange: boolean;
+  badgeTop?: string;
+  badgeMain: string;
+  badgeBottom?: string;
+  weekdayShort?: string;
+} {
+  const effectiveEnd = endStr || startStr;
+  const start = parseLocalDate(startStr);
+  const end = parseLocalDate(effectiveEnd);
+  const diffDays = getDurationDays(startStr, effectiveEnd);
 
-  const words = haystack.split(/[\s-]+/).filter(Boolean);
-
-  if (/^\d+$/.test(cleanTerm)) {
-    return words.some((w) => /^\d+$/.test(w) && w.startsWith(cleanTerm));
-  }
-
-  const termWords = cleanTerm.split(" ").filter(Boolean);
-  return termWords.every((tw) => words.some((w) => w.startsWith(tw)));
-}
-
-function matchesQueryTokens(haystack: string, rawQuery: string): boolean {
-  const normQuery = normalizeSearch(rawQuery);
-  if (!normQuery) return true;
-  if (includesTermAsWord(haystack, normQuery)) return true;
-
-  const tokens = normQuery.split(" ").filter(Boolean);
-  return tokens.every((tok) => {
-    const variants = expandTokenWithSynonyms(tok);
-    return variants.some((v) => includesTermAsWord(haystack, v));
+  const fmtFull = new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
   });
-}
 
-function dedupeDisplayServices(
-  items: DisplayServiceItem[]
-): DisplayServiceItem[] {
-  const byKey = new Map<string, number>();
-  const out: DisplayServiceItem[] = [];
+  const fmtWeekdayFull = new Intl.DateTimeFormat("fr-FR", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 
-  const candidateKeys = (srv: ServiceItem, index: number): string[] => {
-    const rpps = (srv.rpps || "").trim();
-    if (/^\d{11}$/.test(rpps)) {
-      return [`rpps:${rpps}`];
-    }
+  const fmtDayMonth = new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "short",
+  });
 
-    const keys: string[] = [];
-    const siret = (srv.siret || "").trim();
-    const inseeKey = (srv.implantationCommuneInsee || "").trim() || "sans-insee";
-    const nomKey = normalizeSearch(srv.nom) || "service";
-    const addrNorm = normalizeAddressForDedupe(srv.adresse);
-    const phoneKey = normalizePhoneHref(srv.telephone) || "";
+  const getShortMonth = (d: Date) =>
+    d.toLocaleDateString("fr-FR", { month: "short" }).replace(".", "").toUpperCase();
 
-    if (/^\d{14}$/.test(siret)) {
-      keys.push(
-        `siret:${siret}|${inseeKey}|${normalizeSearch(srv.type || "")}`
-      );
-    }
-    if (addrNorm) {
-      keys.push(`nom-addr:${nomKey}|${addrNorm}|${inseeKey}`);
-    }
-    if (phoneKey) {
-      keys.push(`nom-tel:${nomKey}|${phoneKey}`);
-    }
-    if (keys.length === 0) {
-      keys.push(
-        srv.idService?.trim()
-          ? `id:${srv.idService.trim()}`
-          : `fallback:${nomKey}|${inseeKey}|${index}`
-      );
-    }
-    return keys;
+  const getShortWeekday = (d: Date) =>
+    d.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "").toUpperCase();
+
+  const startDay = String(start.getDate());
+  const startMonth = getShortMonth(start);
+  const startWeekday = getShortWeekday(start);
+
+  const endDay = String(end.getDate());
+  const endMonth = getShortMonth(end);
+
+  if (diffDays === 0) {
+    return {
+      label: fmtWeekdayFull.format(start),
+      isLongTerm: false,
+      isRange: false,
+      badgeMain: startDay,
+      badgeBottom: startMonth,
+      weekdayShort: startWeekday,
+    };
+  }
+
+  if (diffDays > LONG_EVENT_THRESHOLD_DAYS) {
+    return {
+      label: `Jusqu'au ${fmtFull.format(end)}`,
+      isLongTerm: true,
+      isRange: true,
+      badgeTop: "JUSQU'",
+      badgeMain: `AU ${endDay}`,
+      badgeBottom: endMonth,
+    };
+  }
+
+  const sameMonthAndYear =
+    start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth();
+
+  if (sameMonthAndYear) {
+    return {
+      label: `Du ${start.getDate()} au ${fmtFull.format(end)}`,
+      isLongTerm: false,
+      isRange: true,
+      badgeTop: `DU ${startDay}`,
+      badgeMain: `AU ${endDay}`,
+      badgeBottom: endMonth,
+    };
+  }
+
+  const startPart =
+    start.getFullYear() === end.getFullYear() ? fmtDayMonth.format(start) : fmtFull.format(start);
+
+  return {
+    label: `Du ${startPart} au ${fmtFull.format(end)}`,
+    isLongTerm: false,
+    isRange: true,
+    badgeTop: `${startDay} ${startMonth}`,
+    badgeMain: "AU",
+    badgeBottom: `${endDay} ${endMonth}`,
   };
-
-  for (let i = 0; i < items.length; i++) {
-    const item = items[i];
-    const keys = candidateKeys(item, i);
-    const existingIdx = keys
-      .map((k) => byKey.get(k))
-      .find((idx): idx is number => typeof idx === "number");
-
-    if (existingIdx === undefined) {
-      const nextIdx = out.length;
-      out.push(item);
-      for (const k of keys) byKey.set(k, nextIdx);
-      continue;
-    }
-
-    const current = out[existingIdx];
-    const currentScore = getServiceCompletenessScore(current);
-    const candidateScore = getServiceCompletenessScore(item);
-    const minDist = Math.min(
-      current.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY,
-      item.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY
-    );
-
-    const merged: DisplayServiceItem =
-      candidateScore > currentScore
-        ? {
-            ...current,
-            ...item,
-            distanceDepuisSelectionKm: minDist,
-          }
-        : {
-            ...item,
-            ...current,
-            distanceDepuisSelectionKm: minDist,
-          };
-
-    out[existingIdx] = merged;
-    for (const k of keys) byKey.set(k, existingIdx);
-  }
-
-  return out;
 }
 
-function normalizeExternalUrl(raw?: string | null): string | null {
-  if (!raw) return null;
-  const trimmed = raw.trim();
-  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-    return trimmed;
-  }
-  try {
-    const parsed = JSON.parse(trimmed);
-    const val = Array.isArray(parsed) ? parsed[0]?.valeur : parsed?.valeur;
-    if (
-      typeof val === "string" &&
-      (val.startsWith("http://") || val.startsWith("https://"))
-    ) {
-      return val;
-    }
-  } catch {
-    // ignore
-  }
-  return null;
-}
-
-function buildDirectionsUrl(
-  serviceName: string,
-  address?: string,
-  latitude?: number | null,
-  longitude?: number | null
-): string | null {
-  if (
-    typeof latitude === "number" &&
-    typeof longitude === "number" &&
-    Number.isFinite(latitude) &&
-    Number.isFinite(longitude) &&
-    (latitude !== 0 || longitude !== 0)
-  ) {
-    return `${UI_ENDPOINTS.googleMapsSearch}${encodeURIComponent(
-      `${latitude},${longitude}`
-    )}`;
-  }
-
-  const cleanAddress = formatCleanAddress(address);
-  const query = cleanAddress
-    ? `${serviceName}, ${cleanAddress}`
-    : (serviceName || "").trim();
-  if (!query) return null;
-  return `${UI_ENDPOINTS.googleMapsSearch}${encodeURIComponent(query)}`;
-}
-
-function formatTimeTokenFr(raw: string): string {
+function cleanTariffText(raw: string): string {
   return raw
-    .replace(/\b(\d{1,2}):(\d{2})\b/g, "$1h$2")
-    .replace(/\s*-\s*/g, " - ")
-    .replace(/\s*,\s*/g, " / ")
+    .replace(/^\s*fr\b[:\s-]*/i, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*\|\s*/g, " • ")
     .trim();
 }
 
-function formatHoraireLineFr(ligne: string): string {
-  const clean = ligne.trim();
-  if (!clean) return "";
+function extractMinEuroAmount(text: string): string | null {
+  const regex = /(\d+(?:[.,]\d{1,2})?)\s*(?:€|eur|euros?)\b/gi;
+  let minVal: number | null = null;
+  let minRaw: string | null = null;
+  let match: RegExpExecArray | null;
 
-  if (clean.includes(" : ")) return clean;
-
-  if (/^24\/7$/i.test(clean)) {
-    return "Ouvert 24h/24 et 7j/7";
+  while ((match = regex.exec(text)) !== null) {
+    const num = Number.parseFloat(match[1].replace(",", "."));
+    if (Number.isFinite(num) && num >= 0 && num < 10000) {
+      if (minVal === null || num < minVal) {
+        minVal = num;
+        minRaw = match[1].replace(".", ",");
+      }
+    }
   }
 
-  const phMatch = clean.match(/^PH\s+(.+)$/i);
-  if (phMatch) {
-    const val = phMatch[1].trim();
-    if (/^(off|closed)$/i.test(val)) return "Jours fériés : Fermé";
-    return `Jours fériés : ${formatTimeTokenFr(val)}`;
-  }
-
-  const dateMatch = clean.match(
-    /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s+(.+)$/i
-  );
-  if (dateMatch) {
-    const month = OSM_MONTH_MAP[dateMatch[1].toLowerCase()] || dateMatch[1];
-    const day = dateMatch[2];
-    const val = dateMatch[3].trim();
-    const label = `${day} ${month}`;
-    if (/^(off|closed)$/i.test(val)) return `${label} : Fermé`;
-    return `${label} : ${formatTimeTokenFr(val)}`;
-  }
-
-  const dayMatch = clean.match(
-    /^(Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(Mo|Tu|We|Th|Fr|Sa|Su))?\s+(.+)$/i
-  );
-  if (dayMatch) {
-    const startDay = OSM_DAY_MAP[dayMatch[1].toLowerCase()];
-    const endDay = dayMatch[2]
-      ? OSM_DAY_MAP[dayMatch[2].toLowerCase()]
-      : null;
-    const val = dayMatch[3].trim();
-    const label = endDay ? `${startDay} au ${endDay}` : startDay;
-    if (/^(off|closed)$/i.test(val)) return `${label} : Fermé`;
-    return `${label} : ${formatTimeTokenFr(val)}`;
-  }
-
-  return clean
-    .replace(/\boff\b|\bclosed\b/gi, "Fermé")
-    .replace(/\b(\d{1,2}):(\d{2})\b/g, "$1h$2");
+  return minRaw;
 }
 
-function renderHoraireLigne(ligne: string) {
-  const formatted = formatHoraireLineFr(ligne);
-  const sepIndex = formatted.indexOf(" : ");
-  if (sepIndex > 0) {
-    const jour = formatted.slice(0, sepIndex).trim();
-    const heures = formatted.slice(sepIndex + 3).trim();
-    return (
-      <>
-        <span className="font-bold text-ink">{jour}</span>
-        <span className="text-ink-soft"> : </span>
-        <span className="text-ink-soft">{heures}</span>
-      </>
-    );
-  }
-  return <span className="text-ink-soft">{formatted}</span>;
-}
-
-function getCategoryVisual(categorie: string) {
-  const key = normalizeCategoryKey(categorie);
-
-  if (key === "all") {
-    return {
-      bg: "bg-primary-tint",
-      text: "text-primary",
-      Icon: LayoutGrid,
-    };
-  }
-  if (key.includes("mairie")) {
-    return {
-      bg: "bg-cat-mairie-tint",
-      text: "text-cat-mairie",
-      Icon: Building2,
-    };
-  }
-  if (key.includes("decheter")) {
-    return {
-      bg: "bg-cat-dechet-tint",
-      text: "text-cat-dechet",
-      Icon: Trash2,
-    };
-  }
-  if (key.includes("sante")) {
-    return {
-      bg: "bg-cat-sante-tint",
-      text: "text-cat-sante",
-      Icon: Cross,
-    };
-  }
-  if (key.includes("poste")) {
-    return {
-      bg: "bg-cat-poste-tint",
-      text: "text-cat-poste",
-      Icon: Mail,
-    };
-  }
-  if (key.includes("gendarmerie") || key.includes("police")) {
-    return {
-      bg: "bg-cat-ordre-tint",
-      text: "text-cat-ordre",
-      Icon: Shield,
-    };
-  }
-  if (key.includes("service-public") || key.includes("france")) {
-    return {
-      bg: "bg-cat-services-tint",
-      text: "text-cat-services",
-      Icon: Info,
-    };
-  }
-  if (key.includes("bibliotheque") || key.includes("culture")) {
-    return {
-      bg: "bg-cat-culture-tint",
-      text: "text-cat-culture",
-      Icon: BookOpen,
-    };
-  }
-  return {
-    bg: "bg-territoire-tint",
-    text: "text-territoire",
-    Icon: MapPin,
-  };
-}
-
-function HorairesAccordion({
-  horaires,
-  horairesTexte,
-  horairesOuverture,
-}: {
-  horaires?: string[];
-  horairesTexte?: string | null;
-  horairesOuverture?: string | string[] | null;
-}) {
-  const structuredFromFallback = Array.isArray(horairesOuverture)
-    ? horairesOuverture
-    : [];
-  const structured =
-    Array.isArray(horaires) && horaires.length > 0
-      ? horaires
-      : structuredFromFallback;
-
-  const fallbackText =
-    typeof horairesOuverture === "string" ? horairesOuverture : "";
-  const rawText = (horairesTexte || fallbackText || "").trim();
-  const splitLines =
-    structured.length === 0 && rawText
-      ? rawText
-          .split(/\s*(?:·|;)\s*/)
-          .map((s) => s.trim())
-          .filter(Boolean)
-      : structured;
-
-  const hasStructured = splitLines.length > 0;
-  if (!hasStructured && !rawText) return null;
-
-  return (
-    <details className="pt-1 group">
-      <summary
-        className={`min-h-11 inline-flex items-center gap-1.5 px-3 py-2 rounded-control bg-sable hover:bg-primary-tint border border-line text-small font-display font-bold text-ink transition cursor-pointer list-none ${focusClass}`}
-      >
-        <span className="w-2 h-2 rounded-full bg-ok shrink-0" aria-hidden />
-        <Clock className="w-4 h-4 text-territoire shrink-0" aria-hidden />
-        <span>Horaires d&apos;ouverture</span>
-        <ChevronDown
-          className="w-4 h-4 text-ink-soft transition-transform duration-200 group-open:rotate-180"
-          aria-hidden
-        />
-      </summary>
-
-      {hasStructured ? (
-        <ul className="mt-2 rounded-control bg-sable border border-line px-3.5 py-2.5 space-y-1 text-small text-ink-soft">
-          {splitLines.map((ligne, i) => (
-            <li key={i} className="leading-snug">
-              {renderHoraireLigne(ligne)}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-2 rounded-control bg-sable border border-line px-3.5 py-2.5 text-small text-ink-soft leading-snug">
-          {formatHoraireLineFr(rawText)}
-        </p>
-      )}
-    </details>
-  );
-}
-
-function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
-  const [imgFailed, setImgFailed] = useState(false);
-  const displayTitle = formatDisplayTitle(srv.nom);
-  const displaySousType = resolveSousType(srv);
-  const cleanUrl = normalizeExternalUrl(srv.siteWeb);
-  const thumbUrl = !imgFailed ? normalizeExternalUrl(srv.imageUrl) : null;
-  const cleanAddress = formatCleanAddress(srv.adresse);
-  const communeImplantation =
-    srv.implantationCommuneNom || srv.communeOrigineNom || "";
-  const streetOk = hasStreetAddress(cleanAddress, communeImplantation);
-  const addressDisplay = cleanAddress
-    ? streetOk
-      ? cleanAddress
-      : `Secteur ${cleanAddress}`
-    : "Adresse à préciser";
-  const directionsUrl = buildDirectionsUrl(
-    displayTitle,
-    cleanAddress,
-    srv.latitude,
-    srv.longitude
-  );
-  const phoneHref = normalizePhoneHref(srv.telephone);
-  const isIncomplete = !phoneHref || !streetOk;
-  const proposeHref = `${UI_PATHS.proposeRoute}?nom=${encodeURIComponent(
-    displayTitle
-  )}&commune=${encodeURIComponent(formatDisplayTitle(communeImplantation))}`;
-  const isNearbyService = Boolean(
-    communeImplantation &&
-      srv.implantationCommuneInsee &&
-      srv.communeOrigineInsee &&
-      srv.implantationCommuneInsee !== srv.communeOrigineInsee
-  );
-  const distLabel = formatDistanceLabel(srv.distanceDepuisSelectionKm);
-  const { bg, text, Icon } = getCategoryVisual(
-    isStrictMairieService(srv) ? "Mairie & démarches" : srv.categorie
-  );
-
-  return (
-    <article className="rounded-card bg-surface border border-line p-5 shadow-card space-y-3.5">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-3 min-w-0">
-          {thumbUrl ? (
-            <img
-              src={thumbUrl}
-              alt={displayTitle}
-              loading="lazy"
-              decoding="async"
-              onError={() => setImgFailed(true)}
-              className="w-14 h-14 rounded-[14px] object-cover border border-line shrink-0 bg-sable"
-            />
-          ) : (
-            <span
-              className={`w-11 h-11 rounded-[14px] ${bg} ${text} flex items-center justify-center shrink-0`}
-            >
-              <Icon className="w-5 h-5" aria-hidden />
-            </span>
-          )}
-          <div className="min-w-0">
-            <h3 className="font-display text-card font-bold text-ink leading-snug">
-              {displayTitle}
-            </h3>
-            {displaySousType && (
-              <p className="text-small font-semibold text-territoire mt-0.5">
-                {displaySousType}
-              </p>
-            )}
-            <p className="text-small text-ink-soft mt-0.5">
-              {addressDisplay}
-              {!streetOk && (
-                <span className="ml-1.5 text-xs text-ink-soft/80">
-                  (n°/rue non renseigné)
-                </span>
-              )}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-col items-end gap-1 shrink-0">
-          <span className="px-3 py-1 rounded-full bg-primary-tint text-primary text-[13px] font-display font-bold">
-            {distLabel ?? "Sur place"}
-          </span>
-          {isNearbyService && (
-            <span className="text-[12px] text-ink-soft">
-              À {formatDisplayTitle(communeImplantation)}
-            </span>
-          )}
-        </div>
-      </div>
-
-      <HorairesAccordion
-        horaires={srv.horaires}
-        horairesTexte={srv.horairesTexte}
-        horairesOuverture={srv.horairesOuverture}
-      />
-
-      {phoneHref && directionsUrl ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
-          <a
-            href={`tel:${phoneHref}`}
-            className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
-          >
-            <Phone className="w-4 h-4 shrink-0" aria-hidden />
-            <span>Appeler</span>
-          </a>
-          <a
-            href={directionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary-tint text-primary text-small font-display font-bold hover:opacity-95 transition ${focusClass}`}
-          >
-            <Navigation className="w-4 h-4 shrink-0" aria-hidden />
-            <span>Itinéraire</span>
-          </a>
-        </div>
-      ) : phoneHref ? (
-        <div className="pt-0.5">
-          <a
-            href={`tel:${phoneHref}`}
-            className={`w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
-          >
-            <Phone className="w-4 h-4 shrink-0" aria-hidden />
-            <span>Appeler</span>
-          </a>
-        </div>
-      ) : directionsUrl ? (
-        <div className="pt-0.5">
-          <a
-            href={directionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary-tint text-primary text-small font-display font-bold hover:opacity-95 transition ${focusClass}`}
-          >
-            <Navigation className="w-4 h-4 shrink-0" aria-hidden />
-            <span>Itinéraire</span>
-          </a>
-        </div>
-      ) : cleanUrl ? (
-        <div className="pt-0.5">
-          <a
-            href={cleanUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
-          >
-            <span>Site officiel</span>
-            <ExternalLink className="w-4 h-4 shrink-0" aria-hidden />
-          </a>
-        </div>
-      ) : null}
-
-      {(cleanUrl && (phoneHref || directionsUrl)) || isIncomplete ? (
-        <div className="pt-2 border-t border-line flex flex-wrap items-center justify-between gap-3 text-small">
-          {cleanUrl && (phoneHref || directionsUrl) ? (
-            <a
-              href={cleanUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`min-h-10 inline-flex items-center gap-1 font-semibold text-primary hover:underline rounded ${focusClass}`}
-            >
-              <span>Site officiel</span>
-              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
-            </a>
-          ) : (
-            <span />
-          )}
-
-          {isIncomplete && (
-            <Link
-              href={proposeHref}
-              className={`min-h-10 inline-flex items-center gap-1 text-xs font-semibold text-ink-soft hover:text-primary hover:underline rounded ${focusClass}`}
-            >
-              <span>Compléter cette fiche</span>
-            </Link>
-          )}
-        </div>
-      ) : null}
-    </article>
-  );
-}
-
-export default function TerritoirePage() {
-  const { localisation } = useLocalisation();
-
-  const [departementNames, setDepartementNames] = useState<
-    Record<string, string>
-  >({});
-  const [selectedCommune, setSelectedCommune] = useState<CommuneIndexItem | null>(
-    null
-  );
-  const [communeDetail, setCommuneDetail] = useState<CommuneDetailPayload | null>(
-    null
-  );
-  const [liveCommuneMairies, setLiveCommuneMairies] =
-    useState<CommuneDetailPayload | null>(null);
-  const [deptIndexCommunes, setDeptIndexCommunes] = useState<CommuneIndexItem[]>(
-    []
-  );
-  const [neighborDetails, setNeighborDetails] = useState<CommuneDetailPayload[]>(
-    []
-  );
-  const [neighborLoading, setNeighborLoading] = useState<boolean>(false);
-  const [communeLoading, setCommuneLoading] = useState<boolean>(false);
-  const [communeError, setCommuneError] = useState<string | null>(null);
-
-  const [pickerOpen, setPickerOpen] = useState<boolean>(false);
-  const [communeQuery, setCommuneQuery] = useState<string>("");
-  const [remoteCommunes, setRemoteCommunes] = useState<CommuneIndexItem[]>([]);
-  const [serviceQuery, setServiceQuery] = useState<string>("");
-  const [searchFocused, setSearchFocused] = useState<boolean>(false);
-  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
-  const [maxDistanceKm, setMaxDistanceKm] = useState<number | null>(
-    DEFAULT_MAX_DISTANCE_KM
-  );
-  const [visibleCount, setVisibleCount] = useState<number>(SERVICES_PAGE_SIZE);
-
-  const [userCoords, setUserCoords] = useState<{
-    lat: number;
-    lon: number;
-  } | null>(null);
-  const [geoLoading, setGeoLoading] = useState<boolean>(false);
-  const [geoInfo, setGeoInfo] = useState<string | null>(null);
-  const [geoError, setGeoError] = useState<string | null>(null);
-
-  const communeAbortRef = useRef<AbortController | null>(null);
-  const syncedLocKeyRef = useRef<string>("");
-  const detailRequestIdRef = useRef<number>(0);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    return () => {
-      syncedLocKeyRef.current = "";
-    };
-  }, []);
-
-  useEffect(() => {
-    const lat = localisation?.lat;
-    const lon = localisation?.lon;
-    const commune = localisation?.commune?.trim();
-    if (!commune) return;
-
-    const hasCoords =
-      typeof lat === "number" &&
-      typeof lon === "number" &&
-      Number.isFinite(lat) &&
-      Number.isFinite(lon) &&
-      lat !== 0 &&
-      lon !== 0;
-
-    const locRecord = localisation as unknown as Record<string, unknown> | undefined;
-    const rawInsee =
-      typeof locRecord?.insee === "string"
-        ? locRecord.insee.trim()
-        : typeof locRecord?.code_insee === "string"
-          ? locRecord.code_insee.trim()
-          : "";
-    const rawCp =
-      typeof locRecord?.codePostal === "string"
-        ? locRecord.codePostal.trim()
-        : typeof locRecord?.cp === "string"
-          ? locRecord.cp.trim()
-          : "";
-    const rawDept =
-      typeof locRecord?.codeDepartement === "string"
-        ? locRecord.codeDepartement.trim()
-        : typeof locRecord?.departement === "string"
-          ? locRecord.departement.trim()
-          : "";
-
-    const locKey = `${localisation?.source || ""}|${normalizeSearch(commune)}|${rawInsee}|${rawCp}|${rawDept}|${
-      hasCoords ? `${lat.toFixed(4)}|${lon.toFixed(4)}` : "no-coords"
-    }`;
-    if (syncedLocKeyRef.current === locKey) return;
-
-    const deptCode = resolveDeptCodeFromCommune(rawInsee, rawCp, rawDept);
-    const cleanName = commune.replace(/\(\s*\d{5}\s*\)/g, "").trim();
-
-    setPickerOpen(false);
-    setCommuneError(null);
-
-    setCommuneDetail((prev) =>
-      prev &&
-      isInseeCode(prev.insee) &&
-      rawInsee &&
-      prev.insee === rawInsee
-        ? prev
-        : null
-    );
-
-    setSelectedCommune((prev) => {
-      const sameCommune =
-        prev &&
-        normalizeSearch(prev.nom) === normalizeSearch(cleanName) &&
-        isInseeCode(prev.insee);
-      return {
-        id: isInseeCode(rawInsee)
-          ? rawInsee
-          : sameCommune
-            ? prev.insee
-            : cleanName,
-        insee: isInseeCode(rawInsee)
-          ? rawInsee
-          : sameCommune
-            ? prev.insee
-            : cleanName,
-        nom: cleanName,
-        codePostal: rawCp || (sameCommune ? prev.codePostal : ""),
-        departementCode: deptCode || (sameCommune ? prev.departementCode : ""),
-        lat: hasCoords ? lat : sameCommune ? prev.lat : 0,
-        lon: hasCoords ? lon : sameCommune ? prev.lon : 0,
-      };
-    });
-
-    if (hasCoords) {
-      setUserCoords({ lat, lon });
-    }
-
-    if (isInseeCode(rawInsee) && rawInsee !== rawCp) {
-      syncedLocKeyRef.current = locKey;
-    }
-
-    const controller = new AbortController();
-    const geoTimer = setTimeout(
-      () => controller.abort(),
-      DETAIL_FETCH_TIMEOUT_MS
-    );
-
-    const geoUrl = hasCoords
-      ? `${UI_ENDPOINTS.geoApiBase}/communes?lat=${encodeURIComponent(
-          lat
-        )}&lon=${encodeURIComponent(
-          lon
-        )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`
-      : (() => {
-          const params = new URLSearchParams({
-            nom: cleanName,
-            fields: "code,nom,codesPostaux,population,centre,epci,departement",
-            boost: "population",
-            limit: "1",
-          });
-          if (deptCode && /^\d{2,3}$/.test(deptCode)) {
-            params.set("codeDepartement", deptCode);
-          }
-          return `${UI_ENDPOINTS.geoApiBase}/communes?${params.toString()}`;
-        })();
-
-    fetch(geoUrl, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : []))
-      .then((list: GeoCommuneResponseItem[]) => {
-        if (controller.signal.aborted) return;
-        const first = Array.isArray(list) ? list[0] : null;
-        if (!first) return;
-        const mapped = mapGeoCommune(first);
-        syncedLocKeyRef.current = locKey;
-        const finalLat = hasCoords ? lat : mapped.lat;
-        const finalLon = hasCoords ? lon : mapped.lon;
-
-        setSelectedCommune((prev) => {
-          if (prev && normalizeSearch(prev.nom) !== normalizeSearch(cleanName)) {
-            return prev;
-          }
-          return { ...mapped, lat: finalLat, lon: finalLon };
-        });
-        if (finalLat && finalLon) {
-          setUserCoords({ lat: finalLat, lon: finalLon });
-        }
-      })
-      .catch(() => {
-        // Ne pas verrouiller locKey si l'appel a été annulé ou a échoué
-      })
-      .finally(() => clearTimeout(geoTimer));
-
-    return () => {
-      clearTimeout(geoTimer);
-      controller.abort();
-    };
-  }, [localisation]);
-
-  useEffect(() => {
-    setVisibleCount(SERVICES_PAGE_SIZE);
-  }, [
-    selectedCommune?.insee,
-    selectedCategory,
-    serviceQuery,
-    maxDistanceKm,
-    userCoords,
-  ]);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const catParam = new URLSearchParams(window.location.search).get("cat");
-    if (!catParam) return;
-
-    const matched = QUICK_CATEGORIES.find(
-      (cat) =>
-        cat.id !== "ALL" &&
-        normalizeCategoryKey(cat.id) === normalizeCategoryKey(catParam)
-    );
-    if (matched) {
-      setSelectedCategory(matched.id);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!pickerOpen || Object.keys(departementNames).length > 0) return;
-    const controller = new AbortController();
-    fetch(`${UI_ENDPOINTS.geoApiBase}/departements?fields=code,nom`, {
-      signal: controller.signal,
-    })
-      .then((res) => (res.ok ? res.json() : []))
-      .then((list: DepartementOption[]) => {
-        if (!Array.isArray(list)) return;
-        const map: Record<string, string> = {};
-        for (const d of list) {
-          if (d?.code && d?.nom) map[d.code] = d.nom;
-        }
-        setDepartementNames(map);
-      })
-      .catch(() => {
-        // Chargement silencieux
-      });
-
-    return () => controller.abort();
-  }, [pickerOpen, departementNames]);
-
-  useEffect(() => {
-    const raw = communeQuery.trim();
-    if (normalizeSearch(raw).length < 2) {
-      setRemoteCommunes([]);
-      return;
-    }
-
-    const refLat = userCoords?.lat ?? selectedCommune?.lat;
-    const refLon = userCoords?.lon ?? selectedCommune?.lon;
-    const hasRefCoords =
-      typeof refLat === "number" &&
-      typeof refLon === "number" &&
-      Number.isFinite(refLat) &&
-      Number.isFinite(refLon) &&
-      (refLat !== 0 || refLon !== 0);
-
-    const controller = new AbortController();
-    const timer = setTimeout(async () => {
-      try {
-        const params = new URLSearchParams({
-          fields: "code,nom,codesPostaux,population,centre,epci,departement",
-          limit: String(UI_LIMITS.communeAutocompleteLimit),
-        });
-
-        if (/^\d{4,5}$/.test(raw)) {
-          params.set("codePostal", raw);
-        } else {
-          params.set("nom", raw);
-          params.set("boost", "population");
-        }
-
-        const res = await fetch(
-          `${UI_ENDPOINTS.geoApiBase}/communes?${params.toString()}`,
-          { signal: controller.signal }
-        );
-        if (!res.ok) return;
-        const data = (await res.json()) as GeoCommuneResponseItem[];
-        const mapped = (Array.isArray(data) ? data : []).map(mapGeoCommune);
-
-        if (hasRefCoords) {
-          mapped.sort((a, b) => {
-            const dA = distanceKm(refLat, refLon, a.lat, a.lon);
-            const dB = distanceKm(refLat, refLon, b.lat, b.lon);
-            if (Math.abs(dA - dB) > UI_SEARCH.distanceTieThresholdKm) {
-              return dA - dB;
-            }
-            return (b.population || 0) - (a.population || 0);
-          });
-        }
-
-        setRemoteCommunes(mapped);
-      } catch {
-        // Ignorer les annulations ou erreurs réseau ponctuelles
-      }
-    }, UI_LIMITS.communeAutocompleteDebounceMs);
-
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [communeQuery, userCoords, selectedCommune?.lat, selectedCommune?.lon]);
-
-  useEffect(() => {
-    const deptCode = selectedCommune
-      ? resolveDeptCodeFromCommune(
-          selectedCommune.insee,
-          selectedCommune.codePostal,
-          selectedCommune.departementCode
-        )
-      : "";
-
-    if (!deptCode || !/^[0-9A-Za-z]{2,3}$/.test(deptCode)) {
-      setDeptIndexCommunes([]);
-      return;
-    }
-
-    const controller = new AbortController();
-    const basePath = getBasePath();
-    const cacheBust = Math.floor(Date.now() / CACHE_BUST_WINDOW_MS);
-    const url = `${basePath}${UI_PATHS.snapshotDataBase}/${UI_PATHS.deptPrefix}${deptCode.toLowerCase()}/${UI_PATHS.indexFile}?v=${cacheBust}`;
-
-    fetch(url, { cache: "no-store", signal: controller.signal })
-      .then((res) => (res.ok ? (res.json() as Promise<DeptIndexPayload>) : null))
-      .then((payload) => {
-        if (controller.signal.aborted) return;
-        setDeptIndexCommunes(
-          Array.isArray(payload?.communes) ? payload.communes : []
-        );
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setDeptIndexCommunes([]);
-      });
-
-    return () => controller.abort();
-  }, [selectedCommune]);
-
-  useEffect(() => {
-    if (communeAbortRef.current) {
-      communeAbortRef.current.abort();
-      communeAbortRef.current = null;
-    }
-
-    if (!selectedCommune) {
-      detailRequestIdRef.current += 1;
-      setCommuneDetail(null);
-      setLiveCommuneMairies(null);
-      setNeighborDetails([]);
-      setCommuneLoading(false);
-      setCommuneError(null);
-      return;
-    }
-
-    const requestId = ++detailRequestIdRef.current;
-    const controller = new AbortController();
-    communeAbortRef.current = controller;
-    const targetInsee = selectedCommune.insee.trim();
-    setCommuneLoading(true);
-    setCommuneError(null);
-
-    const basePath = getBasePath();
-    const deptCode = resolveDeptCodeFromCommune(
-      targetInsee,
-      selectedCommune.codePostal,
-      selectedCommune.departementCode
-    );
-
-    const cacheBust = Math.floor(Date.now() / CACHE_BUST_WINDOW_MS);
-    const staticUrl =
-      deptCode && isInseeCode(targetInsee)
-        ? `${basePath}${UI_PATHS.snapshotDataBase}/${UI_PATHS.deptPrefix}${deptCode.toLowerCase()}/${UI_PATHS.communesDir}/${targetInsee}.json?v=${cacheBust}`
-        : null;
-
-    const withTimeout = async <T,>(
-      promise: Promise<T>,
-      timeoutMs: number,
-      fallback: T
-    ): Promise<T> => {
-      let timer: ReturnType<typeof setTimeout> | null = null;
-      try {
-        return await Promise.race([
-          promise,
-          new Promise<T>((resolve) => {
-            timer = setTimeout(() => resolve(fallback), timeoutMs);
-          }),
-        ]);
-      } finally {
-        if (timer) clearTimeout(timer);
-      }
-    };
-
-    const staticPromise = staticUrl
-      ? withTimeout(
-          fetch(staticUrl, { cache: "no-store", signal: controller.signal })
-            .then((res) =>
-              res.ok ? (res.json() as Promise<CommuneDetailPayload>) : null
-            )
-            .catch(() => null),
-          DETAIL_FETCH_TIMEOUT_MS,
-          null
-        )
-      : Promise.resolve(null);
-
-    const supabasePromise = withTimeout(
-      (async (): Promise<SupabaseServiceRow[]> => {
-        if (!supabase || !isInseeCode(targetInsee)) return [];
-        try {
-          const { data: dbRows, error: dbError } = await supabase
-            .from(UI_SUPABASE.table)
-            .select(UI_SUPABASE.selectColumns)
-            .eq("commune_insee", targetInsee)
-            .eq("status", UI_SUPABASE.statusPublished);
-
-          if (dbError || !Array.isArray(dbRows)) return [];
-          return dbRows as unknown as SupabaseServiceRow[];
-        } catch {
-          return [];
-        }
-      })(),
-      DETAIL_FETCH_TIMEOUT_MS,
-      [] as SupabaseServiceRow[]
-    );
-
-    let disposed = false;
-
-    Promise.all([staticPromise, supabasePromise])
-      .then(([json, dbRows]) => {
-        if (
-          disposed ||
-          controller.signal.aborted ||
-          requestId !== detailRequestIdRef.current
-        ) {
-          return;
-        }
-
-        const extraServices: ServiceItem[] = dbRows.map((row) => ({
-          idService: row.id,
-          categorie: row.categorie,
-          sousType: row.sous_type,
-          nom: row.nom,
-          adresse: row.adresse || "",
-          implantationCommuneInsee: row.commune_insee || targetInsee,
-          implantationCommuneNom: row.commune_nom || selectedCommune.nom,
-          perimetreDesserte: row.perimetre_desserte || undefined,
-          telephone: row.telephone,
-          siteWeb: row.site_web,
-          horairesTexte: row.horaires_texte,
-          latitude: row.latitude,
-          longitude: row.longitude,
-          source: "Contribution locale vérifiée",
-        }));
-
-        const basePayload: CommuneDetailPayload = json || {
-          insee: targetInsee,
-          nom: selectedCommune.nom,
-          codePostal: selectedCommune.codePostal,
-          departementCode: deptCode,
-          departementNom: selectedCommune.departementNom,
-          epciCode: selectedCommune.epciCode || null,
-          epciNom: selectedCommune.epciNom || null,
-          lat: selectedCommune.lat,
-          lon: selectedCommune.lon,
-          services: [],
-        };
-
-        setCommuneDetail({
-          ...basePayload,
-          insee: (basePayload.insee || targetInsee).trim(),
-          services: [...(basePayload.services || []), ...extraServices],
-        });
-      })
-      .catch((e) => {
-        if (
-          disposed ||
-          controller.signal.aborted ||
-          e?.name === "AbortError" ||
-          requestId !== detailRequestIdRef.current
-        ) {
-          return;
-        }
-        setCommuneDetail({
-          insee: targetInsee,
-          nom: selectedCommune.nom,
-          codePostal: selectedCommune.codePostal,
-          departementCode: deptCode,
-          departementNom: selectedCommune.departementNom,
-          epciCode: selectedCommune.epciCode || null,
-          epciNom: selectedCommune.epciNom || null,
-          lat: selectedCommune.lat,
-          lon: selectedCommune.lon,
-          services: [],
-        });
-        setCommuneError(
-          typeof e?.message === "string" && e.message
-            ? e.message
-            : "Chargement incomplet des services."
-        );
-      })
-      .finally(() => {
-        if (!disposed && requestId === detailRequestIdRef.current) {
-          setCommuneLoading(false);
-        }
-      });
-
-    return () => {
-      disposed = true;
-      controller.abort();
-    };
-  }, [selectedCommune]);
-
-  useEffect(() => {
-    if (!selectedCommune || !isInseeCode(selectedCommune.insee)) {
-      setLiveCommuneMairies(null);
-      return;
-    }
-
-    const controller = new AbortController();
-    const insee = selectedCommune.insee.trim();
-    const hasCoords =
-      typeof selectedCommune.lat === "number" &&
-      typeof selectedCommune.lon === "number" &&
-      Number.isFinite(selectedCommune.lat) &&
-      Number.isFinite(selectedCommune.lon) &&
-      (selectedCommune.lat !== 0 || selectedCommune.lon !== 0);
-
-    const spKeywords = UI_MAIRIES.servicePublicWhereKeywords
-      .map((kw) => `search(nom, "${kw}")`)
-      .join(" OR ");
-
-    const spUrl =
-      `${UI_ENDPOINTS.servicePublicRecords}?` +
-      new URLSearchParams({
-        where: `code_insee_commune="${insee}" AND (${spKeywords})`,
-        limit: String(SERVICE_PUBLIC_MAIRIE_LIMIT),
-      }).toString();
-
-    const overpassQuery = hasCoords
-      ? `
-[out:json][timeout:${UI_LIMITS.overpassTimeoutSec}];
-(
-  nwr["amenity"="townhall"](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
-  nwr["office"="government"](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
-  nwr["name"~"${UI_MAIRIES.overpassNameRegex}",i](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
-);
-out center tags;
-`.trim()
-      : null;
-
-    const fallbackAddress =
-      `${selectedCommune.codePostal} ${selectedCommune.nom}`.trim();
-
-    (async () => {
-      const items: ServiceItem[] = [];
-
-      try {
-        const spRes = await fetch(spUrl, { signal: controller.signal });
-        if (spRes.ok) {
-          const spJson = await spRes.json();
-          const rows = Array.isArray(spJson?.results) ? spJson.results : [];
-          for (const r of rows) {
-            const nom = String(r?.nom || "").trim();
-            const addr = formatCleanAddress(
-              typeof r?.adresse === "string"
-                ? r.adresse
-                : JSON.stringify(r?.adresse || "")
-            );
-            const resolvedAddr = addr || fallbackAddress;
-            const candidate: ServiceItem = {
-              idService: String(r?.id || `sp-${insee}-${slugifyLike(nom)}`),
-              categorie: "Mairie & démarches",
-              adresse: resolvedAddr,
-              sousType: resolveSousType({
-                categorie: "Mairie & démarches",
-                nom,
-                adresse: resolvedAddr,
-              }),
-              nom,
-              implantationCommuneInsee: insee,
-              implantationCommuneNom: selectedCommune.nom,
-              siteWeb:
-                normalizeExternalUrl(
-                  typeof r?.site_internet === "string"
-                    ? r.site_internet
-                    : JSON.stringify(r?.site_internet || "")
-                ) || undefined,
-              horaires: Array.isArray(r?.plage_ouverture)
-                ? r.plage_ouverture
-                : undefined,
-              latitude:
-                typeof r?.latitude === "number"
-                  ? r.latitude
-                  : typeof r?.geopoint?.lat === "number"
-                    ? r.geopoint.lat
-                    : null,
-              longitude:
-                typeof r?.longitude === "number"
-                  ? r.longitude
-                  : typeof r?.geopoint?.lon === "number"
-                    ? r.geopoint.lon
-                    : null,
-              source: "Service-Public (temps réel)",
-            };
-
-            if (!isStrictMairieService(candidate)) continue;
-            items.push(candidate);
-          }
-        }
-      } catch {
-        // ignorer
-      }
-
-      if (overpassQuery) {
-        try {
-          const osmRes = await fetch(UI_ENDPOINTS.overpassInterpreter, {
-            method: "POST",
-            signal: controller.signal,
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: `data=${encodeURIComponent(overpassQuery)}`,
-          });
-          if (osmRes.ok) {
-            const osmJson = await osmRes.json();
-            const els = Array.isArray(osmJson?.elements)
-              ? osmJson.elements
-              : [];
-            for (const el of els) {
-              const tags = el?.tags || {};
-              const nom = String(
-                tags.name || tags.official_name || ""
-              ).trim();
-              if (!nom) continue;
-              const lat = Number(el?.lat ?? el?.center?.lat);
-              const lon = Number(el?.lon ?? el?.center?.lon);
-              const addr = [
-                [tags["addr:housenumber"], tags["addr:street"]]
-                  .filter(Boolean)
-                  .join(" "),
-                [tags["addr:postcode"], tags["addr:city"]]
-                  .filter(Boolean)
-                  .join(" "),
-              ]
-                .filter(Boolean)
-                .join(", ");
-              const resolvedAddr = addr || fallbackAddress;
-
-              const candidate: ServiceItem = {
-                idService: `osm-${el.type}-${el.id}`,
-                categorie: "Mairie & démarches",
-                adresse: resolvedAddr,
-                sousType: resolveSousType({
-                  categorie: "Mairie & démarches",
-                  nom,
-                  adresse: resolvedAddr,
-                }),
-                nom,
-                implantationCommuneInsee: insee,
-                implantationCommuneNom: selectedCommune.nom,
-                siteWeb: normalizeExternalUrl(
-                  tags.website || tags["contact:website"]
-                ),
-                horairesTexte: tags.opening_hours || null,
-                latitude: Number.isFinite(lat) ? lat : null,
-                longitude: Number.isFinite(lon) ? lon : null,
-                source: "OpenStreetMap (temps réel)",
-              };
-
-              if (!isStrictMairieService(candidate)) continue;
-              items.push(candidate);
-            }
-          }
-        } catch {
-          // ignorer
-        }
-      }
-
-      if (!controller.signal.aborted) {
-        setLiveCommuneMairies({
-          insee,
-          nom: selectedCommune.nom,
-          codePostal: selectedCommune.codePostal,
-          lat: selectedCommune.lat,
-          lon: selectedCommune.lon,
-          services: items,
-        });
-      }
-    })();
-
-    return () => controller.abort();
-  }, [selectedCommune]);
-
-  useEffect(() => {
-    if (
-      !selectedCommune ||
-      typeof maxDistanceKm !== "number" ||
-      deptIndexCommunes.length === 0
-    ) {
-      setNeighborDetails([]);
-      setNeighborLoading(false);
-      return;
-    }
-
-    const refLat = userCoords?.lat ?? selectedCommune.lat;
-    const refLon = userCoords?.lon ?? selectedCommune.lon;
-    if (
-      !Number.isFinite(refLat) ||
-      !Number.isFinite(refLon) ||
-      (refLat === 0 && refLon === 0)
-    ) {
-      setNeighborDetails([]);
-      return;
-    }
-
-    const targetInsee = selectedCommune.insee.trim();
-    const candidates = deptIndexCommunes
-      .filter((c) => isInseeCode(c.insee) && c.insee.trim() !== targetInsee)
-      .map((c) => ({
-        commune: c,
-        dist: distanceKm(refLat, refLon, c.lat, c.lon),
-      }))
-      .filter(
-        (entry) => Number.isFinite(entry.dist) && entry.dist <= maxDistanceKm
-      )
-      .sort((a, b) => a.dist - b.dist)
-      .slice(0, MAX_NEIGHBOR_COMMUNES);
-
-    if (candidates.length === 0) {
-      setNeighborDetails([]);
-      return;
-    }
-
-    const controller = new AbortController();
-    const basePath = getBasePath();
-    const cacheBust = Math.floor(Date.now() / CACHE_BUST_WINDOW_MS);
-    let disposed = false;
-
-    setNeighborLoading(true);
-
-    (async () => {
-      const loaded: CommuneDetailPayload[] = [];
-      let cursor = 0;
-
-      async function worker() {
-        while (cursor < candidates.length && !controller.signal.aborted) {
-          const { commune } = candidates[cursor++];
-          const deptCode = resolveDeptCodeFromCommune(
-            commune.insee,
-            commune.codePostal,
-            commune.departementCode
-          );
-          if (!deptCode) continue;
-          const url = `${basePath}${UI_PATHS.snapshotDataBase}/${UI_PATHS.deptPrefix}${deptCode.toLowerCase()}/${UI_PATHS.communesDir}/${commune.insee}.json?v=${cacheBust}`;
-          try {
-            const res = await fetch(url, {
-              cache: "no-store",
-              signal: controller.signal,
-            });
-            if (!res.ok) continue;
-            const payload = (await res.json()) as CommuneDetailPayload;
-            if (payload && Array.isArray(payload.services)) {
-              loaded.push(payload);
-            }
-          } catch {
-            // Ignorer les erreurs ponctuelles sur une commune voisine
-          }
-        }
-      }
-
-      const workers = Array.from(
-        { length: Math.min(NEIGHBOR_FETCH_CONCURRENCY, candidates.length) },
-        () => worker()
-      );
-      await Promise.all(workers);
-
-      if (!disposed && !controller.signal.aborted) {
-        setNeighborDetails(loaded);
-        setNeighborLoading(false);
-      }
-    })();
-
-    return () => {
-      disposed = true;
-      controller.abort();
-    };
-  }, [selectedCommune, deptIndexCommunes, maxDistanceKm, userCoords]);
-
-  const activeEpci = useMemo<EpciTerritoire | null>(() => {
-    if (!selectedCommune?.epciCode) return null;
-    return {
-      code: selectedCommune.epciCode,
-      nom: selectedCommune.epciNom || "",
-      servicesIntercommunaux: [],
-    };
-  }, [selectedCommune]);
-
-  const matchesServiceFilters = useCallback(
-    (srv: ServiceItem) => {
-      if (isNonServiceNaturalArea(srv)) return false;
-      if (!serviceMatchesCategory(srv, selectedCategory)) return false;
-
-      const q = serviceQuery.trim();
-      if (!q) return true;
-
-      const sourceText =
-        typeof srv.source === "string"
-          ? srv.source
-          : srv.source && typeof srv.source === "object"
-            ? `${srv.source.type || ""} ${srv.source.url || ""}`
-            : "";
-
-      const horairesText = [
-        ...(Array.isArray(srv.horaires) ? srv.horaires : []),
-        srv.horairesTexte || "",
-        Array.isArray(srv.horairesOuverture)
-          ? srv.horairesOuverture.join(" ")
-          : srv.horairesOuverture || "",
-      ].join(" ");
-
-      const haystack = normalizeSearch(
-        `${srv.rpps || ""} ${srv.siret || ""} ${srv.categorie} ${
-          resolveSousType(srv) || ""
-        } ${srv.type || ""} ${srv.famille || ""} ${srv.nom} ${formatCleanAddress(
-          srv.adresse
-        )} ${srv.implantationCommuneNom || ""} ${srv.perimetreDesserte || ""} ${
-          srv.collectiviteCompetente || ""
-        } ${srv.gestionnaire || ""} ${sourceText} ${horairesText}`
-      );
-
-      const qNorm = normalizeSearch(q);
-      return (
-        matchesQueryTokens(haystack, q) ||
-        (qNorm.length >= 2 && haystack.includes(qNorm))
-      );
-    },
-    [selectedCategory, serviceQuery]
-  );
-
-  const { communeServices, effectiveMaxDistanceKm, wasAutoExpanded } = useMemo(() => {
-    if (
-      !selectedCommune ||
-      !communeDetail ||
-      !doesDetailMatchSelectedCommune(communeDetail, selectedCommune)
-    ) {
-      return {
-        communeServices: [] as DisplayServiceItem[],
-        effectiveMaxDistanceKm: maxDistanceKm,
-        wasAutoExpanded: false,
-      };
-    }
-
-    const refLat = userCoords?.lat ?? selectedCommune.lat;
-    const refLon = userCoords?.lon ?? selectedCommune.lon;
-
-    const rawInterco = activeEpci?.servicesIntercommunaux || [];
-    const intercoKeys = new Set<string>();
-    for (let i = 0; i < rawInterco.length; i++) {
-      intercoKeys.add(getServiceCanonicalKey(rawInterco[i], i));
-    }
-
-    const payloads: CommuneDetailPayload[] = [
-      communeDetail,
-      ...(liveCommuneMairies &&
-      doesDetailMatchSelectedCommune(liveCommuneMairies, selectedCommune)
-        ? [liveCommuneMairies]
-        : []),
-      ...neighborDetails.filter((d) => d.insee !== communeDetail.insee),
-    ];
-
-    const candidates: DisplayServiceItem[] = [];
-    for (const payload of payloads) {
-      const originInsee = (payload.insee || "").trim();
-      const originNom = payload.nom || "";
-      const originCp = payload.codePostal || "";
-
-      for (let i = 0; i < (payload.services || []).length; i++) {
-        const srv = payload.services[i];
-        if (!matchesServiceFilters(srv)) continue;
-
-        const implInsee = srv.implantationCommuneInsee || originInsee;
-        const implNom = srv.implantationCommuneNom || originNom;
-        const isOnCommune = isServiceOnSelectedCommune(
-          {
-            implantationCommuneInsee: implInsee,
-            implantationCommuneNom: implNom,
-            communeOrigineInsee: originInsee,
-            communeOrigineNom: originNom,
-          },
-          selectedCommune
-        );
-
-        const targetLat =
-          typeof srv.latitude === "number" ? srv.latitude : payload.lat;
-        const targetLon =
-          typeof srv.longitude === "number" ? srv.longitude : payload.lon;
-
-        const computedKm = distanceKm(refLat, refLon, targetLat, targetLon);
-        const distKm = isOnCommune
-          ? Number.isFinite(computedKm)
-            ? Math.min(computedKm, 0.4)
-            : 0
-          : Number.isFinite(computedKm)
-            ? computedKm
-            : typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)
-              ? srv.distanceKm
-              : Number.POSITIVE_INFINITY;
-
-        candidates.push({
-          ...srv,
-          implantationCommuneInsee: implInsee,
-          implantationCommuneNom: implNom,
-          communeOrigineNom: originNom,
-          communeOrigineCp: originCp,
-          communeOrigineInsee: originInsee,
-          niveauAffichage: isOnCommune ? 1 : 2,
-          isIntercommunalManaged: intercoKeys.has(
-            getServiceCanonicalKey(srv, i)
-          ),
-          distanceDepuisSelectionKm: distKm,
-        });
-      }
-    }
-
-    const dedupedAll = dedupeDisplayServices(candidates);
-
-    const qNorm = normalizeSearch(serviceQuery);
-    const getMatchScore = (item: DisplayServiceItem) => {
-      if (!qNorm) return 0;
-      const titleNorm = normalizeSearch(item.nom);
-      const subNorm = normalizeSearch(resolveSousType(item) || "");
-      if (titleNorm.startsWith(qNorm) || subNorm.startsWith(qNorm)) return 0;
-      if (titleNorm.includes(qNorm) || subNorm.includes(qNorm)) return 1;
-      return 2;
-    };
-
-    const isMairieFilter = normalizeCategoryKey(selectedCategory) === "mairie";
-
-    dedupedAll.sort((a, b) => {
-      const sA = getMatchScore(a);
-      const sB = getMatchScore(b);
-      if (sA !== sB) return sA - sB;
-
-      const onCommuneA = isServiceOnSelectedCommune(a, selectedCommune) ? 0 : 1;
-      const onCommuneB = isServiceOnSelectedCommune(b, selectedCommune) ? 0 : 1;
-      if (onCommuneA !== onCommuneB) return onCommuneA - onCommuneB;
-
-      if (isMairieFilter) {
-        const mA = getMairieRank(a);
-        const mB = getMairieRank(b);
-        if (mA !== mB) return mA - mB;
-      }
-
-      const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      if (Math.abs(dA - dB) > 0.05) {
-        return dA - dB;
-      }
-      return formatDisplayTitle(a.nom).localeCompare(
-        formatDisplayTitle(b.nom),
-        "fr"
-      );
-    });
-
-    if (typeof maxDistanceKm !== "number") {
-      return {
-        communeServices: dedupedAll,
-        effectiveMaxDistanceKm: null,
-        wasAutoExpanded: false,
-      };
-    }
-
-    const catKey = normalizeCategoryKey(selectedCategory);
-    const canAutoExpand = AUTO_EXPAND_CATEGORIES.has(catKey);
-    let currentLimit = maxDistanceKm;
-    const filterByLimit = (limit: number) =>
-      dedupedAll.filter((item) => {
-        if (isServiceOnSelectedCommune(item, selectedCommune)) return true;
-        return (
-          typeof item.distanceDepuisSelectionKm === "number" &&
-          Number.isFinite(item.distanceDepuisSelectionKm) &&
-          item.distanceDepuisSelectionKm <= limit
-        );
-      });
-
-    let filtered = filterByLimit(currentLimit);
-
-    if (filtered.length === 0 && canAutoExpand && dedupedAll.length > 0) {
-      const maxExpandKm = UI_LIMITS.maxExpandDistanceKm;
-      const stepKm = UI_LIMITS.expandStepKm;
-      while (filtered.length === 0 && currentLimit < maxExpandKm) {
-        currentLimit += stepKm;
-        filtered = filterByLimit(currentLimit);
-      }
-    }
-
-    return {
-      communeServices: filtered,
-      effectiveMaxDistanceKm: currentLimit,
-      wasAutoExpanded: currentLimit > maxDistanceKm && filtered.length > 0,
-    };
-  }, [
-    selectedCommune,
-    communeDetail,
-    liveCommuneMairies,
-    neighborDetails,
-    activeEpci,
-    userCoords,
-    selectedCategory,
-    serviceQuery,
-    maxDistanceKm,
-    matchesServiceFilters,
-  ]);
-
-  const metierIndex = useMemo(() => {
-    if (!selectedCommune || !communeDetail) return [];
-    const map = new Map<
-      string,
-      { label: string; meta: string; distanceKm: number; count: number }
-    >();
-
-    for (const item of communeServices) {
-      const label = getMetierSearchLabel(item);
-      if (!label) continue;
-      const normLabel = normalizeSearch(label);
-      const dist = item.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      const prev = map.get(normLabel);
-      if (!prev) {
-        map.set(normLabel, {
-          label,
-          meta: item.categorie,
-          distanceKm: dist,
-          count: 1,
-        });
-      } else {
-        prev.count += 1;
-        if (dist < prev.distanceKm) prev.distanceKm = dist;
-      }
-    }
-    return Array.from(map.values());
-  }, [communeServices, communeDetail, selectedCommune]);
-
-  const searchSuggestions = useMemo<SuggestionItem[]>(() => {
-    const qNorm = normalizeSearch(serviceQuery);
-    if (!qNorm || metierIndex.length === 0) return [];
-
-    return metierIndex
-      .filter((entry) => {
-        const n = normalizeSearch(entry.label);
-        return n.includes(qNorm) || matchesQueryTokens(n, serviceQuery);
-      })
-      .sort((a, b) => {
-        const aStarts = normalizeSearch(a.label).startsWith(qNorm) ? 0 : 1;
-        const bStarts = normalizeSearch(b.label).startsWith(qNorm) ? 0 : 1;
-        if (aStarts !== bStarts) return aStarts - bStarts;
-        if (Math.abs(a.distanceKm - b.distanceKm) > UI_SEARCH.distanceTieThresholdKm) {
-          return a.distanceKm - b.distanceKm;
-        }
-        return b.count - a.count;
-      })
-      .slice(0, MAX_SUGGESTIONS)
-      .map((entry) => ({
-        key: `metier:${normalizeSearch(entry.label)}`,
-        label: entry.label,
-        meta: `${entry.meta} · ${entry.count}`,
-        distanceLabel: formatDistanceLabel(entry.distanceKm),
-        distanceKm: entry.distanceKm,
-      }));
-  }, [metierIndex, serviceQuery]);
-
-  const showSuggestions =
-    searchFocused &&
-    serviceQuery.trim().length > 0 &&
-    searchSuggestions.length > 0;
-
-  const visibleServices = useMemo(
-    () => communeServices.slice(0, visibleCount),
-    [communeServices, visibleCount]
-  );
-
-  const remainingCount = Math.max(0, communeServices.length - visibleCount);
-
-  const activeDistanceIdx = Math.max(
-    0,
-    DISTANCE_OPTIONS.findIndex((opt) => opt.value === maxDistanceKm)
-  );
-  const activeDistanceOption =
-    DISTANCE_OPTIONS[activeDistanceIdx] ?? DISTANCE_OPTIONS[0];
-  const distancePct =
-    DISTANCE_OPTIONS.length > 1
-      ? (activeDistanceIdx / (DISTANCE_OPTIONS.length - 1)) * 100
-      : 0;
-
-  function handleSelectCommune(item: CommuneIndexItem) {
-    setSelectedCommune(item);
-    setCommuneQuery("");
-    setRemoteCommunes([]);
-    setServiceQuery("");
-    setMaxDistanceKm(DEFAULT_MAX_DISTANCE_KM);
-    setUserCoords(null);
-    setGeoInfo(null);
-    setPickerOpen(false);
-  }
-
-  function handlePickSuggestion(label: string) {
-    setServiceQuery(label);
-    setSearchFocused(false);
-    searchInputRef.current?.blur();
-  }
-
-  async function selectCommuneByCoords(lat: number, lon: number) {
-    try {
-      const res = await fetch(
-        `${UI_ENDPOINTS.geoApiBase}/communes?lat=${encodeURIComponent(
-          lat
-        )}&lon=${encodeURIComponent(
-          lon
-        )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`
-      );
-      if (!res.ok) return;
-      const list = (await res.json()) as GeoCommuneResponseItem[];
-      const first = Array.isArray(list) ? list[0] : null;
-      if (!first) return;
-      const mapped = mapGeoCommune(first);
-      setUserCoords({ lat, lon });
-      setSelectedCommune(mapped);
-      setCommuneQuery("");
-      setRemoteCommunes([]);
-      setServiceQuery("");
-      setMaxDistanceKm(DEFAULT_MAX_DISTANCE_KM);
-      setPickerOpen(false);
-      setGeoInfo(
-        `Position mise à jour : ${mapped.nom} (${mapped.codePostal})`
-      );
-    } catch {
-      // ignore
-    }
-  }
-
-  async function fallbackIpGeolocation() {
-    try {
-      const res = await fetch(UI_ENDPOINTS.ipGeoFallback);
-      if (!res.ok) throw new Error("IP geoloc indisponible");
-      const json = await res.json();
-      if (
-        json?.success &&
-        typeof json.latitude === "number" &&
-        typeof json.longitude === "number"
-      ) {
-        await selectCommuneByCoords(json.latitude, json.longitude);
-        return true;
-      }
-    } catch {
-      // ignore
-    }
+function isShortCleanPrice(text: string): boolean {
+  if (!text || text.length > 36) return false;
+  if (
+    /,|enfants|etudiants|eleves|beneficiaires|demandeurs|personnes|groupes|conventionnee|reduit|special|billetterie|en savoir plus|plans des salles|visitez le|production exclusive|venir a/i.test(
+      text
+    )
+  ) {
     return false;
   }
 
-  function handleLocateMe() {
-    setGeoError(null);
-    setGeoInfo(null);
+  return /(\d+(?:[.,]\d{1,2})?\s*(?:€|eur)|\bgratuit\b|\bentree libre\b|\bentrée libre\b)/i.test(
+    text
+  );
+}
 
-    if (typeof window === "undefined" || !("geolocation" in navigator)) {
-      setGeoLoading(true);
-      fallbackIpGeolocation().then((ok) => {
-        setGeoLoading(false);
-        if (!ok) {
-          setGeoError(
-            "La géolocalisation n'est pas prise en charge par ce navigateur."
-          );
-        }
-      });
-      return;
-    }
+function resolveTariffDisplay(event: EventItem): TariffBadgeData {
+  const raw =
+    (typeof event.price_info === "string" && event.price_info.trim()) ||
+    (typeof event.price_details === "string" && event.price_details.trim()) ||
+    "";
 
-    setGeoLoading(true);
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        await selectCommuneByCoords(pos.coords.latitude, pos.coords.longitude);
-        setGeoLoading(false);
-      },
-      async (err) => {
-        if (err.code === err.PERMISSION_DENIED) {
-          setGeoLoading(false);
-          setGeoError(
-            "Accès à la position refusé. Utilisez le bandeau du haut ou saisissez une commune."
-          );
-          return;
-        }
-        const ok = await fallbackIpGeolocation();
-        setGeoLoading(false);
-        if (!ok) {
-          setGeoError(
-            "Position GPS/Wi-Fi indisponible. Saisissez le nom de votre commune."
-          );
-        }
-      },
-      {
-        enableHighAccuracy: false,
-        timeout: UI_LIMITS.geolocationTimeoutMs,
-        maximumAge: UI_LIMITS.geolocationMaxAgeMs,
-      }
-    );
+  const cleaned = cleanTariffText(raw);
+
+  if (cleaned && isShortCleanPrice(cleaned)) {
+    return { kind: "price", text: cleaned };
   }
 
-  const hasActiveServiceFilter =
-    selectedCategory !== "ALL" ||
-    serviceQuery.trim().length > 0 ||
-    maxDistanceKm !== null;
+  if (event.is_free === true) {
+    return { kind: "price", text: "Entrée libre" };
+  }
 
-  const activeDeptCode = selectedCommune
-    ? resolveDeptCodeFromCommune(
-        selectedCommune.insee,
-        selectedCommune.codePostal,
-        selectedCommune.departementCode
+  if (
+    typeof event.price_min === "number" &&
+    Number.isFinite(event.price_min) &&
+    event.price_min > 0
+  ) {
+    return { kind: "price", text: `À partir de ${event.price_min} €` };
+  }
+
+  if (cleaned) {
+    const isWebMenuNoise =
+      /billetterie agendas|plans des salles|visitez le|production exclusive|en savoir plus|venir a/i.test(
+        cleaned
+      );
+
+    if (isWebMenuNoise) {
+      return { kind: "info", text: "Voir billetterie / infos" };
+    }
+
+    const minAmount = extractMinEuroAmount(cleaned);
+    if (minAmount) {
+      return { kind: "info", text: `Tarifs dès ${minAmount} € (conditions)` };
+    }
+
+    const shortInfo =
+      cleaned.length > 44 ? `${cleaned.slice(0, 41).trimEnd()}…` : cleaned;
+    return { kind: "info", text: shortInfo };
+  }
+
+  return { kind: "none", text: "Tarif non précisé" };
+}
+
+function normalizeText(value: string): string {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function getLinkedCategory(
+  ec: unknown
+): { id?: number | string; slug?: string; name?: string } | undefined {
+  if (!ec || typeof ec !== "object") return undefined;
+  const rel = (
+    ec as {
+      categories?:
+        | { id?: number | string; slug?: string; name?: string }
+        | Array<{ id?: number | string; slug?: string; name?: string }>;
+    }
+  ).categories;
+  if (Array.isArray(rel)) return rel[0];
+  return rel;
+}
+
+function categoryMatchesFamily(
+  catNameOrSlug: string,
+  family: CategoryFamily
+): boolean {
+  const norm = normalizeText(catNameOrSlug);
+  if (!norm) return false;
+  return family.matchTokens.some((tok) => norm.includes(normalizeText(tok)));
+}
+
+const STRICT_CATEGORY_RULES: Array<{
+  matchAny: string[];
+  titleOrLeadRegex: RegExp;
+  excludeRegex?: RegExp;
+}> = [
+  {
+    matchAny: ["sport", "sportif"],
+    titleOrLeadRegex:
+      /\b(trail|marathon|semi-marathon|course a pied|tournoi|match|championnat|competition sportive|judo|karate|tennis|football|rugby|basket|cyclisme|vtt|natation|athlé|athletisme|randonnee pedestre|marche nordique)\b/i,
+    excludeRegex: /\b(noel|feeries|theatre|concert|exposition|musee|chateau)\b/i,
+  },
+  {
+    matchAny: ["concert", "spectacle"],
+    titleOrLeadRegex:
+      /\b(concert|spectacle|theatre|one man|humour|danse|cirque|chorale|opera|recital|musique)\b/i,
+  },
+  {
+    matchAny: ["exposition", "culturel"],
+    titleOrLeadRegex:
+      /\b(exposition|expo|galerie|vernissage|conference|projection|cinema|salon du livre)\b/i,
+  },
+  {
+    matchAny: ["festival", "fete"],
+    titleOrLeadRegex:
+      /\b(festival|fete patronale|fete locale|carnaval|kermesse|corso)\b/i,
+  },
+  {
+    matchAny: ["marche", "noel"],
+    titleOrLeadRegex:
+      /\b(marche de noel|marche artisanal|marche aux fleurs|marche du terroir|feeries de noel)\b/i,
+  },
+  {
+    matchAny: ["nature", "plein air", "randonnee"],
+    titleOrLeadRegex:
+      /\b(randonnee|balade nature|sortie nature|baie de somme|marais|reserve naturelle|observation des oiseaux)\b/i,
+  },
+  {
+    matchAny: ["patrimoine", "monument", "visite"],
+    titleOrLeadRegex:
+      /\b(visite guidee|patrimoine|monument|chateau|abbaye|cathedrale|beffroi|musee)\b/i,
+  },
+  {
+    matchAny: ["gastronomie", "terroir"],
+    titleOrLeadRegex:
+      /\b(gastronomie|terroir|degustation|producteurs|saveurs|biere|cidre)\b/i,
+  },
+  {
+    matchAny: ["associatif", "association"],
+    titleOrLeadRegex:
+      /\b(telethon|loto|bingo|assemblee generale|benevoles|associatif)\b/i,
+  },
+  {
+    matchAny: ["salon", "professionnel"],
+    titleOrLeadRegex:
+      /\b(salon|forum|colloque|seminaire|emploi|congres)\b/i,
+  },
+];
+
+function matchesStrictCategoryFallback(
+  ev: EventItem,
+  categories: Category[]
+): boolean {
+  if (ev.event_categories && ev.event_categories.length > 0) {
+    return false;
+  }
+
+  const titleNorm = normalizeText(ev.title || "");
+  const leadNorm = normalizeText((ev.description || "").slice(0, 220));
+  const combined = `${titleNorm} — ${leadNorm}`;
+
+  return categories.some((category) => {
+    const catNorm = normalizeText(`${category.slug || ""} ${category.name || ""}`);
+    for (const rule of STRICT_CATEGORY_RULES) {
+      if (rule.matchAny.some((token) => catNorm.includes(token))) {
+        if (rule.excludeRegex && rule.excludeRegex.test(titleNorm)) {
+          return false;
+        }
+        if (rule.titleOrLeadRegex.test(combined)) return true;
+      }
+    }
+    return false;
+  });
+}
+
+export default function SortirAgendaPage() {
+  const { localisation } = useLocalisation();
+
+  const [events, setEvents] = useState<EventItem[]>([]);
+  const [dbCategories, setDbCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedDept, setSelectedDept] = useState<string>("all");
+  const [selectedCommune, setSelectedCommune] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [dateFilter, setDateFilter] = useState<DateFilterType>("all");
+  const [sortMode, setSortMode] = useState<SortModeType>("date");
+  const [radiusFilter, setRadiusFilter] = useState<RadiusFilterType>("all");
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const eventsSectionRef = useRef<HTMLElement | null>(null);
+
+  const hasAnchorCoords =
+    isValidCoord(localisation?.lat) && isValidCoord(localisation?.lon);
+
+  const hasExplicitLocation =
+    hasAnchorCoords &&
+    (localisation?.source === "manuel" || localisation?.source === "gps");
+
+  useEffect(() => {
+    if (hasAnchorCoords) {
+      setSortMode("proximity");
+    } else {
+      setSortMode("date");
+      setRadiusFilter("all");
+    }
+  }, [hasAnchorCoords, localisation?.source, localisation?.commune]);
+
+  const handleSelectCategory = (nextCategory: string) => {
+    setSelectedCategory(nextCategory);
+    requestAnimationFrame(() => {
+      eventsSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const initialQ =
+      params.get("q") || params.get("search") || params.get("recherche") || "";
+    if (initialQ.trim()) {
+      setSearchQuery(initialQ.trim());
+    }
+  }, []);
+
+  useEffect(() => {
+    async function loadData() {
+      if (!supabase) {
+        setErrorMsg("Configuration Supabase manquante.");
+        setLoading(false);
+        return;
+      }
+
+      setLoading(true);
+      setErrorMsg(null);
+      const todayStr = getLocalIsoDate();
+
+      try {
+        const [catRes, evRes] = await Promise.all([
+          supabase.from("categories").select("id, slug, name").order("display_order"),
+          supabase
+            .from("events")
+            .select(`
+              *,
+              event_categories (
+                categories ( id, slug, name )
+              )
+            `)
+            .eq("status", "published")
+            .or(`end_date.gte.${todayStr},and(end_date.is.null,start_date.gte.${todayStr})`)
+            .order("start_date", { ascending: true }),
+        ]);
+
+        if (evRes.error) {
+          setErrorMsg("Impossible de charger les événements pour le moment.");
+        } else {
+          if (catRes.data) setDbCategories(catRes.data);
+          if (evRes.data) setEvents(evRes.data as EventItem[]);
+        }
+      } catch {
+        setErrorMsg("Erreur réseau lors du chargement des événements.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadData();
+  }, []);
+
+  useEffect(() => {
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  }, [
+    searchQuery,
+    selectedDept,
+    selectedCommune,
+    selectedCategory,
+    dateFilter,
+    sortMode,
+    radiusFilter,
+    localisation?.lat,
+    localisation?.lon,
+    localisation?.source,
+  ]);
+
+  const distanceByEventId = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!hasAnchorCoords) return map;
+
+    for (const ev of events) {
+      if (isValidCoord(ev.latitude) && isValidCoord(ev.longitude)) {
+        map.set(
+          ev.id,
+          haversineKm(localisation.lat, localisation.lon, ev.latitude, ev.longitude)
+        );
+      }
+    }
+    return map;
+  }, [events, hasAnchorCoords, localisation?.lat, localisation?.lon]);
+
+  const availableCategories = useMemo<Category[]>(() => {
+    const seen = new Set<string>();
+    const list: Category[] = [];
+
+    for (const c of dbCategories) {
+      if (!c?.name) continue;
+      const key = String(c.id ?? c.slug ?? normalizeText(c.name));
+      if (seen.has(key)) continue;
+      seen.add(key);
+      list.push({
+        id: key,
+        slug: c.slug || normalizeText(c.name).replace(/[^a-z0-9]+/g, "-"),
+        name: c.name.trim(),
+      });
+    }
+
+    return list;
+  }, [dbCategories]);
+
+  const visibleFamilies = useMemo(() => {
+    return CATEGORY_FAMILIES.filter((fam) =>
+      availableCategories.some((cat) =>
+        categoryMatchesFamily(`${cat.slug} ${cat.name}`, fam)
       )
-    : "";
+    );
+  }, [availableCategories]);
 
-  const activeDeptLabel =
-    selectedCommune?.departementNom ||
-    (activeDeptCode ? departementNames[activeDeptCode] : "") ||
-    (activeDeptCode ? `Département ${activeDeptCode}` : "");
+  const communeGroups = useMemo(() => {
+    const map = new Map<string, Set<string>>();
 
-  const currentCommune = selectedCommune;
-  const isWaitingForDetail =
-    currentCommune !== null &&
-    communeLoading &&
-    (!communeDetail ||
-      !doesDetailMatchSelectedCommune(communeDetail, currentCommune));
+    for (const ev of events) {
+      if (!ev.commune_name) continue;
+      const dept = normalizeDept(ev.code_departement);
+      if (selectedDept !== "all" && dept !== selectedDept) continue;
+      const key = dept || "autre";
+      if (!map.has(key)) map.set(key, new Set());
+      map.get(key)!.add(ev.commune_name.trim());
+    }
+
+    const orderedKeys = [
+      ...DEPT_ORDER.filter((d) => map.has(d)),
+      ...Array.from(map.keys()).filter(
+        (k) => !(DEPT_ORDER as readonly string[]).includes(k)
+      ),
+    ];
+
+    return orderedKeys.map((deptCode) => ({
+      deptCode,
+      label: DEPT_NAMES[deptCode]
+        ? `${DEPT_NAMES[deptCode]} (${deptCode})`
+        : "Autres communes",
+      communes: Array.from(map.get(deptCode)!).sort((a, b) => a.localeCompare(b, "fr")),
+    }));
+  }, [events, selectedDept]);
+
+  const totalCommunesCount = useMemo(
+    () => communeGroups.reduce((acc, g) => acc + g.communes.length, 0),
+    [communeGroups]
+  );
+
+  const getWeekendBounds = () => {
+    const now = new Date();
+    const day = now.getDay();
+    const diffToSat = day === 0 ? -1 : 6 - day;
+    const sat = new Date(now);
+    sat.setDate(now.getDate() + diffToSat);
+    const sun = new Date(sat);
+    sun.setDate(sat.getDate() + 1);
+    return {
+      satStr: getLocalIsoDate(sat),
+      sunStr: getLocalIsoDate(sun),
+    };
+  };
+
+  const filteredEvents = useMemo(() => {
+    const now = new Date();
+    const todayStr = getLocalIsoDate(now);
+    const tomorrow = new Date(now);
+    tomorrow.setDate(now.getDate() + 1);
+    const tomorrowStr = getLocalIsoDate(tomorrow);
+    const nextWeek = new Date(now);
+    nextWeek.setDate(now.getDate() + 7);
+    const nextWeekStr = getLocalIsoDate(nextWeek);
+    const { satStr, sunStr } = getWeekendBounds();
+
+    const activeFamily =
+      selectedCategory !== "all"
+        ? CATEGORY_FAMILIES.find((f) => f.id === selectedCategory)
+        : undefined;
+
+    const matchingDbCategories = activeFamily
+      ? availableCategories.filter((c) =>
+          categoryMatchesFamily(`${c.slug} ${c.name}`, activeFamily)
+        )
+      : [];
+
+    const maxRadiusKm =
+      radiusFilter !== "all" && hasAnchorCoords ? Number(radiusFilter) : null;
+
+    const matches = events.filter((ev) => {
+      const effectiveEnd = getEffectiveEndDate(ev);
+
+      if (searchQuery.trim()) {
+        const q = normalizeText(searchQuery);
+        const matchText =
+          normalizeText(ev.title || "").includes(q) ||
+          normalizeText(ev.commune_name || "").includes(q) ||
+          normalizeText(ev.description || "").includes(q);
+        if (!matchText) return false;
+      }
+
+      if (
+        selectedDept !== "all" &&
+        normalizeDept(ev.code_departement) !== selectedDept
+      ) {
+        return false;
+      }
+
+      if (selectedCommune && ev.commune_name?.trim() !== selectedCommune) {
+        return false;
+      }
+
+      if (maxRadiusKm !== null) {
+        const dist = distanceByEventId.get(ev.id);
+        if (typeof dist !== "number" || dist > maxRadiusKm) {
+          return false;
+        }
+      }
+
+      if (selectedCategory !== "all" && activeFamily) {
+        const hasExplicitCat = ev.event_categories?.some((ec) => {
+          const linked = getLinkedCategory(ec);
+          if (!linked) return false;
+          const label = `${linked.slug || ""} ${linked.name || ""}`;
+          return categoryMatchesFamily(label, activeFamily);
+        });
+
+        const hasCategoryLinks = Boolean(
+          ev.event_categories && ev.event_categories.length > 0
+        );
+        if (hasCategoryLinks) {
+          if (!hasExplicitCat) return false;
+        } else if (!matchesStrictCategoryFallback(ev, matchingDbCategories)) {
+          return false;
+        }
+      }
+
+      if (
+        dateFilter === "today" &&
+        !(ev.start_date <= todayStr && effectiveEnd >= todayStr)
+      ) {
+        return false;
+      }
+      if (
+        dateFilter === "tomorrow" &&
+        !(ev.start_date <= tomorrowStr && effectiveEnd >= tomorrowStr)
+      ) {
+        return false;
+      }
+      if (
+        dateFilter === "weekend" &&
+        !(ev.start_date <= sunStr && effectiveEnd >= satStr)
+      ) {
+        return false;
+      }
+      if (
+        dateFilter === "week" &&
+        !(ev.start_date <= nextWeekStr && effectiveEnd >= todayStr)
+      ) {
+        return false;
+      }
+      if (dateFilter === "month") {
+        const currentMonth = todayStr.slice(0, 7);
+        if (
+          !ev.start_date.startsWith(currentMonth) &&
+          !effectiveEnd.startsWith(currentMonth)
+        ) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+
+    const effectiveSortMode: SortModeType =
+      sortMode === "proximity" && hasAnchorCoords ? "proximity" : "date";
+
+    return [...matches].sort((a, b) => {
+      if (effectiveSortMode === "proximity") {
+        const scoreA = getProximityAndTimeScore(
+          a,
+          distanceByEventId.get(a.id),
+          todayStr
+        );
+        const scoreB = getProximityAndTimeScore(
+          b,
+          distanceByEventId.get(b.id),
+          todayStr
+        );
+        if (Math.abs(scoreA - scoreB) > 0.5) return scoreA - scoreB;
+        return compareByDateFallback(a, b);
+      }
+
+      return compareByDateFallback(a, b);
+    });
+  }, [
+    events,
+    searchQuery,
+    selectedDept,
+    selectedCommune,
+    selectedCategory,
+    availableCategories,
+    dateFilter,
+    sortMode,
+    radiusFilter,
+    hasAnchorCoords,
+    distanceByEventId,
+  ]);
+
+  const showNearbySpotlight =
+    hasAnchorCoords &&
+    selectedDept === "all" &&
+    !selectedCommune &&
+    !searchQuery.trim() &&
+    radiusFilter === "all" &&
+    selectedCategory === "all" &&
+    dateFilter === "all";
+
+  const nearbySpotlightEvents = useMemo(() => {
+    if (!showNearbySpotlight) return [];
+    const todayStr = getLocalIsoDate();
+
+    return events
+      .filter((ev) => {
+        const dist = distanceByEventId.get(ev.id);
+        return typeof dist === "number" && dist <= NEARBY_SPOTLIGHT_RADIUS_KM;
+      })
+      .sort((a, b) => {
+        const scoreA = getProximityAndTimeScore(
+          a,
+          distanceByEventId.get(a.id),
+          todayStr
+        );
+        const scoreB = getProximityAndTimeScore(
+          b,
+          distanceByEventId.get(b.id),
+          todayStr
+        );
+        if (Math.abs(scoreA - scoreB) > 0.5) return scoreA - scoreB;
+        return compareByDateFallback(a, b);
+      })
+      .slice(0, NEARBY_SPOTLIGHT_MAX_ITEMS);
+  }, [showNearbySpotlight, events, distanceByEventId]);
+
+  const visibleEvents = useMemo(
+    () => filteredEvents.slice(0, visibleCount),
+    [filteredEvents, visibleCount]
+  );
+
+  const featuredEvents = useMemo(() => {
+    const base = events.filter((e) => e.is_featured);
+    if (!hasAnchorCoords) return base.slice(0, 3);
+    const todayStr = getLocalIsoDate();
+
+    return [...base]
+      .sort((a, b) => {
+        const scoreA = getProximityAndTimeScore(
+          a,
+          distanceByEventId.get(a.id),
+          todayStr
+        );
+        const scoreB = getProximityAndTimeScore(
+          b,
+          distanceByEventId.get(b.id),
+          todayStr
+        );
+        if (Math.abs(scoreA - scoreB) > 0.5) return scoreA - scoreB;
+        return compareByDateFallback(a, b);
+      })
+      .slice(0, 3);
+  }, [events, hasAnchorCoords, distanceByEventId]);
+
+  const activeFilterCount =
+    (selectedCategory !== "all" ? 1 : 0) +
+    (selectedDept !== "all" ? 1 : 0) +
+    (selectedCommune ? 1 : 0) +
+    (dateFilter !== "all" ? 1 : 0) +
+    (radiusFilter !== "all" ? 1 : 0);
+
+  const hasActiveFilters = activeFilterCount > 0 || Boolean(searchQuery.trim());
+
+  const resetFilters = () => {
+    setSearchQuery("");
+    setSelectedDept("all");
+    setSelectedCommune("");
+    setSelectedCategory("all");
+    setDateFilter("all");
+    setRadiusFilter("all");
+    setSortMode(hasAnchorCoords ? "proximity" : "date");
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
+  };
+
+  const activeCategoryName = useMemo(() => {
+    if (selectedCategory === "all") return null;
+    return (
+      CATEGORY_FAMILIES.find((f) => f.id === selectedCategory)?.label || null
+    );
+  }, [selectedCategory]);
+
+  const dateFilterLabels: Record<Exclude<DateFilterType, "all">, string> = {
+    today: "aujourd'hui",
+    tomorrow: "demain",
+    weekend: "ce week-end",
+    week: "cette semaine",
+    month: "ce mois-ci",
+  };
+
+  const locationLabel = localisation?.commune || "votre position";
+
+  const resultsContextText = useMemo(() => {
+    const parts: string[] = [];
+    if (activeCategoryName) parts.push(`pour le thème « ${activeCategoryName} »`);
+    if (selectedCommune) {
+      parts.push(`à ${selectedCommune}`);
+    } else if (selectedDept !== "all" && DEPT_NAMES[selectedDept]) {
+      parts.push(`dans le ${selectedDept} (${DEPT_NAMES[selectedDept]})`);
+    } else if (hasAnchorCoords && sortMode === "proximity") {
+      parts.push(
+        radiusFilter !== "all"
+          ? `≤ ${radiusFilter} km autour de ${locationLabel}`
+          : `proches & imminents autour de ${locationLabel}`
+      );
+    }
+    if (dateFilter !== "all") parts.push(dateFilterLabels[dateFilter]);
+    if (searchQuery.trim()) parts.push(`contenant « ${searchQuery.trim()} »`);
+    return parts.join(" • ");
+  }, [
+    activeCategoryName,
+    selectedCommune,
+    selectedDept,
+    hasAnchorCoords,
+    locationLabel,
+    sortMode,
+    radiusFilter,
+    dateFilter,
+    searchQuery,
+  ]);
+
+  const quickShortcuts = [
+    {
+      href: "/sortir/autour-de-moi/",
+      label: hasExplicitLocation
+        ? `Autour (${localisation.commune})`
+        : "Autour de moi",
+      icon: Navigation,
+    },
+    {
+      href: "/sortir/plan-b-meteo/",
+      label: "Plan B météo",
+      icon: CloudRain,
+    },
+    {
+      href: "/sortir/sortie-surprise/",
+      label: "Surprise",
+      icon: Sparkles,
+    },
+  ];
 
   return (
-    <div className="bg-sable text-ink font-sans">
-      <section className="bg-surface border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 py-3.5 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div>
+      {/* En-tête compact */}
+      <section className="bg-gradient-to-br from-primary via-meteo to-territoire text-white border-b border-primary/30 shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 py-3.5 sm:py-6 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-ink leading-tight">
-              Les services près de chez vous
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              L&apos;agenda des événements
             </h1>
-            <p className="text-body text-ink-soft mt-1 max-w-2xl leading-relaxed">
-              Mairies, santé, services, démarches… retrouvez tous les services du
-              quotidien.
+            <p className="text-white/90 mt-1 text-small sm:text-body max-w-2xl leading-snug">
+              Réderies, marchés, concerts, balades… près de chez vous.
             </p>
           </div>
+          <Link
+            href="/sortir/proposer/"
+            className="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-control bg-surface text-ink hover:bg-sable font-display font-bold text-small shadow-card transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <Plus className="w-4 h-4 text-primary shrink-0" aria-hidden />
+            <span>Proposer</span>
+          </Link>
+        </div>
+        <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-meteo" />
+      </section>
 
-          <div className="flex flex-col items-start sm:items-end gap-1 shrink-0 w-fit self-start sm:self-end">
-            <Link
-              href={UI_PATHS.proposeRoute}
-              className={`min-h-10 w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber hover:brightness-95 text-white text-small font-display font-bold transition shrink-0 shadow-xs ${focusClass}`}
-            >
-              <Plus className="w-4 h-4 shrink-0" aria-hidden />
-              <span>Proposer votre service</span>
-            </Link>
+      {/* Barre de recherche compacte + panneau Filtres repliable */}
+      <section className="pt-4 pb-2 px-4">
+        <div className="max-w-6xl mx-auto space-y-2.5">
+          <div className="bg-surface rounded-card p-2.5 shadow-card border border-line text-ink flex flex-col sm:flex-row gap-2">
+            <div className="flex items-center gap-2 min-h-11 px-3 py-2 bg-sable rounded-control border border-line focus-within:border-primary focus-within:bg-surface transition flex-1">
+              <Search className="w-4 h-4 text-primary shrink-0" aria-hidden />
+              <input
+                type="text"
+                placeholder="Mot-clé (réderie, concert, baie...)"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="bg-transparent w-full text-body text-ink focus:outline-none placeholder:text-ink-soft"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 sm:flex gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  setDateFilter((prev) => (prev === "weekend" ? "all" : "weekend"))
+                }
+                aria-pressed={dateFilter === "weekend"}
+                className={`inline-flex items-center justify-center gap-1.5 min-h-11 px-3.5 py-2 rounded-control font-display text-small font-bold transition cursor-pointer ${
+                  dateFilter === "weekend"
+                    ? "bg-amber text-white shadow-card"
+                    : "bg-sable text-ink border border-line hover:bg-agenda-tint"
+                }`}
+              >
+                <Calendar className="w-4 h-4 shrink-0" aria-hidden />
+                <span>Ce week-end</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setFiltersOpen((prev) => !prev)}
+                aria-expanded={filtersOpen}
+                className={`inline-flex items-center justify-center gap-1.5 min-h-11 px-3.5 py-2 rounded-control font-display text-small font-bold border transition cursor-pointer ${
+                  filtersOpen || activeFilterCount > 0
+                    ? "bg-primary text-white border-primary shadow-card"
+                    : "bg-surface text-ink border-line hover:bg-sable"
+                }`}
+              >
+                <SlidersHorizontal className="w-4 h-4 shrink-0" aria-hidden />
+                <span>
+                  Filtres{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${
+                    filtersOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden
+                />
+              </button>
+            </div>
           </div>
+
+          {/* Raccourcis compacts */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {quickShortcuts.map(({ href, label, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className="inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-full bg-surface border border-line text-ink hover:border-primary font-display text-xs font-bold transition"
+              >
+                <Icon className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden />
+                <span>{label}</span>
+              </Link>
+            ))}
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center min-h-9 px-3 py-1.5 rounded-full bg-primary-tint text-primary font-display text-xs font-bold hover:bg-primary/15 transition cursor-pointer"
+              >
+                Réinitialiser
+              </button>
+            )}
+          </div>
+
+          {/* Panneau dépliable */}
+          {filtersOpen && (
+            <div className="bg-surface rounded-card p-3.5 shadow-card border border-line space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:col-span-2 gap-2">
+                  <select
+                    aria-label="Filtrer par département"
+                    value={selectedDept}
+                    onChange={(e) => {
+                      setSelectedDept(e.target.value);
+                      setSelectedCommune("");
+                    }}
+                    className="min-h-11 px-3 py-2 bg-sable rounded-control border border-line text-small text-ink focus:outline-none focus:border-primary"
+                  >
+                    <option value="all">Tous dép.</option>
+                    <option value="80">Somme (80)</option>
+                    <option value="60">Oise (60)</option>
+                    <option value="02">Aisne (02)</option>
+                  </select>
+
+                  <select
+                    aria-label="Filtrer par commune"
+                    value={selectedCommune}
+                    onChange={(e) => setSelectedCommune(e.target.value)}
+                    className="min-h-11 px-3 py-2 bg-sable rounded-control border border-line text-small text-ink focus:outline-none focus:border-primary"
+                  >
+                    <option value="">
+                      {selectedDept === "all"
+                        ? `Communes (${totalCommunesCount})`
+                        : `Communes (${selectedDept})`}
+                    </option>
+                    {communeGroups.map((group) =>
+                      selectedDept === "all" ? (
+                        <optgroup key={group.deptCode} label={group.label}>
+                          {group.communes.map((c) => (
+                            <option key={`${group.deptCode}-${c}`} value={c}>
+                              {DEPT_NAMES[group.deptCode]
+                                ? `${c} (${group.deptCode})`
+                                : c}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ) : (
+                        group.communes.map((c) => (
+                          <option key={`${group.deptCode}-${c}`} value={c}>
+                            {c}
+                          </option>
+                        ))
+                      )
+                    )}
+                  </select>
+                </div>
+
+                <select
+                  aria-label="Filtrer par période"
+                  value={dateFilter}
+                  onChange={(e) => setDateFilter(e.target.value as DateFilterType)}
+                  className="min-h-11 px-3 py-2 bg-sable rounded-control border border-line text-small text-ink focus:outline-none focus:border-primary"
+                >
+                  <option value="all">Toutes les dates</option>
+                  <option value="today">Aujourd’hui</option>
+                  <option value="tomorrow">Demain</option>
+                  <option value="weekend">Ce week-end</option>
+                  <option value="week">Cette semaine</option>
+                  <option value="month">Ce mois-ci</option>
+                </select>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleSelectCategory("all")}
+                  aria-pressed={selectedCategory === "all"}
+                  className={`min-h-10 px-3.5 py-1.5 rounded-full font-display text-xs font-bold transition cursor-pointer ${
+                    selectedCategory === "all"
+                      ? "bg-primary text-white"
+                      : "bg-primary-tint text-primary hover:bg-primary/15"
+                  }`}
+                >
+                  Tous thèmes
+                </button>
+
+                {visibleFamilies.map((fam) => {
+                  const isSelected = selectedCategory === fam.id;
+                  return (
+                    <button
+                      key={fam.id}
+                      type="button"
+                      onClick={() =>
+                        handleSelectCategory(isSelected ? "all" : fam.id)
+                      }
+                      aria-pressed={isSelected}
+                      className={`min-h-10 px-3.5 py-1.5 rounded-full font-display text-xs font-bold transition cursor-pointer ${
+                        isSelected
+                          ? "bg-primary text-white"
+                          : "bg-primary-tint text-primary hover:bg-primary/15"
+                      }`}
+                    >
+                      {fam.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6 space-y-5">
-        <section className="space-y-4">
-          <div className="flex items-center justify-between gap-2 rounded-control bg-surface border border-line px-3.5 py-2 shadow-card">
-            <div className="flex items-center gap-2 min-w-0">
-              <MapPin className="w-4 h-4 text-territoire shrink-0" aria-hidden />
-              <span className="text-small font-display font-bold text-ink truncate">
-                {selectedCommune
-                  ? `${formatDisplayTitle(selectedCommune.nom)}${
-                      selectedCommune.codePostal
-                        ? ` (${selectedCommune.codePostal})`
-                        : ""
-                    }`
-                  : "Position du bandeau"}
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setPickerOpen((prev) => !prev)}
-              aria-expanded={pickerOpen}
-              className={`min-h-9 px-3 rounded-full text-xs font-display font-bold text-primary hover:bg-primary-tint inline-flex items-center gap-1 shrink-0 cursor-pointer ${focusClass}`}
-            >
-              <span>{selectedCommune ? "Autre commune" : "Choisir"}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform ${
-                  pickerOpen ? "rotate-180" : ""
-                }`}
-                aria-hidden
-              />
-            </button>
-          </div>
-
-          {pickerOpen && (
-            <div className="rounded-card bg-surface border border-line p-3.5 shadow-card space-y-2.5">
-              <div className="flex items-center gap-2">
-                <div className="relative flex-1">
-                  <Search
-                    className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2"
-                    aria-hidden
-                  />
-                  <input
-                    type="text"
-                    value={communeQuery}
-                    onChange={(e) => setCommuneQuery(e.target.value)}
-                    placeholder="Commune ou code postal..."
-                    className={`min-h-11 w-full pl-10 pr-9 rounded-control bg-sable border border-line text-small text-ink placeholder:text-ink-soft focus:outline-none focus:border-primary ${focusClass}`}
-                  />
-                  {communeQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setCommuneQuery("")}
-                      aria-label="Effacer la commune"
-                      className={`min-h-9 min-w-9 flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
-                    >
-                      <X className="w-4 h-4" aria-hidden />
-                    </button>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleLocateMe}
-                  disabled={geoLoading}
-                  aria-label="Me géolocaliser"
-                  className={`min-h-11 min-w-11 shrink-0 rounded-control bg-territoire text-white flex items-center justify-center hover:brightness-105 transition cursor-pointer ${focusClass}`}
+      <div className="max-w-6xl mx-auto px-4 mt-4 space-y-9">
+        {!loading && !errorMsg && nearbySpotlightEvents.length > 0 && (
+          <section aria-labelledby="nearby-spotlight-heading">
+            <div className="flex items-center justify-between flex-wrap gap-2 mb-3.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                <Navigation className="w-5 h-5 text-primary" aria-hidden />
+                <h2
+                  id="nearby-spotlight-heading"
+                  className="font-display text-h2 font-extrabold text-ink"
                 >
-                  <LocateFixed className="w-4 h-4" aria-hidden />
-                </button>
-              </div>
-
-              {remoteCommunes.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {remoteCommunes.map((c) => {
-                    const refLat = userCoords?.lat ?? selectedCommune?.lat;
-                    const refLon = userCoords?.lon ?? selectedCommune?.lon;
-                    const distLabel =
-                      typeof refLat === "number" &&
-                      typeof refLon === "number" &&
-                      (refLat !== 0 || refLon !== 0)
-                        ? formatDistanceLabel(
-                            distanceKm(refLat, refLon, c.lat, c.lon)
-                          )
-                        : null;
-
-                    return (
-                      <button
-                        key={c.id}
-                        type="button"
-                        onClick={() => handleSelectCommune(c)}
-                        className={`min-h-10 px-3 py-1.5 rounded-control bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
-                      >
-                        {formatDisplayTitle(c.nom)}{" "}
-                        {c.codePostal ? `(${c.codePostal})` : ""}
-                        {c.departementCode ? ` (${c.departementCode})` : ""}
-                        {distLabel ? ` · ${distLabel}` : ""}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {selectedCommune &&
-                (activeDeptLabel ||
-                  selectedCommune.epciNom ||
-                  (selectedCommune.groupements &&
-                    selectedCommune.groupements.length > 0)) && (
-                  <div className="pt-2 border-t border-line text-xs text-ink-soft space-y-1">
-                    {activeDeptLabel && (
-                      <p>
-                        Département :{" "}
-                        <strong className="text-ink">
-                          {activeDeptLabel}
-                          {activeDeptCode ? ` (${activeDeptCode})` : ""}
-                        </strong>
-                      </p>
-                    )}
-                    {selectedCommune.epciNom && (
-                      <p>
-                        EPCI :{" "}
-                        <strong className="text-ink">
-                          {formatDisplayTitle(selectedCommune.epciNom)}
-                        </strong>
-                      </p>
-                    )}
-                  </div>
-                )}
-            </div>
-          )}
-
-          {geoInfo && (
-            <p className="text-xs font-semibold text-ok px-1">{geoInfo}</p>
-          )}
-          {geoError && (
-            <p className="text-xs font-semibold text-danger px-1">{geoError}</p>
-          )}
-
-          <div className="relative">
-            <Search
-              className="w-5 h-5 text-ink-soft absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden
-            />
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={serviceQuery}
-              onChange={(e) => {
-                setServiceQuery(e.target.value);
-                setSearchFocused(true);
-              }}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
-              onKeyDown={(e) => {
-                if (e.key === "Escape") {
-                  setSearchFocused(false);
-                }
-              }}
-              autoComplete="off"
-              aria-autocomplete="list"
-              aria-expanded={showSuggestions}
-              placeholder="Rechercher un métier (kiné, dentiste, mairie...)"
-              className={`h-12 w-full pl-11 pr-10 rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
-            />
-            {serviceQuery && (
-              <button
-                type="button"
-                onClick={() => {
-                  setServiceQuery("");
-                  setSearchFocused(false);
-                }}
-                aria-label="Effacer la recherche"
-                className={`min-h-10 min-w-10 flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
-              >
-                <X className="w-4 h-4" aria-hidden />
-              </button>
-            )}
-
-            {showSuggestions && (
-              <ul
-                role="listbox"
-                aria-label="Suggestions de métiers"
-                className="absolute z-30 left-0 right-0 mt-1.5 rounded-card bg-surface border border-line shadow-card overflow-hidden divide-y divide-line"
-              >
-                {searchSuggestions.map((s) => (
-                  <li key={s.key} role="option" aria-selected={false}>
-                    <button
-                      type="button"
-                      onMouseDown={(e) => {
-                        e.preventDefault();
-                        handlePickSuggestion(s.label);
-                      }}
-                      className={`w-full px-4 py-2.5 text-left hover:bg-primary-tint transition flex items-center justify-between gap-3 cursor-pointer ${focusClass}`}
-                    >
-                      <div className="min-w-0">
-                        <p className="text-small font-display font-bold text-ink truncate">
-                          {s.label}
-                        </p>
-                        {s.meta && (
-                          <p className="text-xs text-ink-soft truncate">
-                            {s.meta}
-                          </p>
-                        )}
-                      </div>
-                      <span className="shrink-0 text-xs font-display font-bold text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
-                        {s.distanceLabel ?? "Sur place"}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-h2 text-ink">Catégories</h2>
-              {hasActiveServiceFilter && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory("ALL");
-                    setServiceQuery("");
-                    setMaxDistanceKm(null);
-                  }}
-                  className={`min-h-9 px-3 text-small font-display font-bold text-primary hover:underline rounded-control cursor-pointer ${focusClass}`}
-                >
-                  Tout afficher
-                </button>
-              )}
-            </div>
-
-            <div className="grid grid-cols-4 gap-2.5">
-              {QUICK_CATEGORIES.map((cat) => {
-                const active = selectedCategory === cat.id;
-                const { bg, text, Icon } = getCategoryVisual(cat.id);
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat.id)}
-                    aria-pressed={active}
-                    className={`flex flex-col items-center text-center gap-1 p-1 rounded-control transition cursor-pointer ${focusClass}`}
-                  >
-                    <span
-                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-[18px] ${bg} ${text} flex items-center justify-center transition ${
-                        active ? "ring-2 ring-primary" : ""
-                      }`}
-                    >
-                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden />
-                    </span>
-                    <span className="text-[12px] sm:text-[13px] leading-tight font-display font-bold text-ink">
-                      {cat.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {!selectedCommune && (
-          <section className="rounded-card bg-surface border border-line p-5 text-center space-y-2">
-            <p className="text-[16px] font-display font-bold text-ink">
-              Chargement de votre position…
-            </p>
-            <p className="text-small text-ink-soft max-w-xl mx-auto">
-              Si aucune commune ne s&apos;affiche, utilisez le bandeau en haut
-              ou cliquez sur « Choisir » ci-dessus.
-            </p>
-          </section>
-        )}
-
-        {selectedCommune && (
-          <section className="space-y-4">
-            <div className="rounded-card bg-surface border border-line p-4 sm:p-5 shadow-card space-y-2.5">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <label
-                  htmlFor="territoire-radius-range"
-                  className="font-display text-small font-bold text-ink"
-                >
-                  Rayon autour de {formatDisplayTitle(selectedCommune.nom)}
-                </label>
-                <span className="px-3 py-1 rounded-full bg-territoire text-white text-small font-display font-extrabold shadow-xs">
-                  {activeDistanceOption.label}
+                  Près de {locationLabel} et bientôt
+                </h2>
+                <span className="text-xs font-semibold text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                  ≤ {NEARBY_SPOTLIGHT_RADIUS_KM} km
                 </span>
               </div>
 
-              <div className="pt-1 pb-0.5">
-                <input
-                  id="territoire-radius-range"
-                  type="range"
-                  min={0}
-                  max={DISTANCE_OPTIONS.length - 1}
-                  step={1}
-                  value={activeDistanceIdx}
-                  onChange={(e) => {
-                    const idx = Number(e.target.value);
-                    const next = DISTANCE_OPTIONS[idx];
-                    if (next) setMaxDistanceKm(next.value);
-                  }}
-                  aria-valuetext={activeDistanceOption.label}
-                  style={{
-                    background: `linear-gradient(to right, var(--color-territoire, #0f766e) 0%, var(--color-territoire, #0f766e) ${distancePct}%, var(--color-line, #e2ddd2) ${distancePct}%, var(--color-line, #e2ddd2) 100%)`,
-                  }}
-                  className={`w-full h-2.5 rounded-full appearance-none cursor-pointer accent-territoire ${focusClass}`}
+              <button
+                type="button"
+                onClick={() => {
+                  setRadiusFilter("30");
+                  eventsSectionRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  });
+                }}
+                className="text-small font-display font-bold text-primary hover:text-ink transition cursor-pointer"
+              >
+                Filtrer ≤ 30 km →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {nearbySpotlightEvents.map((ev) => (
+                <EventCard
+                  key={`nearby-${ev.id}`}
+                  event={ev}
+                  distanceKm={distanceByEventId.get(ev.id)}
                 />
-                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
-                  {DISTANCE_OPTIONS.map((opt, idx) => (
-                    <button
-                      key={String(opt.value ?? "all")}
-                      type="button"
-                      onClick={() => setMaxDistanceKm(opt.value)}
-                      className={`cursor-pointer transition hover:text-territoire ${
-                        idx === activeDistanceIdx
-                          ? "text-territoire font-extrabold"
-                          : ""
-                      }`}
-                    >
-                      {opt.shortLabel}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
+          </section>
+        )}
 
-            <div className="flex items-center justify-between gap-3 flex-wrap">
-              <h2 className="font-display text-h2 text-ink">
-                Services rattachés à {formatDisplayTitle(selectedCommune.nom)}
+        <section ref={eventsSectionRef} className="scroll-mt-20">
+          <div className="flex items-center justify-between flex-wrap gap-2 mb-3.5">
+            <div className="flex items-center flex-wrap gap-2">
+              <h2 className="font-display text-h2 font-extrabold text-ink">
+                Prochains événements ({filteredEvents.length})
+                {resultsContextText && (
+                  <span className="font-semibold text-primary">
+                    {" "}
+                    {resultsContextText}
+                  </span>
+                )}
               </h2>
-              <span className="text-small font-display font-bold text-ink-soft">
-                {isWaitingForDetail
-                  ? "Chargement…"
-                  : `${communeServices.length} ${
-                      communeServices.length > 1 ? "résultats" : "résultat"
-                    }${neighborLoading ? " · voisins…" : ""}`}
-              </span>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="text-xs font-semibold text-primary hover:text-ink bg-surface border border-line px-3 py-1 rounded-full transition cursor-pointer"
+                >
+                  Effacer
+                </button>
+              )}
             </div>
 
-            {wasAutoExpanded && (
-              <p className="text-small text-ink-soft bg-sable border border-line rounded-control px-4 py-2">
-                Aucun résultat dans un rayon de {maxDistanceKm} km : recherche
-                élargie automatiquement à{" "}
-                <strong>≤ {effectiveMaxDistanceKm} km</strong>.
-              </p>
-            )}
-
-            {isWaitingForDetail && (
-              <div className="rounded-card bg-surface border border-line p-6 text-body font-semibold text-ink shadow-card">
-                Chargement des services de{" "}
-                {formatDisplayTitle(selectedCommune.nom)}...
-              </div>
-            )}
-
-            {!isWaitingForDetail && communeError && (
-              <div className="rounded-card bg-surface border-2 border-danger p-6 text-body text-danger font-semibold shadow-card">
-                {communeError}
-              </div>
-            )}
-
-            {!isWaitingForDetail &&
-              !communeError &&
-              visibleServices.length > 0 && (
-                <>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {visibleServices.map((srv, idx) => (
-                      <ServiceCard
-                        key={srv.idService || getServiceCanonicalKey(srv, idx)}
-                        srv={srv}
-                      />
-                    ))}
-                  </div>
-
-                  {remainingCount > 0 && (
-                    <div className="pt-2 flex justify-center">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setVisibleCount((prev) => prev + SERVICES_PAGE_SIZE)
-                        }
-                        className={`min-h-12 px-6 py-3 rounded-full bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink shadow-card transition cursor-pointer ${focusClass}`}
-                      >
-                        Afficher plus de résultats ({remainingCount}{" "}
-                        {remainingCount > 1 ? "restants" : "restant"})
-                      </button>
-                    </div>
-                  )}
-                </>
+            <div className="flex items-center flex-wrap gap-2">
+              {hasAnchorCoords && (
+                <select
+                  aria-label="Filtrer par rayon kilométrique"
+                  value={radiusFilter}
+                  onChange={(e) =>
+                    setRadiusFilter(e.target.value as RadiusFilterType)
+                  }
+                  className="min-h-10 px-3 py-1.5 rounded-control bg-surface border border-line text-small text-ink focus:outline-none focus:border-primary"
+                >
+                  <option value="all">Tous rayons</option>
+                  <option value="15">≤ 15 km</option>
+                  <option value="30">≤ 30 km</option>
+                  <option value="60">≤ 60 km</option>
+                </select>
               )}
 
-            {!isWaitingForDetail &&
-              !communeError &&
-              communeServices.length === 0 && (
-                <div className="rounded-card bg-sable border border-line p-6 text-center space-y-3">
-                  <p className="text-[16px] font-semibold text-ink">
-                    Aucun service correspondant dans ce périmètre autour de{" "}
-                    {formatDisplayTitle(selectedCommune.nom)}.
+              <select
+                aria-label="Trier les événements"
+                value={hasAnchorCoords ? sortMode : "date"}
+                onChange={(e) => setSortMode(e.target.value as SortModeType)}
+                className="min-h-10 px-3 py-1.5 rounded-control bg-surface border border-line text-small text-ink focus:outline-none focus:border-primary"
+              >
+                {hasAnchorCoords && (
+                  <option value="proximity">
+                    Plus proches &amp; dates ({locationLabel})
+                  </option>
+                )}
+                <option value="date">Plus proches dates</option>
+              </select>
+            </div>
+          </div>
+
+          {loading ? (
+            <div className="text-center py-12 text-ink-soft text-body">
+              Chargement des événements...
+            </div>
+          ) : errorMsg ? (
+            <div className="bg-surface rounded-card border border-line p-8 text-center shadow-card text-danger text-small">
+              {errorMsg}
+            </div>
+          ) : filteredEvents.length === 0 ? (
+            <div className="bg-surface rounded-card border border-line p-8 text-center shadow-card">
+              <p className="text-ink text-body font-semibold">
+                Aucun événement publié ne correspond à ces critères pour le moment.
+              </p>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="mt-4 inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-control bg-primary text-white font-display text-small font-bold hover:brightness-110 transition cursor-pointer"
+                >
+                  Réinitialiser les filtres
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {visibleEvents.map((ev) => (
+                  <EventCard
+                    key={ev.id}
+                    event={ev}
+                    distanceKm={distanceByEventId.get(ev.id)}
+                  />
+                ))}
+              </div>
+
+              {filteredEvents.length > visibleCount && (
+                <div className="mt-7 flex flex-col items-center gap-3">
+                  <p className="text-small text-ink-soft">
+                    Affichage de {visibleEvents.length} sur {filteredEvents.length}{" "}
+                    événements
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory("ALL");
-                      setServiceQuery("");
-                      setMaxDistanceKm(null);
-                    }}
-                    className={`min-h-12 px-5 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
-                  >
-                    Voir tous les services
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setVisibleCount((prev) => prev + LOAD_MORE_STEP)
+                      }
+                      className="min-h-11 px-5 py-2.5 rounded-control bg-primary text-white font-display text-small font-bold hover:brightness-110 transition shadow-card cursor-pointer"
+                    >
+                      Afficher plus ({filteredEvents.length - visibleCount} restants)
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(filteredEvents.length)}
+                      className="min-h-11 px-4 py-2.5 rounded-control bg-surface border border-line text-ink text-small font-semibold hover:bg-sable transition cursor-pointer"
+                    >
+                      Tout afficher
+                    </button>
+                  </div>
                 </div>
               )}
+            </>
+          )}
+        </section>
+
+        {featuredEvents.length > 0 && (
+          <section>
+            <div className="flex items-center gap-2 mb-3.5">
+              <Sparkles className="w-5 h-5 text-amber" aria-hidden />
+              <h2 className="font-display text-h2 font-extrabold text-ink">
+                À ne pas manquer
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {featuredEvents.map((ev) => (
+                <EventCard
+                  key={ev.id}
+                  event={ev}
+                  featured
+                  distanceKm={distanceByEventId.get(ev.id)}
+                />
+              ))}
+            </div>
           </section>
         )}
       </div>
     </div>
+  );
+}
+
+function EventCard({
+  event,
+  featured = false,
+  distanceKm,
+}: {
+  event: EventItem;
+  featured?: boolean;
+  distanceKm?: number;
+}) {
+  const dateDisplay = formatEventDateDisplay(event.start_date, event.end_date);
+  const rawCat = event.event_categories?.[0]?.categories;
+  const mainCategory = Array.isArray(rawCat) ? rawCat[0]?.name : rawCat?.name;
+  const tariff = resolveTariffDisplay(event);
+  const dept = normalizeDept(event.code_departement);
+  const distanceLabel =
+    typeof distanceKm === "number" ? formatDistanceLabel(distanceKm) : "";
+
+  return (
+    <article
+      className={`bg-surface rounded-card overflow-hidden border transition hover:-translate-y-0.5 flex flex-col shadow-card ${
+        featured ? "border-amber ring-2 ring-amber/50" : "border-line"
+      }`}
+    >
+      <div className="relative max-h-44 sm:max-h-none sm:aspect-video bg-agenda-tint flex items-center justify-center overflow-hidden">
+        {event.image_url ? (
+          <img
+            src={event.image_url}
+            alt={event.title}
+            loading="lazy"
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="text-center p-4">
+            <Calendar
+              className="w-8 h-8 text-primary mx-auto opacity-75"
+              aria-hidden
+            />
+            <span className="text-small text-primary font-display font-bold mt-1 block">
+              {event.commune_name}
+            </span>
+          </div>
+        )}
+
+        {mainCategory && (
+          <span className="absolute top-3 left-3 bg-surface text-ink border border-line text-small font-display font-bold px-3 py-1 rounded-[14px] shadow-card">
+            {mainCategory}
+          </span>
+        )}
+
+        {event.is_free === true && (
+          <span className="absolute top-3 right-3 bg-territoire text-white text-small font-display font-bold px-3 py-1 rounded-[14px] shadow-card">
+            Gratuit
+          </span>
+        )}
+      </div>
+
+      <div className="p-4 sm:p-5 flex-1 flex flex-col">
+        <div className="flex items-start gap-3">
+          <div className="w-16 shrink-0 overflow-hidden rounded-control bg-amber-tint text-amber-ink text-center py-1.5 px-1 leading-tight flex flex-col justify-center min-h-[58px]">
+            {dateDisplay.isRange ? (
+              <>
+                {dateDisplay.badgeTop && (
+                  <div className="text-[10px] font-display font-extrabold uppercase tracking-tight leading-tight whitespace-nowrap">
+                    {dateDisplay.badgeTop}
+                  </div>
+                )}
+                <div className="text-[11px] font-display font-extrabold uppercase tracking-tight leading-tight mt-0.5 whitespace-nowrap">
+                  {dateDisplay.badgeMain}
+                </div>
+                {dateDisplay.badgeBottom && (
+                  <div className="text-[10px] font-display font-bold uppercase tracking-wider mt-0.5 leading-none whitespace-nowrap">
+                    {dateDisplay.badgeBottom}
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <div className="text-base font-display font-extrabold leading-none whitespace-nowrap">
+                  {dateDisplay.badgeMain}
+                </div>
+                {dateDisplay.badgeBottom && (
+                  <div className="text-[10px] font-display font-bold uppercase tracking-wider mt-0.5 leading-none whitespace-nowrap">
+                    {dateDisplay.badgeBottom}
+                  </div>
+                )}
+                {dateDisplay.weekdayShort && (
+                  <div className="text-[10px] font-display font-bold uppercase tracking-wide mt-0.5 leading-none whitespace-nowrap">
+                    {dateDisplay.weekdayShort}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-small font-semibold text-primary uppercase tracking-wide truncate">
+                <MapPin className="w-4 h-4 shrink-0" aria-hidden />
+                <span className="truncate">
+                  {event.commune_name}
+                  {dept ? ` (${dept})` : ""}
+                </span>
+                {distanceLabel && (
+                  <span className="normal-case font-medium text-ink-soft shrink-0">
+                    · {distanceLabel}
+                  </span>
+                )}
+              </div>
+              {dateDisplay.isLongTerm && (
+                <span className="text-small font-semibold bg-amber-tint text-amber-ink px-2.5 py-0.5 rounded-full shrink-0">
+                  Longue durée
+                </span>
+              )}
+            </div>
+
+            <h3 className="font-display text-card font-extrabold text-ink mt-1 line-clamp-2">
+              {event.title}
+            </h3>
+          </div>
+        </div>
+
+        <div className="mt-3 space-y-1 text-small text-ink-soft">
+          <div className="flex items-center gap-1.5 font-medium text-ink">
+            <Calendar className="w-4 h-4 text-primary shrink-0" aria-hidden />
+            <span>{dateDisplay.label}</span>
+          </div>
+          {event.start_time && (
+            <div className="flex items-center gap-1.5">
+              <Clock className="w-4 h-4 text-ink-soft shrink-0" aria-hidden />
+              <span>À partir de {event.start_time.slice(0, 5)}</span>
+            </div>
+          )}
+        </div>
+
+        <p className="text-small text-ink-soft mt-3 line-clamp-2 flex-1">
+          {event.description || ""}
+        </p>
+
+        <div className="mt-4 pt-3 border-t border-line flex items-center justify-between gap-3">
+          <span
+            className={`text-small flex items-center gap-1.5 min-w-0 flex-1 ${
+              tariff.kind === "price"
+                ? "text-ink font-display font-extrabold"
+                : "text-ink-soft"
+            }`}
+            title={tariff.text}
+          >
+            {tariff.kind === "price" ? (
+              <Tag className="w-4 h-4 text-primary shrink-0" aria-hidden />
+            ) : (
+              <Info className="w-4 h-4 text-ink-soft shrink-0" aria-hidden />
+            )}
+            <span className="truncate">{tariff.text}</span>
+          </span>
+
+          <Link
+            href={`/sortir/evenement?slug=${encodeURIComponent(event.slug)}`}
+            className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3.5 py-2 rounded-control bg-primary text-white font-display text-small font-bold hover:brightness-110 transition shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Détails <ArrowRight className="w-4 h-4" aria-hidden />
+          </Link>
+        </div>
+      </div>
+    </article>
   );
 }
