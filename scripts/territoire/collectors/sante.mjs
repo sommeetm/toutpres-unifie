@@ -311,6 +311,7 @@ function distanceKm(lat1, lon1, lat2, lon2) {
 
 function normalizeStreetKey(rawStreet) {
   return normalizeKeyPart(rawStreet || "")
+    .replace(/\broute\s+departementale\b/g, "route")
     .replace(
       /\b(rue|av|avenue|bd|boulevard|pl|place|all|allee|che|chemin|imp|impasse|rte|route)\b/g,
       " "
@@ -549,6 +550,7 @@ function buildItemsFromPreExtracted(
     const raisonSocialeClean = formatHealthTitle(row.raison_sociale || "");
     const tel = normalizePhoneSafe(pickRawPhone(row));
     const specialiteLabel = resolveAmeliSpecialiteLabel(row);
+    const rpps = cleanText(row.rpps || row.num_rpps || "");
 
     const adresseAffichee = cleanText(
       [voieClean, cp, commune.nom].filter(Boolean).join(", ")
@@ -584,6 +586,7 @@ function buildItemsFromPreExtracted(
         siteWeb: null,
         latitude: commune.lat,
         longitude: commune.lon,
+        rpps: /^\d{11}$/.test(rpps) ? rpps : null,
         siret: null,
         osmId: null,
         statutVerification: "confirme",
@@ -645,6 +648,7 @@ function buildItemsFromPreExtracted(
         siteWeb: null,
         latitude: commune.lat,
         longitude: commune.lon,
+        rpps: /^\d{11}$/.test(rpps) ? rpps : null,
         siret: null,
         osmId: null,
         statutVerification: "confirme",
@@ -754,6 +758,7 @@ function buildItemsFromPreExtracted(
       siteWeb: null,
       latitude: cab.commune.lat,
       longitude: cab.commune.lon,
+      rpps: null,
       siret: null,
       osmId: null,
       statutVerification: "confirme",
@@ -808,6 +813,7 @@ function buildItemsFromPreExtracted(
         siteWeb: null,
         latitude: cab.commune.lat,
         longitude: cab.commune.lon,
+        rpps: null,
         siret: null,
         osmId: null,
         statutVerification: "confirme",
@@ -887,6 +893,7 @@ function buildItemsFromPreExtracted(
       siteWeb: null,
       latitude: commune.lat,
       longitude: commune.lon,
+      rpps: null,
       siret: null,
       osmId: null,
       statutVerification: "confirme",
@@ -1026,6 +1033,7 @@ function ingestSireneResults(
         siteWeb: null,
         latitude: Number.isFinite(lat) ? lat : commune.lat,
         longitude: Number.isFinite(lon) ? lon : commune.lon,
+        rpps: null,
         siret: siret || null,
         osmId: null,
         statutVerification: "confirme",
@@ -1094,7 +1102,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
           retries: 1,
           timeoutMs: 10000,
           label: `SIRENE Santé (${deptCode}, q=${q}, p=${page})`,
-          cacheNamespace: "sirene-sante-naf-v4",
+          cacheNamespace: "sirene-sante-naf-v5",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -1119,7 +1127,6 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
     }
   }
 
-  // Passe générique par code postal issu de communesBase pour le NAF 86.23Z (cabinets individuels / SELARL)
   const dentistePostcodes = Array.from(
     new Set(
       communesBase
@@ -1142,7 +1149,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
           retries: 1,
           timeoutMs: 10000,
           label: `SIRENE Dentistes (${cp}, p=${page})`,
-          cacheNamespace: "sirene-sante-naf-v4",
+          cacheNamespace: "sirene-sante-naf-v5",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -1284,6 +1291,7 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
           ...(rawOpeningHours ? { horairesTexte: rawOpeningHours } : {}),
           latitude: typeof lat === "number" ? lat : commune.lat,
           longitude: typeof lon === "number" ? lon : commune.lon,
+          rpps: null,
           siret: null,
           osmId,
           statutVerification: "confirme",
@@ -1405,6 +1413,7 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
           latitude: commune.lat,
           longitude: commune.lon,
           ...(horaires.length > 0 ? { horaires } : {}),
+          rpps: null,
           siret: null,
           osmId: null,
           statutVerification: "confirme",
@@ -1559,8 +1568,24 @@ async function enrichMissingHealthFromOverpass(directItems, deptCode) {
 }
 
 function buildDedupeKey(item) {
+  const rpps = cleanText(item.rpps || "");
+  if (/^\d{11}$/.test(rpps)) {
+    return `sante|rpps:${rpps}`;
+  }
+
+  const siret = cleanText(item.siret || "");
   const streetKey = normalizeStreetKey(item.adresse || "");
   const nomKey = normalizeKeyPart(item.nom || "");
+
+  if (
+    siret &&
+    item.type !== "maison_sante" &&
+    item.type !== "hopital" &&
+    item.type !== "pharmacie"
+  ) {
+    return `sante|${cleanText(item.codeInsee)}|${item.type}|siret:${siret}`;
+  }
+
   return [
     "sante",
     cleanText(item.codeInsee),
@@ -1599,6 +1624,7 @@ function mergeItems(existing, incoming) {
   }
   if (!merged.email && incoming.email) merged.email = incoming.email;
   if (!merged.siteWeb && incoming.siteWeb) merged.siteWeb = incoming.siteWeb;
+  if (!merged.rpps && incoming.rpps) merged.rpps = incoming.rpps;
   if (!merged.siret && incoming.siret) merged.siret = incoming.siret;
   if (
     (!merged.horaires || merged.horaires.length === 0) &&
@@ -1736,10 +1762,8 @@ export async function collectSante(deptCode, communesBase) {
     }
   }
 
-  // Enrichissement ciblé via Overpass (avec cache TTL) sur les fiches sans tél. ou sans horaires
   await enrichMissingHealthFromOverpass(directItems, cleanDept);
 
-  // Enrichissement des horaires manquants via les nœuds OpenStreetMap correspondants
   const osmWithHours = osmItems.filter(
     (o) =>
       (Array.isArray(o.horaires) && o.horaires.length > 0) ||
@@ -1784,7 +1808,6 @@ export async function collectSante(deptCode, communesBase) {
     }
   }
 
-  // Enrichissement des numéros manquants par rapprochement (même commune + adresse/nom ou proximité <= 80 m)
   const phonePool = directItems.filter((d) => Boolean(d.telephone));
   let enrichedPhones = 0;
 
