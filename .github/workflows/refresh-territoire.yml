@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       departements:
-        description: "Départements séparés par virgule (ex: 80,60,02,59,62 ou 2A,974)"
+        description: "Départements séparés par virgule (vide = config/territoire.config.json)"
         required: false
         default: ""
 
@@ -18,17 +18,26 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       departments: ${{ steps.set_depts.outputs.departments }}
+      snapshot_root: ${{ steps.set_depts.outputs.snapshot_root }}
+      dept_prefix: ${{ steps.set_depts.outputs.dept_prefix }}
     steps:
       - uses: actions/checkout@v4
       - id: set_depts
         run: |
-          if [ -n "${{ github.event.inputs.departements }}" ]; then
-            RAW="${{ github.event.inputs.departements }}"
-          else
-            RAW=$(node -e "const d = require('./config/territoires-departements.json').enabledDepartments || []; console.log(d.join(','));")
-          fi
-          JSON_ARR=$(node -e "const arr = process.argv[1].split(',').map(s => s.trim().toUpperCase()).filter(Boolean); console.log(JSON.stringify(arr));" "$RAW")
-          echo "departments=$JSON_ARR" >> "$GITHUB_OUTPUT"
+          node -e '
+            const fs = require("fs");
+            const cfg = JSON.parse(fs.readFileSync("./config/territoire.config.json", "utf8"));
+            const input = process.env.INPUT_DEPTS || "";
+            const list = input.trim()
+              ? input.split(",").map(s => s.trim().toUpperCase()).filter(Boolean)
+              : (cfg.departments?.enabled || []).map(s => String(s).trim().toUpperCase()).filter(Boolean);
+            const out = process.env.GITHUB_OUTPUT;
+            fs.appendFileSync(out, `departments=${JSON.stringify(list)}\n`);
+            fs.appendFileSync(out, `snapshot_root=${cfg.paths.snapshotRoot}\n`);
+            fs.appendFileSync(out, `dept_prefix=${cfg.paths.deptPrefix}\n`);
+          '
+        env:
+          INPUT_DEPTS: ${{ github.event.inputs.departements }}
 
   build-snapshot:
     needs: plan
@@ -49,16 +58,20 @@ jobs:
       - name: Générer le snapshot territoire (${{ matrix.dept }})
         env:
           DEPARTEMENTS: ${{ matrix.dept }}
-          SKIP_EXISTING_DAYS: "0"
         run: node scripts/build-territoire-snapshot.mjs
 
       - name: Publier les changements du département
+        env:
+          SNAPSHOT_ROOT: ${{ needs.plan.outputs.snapshot_root }}
+          DEPT_PREFIX: ${{ needs.plan.outputs.dept_prefix }}
+          DEPT_CODE: ${{ matrix.dept }}
         run: |
-          if [ -n "$(git status --porcelain public/data/territoire/dept-${{ matrix.dept }})" ]; then
+          TARGET_DIR="${SNAPSHOT_ROOT}/${DEPT_PREFIX}${DEPT_CODE}"
+          if [ -n "$(git status --porcelain "$TARGET_DIR")" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "public/data/territoire/dept-${{ matrix.dept }}"
-            git commit -m "chore(territoire): refresh snapshot (${{ matrix.dept }})"
+            git add "$TARGET_DIR"
+            git commit -m "chore(territoire): refresh snapshot (${DEPT_CODE})"
             git pull --rebase --autostash origin HEAD
             git push
           fi
