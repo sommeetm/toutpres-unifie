@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, LayoutGrid, MapPin, Plus, Search, X } from "lucide-react";
-import territoryConfig from "../../../config/territoire.config.json";
+import territoryConfig from "../../config/territoire.config.json";
 import { useLocalisation } from "@/lib/useLocalisation";
 import { CATEGORIES } from "./sources.library";
 import { getTerritoryServices, normalizeText } from "./fetcher";
