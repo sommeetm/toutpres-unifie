@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   cleanText,
   extractEmail,
@@ -26,6 +27,18 @@ const POLICE_RE =
 
 const GENDARMERIE_RE =
   /\b(gendarmerie|brigade\s+(de\s+proximite|territoriale|motorisee|fluviale|aerienne|de\s+recherches)|peloton\s+de\s+surveillance|escadron\s+de\s+gendarmerie|groupement\s+de\s+gendarmerie|maison\s+de\s+protection\s+des\s+familles)\b/i;
+
+function formatErrorMessage(err) {
+  if (err instanceof Error && err.message) return err.message;
+  if (err && typeof err === "object" && "message" in err && err.message) {
+    return String(err.message);
+  }
+  return String(err ?? "erreur inconnue");
+}
+
+function shortHash(value) {
+  return createHash("sha1").update(String(value)).digest("hex").slice(0, 6);
+}
 
 function roundDistanceKm(dist) {
   return Number.isFinite(dist) ? Math.round(dist * 10) / 10 : null;
@@ -73,6 +86,17 @@ function extractPrimaryPhone(rawPhone) {
   }
 }
 
+async function parseJsonSafe(res) {
+  const text = await res.text();
+  const trimmed = text.trim();
+  if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+    throw new Error(
+      `Réponse non-JSON (${trimmed.slice(0, 40).replace(/\s+/g, " ")})`
+    );
+  }
+  return JSON.parse(trimmed);
+}
+
 async function mapWithConcurrency(items, limit, worker) {
   const results = new Array(items.length);
   let cursor = 0;
@@ -114,7 +138,7 @@ async function fetchSecuriteRecords(deptCode) {
       cacheMaxAgeMs: 24 * 3600 * 1000,
     });
 
-    const json = await res.json();
+    const json = await parseJsonSafe(res);
     total = json.total_count ?? 0;
     const pageRecords = Array.isArray(json.results) ? json.results : [];
     if (pageRecords.length === 0) break;
@@ -137,10 +161,19 @@ export async function collectGendarmerie(deptCode, communesBase) {
   const byInsee = new Map();
   const directItems = [];
   const seenKeys = new Set();
+  const usedIds = new Set();
   const banCache = new Map();
   const coordCache = new Map();
 
-  const records = await fetchSecuriteRecords(cleanDept);
+  let records = [];
+  try {
+    records = await fetchSecuriteRecords(cleanDept);
+  } catch (err) {
+    console.warn(
+      `[${CATEGORY_LABEL}] Service-Public en échec : ${formatErrorMessage(err)}`
+    );
+    return byInsee;
+  }
 
   const enriched = await mapWithConcurrency(records, CONCURRENCY, async (r) => {
     const rawCodes = Array.isArray(r.code_insee_commune)
@@ -252,7 +285,12 @@ export async function collectGendarmerie(deptCode, communesBase) {
     if (seenKeys.has(dedupeKey)) continue;
     seenKeys.add(dedupeKey);
 
-    const id = `secu-${commune.code}-${slugify(nom)}`;
+    let id = `secu-${commune.code}-${slugify(nom)}`;
+    if (usedIds.has(id)) {
+      id = `${id}-${shortHash(dedupeKey)}`;
+    }
+    usedIds.add(id);
+
     const item = {
       id,
       idService: id,
@@ -313,18 +351,26 @@ export async function collectGendarmerie(deptCode, communesBase) {
       .map((d) => ({
         d,
         dist: haversineKm(commune.lat, commune.lon, d.latitude, d.longitude),
+        sameEpci:
+          Boolean(commune.epciCode) &&
+          Boolean(d.epciCode) &&
+          commune.epciCode === d.epciCode,
       }))
       .filter((x) => Number.isFinite(x.dist) && x.dist <= MAX_PROXIMITY_RADIUS_KM)
-      .sort((a, b) => a.dist - b.dist)
+      .sort((a, b) => {
+        if (a.sameEpci !== b.sameEpci) return a.sameEpci ? -1 : 1;
+        return a.dist - b.dist;
+      })
       .slice(0, MAX_PROXIMITY_RESULTS);
 
-    for (const { d, dist } of nearby) {
+    for (const { d, dist, sameEpci } of nearby) {
       const distanceKm = roundDistanceKm(dist);
       const proxId = `secu-prox-${commune.code}-${slugify(
         `${d.nom}-${d.implantationCommuneInsee}`
       )}`;
       if (seen.has(proxId)) continue;
       seen.add(proxId);
+      const motif = `${sameEpci ? "Même intercommunalité" : "À proximité"} : ${d.implantationCommuneNom} (${distanceKm} km)`;
       current.push({
         ...d,
         id: proxId,
@@ -333,12 +379,9 @@ export async function collectGendarmerie(deptCode, communesBase) {
         codeInsee: commune.code,
         communeStrict: false,
         distanceKm,
-        rattachement: "proximite",
-        motifRattachement: `À proximité : ${d.implantationCommuneNom} (${distanceKm} km)`,
-        preuves: [
-          ...(d.preuves || []),
-          `Rattachement de proximité : ${d.implantationCommuneNom} (${distanceKm} km)`,
-        ],
+        rattachement: sameEpci ? "epci" : "proximite",
+        motifRattachement: motif,
+        preuves: [motif],
       });
     }
 
