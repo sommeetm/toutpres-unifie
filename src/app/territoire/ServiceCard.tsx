@@ -13,6 +13,7 @@ import {
   Shield,
   Trash2,
 } from "lucide-react";
+import territoryConfig from "../../../config/territoire.config.json";
 import { CATEGORIES } from "./sources.library";
 import type { CategoryId, ServiceItem } from "./types";
 
@@ -41,7 +42,7 @@ export function ServiceCard({ srv }: { srv: ServiceItem }) {
   const cat = CATEGORIES.find((c) => c.id === srv.category) ?? CATEGORIES[0];
   const telDigits = srv.telephone ? srv.telephone.replace(/[^+\d]/g, "") : "";
   const telHref = telDigits.length >= 8 ? `tel:${telDigits}` : null;
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  const mapsUrl = `${territoryConfig.endpoints.googleMapsSearch}?api=1&query=${encodeURIComponent(
     srv.adresse ? `${srv.nom}, ${srv.adresse}` : `${srv.nom}, ${srv.commune}`
   )}`;
 
