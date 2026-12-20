@@ -63,9 +63,9 @@ export default function TerritoirePage() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const [services, setServices] = useState<ServiceItem[]>([]);
+  const [fromSnapshot, setFromSnapshot] = useState(true);
   const [loading, setLoading] = useState(false);
 
-  // Synchronisation avec la commune du bandeau (AppHeader)
   useEffect(() => {
     const name = localisation?.commune?.trim();
     if (!name) return;
@@ -97,7 +97,6 @@ export default function TerritoirePage() {
     };
   }, [localisation]);
 
-  // Autocomplétion des communes
   useEffect(() => {
     const q = communeQuery.trim();
     if (normalizeText(q).length < 2) {
@@ -126,7 +125,6 @@ export default function TerritoirePage() {
     return () => clearTimeout(timer);
   }, [communeQuery]);
 
-  // Communes membres de l'EPCI (pour prioriser les déchèteries intercommunales)
   useEffect(() => {
     if (!commune?.epciCode) {
       setEpciInseeSet(new Set());
@@ -145,15 +143,16 @@ export default function TerritoirePage() {
     };
   }, [commune?.epciCode]);
 
-  // Chargement des services depuis le snapshot local (et cache mémoire)
   useEffect(() => {
     if (!commune) return;
     let active = true;
     setLoading(true);
     setVisibleCount(PAGE_SIZE);
     getTerritoryServices(commune, category, maxDistanceKm, epciInseeSet)
-      .then(({ items }) => {
-        if (active) setServices(items);
+      .then(({ items, fromSnapshot: snap }) => {
+        if (!active) return;
+        setServices(items);
+        setFromSnapshot(snap);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -202,7 +201,6 @@ export default function TerritoirePage() {
       </section>
 
       <div className="max-w-6xl mx-auto px-4 py-5 space-y-5">
-        {/* Bandeau commune */}
         <div className="flex items-center justify-between gap-2 rounded-control bg-surface border border-line px-3.5 py-2 shadow-card">
           <div className="flex items-center gap-2 min-w-0">
             <MapPin className="w-4 h-4 text-territoire shrink-0" aria-hidden />
@@ -269,7 +267,6 @@ export default function TerritoirePage() {
           </div>
         )}
 
-        {/* Recherche texte */}
         <div className="relative">
           <Search className="w-5 h-5 text-ink-soft absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden />
           <input
@@ -281,7 +278,6 @@ export default function TerritoirePage() {
           />
         </div>
 
-        {/* Catégories en pictogrammes */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-display text-h2 text-ink">Catégories</h2>
@@ -331,7 +327,6 @@ export default function TerritoirePage() {
           </div>
         </div>
 
-        {/* Jauge de rayon avec curseur */}
         {commune && (
           <div className="rounded-card bg-surface border border-line p-4 sm:p-5 shadow-card space-y-2.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -379,15 +374,16 @@ export default function TerritoirePage() {
           </div>
         )}
 
-        {/* Résultats */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
           <h2 className="font-display text-h2 text-ink">
             {commune ? `Services rattachés à ${commune.nom}` : "Services"}
           </h2>
           <span className="text-small font-display font-bold text-ink-soft">
             {loading
               ? "Chargement…"
-              : `${filtered.length} ${filtered.length > 1 ? "résultats" : "résultat"}`}
+              : `${filtered.length} ${filtered.length > 1 ? "résultats" : "résultat"}${
+                  !fromSnapshot ? " · repli direct" : ""
+                }`}
           </span>
         </div>
 
