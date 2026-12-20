@@ -740,7 +740,9 @@ function dedupeDisplayServices(
 
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
-    const key = item._canonicalKey || getServiceCanonicalKey(item, item._cleanAddress || "", i);
+    const key =
+      item._canonicalKey ||
+      getServiceCanonicalKey(item, item._cleanAddress || "", i);
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(item);
@@ -1156,6 +1158,7 @@ export default function TerritoirePage() {
   const syncedLocKeyRef = useRef<string>("");
   const detailRequestIdRef = useRef<number>(0);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const resultsHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -1922,7 +1925,6 @@ out center tags;
     [selectedCategory]
   );
 
-  // Pool de base indépendant de la saisie texte (évite de recalculer tout le territoire à chaque lettre)
   const baseRankedServices = useMemo(() => {
     if (
       !selectedCommune ||
@@ -2094,7 +2096,6 @@ out center tags;
 
   const { effectiveMaxDistanceKm, wasAutoExpanded } = baseRankedServices;
 
-  // Index de métiers calculé une seule fois par périmètre (jamais sur chaque lettre)
   const metierIndex = useMemo(() => {
     const map = new Map<
       string,
@@ -2129,7 +2130,6 @@ out center tags;
     return Array.from(map.values());
   }, [baseRankedServices.items]);
 
-  // Suggestions strictes : préfixe/mots du libellé métier ou synonyme de métier (pas de bruit)
   const searchSuggestions = useMemo<SuggestionItem[]>(() => {
     const qNorm = normalizeSearch(serviceQuery);
     if (qNorm.length < 2 || metierIndex.length === 0) return [];
@@ -2160,7 +2160,6 @@ out center tags;
     normalizeSearch(serviceQuery).length >= 2 &&
     searchSuggestions.length > 0;
 
-  // Filtrage texte rapide sur le pool déjà trié et dédupliqué
   const communeServices = useMemo(() => {
     const q = debouncedQuery.trim();
     if (!q) return baseRankedServices.items;
@@ -2210,6 +2209,13 @@ out center tags;
       ? (activeDistanceIdx / (DISTANCE_OPTIONS.length - 1)) * 100
       : 0;
 
+  const scrollToResults = useCallback(() => {
+    resultsHeadingRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, []);
+
   function handleSelectCommune(item: CommuneIndexItem) {
     setSelectedCommune(item);
     setCommuneQuery("");
@@ -2227,6 +2233,7 @@ out center tags;
     setDebouncedQuery(label);
     setSearchFocused(false);
     searchInputRef.current?.blur();
+    requestAnimationFrame(() => scrollToResults());
   }
 
   async function selectCommuneByCoords(lat: number, lon: number) {
@@ -2530,6 +2537,12 @@ out center tags;
               onKeyDown={(e) => {
                 if (e.key === "Escape") {
                   setSearchFocused(false);
+                } else if (e.key === "Enter") {
+                  e.preventDefault();
+                  setDebouncedQuery(serviceQuery);
+                  setSearchFocused(false);
+                  searchInputRef.current?.blur();
+                  requestAnimationFrame(() => scrollToResults());
                 }
               }}
               autoComplete="off"
@@ -2588,6 +2601,45 @@ out center tags;
               </ul>
             )}
           </div>
+
+          {selectedCommune &&
+            (serviceQuery.trim().length > 0 || selectedCategory !== "ALL") && (
+              <div className="flex items-center justify-between gap-2 rounded-control bg-surface border border-line px-3.5 py-2 shadow-card">
+                <p className="text-small font-display font-bold text-ink truncate">
+                  {isWaitingForDetail
+                    ? "Recherche en cours…"
+                    : `${communeServices.length} ${
+                        communeServices.length > 1 ? "résultats" : "résultat"
+                      }${
+                        serviceQuery.trim()
+                          ? ` pour « ${serviceQuery.trim()} »`
+                          : ""
+                      }`}
+                </p>
+                <div className="flex items-center gap-2 shrink-0">
+                  {communeServices.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={scrollToResults}
+                      className={`min-h-9 px-3 rounded-full bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
+                    >
+                      Voir
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory("ALL");
+                      setServiceQuery("");
+                      setDebouncedQuery("");
+                    }}
+                    className={`min-h-9 px-2.5 rounded-full text-xs font-display font-bold text-primary hover:bg-primary-tint transition cursor-pointer ${focusClass}`}
+                  >
+                    Effacer
+                  </button>
+                </div>
+              </div>
+            )}
 
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
@@ -2703,7 +2755,11 @@ out center tags;
             </div>
 
             <div className="flex items-center justify-between gap-3 flex-wrap">
-              <h2 className="font-display text-h2 text-ink">
+              <h2
+                id="resultats-territoire"
+                ref={resultsHeadingRef}
+                className="font-display text-h2 text-ink scroll-mt-24"
+              >
                 Services rattachés à {formatDisplayTitle(selectedCommune.nom)}
               </h2>
               <span className="text-small font-display font-bold text-ink-soft">
