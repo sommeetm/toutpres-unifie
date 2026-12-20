@@ -1,4 +1,5 @@
 // collectors/laposte.mjs : Bureaux de poste & Agences postales communales (API La Poste + Service-Public + repli cache par département)
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -22,6 +23,49 @@ const ALLOWED_TYPES = new Set([
 
 const MAX_NEARBY_RADIUS_KM = 30;
 const MAX_NEARBY_PER_COMMUNE = 8;
+const GEO_CONCURRENCY = 6;
+
+function formatErrorMessage(err) {
+  if (err instanceof Error && err.message) return err.message;
+  if (err && typeof err === "object" && "message" in err && err.message) {
+    return String(err.message);
+  }
+  return String(err ?? "erreur inconnue");
+}
+
+function shortHash(value) {
+  return createHash("sha1").update(String(value)).digest("hex").slice(0, 6);
+}
+
+async function parseJsonSafe(res) {
+  const text = await res.text();
+  const trimmed = text.trim();
+  if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+    throw new Error(
+      `Réponse non-JSON (${trimmed.slice(0, 40).replace(/\s+/g, " ")})`
+    );
+  }
+  return JSON.parse(trimmed);
+}
+
+async function mapWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+
+  async function runWorker() {
+    while (cursor < items.length) {
+      const idx = cursor++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+
+  const workers = Array.from(
+    { length: Math.min(limit, items.length) },
+    () => runWorker()
+  );
+  await Promise.all(workers);
+  return results;
+}
 
 function getLaPosteCacheCandidates(deptCode) {
   const dept = cleanText(deptCode).toLowerCase();
@@ -38,7 +82,7 @@ function getLaPosteCacheCandidates(deptCode) {
     path.join(cacheDir, `laposte-${dept}.json`),
     path.join(cacheDir, `laposte-${slug}-raw.json`),
     path.join(cacheDir, `laposte-${slug}.json`),
-    path.join(cacheDir, "laposte-somme-raw.json"),
+    ...(dept === "80" ? [path.join(cacheDir, "laposte-somme-raw.json")] : []),
   ];
 }
 
@@ -169,7 +213,7 @@ async function fetchLaPosteOpenData(deptCode) {
         cacheNamespace: "laposte-poincont2-v1",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
-      const json = await res.json();
+      const json = await parseJsonSafe(res);
       total = json.total_count ?? 0;
       const rows = Array.isArray(json.results) ? json.results : [];
       if (rows.length === 0) break;
@@ -222,7 +266,10 @@ async function fetchLaPosteOpenData(deptCode) {
       }
 
       offset += limit;
-    } catch {
+    } catch (err) {
+      console.warn(
+        `[La Poste] OpenData interrompu (${deptCode}) : ${formatErrorMessage(err)}`
+      );
       break;
     }
   }
@@ -252,7 +299,7 @@ async function fetchServicePublicPoste(deptCode) {
       cacheMaxAgeMs: 24 * 3600 * 1000,
     });
 
-    const json = await res.json();
+    const json = await parseJsonSafe(res);
     total = json.total_count ?? 0;
     const rows = Array.isArray(json.results) ? json.results : [];
     if (rows.length === 0) break;
@@ -318,12 +365,17 @@ async function readOptionalCachePoste(deptCode) {
   return [];
 }
 
-function buildFichePoste(pt, commune, { isLocal, distKm }) {
+function buildFichePoste(pt, commune, { isLocal, distKm }, usedIds) {
   const baseSlug = pt.siret || pt.spId || slugify(pt.nom);
   const roundedDist = isLocal ? 0 : Math.round(distKm * 10) / 10;
-  const id = isLocal
+  let id = isLocal
     ? `poste-${baseSlug}-${commune.code}`
     : `poste-prox-${commune.code}-${baseSlug}-${pt.communeSite.code}`;
+
+  if (usedIds.has(id)) {
+    id = `${id}-${shortHash(`${commune.code}|${pt.nom}|${pt.adresse}`)}`;
+  }
+  usedIds.add(id);
 
   const sameEpci =
     !isLocal &&
@@ -396,20 +448,25 @@ export async function collectLaPoste(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
 
-  const [odsPoints, spPoints, cachePoints] = await Promise.all([
+  const [odsRes, spRes, cachePoints] = await Promise.all([
     fetchLaPosteOpenData(cleanDept),
-    fetchServicePublicPoste(cleanDept),
+    fetchServicePublicPoste(cleanDept).catch((err) => {
+      console.warn(
+        `[La Poste] Service-Public en échec : ${formatErrorMessage(err)}`
+      );
+      return [];
+    }),
     readOptionalCachePoste(cleanDept),
   ]);
 
-  const rawPoints = [...odsPoints, ...spPoints, ...cachePoints];
+  const rawPoints = [...odsRes, ...spRes, ...cachePoints];
   const dedupedPoints = new Map();
+  const candidates = [];
 
   for (const raw of rawPoints) {
-    const pointType =
-      ALLOWED_TYPES.has(cleanText(raw.type_point || ""))
-        ? cleanText(raw.type_point)
-        : classifyPosteType(raw.type_point || "", raw.nom || "");
+    const pointType = ALLOWED_TYPES.has(cleanText(raw.type_point || ""))
+      ? cleanText(raw.type_point)
+      : classifyPosteType(raw.type_point || "", raw.nom || "");
 
     const communeSite = resolveCommuneForPoste(
       {
@@ -437,34 +494,73 @@ export async function collectLaPoste(deptCode, communesBase) {
     }
 
     const cp = cleanText(raw.code_postal || "") || communeSite.codePostal;
-    let adresse = cleanText(raw.adresse || "") || `${cp} ${communeSite.nom}`;
-    let lat = typeof raw.latitude === "number" ? raw.latitude : null;
-    let lon = typeof raw.longitude === "number" ? raw.longitude : null;
+    const adresse = cleanText(raw.adresse || "") || `${cp} ${communeSite.nom}`;
+    const lat = typeof raw.latitude === "number" ? raw.latitude : null;
+    const lon = typeof raw.longitude === "number" ? raw.longitude : null;
 
-    if (lat === null || lon === null) {
-      try {
-        const banCheck = await geocodeAndVerifyCommune({
-          adresse,
-          codeInsee: communeSite.code,
-          codePostalFallback: cp,
-        });
-        if (
-          banCheck.adresseNormalisee &&
-          (!banCheck.codeInsee || banCheck.codeInsee === communeSite.code)
-        ) {
-          adresse = banCheck.adresseNormalisee;
+    candidates.push({
+      raw,
+      pointType,
+      isApc,
+      nom,
+      communeSite,
+      cp,
+      adresse,
+      lat,
+      lon,
+    });
+  }
+
+  const banCache = new Map();
+  const geocoded = await mapWithConcurrency(
+    candidates,
+    GEO_CONCURRENCY,
+    async (entry) => {
+      let { adresse, lat, lon } = entry;
+      const { communeSite, cp } = entry;
+
+      if (lat === null || lon === null) {
+        const banKey = `${communeSite.code}|${adresse}|${cp || ""}`;
+        if (!banCache.has(banKey)) {
+          banCache.set(
+            banKey,
+            (async () => {
+              try {
+                return await geocodeAndVerifyCommune({
+                  adresse,
+                  codeInsee: communeSite.code,
+                  codePostalFallback: cp,
+                });
+              } catch {
+                return null;
+              }
+            })()
+          );
         }
-        if (lat === null && typeof banCheck.latitude === "number") {
-          lat = banCheck.latitude;
+        const banCheck = await banCache.get(banKey);
+        if (banCheck) {
+          if (
+            banCheck.adresseNormalisee &&
+            (!banCheck.codeInsee || banCheck.codeInsee === communeSite.code)
+          ) {
+            adresse = banCheck.adresseNormalisee;
+          }
+          if (lat === null && typeof banCheck.latitude === "number") {
+            lat = banCheck.latitude;
+          }
+          if (lon === null && typeof banCheck.longitude === "number") {
+            lon = banCheck.longitude;
+          }
         }
-        if (lon === null && typeof banCheck.longitude === "number") {
-          lon = banCheck.longitude;
-        }
-      } catch {
-        // Conserver les données initiales
       }
-    }
 
+      return { ...entry, adresse, lat, lon };
+    }
+  );
+
+  for (const entry of geocoded) {
+    const { raw, pointType, isApc, nom, communeSite, cp, adresse, lat, lon } =
+      entry;
     const siret = cleanText(raw.siret || "");
     const spId = cleanText(raw.service_public_id || raw.laposte_id || "");
     const horaires = Array.isArray(raw.horaires) ? raw.horaires : [];
@@ -516,6 +612,7 @@ export async function collectLaPoste(deptCode, communesBase) {
 
   const normalizedPoints = Array.from(dedupedPoints.values());
   const byInsee = new Map();
+  const usedIds = new Set();
   let totalFiches = 0;
   let totalProximite = 0;
 
@@ -528,20 +625,27 @@ export async function collectLaPoste(deptCode, communesBase) {
       .filter((p) => p.communeSite.code !== commune.code)
       .map((pt) => ({
         pt,
+        sameEpci:
+          Boolean(commune.epciCode) &&
+          Boolean(pt.communeSite.epciCode) &&
+          commune.epciCode === pt.communeSite.epciCode,
         dist: km(commune.lat, commune.lon, pt.latitude, pt.longitude),
       }))
       .filter(({ dist }) => Number.isFinite(dist) && dist <= MAX_NEARBY_RADIUS_KM)
-      .sort((a, b) => a.dist - b.dist)
+      .sort((a, b) => {
+        if (a.sameEpci !== b.sameEpci) return a.sameEpci ? -1 : 1;
+        return a.dist - b.dist;
+      })
       .slice(0, MAX_NEARBY_PER_COMMUNE);
 
     if (localPoints.length === 0 && nearbyPoints.length === 0) continue;
 
     const fichesCommune = [
       ...localPoints.map((pt) =>
-        buildFichePoste(pt, commune, { isLocal: true, distKm: 0 })
+        buildFichePoste(pt, commune, { isLocal: true, distKm: 0 }, usedIds)
       ),
       ...nearbyPoints.map(({ pt, dist }) =>
-        buildFichePoste(pt, commune, { isLocal: false, distKm: dist })
+        buildFichePoste(pt, commune, { isLocal: false, distKm: dist }, usedIds)
       ),
     ];
 
