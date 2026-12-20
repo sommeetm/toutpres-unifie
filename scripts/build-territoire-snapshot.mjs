@@ -83,7 +83,7 @@ function formatServicePublicAddress(rawAddress) {
     return typeof rawAddress === "string" ? rawAddress.trim() : "";
   }
   const first = list[0] || {};
-  const parts = [
+  return [
     first.numero_voie,
     first.complement1,
     first.complement2,
@@ -91,8 +91,8 @@ function formatServicePublicAddress(rawAddress) {
     first.nom_commune,
   ]
     .map((v) => String(v || "").trim())
-    .filter(Boolean);
-  return parts.join(" ");
+    .filter(Boolean)
+    .join(" ");
 }
 
 function formatServicePublicPhone(rawPhone) {
@@ -100,6 +100,18 @@ function formatServicePublicPhone(rawPhone) {
   if (!list || list.length === 0) {
     return typeof rawPhone === "string" && !rawPhone.trim().startsWith("[")
       ? rawPhone.trim()
+      : null;
+  }
+  const first = list.find((entry) => entry && entry.valeur) || list[0];
+  const val = String(first?.valeur || "").trim();
+  return val || null;
+}
+
+function formatServicePublicWebsite(rawSite) {
+  const list = parseJsonIfArrayString(rawSite);
+  if (!list || list.length === 0) {
+    return typeof rawSite === "string" && !rawSite.trim().startsWith("[")
+      ? rawSite.trim()
       : null;
   }
   const first = list.find((entry) => entry && entry.valeur) || list[0];
@@ -247,7 +259,7 @@ async function fetchServicePublicDept(deptCode, filterExpr, category, sourceLabe
           commune: String(r.nom_commune || "").trim(),
           codeInsee,
           telephone: formatServicePublicPhone(r.telephone),
-          siteWeb: typeof r.site_internet === "string" ? r.site_internet.trim() : null,
+          siteWeb: formatServicePublicWebsite(r.site_internet),
           lat: typeof lat === "number" && Number.isFinite(lat) ? lat : null,
           lon: typeof lon === "number" && Number.isFinite(lon) ? lon : null,
           sourceLabel,
@@ -306,9 +318,43 @@ function nearestCommuneInsee(lat, lon, communes) {
   return best;
 }
 
+function getOverpassEndpoints(cfg) {
+  const list = Array.isArray(cfg?.endpoints?.overpassInterpreters)
+    ? cfg.endpoints.overpassInterpreters
+    : [];
+  const single = cfg?.endpoints?.overpassInterpreter ? [cfg.endpoints.overpassInterpreter] : [];
+  return Array.from(new Set([...list, ...single].filter(Boolean)));
+}
+
+async function fetchOverpassTileWithFallback(endpoints, query, cfg) {
+  let lastErr;
+  for (const endpoint of endpoints) {
+    try {
+      return await fetchJsonWithRetry(
+        endpoint,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Accept: "application/json",
+          },
+          body: `data=${encodeURIComponent(query)}`,
+        },
+        cfg.limits.overpassTimeoutMs,
+        cfg.limits.overpassRetries
+      );
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("Aucun miroir Overpass disponible");
+}
+
 async function fetchOverpassDept(communes, selectors, category, sourceLabel, cfg) {
   const tiles = splitCommunesIntoTiles(communes, cfg.limits.overpassTileMaxCommunes);
   if (tiles.length === 0) return [];
+  const endpoints = getOverpassEndpoints(cfg);
+  if (endpoints.length === 0) return [];
 
   const byInsee = new Map(communes.map((c) => [c.insee, c]));
   const items = [];
@@ -321,19 +367,7 @@ async function fetchOverpassDept(communes, selectors, category, sourceLabel, cfg
       .join("")});out center tags;`;
 
     try {
-      const json = await fetchJsonWithRetry(
-        cfg.endpoints.overpassInterpreter,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            Accept: "application/json",
-          },
-          body: `data=${encodeURIComponent(query)}`,
-        },
-        cfg.limits.overpassTimeoutMs,
-        cfg.limits.overpassRetries
-      );
+      const json = await fetchOverpassTileWithFallback(endpoints, query, cfg);
 
       const els = Array.isArray(json?.elements) ? json.elements : [];
       for (const el of els) {
