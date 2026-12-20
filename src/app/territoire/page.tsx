@@ -185,10 +185,14 @@ const UI_PATHS = territoireUiConfig.paths;
 const UI_ENDPOINTS = territoireUiConfig.endpoints;
 const UI_SUPABASE = territoireUiConfig.supabase;
 const UI_LIMITS = territoireUiConfig.limits;
+const UI_SEARCH = territoireUiConfig.searchConfig;
+const UI_MAIRIES = territoireUiConfig.mairieMatchers;
 
 const SERVICES_PAGE_SIZE = UI_LIMITS.servicesPageSize;
 const DEFAULT_MAX_DISTANCE_KM = UI_LIMITS.defaultMaxDistanceKm;
 const MAX_SUGGESTIONS = UI_LIMITS.maxSuggestions;
+const SERVICE_PUBLIC_MAIRIE_LIMIT =
+  UI_LIMITS.servicePublicMairieLimit ?? UI_LIMITS.servicePublicLimit;
 const DETAIL_FETCH_TIMEOUT_MS = UI_LIMITS.detailFetchTimeoutMs;
 const NEIGHBOR_FETCH_CONCURRENCY = UI_LIMITS.neighborFetchConcurrency;
 const MAX_NEIGHBOR_COMMUNES = UI_LIMITS.maxNeighborCommunes;
@@ -216,6 +220,26 @@ const LOWER_WORDS = new Set<string>(
 );
 const OSM_DAY_MAP: Record<string, string> = territoireUiConfig.osmDayMap;
 const OSM_MONTH_MAP: Record<string, string> = territoireUiConfig.osmMonthMap;
+
+const SEARCH_EXCLUDED_ORG_RE = new RegExp(UI_SEARCH.excludedOrgPattern, "i");
+const IGNORED_CATEGORY_LABELS = new Set<string>(
+  UI_SEARCH.ignoredCategoryLabels.map((s) => s.toLowerCase())
+);
+
+const MAIRIE_EXCLUDED_ORG_RE = new RegExp(UI_MAIRIES.excludedOrgPattern, "i");
+const STRICT_MAIRIE_RE = new RegExp(UI_MAIRIES.strictMairiePattern, "i");
+const PRIMARY_MAIRIE_PREFIX_RE = new RegExp(
+  UI_MAIRIES.primaryMairiePrefixPattern
+);
+const ANTENNA_TOKENS_RE = new RegExp(UI_MAIRIES.antennaTokensPattern);
+const MAIRIE_RANK_RULES = UI_MAIRIES.rankRules.map((r) => ({
+  re: new RegExp(r.pattern),
+  rank: r.rank,
+}));
+const MAIRIE_SOUSTYPE_RULES = UI_MAIRIES.sousTypeRules.map((r) => ({
+  re: new RegExp(r.pattern),
+  label: r.label,
+}));
 
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -353,32 +377,26 @@ function isStrictMairieService(srv: ServiceItem): boolean {
   const type = normalizeSearch(srv.type || "");
   const text = `${nom} ${sousType} ${type}`;
 
-  if (
-    /\b(cnfpt|ars|agence regionale|prefecture|sous prefecture|conseil departemental|conseil regional|urssaf|caf|cpam|france travail|pole emploi|tresorerie|finances publiques|gendarmerie|commissariat|police|la poste|bureau de poste|agence postale|hopital|clinique|tribunal|rectorat|inspection academique|chambre de commerce|chambre des metiers|chambre d agriculture|maison de sante|mediatheque|bibliotheque|musee|office de tourisme)\b/.test(
-      nom
-    )
-  ) {
-    return false;
-  }
-
-  return /\b(mairie|hotel de ville|mairie annexe|mairie de quartier|mairie de secteur|mairie de proximite|mairie deleguee|mairie d arrondissement|antenne mairie|antenne de mairie|annexe municipale)\b/.test(
-    text
-  );
+  if (MAIRIE_EXCLUDED_ORG_RE.test(nom)) return false;
+  return STRICT_MAIRIE_RE.test(text);
 }
 
 function getMairieRank(srv: ServiceItem): number {
   const text = normalizeSearch(
     `${srv.nom} ${srv.sousType || ""} ${srv.type || ""}`
   );
-  if (text.includes("hotel de ville")) return 0;
-  if (/^mairie\s*[-–—]/.test(text) || /^mairie de\s+/.test(text)) return 1;
-  if (text.includes("proximite")) return 2;
-  if (text.includes("secteur")) return 3;
-  if (text.includes("quartier")) return 4;
-  if (text.includes("deleguee")) return 5;
-  if (text.includes("annexe") || text.includes("antenne")) return 6;
-  if (text.includes("arrondissement")) return 7;
-  return 8;
+  if (MAIRIE_RANK_RULES[0]?.re.test(text)) return MAIRIE_RANK_RULES[0].rank;
+
+  if (PRIMARY_MAIRIE_PREFIX_RE.test(text)) {
+    return ANTENNA_TOKENS_RE.test(text)
+      ? UI_MAIRIES.rankRules.find((r) => r.rank === 2)?.rank ?? 2
+      : UI_MAIRIES.primaryMairieRank;
+  }
+
+  for (const rule of MAIRIE_RANK_RULES.slice(1)) {
+    if (rule.re.test(text)) return rule.rank;
+  }
+  return UI_MAIRIES.fallbackMairieRank;
 }
 
 function isNonServiceNaturalArea(srv: ServiceItem): boolean {
@@ -403,28 +421,23 @@ function resolveSousType(
   const normNom = normalizeSearch(srv.nom);
   const normCat = normalizeSearch(srv.categorie);
 
-  if (normNom.includes("hotel de ville")) return "Hôtel de Ville";
-  if (normNom.includes("mairie de proximite")) return "Mairie de proximité";
-  if (normNom.includes("mairie de quartier")) return "Mairie de quartier";
-  if (normNom.includes("mairie de secteur")) return "Mairie de secteur";
-  if (normNom.includes("mairie deleguee")) return "Mairie déléguée";
-  if (normNom.includes("mairie annexe") || normNom.includes("annexe mairie")) {
-    return "Mairie annexe";
+  for (const rule of MAIRIE_SOUSTYPE_RULES) {
+    if (rule.re.test(normNom)) return rule.label;
   }
 
   if (srv.sousType && srv.sousType.trim()) {
     const formatted = formatDisplayTitle(srv.sousType);
     if (
-      normalizeSearch(formatted) === "hotel" &&
-      normNom.includes("hotel de ville")
+      normalizeSearch(formatted) === UI_MAIRIES.hotelToken &&
+      MAIRIE_RANK_RULES[0]?.re.test(normNom)
     ) {
-      return "Hôtel de Ville";
+      return MAIRIE_SOUSTYPE_RULES[0]?.label ?? formatted;
     }
     return formatted;
   }
 
   if (normCat.includes("tourisme")) {
-    return "Lieu touristique";
+    return UI_SEARCH.defaultTourismLabel;
   }
   return null;
 }
@@ -432,15 +445,13 @@ function resolveSousType(
 function isPersonLikeTitle(raw?: string | null): boolean {
   const s = String(raw || "").trim();
   if (!s) return false;
-  if (
-    /\b(mairie|hotel de ville|centre|cabinet|maison|clinique|hopital|pharmacie|laboratoire|office|camping|musee|bibliotheque|mediatheque|cinema|theatre|gendarmerie|commissariat|police|poste|prefecture|tribunal|decheterie|france services|selarl|scp|scm)\b/i.test(
-      normalizeSearch(s)
-    )
-  ) {
-    return false;
-  }
+  if (SEARCH_EXCLUDED_ORG_RE.test(normalizeSearch(s))) return false;
   const parts = s.split(/\s+/).filter(Boolean);
-  return parts.length >= 2 && parts.length <= 4 && !/\d/.test(s);
+  return (
+    parts.length >= UI_SEARCH.personNameMinParts &&
+    parts.length <= UI_SEARCH.personNameMaxParts &&
+    !/\d/.test(s)
+  );
 }
 
 function getMetierSearchLabel(srv: ServiceItem): string | null {
@@ -449,7 +460,7 @@ function getMetierSearchLabel(srv: ServiceItem): string | null {
     return sousType;
   }
   const cat = (srv.categorie || "").trim();
-  if (cat && normalizeSearch(cat) !== "sante") {
+  if (cat && !IGNORED_CATEGORY_LABELS.has(normalizeSearch(cat))) {
     return formatDisplayTitle(cat);
   }
   return null;
@@ -1584,11 +1595,15 @@ export default function TerritoirePage() {
       Number.isFinite(selectedCommune.lon) &&
       (selectedCommune.lat !== 0 || selectedCommune.lon !== 0);
 
+    const spKeywords = UI_MAIRIES.servicePublicWhereKeywords
+      .map((kw) => `search(nom, "${kw}")`)
+      .join(" OR ");
+
     const spUrl =
       `${UI_ENDPOINTS.servicePublicRecords}?` +
       new URLSearchParams({
-        where: `code_insee_commune="${insee}" AND (search(nom, "mairie") OR search(nom, "hôtel de ville") OR search(nom, "proximité") OR search(nom, "secteur") OR search(nom, "quartier"))`,
-        limit: String(UI_LIMITS.servicePublicLimit),
+        where: `code_insee_commune="${insee}" AND (${spKeywords})`,
+        limit: String(SERVICE_PUBLIC_MAIRIE_LIMIT),
       }).toString();
 
     const overpassQuery = hasCoords
@@ -1596,7 +1611,8 @@ export default function TerritoirePage() {
 [out:json][timeout:${UI_LIMITS.overpassTimeoutSec}];
 (
   nwr["amenity"="townhall"](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
-  nwr["name"~"(mairie|hôtel de ville|hotel de ville)",i](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
+  nwr["office"="government"](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
+  nwr["name"~"${UI_MAIRIES.overpassNameRegex}",i](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
 );
 out center tags;
 `.trim()
@@ -2105,7 +2121,7 @@ out center tags;
         const aStarts = normalizeSearch(a.label).startsWith(qNorm) ? 0 : 1;
         const bStarts = normalizeSearch(b.label).startsWith(qNorm) ? 0 : 1;
         if (aStarts !== bStarts) return aStarts - bStarts;
-        if (Math.abs(a.distanceKm - b.distanceKm) > 0.2) {
+        if (Math.abs(a.distanceKm - b.distanceKm) > UI_SEARCH.distanceTieThresholdKm) {
           return a.distanceKm - b.distanceKm;
         }
         return b.count - a.count;
