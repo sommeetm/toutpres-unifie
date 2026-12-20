@@ -13,7 +13,7 @@ import {
   Shield,
   Trash2,
 } from "lucide-react";
-import territoryConfig from "../../../config/territoire.config.json";
+import territoryConfig from "../../config/territoire.config.json";
 import { CATEGORIES } from "./sources.library";
 import type { CategoryId, ServiceItem } from "./types";
 
