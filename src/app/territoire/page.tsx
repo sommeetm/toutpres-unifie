@@ -1336,6 +1336,15 @@ export default function TerritoirePage() {
       return;
     }
 
+    const refLat = userCoords?.lat ?? selectedCommune?.lat;
+    const refLon = userCoords?.lon ?? selectedCommune?.lon;
+    const hasRefCoords =
+      typeof refLat === "number" &&
+      typeof refLon === "number" &&
+      Number.isFinite(refLat) &&
+      Number.isFinite(refLon) &&
+      (refLat !== 0 || refLon !== 0);
+
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
@@ -1357,9 +1366,20 @@ export default function TerritoirePage() {
         );
         if (!res.ok) return;
         const data = (await res.json()) as GeoCommuneResponseItem[];
-        setRemoteCommunes(
-          (Array.isArray(data) ? data : []).map(mapGeoCommune)
-        );
+        const mapped = (Array.isArray(data) ? data : []).map(mapGeoCommune);
+
+        if (hasRefCoords) {
+          mapped.sort((a, b) => {
+            const dA = distanceKm(refLat, refLon, a.lat, a.lon);
+            const dB = distanceKm(refLat, refLon, b.lat, b.lon);
+            if (Math.abs(dA - dB) > UI_SEARCH.distanceTieThresholdKm) {
+              return dA - dB;
+            }
+            return (b.population || 0) - (a.population || 0);
+          });
+        }
+
+        setRemoteCommunes(mapped);
       } catch {
         // Ignorer les annulations ou erreurs réseau ponctuelles
       }
@@ -1369,7 +1389,7 @@ export default function TerritoirePage() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [communeQuery]);
+  }, [communeQuery, userCoords, selectedCommune?.lat, selectedCommune?.lon]);
 
   useEffect(() => {
     const deptCode = selectedCommune
@@ -2392,18 +2412,32 @@ out center tags;
 
               {remoteCommunes.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
-                  {remoteCommunes.map((c) => (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => handleSelectCommune(c)}
-                      className={`min-h-10 px-3 py-1.5 rounded-control bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
-                    >
-                      {formatDisplayTitle(c.nom)}{" "}
-                      {c.codePostal ? `(${c.codePostal})` : ""}
-                      {c.departementCode ? ` (${c.departementCode})` : ""}
-                    </button>
-                  ))}
+                  {remoteCommunes.map((c) => {
+                    const refLat = userCoords?.lat ?? selectedCommune?.lat;
+                    const refLon = userCoords?.lon ?? selectedCommune?.lon;
+                    const distLabel =
+                      typeof refLat === "number" &&
+                      typeof refLon === "number" &&
+                      (refLat !== 0 || refLon !== 0)
+                        ? formatDistanceLabel(
+                            distanceKm(refLat, refLon, c.lat, c.lon)
+                          )
+                        : null;
+
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => handleSelectCommune(c)}
+                        className={`min-h-10 px-3 py-1.5 rounded-control bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
+                      >
+                        {formatDisplayTitle(c.nom)}{" "}
+                        {c.codePostal ? `(${c.codePostal})` : ""}
+                        {c.departementCode ? ` (${c.departementCode})` : ""}
+                        {distLabel ? ` · ${distLabel}` : ""}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
 
