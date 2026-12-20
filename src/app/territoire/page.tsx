@@ -1088,8 +1088,9 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
 export default function TerritoirePage() {
   const { localisation } = useLocalisation();
 
-  const [departements, setDepartements] = useState<DepartementOption[]>([]);
-  const [selectedDept, setSelectedDept] = useState<string>("");
+  const [departementNames, setDepartementNames] = useState<
+    Record<string, string>
+  >({});
   const [selectedCommune, setSelectedCommune] = useState<CommuneIndexItem | null>(
     null
   );
@@ -1216,7 +1217,6 @@ export default function TerritoirePage() {
       };
     });
 
-    if (deptCode) setSelectedDept(deptCode);
     if (hasCoords) {
       setUserCoords({ lat, lon });
     }
@@ -1270,7 +1270,6 @@ export default function TerritoirePage() {
         if (finalLat && finalLon) {
           setUserCoords({ lat: finalLat, lon: finalLon });
         }
-        if (mapped.departementCode) setSelectedDept(mapped.departementCode);
       })
       .catch(() => {
         // Ne pas verrouiller locKey si l'appel a été annulé ou a échoué
@@ -1309,23 +1308,26 @@ export default function TerritoirePage() {
   }, []);
 
   useEffect(() => {
-    if (!pickerOpen || departements.length > 0) return;
+    if (!pickerOpen || Object.keys(departementNames).length > 0) return;
     const controller = new AbortController();
     fetch(`${UI_ENDPOINTS.geoApiBase}/departements?fields=code,nom`, {
       signal: controller.signal,
     })
       .then((res) => (res.ok ? res.json() : []))
       .then((list: DepartementOption[]) => {
-        if (Array.isArray(list)) {
-          setDepartements(list);
+        if (!Array.isArray(list)) return;
+        const map: Record<string, string> = {};
+        for (const d of list) {
+          if (d?.code && d?.nom) map[d.code] = d.nom;
         }
+        setDepartementNames(map);
       })
       .catch(() => {
         // Chargement silencieux
       });
 
     return () => controller.abort();
-  }, [pickerOpen, departements.length]);
+  }, [pickerOpen, departementNames]);
 
   useEffect(() => {
     const raw = communeQuery.trim();
@@ -1349,10 +1351,6 @@ export default function TerritoirePage() {
           params.set("boost", "population");
         }
 
-        if (selectedDept) {
-          params.set("codeDepartement", selectedDept);
-        }
-
         const res = await fetch(
           `${UI_ENDPOINTS.geoApiBase}/communes?${params.toString()}`,
           { signal: controller.signal }
@@ -1371,7 +1369,7 @@ export default function TerritoirePage() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [communeQuery, selectedDept]);
+  }, [communeQuery]);
 
   useEffect(() => {
     const deptCode = selectedCommune
@@ -1380,7 +1378,7 @@ export default function TerritoirePage() {
           selectedCommune.codePostal,
           selectedCommune.departementCode
         )
-      : selectedDept;
+      : "";
 
     if (!deptCode || !/^[0-9A-Za-z]{2,3}$/.test(deptCode)) {
       setDeptIndexCommunes([]);
@@ -1405,7 +1403,7 @@ export default function TerritoirePage() {
       });
 
     return () => controller.abort();
-  }, [selectedCommune, selectedDept]);
+  }, [selectedCommune]);
 
   useEffect(() => {
     if (communeAbortRef.current) {
@@ -2161,9 +2159,6 @@ out center tags;
 
   function handleSelectCommune(item: CommuneIndexItem) {
     setSelectedCommune(item);
-    if (item.departementCode) {
-      setSelectedDept(item.departementCode);
-    }
     setCommuneQuery("");
     setRemoteCommunes([]);
     setServiceQuery("");
@@ -2195,9 +2190,6 @@ out center tags;
       const mapped = mapGeoCommune(first);
       setUserCoords({ lat, lon });
       setSelectedCommune(mapped);
-      if (mapped.departementCode) {
-        setSelectedDept(mapped.departementCode);
-      }
       setCommuneQuery("");
       setRemoteCommunes([]);
       setServiceQuery("");
@@ -2288,11 +2280,11 @@ out center tags;
         selectedCommune.codePostal,
         selectedCommune.departementCode
       )
-    : selectedDept;
+    : "";
 
   const activeDeptLabel =
     selectedCommune?.departementNom ||
-    departements.find((d) => d.code === activeDeptCode)?.nom ||
+    (activeDeptCode ? departementNames[activeDeptCode] : "") ||
     (activeDeptCode ? `Département ${activeDeptCode}` : "");
 
   const currentCommune = selectedCommune;
@@ -2362,56 +2354,40 @@ out center tags;
 
           {pickerOpen && (
             <div className="rounded-card bg-surface border border-line p-3.5 shadow-card space-y-2.5">
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <select
-                  aria-label="Filtrer par département"
-                  value={selectedDept}
-                  onChange={(e) => setSelectedDept(e.target.value)}
-                  className={`min-h-11 px-3.5 rounded-control bg-sable border border-line text-small font-display font-bold text-ink focus:outline-none focus:border-primary ${focusClass}`}
-                >
-                  <option value="">Tous départements</option>
-                  {departements.map((d) => (
-                    <option key={d.code} value={d.code}>
-                      {d.code} — {d.nom}
-                    </option>
-                  ))}
-                </select>
-
-                <div className="flex items-center gap-2 flex-1">
-                  <div className="relative flex-1">
-                    <Search
-                      className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2"
-                      aria-hidden
-                    />
-                    <input
-                      type="text"
-                      value={communeQuery}
-                      onChange={(e) => setCommuneQuery(e.target.value)}
-                      placeholder="Commune ou code postal..."
-                      className={`min-h-11 w-full pl-10 pr-9 rounded-control bg-sable border border-line text-small text-ink placeholder:text-ink-soft focus:outline-none focus:border-primary ${focusClass}`}
-                    />
-                    {communeQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setCommuneQuery("")}
-                        aria-label="Effacer la commune"
-                        className={`min-h-9 min-w-9 flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
-                      >
-                        <X className="w-4 h-4" aria-hidden />
-                      </button>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleLocateMe}
-                    disabled={geoLoading}
-                    aria-label="Me géolocaliser"
-                    className={`min-h-11 min-w-11 shrink-0 rounded-control bg-territoire text-white flex items-center justify-center hover:brightness-105 transition cursor-pointer ${focusClass}`}
-                  >
-                    <LocateFixed className="w-4 h-4" aria-hidden />
-                  </button>
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1">
+                  <Search
+                    className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2"
+                    aria-hidden
+                  />
+                  <input
+                    type="text"
+                    value={communeQuery}
+                    onChange={(e) => setCommuneQuery(e.target.value)}
+                    placeholder="Commune ou code postal..."
+                    className={`min-h-11 w-full pl-10 pr-9 rounded-control bg-sable border border-line text-small text-ink placeholder:text-ink-soft focus:outline-none focus:border-primary ${focusClass}`}
+                  />
+                  {communeQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setCommuneQuery("")}
+                      aria-label="Effacer la commune"
+                      className={`min-h-9 min-w-9 flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
+                    >
+                      <X className="w-4 h-4" aria-hidden />
+                    </button>
+                  )}
                 </div>
+
+                <button
+                  type="button"
+                  onClick={handleLocateMe}
+                  disabled={geoLoading}
+                  aria-label="Me géolocaliser"
+                  className={`min-h-11 min-w-11 shrink-0 rounded-control bg-territoire text-white flex items-center justify-center hover:brightness-105 transition cursor-pointer ${focusClass}`}
+                >
+                  <LocateFixed className="w-4 h-4" aria-hidden />
+                </button>
               </div>
 
               {remoteCommunes.length > 0 && (
@@ -2425,7 +2401,7 @@ out center tags;
                     >
                       {formatDisplayTitle(c.nom)}{" "}
                       {c.codePostal ? `(${c.codePostal})` : ""}
-                      {c.departementCode ? ` · ${c.departementCode}` : ""}
+                      {c.departementCode ? ` (${c.departementCode})` : ""}
                     </button>
                   ))}
                 </div>
