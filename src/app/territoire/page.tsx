@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
+import territoireUiConfig from "@/config/territoire-ui.config.json";
 
 type RattachementStatut =
   | "confirme"
@@ -36,6 +37,8 @@ type SourceInfo = string | { type?: string; url?: string };
 
 interface ServiceItem {
   idService?: string;
+  rpps?: string | null;
+  siret?: string | null;
   categorie: string;
   type?: string;
   famille?: string;
@@ -178,222 +181,41 @@ interface SuggestionItem {
   distanceKm: number;
 }
 
-const SERVICES_PAGE_SIZE = 12;
-const DEFAULT_MAX_DISTANCE_KM = 15;
-const MAX_SUGGESTIONS = 8;
-const DETAIL_FETCH_TIMEOUT_MS = 10000;
-const NEIGHBOR_FETCH_CONCURRENCY = 6;
-const MAX_NEIGHBOR_COMMUNES = 45;
+const UI_PATHS = territoireUiConfig.paths;
+const UI_ENDPOINTS = territoireUiConfig.endpoints;
+const UI_SUPABASE = territoireUiConfig.supabase;
+const UI_LIMITS = territoireUiConfig.limits;
 
-const AUTO_EXPAND_CATEGORIES = new Set([
-  "decheterie",
-  "sante",
-  "service-public-france-services",
-]);
+const SERVICES_PAGE_SIZE = UI_LIMITS.servicesPageSize;
+const DEFAULT_MAX_DISTANCE_KM = UI_LIMITS.defaultMaxDistanceKm;
+const MAX_SUGGESTIONS = UI_LIMITS.maxSuggestions;
+const DETAIL_FETCH_TIMEOUT_MS = UI_LIMITS.detailFetchTimeoutMs;
+const NEIGHBOR_FETCH_CONCURRENCY = UI_LIMITS.neighborFetchConcurrency;
+const MAX_NEIGHBOR_COMMUNES = UI_LIMITS.maxNeighborCommunes;
+const CACHE_BUST_WINDOW_MS = UI_LIMITS.cacheBustWindowMs;
+
+const AUTO_EXPAND_CATEGORIES = new Set<string>(
+  territoireUiConfig.autoExpandCategories
+);
 
 const DISTANCE_OPTIONS: {
   value: number | null;
   label: string;
   shortLabel: string;
-}[] = [
-  { value: null, label: "Tous", shortLabel: "Tous" },
-  { value: 5, label: "≤ 5 km", shortLabel: "5 km" },
-  { value: 10, label: "≤ 10 km", shortLabel: "10 km" },
-  { value: 15, label: "≤ 15 km", shortLabel: "15 km" },
-  { value: 20, label: "≤ 20 km", shortLabel: "20 km" },
-  { value: 30, label: "≤ 30 km", shortLabel: "30 km" },
-];
+}[] = territoireUiConfig.distanceOptions;
 
-const QUICK_CATEGORIES = [
-  { id: "ALL", label: "Tous les services" },
-  { id: "Mairie & démarches", label: "Mairie & quartiers" },
-  { id: "Déchèterie", label: "Déchèterie" },
-  {
-    id: "Service public & France Services",
-    label: "Service public & France Services",
-  },
-  { id: "Police & Gendarmerie", label: "Police & Gendarmerie" },
-  { id: "La Poste", label: "La Poste" },
-  { id: "Santé & urgences", label: "Santé" },
-  { id: "Tourisme", label: "Tourisme" },
-  { id: "Culture", label: "Culture" },
-];
+const QUICK_CATEGORIES: { id: string; label: string }[] =
+  territoireUiConfig.quickCategories;
 
-const SYNONYM_GROUPS: string[][] = [
-  [
-    "decheterie",
-    "dechetter",
-    "dechets",
-    "dechet",
-    "environnement",
-    "ordures",
-    "recyclage",
-  ],
-  [
-    "gendarmerie",
-    "commissariat",
-    "police",
-    "police municipale",
-    "securite",
-    "brigade",
-  ],
-  [
-    "mairie",
-    "quartier",
-    "secteur",
-    "proximite",
-    "annexe",
-    "antenne",
-    "demarches",
-    "etat civil",
-    "hotel de ville",
-    "mairie annexe",
-    "mairie de quartier",
-    "mairie de secteur",
-    "mairie de proximite",
-  ],
-  [
-    "bibliotheque",
-    "mediatheque",
-    "bibliobus",
-    "point lecture",
-    "culture",
-    "musee",
-    "cinema",
-    "theatre",
-    "livres",
-  ],
-  ["poste", "courrier", "postal", "colis", "agence postale", "relais poste"],
-  [
-    "tourisme",
-    "syndicat d'initiative",
-    "accueil",
-    "office de tourisme",
-    "maison du tourisme",
-    "chambres d'hotes",
-    "gite",
-    "hotel",
-    "camping",
-  ],
-  [
-    "service public",
-    "france services",
-    "msap",
-    "aide aux demarches",
-    "administration",
-    "prefecture",
-    "impots",
-    "caf",
-    "cpam",
-    "france travail",
-  ],
-  [
-    "sante",
-    "urgences",
-    "hopital",
-    "clinique",
-    "maison de sante",
-    "medecin",
-    "pharmacie",
-    "veterinaire",
-    "clinique veterinaire",
-    "veto",
-    "psychologue",
-    "psychotherapeute",
-  ],
-  ["kine", "kinesitherapeute", "reeducation", "physiotherapie"],
-  ["osteopathe", "osteo", "chiropracteur", "etiopathe"],
-  ["dentiste", "chirurgien dentiste", "orthodontiste"],
-  ["ophtalmo", "ophtalmologue", "opticien", "lunettes"],
-  ["orl", "audioprothesiste", "audition"],
-  ["infirmier", "infirmiere", "soins infirmiers", "cabinet infirmier"],
-  ["sage femme", "gynecologue", "pediatre", "dermatologue"],
-  ["menuisier", "menuiserie", "charpentier", "couvreur", "zingueur"],
-  ["plombier", "plomberie", "chauffagiste", "climaticien"],
-  ["electricien", "electricite", "depannage electrique"],
-  ["macon", "maconnerie", "terrassement", "peintre", "carreleur", "serrurier"],
-  ["garagiste", "garage", "mecanicien", "controle technique", "pneus"],
-  ["notaire", "avocat", "huissier", "comptable", "expert comptable"],
-  [
-    "coiffeur",
-    "coiffure",
-    "estheticienne",
-    "boulanger",
-    "boulangerie",
-    "boucher",
-  ],
-];
-
-const UPPER_ACRONYMS = new Set([
-  "EPCI",
-  "CC",
-  "CA",
-  "CU",
-  "SNCF",
-  "RATP",
-  "CHU",
-  "CHS",
-  "EHPAD",
-  "MSAP",
-  "INSEE",
-  "CPAM",
-  "CAF",
-  "URSSAF",
-  "ZAC",
-  "RN",
-  "RD",
-  "CD",
-]);
-
-const LOWER_WORDS = new Set([
-  "le",
-  "la",
-  "les",
-  "un",
-  "une",
-  "des",
-  "du",
-  "de",
-  "d",
-  "l",
-  "au",
-  "aux",
-  "a",
-  "en",
-  "sur",
-  "sous",
-  "dans",
-  "par",
-  "pour",
-  "avec",
-  "et",
-  "ou",
-]);
-
-const OSM_DAY_MAP: Record<string, string> = {
-  mo: "Lundi",
-  tu: "Mardi",
-  we: "Mercredi",
-  th: "Jeudi",
-  fr: "Vendredi",
-  sa: "Samedi",
-  su: "Dimanche",
-};
-
-const OSM_MONTH_MAP: Record<string, string> = {
-  jan: "janvier",
-  feb: "février",
-  mar: "mars",
-  apr: "avril",
-  may: "mai",
-  jun: "juin",
-  jul: "juillet",
-  aug: "août",
-  sep: "septembre",
-  oct: "octobre",
-  nov: "novembre",
-  dec: "décembre",
-};
+const SYNONYM_GROUPS: string[][] = territoireUiConfig.synonymGroups;
+const UPPER_ACRONYMS = new Set<string>(
+  territoireUiConfig.upperAcronyms.map((s) => s.toUpperCase())
+);
+const LOWER_WORDS = new Set<string>(
+  territoireUiConfig.lowerWords.map((s) => s.toLowerCase())
+);
+const OSM_DAY_MAP: Record<string, string> = territoireUiConfig.osmDayMap;
+const OSM_MONTH_MAP: Record<string, string> = territoireUiConfig.osmMonthMap;
 
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -515,6 +337,7 @@ function normalizeSearch(str: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/dechetterr+/g, "decheter")
+    .replace(/\broute\s+departementale\b/g, "route")
     .replace(/[^a-z0-9\s-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -781,9 +604,20 @@ function getServiceCanonicalKey(
   srv: ServiceItem,
   fallbackIndex = 0
 ): string {
+  const rpps = (srv.rpps || "").trim();
+  if (/^\d{11}$/.test(rpps)) {
+    return `rpps:${rpps}`;
+  }
+
+  const siret = (srv.siret || "").trim();
+  const inseeKey = (srv.implantationCommuneInsee || "").trim() || "sans-insee";
   const nomKey = normalizeSearch(srv.nom) || "service";
   const addrKey = normalizeSearch(formatCleanAddress(srv.adresse));
-  const inseeKey = (srv.implantationCommuneInsee || "").trim() || "sans-insee";
+
+  if (/^\d{14}$/.test(siret)) {
+    return `siret:${siret}|${inseeKey}|${normalizeSearch(srv.type || "")}|${nomKey}`;
+  }
+
   if (addrKey) {
     return `${nomKey}|${addrKey}|${inseeKey}`;
   }
@@ -885,9 +719,7 @@ function buildDirectionsUrl(
     ? `${serviceName}, ${cleanAddress}`
     : (serviceName || "").trim();
   if (!query) return null;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    query
-  )}`;
+  return `${UI_ENDPOINTS.googleMapsSearch}${encodeURIComponent(query)}`;
 }
 
 function formatTimeTokenFr(raw: string): string {
@@ -1363,7 +1195,7 @@ export default function TerritoirePage() {
     );
 
     const geoUrl = hasCoords
-      ? `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
+      ? `${UI_ENDPOINTS.geoApiBase}/communes?lat=${encodeURIComponent(
           lat
         )}&lon=${encodeURIComponent(
           lon
@@ -1378,7 +1210,7 @@ export default function TerritoirePage() {
           if (deptCode && /^\d{2,3}$/.test(deptCode)) {
             params.set("codeDepartement", deptCode);
           }
-          return `https://geo.api.gouv.fr/communes?${params.toString()}`;
+          return `${UI_ENDPOINTS.geoApiBase}/communes?${params.toString()}`;
         })();
 
     fetch(geoUrl, { signal: controller.signal })
@@ -1442,7 +1274,7 @@ export default function TerritoirePage() {
   useEffect(() => {
     if (!pickerOpen || departements.length > 0) return;
     const controller = new AbortController();
-    fetch("https://geo.api.gouv.fr/departements?fields=code,nom", {
+    fetch(`${UI_ENDPOINTS.geoApiBase}/departements?fields=code,nom`, {
       signal: controller.signal,
     })
       .then((res) => (res.ok ? res.json() : []))
@@ -1470,7 +1302,7 @@ export default function TerritoirePage() {
       try {
         const params = new URLSearchParams({
           fields: "code,nom,codesPostaux,population,centre,epci,departement",
-          limit: "8",
+          limit: String(UI_LIMITS.communeAutocompleteLimit),
         });
 
         if (/^\d{4,5}$/.test(raw)) {
@@ -1485,7 +1317,7 @@ export default function TerritoirePage() {
         }
 
         const res = await fetch(
-          `https://geo.api.gouv.fr/communes?${params.toString()}`,
+          `${UI_ENDPOINTS.geoApiBase}/communes?${params.toString()}`,
           { signal: controller.signal }
         );
         if (!res.ok) return;
@@ -1496,7 +1328,7 @@ export default function TerritoirePage() {
       } catch {
         // Ignorer les annulations ou erreurs réseau ponctuelles
       }
-    }, 180);
+    }, UI_LIMITS.communeAutocompleteDebounceMs);
 
     return () => {
       clearTimeout(timer);
@@ -1520,8 +1352,8 @@ export default function TerritoirePage() {
 
     const controller = new AbortController();
     const basePath = getBasePath();
-    const cacheBust = Math.floor(Date.now() / (5 * 60 * 1000));
-    const url = `${basePath}/data/dept-${deptCode.toLowerCase()}/index.json?v=${cacheBust}`;
+    const cacheBust = Math.floor(Date.now() / CACHE_BUST_WINDOW_MS);
+    const url = `${basePath}${UI_PATHS.snapshotDataBase}/${UI_PATHS.deptPrefix}${deptCode.toLowerCase()}/${UI_PATHS.indexFile}?v=${cacheBust}`;
 
     fetch(url, { cache: "no-store", signal: controller.signal })
       .then((res) => (res.ok ? (res.json() as Promise<DeptIndexPayload>) : null))
@@ -1568,10 +1400,10 @@ export default function TerritoirePage() {
       selectedCommune.departementCode
     );
 
-    const cacheBust = Math.floor(Date.now() / (5 * 60 * 1000));
+    const cacheBust = Math.floor(Date.now() / CACHE_BUST_WINDOW_MS);
     const staticUrl =
       deptCode && isInseeCode(targetInsee)
-        ? `${basePath}/data/dept-${deptCode.toLowerCase()}/communes/${targetInsee}.json?v=${cacheBust}`
+        ? `${basePath}${UI_PATHS.snapshotDataBase}/${UI_PATHS.deptPrefix}${deptCode.toLowerCase()}/${UI_PATHS.communesDir}/${targetInsee}.json?v=${cacheBust}`
         : null;
 
     const withTimeout = async <T,>(
@@ -1609,12 +1441,10 @@ export default function TerritoirePage() {
         if (!supabase || !isInseeCode(targetInsee)) return [];
         try {
           const { data: dbRows, error: dbError } = await supabase
-            .from("territoire_services")
-            .select(
-              "id, commune_insee, commune_nom, categorie, sous_type, nom, adresse, perimetre_desserte, telephone, site_web, horaires_texte, latitude, longitude"
-            )
+            .from(UI_SUPABASE.table)
+            .select(UI_SUPABASE.selectColumns)
             .eq("commune_insee", targetInsee)
-            .eq("status", "published");
+            .eq("status", UI_SUPABASE.statusPublished);
 
           if (dbError) return [];
           return (dbRows || []) as SupabaseServiceRow[];
@@ -1729,18 +1559,18 @@ export default function TerritoirePage() {
       (selectedCommune.lat !== 0 || selectedCommune.lon !== 0);
 
     const spUrl =
-      "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?" +
+      `${UI_ENDPOINTS.servicePublicRecords}?` +
       new URLSearchParams({
         where: `code_insee_commune="${insee}" AND (search(nom, "mairie") OR search(nom, "hôtel de ville") OR search(nom, "proximité") OR search(nom, "secteur") OR search(nom, "quartier"))`,
-        limit: "100",
+        limit: String(UI_LIMITS.servicePublicLimit),
       }).toString();
 
     const overpassQuery = hasCoords
       ? `
-[out:json][timeout:20];
+[out:json][timeout:${UI_LIMITS.overpassTimeoutSec}];
 (
-  nwr["amenity"="townhall"](around:8000,${selectedCommune.lat},${selectedCommune.lon});
-  nwr["name"~"(mairie|hôtel de ville|hotel de ville)",i](around:8000,${selectedCommune.lat},${selectedCommune.lon});
+  nwr["amenity"="townhall"](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
+  nwr["name"~"(mairie|hôtel de ville|hotel de ville)",i](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
 );
 out center tags;
 `.trim()
@@ -1811,7 +1641,7 @@ out center tags;
 
       if (overpassQuery) {
         try {
-          const osmRes = await fetch("https://overpass-api.de/api/interpreter", {
+          const osmRes = await fetch(UI_ENDPOINTS.overpassInterpreter, {
             method: "POST",
             signal: controller.signal,
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -1929,7 +1759,7 @@ out center tags;
 
     const controller = new AbortController();
     const basePath = getBasePath();
-    const cacheBust = Math.floor(Date.now() / (5 * 60 * 1000));
+    const cacheBust = Math.floor(Date.now() / CACHE_BUST_WINDOW_MS);
     let disposed = false;
 
     setNeighborLoading(true);
@@ -1947,7 +1777,7 @@ out center tags;
             commune.departementCode
           );
           if (!deptCode) continue;
-          const url = `${basePath}/data/dept-${deptCode.toLowerCase()}/communes/${commune.insee}.json?v=${cacheBust}`;
+          const url = `${basePath}${UI_PATHS.snapshotDataBase}/${UI_PATHS.deptPrefix}${deptCode.toLowerCase()}/${UI_PATHS.communesDir}/${commune.insee}.json?v=${cacheBust}`;
           try {
             const res = await fetch(url, {
               cache: "no-store",
@@ -2023,13 +1853,13 @@ out center tags;
       ].join(" ");
 
       const haystack = normalizeSearch(
-        `${srv.categorie} ${resolveSousType(srv) || ""} ${srv.type || ""} ${
-          srv.famille || ""
-        } ${srv.nom} ${formatCleanAddress(srv.adresse)} ${
-          srv.implantationCommuneNom || ""
-        } ${srv.perimetreDesserte || ""} ${srv.collectiviteCompetente || ""} ${
-          srv.gestionnaire || ""
-        } ${srv.telephone || ""} ${srv.siteWeb || ""} ${sourceText} ${horairesText} ${rawBlob}`
+        `${srv.rpps || ""} ${srv.siret || ""} ${srv.categorie} ${
+          resolveSousType(srv) || ""
+        } ${srv.type || ""} ${srv.famille || ""} ${srv.nom} ${formatCleanAddress(
+          srv.adresse
+        )} ${srv.implantationCommuneNom || ""} ${srv.perimetreDesserte || ""} ${
+          srv.collectiviteCompetente || ""
+        } ${srv.gestionnaire || ""} ${srv.telephone || ""} ${srv.siteWeb || ""} ${sourceText} ${horairesText} ${rawBlob}`
       );
 
       const qNorm = normalizeSearch(q);
@@ -2190,9 +2020,10 @@ out center tags;
     let filtered = filterByLimit(currentLimit);
 
     if (filtered.length === 0 && canAutoExpand && dedupedAll.length > 0) {
-      const MAX_EXPAND_KM = 100;
-      while (filtered.length === 0 && currentLimit < MAX_EXPAND_KM) {
-        currentLimit += 5;
+      const maxExpandKm = UI_LIMITS.maxExpandDistanceKm;
+      const stepKm = UI_LIMITS.expandStepKm;
+      while (filtered.length === 0 && currentLimit < maxExpandKm) {
+        currentLimit += stepKm;
         filtered = filterByLimit(currentLimit);
       }
     }
@@ -2317,7 +2148,7 @@ out center tags;
   async function selectCommuneByCoords(lat: number, lon: number) {
     try {
       const res = await fetch(
-        `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(
+        `${UI_ENDPOINTS.geoApiBase}/communes?lat=${encodeURIComponent(
           lat
         )}&lon=${encodeURIComponent(
           lon
@@ -2348,7 +2179,7 @@ out center tags;
 
   async function fallbackIpGeolocation() {
     try {
-      const res = await fetch("https://ipwho.is/");
+      const res = await fetch(UI_ENDPOINTS.ipGeoFallback);
       if (!res.ok) throw new Error("IP geoloc indisponible");
       const json = await res.json();
       if (
@@ -2404,7 +2235,11 @@ out center tags;
           );
         }
       },
-      { enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 }
+      {
+        enableHighAccuracy: false,
+        timeout: UI_LIMITS.geolocationTimeoutMs,
+        maximumAge: UI_LIMITS.geolocationMaxAgeMs,
+      }
     );
   }
 
@@ -2449,7 +2284,7 @@ out center tags;
 
           <div className="flex flex-col items-start sm:items-end gap-1 shrink-0 w-fit self-start sm:self-end">
             <Link
-              href="/territoire/proposer/"
+              href={UI_PATHS.proposeRoute}
               className={`min-h-10 w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber hover:brightness-95 text-white text-small font-display font-bold transition shrink-0 shadow-xs ${focusClass}`}
             >
               <Plus className="w-4 h-4 shrink-0" aria-hidden />
