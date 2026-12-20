@@ -1,10 +1,9 @@
+import fs from "node:fs/promises";
+import path from "node:path";
 import {
   enrichItemAddressWithBan,
   hasStreetAddress,
 } from "./territoire/lib/ban.mjs";
-
-import fs from "node:fs/promises";
-import path from "node:path";
 
 const ROOT_DIR = process.cwd();
 const CACHE_DIR = path.join(ROOT_DIR, ".cache", "territoire");
@@ -12,9 +11,6 @@ const CONFIG_CANDIDATES = [
   path.join(ROOT_DIR, "src", "config", "territoire.config.json"),
   path.join(ROOT_DIR, "config", "territoire.config.json"),
 ];
-
-const BAN_REVERSE_URL = "https://api-adresse.data.gouv.fr/reverse/";
-const BAN_SEARCH_URL = "https://api-adresse.data.gouv.fr/search/";
 
 async function loadConfig() {
   for (const candidate of CONFIG_CANDIDATES) {
@@ -144,20 +140,6 @@ function formatServicePublicWebsite(rawSite) {
   const first = list.find((entry) => entry && entry.valeur) || list[0];
   const val = String(first?.valeur || "").trim();
   return val || null;
-}
-
-function hasStreetAddress(address, communeNom = "") {
-  const norm = normalizeText(address);
-  if (!norm) return false;
-  const withoutCp = norm.replace(/\b\d{5}\b/g, " ").trim();
-  const normCommune = normalizeText(communeNom);
-  const withoutCommune = normCommune
-    ? withoutCp.replace(new RegExp(`\\b${normCommune}\\b`, "g"), " ").trim()
-    : withoutCp;
-  if (!withoutCommune) return false;
-  return /\b(rue|avenue|av|boulevard|bd|bvd|route|rte|place|pl|chemin|chem|impasse|imp|allee|all|quai|qu|square|sq|cours|passage|clos|sentier|voie|lotissement|za|zi|parc)\b/.test(
-    withoutCommune
-  );
 }
 
 function hasValidCoords(lat, lon) {
@@ -755,71 +737,39 @@ async function fetchCultureCommune(commune, cfg) {
     .filter(Boolean);
 }
 
-async function enrichItemsWithBan(items, communesByInsee, cfg) {
+async function enrichItemsWithSharedBan(items, communesByInsee, cfg) {
   if (!isSourceEnabled(cfg, "ban") || items.length === 0) return items;
 
-  const cache = new Map();
-  const timeoutMs = Math.min(Number(cfg?.limits?.requestTimeoutMs ?? 12000) || 12000, 12000);
   const concurrency = Math.max(1, Number(cfg?.limits?.banConcurrency ?? 6) || 6);
-  let enrichedCount = 0;
-
-  async function lookupBan(item) {
-    const commune = communesByInsee.get(item.codeInsee);
-    const communeNom = item.commune || commune?.nom || "";
-    const cp = commune?.codePostal || "";
-
-    if (hasValidCoords(item.lat, item.lon)) {
-      const key = `rev:${item.lat.toFixed(5)},${item.lon.toFixed(5)}`;
-      if (!cache.has(key)) {
-        const url =
-          `${BAN_REVERSE_URL}?` +
-          new URLSearchParams({
-            lat: String(item.lat),
-            lon: String(item.lon),
-          }).toString();
-        const json = await fetchJsonWithRetry(url, {}, timeoutMs, 1).catch(() => null);
-        const feat = Array.isArray(json?.features) ? json.features[0] : null;
-        const props = feat?.properties || {};
-        const label = props.label ? String(props.label).trim() : "";
-        cache.set(key, label && hasStreetAddress(label, communeNom) ? label : "");
-      }
-      const revLabel = cache.get(key);
-      if (revLabel) return revLabel;
-    }
-
-    if (communeNom) {
-      const query = `${item.nom} ${communeNom}`.trim();
-      const key = `srch:${normalizeText(query)}|${cp}`;
-      if (!cache.has(key)) {
-        const params = new URLSearchParams({ q: query, limit: "1" });
-        if (cp) params.set("postcode", cp);
-        const url = `${BAN_SEARCH_URL}?${params.toString()}`;
-        const json = await fetchJsonWithRetry(url, {}, timeoutMs, 1).catch(() => null);
-        const feat = Array.isArray(json?.features) ? json.features[0] : null;
-        const props = feat?.properties || {};
-        const score = typeof props.score === "number" ? props.score : 0;
-        const label = props.label ? String(props.label).trim() : "";
-        cache.set(
-          key,
-          score >= 0.55 && label && hasStreetAddress(label, communeNom) ? label : ""
-        );
-      }
-      const srchLabel = cache.get(key);
-      if (srchLabel) return srchLabel;
-    }
-
-    return "";
-  }
-
-  const targets = items.filter((it) => !hasStreetAddress(it.adresse, it.commune));
+  const cache = new Map();
+  const targets = items.filter(
+    (it) => !hasStreetAddress(it.adresse, it.commune || communesByInsee.get(it.codeInsee)?.nom || "")
+  );
   let cursor = 0;
+  let enrichedCount = 0;
 
   async function worker() {
     while (cursor < targets.length) {
       const item = targets[cursor++];
-      const resolved = await lookupBan(item);
-      if (resolved) {
-        item.adresse = resolved;
+      const commune = communesByInsee.get(item.codeInsee) || null;
+      const key = hasValidCoords(item.lat, item.lon)
+        ? `rev:${item.lat.toFixed(5)},${item.lon.toFixed(5)}`
+        : `srch:${normalizeText(item.nom)}|${item.codeInsee || ""}`;
+
+      let nextAddress = "";
+      if (cache.has(key)) {
+        nextAddress = cache.get(key);
+      } else {
+        try {
+          nextAddress = await enrichItemAddressWithBan(item, commune);
+        } catch {
+          nextAddress = "";
+        }
+        cache.set(key, nextAddress || "");
+      }
+
+      if (nextAddress && nextAddress !== item.adresse && hasStreetAddress(nextAddress, item.commune || commune?.nom || "")) {
+        item.adresse = nextAddress;
         enrichedCount++;
       }
     }
@@ -1083,7 +1033,7 @@ async function buildDepartment(rawDeptCode, cfg) {
   }
 
   const deduped = dedupeItems(collected);
-  await enrichItemsWithBan(deduped, communesByInsee, cfg);
+  await enrichItemsWithSharedBan(deduped, communesByInsee, cfg);
 
   const grouped = new Map(communes.map((c) => [c.insee, []]));
   const epciByInsee = new Map(communes.map((c) => [c.insee, c.epciCode]));
