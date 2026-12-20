@@ -454,7 +454,35 @@ function isPersonLikeTitle(raw?: string | null): boolean {
   );
 }
 
+function buildServiceHaystack(srv: ServiceItem): string {
+  const sourceText =
+    typeof srv.source === "string"
+      ? srv.source
+      : srv.source && typeof srv.source === "object"
+        ? `${srv.source.type || ""} ${srv.source.url || ""}`
+        : "";
+
+  const horairesText = [
+    ...(Array.isArray(srv.horaires) ? srv.horaires : []),
+    srv.horairesTexte || "",
+    Array.isArray(srv.horairesOuverture)
+      ? srv.horairesOuverture.join(" ")
+      : srv.horairesOuverture || "",
+  ].join(" ");
+
+  return normalizeSearch(
+    `${srv.rpps || ""} ${srv.siret || ""} ${srv.categorie} ${
+      resolveSousType(srv) || ""
+    } ${srv.type || ""} ${srv.famille || ""} ${srv.nom} ${formatCleanAddress(
+      srv.adresse
+    )} ${srv.implantationCommuneNom || ""} ${srv.perimetreDesserte || ""} ${
+      srv.collectiviteCompetente || ""
+    } ${srv.gestionnaire || ""} ${sourceText} ${horairesText}`
+  );
+}
+
 function getMetierSearchLabel(srv: ServiceItem): string | null {
+  if (isPersonLikeTitle(srv.nom)) return null;
   const sousType = resolveSousType(srv);
   if (sousType && !isPersonLikeTitle(sousType)) {
     return sousType;
@@ -1882,38 +1910,14 @@ out center tags;
   }, [selectedCommune]);
 
   const matchesServiceFilters = useCallback(
-    (srv: ServiceItem) => {
+    (srv: ServiceItem, includeTextQuery = true) => {
       if (isNonServiceNaturalArea(srv)) return false;
       if (!serviceMatchesCategory(srv, selectedCategory)) return false;
 
       const q = serviceQuery.trim();
-      if (!q) return true;
+      if (!includeTextQuery || !q) return true;
 
-      const sourceText =
-        typeof srv.source === "string"
-          ? srv.source
-          : srv.source && typeof srv.source === "object"
-            ? `${srv.source.type || ""} ${srv.source.url || ""}`
-            : "";
-
-      const horairesText = [
-        ...(Array.isArray(srv.horaires) ? srv.horaires : []),
-        srv.horairesTexte || "",
-        Array.isArray(srv.horairesOuverture)
-          ? srv.horairesOuverture.join(" ")
-          : srv.horairesOuverture || "",
-      ].join(" ");
-
-      const haystack = normalizeSearch(
-        `${srv.rpps || ""} ${srv.siret || ""} ${srv.categorie} ${
-          resolveSousType(srv) || ""
-        } ${srv.type || ""} ${srv.famille || ""} ${srv.nom} ${formatCleanAddress(
-          srv.adresse
-        )} ${srv.implantationCommuneNom || ""} ${srv.perimetreDesserte || ""} ${
-          srv.collectiviteCompetente || ""
-        } ${srv.gestionnaire || ""} ${sourceText} ${horairesText}`
-      );
-
+      const haystack = buildServiceHaystack(srv);
       const qNorm = normalizeSearch(q);
       return (
         matchesQueryTokens(haystack, q) ||
@@ -1923,193 +1927,216 @@ out center tags;
     [selectedCategory, serviceQuery]
   );
 
-  const { communeServices, effectiveMaxDistanceKm, wasAutoExpanded } = useMemo(() => {
-    if (
-      !selectedCommune ||
-      !communeDetail ||
-      !doesDetailMatchSelectedCommune(communeDetail, selectedCommune)
-    ) {
-      return {
-        communeServices: [] as DisplayServiceItem[],
-        effectiveMaxDistanceKm: maxDistanceKm,
-        wasAutoExpanded: false,
-      };
-    }
+  const buildRankedServices = useCallback(
+    (includeTextQuery: boolean) => {
+      if (
+        !selectedCommune ||
+        !communeDetail ||
+        !doesDetailMatchSelectedCommune(communeDetail, selectedCommune)
+      ) {
+        return {
+          items: [] as DisplayServiceItem[],
+          effectiveMaxDistanceKm: maxDistanceKm,
+          wasAutoExpanded: false,
+        };
+      }
 
-    const refLat = userCoords?.lat ?? selectedCommune.lat;
-    const refLon = userCoords?.lon ?? selectedCommune.lon;
+      const refLat = userCoords?.lat ?? selectedCommune.lat;
+      const refLon = userCoords?.lon ?? selectedCommune.lon;
 
-    const rawInterco = activeEpci?.servicesIntercommunaux || [];
-    const intercoKeys = new Set<string>();
-    for (let i = 0; i < rawInterco.length; i++) {
-      intercoKeys.add(getServiceCanonicalKey(rawInterco[i], i));
-    }
+      const rawInterco = activeEpci?.servicesIntercommunaux || [];
+      const intercoKeys = new Set<string>();
+      for (let i = 0; i < rawInterco.length; i++) {
+        intercoKeys.add(getServiceCanonicalKey(rawInterco[i], i));
+      }
 
-    const payloads: CommuneDetailPayload[] = [
-      communeDetail,
-      ...(liveCommuneMairies &&
-      doesDetailMatchSelectedCommune(liveCommuneMairies, selectedCommune)
-        ? [liveCommuneMairies]
-        : []),
-      ...neighborDetails.filter((d) => d.insee !== communeDetail.insee),
-    ];
+      const payloads: CommuneDetailPayload[] = [
+        communeDetail,
+        ...(liveCommuneMairies &&
+        doesDetailMatchSelectedCommune(liveCommuneMairies, selectedCommune)
+          ? [liveCommuneMairies]
+          : []),
+        ...neighborDetails.filter((d) => d.insee !== communeDetail.insee),
+      ];
 
-    const candidates: DisplayServiceItem[] = [];
-    for (const payload of payloads) {
-      const originInsee = (payload.insee || "").trim();
-      const originNom = payload.nom || "";
-      const originCp = payload.codePostal || "";
+      const candidates: DisplayServiceItem[] = [];
+      for (const payload of payloads) {
+        const originInsee = (payload.insee || "").trim();
+        const originNom = payload.nom || "";
+        const originCp = payload.codePostal || "";
 
-      for (let i = 0; i < (payload.services || []).length; i++) {
-        const srv = payload.services[i];
-        if (!matchesServiceFilters(srv)) continue;
+        for (let i = 0; i < (payload.services || []).length; i++) {
+          const srv = payload.services[i];
+          if (!matchesServiceFilters(srv, includeTextQuery)) continue;
 
-        const implInsee = srv.implantationCommuneInsee || originInsee;
-        const implNom = srv.implantationCommuneNom || originNom;
-        const isOnCommune = isServiceOnSelectedCommune(
-          {
+          const implInsee = srv.implantationCommuneInsee || originInsee;
+          const implNom = srv.implantationCommuneNom || originNom;
+          const isOnCommune = isServiceOnSelectedCommune(
+            {
+              implantationCommuneInsee: implInsee,
+              implantationCommuneNom: implNom,
+              communeOrigineInsee: originInsee,
+              communeOrigineNom: originNom,
+            },
+            selectedCommune
+          );
+
+          const targetLat =
+            typeof srv.latitude === "number" ? srv.latitude : payload.lat;
+          const targetLon =
+            typeof srv.longitude === "number" ? srv.longitude : payload.lon;
+
+          const computedKm = distanceKm(refLat, refLon, targetLat, targetLon);
+          const distKm = isOnCommune
+            ? Number.isFinite(computedKm)
+              ? Math.min(computedKm, 0.4)
+              : 0
+            : Number.isFinite(computedKm)
+              ? computedKm
+              : typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)
+                ? srv.distanceKm
+                : Number.POSITIVE_INFINITY;
+
+          candidates.push({
+            ...srv,
             implantationCommuneInsee: implInsee,
             implantationCommuneNom: implNom,
-            communeOrigineInsee: originInsee,
             communeOrigineNom: originNom,
-          },
-          selectedCommune
-        );
-
-        const targetLat =
-          typeof srv.latitude === "number" ? srv.latitude : payload.lat;
-        const targetLon =
-          typeof srv.longitude === "number" ? srv.longitude : payload.lon;
-
-        const computedKm = distanceKm(refLat, refLon, targetLat, targetLon);
-        const distKm = isOnCommune
-          ? Number.isFinite(computedKm)
-            ? Math.min(computedKm, 0.4)
-            : 0
-          : Number.isFinite(computedKm)
-            ? computedKm
-            : typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)
-              ? srv.distanceKm
-              : Number.POSITIVE_INFINITY;
-
-        candidates.push({
-          ...srv,
-          implantationCommuneInsee: implInsee,
-          implantationCommuneNom: implNom,
-          communeOrigineNom: originNom,
-          communeOrigineCp: originCp,
-          communeOrigineInsee: originInsee,
-          niveauAffichage: isOnCommune ? 1 : 2,
-          isIntercommunalManaged: intercoKeys.has(
-            getServiceCanonicalKey(srv, i)
-          ),
-          distanceDepuisSelectionKm: distKm,
-        });
-      }
-    }
-
-    const dedupedAll = dedupeDisplayServices(candidates);
-
-    const qNorm = normalizeSearch(serviceQuery);
-    const getMatchScore = (item: DisplayServiceItem) => {
-      if (!qNorm) return 0;
-      const titleNorm = normalizeSearch(item.nom);
-      const subNorm = normalizeSearch(resolveSousType(item) || "");
-      if (titleNorm.startsWith(qNorm) || subNorm.startsWith(qNorm)) return 0;
-      if (titleNorm.includes(qNorm) || subNorm.includes(qNorm)) return 1;
-      return 2;
-    };
-
-    const isMairieFilter = normalizeCategoryKey(selectedCategory) === "mairie";
-
-    dedupedAll.sort((a, b) => {
-      const sA = getMatchScore(a);
-      const sB = getMatchScore(b);
-      if (sA !== sB) return sA - sB;
-
-      const onCommuneA = isServiceOnSelectedCommune(a, selectedCommune) ? 0 : 1;
-      const onCommuneB = isServiceOnSelectedCommune(b, selectedCommune) ? 0 : 1;
-      if (onCommuneA !== onCommuneB) return onCommuneA - onCommuneB;
-
-      if (isMairieFilter) {
-        const mA = getMairieRank(a);
-        const mB = getMairieRank(b);
-        if (mA !== mB) return mA - mB;
+            communeOrigineCp: originCp,
+            communeOrigineInsee: originInsee,
+            niveauAffichage: isOnCommune ? 1 : 2,
+            isIntercommunalManaged: intercoKeys.has(
+              getServiceCanonicalKey(srv, i)
+            ),
+            distanceDepuisSelectionKm: distKm,
+          });
+        }
       }
 
-      const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      if (Math.abs(dA - dB) > 0.05) {
-        return dA - dB;
-      }
-      return formatDisplayTitle(a.nom).localeCompare(
-        formatDisplayTitle(b.nom),
-        "fr"
-      );
-    });
+      const dedupedAll = dedupeDisplayServices(candidates);
 
-    if (typeof maxDistanceKm !== "number") {
-      return {
-        communeServices: dedupedAll,
-        effectiveMaxDistanceKm: null,
-        wasAutoExpanded: false,
+      const qNorm = normalizeSearch(serviceQuery);
+      const getMatchScore = (item: DisplayServiceItem) => {
+        if (!includeTextQuery || !qNorm) return 0;
+        const titleNorm = normalizeSearch(item.nom);
+        const subNorm = normalizeSearch(resolveSousType(item) || "");
+        if (titleNorm.startsWith(qNorm) || subNorm.startsWith(qNorm)) return 0;
+        if (titleNorm.includes(qNorm) || subNorm.includes(qNorm)) return 1;
+        return 2;
       };
-    }
 
-    const catKey = normalizeCategoryKey(selectedCategory);
-    const canAutoExpand = AUTO_EXPAND_CATEGORIES.has(catKey);
-    let currentLimit = maxDistanceKm;
-    const filterByLimit = (limit: number) =>
-      dedupedAll.filter((item) => {
-        if (isServiceOnSelectedCommune(item, selectedCommune)) return true;
-        return (
-          typeof item.distanceDepuisSelectionKm === "number" &&
-          Number.isFinite(item.distanceDepuisSelectionKm) &&
-          item.distanceDepuisSelectionKm <= limit
+      const isMairieFilter = normalizeCategoryKey(selectedCategory) === "mairie";
+
+      dedupedAll.sort((a, b) => {
+        const sA = getMatchScore(a);
+        const sB = getMatchScore(b);
+        if (sA !== sB) return sA - sB;
+
+        const onCommuneA = isServiceOnSelectedCommune(a, selectedCommune) ? 0 : 1;
+        const onCommuneB = isServiceOnSelectedCommune(b, selectedCommune) ? 0 : 1;
+        if (onCommuneA !== onCommuneB) return onCommuneA - onCommuneB;
+
+        if (isMairieFilter) {
+          const mA = getMairieRank(a);
+          const mB = getMairieRank(b);
+          if (mA !== mB) return mA - mB;
+        }
+
+        const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+        const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+        if (Math.abs(dA - dB) > 0.05) {
+          return dA - dB;
+        }
+        return formatDisplayTitle(a.nom).localeCompare(
+          formatDisplayTitle(b.nom),
+          "fr"
         );
       });
 
-    let filtered = filterByLimit(currentLimit);
-
-    if (filtered.length === 0 && canAutoExpand && dedupedAll.length > 0) {
-      const maxExpandKm = UI_LIMITS.maxExpandDistanceKm;
-      const stepKm = UI_LIMITS.expandStepKm;
-      while (filtered.length === 0 && currentLimit < maxExpandKm) {
-        currentLimit += stepKm;
-        filtered = filterByLimit(currentLimit);
+      if (typeof maxDistanceKm !== "number") {
+        return {
+          items: dedupedAll,
+          effectiveMaxDistanceKm: null,
+          wasAutoExpanded: false,
+        };
       }
-    }
 
+      const catKey = normalizeCategoryKey(selectedCategory);
+      const canAutoExpand = AUTO_EXPAND_CATEGORIES.has(catKey);
+      let currentLimit = maxDistanceKm;
+      const filterByLimit = (limit: number) =>
+        dedupedAll.filter((item) => {
+          if (isServiceOnSelectedCommune(item, selectedCommune)) return true;
+          return (
+            typeof item.distanceDepuisSelectionKm === "number" &&
+            Number.isFinite(item.distanceDepuisSelectionKm) &&
+            item.distanceDepuisSelectionKm <= limit
+          );
+        });
+
+      let filtered = filterByLimit(currentLimit);
+
+      if (filtered.length === 0 && canAutoExpand && dedupedAll.length > 0) {
+        const maxExpandKm = UI_LIMITS.maxExpandDistanceKm;
+        const stepKm = UI_LIMITS.expandStepKm;
+        while (filtered.length === 0 && currentLimit < maxExpandKm) {
+          currentLimit += stepKm;
+          filtered = filterByLimit(currentLimit);
+        }
+      }
+
+      return {
+        items: filtered,
+        effectiveMaxDistanceKm: currentLimit,
+        wasAutoExpanded: currentLimit > maxDistanceKm && filtered.length > 0,
+      };
+    },
+    [
+      selectedCommune,
+      communeDetail,
+      liveCommuneMairies,
+      neighborDetails,
+      activeEpci,
+      userCoords,
+      selectedCategory,
+      serviceQuery,
+      maxDistanceKm,
+      matchesServiceFilters,
+    ]
+  );
+
+  const { communeServices, effectiveMaxDistanceKm, wasAutoExpanded } = useMemo(() => {
+    const res = buildRankedServices(true);
     return {
-      communeServices: filtered,
-      effectiveMaxDistanceKm: currentLimit,
-      wasAutoExpanded: currentLimit > maxDistanceKm && filtered.length > 0,
+      communeServices: res.items,
+      effectiveMaxDistanceKm: res.effectiveMaxDistanceKm,
+      wasAutoExpanded: res.wasAutoExpanded,
     };
-  }, [
-    selectedCommune,
-    communeDetail,
-    liveCommuneMairies,
-    neighborDetails,
-    activeEpci,
-    userCoords,
-    selectedCategory,
-    serviceQuery,
-    maxDistanceKm,
-    matchesServiceFilters,
-  ]);
+  }, [buildRankedServices]);
+
+  const suggestionPoolServices = useMemo(() => {
+    return buildRankedServices(false).items;
+  }, [buildRankedServices]);
 
   const metierIndex = useMemo(() => {
     if (!selectedCommune || !communeDetail) return [];
     const map = new Map<
       string,
-      { label: string; meta: string; distanceKm: number; count: number }
+      {
+        label: string;
+        meta: string;
+        distanceKm: number;
+        count: number;
+        haystack: string;
+      }
     >();
 
-    for (const item of communeServices) {
+    for (const item of suggestionPoolServices) {
       const label = getMetierSearchLabel(item);
       if (!label) continue;
       const normLabel = normalizeSearch(label);
       const dist = item.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      const itemHaystack = buildServiceHaystack(item);
       const prev = map.get(normLabel);
       if (!prev) {
         map.set(normLabel, {
@@ -2117,14 +2144,16 @@ out center tags;
           meta: item.categorie,
           distanceKm: dist,
           count: 1,
+          haystack: itemHaystack,
         });
       } else {
         prev.count += 1;
         if (dist < prev.distanceKm) prev.distanceKm = dist;
+        prev.haystack = `${prev.haystack} ${itemHaystack}`;
       }
     }
     return Array.from(map.values());
-  }, [communeServices, communeDetail, selectedCommune]);
+  }, [suggestionPoolServices, communeDetail, selectedCommune]);
 
   const searchSuggestions = useMemo<SuggestionItem[]>(() => {
     const qNorm = normalizeSearch(serviceQuery);
@@ -2133,9 +2162,26 @@ out center tags;
     return metierIndex
       .filter((entry) => {
         const n = normalizeSearch(entry.label);
-        return n.includes(qNorm) || matchesQueryTokens(n, serviceQuery);
+        return (
+          n.includes(qNorm) ||
+          matchesQueryTokens(n, serviceQuery) ||
+          matchesQueryTokens(entry.haystack, serviceQuery) ||
+          (qNorm.length >= 2 && entry.haystack.includes(qNorm))
+        );
       })
       .sort((a, b) => {
+        const aLabelMatch =
+          normalizeSearch(a.label).includes(qNorm) ||
+          matchesQueryTokens(normalizeSearch(a.label), serviceQuery)
+            ? 0
+            : 1;
+        const bLabelMatch =
+          normalizeSearch(b.label).includes(qNorm) ||
+          matchesQueryTokens(normalizeSearch(b.label), serviceQuery)
+            ? 0
+            : 1;
+        if (aLabelMatch !== bLabelMatch) return aLabelMatch - bLabelMatch;
+
         const aStarts = normalizeSearch(a.label).startsWith(qNorm) ? 0 : 1;
         const bStarts = normalizeSearch(b.label).startsWith(qNorm) ? 0 : 1;
         if (aStarts !== bStarts) return aStarts - bStarts;
