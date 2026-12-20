@@ -19,6 +19,19 @@ async function loadConfig() {
   throw new Error(`Configuration introuvable : ${CONFIG_CANDIDATES.join(" ou ")}`);
 }
 
+function parseCliArgs(argv) {
+  let checkInsee = "";
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "--check" && argv[i + 1]) {
+      checkInsee = String(argv[++i]).trim().toUpperCase();
+    } else if (arg.startsWith("--check=")) {
+      checkInsee = arg.slice("--check=".length).trim().toUpperCase();
+    }
+  }
+  return { checkInsee };
+}
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -45,6 +58,10 @@ function compactObject(obj) {
     }
   }
   return out;
+}
+
+function isSourceEnabled(cfg, sourceKey) {
+  return Boolean(cfg?.sources?.[sourceKey]?.enabled);
 }
 
 async function resolveDepartments(cfg) {
@@ -361,6 +378,99 @@ async function fetchSireneHealthForCommune(commune, allowedInsee, cfg) {
   return out;
 }
 
+async function fetchLaposteCommune(commune, cfg) {
+  const src = cfg.sources?.laposte;
+  if (!cfg.endpoints?.laposteRecords) return [];
+  const field = src?.queryField || "code_insee_commune";
+  const url =
+    `${cfg.endpoints.laposteRecords}?` +
+    new URLSearchParams({
+      where: `${field}="${commune.insee}"`,
+      limit: String(cfg.limits.servicePublicPageLimit),
+    }).toString();
+
+  const json = await fetchJsonWithRetry(url, {}, cfg.limits.requestTimeoutMs, cfg.limits.maxRetries);
+  const rows = Array.isArray(json?.results) ? json.results : [];
+  return rows
+    .map((r, i) => {
+      const nom = String(r.nom || r.libelle_du_site || "").trim();
+      if (!nom) return null;
+      return compactObject({
+        id: `laposte-${r.identifiant || r.id || i}`,
+        category: "poste",
+        sousType: r.type_de_site || r.caracteristique_du_site || undefined,
+        nom,
+        adresse: String(r.adresse || "").trim(),
+        commune: String(r.commune || commune.nom).trim(),
+        codeInsee: commune.insee,
+        lat: typeof r.latitude === "number" ? r.latitude : null,
+        lon: typeof r.longitude === "number" ? r.longitude : null,
+        sourceLabel: src?.label || "La Poste",
+      });
+    })
+    .filter(Boolean);
+}
+
+async function fetchSinoeCommune(commune, cfg) {
+  const src = cfg.sources?.sinoe;
+  const datasetId = src?.datasetId;
+  if (!cfg.endpoints?.ademeDataFair || !datasetId) return [];
+  const url =
+    `${cfg.endpoints.ademeDataFair}/${encodeURIComponent(datasetId)}/lines?` +
+    new URLSearchParams({
+      size: String(cfg.limits.servicePublicPageLimit),
+      q: commune.nom,
+    }).toString();
+
+  const json = await fetchJsonWithRetry(url, {}, cfg.limits.requestTimeoutMs, cfg.limits.maxRetries);
+  const rows = Array.isArray(json?.results) ? json.results : [];
+  return rows
+    .map((r, i) => {
+      const nom = String(r.Nom || r.nom || r.Libelle || "").trim();
+      if (!nom) return null;
+      return compactObject({
+        id: `sinoe-${r._id || r.id || i}`,
+        category: "decheterie",
+        nom,
+        adresse: String(r.Adresse || r.adresse || "").trim(),
+        commune: commune.nom,
+        codeInsee: commune.insee,
+        sourceLabel: src?.label || "SINOE ADEME",
+      });
+    })
+    .filter(Boolean);
+}
+
+async function fetchCultureCommune(commune, cfg) {
+  const src = cfg.sources?.culture;
+  const datasetId = src?.datasetId;
+  if (!cfg.endpoints?.cultureRecords || !datasetId) return [];
+  const url =
+    `${cfg.endpoints.cultureRecords}/${encodeURIComponent(datasetId)}/records?` +
+    new URLSearchParams({
+      where: `search(commune, "${commune.nom}")`,
+      limit: String(cfg.limits.servicePublicPageLimit),
+    }).toString();
+
+  const json = await fetchJsonWithRetry(url, {}, cfg.limits.requestTimeoutMs, cfg.limits.maxRetries);
+  const rows = Array.isArray(json?.results) ? json.results : [];
+  return rows
+    .map((r, i) => {
+      const nom = String(r.nom_officiel || r.nom || "").trim();
+      if (!nom) return null;
+      return compactObject({
+        id: `culture-${r.identifiant || i}`,
+        category: "culture",
+        nom,
+        adresse: String(r.adresse || "").trim(),
+        commune: String(r.commune || commune.nom).trim(),
+        codeInsee: commune.insee,
+        sourceLabel: src?.label || "data.culture.gouv.fr",
+      });
+    })
+    .filter(Boolean);
+}
+
 function dedupeItems(items) {
   const seen = new Set();
   const out = [];
@@ -376,6 +486,48 @@ function dedupeItems(items) {
     out.push(item);
   }
   return out;
+}
+
+async function runCheckMode(insee, cfg) {
+  const deptCode = normalizeDeptCode(insee.slice(0, 2));
+  const communes = await fetchCommunesDept(deptCode, cfg);
+  const commune = communes.find((c) => c.insee === insee) || {
+    insee,
+    nom: insee,
+    codePostal: "",
+    lat: 0,
+    lon: 0,
+  };
+  const allowedInsee = new Set(communes.map((c) => c.insee));
+  const sampleLimit = cfg.limits?.checkSampleLimit || 5;
+
+  console.log(`[check] Commune cible : ${commune.nom} (${commune.insee}, CP ${commune.codePostal || "n/a"})`);
+
+  const probes = [
+    ["servicePublic", () => fetchServicePublicDept(deptCode, cfg.servicePublicFilters.mairie, "mairie", "Service-Public", cfg)],
+    ["overpass", () => fetchOverpassDept([commune], cfg.overpassSelectors.decheterie, "decheterie", "OpenStreetMap", cfg)],
+    ["sirene", () => fetchSireneHealthForCommune(commune, allowedInsee, cfg)],
+    ["laposte", () => fetchLaposteCommune(commune, cfg)],
+    ["sinoe", () => fetchSinoeCommune(commune, cfg)],
+    ["culture", () => fetchCultureCommune(commune, cfg)],
+  ];
+
+  for (const [key, fn] of probes) {
+    const enabled = isSourceEnabled(cfg, key);
+    const t0 = Date.now();
+    try {
+      const rows = await fn();
+      const ms = Date.now() - t0;
+      console.log(
+        `[check] ${key} (enabled=${enabled}) : OK en ${ms}ms — ${rows.length} entrées | exemple=${JSON.stringify(
+          rows.slice(0, Math.min(1, sampleLimit))[0] || null
+        )}`
+      );
+    } catch (err) {
+      const ms = Date.now() - t0;
+      console.warn(`[check] ${key} (enabled=${enabled}) : ERREUR en ${ms}ms — ${err.message}`);
+    }
+  }
 }
 
 async function buildDepartment(rawDeptCode, cfg) {
@@ -406,60 +558,91 @@ async function buildDepartment(rawDeptCode, cfg) {
 
   const collected = [];
 
-  for (const [category, filterExpr] of Object.entries(cfg.servicePublicFilters)) {
-    try {
-      const rows = await fetchServicePublicDept(
-        deptCode,
-        filterExpr,
-        category,
-        "Service-Public",
-        cfg
-      );
-      collected.push(...rows);
-    } catch (err) {
-      console.warn(`[territoire] ${deptCode} · sp-${category} ignoré: ${err.message}`);
+  if (isSourceEnabled(cfg, "servicePublic")) {
+    for (const [category, filterExpr] of Object.entries(cfg.servicePublicFilters)) {
+      try {
+        const rows = await fetchServicePublicDept(
+          deptCode,
+          filterExpr,
+          category,
+          cfg.sources.servicePublic?.label || "Service-Public",
+          cfg
+        );
+        collected.push(...rows);
+      } catch (err) {
+        console.warn(`[territoire] ${deptCode} · sp-${category} ignoré: ${err.message}`);
+      }
     }
   }
 
-  for (const [category, selectors] of Object.entries(cfg.overpassSelectors)) {
-    try {
-      const rows = await fetchOverpassDept(
-        communes,
-        selectors,
-        category,
-        "OpenStreetMap",
-        cfg
-      );
-      collected.push(...rows);
-    } catch (err) {
-      console.warn(`[territoire] ${deptCode} · osm-${category} ignoré: ${err.message}`);
+  if (isSourceEnabled(cfg, "overpass")) {
+    for (const [category, selectors] of Object.entries(cfg.overpassSelectors)) {
+      try {
+        const rows = await fetchOverpassDept(
+          communes,
+          selectors,
+          category,
+          cfg.sources.overpass?.label || "OpenStreetMap",
+          cfg
+        );
+        collected.push(...rows);
+      } catch (err) {
+        console.warn(`[territoire] ${deptCode} · osm-${category} ignoré: ${err.message}`);
+      }
     }
   }
 
-  const cpTargets = new Map();
-  for (const c of communes) {
-    if (c.codePostal && !cpTargets.has(c.codePostal)) {
-      cpTargets.set(c.codePostal, c);
+  if (isSourceEnabled(cfg, "sirene")) {
+    const cpTargets = new Map();
+    for (const c of communes) {
+      if (c.codePostal && !cpTargets.has(c.codePostal)) {
+        cpTargets.set(c.codePostal, c);
+      }
     }
-  }
-  const cpList = Array.from(cpTargets.values());
-  let cursor = 0;
+    const cpList = Array.from(cpTargets.values());
+    let cursor = 0;
 
-  async function sireneWorker() {
-    while (cursor < cpList.length) {
-      const c = cpList[cursor++];
-      const rows = await fetchSireneHealthForCommune(c, allowedInsee, cfg);
-      collected.push(...rows);
-      await sleep(cfg.limits.sireneWorkerDelayMs);
+    async function sireneWorker() {
+      while (cursor < cpList.length) {
+        const c = cpList[cursor++];
+        const rows = await fetchSireneHealthForCommune(c, allowedInsee, cfg);
+        collected.push(...rows);
+        await sleep(cfg.limits.sireneWorkerDelayMs);
+      }
     }
+
+    await Promise.all(
+      Array.from(
+        { length: Math.min(cfg.limits.sireneConcurrency, cpList.length) },
+        () => sireneWorker()
+      )
+    );
   }
 
-  await Promise.all(
-    Array.from(
-      { length: Math.min(cfg.limits.sireneConcurrency, cpList.length) },
-      () => sireneWorker()
-    )
-  );
+  const extraWorkers = [
+    ["laposte", fetchLaposteCommune],
+    ["sinoe", fetchSinoeCommune],
+    ["culture", fetchCultureCommune],
+  ].filter(([key]) => isSourceEnabled(cfg, key));
+
+  for (const [key, fn] of extraWorkers) {
+    let cursor = 0;
+    async function worker() {
+      while (cursor < communes.length) {
+        const c = communes[cursor++];
+        try {
+          const rows = await fn(c, cfg);
+          collected.push(...rows);
+        } catch (err) {
+          console.warn(`[territoire] ${deptCode} · ${key} (${c.insee}) ignoré: ${err.message}`);
+        }
+        await sleep(cfg.limits.sireneWorkerDelayMs);
+      }
+    }
+    await Promise.all(
+      Array.from({ length: Math.min(cfg.limits.sireneConcurrency, communes.length) }, () => worker())
+    );
+  }
 
   const grouped = new Map(communes.map((c) => [c.insee, []]));
   const epciByInsee = new Map(communes.map((c) => [c.insee, c.epciCode]));
@@ -480,7 +663,14 @@ async function buildDepartment(rawDeptCode, cfg) {
 }
 
 async function main() {
+  const { checkInsee } = parseCliArgs(process.argv.slice(2));
   const cfg = await loadConfig();
+
+  if (checkInsee) {
+    await runCheckMode(checkInsee, cfg);
+    return;
+  }
+
   const departments = await resolveDepartments(cfg);
   for (const deptCode of departments) {
     await buildDepartment(deptCode, cfg);
