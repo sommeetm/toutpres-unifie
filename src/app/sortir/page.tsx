@@ -505,6 +505,22 @@ function formatCleanAddress(raw?: string | null): string {
   return trimmed.replace(/\s+/g, " ").trim();
 }
 
+function hasStreetAddress(cleanAddress: string, communeNom?: string): boolean {
+  const norm = normalizeSearch(cleanAddress);
+  if (!norm) return false;
+
+  const withoutCp = norm.replace(/\b\d{5}\b/g, " ").trim();
+  const normCommune = normalizeSearch(communeNom || "");
+  const withoutCommune = normCommune
+    ? withoutCp.replace(new RegExp(`\\b${normCommune}\\b`, "g"), " ").trim()
+    : withoutCp;
+
+  if (!withoutCommune) return false;
+  return /\b(rue|avenue|av|boulevard|bd|bvd|route|rte|place|pl|chemin|chem|impasse|imp|allee|all|quai|qu|square|sq|cours|passage|clos|sentier|voie|lotissement|za|zi|parc)\b/.test(
+    withoutCommune
+  );
+}
+
 function normalizeAddressForDedupe(raw?: string | null): string {
   let s = normalizeSearch(formatCleanAddress(raw));
   if (!s) return "";
@@ -850,8 +866,22 @@ function normalizeExternalUrl(raw?: string | null): string | null {
 
 function buildDirectionsUrl(
   serviceName: string,
-  address?: string
+  address?: string,
+  latitude?: number | null,
+  longitude?: number | null
 ): string | null {
+  if (
+    typeof latitude === "number" &&
+    typeof longitude === "number" &&
+    Number.isFinite(latitude) &&
+    Number.isFinite(longitude) &&
+    (latitude !== 0 || longitude !== 0)
+  ) {
+    return `${UI_ENDPOINTS.googleMapsSearch}${encodeURIComponent(
+      `${latitude},${longitude}`
+    )}`;
+  }
+
   const cleanAddress = formatCleanAddress(address);
   const query = cleanAddress
     ? `${serviceName}, ${cleanAddress}`
@@ -1068,10 +1098,25 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
   const cleanUrl = normalizeExternalUrl(srv.siteWeb);
   const thumbUrl = !imgFailed ? normalizeExternalUrl(srv.imageUrl) : null;
   const cleanAddress = formatCleanAddress(srv.adresse);
-  const directionsUrl = buildDirectionsUrl(displayTitle, cleanAddress);
-  const phoneHref = normalizePhoneHref(srv.telephone);
   const communeImplantation =
     srv.implantationCommuneNom || srv.communeOrigineNom || "";
+  const streetOk = hasStreetAddress(cleanAddress, communeImplantation);
+  const addressDisplay = cleanAddress
+    ? streetOk
+      ? cleanAddress
+      : `Secteur ${cleanAddress}`
+    : "Adresse à préciser";
+  const directionsUrl = buildDirectionsUrl(
+    displayTitle,
+    cleanAddress,
+    srv.latitude,
+    srv.longitude
+  );
+  const phoneHref = normalizePhoneHref(srv.telephone);
+  const isIncomplete = !phoneHref || !streetOk;
+  const proposeHref = `${UI_PATHS.proposeRoute}?nom=${encodeURIComponent(
+    displayTitle
+  )}&commune=${encodeURIComponent(formatDisplayTitle(communeImplantation))}`;
   const isNearbyService = Boolean(
     communeImplantation &&
       srv.implantationCommuneInsee &&
@@ -1112,9 +1157,14 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
                 {displaySousType}
               </p>
             )}
-            {cleanAddress && (
-              <p className="text-small text-ink-soft mt-0.5">{cleanAddress}</p>
-            )}
+            <p className="text-small text-ink-soft mt-0.5">
+              {addressDisplay}
+              {!streetOk && (
+                <span className="ml-1.5 text-xs text-ink-soft/80">
+                  (n°/rue non renseigné)
+                </span>
+              )}
+            </p>
           </div>
         </div>
 
@@ -1136,52 +1186,87 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
         horairesOuverture={srv.horairesOuverture}
       />
 
-      {(phoneHref || directionsUrl) && (
+      {phoneHref && directionsUrl ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
-          {phoneHref ? (
-            <a
-              href={`tel:${phoneHref}`}
-              className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
-            >
-              <Phone className="w-4 h-4 shrink-0" aria-hidden />
-              <span>Appeler</span>
-            </a>
-          ) : (
-            <span
-              aria-disabled="true"
-              className="min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-sable border border-line text-ink-soft text-small font-display font-bold"
-            >
-              <Phone className="w-4 h-4 shrink-0 opacity-60" aria-hidden />
-              <span>N° indisponible</span>
-            </span>
-          )}
-          {directionsUrl && (
-            <a
-              href={directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary-tint text-primary text-small font-display font-bold hover:opacity-95 transition ${focusClass}`}
-            >
-              <Navigation className="w-4 h-4 shrink-0" aria-hidden />
-              <span>Itinéraire</span>
-            </a>
-          )}
+          <a
+            href={`tel:${phoneHref}`}
+            className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
+          >
+            <Phone className="w-4 h-4 shrink-0" aria-hidden />
+            <span>Appeler</span>
+          </a>
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary-tint text-primary text-small font-display font-bold hover:opacity-95 transition ${focusClass}`}
+          >
+            <Navigation className="w-4 h-4 shrink-0" aria-hidden />
+            <span>Itinéraire</span>
+          </a>
         </div>
-      )}
-
-      {cleanUrl && (
-        <div className="pt-2 border-t border-line flex flex-wrap items-center gap-4 text-small">
+      ) : phoneHref ? (
+        <div className="pt-0.5">
+          <a
+            href={`tel:${phoneHref}`}
+            className={`w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
+          >
+            <Phone className="w-4 h-4 shrink-0" aria-hidden />
+            <span>Appeler</span>
+          </a>
+        </div>
+      ) : directionsUrl ? (
+        <div className="pt-0.5">
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary-tint text-primary text-small font-display font-bold hover:opacity-95 transition ${focusClass}`}
+          >
+            <Navigation className="w-4 h-4 shrink-0" aria-hidden />
+            <span>Itinéraire</span>
+          </a>
+        </div>
+      ) : cleanUrl ? (
+        <div className="pt-0.5">
           <a
             href={cleanUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`min-h-11 inline-flex items-center gap-1 font-semibold text-primary hover:underline rounded ${focusClass}`}
+            className={`w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
           >
             <span>Site officiel</span>
-            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
+            <ExternalLink className="w-4 h-4 shrink-0" aria-hidden />
           </a>
         </div>
-      )}
+      ) : null}
+
+      {(cleanUrl && (phoneHref || directionsUrl)) || isIncomplete ? (
+        <div className="pt-2 border-t border-line flex flex-wrap items-center justify-between gap-3 text-small">
+          {cleanUrl && (phoneHref || directionsUrl) ? (
+            <a
+              href={cleanUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`min-h-10 inline-flex items-center gap-1 font-semibold text-primary hover:underline rounded ${focusClass}`}
+            >
+              <span>Site officiel</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
+            </a>
+          ) : (
+            <span />
+          )}
+
+          {isIncomplete && (
+            <Link
+              href={proposeHref}
+              className={`min-h-10 inline-flex items-center gap-1 text-xs font-semibold text-ink-soft hover:text-primary hover:underline rounded ${focusClass}`}
+            >
+              <span>Compléter cette fiche</span>
+            </Link>
+          )}
+        </div>
+      ) : null}
     </article>
   );
 }
