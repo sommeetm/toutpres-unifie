@@ -53,8 +53,9 @@ jobs:
           path: |
             data/cache
             .cache/territoire
-          key: territoire-cache-${{ runner.os }}-${{ github.run_id }}
+          key: territoire-cache-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-${{ github.run_number }}
           restore-keys: |
+            territoire-cache-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-
             territoire-cache-${{ runner.os }}-
 
       - name: Installer les dépendances
@@ -152,24 +153,26 @@ jobs:
               const idx = path.join(root, d, "index.json");
               if (fs.existsSync(idx)) {
                 const parsed = JSON.parse(fs.readFileSync(idx, "utf8"));
-                if (!Array.isArray(parsed.communes)) {
-                  throw new Error(`Index invalide dans ${idx}`);
+                if (!Array.isArray(parsed.communes) || parsed.communes.length === 0) {
+                  throw new Error(`Index invalide ou vide dans ${idx}`);
                 }
               }
               const communesDir = path.join(root, d, "communes");
               let dechCount = 0;
+              let totalServices = 0;
               if (fs.existsSync(communesDir)) {
                 for (const file of fs.readdirSync(communesDir)) {
                   if (!file.endsWith(".json")) continue;
                   const payload = JSON.parse(fs.readFileSync(path.join(communesDir, file), "utf8"));
                   if (Array.isArray(payload.services)) {
+                    totalServices += payload.services.length;
                     dechCount += payload.services.filter(
                       (s) => s.collecteur === "decheteries" || /d[eé]ch[eè]ter/i.test(s.categorie || "")
                     ).length;
                   }
                 }
               }
-              console.log(`[Validation] ${d} : ${dechCount} entrée(s) déchèterie.`);
+              console.log(`[Validation] ${d} : ${totalServices} service(s), ${dechCount} entrée(s) déchèterie.`);
             }
             console.log(`Validation JSON OK (${dirs.length} département(s) vérifié(s)).`);
           '
