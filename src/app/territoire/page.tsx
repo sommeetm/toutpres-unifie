@@ -415,6 +415,13 @@ function isNonServiceNaturalArea(srv: ServiceItem): boolean {
   return false;
 }
 
+function isNonDiffusibleService(srv: ServiceItem): boolean {
+  const combined = normalizeSearch(
+    `${srv.nom || ""} ${srv.adresse || ""} ${srv.sousType || ""}`
+  );
+  return /\bnon[-\s]?diffusible\b/.test(combined);
+}
+
 function resolveSousType(
   srv: Pick<ServiceItem, "categorie" | "nom" | "sousType" | "type" | "adresse">
 ): string | null {
@@ -482,7 +489,7 @@ function buildServiceHaystack(srv: ServiceItem): string {
 }
 
 function getMetierSearchLabel(srv: ServiceItem): string | null {
-  if (isPersonLikeTitle(srv.nom)) return null;
+  if (isNonDiffusibleService(srv) || isPersonLikeTitle(srv.nom)) return null;
   const sousType = resolveSousType(srv);
   if (sousType && !isPersonLikeTitle(sousType)) {
     return sousType;
@@ -1911,7 +1918,9 @@ out center tags;
 
   const matchesServiceFilters = useCallback(
     (srv: ServiceItem, includeTextQuery = true) => {
-      if (isNonServiceNaturalArea(srv)) return false;
+      if (isNonServiceNaturalArea(srv) || isNonDiffusibleService(srv)) {
+        return false;
+      }
       if (!serviceMatchesCategory(srv, selectedCategory)) return false;
 
       const q = serviceQuery.trim();
