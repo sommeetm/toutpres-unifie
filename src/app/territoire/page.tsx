@@ -429,6 +429,32 @@ function resolveSousType(
   return null;
 }
 
+function isPersonLikeTitle(raw?: string | null): boolean {
+  const s = String(raw || "").trim();
+  if (!s) return false;
+  if (
+    /\b(mairie|hotel de ville|centre|cabinet|maison|clinique|hopital|pharmacie|laboratoire|office|camping|musee|bibliotheque|mediatheque|cinema|theatre|gendarmerie|commissariat|police|poste|prefecture|tribunal|decheterie|france services|selarl|scp|scm)\b/i.test(
+      normalizeSearch(s)
+    )
+  ) {
+    return false;
+  }
+  const parts = s.split(/\s+/).filter(Boolean);
+  return parts.length >= 2 && parts.length <= 4 && !/\d/.test(s);
+}
+
+function getMetierSearchLabel(srv: ServiceItem): string | null {
+  const sousType = resolveSousType(srv);
+  if (sousType && !isPersonLikeTitle(sousType)) {
+    return sousType;
+  }
+  const cat = (srv.categorie || "").trim();
+  if (cat && normalizeSearch(cat) !== "sante") {
+    return formatDisplayTitle(cat);
+  }
+  return null;
+}
+
 function formatCleanAddress(raw?: string | null): string {
   if (!raw) return "";
   const trimmed = String(raw).trim();
@@ -1829,14 +1855,6 @@ out center tags;
       const q = serviceQuery.trim();
       if (!q) return true;
 
-      const rawBlob = (() => {
-        try {
-          return JSON.stringify(srv);
-        } catch {
-          return "";
-        }
-      })();
-
       const sourceText =
         typeof srv.source === "string"
           ? srv.source
@@ -1859,7 +1877,7 @@ out center tags;
           srv.adresse
         )} ${srv.implantationCommuneNom || ""} ${srv.perimetreDesserte || ""} ${
           srv.collectiviteCompetente || ""
-        } ${srv.gestionnaire || ""} ${srv.telephone || ""} ${srv.siteWeb || ""} ${sourceText} ${horairesText} ${rawBlob}`
+        } ${srv.gestionnaire || ""} ${sourceText} ${horairesText}`
       );
 
       const qNorm = normalizeSearch(q);
@@ -2046,61 +2064,61 @@ out center tags;
     matchesServiceFilters,
   ]);
 
-  const searchSuggestions = useMemo<SuggestionItem[]>(() => {
-    const qNorm = normalizeSearch(serviceQuery);
-    if (!qNorm || !selectedCommune || !communeDetail) return [];
-
-    const seen = new Set<string>();
-    const list: SuggestionItem[] = [];
+  const metierIndex = useMemo(() => {
+    if (!selectedCommune || !communeDetail) return [];
+    const map = new Map<
+      string,
+      { label: string; meta: string; distanceKm: number; count: number }
+    >();
 
     for (const item of communeServices) {
+      const label = getMetierSearchLabel(item);
+      if (!label) continue;
+      const normLabel = normalizeSearch(label);
       const dist = item.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      const distLabel = formatDistanceLabel(dist);
-      const sousType = resolveSousType(item);
-      const title = formatDisplayTitle(item.nom);
-
-      if (sousType) {
-        const subKey = `sub:${normalizeSearch(sousType)}`;
-        if (
-          !seen.has(subKey) &&
-          (normalizeSearch(sousType).includes(qNorm) ||
-            matchesQueryTokens(normalizeSearch(sousType), serviceQuery))
-        ) {
-          seen.add(subKey);
-          list.push({
-            key: subKey,
-            label: sousType,
-            meta: item.categorie,
-            distanceLabel: distLabel,
-            distanceKm: dist,
-          });
-        }
-      }
-
-      const titleKey = `nom:${normalizeSearch(title)}`;
-      if (!seen.has(titleKey)) {
-        seen.add(titleKey);
-        list.push({
-          key: titleKey,
-          label: title,
-          meta: sousType || item.categorie,
-          distanceLabel: distLabel,
+      const prev = map.get(normLabel);
+      if (!prev) {
+        map.set(normLabel, {
+          label,
+          meta: item.categorie,
           distanceKm: dist,
+          count: 1,
         });
+      } else {
+        prev.count += 1;
+        if (dist < prev.distanceKm) prev.distanceKm = dist;
       }
-
-      if (list.length >= MAX_SUGGESTIONS * 2) break;
     }
+    return Array.from(map.values());
+  }, [communeServices, communeDetail, selectedCommune]);
 
-    list.sort((a, b) => {
-      const aStarts = normalizeSearch(a.label).startsWith(qNorm) ? 0 : 1;
-      const bStarts = normalizeSearch(b.label).startsWith(qNorm) ? 0 : 1;
-      if (aStarts !== bStarts) return aStarts - bStarts;
-      return a.distanceKm - b.distanceKm;
-    });
+  const searchSuggestions = useMemo<SuggestionItem[]>(() => {
+    const qNorm = normalizeSearch(serviceQuery);
+    if (!qNorm || metierIndex.length === 0) return [];
 
-    return list.slice(0, MAX_SUGGESTIONS);
-  }, [communeServices, communeDetail, selectedCommune, serviceQuery]);
+    return metierIndex
+      .filter((entry) => {
+        const n = normalizeSearch(entry.label);
+        return n.includes(qNorm) || matchesQueryTokens(n, serviceQuery);
+      })
+      .sort((a, b) => {
+        const aStarts = normalizeSearch(a.label).startsWith(qNorm) ? 0 : 1;
+        const bStarts = normalizeSearch(b.label).startsWith(qNorm) ? 0 : 1;
+        if (aStarts !== bStarts) return aStarts - bStarts;
+        if (Math.abs(a.distanceKm - b.distanceKm) > 0.2) {
+          return a.distanceKm - b.distanceKm;
+        }
+        return b.count - a.count;
+      })
+      .slice(0, MAX_SUGGESTIONS)
+      .map((entry) => ({
+        key: `metier:${normalizeSearch(entry.label)}`,
+        label: entry.label,
+        meta: `${entry.meta} · ${entry.count}`,
+        distanceLabel: formatDistanceLabel(entry.distanceKm),
+        distanceKm: entry.distanceKm,
+      }));
+  }, [metierIndex, serviceQuery]);
 
   const showSuggestions =
     searchFocused &&
@@ -2455,7 +2473,7 @@ out center tags;
               autoComplete="off"
               aria-autocomplete="list"
               aria-expanded={showSuggestions}
-              placeholder="Rechercher un service, métier (kiné, menuisier, mairie...)"
+              placeholder="Rechercher un métier (kiné, dentiste, mairie...)"
               className={`h-12 w-full pl-11 pr-10 rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
             />
             {serviceQuery && (
@@ -2475,7 +2493,7 @@ out center tags;
             {showSuggestions && (
               <ul
                 role="listbox"
-                aria-label="Suggestions de recherche"
+                aria-label="Suggestions de métiers"
                 className="absolute z-30 left-0 right-0 mt-1.5 rounded-card bg-surface border border-line shadow-card overflow-hidden divide-y divide-line"
               >
                 {searchSuggestions.map((s) => (
