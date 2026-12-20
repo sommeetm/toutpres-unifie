@@ -1446,8 +1446,8 @@ export default function TerritoirePage() {
             .eq("commune_insee", targetInsee)
             .eq("status", UI_SUPABASE.statusPublished);
 
-          if (dbError) return [];
-          return (dbRows || []) as SupabaseServiceRow[];
+          if (dbError || !Array.isArray(dbRows)) return [];
+          return dbRows as unknown as SupabaseServiceRow[];
         } catch {
           return [];
         }
