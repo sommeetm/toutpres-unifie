@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const ROOT_DIR = process.cwd();
+const CACHE_DIR = path.join(ROOT_DIR, ".cache", "territoire");
 const CONFIG_CANDIDATES = [
   path.join(ROOT_DIR, "src", "config", "territoire.config.json"),
   path.join(ROOT_DIR, "config", "territoire.config.json"),
@@ -175,6 +176,18 @@ async function fetchJsonWithRetry(url, init, timeoutMs, retries) {
     }
   }
   throw lastErr;
+}
+
+async function readLocalCacheJson(candidates) {
+  for (const filePath of candidates) {
+    try {
+      const raw = await fs.readFile(filePath, "utf8");
+      return JSON.parse(raw);
+    } catch {
+      // essayer le candidat suivant
+    }
+  }
+  return null;
 }
 
 async function shouldSkipDept(deptDir, cfg) {
@@ -351,7 +364,7 @@ async function fetchOverpassTileWithFallback(endpoints, query, cfg, state) {
   const deadStreakLimit = state?.streakLimit ?? 3;
   const fallbackRetries = Math.max(0, Number(cfg?.limits?.overpassFallbackRetries ?? 0) || 0);
   const primaryRetries = Math.max(0, Number(cfg?.limits?.overpassRetries ?? 1) || 1);
-  const timeoutMs = Math.min(Number(cfg?.limits?.overpassTimeoutMs ?? 30000) || 30000, 35000);
+  const timeoutMs = Math.min(Number(cfg?.limits?.overpassTimeoutMs ?? 35000) || 35000, 35000);
   const failures = [];
 
   for (let i = 0; i < endpoints.length; i++) {
@@ -467,11 +480,11 @@ async function fetchOverpassDept(communes, selectors, category, sourceLabel, cfg
   return items;
 }
 
-async function fetchSireneHealthForCommune(commune, allowedInsee, cfg) {
-  if (!commune.codePostal) return [];
+async function fetchSireneByNafsForCommune(commune, allowedInsee, nafs, category, cfg) {
+  if (!commune.codePostal || !Array.isArray(nafs) || nafs.length === 0) return [];
   const out = [];
 
-  for (const naf of cfg.healthNafs) {
+  for (const naf of nafs) {
     const url =
       `${cfg.endpoints.sireneSearch}?` +
       new URLSearchParams({
@@ -501,8 +514,8 @@ async function fetchSireneHealthForCommune(commune, allowedInsee, cfg) {
 
         out.push(
           compactObject({
-            id: `sirene-${etab.siret || ent.siren}-${naf}`,
-            category: "sante",
+            id: `sirene-${category}-${etab.siret || ent.siren}-${naf}`,
+            category,
             sousType: `NAF ${naf}`,
             nom,
             adresse: String(etab.adresse || "").trim(),
@@ -528,11 +541,14 @@ async function fetchSireneHealthForCommune(commune, allowedInsee, cfg) {
 async function fetchLaposteCommune(commune, cfg) {
   const src = cfg.sources?.laposte;
   if (!cfg.endpoints?.laposteRecords) return [];
-  const field = src?.queryField || "code_insee_commune";
+  const field = src?.queryField || "code_postal";
+  const value = field === "code_postal" ? commune.codePostal : commune.insee;
+  if (!value) return [];
+
   const url =
     `${cfg.endpoints.laposteRecords}?` +
     new URLSearchParams({
-      where: `${field}="${commune.insee}"`,
+      where: `${field}="${value}"`,
       limit: String(cfg.limits.servicePublicPageLimit),
     }).toString();
 
@@ -540,19 +556,52 @@ async function fetchLaposteCommune(commune, cfg) {
   const rows = Array.isArray(json?.results) ? json.results : [];
   return rows
     .map((r, i) => {
-      const nom = String(r.nom || r.libelle_du_site || "").trim();
+      const nom = String(r.nom || r.libelle_du_site || r.nom_du_site || "").trim();
       if (!nom) return null;
       return compactObject({
-        id: `laposte-${r.identifiant || r.id || i}`,
+        id: `laposte-${r.identifiant || r.identifiant_du_site || r.id || i}`,
         category: "poste",
-        sousType: r.type_de_site || r.caracteristique_du_site || undefined,
+        sousType: r.caracteristique_du_site || r.type_de_site || undefined,
         nom,
-        adresse: String(r.adresse || "").trim(),
+        adresse: String(r.adresse || r.adresse_1 || "").trim(),
         commune: String(r.commune || commune.nom).trim(),
         codeInsee: commune.insee,
         lat: typeof r.latitude === "number" ? r.latitude : null,
         lon: typeof r.longitude === "number" ? r.longitude : null,
         sourceLabel: src?.label || "La Poste",
+      });
+    })
+    .filter(Boolean);
+}
+
+async function readLaposteLocalFallback(deptCode, communes) {
+  const dept = normalizeDeptCode(deptCode).toLowerCase();
+  const parsed = await readLocalCacheJson([
+    path.join(CACHE_DIR, `laposte-${dept}-raw.json`),
+    path.join(CACHE_DIR, `laposte-${dept}.json`),
+  ]);
+  const rows = Array.isArray(parsed)
+    ? parsed
+    : Array.isArray(parsed?.points_poste)
+      ? parsed.points_poste
+      : [];
+  const byInsee = new Map(communes.map((c) => [c.insee, c]));
+  return rows
+    .map((r, i) => {
+      const insee = String(r.code_insee || r.codeInsee || "").trim();
+      const commune = byInsee.get(insee);
+      if (!commune) return null;
+      const nom = String(r.nom || r.libelle_du_site || "").trim();
+      if (!nom) return null;
+      return compactObject({
+        id: `laposte-cache-${insee}-${i}`,
+        category: "poste",
+        sousType: r.type_point || r.type_de_site || undefined,
+        nom,
+        adresse: String(r.adresse || r.adresse_1 || "").trim(),
+        commune: commune.nom,
+        codeInsee: commune.insee,
+        sourceLabel: "La Poste (cache)",
       });
     })
     .filter(Boolean);
@@ -583,6 +632,33 @@ async function fetchSinoeCommune(commune, cfg) {
         commune: commune.nom,
         codeInsee: commune.insee,
         sourceLabel: src?.label || "SINOE ADEME",
+      });
+    })
+    .filter(Boolean);
+}
+
+async function readSinoeLocalFallback(deptCode, communes) {
+  const dept = normalizeDeptCode(deptCode).toLowerCase();
+  const parsed = await readLocalCacheJson([
+    path.join(CACHE_DIR, `decheteries-${dept}-raw.json`),
+    ...(dept === "80" ? [path.join(CACHE_DIR, "decheteries-somme-raw.json")] : []),
+  ]);
+  const rows = Array.isArray(parsed?.decheteries) ? parsed.decheteries : [];
+  const byInsee = new Map(communes.map((c) => [c.insee, c]));
+  return rows
+    .map((r, i) => {
+      const insee = String(r.code_insee || "").trim();
+      const commune = byInsee.get(insee);
+      if (!commune) return null;
+      const nom = String(r.nom || `Déchèterie de ${commune.nom}`).trim();
+      return compactObject({
+        id: `sinoe-cache-${insee}-${i}`,
+        category: "decheterie",
+        nom,
+        adresse: [r.adresse_1, r.adresse_2].filter(Boolean).join(" ").trim(),
+        commune: commune.nom,
+        codeInsee: commune.insee,
+        sourceLabel: "SINOE ADEME (cache)",
       });
     })
     .filter(Boolean);
@@ -676,7 +752,10 @@ async function runCheckMode(insee, cfg) {
           overpassState
         ),
     ],
-    ["sirene", () => fetchSireneHealthForCommune(commune, allowedInsee, cfg)],
+    [
+      "sirene",
+      () => fetchSireneByNafsForCommune(commune, allowedInsee, cfg.healthNafs, "sante", cfg),
+    ],
     ["laposte", () => fetchLaposteCommune(commune, cfg)],
     ["sinoe", () => fetchSinoeCommune(commune, cfg)],
     ["culture", () => fetchCultureCommune(commune, cfg)],
@@ -772,13 +851,29 @@ async function buildDepartment(rawDeptCode, cfg) {
       }
     }
     const cpList = Array.from(cpTargets.values());
+    const sireneCategories = Array.isArray(cfg.sources?.sirene?.categories)
+      ? cfg.sources.sirene.categories
+      : ["sante"];
     let cursor = 0;
 
     async function sireneWorker() {
       while (cursor < cpList.length) {
         const c = cpList[cursor++];
-        const rows = await fetchSireneHealthForCommune(c, allowedInsee, cfg);
-        collected.push(...rows);
+        if (sireneCategories.includes("sante")) {
+          collected.push(
+            ...(await fetchSireneByNafsForCommune(c, allowedInsee, cfg.healthNafs, "sante", cfg))
+          );
+        }
+        if (sireneCategories.includes("tourisme") && Array.isArray(cfg.tourismNafs)) {
+          collected.push(
+            ...(await fetchSireneByNafsForCommune(c, allowedInsee, cfg.tourismNafs, "tourisme", cfg))
+          );
+        }
+        if (sireneCategories.includes("culture") && Array.isArray(cfg.cultureNafs)) {
+          collected.push(
+            ...(await fetchSireneByNafsForCommune(c, allowedInsee, cfg.cultureNafs, "culture", cfg))
+          );
+        }
         await sleep(cfg.limits.sireneWorkerDelayMs);
       }
     }
@@ -814,6 +909,14 @@ async function buildDepartment(rawDeptCode, cfg) {
     await Promise.all(
       Array.from({ length: Math.min(cfg.limits.sireneConcurrency, communes.length) }, () => worker())
     );
+  }
+
+  // Replis cache locaux optionnels si déchèteries ou poste sont encore vides
+  if (!collected.some((i) => i.category === "decheterie")) {
+    collected.push(...(await readSinoeLocalFallback(deptCode, communes)));
+  }
+  if (!collected.some((i) => i.category === "poste")) {
+    collected.push(...(await readLaposteLocalFallback(deptCode, communes)));
   }
 
   const grouped = new Map(communes.map((c) => [c.insee, []]));
