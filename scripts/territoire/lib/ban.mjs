@@ -1,9 +1,10 @@
-// lib/ban.mjs : Géocodage et vérification d'adresse via l'API Géocodage Géoplateforme (BAN)
+// lib/ban.mjs : Géocodage, géocodage inverse et vérification d'adresse via Géoplateforme (BAN)
 import { cleanText } from "./formatters.mjs";
 import { fetchWithRetry } from "./io.mjs";
 
-const BAN_ENDPOINT = "https://data.geopf.fr/geocodage/search";
-const BAN_CACHE_NAMESPACE = "ban-geocodage-v2";
+const BAN_SEARCH_ENDPOINT = "https://data.geopf.fr/geocodage/search";
+const BAN_REVERSE_ENDPOINT = "https://data.geopf.fr/geocodage/reverse";
+const BAN_CACHE_NAMESPACE = "ban-geocodage-v3";
 const BAN_CACHE_MAX_AGE_MS = 14 * 24 * 3600 * 1000;
 
 function sanitizeBanQuery(raw) {
@@ -14,7 +15,6 @@ function sanitizeBanQuery(raw) {
     .trim()
     .slice(0, 200);
 
-  // Évite les requêtes purement numériques courtes ou trop courtes pour l'autocomplete/search BAN
   if (cleaned.length < 3) return "";
   if (/^\d+$/.test(cleaned) && cleaned.length < 5) return "";
   return cleaned;
@@ -31,9 +31,45 @@ function normalizePostcode(raw) {
   return /^\d{5}$/.test(cp) ? cp : "";
 }
 
+function normalizeForCheck(raw) {
+  return cleanText(raw || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function hasStreetAddress(address, communeNom = "") {
+  const norm = normalizeForCheck(address);
+  if (!norm) return false;
+  const withoutCp = norm.replace(/\b\d{5}\b/g, " ").trim();
+  const normCommune = normalizeForCheck(communeNom);
+  const withoutCommune = normCommune
+    ? withoutCp.replace(new RegExp(`\\b${normCommune}\\b`, "g"), " ").trim()
+    : withoutCp;
+  if (!withoutCommune) return false;
+  return /\b(rue|avenue|av|boulevard|bd|bvd|route|rte|place|pl|chemin|chem|impasse|imp|allee|all|quai|qu|square|sq|cours|passage|clos|sentier|voie|lotissement|za|zi|parc)\b/.test(
+    withoutCommune
+  );
+}
+
+function hasValidCoords(lat, lon) {
+  return (
+    typeof lat === "number" &&
+    typeof lon === "number" &&
+    Number.isFinite(lat) &&
+    Number.isFinite(lon) &&
+    (lat !== 0 || lon !== 0)
+  );
+}
+
 function emptyResult(adresseNormalisee, codePostalFallback) {
   return {
     valide: false,
+    hasStreet: false,
+    score: 0,
     adresseNormalisee: adresseNormalisee || null,
     codePostal: codePostalFallback || null,
     latitude: null,
@@ -41,7 +77,7 @@ function emptyResult(adresseNormalisee, codePostalFallback) {
   };
 }
 
-async function queryBan({ q, citycode, postcode, label }) {
+async function queryBanSearch({ q, citycode, postcode, label }) {
   const params = new URLSearchParams({
     q,
     limit: "3",
@@ -52,7 +88,7 @@ async function queryBan({ q, citycode, postcode, label }) {
     params.set("postcode", postcode);
   }
 
-  const url = `${BAN_ENDPOINT}?${params.toString()}`;
+  const url = `${BAN_SEARCH_ENDPOINT}?${params.toString()}`;
   const res = await fetchWithRetry(url, {
     retries: 0,
     timeoutMs: 6000,
@@ -63,10 +99,60 @@ async function queryBan({ q, citycode, postcode, label }) {
   return res.json();
 }
 
+export async function reverseGeocodeBan({
+  lat,
+  lon,
+  communeNom = "",
+  codePostalFallback = null,
+}) {
+  if (!hasValidCoords(lat, lon)) {
+    return emptyResult(null, codePostalFallback);
+  }
+
+  const label = `BAN Reverse (${lat.toFixed(4)},${lon.toFixed(4)})`;
+
+  try {
+    const params = new URLSearchParams({
+      lat: String(lat),
+      lon: String(lon),
+      limit: "1",
+    });
+    const url = `${BAN_REVERSE_ENDPOINT}?${params.toString()}`;
+    const res = await fetchWithRetry(url, {
+      retries: 0,
+      timeoutMs: 6000,
+      label,
+      cacheNamespace: BAN_CACHE_NAMESPACE,
+      cacheMaxAgeMs: BAN_CACHE_MAX_AGE_MS,
+    });
+    const json = await res.json();
+    const first = Array.isArray(json?.features) ? json.features[0] : null;
+    const props = first?.properties || {};
+    const adresseNormalisee = cleanText(props.label || "") || null;
+    const streetOk = Boolean(
+      adresseNormalisee && hasStreetAddress(adresseNormalisee, communeNom)
+    );
+
+    return {
+      valide: streetOk,
+      hasStreet: streetOk,
+      score: 1,
+      adresseNormalisee,
+      codePostal: cleanText(props.postcode || codePostalFallback || "") || null,
+      latitude: Number(lat.toFixed(6)),
+      longitude: Number(lon.toFixed(6)),
+    };
+  } catch {
+    return emptyResult(null, codePostalFallback);
+  }
+}
+
 export async function geocodeAndVerifyCommune({
   adresse,
   codeInsee,
   codePostalFallback = null,
+  communeNom = "",
+  minScore = 0.55,
 }) {
   const rawQuery = cleanText(adresse || "");
   const query = sanitizeBanQuery(rawQuery);
@@ -82,20 +168,21 @@ export async function geocodeAndVerifyCommune({
   try {
     let json = null;
     try {
-      json = await queryBan({ q: query, citycode, postcode, label });
+      json = await queryBanSearch({ q: query, citycode, postcode, label });
     } catch (err) {
       const isBadRequest = /\bHTTP 400\b/.test(String(err?.message || ""));
       if (!isBadRequest || !citycode) {
         throw err;
       }
-      // Repli sans citycode (avec code postal si disponible) si Géoplateforme rejette le filtre commune
-      json = await queryBan({ q: query, citycode: "", postcode, label });
+      json = await queryBanSearch({ q: query, citycode: "", postcode, label });
     }
 
     const features = Array.isArray(json?.features) ? json.features : [];
     const matching = features.find((f) => {
       const props = f?.properties || {};
-      return !citycode || cleanText(props.citycode) === citycode;
+      const cityOk = !citycode || cleanText(props.citycode) === citycode;
+      const score = typeof props.score === "number" ? props.score : 0;
+      return cityOk && score >= minScore;
     });
 
     if (!matching) {
@@ -108,10 +195,15 @@ export async function geocodeAndVerifyCommune({
       Array.isArray(coords) && typeof coords[0] === "number" ? coords[0] : null;
     const lat =
       Array.isArray(coords) && typeof coords[1] === "number" ? coords[1] : null;
+    const adresseNormalisee = cleanText(props.label || query);
+    const streetOk = hasStreetAddress(adresseNormalisee, communeNom);
+    const score = typeof props.score === "number" ? props.score : 0;
 
     return {
-      valide: true,
-      adresseNormalisee: cleanText(props.label || query),
+      valide: streetOk,
+      hasStreet: streetOk,
+      score,
+      adresseNormalisee,
       codePostal: cleanText(props.postcode || codePostalFallback || "") || null,
       latitude: lat !== null ? Number(lat.toFixed(6)) : null,
       longitude: lon !== null ? Number(lon.toFixed(6)) : null,
@@ -119,4 +211,37 @@ export async function geocodeAndVerifyCommune({
   } catch {
     return emptyResult(query, codePostalFallback);
   }
+}
+
+export async function enrichItemAddressWithBan(item, commune = null) {
+  const communeNom = item?.commune || commune?.nom || "";
+  if (hasStreetAddress(item?.adresse, communeNom)) {
+    return item?.adresse || "";
+  }
+
+  if (hasValidCoords(item?.lat, item?.lon)) {
+    const rev = await reverseGeocodeBan({
+      lat: item.lat,
+      lon: item.lon,
+      communeNom,
+      codePostalFallback: commune?.codePostal || null,
+    });
+    if (rev.hasStreet && rev.adresseNormalisee) {
+      return rev.adresseNormalisee;
+    }
+  }
+
+  if (item?.nom && communeNom) {
+    const res = await geocodeAndVerifyCommune({
+      adresse: `${item.nom} ${communeNom}`,
+      codeInsee: item?.codeInsee || commune?.insee || null,
+      codePostalFallback: commune?.codePostal || null,
+      communeNom,
+    });
+    if (res.hasStreet && res.adresseNormalisee) {
+      return res.adresseNormalisee;
+    }
+  }
+
+  return item?.adresse || "";
 }
