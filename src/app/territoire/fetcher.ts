@@ -1,3 +1,4 @@
+import territoryConfig from "../../../config/territoire.config.json";
 import { MANUAL_SERVICES } from "./manual.services";
 import type { CategoryId, CommuneRef, ServiceItem } from "./types";
 
@@ -23,8 +24,6 @@ interface CommuneSnapshotPayload {
 const indexCache = new Map<string, DeptIndexEntry[]>();
 const missingIndexCache = new Set<string>();
 const communeCache = new Map<string, ServiceItem[]>();
-const MAX_COMMUNE_CACHE = 120;
-const NEIGHBOR_CONCURRENCY = 6;
 
 export function distanceKm(
   lat1: number,
@@ -54,12 +53,15 @@ export function normalizeText(s: string): string {
     .trim();
 }
 
-function getBasePath(): string {
-  return (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
+function getPublicRoot(): string {
+  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
+  const root = String(territoryConfig.paths.snapshotRoot || "").replace(/^public\//, "");
+  return `${basePath}/${root}`;
 }
 
 function rememberCommune(cacheKey: string, services: ServiceItem[]) {
-  if (communeCache.size >= MAX_COMMUNE_CACHE) {
+  const maxCache = territoryConfig.limits.maxCommuneCache;
+  if (communeCache.size >= maxCache) {
     const firstKey = communeCache.keys().next().value;
     if (firstKey) communeCache.delete(firstKey);
   }
@@ -90,7 +92,8 @@ async function loadDeptIndex(deptCode: string): Promise<DeptIndexEntry[]> {
   if (indexCache.has(key)) return indexCache.get(key)!;
 
   try {
-    const res = await fetch(`${getBasePath()}/data/territoire/dept-${key}/index.json`, {
+    const url = `${getPublicRoot()}/${territoryConfig.paths.deptPrefix}${key}/${territoryConfig.paths.indexFile}`;
+    const res = await fetch(url, {
       cache: missingIndexCache.has(key) ? "no-store" : "force-cache",
     });
     if (!res.ok) {
@@ -115,10 +118,8 @@ async function loadCommuneServices(deptCode: string, insee: string): Promise<Ser
   if (communeCache.has(cacheKey)) return communeCache.get(cacheKey)!;
 
   try {
-    const res = await fetch(
-      `${getBasePath()}/data/territoire/dept-${dept}/communes/${code}.json`,
-      { cache: "no-store" }
-    );
+    const url = `${getPublicRoot()}/${territoryConfig.paths.deptPrefix}${dept}/${territoryConfig.paths.communesDir}/${code}.json`;
+    const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) return [];
     const data = (await res.json()) as CommuneSnapshotPayload;
     const rows = Array.isArray(data?.services) ? data.services : [];
@@ -132,15 +133,18 @@ async function loadCommuneServices(deptCode: string, insee: string): Promise<Ser
 }
 
 async function fetchFallbackServicePublicCommune(commune: CommuneRef): Promise<ServiceItem[]> {
-  if (!/^[0-9A-Z]{5}$/i.test(commune.insee)) return [];
+  const inseeRe = new RegExp(territoryConfig.departments.inseePattern, "i");
+  const code = commune.insee.trim().toUpperCase();
+  if (!inseeRe.test(code)) return [];
+
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
+  const timer = setTimeout(() => ctrl.abort(), territoryConfig.limits.fallbackTimeoutMs);
   try {
     const url =
-      "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?" +
+      `${territoryConfig.endpoints.servicePublicRecords}?` +
       new URLSearchParams({
-        where: `code_insee_commune="${commune.insee.trim().toUpperCase()}"`,
-        limit: "60",
+        where: `code_insee_commune="${code}"`,
+        limit: String(territoryConfig.limits.fallbackServicePublicLimit),
       }).toString();
     const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
     if (!res.ok) return [];
@@ -150,20 +154,18 @@ async function fetchFallbackServicePublicCommune(commune: CommuneRef): Promise<S
       .map((r: Record<string, unknown>, i: number) => {
         const nom = String(r.nom || "").trim();
         if (!nom) return null;
-        const lat = typeof r.latitude === "number" ? r.latitude : null;
-        const lon = typeof r.longitude === "number" ? r.longitude : null;
         return {
           id: `live-sp-${String(r.id || i)}`,
           category: inferCategoryFromServicePublic(nom, String(r.pivot || "")),
           nom,
           adresse: typeof r.adresse === "string" ? r.adresse : "",
           commune: String(r.nom_commune || commune.nom),
-          codeInsee: commune.insee,
+          codeInsee: code,
           telephone: typeof r.telephone === "string" ? r.telephone : null,
           siteWeb: typeof r.site_internet === "string" ? r.site_internet : null,
-          lat,
-          lon,
-          sourceLabel: "Service-Public (repli direct)",
+          lat: typeof r.latitude === "number" ? r.latitude : null,
+          lon: typeof r.longitude === "number" ? r.longitude : null,
+          sourceLabel: "Service-Public",
         } satisfies ServiceItem;
       })
       .filter((x): x is ServiceItem => Boolean(x));
@@ -194,7 +196,7 @@ export async function getTerritoryServices(
       }))
       .filter((c) => Number.isFinite(c.dist) && c.dist <= maxDistanceKm)
       .sort((a, b) => a.dist - b.dist)
-      .slice(0, 45)
+      .slice(0, territoryConfig.limits.maxNeighborCommunes)
       .map((c) => c.insee);
 
     const batches: ServiceItem[][] = [];
@@ -207,18 +209,17 @@ export async function getTerritoryServices(
     }
     await Promise.all(
       Array.from(
-        { length: Math.min(NEIGHBOR_CONCURRENCY, neighborInsees.length) },
+        { length: Math.min(territoryConfig.limits.neighborConcurrency, neighborInsees.length) },
         () => worker()
       )
     );
     neighborServices = batches.flat();
   }
 
-  let fromSnapshot = ownServices.length > 0 || neighborServices.length > 0;
-  let fallbackServices: ServiceItem[] = [];
-  if (!fromSnapshot) {
-    fallbackServices = await fetchFallbackServicePublicCommune(commune);
-  }
+  const fromSnapshot = ownServices.length > 0 || neighborServices.length > 0;
+  const fallbackServices = !fromSnapshot
+    ? await fetchFallbackServicePublicCommune(commune)
+    : [];
 
   const raw = [...MANUAL_SERVICES, ...ownServices, ...neighborServices, ...fallbackServices];
   const seen = new Set<string>();
@@ -264,8 +265,5 @@ export async function getTerritoryServices(
       return a.nom.localeCompare(b.nom, "fr");
     });
 
-  return {
-    items: filtered,
-    fromSnapshot,
-  };
+  return { items: filtered, fromSnapshot };
 }
