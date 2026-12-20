@@ -64,6 +64,49 @@ function isSourceEnabled(cfg, sourceKey) {
   return Boolean(cfg?.sources?.[sourceKey]?.enabled);
 }
 
+function parseJsonIfArrayString(value) {
+  if (Array.isArray(value)) return value;
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("[")) return null;
+  try {
+    const parsed = JSON.parse(trimmed);
+    return Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function formatServicePublicAddress(rawAddress) {
+  const list = parseJsonIfArrayString(rawAddress);
+  if (!list || list.length === 0) {
+    return typeof rawAddress === "string" ? rawAddress.trim() : "";
+  }
+  const first = list[0] || {};
+  const parts = [
+    first.numero_voie,
+    first.complement1,
+    first.complement2,
+    first.code_postal,
+    first.nom_commune,
+  ]
+    .map((v) => String(v || "").trim())
+    .filter(Boolean);
+  return parts.join(" ");
+}
+
+function formatServicePublicPhone(rawPhone) {
+  const list = parseJsonIfArrayString(rawPhone);
+  if (!list || list.length === 0) {
+    return typeof rawPhone === "string" && !rawPhone.trim().startsWith("[")
+      ? rawPhone.trim()
+      : null;
+  }
+  const first = list.find((entry) => entry && entry.valeur) || list[0];
+  const val = String(first?.valeur || "").trim();
+  return val || null;
+}
+
 async function resolveDepartments(cfg) {
   if (process.env.DEPARTEMENTS && process.env.DEPARTEMENTS.trim()) {
     return process.env.DEPARTEMENTS.split(",")
@@ -76,18 +119,29 @@ async function resolveDepartments(cfg) {
 
 async function fetchJsonWithRetry(url, init, timeoutMs, retries) {
   let lastErr;
+  const headers = {
+    Accept: "application/json",
+    "User-Agent": "toutpres-unifie-snapshot/1.0 (contact@sanaterra.studio)",
+    ...(init?.headers || {}),
+  };
+
   for (let attempt = 0; attempt <= retries; attempt++) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
-      const res = await fetch(url, { ...init, signal: ctrl.signal });
+      const res = await fetch(url, { ...init, headers, signal: ctrl.signal });
       if (res.status === 429 || res.status >= 500) {
         throw new Error(`HTTP ${res.status}`);
       }
       if (!res.ok) {
         throw new Error(`HTTP ${res.status} sur ${url}`);
       }
-      return await res.json();
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch {
+        throw new Error(`Réponse non-JSON sur ${url} (${text.slice(0, 80).replace(/\s+/g, " ")})`);
+      }
     } catch (err) {
       lastErr = err;
       if (attempt < retries) {
@@ -148,14 +202,17 @@ function extractInsee(raw, fallbackInsee, pattern) {
   return m ? m[0].toUpperCase() : fallbackInsee;
 }
 
-async function fetchServicePublicDept(deptCode, filterExpr, category, sourceLabel, cfg) {
+async function fetchServicePublicDept(deptCode, filterExpr, category, sourceLabel, cfg, onlyInsee = "") {
   const items = [];
   const limit = cfg.limits.servicePublicPageLimit;
   const maxOffset = cfg.limits.servicePublicMaxOffset;
   let offset = 0;
 
   while (true) {
-    const where = `startswith(code_insee_commune, "${deptCode}") AND (${filterExpr})`;
+    const scopeExpr = onlyInsee
+      ? `code_insee_commune="${onlyInsee}"`
+      : `startswith(code_insee_commune, "${deptCode}")`;
+    const where = `${scopeExpr} AND (${filterExpr})`;
     const url =
       `${cfg.endpoints.servicePublicRecords}?` +
       new URLSearchParams({
@@ -186,10 +243,10 @@ async function fetchServicePublicDept(deptCode, filterExpr, category, sourceLabe
           id: `sp-${category}-${r.id || `${offset}-${i}`}`,
           category,
           nom,
-          adresse: typeof r.adresse === "string" ? r.adresse.trim() : "",
+          adresse: formatServicePublicAddress(r.adresse),
           commune: String(r.nom_commune || "").trim(),
           codeInsee,
-          telephone: typeof r.telephone === "string" ? r.telephone.trim() : null,
+          telephone: formatServicePublicPhone(r.telephone),
           siteWeb: typeof r.site_internet === "string" ? r.site_internet.trim() : null,
           lat: typeof lat === "number" && Number.isFinite(lat) ? lat : null,
           lon: typeof lon === "number" && Number.isFinite(lon) ? lon : null,
@@ -268,7 +325,10 @@ async function fetchOverpassDept(communes, selectors, category, sourceLabel, cfg
         cfg.endpoints.overpassInterpreter,
         {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            Accept: "application/json",
+          },
           body: `data=${encodeURIComponent(query)}`,
         },
         cfg.limits.overpassTimeoutMs,
@@ -504,8 +564,29 @@ async function runCheckMode(insee, cfg) {
   console.log(`[check] Commune cible : ${commune.nom} (${commune.insee}, CP ${commune.codePostal || "n/a"})`);
 
   const probes = [
-    ["servicePublic", () => fetchServicePublicDept(deptCode, cfg.servicePublicFilters.mairie, "mairie", "Service-Public", cfg)],
-    ["overpass", () => fetchOverpassDept([commune], cfg.overpassSelectors.decheterie, "decheterie", "OpenStreetMap", cfg)],
+    [
+      "servicePublic",
+      () =>
+        fetchServicePublicDept(
+          deptCode,
+          cfg.servicePublicFilters.mairie,
+          "mairie",
+          "Service-Public",
+          cfg,
+          insee
+        ),
+    ],
+    [
+      "overpass",
+      () =>
+        fetchOverpassDept(
+          [commune],
+          cfg.overpassSelectors.decheterie,
+          "decheterie",
+          "OpenStreetMap",
+          cfg
+        ),
+    ],
     ["sirene", () => fetchSireneHealthForCommune(commune, allowedInsee, cfg)],
     ["laposte", () => fetchLaposteCommune(commune, cfg)],
     ["sinoe", () => fetchSinoeCommune(commune, cfg)],
