@@ -40,6 +40,7 @@
     "overpassRetries": 1,
     "overpassFallbackRetries": 0,
     "overpassDeadMirrorStreak": 3,
+    "banConcurrency": 6,
     "fallbackTimeoutMs": 8000,
     "maxRetries": 3,
     "sireneRetries": 1,
@@ -91,7 +92,7 @@
     "85.52Z"
   ],
   "servicePublicFilters": {
-    "mairie": "search(nom, \"mairie\") OR search(nom, \"hôtel de ville\") OR search(nom, \"proximité\") OR search(nom, \"quartier\")",
+    "mairie": "search(nom, \"mairie\") OR search(nom, \"hôtel de ville\") OR search(nom, \"proximité\") OR search(nom, \"quartier\") OR search(nom, \"antenne\") OR search(nom, \"annexe\")",
     "service_public": "search(nom, \"France Services\") OR search(nom, \"MSAP\")",
     "securite": "search(nom, \"gendarmerie\") OR search(nom, \"commissariat\") OR search(nom, \"police municipale\")",
     "poste": "search(nom, \"La Poste\") OR search(nom, \"agence postale\") OR search(nom, \"relais poste\")",
@@ -133,6 +134,11 @@
       "kind": "sirene",
       "label": "SIRENE",
       "categories": ["sante", "tourisme", "culture"]
+    },
+    "ban": {
+      "enabled": true,
+      "kind": "ban",
+      "label": "Base Adresse Nationale"
     },
     "laposte": {
       "enabled": false,
