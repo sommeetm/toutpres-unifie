@@ -1,3 +1,8 @@
+import {
+  enrichItemAddressWithBan,
+  hasStreetAddress,
+} from "./territoire/lib/ban.mjs";
+
 import fs from "node:fs/promises";
 import path from "node:path";
 
