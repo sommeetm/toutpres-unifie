@@ -163,6 +163,8 @@ function compactServiceForPublic(srv) {
   if (srv.sousType) item.sousType = srv.sousType;
   if (srv.nom) item.nom = srv.nom;
   if (srv.adresse) item.adresse = srv.adresse;
+  if (srv.siret) item.siret = srv.siret;
+  if (srv.rpps) item.rpps = srv.rpps;
   if (srv.implantationCommuneInsee) item.implantationCommuneInsee = srv.implantationCommuneInsee;
   if (srv.implantationCommuneNom) item.implantationCommuneNom = srv.implantationCommuneNom;
   if (srv.perimetreDesserte) item.perimetreDesserte = srv.perimetreDesserte;
