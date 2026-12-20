@@ -1,0 +1,75 @@
+{
+  "departments": {
+    "enabled": ["80", "60", "02", "59", "62"],
+    "overseasPrefixes": ["97", "98"],
+    "overseasDeptPattern": "^97[1-6]$",
+    "inseePattern": "^[0-9A-Z]{5}$",
+    "inseeExtractPattern": "\\b(?:2[AB]|[0-9]{2,3})[0-9A-Z]{2,3}\\b",
+    "postalCodePattern": "^\\d{4,5}$"
+  },
+  "paths": {
+    "snapshotRoot": "public/data/territoire",
+    "deptPrefix": "dept-",
+    "indexFile": "index.json",
+    "communesDir": "communes",
+    "proposeRoute": "/territoire/proposer/"
+  },
+  "endpoints": {
+    "geoApiBase": "https://geo.api.gouv.fr",
+    "servicePublicRecords": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+    "overpassInterpreter": "https://overpass-api.de/api/interpreter",
+    "sireneSearch": "https://recherche-entreprises.api.gouv.fr/search",
+    "annuaireEntreprisesBase": "https://annuaire-entreprises.data.gouv.fr/etablissement",
+    "osmBase": "https://www.openstreetmap.org",
+    "googleMapsSearch": "https://www.google.com/maps/search/"
+  },
+  "limits": {
+    "requestTimeoutMs": 25000,
+    "overpassTimeoutMs": 55000,
+    "fallbackTimeoutMs": 8000,
+    "maxRetries": 3,
+    "overpassRetries": 2,
+    "sireneRetries": 1,
+    "sireneConcurrency": 3,
+    "maxSirenePerNafPerCommune": 12,
+    "servicePublicPageLimit": 100,
+    "servicePublicMaxOffset": 1500,
+    "fallbackServicePublicLimit": 60,
+    "overpassTileMaxCommunes": 180,
+    "overpassBboxPaddingDeg": 0.08,
+    "overpassTileDelayMs": 600,
+    "sireneWorkerDelayMs": 120,
+    "communeAutocompleteDebounceMs": 180,
+    "communeAutocompleteLimit": 6,
+    "maxCommuneCache": 120,
+    "neighborConcurrency": 6,
+    "maxNeighborCommunes": 45,
+    "pageSize": 12,
+    "defaultRadiusKm": 15,
+    "distanceOptionsKm": [null, 5, 10, 15, 20, 30],
+    "defaultSkipExistingDays": 0
+  },
+  "healthNafs": [
+    "86.10Z",
+    "86.21Z",
+    "86.22A",
+    "86.22B",
+    "86.22C",
+    "86.23Z",
+    "86.90E",
+    "86.90F",
+    "47.73Z",
+    "75.00Z"
+  ],
+  "servicePublicFilters": {
+    "mairie": "search(nom, \"mairie\") OR search(nom, \"hôtel de ville\") OR search(nom, \"proximité\") OR search(nom, \"quartier\")",
+    "service_public": "search(nom, \"France Services\") OR search(nom, \"MSAP\")",
+    "securite": "search(nom, \"gendarmerie\") OR search(nom, \"commissariat\") OR search(nom, \"police municipale\")",
+    "poste": "search(nom, \"La Poste\") OR search(nom, \"agence postale\") OR search(nom, \"relais poste\")"
+  },
+  "overpassSelectors": {
+    "decheterie": ["nwr[\"amenity\"=\"recycling\"][\"recycling_type\"=\"centre\"]"],
+    "tourisme": ["nwr[\"tourism\"~\"hotel|guest_house|chalet|camp_site|information\"]"],
+    "culture": ["nwr[\"amenity\"~\"library|theatre|cinema|arts_centre|music_school\"]"]
+  }
+}
