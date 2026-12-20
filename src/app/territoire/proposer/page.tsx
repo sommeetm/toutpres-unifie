@@ -202,6 +202,7 @@ async function geocodeAddressBan(
 export default function ProposerServicePage() {
   const mountedAtRef = useRef<number>(Date.now());
   const blurTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const skipNextCommuneLookupRef = useRef<boolean>(false);
 
   const [communesList, setCommunesList] = useState<CommuneOption[]>([]);
   const [remoteSuggestions, setRemoteSuggestions] = useState<CommuneOption[]>([]);
@@ -234,6 +235,17 @@ export default function ProposerServicePage() {
   useEffect(() => {
     mountedAtRef.current = Date.now();
     const basePath = getBasePath();
+
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const prefillNom = (params.get("nom") || "").trim();
+      const prefillCommune = (params.get("commune") || "").trim();
+      if (prefillNom) setNom(prefillNom);
+      if (prefillCommune) {
+        skipNextCommuneLookupRef.current = true;
+        setCommune(prefillCommune);
+      }
+    }
 
     async function loadLocalCommunes() {
       for (const candidateUrl of [
@@ -273,6 +285,11 @@ export default function ProposerServicePage() {
   }, [commune, communesList]);
 
   useEffect(() => {
+    if (skipNextCommuneLookupRef.current) {
+      skipNextCommuneLookupRef.current = false;
+      return;
+    }
+
     const q = commune.trim();
     if (normalizeText(q).length < 2 || selectedCommune) {
       setRemoteSuggestions([]);
@@ -335,6 +352,7 @@ export default function ProposerServicePage() {
   }, [localSuggestions, remoteSuggestions]);
 
   function handlePickCommune(item: CommuneOption) {
+    skipNextCommuneLookupRef.current = true;
     setSelectedCommune(item);
     setCommune(item.nom);
     if (item.codePostal) {
@@ -455,6 +473,8 @@ export default function ProposerServicePage() {
           ? cleanSiret
           : null;
 
+      const cleanPhone = telephone.replace(/\s+/g, " ").trim() || null;
+
       const { error: insertError } = await supabase
         .from("territoire_services")
         .insert({
@@ -467,7 +487,7 @@ export default function ProposerServicePage() {
           nom: nom.trim(),
           adresse: adresse.trim() || null,
           perimetre_desserte: perimetreDesserte.trim() || null,
-          telephone: telephone.trim() || null,
+          telephone: cleanPhone,
           site_web: cleanUrl,
           horaires_texte: horairesTexte.trim() || null,
           description: description.trim(),
