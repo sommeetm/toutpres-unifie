@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   cleanText,
   extractEmail,
@@ -60,6 +61,21 @@ const SERVICE_TYPES = [
 ];
 
 const deptRunCache = new Map();
+
+function shortHash(value) {
+  return createHash("sha1").update(String(value)).digest("hex").slice(0, 6);
+}
+
+async function parseJsonSafe(res) {
+  const text = await res.text();
+  const trimmed = text.trim();
+  if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+    throw new Error(
+      `Réponse non-JSON (${trimmed.slice(0, 40).replace(/\s+/g, " ")})`
+    );
+  }
+  return JSON.parse(trimmed);
+}
 
 function roundDistanceKm(dist) {
   return Number.isFinite(dist) ? Math.round(dist * 10) / 10 : null;
@@ -191,7 +207,7 @@ async function fetchAllRecords(deptCode) {
       cacheMaxAgeMs: 24 * 3600 * 1000,
     });
 
-    const json = await res.json();
+    const json = await parseJsonSafe(res);
     total = json.total_count ?? 0;
     const pageRecords = Array.isArray(json.results) ? json.results : [];
     if (pageRecords.length === 0) break;
@@ -214,6 +230,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
   const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
   const byInsee = new Map();
   const seenKeys = new Set();
+  const usedIds = new Set();
   const banCache = new Map();
   const coordCache = new Map();
 
@@ -391,9 +408,13 @@ async function buildServicePublicMap(deptCode, communesBase) {
             )
           );
 
-      const id = `sp-fs-${targetCommune.code}-${slugify(
+      let id = `sp-fs-${targetCommune.code}-${slugify(
         `${nom}-${primaryCommune.code}`
       )}`;
+      if (usedIds.has(id)) {
+        id = `${id}-${shortHash(dedupeKey)}`;
+      }
+      usedIds.add(id);
 
       const item = {
         id,
@@ -490,6 +511,10 @@ async function buildServicePublicMap(deptCode, communesBase) {
       .filter((srv) => srv.implantationCommuneInsee !== commune.code)
       .map((srv) => ({
         srv,
+        sameEpci:
+          Boolean(commune.epciCode) &&
+          Boolean(srv.epciCode) &&
+          commune.epciCode === srv.epciCode,
         dist: haversineKm(
           commune.lat,
           commune.lon,
@@ -500,22 +525,31 @@ async function buildServicePublicMap(deptCode, communesBase) {
       .filter(
         ({ dist }) => Number.isFinite(dist) && dist <= MAX_PROXIMITY_RADIUS_KM
       )
-      .sort((a, b) => a.dist - b.dist);
+      .sort((a, b) => {
+        if (a.sameEpci !== b.sameEpci) return a.sameEpci ? -1 : 1;
+        return a.dist - b.dist;
+      });
 
-    for (const { srv, dist } of nearbyRanked) {
+    for (const { srv, dist, sameEpci } of nearbyRanked) {
       if (proximityCandidates.length >= MAX_PROXIMITY_RESULTS) break;
       const key = `${srv.implantationCommuneInsee}|${normalizeKeyPart(srv.nom)}`;
       if (existingImplantationKeys.has(key)) continue;
       existingImplantationKeys.add(key);
 
       const distanceKm = roundDistanceKm(dist);
-      const sameEpci =
-        Boolean(commune.epciCode) &&
-        Boolean(srv.epciCode) &&
-        commune.epciCode === srv.epciCode;
-      const proxId = `sp-fs-prox-${commune.code}-${slugify(
+      let proxId = `sp-fs-prox-${commune.code}-${slugify(
         `${srv.nom}-${srv.implantationCommuneInsee}`
       )}`;
+      if (usedIds.has(proxId)) {
+        proxId = `${proxId}-${shortHash(key)}`;
+      }
+      usedIds.add(proxId);
+
+      const motif = `${
+        sameEpci ? "Même intercommunalité" : "Service public de proximité"
+      } situé à ${srv.implantationCommuneNom}${
+        typeof distanceKm === "number" ? ` (${distanceKm} km)` : ""
+      }`;
 
       proximityCandidates.push({
         ...srv,
@@ -526,17 +560,8 @@ async function buildServicePublicMap(deptCode, communesBase) {
         communeStrict: false,
         distanceKm,
         rattachement: sameEpci ? "epci" : "proximite",
-        motifRattachement: `${
-          sameEpci ? "Même intercommunalité" : "Service public de proximité"
-        } situé à ${srv.implantationCommuneNom}${
-          typeof distanceKm === "number" ? ` (${distanceKm} km)` : ""
-        }`,
-        preuves: [
-          ...(srv.preuves || []),
-          `Rattachement de proximité : ${srv.implantationCommuneNom}${
-            typeof distanceKm === "number" ? ` (${distanceKm} km)` : ""
-          }`,
-        ],
+        motifRattachement: motif,
+        preuves: [motif],
       });
     }
 
@@ -577,7 +602,9 @@ async function buildServicePublicMap(deptCode, communesBase) {
 
 export async function collectServicePublic(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
-  const cacheKey = `${cleanDept}:${communesBase.length}`;
+  const firstCode = communesBase[0]?.code || "";
+  const lastCode = communesBase[communesBase.length - 1]?.code || "";
+  const cacheKey = `${cleanDept}:${communesBase.length}:${firstCode}:${lastCode}`;
 
   if (!deptRunCache.has(cacheKey)) {
     deptRunCache.set(cacheKey, buildServicePublicMap(cleanDept, communesBase));
