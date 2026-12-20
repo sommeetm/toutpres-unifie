@@ -21,7 +21,11 @@
     "sireneSearch": "https://recherche-entreprises.api.gouv.fr/search",
     "annuaireEntreprisesBase": "https://annuaire-entreprises.data.gouv.fr/etablissement",
     "osmBase": "https://www.openstreetmap.org",
-    "googleMapsSearch": "https://www.google.com/maps/search/"
+    "googleMapsSearch": "https://www.google.com/maps/search/",
+    "laposteRecords": "https://datanova.laposte.fr/api/explore/v2.1/catalog/datasets/laposte_poincont2/records",
+    "ademeDataFair": "https://data.ademe.fr/data-fair/api/v1/datasets",
+    "cultureRecords": "https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets",
+    "dataGouvApi": "https://www.data.gouv.fr/api/1"
   },
   "limits": {
     "requestTimeoutMs": 25000,
@@ -47,7 +51,8 @@
     "pageSize": 12,
     "defaultRadiusKm": 15,
     "distanceOptionsKm": [null, 5, 10, 15, 20, 30],
-    "defaultSkipExistingDays": 0
+    "defaultSkipExistingDays": 0,
+    "checkSampleLimit": 5
   },
   "healthNafs": [
     "86.10Z",
@@ -56,6 +61,9 @@
     "86.22B",
     "86.22C",
     "86.23Z",
+    "86.90A",
+    "86.90B",
+    "86.90D",
     "86.90E",
     "86.90F",
     "47.73Z",
@@ -68,8 +76,61 @@
     "poste": "search(nom, \"La Poste\") OR search(nom, \"agence postale\") OR search(nom, \"relais poste\")"
   },
   "overpassSelectors": {
-    "decheterie": ["nwr[\"amenity\"=\"recycling\"][\"recycling_type\"=\"centre\"]"],
-    "tourisme": ["nwr[\"tourism\"~\"hotel|guest_house|chalet|camp_site|information\"]"],
-    "culture": ["nwr[\"amenity\"~\"library|theatre|cinema|arts_centre|music_school\"]"]
+    "decheterie": [
+      "nwr[\"amenity\"=\"recycling\"][\"recycling_type\"=\"centre\"]",
+      "nwr[\"amenity\"=\"waste_transfer_station\"]"
+    ],
+    "tourisme": [
+      "nwr[\"tourism\"~\"^(hotel|guest_house|chalet|apartment|motel|hostel|camp_site|caravan_site)$\"]",
+      "nwr[\"tourism\"=\"information\"][\"information\"=\"office\"]"
+    ],
+    "culture": [
+      "nwr[\"amenity\"~\"^(library|theatre|cinema|arts_centre|music_school|community_centre)$\"]",
+      "nwr[\"tourism\"=\"museum\"]"
+    ],
+    "mairie": ["nwr[\"amenity\"=\"townhall\"]"],
+    "securite": ["nwr[\"amenity\"=\"police\"]"],
+    "poste": ["nwr[\"amenity\"=\"post_office\"]"]
+  },
+  "sources": {
+    "servicePublic": {
+      "enabled": true,
+      "kind": "servicePublic",
+      "label": "Service-Public",
+      "categories": ["mairie", "service_public", "securite", "poste"]
+    },
+    "overpass": {
+      "enabled": true,
+      "kind": "overpass",
+      "label": "OpenStreetMap",
+      "categories": ["decheterie", "tourisme", "culture", "mairie", "securite", "poste"]
+    },
+    "sirene": {
+      "enabled": true,
+      "kind": "sirene",
+      "label": "SIRENE",
+      "categories": ["sante"]
+    },
+    "laposte": {
+      "enabled": false,
+      "kind": "laposte",
+      "label": "La Poste",
+      "categories": ["poste"],
+      "queryField": "code_insee_commune"
+    },
+    "sinoe": {
+      "enabled": false,
+      "kind": "sinoe",
+      "label": "SINOE ADEME",
+      "categories": ["decheterie"],
+      "datasetId": "sinoe-(r)-annuaire-des-decheteries"
+    },
+    "culture": {
+      "enabled": false,
+      "kind": "culture",
+      "label": "data.culture.gouv.fr",
+      "categories": ["culture"],
+      "datasetId": "musees-de-france-base-museofile"
+    }
   }
 }
