@@ -2,11 +2,21 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const ROOT_DIR = process.cwd();
-const CONFIG_PATH = path.join(ROOT_DIR, "config", "territoire.config.json");
+const CONFIG_CANDIDATES = [
+  path.join(ROOT_DIR, "src", "config", "territoire.config.json"),
+  path.join(ROOT_DIR, "config", "territoire.config.json"),
+];
 
 async function loadConfig() {
-  const raw = await fs.readFile(CONFIG_PATH, "utf8");
-  return JSON.parse(raw);
+  for (const candidate of CONFIG_CANDIDATES) {
+    try {
+      const raw = await fs.readFile(candidate, "utf8");
+      return JSON.parse(raw);
+    } catch (err) {
+      if (err?.code !== "ENOENT") throw err;
+    }
+  }
+  throw new Error(`Configuration introuvable : ${CONFIG_CANDIDATES.join(" ou ")}`);
 }
 
 function sleep(ms) {
@@ -231,7 +241,8 @@ async function fetchOverpassDept(communes, selectors, category, sourceLabel, cfg
 
   for (const tile of tiles) {
     const bbox = computeBbox(tile, cfg.limits.overpassBboxPaddingDeg);
-    const query = `[out:json][timeout:45];(${selectors
+    const timeoutSec = Math.max(10, Math.round(cfg.limits.overpassTimeoutMs / 1000) - 10);
+    const query = `[out:json][timeout:${timeoutSec}];(${selectors
       .map((sel) => `${sel}(${bbox});`)
       .join("")});out center tags;`;
 
