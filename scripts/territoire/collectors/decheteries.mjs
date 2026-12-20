@@ -19,11 +19,25 @@ import {
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Déchèterie";
 const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
-const OSM_ENRICH_TTL_MS = 14 * 24 * 3600 * 1000;
+const OSM_ENRICH_TTL_MS = 30 * 24 * 3600 * 1000;
 const OSM_ENRICH_MAX_QUERIES = 40;
 const MAX_PROXIMITY_RADIUS_KM = 30;
 const MAX_PROXIMITY_RESULTS = 4;
 const CONCURRENCY = 6;
+const OVERPASS_ENDPOINTS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+];
+const overpassDeadEndpoints = new Set();
+
+function formatErrorMessage(err) {
+  if (err instanceof Error && err.message) return err.message;
+  if (err && typeof err === "object" && "message" in err && err.message) {
+    return String(err.message);
+  }
+  return String(err ?? "erreur inconnue");
+}
 
 function roundDistanceKm(dist) {
   return Number.isFinite(dist) ? Math.round(dist * 10) / 10 : null;
@@ -123,6 +137,47 @@ async function writeDecheteriesCache(deptCode, elements) {
   } catch {
     // Cache optionnel
   }
+}
+
+async function fetchOverpassWithFallback(query, label, options = {}) {
+  const body = new URLSearchParams({ data: query }).toString();
+
+  for (const endpoint of OVERPASS_ENDPOINTS) {
+    if (overpassDeadEndpoints.has(endpoint)) continue;
+    try {
+      const res = await fetchWithRetry(endpoint, {
+        retries: options.retries ?? 0,
+        timeoutMs: options.timeoutMs ?? 20000,
+        label,
+        fetchOptions: {
+          method: "POST",
+          body,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+          },
+        },
+        ...(options.cacheNamespace
+          ? {
+              cacheNamespace: options.cacheNamespace,
+              cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
+            }
+          : {}),
+      });
+      const text = await res.text();
+      const trimmed = text.trim();
+      if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+        throw new Error(`Réponse non-JSON (${trimmed.slice(0, 40)})`);
+      }
+      return JSON.parse(trimmed);
+    } catch (err) {
+      const msg = formatErrorMessage(err);
+      console.warn(`[Overpass ${label}] ${endpoint} : ${msg}`);
+      if (/\b(429|502|503|504|non-json|timeout|aborted)\b/i.test(msg)) {
+        overpassDeadEndpoints.add(endpoint);
+      }
+    }
+  }
+  return null;
 }
 
 async function readSinoeFallback(deptCode, communesBase) {
@@ -239,34 +294,21 @@ async function readSinoeFallback(deptCode, communesBase) {
 
 async function fetchOsmDecheteries(deptCode) {
   const query = `[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"="recycling"]["recycling_type"="centre"](area.d);nwr["amenity"="waste_disposal"](area.d););out center tags;`;
-  const body = new URLSearchParams({ data: query }).toString();
 
-  for (const url of [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.private.coffee/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
-  ]) {
-    try {
-      const res = await fetchWithRetry(url, {
-        retries: 1,
-        timeoutMs: 70000,
-        label: `Déchèteries OSM (${deptCode})`,
-        fetchOptions: {
-          method: "POST",
-          body,
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        },
-        cacheNamespace: "decheteries-osm-v1",
-        cacheMaxAgeMs: 24 * 3600 * 1000,
-      });
-      const json = await res.json();
-      if (Array.isArray(json.elements) && json.elements.length > 0) {
-        await writeDecheteriesCache(deptCode, json.elements);
-        return json.elements;
-      }
-    } catch {
-      // Essayer l'instance suivante
+  const json = await fetchOverpassWithFallback(
+    query,
+    `Déchèteries OSM (${deptCode})`,
+    {
+      retries: 1,
+      timeoutMs: 70000,
+      cacheNamespace: "decheteries-osm-v1",
+      cacheMaxAgeMs: 24 * 3600 * 1000,
     }
+  );
+
+  if (Array.isArray(json?.elements) && json.elements.length > 0) {
+    await writeDecheteriesCache(deptCode, json.elements);
+    return json.elements;
   }
 
   const cached = await readDecheteriesCache(deptCode);
@@ -281,6 +323,10 @@ async function fetchOsmDecheteries(deptCode) {
 }
 
 async function enrichMissingDecheteriesFromOverpass(directItems, deptCode) {
+  if (overpassDeadEndpoints.size >= OVERPASS_ENDPOINTS.length) {
+    return;
+  }
+
   const candidates = directItems.filter((item) => {
     const hasPhone = Boolean(item.telephone);
     const hasHours =
@@ -311,6 +357,7 @@ async function enrichMissingDecheteriesFromOverpass(directItems, deptCode) {
   let enrichedPhones = 0;
   let enrichedHours = 0;
   let queriesDone = 0;
+  let consecutiveFailures = 0;
 
   for (const item of candidates) {
     const target = normalizeNameForDedupe(item.nom || "");
@@ -318,26 +365,25 @@ async function enrichMissingDecheteriesFromOverpass(directItems, deptCode) {
     const cached = cache[key];
     let tags = cached && now - cached.ts < OSM_ENRICH_TTL_MS ? cached.tags : null;
 
-    if (!tags && queriesDone < OSM_ENRICH_MAX_QUERIES) {
+    if (
+      !tags &&
+      queriesDone < OSM_ENRICH_MAX_QUERIES &&
+      consecutiveFailures < 3 &&
+      overpassDeadEndpoints.size < OVERPASS_ENDPOINTS.length
+    ) {
       queriesDone += 1;
       const query = `[out:json][timeout:15];(nwr(around:300,${item.latitude},${item.longitude})["amenity"~"recycling|waste_disposal"];nwr(around:300,${item.latitude},${item.longitude})["name"];);out center tags;`;
-      try {
-        const res = await fetchWithRetry(
-          "https://overpass-api.de/api/interpreter",
-          {
-            retries: 1,
-            timeoutMs: 15000,
-            label: `Déchèteries Enrich (${item.nom})`,
-            fetchOptions: {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-              },
-              body: `data=${encodeURIComponent(query)}`,
-            },
-          }
-        );
-        const json = await res.json();
+      const json = await fetchOverpassWithFallback(
+        query,
+        `Déchèteries Enrich (${item.nom})`,
+        {
+          retries: 0,
+          timeoutMs: 12000,
+        }
+      );
+
+      if (json) {
+        consecutiveFailures = 0;
         const elements = Array.isArray(json?.elements) ? json.elements : [];
         const best = elements.find((el) => {
           const candName = normalizeNameForDedupe(
@@ -354,8 +400,9 @@ async function enrichMissingDecheteriesFromOverpass(directItems, deptCode) {
         });
         tags = best?.tags || {};
         cache[key] = { ts: now, tags };
-        await sleep(1200);
-      } catch {
+        await sleep(1800);
+      } else {
+        consecutiveFailures += 1;
         tags = {};
       }
     }
