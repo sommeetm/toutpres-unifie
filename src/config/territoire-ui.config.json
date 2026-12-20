@@ -1,0 +1,116 @@
+{
+  "paths": {
+    "snapshotDataBase": "/data",
+    "deptPrefix": "dept-",
+    "indexFile": "index.json",
+    "communesDir": "communes",
+    "proposeRoute": "/territoire/proposer/"
+  },
+  "endpoints": {
+    "geoApiBase": "https://geo.api.gouv.fr",
+    "servicePublicRecords": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+    "overpassInterpreter": "https://overpass-api.de/api/interpreter",
+    "ipGeoFallback": "https://ipwho.is/",
+    "googleMapsSearch": "https://www.google.com/maps/search/?api=1&query="
+  },
+  "supabase": {
+    "table": "territoire_services",
+    "statusPublished": "published",
+    "selectColumns": "id, commune_insee, commune_nom, categorie, sous_type, nom, adresse, perimetre_desserte, telephone, site_web, horaires_texte, latitude, longitude"
+  },
+  "limits": {
+    "servicesPageSize": 12,
+    "defaultMaxDistanceKm": 15,
+    "maxExpandDistanceKm": 100,
+    "expandStepKm": 5,
+    "maxSuggestions": 8,
+    "detailFetchTimeoutMs": 10000,
+    "neighborFetchConcurrency": 6,
+    "maxNeighborCommunes": 45,
+    "cacheBustWindowMs": 300000,
+    "communeAutocompleteDebounceMs": 180,
+    "communeAutocompleteLimit": 8,
+    "servicePublicLimit": 100,
+    "overpassTimeoutSec": 20,
+    "overpassRadiusMeters": 8000,
+    "geolocationTimeoutMs": 20000,
+    "geolocationMaxAgeMs": 600000
+  },
+  "distanceOptions": [
+    { "value": null, "label": "Tous", "shortLabel": "Tous" },
+    { "value": 5, "label": "≤ 5 km", "shortLabel": "5 km" },
+    { "value": 10, "label": "≤ 10 km", "shortLabel": "10 km" },
+    { "value": 15, "label": "≤ 15 km", "shortLabel": "15 km" },
+    { "value": 20, "label": "≤ 20 km", "shortLabel": "20 km" },
+    { "value": 30, "label": "≤ 30 km", "shortLabel": "30 km" }
+  ],
+  "autoExpandCategories": [
+    "decheterie",
+    "sante",
+    "service-public-france-services"
+  ],
+  "quickCategories": [
+    { "id": "ALL", "label": "Tous les services" },
+    { "id": "Mairie & démarches", "label": "Mairie & quartiers" },
+    { "id": "Déchèterie", "label": "Déchèterie" },
+    { "id": "Service public & France Services", "label": "Service public & France Services" },
+    { "id": "Police & Gendarmerie", "label": "Police & Gendarmerie" },
+    { "id": "La Poste", "label": "La Poste" },
+    { "id": "Santé & urgences", "label": "Santé" },
+    { "id": "Tourisme", "label": "Tourisme" },
+    { "id": "Culture", "label": "Culture" }
+  ],
+  "synonymGroups": [
+    ["decheterie", "dechetter", "dechets", "dechet", "environnement", "ordures", "recyclage"],
+    ["gendarmerie", "commissariat", "police", "police municipale", "securite", "brigade"],
+    ["mairie", "quartier", "secteur", "proximite", "annexe", "antenne", "demarches", "etat civil", "hotel de ville", "mairie annexe", "mairie de quartier", "mairie de secteur", "mairie de proximite"],
+    ["bibliotheque", "mediatheque", "bibliobus", "point lecture", "culture", "musee", "cinema", "theatre", "livres"],
+    ["poste", "courrier", "postal", "colis", "agence postale", "relais poste"],
+    ["tourisme", "syndicat d'initiative", "accueil", "office de tourisme", "maison du tourisme", "chambres d'hotes", "gite", "hotel", "camping"],
+    ["service public", "france services", "msap", "aide aux demarches", "administration", "prefecture", "impots", "caf", "cpam", "france travail"],
+    ["sante", "urgences", "hopital", "clinique", "maison de sante", "medecin", "pharmacie", "veterinaire", "clinique veterinaire", "veto", "psychologue", "psychotherapeute"],
+    ["kine", "kinesitherapeute", "reeducation", "physiotherapie"],
+    ["osteopathe", "osteo", "chiropracteur", "etiopathe"],
+    ["dentiste", "chirurgien dentiste", "orthodontiste"],
+    ["ophtalmo", "ophtalmologue", "opticien", "lunettes"],
+    ["orl", "audioprothesiste", "audition"],
+    ["infirmier", "infirmiere", "soins infirmiers", "cabinet infirmier"],
+    ["sage femme", "gynecologue", "pediatre", "dermatologue"],
+    ["menuisier", "menuiserie", "charpentier", "couvreur", "zingueur"],
+    ["plombier", "plomberie", "chauffagiste", "climaticien"],
+    ["electricien", "electricite", "depannage electrique"],
+    ["macon", "maconnerie", "terrassement", "peintre", "carreleur", "serrurier"],
+    ["garagiste", "garage", "mecanicien", "controle technique", "pneus"],
+    ["notaire", "avocat", "huissier", "comptable", "expert comptable"],
+    ["coiffeur", "coiffure", "estheticienne", "boulanger", "boulangerie", "boucher"]
+  ],
+  "upperAcronyms": [
+    "EPCI", "CC", "CA", "CU", "SNCF", "RATP", "CHU", "CHS", "EHPAD", "MSAP", "INSEE", "CPAM", "CAF", "URSSAF", "ZAC", "RN", "RD", "CD"
+  ],
+  "lowerWords": [
+    "le", "la", "les", "un", "une", "des", "du", "de", "d", "l", "au", "aux", "a", "en", "sur", "sous", "dans", "par", "pour", "avec", "et", "ou"
+  ],
+  "osmDayMap": {
+    "mo": "Lundi",
+    "tu": "Mardi",
+    "we": "Mercredi",
+    "th": "Jeudi",
+    "fr": "Vendredi",
+    "sa": "Samedi",
+    "su": "Dimanche"
+  },
+  "osmMonthMap": {
+    "jan": "janvier",
+    "feb": "février",
+    "mar": "mars",
+    "apr": "avril",
+    "may": "mai",
+    "jun": "juin",
+    "jul": "juillet",
+    "aug": "août",
+    "sep": "septembre",
+    "oct": "octobre",
+    "nov": "novembre",
+    "dec": "décembre"
+  }
+}
