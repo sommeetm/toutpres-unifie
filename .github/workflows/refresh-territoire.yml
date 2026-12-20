@@ -9,12 +9,28 @@ on:
         description: "Départements séparés par virgule (vide = src/config/territoire.config.json)"
         required: false
         default: ""
+      check_insee:
+        description: "Mode test uniquement : code INSEE (ex: 80021). Si rempli, pas de build ni de commit."
+        required: false
+        default: ""
 
 permissions:
   contents: write
 
 jobs:
+  check:
+    if: ${{ inputs.check_insee != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Tester les APIs sur la commune (${{ inputs.check_insee }})
+        run: node scripts/build-territoire-snapshot.mjs --check "${{ inputs.check_insee }}"
+
   plan:
+    if: ${{ inputs.check_insee == '' }}
     runs-on: ubuntu-latest
     outputs:
       departments: ${{ steps.set_depts.outputs.departments }}
@@ -40,6 +56,7 @@ jobs:
           INPUT_DEPTS: ${{ github.event.inputs.departements }}
 
   build-snapshot:
+    if: ${{ inputs.check_insee == '' }}
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 180
