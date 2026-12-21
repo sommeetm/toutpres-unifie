@@ -1,5 +1,5 @@
 // collectors/culture.mjs : Bibliothèques, Médiathèques, Musées, Cinémas, Théâtres & Lieux culturels
-// Sources : OpenStreetMap (Overpass + cache) + Service-Public + SIRENE actif (SIREN & SIRET = "A")
+// Sources : DATAtourisme (si clé API) + OpenStreetMap (Overpass + cache) + Service-Public + SIRENE (repli strict)
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -26,15 +26,22 @@ const MAX_PROXIMITY_RADIUS_KM = 25;
 const MAX_PROXIMITY_RESULTS = 4;
 const CONCURRENCY = 6;
 
+const DATATOURISME_API_KEY = cleanText(process.env.DATATOURISME_API_KEY || "");
+const DATATOURISME_SEARCH_URL =
+  "https://api.datatourisme.gouv.fr/v1/catalog/search";
+
 const CULTURE_NAF_PREFIXES = [
-  "91.01Z", // Gestion des bibliothèques et des archives
-  "91.02Z", // Gestion des musées
+  "91.01Z", // Bibliothèques et archives
+  "91.02Z", // Musées
   "59.14Z", // Projection de films cinématographiques
-  "90.04Z", // Gestion de salles de spectacles
+  "90.04Z", // Salles de spectacles
 ];
 
 const SCHEMA_LEAK_PATTERN =
   /\b(type\s+adresse|complement\s*1|complement\s*2|numero\s+voie|service\s+distribution|code\s+postal|nom\s+commune|pays\s+france|continent\s+europe)\b/i;
+
+const SIRENE_NOISE_PATTERN =
+  /\b(syndic|copropriete|holding|sci\b|sas\b|sarl\b|cabinet|conseil|audit|association\s+syndicale|amicale|comite\s+d\s+entreprise)\b/i;
 
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
@@ -71,7 +78,7 @@ export async function getText(url, options = {}) {
     label: options.label || "Text/CSV",
     retries: options.retries ?? 2,
     timeoutMs: options.timeoutMs ?? 45000,
-    cacheNamespace: options.cacheNamespace || "culture-text-v4",
+    cacheNamespace: options.cacheNamespace || "culture-text-v5",
     cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
     fetchOptions: options.fetchOptions || {},
   });
@@ -92,7 +99,7 @@ export async function getJson(url, options = {}) {
     label: options.label || "JSON",
     retries: options.retries ?? 2,
     timeoutMs: options.timeoutMs ?? 30000,
-    cacheNamespace: options.cacheNamespace || "culture-json-v4",
+    cacheNamespace: options.cacheNamespace || "culture-json-v5",
     cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
     fetchOptions,
   });
@@ -104,52 +111,6 @@ export async function getJson(url, options = {}) {
     );
   }
   return JSON.parse(trimmed);
-}
-
-export function parseCsv(text) {
-  const lines = String(text || "")
-    .split(/\r?\n/)
-    .filter((l) => l.trim().length > 0);
-  if (lines.length < 2) return [];
-
-  const delimiter =
-    (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length
-      ? ";"
-      : ",";
-
-  const splitRow = (line) => {
-    const out = [];
-    let cur = "";
-    let inQuotes = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (ch === '"') {
-        if (inQuotes && line[i + 1] === '"') {
-          cur += '"';
-          i++;
-        } else {
-          inQuotes = !inQuotes;
-        }
-      } else if (ch === delimiter && !inQuotes) {
-        out.push(cur);
-        cur = "";
-      } else {
-        cur += ch;
-      }
-    }
-    out.push(cur);
-    return out.map((v) => v.trim());
-  };
-
-  const headers = splitRow(lines[0]);
-  return lines.slice(1).map((line) => {
-    const vals = splitRow(line);
-    const row = {};
-    headers.forEach((h, idx) => {
-      row[h] = vals[idx] ?? "";
-    });
-    return row;
-  });
 }
 
 function getCommuneCode(c) {
@@ -226,10 +187,10 @@ function isSameCulturePlace(a, b) {
     typeof b.longitude === "number"
   ) {
     const dist = haversineKm(a.latitude, a.longitude, b.latitude, b.longitude);
-    if (dist <= 0.12) return true;
+    if (dist <= 0.15) return true;
     const na = normalizeNameForDedupe(a.nom);
     const nb = normalizeNameForDedupe(b.nom);
-    return Boolean(na && nb) && na === nb && dist <= 0.4;
+    return Boolean(na && nb) && na === nb && dist <= 0.5;
   }
   return normalizeNameForDedupe(a.nom) === normalizeNameForDedupe(b.nom);
 }
@@ -283,6 +244,186 @@ async function writeCultureCache(deptCode, elements) {
   }
 }
 
+function classifyDatatourismeSousType(rawTypes = [], nom = "") {
+  const joined = `${(Array.isArray(rawTypes) ? rawTypes : [rawTypes]).join(" ")} ${nom}`.toLowerCase();
+  if (/library|mediatheque|bibliotheque/.test(joined)) {
+    return "Bibliothèque / Médiathèque";
+  }
+  if (/museum|musee|ecomusee/.test(joined)) return "Musée";
+  if (/cinema/.test(joined)) return "Cinéma";
+  if (/theater|theatre|opera|performingarts/.test(joined)) return "Théâtre";
+  if (/castle|chateau|monument|heritage|patrimoine/.test(joined)) {
+    return "Patrimoine / Monument";
+  }
+  return "Lieu culturel";
+}
+
+function pickLocalizedText(val) {
+  if (!val) return "";
+  if (typeof val === "string") return cleanText(val);
+  if (typeof val === "object") {
+    return cleanText(
+      val.fr || val["@value"] || Object.values(val).find((v) => typeof v === "string") || ""
+    );
+  }
+  return "";
+}
+
+async function fetchDatatourismeCulture(deptCode, communesByCode) {
+  if (!DATATOURISME_API_KEY) return [];
+  const items = [];
+  const pageSize = 100;
+  let offset = 0;
+  let pages = 0;
+
+  const types = [
+    "Museum",
+    "Library",
+    "Cinema",
+    "Theater",
+    "PerformingArtsTheater",
+    "CulturalSite",
+  ];
+
+  while (pages < 10) {
+    pages += 1;
+    const params = new URLSearchParams({
+      department: deptCode,
+      categories: types.join(","),
+      limit: String(pageSize),
+      offset: String(offset),
+    });
+
+    try {
+      const res = await fetchWithRetry(
+        `${DATATOURISME_SEARCH_URL}?${params.toString()}`,
+        {
+          retries: 1,
+          timeoutMs: 20000,
+          label: `Culture DATAtourisme (${deptCode}, offset=${offset})`,
+          cacheNamespace: "culture-datatourisme-v1",
+          cacheMaxAgeMs: 24 * 3600 * 1000,
+          fetchOptions: {
+            headers: {
+              Accept: "application/json",
+              "X-API-Key": DATATOURISME_API_KEY,
+            },
+          },
+        }
+      );
+
+      const json = await res.json();
+      const rows = Array.isArray(json?.results)
+        ? json.results
+        : Array.isArray(json?.data)
+          ? json.data
+          : Array.isArray(json)
+            ? json
+            : [];
+      if (rows.length === 0) break;
+
+      for (const r of rows) {
+        const nom = pickLocalizedText(r?.name || r?.label || r?.rdfs_label);
+        if (!nom) continue;
+
+        const loc = r?.location || r?.address || r?.isLocatedAt?.[0] || {};
+        const addrObj = loc?.address?.[0] || loc;
+        const insee = cleanText(
+          addrObj?.insee || loc?.insee || r?.commune_insee || ""
+        );
+        const commune = communesByCode.get(insee);
+        if (!commune) continue;
+        const communeCode = getCommuneCode(commune);
+
+        const lat = Number(
+          loc?.geo?.latitude ?? loc?.latitude ?? r?.latitude ?? commune.lat
+        );
+        const lon = Number(
+          loc?.geo?.longitude ?? loc?.longitude ?? r?.longitude ?? commune.lon
+        );
+
+        const fallbackAddr = `${commune.codePostal || ""} ${commune.nom}`.trim();
+        const street = pickLocalizedText(
+          addrObj?.streetAddress || addrObj?.street || addrObj?.adresse
+        );
+        const adresse = sanitizeAddress(
+          street ? `${street}, ${fallbackAddr}` : fallbackAddr,
+          fallbackAddr
+        );
+
+        const rawTypes = r?.categories || r?.types || r?.["@type"] || [];
+        const sousType = classifyDatatourismeSousType(rawTypes, nom);
+
+        const telRaw =
+          r?.telephone ||
+          addrObj?.telephone ||
+          r?.hasContact?.[0]?.telephone ||
+          "";
+        const siteRaw = r?.website || r?.hasContact?.[0]?.homepage || "";
+        const emailRaw = r?.email || addrObj?.email || "";
+        const urlFiche = cleanText(r?.url || r?.uri || r?.["@id"] || "");
+
+        const id = `dt-culture-${communeCode}-${slugify(nom)}`;
+        items.push({
+          id,
+          idService: id,
+          collecteur: "culture",
+          categorie: CATEGORY_LABEL,
+          categorieAffichage: CATEGORY_LABEL,
+          type: "culture",
+          sousType,
+          nom,
+          commune: commune.nom,
+          codeInsee: communeCode,
+          codePostal: commune.codePostal || null,
+          adresse,
+          implantationCommuneInsee: communeCode,
+          implantationCommuneNom: commune.nom,
+          epciCode: commune.epciCode || null,
+          communeStrict: true,
+          distanceKm: 0,
+          gestionnaire: null,
+          telephone: formatPhoneFr(telRaw) || null,
+          email: extractEmail(emailRaw) || null,
+          siteWeb: extractSiteWeb(siteRaw) || null,
+          horaires: [],
+          horairesTexte: null,
+          latitude: Number.isFinite(lat) ? lat : commune.lat,
+          longitude: Number.isFinite(lon) ? lon : commune.lon,
+          siret: null,
+          osmId: null,
+          statutVerification: "confirme",
+          rattachement: "confirme",
+          motifRattachement: "Équipement culturel (DATAtourisme)",
+          source: {
+            type: "datatourisme",
+            url: urlFiche || "https://diffuseur.datatourisme.fr/",
+          },
+          sources: [
+            {
+              type: "datatourisme",
+              url: urlFiche || "https://diffuseur.datatourisme.fr/",
+              dateCollecte: COLLECT_DATE,
+            },
+          ],
+          dateCollecte: COLLECT_DATE,
+          preuves: ["Source : DATAtourisme"],
+        });
+      }
+
+      if (rows.length < pageSize) break;
+      offset += pageSize;
+    } catch (err) {
+      console.warn(
+        `[${CATEGORY_LABEL} DATAtourisme] offset=${offset} : ${formatErrorMessage(err)}`
+      );
+      break;
+    }
+  }
+
+  return items;
+}
+
 async function queryOverpass(query, label) {
   const body = new URLSearchParams({ data: query }).toString();
   for (const url of OVERPASS_ENDPOINTS) {
@@ -293,7 +434,7 @@ async function queryOverpass(query, label) {
         retries: 0,
         timeoutMs: 35000,
         label,
-        cacheNamespace: "culture-overpass-v4",
+        cacheNamespace: "culture-overpass-v5",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       if (Array.isArray(json.elements) && json.elements.length > 0) {
@@ -313,14 +454,14 @@ async function queryOverpass(query, label) {
 
 async function fetchOsmCulture(deptCode, communesBase) {
   const selectors = [
-    `area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"^(library|theatre|cinema|arts_centre)$"](area.d);nwr["tourism"="museum"](area.d););out center tags;`,
-    `area["boundary"="administrative"]["admin_level"="6"]["ISO3166-2"~"FR-${deptCode}$"]->.d;(nwr["amenity"~"^(library|theatre|cinema|arts_centre)$"](area.d);nwr["tourism"="museum"](area.d););out center tags;`,
+    `area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"^(library|theatre|cinema|arts_centre)$"](area.d);nwr["tourism"~"^(museum|gallery)$"](area.d););out center tags;`,
+    `area["boundary"="administrative"]["admin_level"="6"]["ISO3166-2"~"FR-${deptCode}$"]->.d;(nwr["amenity"~"^(library|theatre|cinema|arts_centre)$"](area.d);nwr["tourism"~"^(museum|gallery)$"](area.d););out center tags;`,
   ];
 
   const bbox = computeDeptBbox(communesBase);
   if (bbox) {
     selectors.push(
-      `(nwr["amenity"~"^(library|theatre|cinema|arts_centre)$"](${bbox});nwr["tourism"="museum"](${bbox}););out center tags;`
+      `(nwr["amenity"~"^(library|theatre|cinema|arts_centre)$"](${bbox});nwr["tourism"~"^(museum|gallery)$"](${bbox}););out center tags;`
     );
   }
 
@@ -361,15 +502,9 @@ function classifyCultureServicePublic(record) {
   if (/\b(bibliotheque|mediatheque|ludotheque)\b/.test(text)) {
     return "Bibliothèque / Médiathèque";
   }
-  if (/\b(musee|ecomusee|chateau\s+musee)\b/.test(text)) {
-    return "Musée";
-  }
-  if (/\b(cinema|cine)\b/.test(text)) {
-    return "Cinéma";
-  }
-  if (/\b(theatre|scene\s+nationale|opera)\b/.test(text)) {
-    return "Théâtre";
-  }
+  if (/\b(musee|ecomusee|chateau\s+musee)\b/.test(text)) return "Musée";
+  if (/\b(cinema|cine)\b/.test(text)) return "Cinéma";
+  if (/\b(theatre|scene\s+nationale|opera)\b/.test(text)) return "Théâtre";
   if (/\b(culturel|conservatoire|archives|centre\s+culturel)\b/.test(text)) {
     return "Lieu culturel";
   }
@@ -378,9 +513,7 @@ function classifyCultureServicePublic(record) {
 
 function extractInseeFromRecord(record, communesByCode) {
   const raw = record?.code_insee_commune;
-  const candidates = Array.isArray(raw)
-    ? raw
-    : String(raw || "").split(/[,;|]+/);
+  const candidates = Array.isArray(raw) ? raw : String(raw || "").split(/[,;|]+/);
   for (const cand of candidates) {
     const m = cleanText(cand).match(/\b\d{5}\b/);
     if (m && communesByCode.has(m[0])) return m[0];
@@ -407,7 +540,7 @@ async function fetchServicePublicCulture(deptCode, communesByCode) {
         retries: 1,
         timeoutMs: 15000,
         label: `Culture Service-Public (${deptCode}, offset=${offset})`,
-        cacheNamespace: "culture-sp-v4",
+        cacheNamespace: "culture-sp-v5",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
 
@@ -536,7 +669,7 @@ async function fetchSireneCulture(deptCode, communesByCode) {
           retries: 1,
           timeoutMs: 12000,
           label: `Culture SIRENE (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "culture-sirene-v4",
+          cacheNamespace: "culture-sirene-v5",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
 
@@ -572,7 +705,7 @@ async function fetchSireneCulture(deptCode, communesByCode) {
             const nom = cleanText(
               enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
             );
-            if (!nom) continue;
+            if (!nom || SIRENE_NOISE_PATTERN.test(norm(nom))) continue;
 
             if (siret) seenSiret.add(siret);
             const sousType = classifyCultureSireneNaf(
@@ -669,10 +802,10 @@ export async function collectCulture(deptCode, communesBase) {
       .filter(([k]) => Boolean(k))
   );
 
-  const [elements, spItems, sireneItems] = await Promise.all([
+  const [dtItems, elements, spItems] = await Promise.all([
+    fetchDatatourismeCulture(cleanDept, communesByCode),
     fetchOsmCulture(cleanDept, communesBase),
     fetchServicePublicCulture(cleanDept, communesByCode),
-    fetchSireneCulture(cleanDept, communesByCode),
   ]);
 
   const resolved = await mapWithConcurrency(elements, CONCURRENCY, async (el) => {
@@ -716,6 +849,10 @@ export async function collectCulture(deptCode, communesBase) {
     directItems.push(candidate);
   };
 
+  for (const dtItem of dtItems) {
+    pushDeduped(dtItem);
+  }
+
   let osmResolvedCount = 0;
   for (const entry of resolved) {
     if (!entry) continue;
@@ -728,11 +865,13 @@ export async function collectCulture(deptCode, communesBase) {
         ? "Bibliothèque / Médiathèque"
         : tags.tourism === "museum"
           ? "Musée"
-          : tags.amenity === "cinema"
-            ? "Cinéma"
-            : tags.amenity === "theatre"
-              ? "Théâtre"
-              : "Lieu culturel";
+          : tags.tourism === "gallery"
+            ? "Galerie / Exposition"
+            : tags.amenity === "cinema"
+              ? "Cinéma"
+              : tags.amenity === "theatre"
+                ? "Théâtre"
+                : "Lieu culturel";
 
     const nom = cleanText(tags.name || `${sousType} — ${commune.nom}`);
     const rue = cleanText(
@@ -770,8 +909,7 @@ export async function collectCulture(deptCode, communesBase) {
       gestionnaire: null,
       telephone:
         formatPhoneFr(tags.phone || tags["contact:phone"] || "") || null,
-      email:
-        extractEmail(tags.email || tags["contact:email"] || "") || null,
+      email: extractEmail(tags.email || tags["contact:email"] || "") || null,
       siteWeb:
         extractSiteWeb(tags.website || tags["contact:website"] || "") || null,
       horaires,
@@ -802,8 +940,14 @@ export async function collectCulture(deptCode, communesBase) {
   for (const spItem of spItems) {
     pushDeduped(spItem);
   }
-  for (const sireneItem of sireneItems) {
-    pushDeduped(sireneItem);
+
+  let sireneCount = 0;
+  if (directItems.length < 15) {
+    const sireneItems = await fetchSireneCulture(cleanDept, communesByCode);
+    sireneCount = sireneItems.length;
+    for (const sireneItem of sireneItems) {
+      pushDeduped(sireneItem);
+    }
   }
 
   for (const item of directItems) {
@@ -859,7 +1003,7 @@ export async function collectCulture(deptCode, communesBase) {
   }
 
   console.log(
-    `[${CATEGORY_LABEL}] ${directItems.length} lieux culturels directs (OSM=${osmResolvedCount}, SP=${spItems.length}, SIRENE=${sireneItems.length}), ${byInsee.size} communes couvertes.`
+    `[${CATEGORY_LABEL}] ${directItems.length} lieux culturels directs (DT=${dtItems.length}, OSM=${osmResolvedCount}, SP=${spItems.length}, SIRENE=${sireneCount}), ${byInsee.size} communes couvertes.`
   );
   return byInsee;
 }
