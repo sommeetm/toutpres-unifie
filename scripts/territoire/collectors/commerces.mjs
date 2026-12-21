@@ -1,10 +1,12 @@
-// collectors/commerces.mjs : Commerces de proximité stricts (SIRENE + Overpass avec repli bbox + fusion tél OSM)
+// collectors/commerces.mjs : Commerces de proximité stricts (SIRENE + Overpass avec repli bbox + fusion tél OSM + filtrage actifs)
 import {
   cleanText,
   extractEmail,
   extractHoraires,
   extractSiteWeb,
   formatPhoneFr,
+  isActiveSireneRecord,
+  isClosedOsmTags,
   normalizeKeyPart,
   slugify,
 } from "../lib/formatters.mjs";
@@ -211,7 +213,13 @@ function resolveCommune(
   return findNearestCommune(lat, lon, communesBase, 4);
 }
 
-function isExcludedCommerce({ nom = "", amenity = "", shop = "", tourism = "", office = "" }) {
+function isExcludedCommerce({
+  nom = "",
+  amenity = "",
+  shop = "",
+  tourism = "",
+  office = "",
+}) {
   if (amenity || tourism || office) {
     if (amenity !== "marketplace") return true;
   }
@@ -349,7 +357,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           retries: 2,
           timeoutMs: 12000,
           label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "sirene-commerces-v3",
+          cacheNamespace: "sirene-commerces-v4",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -357,6 +365,10 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
         if (results.length === 0) break;
 
         for (const ent of results) {
+          const entEtat = cleanText(ent?.etat_administratif || "").toUpperCase();
+          if (entEtat && entEtat !== "A") continue;
+          if (cleanText(ent?.date_fermeture || "")) continue;
+
           const etabs = [
             ...(ent.siege ? [ent.siege] : []),
             ...(Array.isArray(ent.matching_etablissements)
@@ -365,9 +377,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           ];
 
           for (const etab of etabs) {
-            if (etab.etat_administratif && etab.etat_administratif !== "A") {
-              continue;
-            }
+            if (!isActiveSireneRecord(etab, ent)) continue;
             if (!isAllowedSireneCommerceNaf(etab, ent)) continue;
 
             const siret = cleanText(etab.siret || "");
@@ -425,6 +435,8 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
               epciCode: commune.epciCode || null,
               communeStrict: true,
               distanceKm: 0,
+              etatAdministratif: "A",
+              dateFermeture: null,
               gestionnaire:
                 cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
               telephone: normalizePhoneSafe(
@@ -511,7 +523,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
   let json = await runOverpassQuery(
     areaQuery,
     `Overpass Commerces (${deptCode})`,
-    "overpass-commerces-v3"
+    "overpass-commerces-v4"
   );
 
   if (!json || !Array.isArray(json.elements) || json.elements.length === 0) {
@@ -522,7 +534,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
       json = await runOverpassQuery(
         bboxQuery,
         `Overpass Commerces bbox (${deptCode})`,
-        "overpass-commerces-bbox-v3"
+        "overpass-commerces-bbox-v4"
       );
     }
   }
@@ -532,6 +544,8 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
   const items = [];
   for (const el of Array.isArray(json.elements) ? json.elements : []) {
     const tags = el.tags || {};
+    if (isClosedOsmTags(tags)) continue;
+
     const nom = cleanText(tags.name || tags.official_name || "");
     const type = classifyCommerceType({
       nom,
@@ -586,6 +600,8 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
       epciCode: commune.epciCode || null,
       communeStrict: true,
       distanceKm: 0,
+      etatAdministratif: "A",
+      dateFermeture: null,
       gestionnaire: `Commune de ${commune.nom}`,
       telephone: normalizePhoneSafe(pickRawPhone(tags)),
       email: extractEmail(tags.email || tags["contact:email"] || "") || null,
