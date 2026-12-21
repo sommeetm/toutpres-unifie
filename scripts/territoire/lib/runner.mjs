@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { slugify } from "./formatters.mjs";
+import { cleanText, slugify } from "./formatters.mjs";
 
 const PRIORITE_CATEGORIES = {
   "Mairie & démarches": 0,
@@ -17,6 +17,19 @@ const PRIORITE_CATEGORIES = {
   "Commerces de proximité": 9,
   "Mobilité": 10,
 };
+
+const CLOSED_STATUS_VALUES = new Set([
+  "F",
+  "C",
+  "FERME",
+  "FERMÉ",
+  "INACTIF",
+  "INACTIVE",
+  "CESSE",
+  "CESSATION",
+  "RADIE",
+  "RADIÉ",
+]);
 
 function withTimeout(promise, ms, name) {
   let timerId;
@@ -40,7 +53,49 @@ function countMapItems(mapByInsee) {
   return total;
 }
 
+function isServiceClosedOrInactive(srv) {
+  if (!srv || typeof srv !== "object") return true;
+
+  const etat = cleanText(
+    srv.etatAdministratif || srv.etat_administratif || ""
+  ).toUpperCase();
+  if (etat && (etat !== "A" || CLOSED_STATUS_VALUES.has(etat))) {
+    return true;
+  }
+
+  const statut = cleanText(srv.statut || srv.etat || "").toUpperCase();
+  if (CLOSED_STATUS_VALUES.has(statut)) {
+    return true;
+  }
+
+  if (
+    cleanText(srv.dateFermeture || srv.date_fermeture || "") ||
+    cleanText(srv.endDate || srv.end_date || "")
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+function sanitizeMap(mapByInsee) {
+  const cleaned = new Map();
+  if (!(mapByInsee instanceof Map)) return cleaned;
+
+  for (const [insee, list] of mapByInsee.entries()) {
+    if (!Array.isArray(list)) continue;
+    const activeList = list.filter((srv) => !isServiceClosedOrInactive(srv));
+    if (activeList.length > 0) {
+      cleaned.set(insee, activeList);
+    }
+  }
+  return cleaned;
+}
+
 function serviceKey(srv) {
+  const siret = cleanText(srv?.siret || "");
+  if (siret) return `siret:${siret}`;
+
   return (
     (srv?.idService && String(srv.idService).trim()) ||
     [
@@ -91,16 +146,21 @@ function mergeServiceFields(base, incoming) {
   };
 }
 
-function mergeMapWithFallback(currentMap, prevMap) {
+function mergeMapWithFallback(currentMap, prevMap, { allowEmptyCommuneFallback }) {
   const merged = new Map();
-  const allInsee = new Set([...prevMap.keys(), ...currentMap.keys()]);
+  const allInsee = new Set([
+    ...(allowEmptyCommuneFallback ? prevMap.keys() : []),
+    ...currentMap.keys(),
+  ]);
 
   for (const insee of allInsee) {
     const curList = currentMap.get(insee) || [];
     const prevList = prevMap.get(insee) || [];
 
-    if (curList.length === 0 && prevList.length > 0) {
-      merged.set(insee, prevList);
+    if (curList.length === 0) {
+      if (allowEmptyCommuneFallback && prevList.length > 0) {
+        merged.set(insee, prevList);
+      }
       continue;
     }
 
@@ -127,6 +187,8 @@ export async function loadPreviousByCollector(sourceJsonPath) {
       if (!insee) continue;
 
       for (const srv of commune.services || []) {
+        if (isServiceClosedOrInactive(srv)) continue;
+
         const collectorName = srv?.collecteur;
         if (!collectorName) continue;
 
@@ -167,7 +229,7 @@ export async function runCollectors(
 
   settled.forEach((outcome, index) => {
     const { name, critical } = collectors[index];
-    const prevMap = previousByCollector.get(name) || new Map();
+    const prevMap = sanitizeMap(previousByCollector.get(name) || new Map());
     const prevCount = countMapItems(prevMap);
 
     if (outcome.status === "rejected") {
@@ -186,19 +248,31 @@ export async function runCollectors(
         return;
       }
       console.warn(
-        `[Runner] ${name} en échec (${errMsg}) -> repli sur cache précédent (${prevCount} entrées).`
+        `[Runner] ${name} en échec (${errMsg}) -> repli sur cache précédent assaini (${prevCount} entrées).`
       );
       results.set(name, prevMap);
       report.push({ name, statut: "repli-erreur", count: prevCount });
       return;
     }
 
-    const currentMap = outcome.value instanceof Map ? outcome.value : new Map();
+    const rawCurrentMap =
+      outcome.value instanceof Map ? outcome.value : new Map();
+    const currentMap = sanitizeMap(rawCurrentMap);
     const currentCount = countMapItems(currentMap);
 
-    const skipVolumeGuard = name === "laposte" || name === "tourisme";
+    const isSireneOrOsmCollector = name === "commerces" || name === "mobilite";
+    const skipVolumeGuard =
+      name === "laposte" || name === "tourisme" || isSireneOrOsmCollector;
 
     if (prevCount > 0 && currentCount === 0) {
+      if (isSireneOrOsmCollector) {
+        console.warn(
+          `[Runner] ${name} : 0 entrée active collectée (vs ${prevCount} précédentes) -> pas de repli sur ancien snapshot pour éviter les fermées.`
+        );
+        results.set(name, new Map());
+        report.push({ name, statut: "vide-assaini", count: 0 });
+        return;
+      }
       console.warn(
         `[Runner] ${name} : 0 entrée collectée (vs ${prevCount} précédentes) -> repli sur cache précédent.`
       );
@@ -221,7 +295,11 @@ export async function runCollectors(
     }
 
     const hydratedMap =
-      prevCount > 0 ? mergeMapWithFallback(currentMap, prevMap) : currentMap;
+      prevCount > 0
+        ? mergeMapWithFallback(currentMap, prevMap, {
+            allowEmptyCommuneFallback: !isSireneOrOsmCollector,
+          })
+        : currentMap;
 
     results.set(name, hydratedMap);
     report.push({ name, statut: "ok", count: countMapItems(hydratedMap) });
@@ -234,6 +312,8 @@ export function dedupeAndSortServices(services) {
   const seen = new Map();
 
   for (const srv of services) {
+    if (isServiceClosedOrInactive(srv)) continue;
+
     const key = serviceKey(srv);
     const existing = seen.get(key);
     if (!existing) {
