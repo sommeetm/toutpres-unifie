@@ -3,7 +3,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {
   cleanText,
+  extractEmail,
   extractHoraires,
+  extractSiteWeb,
   formatPhoneFr,
   formatServicePublicAddress,
   normalizeKeyPart,
@@ -22,6 +24,9 @@ const MAX_PROXIMITY_RADIUS_KM = 25;
 const MAX_PROXIMITY_RESULTS = 4;
 const CONCURRENCY = 6;
 
+const SCHEMA_LEAK_PATTERN =
+  /\b(type\s+adresse|complement\s*1|complement\s*2|numero\s+voie|service\s+distribution|code\s+postal|nom\s+commune|pays\s+france|continent\s+europe)\b/i;
+
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
@@ -38,7 +43,6 @@ function formatErrorMessage(err) {
   return String(err ?? "erreur inconnue");
 }
 
-// Helpers partagés avec tourisme.mjs
 export function norm(str) {
   return String(str ?? "")
     .normalize("NFD")
@@ -58,7 +62,7 @@ export async function getText(url, options = {}) {
     label: options.label || "Text/CSV",
     retries: options.retries ?? 2,
     timeoutMs: options.timeoutMs ?? 45000,
-    cacheNamespace: options.cacheNamespace || "culture-text-v1",
+    cacheNamespace: options.cacheNamespace || "culture-text-v3",
     cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
     fetchOptions: options.fetchOptions || {},
   });
@@ -79,14 +83,16 @@ export async function getJson(url, options = {}) {
     label: options.label || "JSON",
     retries: options.retries ?? 2,
     timeoutMs: options.timeoutMs ?? 30000,
-    cacheNamespace: options.cacheNamespace || "culture-json-v1",
+    cacheNamespace: options.cacheNamespace || "culture-json-v3",
     cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
     fetchOptions,
   });
   const text = await res.text();
   const trimmed = text.trim();
   if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
-    throw new Error(`Réponse non-JSON (${trimmed.slice(0, 40).replace(/\s+/g, " ")})`);
+    throw new Error(
+      `Réponse non-JSON (${trimmed.slice(0, 40).replace(/\s+/g, " ")})`
+    );
   }
   return JSON.parse(trimmed);
 }
@@ -139,6 +145,12 @@ export function parseCsv(text) {
 
 function getCommuneCode(c) {
   return cleanText(c?.code || c?.codeInsee || c?.code_commune || c?.insee || "");
+}
+
+function sanitizeAddress(raw, fallback) {
+  const s = cleanText(raw || "");
+  if (!s || SCHEMA_LEAK_PATTERN.test(s)) return fallback;
+  return s;
 }
 
 function computeDeptBbox(communesBase) {
@@ -246,7 +258,7 @@ async function queryOverpass(query, label) {
         retries: 0,
         timeoutMs: 35000,
         label,
-        cacheNamespace: "culture-overpass-v2",
+        cacheNamespace: "culture-overpass-v3",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       if (Array.isArray(json.elements) && json.elements.length > 0) {
@@ -301,8 +313,14 @@ async function fetchOsmCulture(deptCode, communesBase) {
 }
 
 function classifyCultureServicePublic(record) {
+  const pivotStr = Array.isArray(record?.pivot)
+    ? record.pivot
+        .map((p) => (typeof p === "string" ? p : p?.type_service_local || ""))
+        .join(" ")
+    : record?.pivot || "";
+
   const text = norm(
-    `${record?.nom || ""} ${record?.type_organisme || ""} ${record?.pivot_local || ""}`
+    `${record?.nom || ""} ${record?.type_organisme || ""} ${record?.pivot_local || ""} ${pivotStr}`
   );
   if (!text) return null;
   if (/\b(bibliotheque|mediatheque|ludotheque)\b/.test(text)) {
@@ -323,6 +341,18 @@ function classifyCultureServicePublic(record) {
   return null;
 }
 
+function extractInseeFromRecord(record, communesByCode) {
+  const raw = record?.code_insee_commune;
+  const candidates = Array.isArray(raw)
+    ? raw
+    : String(raw || "").split(/[,;|]+/);
+  for (const cand of candidates) {
+    const m = cleanText(cand).match(/\b\d{5}\b/);
+    if (m && communesByCode.has(m[0])) return m[0];
+  }
+  return "";
+}
+
 async function fetchServicePublicCulture(deptCode, communesByCode) {
   const items = [];
   const limit = 100;
@@ -330,7 +360,7 @@ async function fetchServicePublicCulture(deptCode, communesByCode) {
   let total = Infinity;
   let pages = 0;
 
-  while (offset < total && pages < 50) {
+  while (offset < total && pages < 50 && offset + limit <= 10000) {
     pages += 1;
     const where = encodeURIComponent(
       `startswith(code_insee_commune, "${deptCode}")`
@@ -342,7 +372,7 @@ async function fetchServicePublicCulture(deptCode, communesByCode) {
         retries: 1,
         timeoutMs: 15000,
         label: `Culture Service-Public (${deptCode}, offset=${offset})`,
-        cacheNamespace: "culture-sp-v1",
+        cacheNamespace: "culture-sp-v3",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
 
@@ -354,8 +384,7 @@ async function fetchServicePublicCulture(deptCode, communesByCode) {
         const sousType = classifyCultureServicePublic(r);
         if (!sousType) continue;
 
-        const inseeMatch = String(r.code_insee_commune || "").match(/\d{5}/);
-        const insee = inseeMatch ? inseeMatch[0] : "";
+        const insee = extractInseeFromRecord(r, communesByCode);
         const commune = communesByCode.get(insee);
         if (!commune) continue;
         const communeCode = getCommuneCode(commune);
@@ -364,9 +393,11 @@ async function fetchServicePublicCulture(deptCode, communesByCode) {
         if (!nom) continue;
 
         const horaires = extractHoraires(r.plage_ouverture ?? r.ouverture);
-        const adresse =
-          formatServicePublicAddress(r.adresse) ||
-          `${commune.codePostal || ""} ${commune.nom}`.trim();
+        const fallbackAddr = `${commune.codePostal || ""} ${commune.nom}`.trim();
+        const adresse = sanitizeAddress(
+          formatServicePublicAddress(r.adresse),
+          fallbackAddr
+        );
 
         let telephone = null;
         try {
@@ -402,8 +433,11 @@ async function fetchServicePublicCulture(deptCode, communesByCode) {
           distanceKm: 0,
           gestionnaire: cleanText(r.affectataire || "") || null,
           telephone,
-          email: null,
-          siteWeb: cleanText(r.site_internet || "") || null,
+          email:
+            extractEmail(
+              r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail
+            ) || null,
+          siteWeb: extractSiteWeb(r.site_internet) || null,
           horaires,
           horairesTexte: horaires.length === 0 ? null : horaires.join(" · "),
           latitude: commune.lat,
@@ -430,7 +464,10 @@ async function fetchServicePublicCulture(deptCode, communesByCode) {
       }
 
       offset += limit;
-    } catch {
+    } catch (err) {
+      console.warn(
+        `[${CATEGORY_LABEL} SP] offset=${offset} : ${formatErrorMessage(err)}`
+      );
       break;
     }
   }
@@ -473,9 +510,12 @@ export async function collectCulture(deptCode, communesBase) {
   });
 
   const pushDeduped = (candidate) => {
-    const existing = directItems.find((item) => isSameCulturePlace(item, candidate));
+    const existing = directItems.find((item) =>
+      isSameCulturePlace(item, candidate)
+    );
     if (existing) {
       existing.telephone ||= candidate.telephone;
+      existing.email ||= candidate.email;
       existing.siteWeb ||= candidate.siteWeb;
       if (!existing.horaires?.length && candidate.horaires?.length) {
         existing.horaires = candidate.horaires;
@@ -493,6 +533,7 @@ export async function collectCulture(deptCode, communesBase) {
     directItems.push(candidate);
   };
 
+  let osmResolvedCount = 0;
   for (const entry of resolved) {
     if (!entry) continue;
     const { el, tags, lat, lon, commune } = entry;
@@ -514,17 +555,17 @@ export async function collectCulture(deptCode, communesBase) {
     const rue = cleanText(
       [tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" ")
     );
-    const adresse = [
-      rue,
-      `${commune.codePostal || ""} ${commune.nom}`.trim(),
-    ]
-      .filter(Boolean)
-      .join(", ");
+    const fallbackAddr = `${commune.codePostal || ""} ${commune.nom}`.trim();
+    const adresse = sanitizeAddress(
+      [rue, fallbackAddr].filter(Boolean).join(", "),
+      fallbackAddr
+    );
 
     const rawOpeningHours = cleanText(tags.opening_hours || "");
     const horaires = rawOpeningHours ? extractHoraires(rawOpeningHours) : [];
 
     const id = `culture-${communeCode}-${slugify(`${nom}-${el.id}`)}`;
+    osmResolvedCount += 1;
     pushDeduped({
       id,
       idService: id,
@@ -546,8 +587,9 @@ export async function collectCulture(deptCode, communesBase) {
       gestionnaire: null,
       telephone:
         formatPhoneFr(tags.phone || tags["contact:phone"] || "") || null,
-      email: null,
-      siteWeb: cleanText(tags.website || tags["contact:website"] || "") || null,
+      email:
+        extractEmail(tags.email || tags["contact:email"] || "") || null,
+      siteWeb: extractSiteWeb(tags.website || tags["contact:website"] || "") || null,
       horaires,
       horairesTexte: rawOpeningHours || null,
       latitude: Number(lat.toFixed(6)),
@@ -630,7 +672,7 @@ export async function collectCulture(deptCode, communesBase) {
   }
 
   console.log(
-    `[${CATEGORY_LABEL}] ${directItems.length} lieux culturels directs, ${byInsee.size} communes couvertes.`
+    `[${CATEGORY_LABEL}] ${directItems.length} lieux culturels directs (OSM=${osmResolvedCount}, SP=${spItems.length}), ${byInsee.size} communes couvertes.`
   );
   return byInsee;
 }
