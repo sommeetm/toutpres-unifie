@@ -1,4 +1,4 @@
-// collectors/commerces.mjs : Commerces de proximité stricts (SIRENE + Overpass)
+// collectors/commerces.mjs : Commerces de proximité stricts (SIRENE + Overpass avec repli bbox)
 import {
   cleanText,
   extractEmail,
@@ -145,6 +145,29 @@ function findNearestCommune(lat, lon, communesBase, maxKm = 6) {
     }
   }
   return bestDist <= maxKm ? best : null;
+}
+
+function computeDeptBbox(communesBase, padDeg = 0.05) {
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+  let minLon = Infinity;
+  let maxLon = -Infinity;
+
+  for (const c of communesBase) {
+    if (typeof c.lat !== "number" || typeof c.lon !== "number") continue;
+    if (c.lat < minLat) minLat = c.lat;
+    if (c.lat > maxLat) maxLat = c.lat;
+    if (c.lon < minLon) minLon = c.lon;
+    if (c.lon > maxLon) maxLon = c.lon;
+  }
+
+  if (!Number.isFinite(minLat)) return null;
+  return {
+    south: minLat - padDeg,
+    west: minLon - padDeg,
+    north: maxLat + padDeg,
+    east: maxLon + padDeg,
+  };
 }
 
 function resolveCommune(
@@ -316,8 +339,8 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           deptCode
         )}&etat_administratif=A&per_page=25&page=${page}`;
         const res = await fetchWithRetry(url, {
-          retries: 1,
-          timeoutMs: 10000,
+          retries: 2,
+          timeoutMs: 12000,
           label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
           cacheNamespace: "sirene-commerces-v2",
           cacheMaxAgeMs: 24 * 3600 * 1000,
@@ -439,18 +462,14 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
   return items;
 }
 
-async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
-  const shopRegex = Array.from(STRICT_COMMERCE_SHOPS).join("|");
-  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["shop"~"^(${shopRegex})$"](area.d);nwr["amenity"="marketplace"](area.d););out center tags;`;
-
-  let json = null;
+async function runOverpassQuery(query, label, cacheNamespace) {
   for (const endpoint of OVERPASS_ENDPOINTS) {
     if (overpassDeadEndpoints.has(endpoint)) continue;
     try {
       const res = await fetchWithRetry(endpoint, {
-        retries: 1,
-        timeoutMs: 25000,
-        label: `Overpass Commerces (${deptCode})`,
+        retries: 2,
+        timeoutMs: 35000,
+        label,
         fetchOptions: {
           method: "POST",
           headers: {
@@ -458,7 +477,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cacheNamespace: "overpass-commerces-v2",
+        cacheNamespace,
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       const text = await res.text();
@@ -466,14 +485,38 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
       if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
         throw new Error(`Réponse non-JSON (${trimmed.slice(0, 40)})`);
       }
-      json = JSON.parse(trimmed);
-      break;
+      return JSON.parse(trimmed);
     } catch (err) {
       const msg = formatErrorMessage(err);
       console.warn(`[Overpass Commerces] ${endpoint} : ${msg}`);
       if (/\b(429|502|503|504|non-json|timeout|aborted)\b/i.test(msg)) {
         overpassDeadEndpoints.add(endpoint);
       }
+    }
+  }
+  return null;
+}
+
+async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
+  const shopRegex = Array.from(STRICT_COMMERCE_SHOPS).join("|");
+  const areaQuery = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["shop"~"^(${shopRegex})$"](area.d);nwr["amenity"="marketplace"](area.d););out center tags;`;
+
+  let json = await runOverpassQuery(
+    areaQuery,
+    `Overpass Commerces (${deptCode})`,
+    "overpass-commerces-v2"
+  );
+
+  if (!json || !Array.isArray(json.elements) || json.elements.length === 0) {
+    const bbox = computeDeptBbox(communesBase);
+    if (bbox) {
+      const b = `${bbox.south},${bbox.west},${bbox.north},${bbox.east}`;
+      const bboxQuery = `[out:json][timeout:45];(nwr["shop"~"^(${shopRegex})$"](${b});nwr["amenity"="marketplace"](${b}););out center tags;`;
+      json = await runOverpassQuery(
+        bboxQuery,
+        `Overpass Commerces bbox (${deptCode})`,
+        "overpass-commerces-bbox-v2"
+      );
     }
   }
 
