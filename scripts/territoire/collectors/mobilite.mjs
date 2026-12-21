@@ -1,4 +1,4 @@
-// collectors/mobilite.mjs : Mobilité (SIRENE + Overpass avec repli bbox)
+// collectors/mobilite.mjs : Mobilité (SIRENE + Overpass avec repli bbox + covoiturage)
 import {
   cleanText,
   extractEmail,
@@ -27,6 +27,7 @@ const ALLOWED_MOBILITE_TYPES = new Set([
   "borne_recharge",
   "garage",
   "controle_technique",
+  "covoiturage",
 ]);
 
 const MOBILITE_NAF_PREFIXES = [
@@ -47,6 +48,7 @@ const NEARBY_QUOTAS_BY_TYPE = {
   garage: 2,
   controle_technique: 2,
   station_bus: 2,
+  covoiturage: 2,
 };
 
 function formatErrorMessage(err) {
@@ -200,6 +202,12 @@ function classifyMobiliteType({
     return "station_bus";
   }
   if (
+    ["car_pooling", "car_sharing"].includes(normAmenity) ||
+    /\b(covoiturage|aire\s+de\s+covoiturage)\b/.test(normNom)
+  ) {
+    return "covoiturage";
+  }
+  if (
     normNaf.startsWith("71.20") ||
     /\b(controle\s+technique|autosur|dekra|securitest|verif\s+auto)\b/.test(normNom)
   ) {
@@ -236,6 +244,7 @@ function sousTypeLabel(type) {
     borne_recharge: "Borne de recharge électrique",
     garage: "Garage / Réparation auto",
     controle_technique: "Contrôle technique",
+    covoiturage: "Aire de covoiturage",
   };
   return labels[type] || "Mobilité";
 }
@@ -263,8 +272,8 @@ async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
           deptCode
         )}&etat_administratif=A&per_page=25&page=${page}`;
         const res = await fetchWithRetry(url, {
-          retries: 1,
-          timeoutMs: 10000,
+          retries: 2,
+          timeoutMs: 12000,
           label: `SIRENE Mobilité (${deptCode}, ${naf}, p=${page})`,
           cacheNamespace: "sirene-mobilite-v2",
           cacheMaxAgeMs: 24 * 3600 * 1000,
@@ -391,8 +400,8 @@ async function runOverpassQuery(query, label, cacheNamespace) {
     if (overpassDeadEndpoints.has(endpoint)) continue;
     try {
       const res = await fetchWithRetry(endpoint, {
-        retries: 1,
-        timeoutMs: 25000,
+        retries: 2,
+        timeoutMs: 35000,
         label,
         fetchOptions: {
           method: "POST",
@@ -422,7 +431,7 @@ async function runOverpassQuery(query, label, cacheNamespace) {
 }
 
 async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
-  const areaQuery = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"^(fuel|charging_station|bus_station|car_rental)$"](area.d);nwr["railway"~"^(station|halt)$"](area.d);nwr["shop"~"^(car_repair|tyres)$"](area.d););out center tags;`;
+  const areaQuery = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"^(fuel|charging_station|bus_station|car_rental|car_pooling|car_sharing)$"](area.d);nwr["railway"~"^(station|halt)$"](area.d);nwr["shop"~"^(car_repair|tyres)$"](area.d););out center tags;`;
 
   let json = await runOverpassQuery(
     areaQuery,
@@ -434,7 +443,7 @@ async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
     const bbox = computeDeptBbox(communesBase);
     if (bbox) {
       const b = `${bbox.south},${bbox.west},${bbox.north},${bbox.east}`;
-      const bboxQuery = `[out:json][timeout:45];(nwr["amenity"~"^(fuel|charging_station|bus_station|car_rental)$"](${b});nwr["railway"~"^(station|halt)$"](${b});nwr["shop"~"^(car_repair|tyres)$"](${b}););out center tags;`;
+      const bboxQuery = `[out:json][timeout:45];(nwr["amenity"~"^(fuel|charging_station|bus_station|car_rental|car_pooling|car_sharing)$"](${b});nwr["railway"~"^(station|halt)$"](${b});nwr["shop"~"^(car_repair|tyres)$"](${b}););out center tags;`;
       json = await runOverpassQuery(
         bboxQuery,
         `Overpass Mobilité bbox (${deptCode})`,
