@@ -91,6 +91,30 @@
     "59.14Z",
     "85.52Z"
   ],
+  "commerceNafs": [
+    "47.11B",
+    "47.11C",
+    "47.11D",
+    "47.21Z",
+    "47.22Z",
+    "47.23Z",
+    "47.24Z",
+    "47.25Z",
+    "47.26Z",
+    "47.29Z",
+    "47.76Z",
+    "10.71C"
+  ],
+  "mobiliteNafs": [
+    "45.20A",
+    "45.20B",
+    "47.30Z",
+    "49.10Z",
+    "49.31Z",
+    "49.39B",
+    "52.21Z",
+    "71.20A"
+  ],
   "servicePublicFilters": {
     "mairie": "search(nom, \"mairie\") OR search(nom, \"hôtel de ville\") OR search(nom, \"proximité\") OR search(nom, \"quartier\") OR search(nom, \"antenne\") OR search(nom, \"annexe\")",
     "service_public": "search(nom, \"France Services\") OR search(nom, \"MSAP\")",
@@ -114,7 +138,16 @@
     ],
     "mairie": ["nwr[\"amenity\"=\"townhall\"]"],
     "securite": ["nwr[\"amenity\"=\"police\"]"],
-    "poste": ["nwr[\"amenity\"=\"post_office\"]"]
+    "poste": ["nwr[\"amenity\"=\"post_office\"]"],
+    "commerces": [
+      "nwr[\"shop\"~\"^(bakery|pastry|butcher|greengrocer|supermarket|convenience|deli|cheese|seafood|beverages|newsagent|tobacco|florist|wine)$\"]",
+      "nwr[\"amenity\"=\"marketplace\"]"
+    ],
+    "mobilite": [
+      "nwr[\"amenity\"~\"^(fuel|charging_station|bus_station|car_rental)$\"]",
+      "nwr[\"railway\"~\"^(station|halt)$\"]",
+      "nwr[\"shop\"~\"^(car_repair|tyres)$\"]"
+    ]
   },
   "sources": {
     "servicePublic": {
@@ -127,13 +160,13 @@
       "enabled": true,
       "kind": "overpass",
       "label": "OpenStreetMap",
-      "categories": ["decheterie", "tourisme", "culture", "mairie", "securite", "poste"]
+      "categories": ["decheterie", "tourisme", "culture", "mairie", "securite", "poste", "commerces", "mobilite"]
     },
     "sirene": {
       "enabled": true,
       "kind": "sirene",
       "label": "SIRENE",
-      "categories": ["sante", "tourisme", "culture"]
+      "categories": ["sante", "tourisme", "culture", "commerces", "mobilite"]
     },
     "ban": {
       "enabled": true,
