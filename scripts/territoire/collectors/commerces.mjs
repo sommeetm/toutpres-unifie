@@ -1,4 +1,4 @@
-// collectors/commerces.mjs : Commerces de proximité stricts (SIRENE + Overpass avec repli bbox + fusion tél OSM + filtrage actifs)
+// collectors/commerces.mjs : Commerces de proximité stricts (SIRENE actif SIREN+SIRET + Overpass + fusion tél OSM)
 import {
   cleanText,
   extractEmail,
@@ -36,24 +36,24 @@ const ALLOWED_COMMERCE_TYPES = new Set([
 ]);
 
 const COMMERCE_NAF_PREFIXES = [
-  "10.71A", // Fabrication industrielle de pain et de pâtisserie fraîche
-  "10.71B", // Cuisson de produits de boulangerie
-  "10.71C", // Boulangerie et boulangerie-pâtisserie
-  "10.71D", // Pâtisserie
-  "47.11A", // Commerce de détail de produits surgelés
-  "47.11B", // Commerce d'alimentation générale
-  "47.11C", // Supérettes
-  "47.11D", // Supermarchés
-  "47.11E", // Magasins multi-commerces
-  "47.11F", // Hypermarchés
-  "47.21Z", // Commerce de détail de fruits et légumes
-  "47.22Z", // Commerce de détail de viandes et de produits à base de viande
-  "47.23Z", // Commerce de détail de poissons, crustacés et mollusques
-  "47.24Z", // Commerce de détail de pain, pâtisserie et confiserie
-  "47.25Z", // Commerce de détail de boissons
-  "47.26Z", // Commerce de détail de produits à base de tabac
-  "47.29Z", // Autres commerces de détail alimentaires
-  "47.76Z", // Commerce de détail de fleurs, plantes, graines
+  "10.71A",
+  "10.71B",
+  "10.71C",
+  "10.71D",
+  "47.11A",
+  "47.11B",
+  "47.11C",
+  "47.11D",
+  "47.11E",
+  "47.11F",
+  "47.21Z",
+  "47.22Z",
+  "47.23Z",
+  "47.24Z",
+  "47.25Z",
+  "47.26Z",
+  "47.29Z",
+  "47.76Z",
 ];
 
 const STRICT_COMMERCE_SHOPS = new Set([
@@ -106,6 +106,31 @@ function getCommuneCode(c) {
   return cleanText(
     c?.code || c?.codeInsee || c?.code_commune || c?.insee || ""
   );
+}
+
+function isUniteLegaleActive(ent) {
+  if (!ent || typeof ent !== "object") return false;
+  const etat = cleanText(
+    ent.etat_administratif ?? ent.etat_administratif_unite_legale ?? ""
+  ).toUpperCase();
+  if (etat !== "A") return false; // "C" = cessée ou absent => rejeté
+  if (cleanText(ent.date_fermeture || ent.date_cessation || "")) return false;
+  return true;
+}
+
+function isEtablissementActive(etab, ent) {
+  if (!etab || typeof etab !== "object") return false;
+  const etat = cleanText(
+    etab.etat_administratif ??
+      etab.etat_administratif_etablissement ??
+      ""
+  ).toUpperCase();
+  if (etat !== "A") return false; // "F" = fermé ou absent => rejeté
+  if (cleanText(etab.date_fermeture || "")) return false;
+  if (typeof isActiveSireneRecord === "function" && !isActiveSireneRecord(etab, ent)) {
+    return false;
+  }
+  return true;
 }
 
 function normalizePhoneSafe(raw) {
@@ -360,7 +385,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           retries: 2,
           timeoutMs: 12000,
           label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "sirene-commerces-v5",
+          cacheNamespace: "sirene-commerces-v6",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -368,9 +393,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
         if (results.length === 0) break;
 
         for (const ent of results) {
-          const entEtat = cleanText(ent?.etat_administratif || "").toUpperCase();
-          if (entEtat !== "A") continue;
-          if (cleanText(ent?.date_fermeture || "")) continue;
+          if (!isUniteLegaleActive(ent)) continue;
 
           const etabs = [
             ...(ent.siege ? [ent.siege] : []),
@@ -380,14 +403,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           ];
 
           for (const etab of etabs) {
-            const etabEtat = cleanText(
-              etab?.etat_administratif ||
-                etab?.etat_administratif_etablissement ||
-                ""
-            ).toUpperCase();
-            if (etabEtat !== "A") continue;
-            if (cleanText(etab?.date_fermeture || "")) continue;
-            if (!isActiveSireneRecord(etab, ent)) continue;
+            if (!isEtablissementActive(etab, ent)) continue;
             if (!isAllowedSireneCommerceNaf(etab, ent)) continue;
 
             const siret = cleanText(etab.siret || "");
@@ -445,6 +461,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
               epciCode: commune.epciCode || null,
               communeStrict: true,
               distanceKm: 0,
+              etatUniteLegale: "A",
               etatAdministratif: "A",
               dateFermeture: null,
               gestionnaire:
@@ -533,7 +550,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
   let json = await runOverpassQuery(
     areaQuery,
     `Overpass Commerces (${deptCode})`,
-    "overpass-commerces-v5"
+    "overpass-commerces-v6"
   );
 
   if (!json || !Array.isArray(json.elements) || json.elements.length === 0) {
@@ -544,7 +561,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
       json = await runOverpassQuery(
         bboxQuery,
         `Overpass Commerces bbox (${deptCode})`,
-        "overpass-commerces-bbox-v5"
+        "overpass-commerces-bbox-v6"
       );
     }
   }
@@ -615,6 +632,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
       epciCode: commune.epciCode || null,
       communeStrict: true,
       distanceKm: 0,
+      etatUniteLegale: "A",
       etatAdministratif: "A",
       dateFermeture: null,
       gestionnaire: `Commune de ${commune.nom}`,
