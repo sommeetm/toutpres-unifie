@@ -2125,9 +2125,11 @@ out center tags;
     const isMairieFilter = normalizeCategoryKey(selectedCategory) === "mairie";
 
     dedupedAll.sort((a, b) => {
-      const onCommuneA = isServiceOnSelectedCommune(a, selectedCommune) ? 0 : 1;
-      const onCommuneB = isServiceOnSelectedCommune(b, selectedCommune) ? 0 : 1;
-      if (onCommuneA !== onCommuneB) return onCommuneA - onCommuneB;
+      const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      if (Math.abs(dA - dB) > 0.05) {
+        return dA - dB;
+      }
 
       if (isMairieFilter) {
         const mA = getMairieRank(a);
@@ -2135,11 +2137,6 @@ out center tags;
         if (mA !== mB) return mA - mB;
       }
 
-      const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      if (Math.abs(dA - dB) > 0.05) {
-        return dA - dB;
-      }
       return formatDisplayTitle(a.nom).localeCompare(
         formatDisplayTitle(b.nom),
         "fr"
@@ -2275,21 +2272,16 @@ out center tags;
         );
       });
 
-      const getMatchScore = (item: DisplayServiceItem) => {
-        const titleNorm = normalizeSearch(item.nom);
-        const subNorm = normalizeSearch(resolveSousType(item) || "");
-        if (titleNorm.startsWith(qNorm) || subNorm.startsWith(qNorm)) return 0;
-        if (titleNorm.includes(qNorm) || subNorm.includes(qNorm)) return 1;
-        return 2;
-      };
-
       return [...matched].sort((a, b) => {
-        const sA = getMatchScore(a);
-        const sB = getMatchScore(b);
-        if (sA !== sB) return sA - sB;
         const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
         const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-        return dA - dB;
+        if (Math.abs(dA - dB) > 0.05) {
+          return dA - dB;
+        }
+        return formatDisplayTitle(a.nom).localeCompare(
+          formatDisplayTitle(b.nom),
+          "fr"
+        );
       });
     },
     []
