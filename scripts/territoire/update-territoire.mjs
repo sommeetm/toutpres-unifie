@@ -272,6 +272,19 @@ async function processDepartment(deptCode) {
     previousByCollector
   );
 
+  // Filet de sécurité supplémentaire si un collecteur revient vide alors que le cache précédent est peuplé
+  for (const col of COLLECTORS) {
+    if (col.name === "mairies") continue;
+    const currentMap = results.get(col.name);
+    const prevMap = previousByCollector?.get(col.name);
+    if ((!currentMap || currentMap.size === 0) && prevMap && prevMap.size > 0) {
+      console.warn(
+        `[${col.name}] résultat vide -> réutilisation du cache précédent (${prevMap.size} communes).`
+      );
+      results.set(col.name, prevMap);
+    }
+  }
+
   for (const r of report) {
     console.log(`[${r.name}] statut=${r.statut}, entrées=${r.count}`);
   }
