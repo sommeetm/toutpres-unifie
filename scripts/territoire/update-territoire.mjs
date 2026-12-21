@@ -18,6 +18,7 @@ import { collectCommerces } from "./collectors/commerces.mjs";
 import { collectMobilite } from "./collectors/mobilite.mjs";
 
 const GEO_BASE = "https://geo.api.gouv.fr";
+const NO_FALLBACK_COLLECTORS = new Set(["commerces", "mobilite"]);
 
 const COLLECTORS = [
   { name: "mairies", run: collectMairies, critical: true, timeoutMs: 300_000 },
@@ -35,6 +36,13 @@ const COLLECTORS = [
 
 function cleanText(v) {
   return String(v ?? "").replace(/\s+/g, " ").trim();
+}
+
+function normalizeMatch(v) {
+  return cleanText(v)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }
 
 function slugify(str) {
@@ -116,6 +124,38 @@ async function readJsonIfExists(filePath) {
   } catch {
     return null;
   }
+}
+
+async function loadBlocklist() {
+  const blocklistPath = path.join(process.cwd(), "data", "territoire-blocklist.json");
+  const raw = await readJsonIfExists(blocklistPath);
+  const sirets = new Set(
+    (Array.isArray(raw?.sirets) ? raw.sirets : []).map((s) => cleanText(s)).filter(Boolean)
+  );
+  const ids = new Set(
+    (Array.isArray(raw?.ids) ? raw.ids : []).map((s) => cleanText(s)).filter(Boolean)
+  );
+  const entries = Array.isArray(raw?.entries) ? raw.entries : [];
+  return { sirets, ids, entries };
+}
+
+function isBlockedService(srv, blocklist) {
+  if (!srv || !blocklist) return false;
+  const siret = cleanText(srv.siret || "");
+  if (siret && blocklist.sirets.has(siret)) return true;
+
+  const id = cleanText(srv.idService || srv.id || "");
+  if (id && blocklist.ids.has(id)) return true;
+
+  const nomNorm = normalizeMatch(srv.nom || "");
+  const codeInsee = cleanText(srv.codeInsee || srv.implantationCommuneInsee || "");
+  for (const entry of blocklist.entries) {
+    if (!entry || typeof entry !== "object") continue;
+    if (entry.siret && siret === cleanText(entry.siret)) return true;
+    if (entry.codeInsee && codeInsee && codeInsee !== cleanText(entry.codeInsee)) continue;
+    if (entry.nom && nomNorm && nomNorm.includes(normalizeMatch(entry.nom))) return true;
+  }
+  return false;
 }
 
 async function writeJsonAtomic(filePath, data) {
@@ -262,7 +302,10 @@ async function processDepartment(deptCode) {
   const collectDate = new Date().toISOString().slice(0, 10);
 
   console.log(`Mise à jour territoriale (département ${deptCode})...`);
-  const { deptInfo, communesBase } = await fetchDeptBase(deptCode);
+  const [{ deptInfo, communesBase }, blocklist] = await Promise.all([
+    fetchDeptBase(deptCode),
+    loadBlocklist(),
+  ]);
 
   const previousByCollector = await loadPreviousByCollector(snapshotPath);
   const { results, report } = await runCollectors(
@@ -272,9 +315,9 @@ async function processDepartment(deptCode) {
     previousByCollector
   );
 
-  // Filet de sécurité supplémentaire si un collecteur revient vide alors que le cache précédent est peuplé
+  // Repli cache uniquement pour les référentiels non-SIRENE/OSM (pas commerces ni mobilité)
   for (const col of COLLECTORS) {
-    if (col.name === "mairies") continue;
+    if (col.name === "mairies" || NO_FALLBACK_COLLECTORS.has(col.name)) continue;
     const currentMap = results.get(col.name);
     const prevMap = previousByCollector?.get(col.name);
     if ((!currentMap || currentMap.size === 0) && prevMap && prevMap.size > 0) {
@@ -315,10 +358,13 @@ async function processDepartment(deptCode) {
         items = [buildFallbackMairie(c, collectDate)];
       }
       for (const item of items) {
-        mergedRaw.push({
+        const candidate = {
           ...item,
+          codeInsee: item.codeInsee || c.code,
           collecteur: item.collecteur || collectorName,
-        });
+        };
+        if (isBlockedService(candidate, blocklist)) continue;
+        mergedRaw.push(candidate);
       }
     }
 
