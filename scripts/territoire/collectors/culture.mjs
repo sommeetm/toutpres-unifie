@@ -113,6 +113,52 @@ export async function getJson(url, options = {}) {
   return JSON.parse(trimmed);
 }
 
+export function parseCsv(text) {
+  const lines = String(text || "")
+    .split(/\r?\n/)
+    .filter((l) => l.trim().length > 0);
+  if (lines.length < 2) return [];
+
+  const delimiter =
+    (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length
+      ? ";"
+      : ",";
+
+  const splitRow = (line) => {
+    const out = [];
+    let cur = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === delimiter && !inQuotes) {
+        out.push(cur);
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur);
+    return out.map((v) => v.trim());
+  };
+
+  const headers = splitRow(lines[0]);
+  return lines.slice(1).map((line) => {
+    const vals = splitRow(line);
+    const row = {};
+    headers.forEach((h, idx) => {
+      row[h] = vals[idx] ?? "";
+    });
+    return row;
+  });
+}
+
 function getCommuneCode(c) {
   return cleanText(c?.code || c?.codeInsee || c?.code_commune || c?.insee || "");
 }
@@ -263,7 +309,10 @@ function pickLocalizedText(val) {
   if (typeof val === "string") return cleanText(val);
   if (typeof val === "object") {
     return cleanText(
-      val.fr || val["@value"] || Object.values(val).find((v) => typeof v === "string") || ""
+      val.fr ||
+        val["@value"] ||
+        Object.values(val).find((v) => typeof v === "string") ||
+        ""
     );
   }
   return "";
