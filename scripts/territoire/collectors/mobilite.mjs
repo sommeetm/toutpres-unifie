@@ -1,4 +1,4 @@
-// collectors/mobilite.mjs : Mobilité (SIRENE + Overpass)
+// collectors/mobilite.mjs : Mobilité (SIRENE + Overpass avec repli bbox)
 import {
   cleanText,
   extractEmail,
@@ -115,6 +115,29 @@ function findNearestCommune(lat, lon, communesBase, maxKm = 6) {
   return bestDist <= maxKm ? best : null;
 }
 
+function computeDeptBbox(communesBase, padDeg = 0.05) {
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+  let minLon = Infinity;
+  let maxLon = -Infinity;
+
+  for (const c of communesBase) {
+    if (typeof c.lat !== "number" || typeof c.lon !== "number") continue;
+    if (c.lat < minLat) minLat = c.lat;
+    if (c.lat > maxLat) maxLat = c.lat;
+    if (c.lon < minLon) minLon = c.lon;
+    if (c.lon > maxLon) maxLon = c.lon;
+  }
+
+  if (!Number.isFinite(minLat)) return null;
+  return {
+    south: minLat - padDeg,
+    west: minLon - padDeg,
+    north: maxLat + padDeg,
+    east: maxLon + padDeg,
+  };
+}
+
 function resolveCommune(
   { postcode, city, codeInsee = null, lat = null, lon = null },
   communesBase,
@@ -145,7 +168,7 @@ function resolveCommune(
     const match = communesBase.find((c) => normalizeKeyPart(c.nom) === normCity);
     if (match) return match;
   }
-  return null;
+  return findNearestCommune(lat, lon, communesBase, 4);
 }
 
 function classifyMobiliteType({
@@ -230,19 +253,11 @@ function isAllowedSireneMobiliteNaf(etab, ent) {
 async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
   const items = [];
   const seenSiret = new Set();
-  const queries = [
-    { q: "station service", naf: "47.30Z", maxPages: 6 },
-    { q: "garage automobile", naf: "45.20A", maxPages: 8 },
-    { q: "controle technique", naf: "71.20A", maxPages: 6 },
-    { q: "transport voyageurs", naf: "49.39B", maxPages: 4 },
-  ];
 
-  for (const { q, naf, maxPages } of queries) {
-    for (let page = 1; page <= maxPages; page++) {
+  for (const naf of MOBILITE_NAF_PREFIXES) {
+    for (let page = 1; page <= 5; page++) {
       try {
-        const url = `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(
-          q
-        )}&activite_principale=${encodeURIComponent(
+        const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=${encodeURIComponent(
           naf
         )}&departement=${encodeURIComponent(
           deptCode
@@ -251,7 +266,7 @@ async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
           retries: 1,
           timeoutMs: 10000,
           label: `SIRENE Mobilité (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "sirene-mobilite-v1",
+          cacheNamespace: "sirene-mobilite-v2",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -280,7 +295,9 @@ async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
               etab.enseigne_1 ||
               etab.nom_commercial ||
               "";
-            const nom = cleanText(enseigne || ent.nom_raison_sociale || ent.nom_complet || "");
+            const nom = cleanText(
+              enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
+            );
             const nafCode = cleanText(
               etab.activite_principale || ent.activite_principale || naf
             );
@@ -325,8 +342,11 @@ async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
               epciCode: commune.epciCode || null,
               communeStrict: true,
               distanceKm: 0,
-              gestionnaire: cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
-              telephone: normalizePhoneSafe(pickRawPhone(etab) || pickRawPhone(ent)),
+              gestionnaire:
+                cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
+              telephone: normalizePhoneSafe(
+                pickRawPhone(etab) || pickRawPhone(ent)
+              ),
               email: null,
               siteWeb: null,
               latitude: Number.isFinite(lat) ? lat : commune.lat,
@@ -356,7 +376,7 @@ async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
         await sleep(120);
       } catch (err) {
         console.warn(
-          `[Mobilité SIRENE] ${q} p.${page} : ${formatErrorMessage(err)}`
+          `[Mobilité SIRENE] ${naf} p.${page} : ${formatErrorMessage(err)}`
         );
         break;
       }
@@ -366,17 +386,14 @@ async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
   return items;
 }
 
-async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
-  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"^(fuel|charging_station|bus_station|car_rental)$"](area.d);nwr["railway"~"^(station|halt)$"](area.d);nwr["shop"~"^(car_repair|tyres)$"](area.d););out center tags;`;
-
-  let json = null;
+async function runOverpassQuery(query, label, cacheNamespace) {
   for (const endpoint of OVERPASS_ENDPOINTS) {
     if (overpassDeadEndpoints.has(endpoint)) continue;
     try {
       const res = await fetchWithRetry(endpoint, {
         retries: 1,
         timeoutMs: 25000,
-        label: `Overpass Mobilité (${deptCode})`,
+        label,
         fetchOptions: {
           method: "POST",
           headers: {
@@ -384,7 +401,7 @@ async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cacheNamespace: "overpass-mobilite-v1",
+        cacheNamespace,
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       const text = await res.text();
@@ -392,14 +409,37 @@ async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
       if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
         throw new Error(`Réponse non-JSON (${trimmed.slice(0, 40)})`);
       }
-      json = JSON.parse(trimmed);
-      break;
+      return JSON.parse(trimmed);
     } catch (err) {
       const msg = formatErrorMessage(err);
       console.warn(`[Overpass Mobilité] ${endpoint} : ${msg}`);
       if (/\b(429|502|503|504|non-json|timeout|aborted)\b/i.test(msg)) {
         overpassDeadEndpoints.add(endpoint);
       }
+    }
+  }
+  return null;
+}
+
+async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
+  const areaQuery = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"^(fuel|charging_station|bus_station|car_rental)$"](area.d);nwr["railway"~"^(station|halt)$"](area.d);nwr["shop"~"^(car_repair|tyres)$"](area.d););out center tags;`;
+
+  let json = await runOverpassQuery(
+    areaQuery,
+    `Overpass Mobilité (${deptCode})`,
+    "overpass-mobilite-v2"
+  );
+
+  if (!json || !Array.isArray(json.elements) || json.elements.length === 0) {
+    const bbox = computeDeptBbox(communesBase);
+    if (bbox) {
+      const b = `${bbox.south},${bbox.west},${bbox.north},${bbox.east}`;
+      const bboxQuery = `[out:json][timeout:45];(nwr["amenity"~"^(fuel|charging_station|bus_station|car_rental)$"](${b});nwr["railway"~"^(station|halt)$"](${b});nwr["shop"~"^(car_repair|tyres)$"](${b}););out center tags;`;
+      json = await runOverpassQuery(
+        bboxQuery,
+        `Overpass Mobilité bbox (${deptCode})`,
+        "overpass-mobilite-bbox-v2"
+      );
     }
   }
 
@@ -463,7 +503,8 @@ async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
       epciCode: commune.epciCode || null,
       communeStrict: true,
       distanceKm: 0,
-      gestionnaire: cleanText(tags.operator || "") || `Commune de ${commune.nom}`,
+      gestionnaire:
+        cleanText(tags.operator || "") || `Commune de ${commune.nom}`,
       telephone: normalizePhoneSafe(pickRawPhone(tags)),
       email: extractEmail(tags.email || tags["contact:email"] || "") || null,
       siteWeb:
@@ -494,7 +535,10 @@ async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
 function buildDedupeKey(item) {
   const siret = cleanText(item.siret || "");
   if (siret) return `mobilite|${item.codeInsee}|siret:${siret}`;
-  const street = normalizeKeyPart(item.adresse || "").split(" ").slice(0, 4).join(" ");
+  const street = normalizeKeyPart(item.adresse || "")
+    .split(" ")
+    .slice(0, 4)
+    .join(" ");
   return `mobilite|${item.codeInsee}|${item.type}|${normalizeKeyPart(item.nom)}|${street}`;
 }
 
@@ -572,7 +616,12 @@ export async function collectMobilite(deptCode, communesBase) {
       )
       .map((item) => ({
         item,
-        dist: haversineKm(commune.lat, commune.lon, item.latitude, item.longitude),
+        dist: haversineKm(
+          commune.lat,
+          commune.lon,
+          item.latitude,
+          item.longitude
+        ),
       }))
       .filter(({ dist }) => Number.isFinite(dist) && dist <= MAX_NEARBY_RADIUS_KM)
       .sort((a, b) => a.dist - b.dist)
