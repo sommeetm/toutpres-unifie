@@ -34,16 +34,21 @@ const ALLOWED_COMMERCE_TYPES = new Set([
 ]);
 
 const COMMERCE_NAF_PREFIXES = [
-  "10.71", // Boulangerie-pâtisserie
-  "47.11", // Supérettes / alimentation générale
-  "47.21", // Fruits et légumes (primeur)
-  "47.22", // Viandes / boucherie / charcuterie
-  "47.23", // Poissonnerie
-  "47.24", // Pain, pâtisserie, confiserie
-  "47.25", // Caviste / boissons
-  "47.26", // Tabac / presse
-  "47.29", // Autres commerces alimentaires de détail
-  "47.76", // Fleuriste
+  "10.71A", // Fabrication industrielle de pain et de pâtisserie fraîche
+  "10.71B", // Cuisson de produits de boulangerie
+  "10.71C", // Boulangerie et boulangerie-pâtisserie
+  "10.71D", // Pâtisserie
+  "47.11B", // Commerce d'alimentation générale
+  "47.11C", // Supérettes
+  "47.11D", // Supermarchés
+  "47.21Z", // Commerce de détail de fruits et légumes
+  "47.22Z", // Commerce de détail de viandes et de produits à base de viande
+  "47.23Z", // Commerce de détail de poissons, crustacés et mollusques
+  "47.24Z", // Commerce de détail de pain, pâtisserie et confiserie
+  "47.25Z", // Commerce de détail de boissons
+  "47.26Z", // Commerce de détail de produits à base de tabac
+  "47.29Z", // Autres commerces de détail alimentaires
+  "47.76Z", // Commerce de détail de fleurs, plantes, graines
 ];
 
 const STRICT_COMMERCE_SHOPS = new Set([
