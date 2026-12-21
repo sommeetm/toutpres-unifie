@@ -41,8 +41,8 @@ const COMMERCE_NAF_PREFIXES = [
   "10.71C",
   "10.71D",
   "47.11A",
-  "47.11B",
-  "47.11C",
+  "47.11B", // Commerce d'alimentation générale
+  "47.11C", // Supérettes
   "47.11D",
   "47.11E",
   "47.11F",
@@ -82,16 +82,16 @@ const OSM_CLOSED_TEXT_PATTERN =
 
 const MAX_NEARBY_RADIUS_KM = 15;
 const NEARBY_QUOTAS_BY_TYPE = {
-  boulangerie: 2,
-  epicerie: 2,
-  boucherie: 2,
-  charcuterie: 1,
-  tabac_presse: 2,
-  primeur: 1,
-  fleuriste: 1,
-  caviste: 1,
-  poissonnerie: 1,
-  fromagerie: 1,
+  boulangerie: 3,
+  epicerie: 5,
+  boucherie: 3,
+  charcuterie: 2,
+  tabac_presse: 3,
+  primeur: 2,
+  fleuriste: 2,
+  caviste: 2,
+  poissonnerie: 2,
+  fromagerie: 2,
 };
 
 function formatErrorMessage(err) {
@@ -113,7 +113,7 @@ function isUniteLegaleActive(ent) {
   const etat = cleanText(
     ent.etat_administratif ?? ent.etat_administratif_unite_legale ?? ""
   ).toUpperCase();
-  if (etat !== "A") return false; // "C" = cessée ou absent => rejeté
+  if (etat !== "A") return false;
   if (cleanText(ent.date_fermeture || ent.date_cessation || "")) return false;
   return true;
 }
@@ -125,9 +125,12 @@ function isEtablissementActive(etab, ent) {
       etab.etat_administratif_etablissement ??
       ""
   ).toUpperCase();
-  if (etat !== "A") return false; // "F" = fermé ou absent => rejeté
+  if (etat !== "A") return false;
   if (cleanText(etab.date_fermeture || "")) return false;
-  if (typeof isActiveSireneRecord === "function" && !isActiveSireneRecord(etab, ent)) {
+  if (
+    typeof isActiveSireneRecord === "function" &&
+    !isActiveSireneRecord(etab, ent)
+  ) {
     return false;
   }
   return true;
@@ -228,14 +231,18 @@ function resolveCommune(
     if (matches.length === 1) return matches[0];
     if (matches.length > 1) {
       if (normCity) {
-        const exact = matches.find((c) => normalizeKeyPart(c.nom) === normCity);
+        const exact = matches.find(
+          (c) => normalizeKeyPart(c.nom) === normCity
+        );
         if (exact) return exact;
       }
       return findNearestCommune(lat, lon, matches, 15) || matches[0];
     }
   }
   if (normCity) {
-    const match = communesBase.find((c) => normalizeKeyPart(c.nom) === normCity);
+    const match = communesBase.find(
+      (c) => normalizeKeyPart(c.nom) === normCity
+    );
     if (match) return match;
   }
   return findNearestCommune(lat, lon, communesBase, 4);
@@ -334,7 +341,7 @@ function classifyCommerceType({
     normNaf.startsWith("47.29") ||
     ["supermarket", "convenience", "grocery"].includes(normShop) ||
     normAmenity === "marketplace" ||
-    /\b(epicerie|suprette|alimentation|marche|multi\s+services|cocci|proxy|spar|sherpa|utilette|carrefour\s+city|carrefour\s+express)\b/.test(
+    /\b(epicerie|suprette|alimentation|marche|multi\s+services|cocci|proxy|spar|sherpa|utilette|carrefour\s+city|carrefour\s+express|vival|proxi|8\s+a\s+huit|aldi|lidl|intermarche|netto)\b/.test(
       normNom
     )
   ) {
@@ -343,12 +350,17 @@ function classifyCommerceType({
   return null;
 }
 
-function sousTypeLabel(type) {
+function sousTypeLabel(type, naf = "") {
+  const normNaf = cleanText(naf).toUpperCase().replace(/\s+/g, "");
+  if (type === "epicerie") {
+    if (normNaf.startsWith("47.11C")) return "Supérette";
+    if (normNaf.startsWith("47.11B")) return "Alimentation générale";
+    return "Épicerie / Suprette";
+  }
   const labels = {
     boulangerie: "Boulangerie / Pâtisserie",
     boucherie: "Boucherie",
     charcuterie: "Charcuterie / Traiteur",
-    epicerie: "Épicerie / Suprette",
     tabac_presse: "Tabac / Presse",
     fleuriste: "Fleuriste",
     caviste: "Caviste",
@@ -374,7 +386,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
   const seenSiret = new Set();
 
   for (const naf of COMMERCE_NAF_PREFIXES) {
-    for (let page = 1; page <= 25; page++) {
+    for (let page = 1; page <= 40; page++) {
       try {
         const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=${encodeURIComponent(
           naf
@@ -385,7 +397,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           retries: 2,
           timeoutMs: 12000,
           label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "sirene-commerces-v6",
+          cacheNamespace: "sirene-commerces-v7",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -409,11 +421,12 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
             const siret = cleanText(etab.siret || "");
             if (siret && seenSiret.has(siret)) continue;
 
+            const enseignes = Array.isArray(etab.liste_enseignes)
+              ? etab.liste_enseignes.map((e) => cleanText(e)).filter(Boolean)
+              : [];
             const enseigne =
-              (Array.isArray(etab.liste_enseignes) && etab.liste_enseignes[0]) ||
-              etab.enseigne_1 ||
-              etab.nom_commercial ||
-              "";
+              enseignes[0] ||
+              cleanText(etab.enseigne_1 || etab.nom_commercial || "");
             const nom = cleanText(
               enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
             );
@@ -423,11 +436,15 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
             const type = classifyCommerceType({ nom, naf: nafCode });
             if (!type || !ALLOWED_COMMERCE_TYPES.has(type)) continue;
 
+            const lat = Number(etab.latitude);
+            const lon = Number(etab.longitude);
             const commune = resolveCommune(
               {
                 codeInsee: etab.commune || ent.siege?.commune,
                 postcode: etab.code_postal,
                 city: etab.libelle_commune,
+                lat: Number.isFinite(lat) ? lat : null,
+                lon: Number.isFinite(lon) ? lon : null,
               },
               communesBase,
               communesByCode
@@ -439,8 +456,6 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
             const cp = cleanText(etab.code_postal) || commune.codePostal;
             const adresse =
               cleanText(etab.adresse || "") || `${cp} ${commune.nom}`.trim();
-            const lat = Number(etab.latitude);
-            const lon = Number(etab.longitude);
             const id = siret
               ? `sirene-commerce-${siret}`
               : `sirene-commerce-${communeCode}-${slugify(nom)}`;
@@ -450,7 +465,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
               idService: siret ? `siret:${siret}` : id,
               categorie: "Commerces de proximité",
               type,
-              sousType: sousTypeLabel(type),
+              sousType: sousTypeLabel(type, nafCode),
               nom,
               commune: commune.nom,
               codeInsee: communeCode,
@@ -550,7 +565,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
   let json = await runOverpassQuery(
     areaQuery,
     `Overpass Commerces (${deptCode})`,
-    "overpass-commerces-v6"
+    "overpass-commerces-v7"
   );
 
   if (!json || !Array.isArray(json.elements) || json.elements.length === 0) {
@@ -561,7 +576,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
       json = await runOverpassQuery(
         bboxQuery,
         `Overpass Commerces bbox (${deptCode})`,
-        "overpass-commerces-bbox-v6"
+        "overpass-commerces-bbox-v7"
       );
     }
   }
