@@ -25,6 +25,7 @@ import {
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
 import territoireUiConfig from "@/config/territoire-ui.config.json";
+import { VoiceMicButton, VoiceReadButton } from "@/components/VoiceControls";
 
 type RattachementStatut =
   | "confirme"
@@ -1007,6 +1008,15 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
     isStrictMairieService(srv) ? "Mairie & démarches" : srv.categorie
   );
 
+  const spokenSummary = [
+    displayTitle,
+    displaySousType,
+    cleanAddress,
+    communeImplantation ? `à ${formatDisplayTitle(communeImplantation)}` : "",
+  ]
+    .filter(Boolean)
+    .join(". ");
+
   return (
     <article className="rounded-card bg-surface border border-line p-5 shadow-card space-y-3.5">
       <div className="flex items-start justify-between gap-3">
@@ -1042,7 +1052,7 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
           </div>
         </div>
 
-        <div className="flex flex-col items-end gap-1 shrink-0">
+        <div className="flex flex-col items-end gap-1.5 shrink-0">
           <span className="px-3 py-1 rounded-full bg-primary-tint text-primary text-[13px] font-display font-bold">
             {distLabel ?? "Sur place"}
           </span>
@@ -1051,6 +1061,7 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
               À {formatDisplayTitle(communeImplantation)}
             </span>
           )}
+          <VoiceReadButton text={spokenSummary} compact />
         </div>
       </div>
 
@@ -2549,22 +2560,34 @@ out center tags;
               aria-autocomplete="list"
               aria-expanded={showSuggestions}
               placeholder="Rechercher un métier (kiné, dentiste, mairie...)"
-              className={`h-12 w-full pl-11 pr-10 rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
+              className={`h-12 w-full pl-11 ${
+                serviceQuery ? "pr-20" : "pr-12"
+              } rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
             />
-            {serviceQuery && (
-              <button
-                type="button"
-                onClick={() => {
-                  setServiceQuery("");
-                  setDebouncedQuery("");
+            <div className="flex items-center gap-0.5 absolute right-1.5 top-1/2 -translate-y-1/2">
+              <VoiceMicButton
+                onTranscript={(transcript) => {
+                  setServiceQuery(transcript);
+                  setDebouncedQuery(transcript);
                   setSearchFocused(false);
+                  requestAnimationFrame(() => scrollToResults());
                 }}
-                aria-label="Effacer la recherche"
-                className={`min-h-10 min-w-10 flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
-              >
-                <X className="w-4 h-4" aria-hidden />
-              </button>
-            )}
+              />
+              {serviceQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setServiceQuery("");
+                    setDebouncedQuery("");
+                    setSearchFocused(false);
+                  }}
+                  aria-label="Effacer la recherche"
+                  className={`min-h-10 min-w-10 flex items-center justify-center text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
+                >
+                  <X className="w-4 h-4" aria-hidden />
+                </button>
+              )}
+            </div>
 
             {showSuggestions && (
               <ul
