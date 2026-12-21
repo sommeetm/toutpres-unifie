@@ -1,4 +1,4 @@
-// collectors/mobilite.mjs : Mobilité (SIRENE + Overpass avec repli bbox + fusion tél OSM + filtrage actifs)
+// collectors/mobilite.mjs : Mobilité (SIRENE actif SIREN+SIRET + Overpass avec repli bbox + fusion tél OSM)
 import {
   cleanText,
   extractEmail,
@@ -44,6 +44,9 @@ const MOBILITE_NAF_PREFIXES = [
   "71.20A", // Contrôle technique automobile
 ];
 
+const OSM_CLOSED_TEXT_PATTERN =
+  /\b(ferme|fermee|ferme definitivement|fermee definitivement|radie|radiee|cessation|liquidation|closed\s+permanently|permanently\s+closed|defunct)\b/i;
+
 const MAX_NEARBY_RADIUS_KM = 20;
 const NEARBY_QUOTAS_BY_TYPE = {
   gare: 2,
@@ -67,6 +70,32 @@ function getCommuneCode(c) {
   return cleanText(
     c?.code || c?.codeInsee || c?.code_commune || c?.insee || ""
   );
+}
+
+function isUniteLegaleActive(ent) {
+  if (!ent || typeof ent !== "object") return false;
+  const etat = cleanText(
+    ent.etat_administratif ?? ent.etat_administratif_unite_legale ?? ""
+  ).toUpperCase();
+  if (etat !== "A") return false; // "C" = cessée ou absent => rejeté
+  if (cleanText(ent.date_fermeture || ent.date_cessation || "")) return false;
+  return true;
+}
+
+function isEtablissementActive(etab, ent) {
+  if (!etab || typeof etab !== "object") return false;
+  const etat = cleanText(
+    etab.etat_administratif ?? etab.etat_administratif_etablissement ?? ""
+  ).toUpperCase();
+  if (etat !== "A") return false; // "F" = fermé ou absent => rejeté
+  if (cleanText(etab.date_fermeture || "")) return false;
+  if (
+    typeof isActiveSireneRecord === "function" &&
+    !isActiveSireneRecord(etab, ent)
+  ) {
+    return false;
+  }
+  return true;
 }
 
 function normalizePhoneSafe(raw) {
@@ -279,7 +308,7 @@ async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
           retries: 2,
           timeoutMs: 12000,
           label: `SIRENE Mobilité (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "sirene-mobilite-v4",
+          cacheNamespace: "sirene-mobilite-v6",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -287,9 +316,7 @@ async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
         if (results.length === 0) break;
 
         for (const ent of results) {
-          const entEtat = cleanText(ent?.etat_administratif || "").toUpperCase();
-          if (entEtat && entEtat !== "A") continue;
-          if (cleanText(ent?.date_fermeture || "")) continue;
+          if (!isUniteLegaleActive(ent)) continue;
 
           const etabs = [
             ...(ent.siege ? [ent.siege] : []),
@@ -299,7 +326,7 @@ async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
           ];
 
           for (const etab of etabs) {
-            if (!isActiveSireneRecord(etab, ent)) continue;
+            if (!isEtablissementActive(etab, ent)) continue;
             if (!isAllowedSireneMobiliteNaf(etab, ent)) continue;
 
             const siret = cleanText(etab.siret || "");
@@ -357,6 +384,7 @@ async function fetchSireneMobilite(deptCode, communesBase, communesByCode) {
               epciCode: commune.epciCode || null,
               communeStrict: true,
               distanceKm: 0,
+              etatUniteLegale: "A",
               etatAdministratif: "A",
               dateFermeture: null,
               gestionnaire:
@@ -444,7 +472,7 @@ async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
   let json = await runOverpassQuery(
     areaQuery,
     `Overpass Mobilité (${deptCode})`,
-    "overpass-mobilite-v4"
+    "overpass-mobilite-v6"
   );
 
   if (!json || !Array.isArray(json.elements) || json.elements.length === 0) {
@@ -455,7 +483,7 @@ async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
       json = await runOverpassQuery(
         bboxQuery,
         `Overpass Mobilité bbox (${deptCode})`,
-        "overpass-mobilite-bbox-v4"
+        "overpass-mobilite-bbox-v6"
       );
     }
   }
@@ -466,6 +494,11 @@ async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
   for (const el of Array.isArray(json.elements) ? json.elements : []) {
     const tags = el.tags || {};
     if (isClosedOsmTags(tags)) continue;
+
+    const noteText = normalizeKeyPart(
+      [tags.note, tags.description, tags.remark].filter(Boolean).join(" ")
+    );
+    if (noteText && OSM_CLOSED_TEXT_PATTERN.test(noteText)) continue;
 
     const nom = cleanText(
       tags.name || tags.operator || tags.brand || tags.official_name || ""
@@ -522,6 +555,7 @@ async function fetchOsmMobilite(deptCode, communesBase, communesByCode) {
       epciCode: commune.epciCode || null,
       communeStrict: true,
       distanceKm: 0,
+      etatUniteLegale: "A",
       etatAdministratif: "A",
       dateFermeture: null,
       gestionnaire:
