@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   BookOpen,
   Building2,
+  CarFront,
   ChevronDown,
   Clock,
   Cross,
@@ -20,6 +21,7 @@ import {
   Search,
   Shield,
   Square,
+  Store,
   Trash2,
   Volume2,
   X,
@@ -652,6 +654,30 @@ function normalizeCategoryKey(cat: string): string {
   if (norm.includes("service public") || norm.includes("france services")) {
     return "service-public-france-services";
   }
+  if (
+    norm.includes("commerce") ||
+    norm.includes("epicerie") ||
+    norm.includes("boulanger") ||
+    norm.includes("boucher") ||
+    norm.includes("primeur") ||
+    norm.includes("tabac") ||
+    norm.includes("presse")
+  ) {
+    return "commerce";
+  }
+  if (
+    norm.includes("mobilite") ||
+    norm.includes("transport") ||
+    norm.includes("gare") ||
+    norm.includes("station service") ||
+    norm.includes("station-service") ||
+    norm.includes("recharge") ||
+    norm.includes("irve") ||
+    norm.includes("garage") ||
+    norm.includes("controle technique")
+  ) {
+    return "mobilite";
+  }
   return norm.replace(/s\b/g, "");
 }
 
@@ -663,6 +689,12 @@ function serviceMatchesCategory(
   const filterKey = normalizeCategoryKey(filterCategory);
   if (filterKey === "mairie") {
     return isStrictMairieService(srv);
+  }
+  if (filterKey === "commerce" || filterKey === "mobilite") {
+    const byCat = normalizeCategoryKey(srv.categorie) === filterKey;
+    const byType = normalizeCategoryKey(srv.type || "") === filterKey;
+    const bySousType = normalizeCategoryKey(srv.sousType || "") === filterKey;
+    if (byCat || byType || bySousType) return true;
   }
   const srvKey = normalizeCategoryKey(srv.categorie);
   if (!srvKey || !filterKey) return false;
@@ -918,6 +950,20 @@ function getCategoryVisual(categorie: string) {
       bg: "bg-cat-culture-tint",
       text: "text-cat-culture",
       Icon: BookOpen,
+    };
+  }
+  if (key === "commerce") {
+    return {
+      bg: "bg-amber/15",
+      text: "text-amber",
+      Icon: Store,
+    };
+  }
+  if (key === "mobilite") {
+    return {
+      bg: "bg-meteo-tint",
+      text: "text-meteo",
+      Icon: CarFront,
     };
   }
   return {
