@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { cleanText, slugify } from "./formatters.mjs";
+import { cleanText, normalizeKeyPart, slugify } from "./formatters.mjs";
 
 const PRIORITE_CATEGORIES = {
   "Mairie & démarches": 0,
@@ -33,6 +33,9 @@ const CLOSED_STATUS_VALUES = new Set([
 
 const NO_HYDRATE_COLLECTORS = new Set(["commerces", "mobilite"]);
 
+const SCHEMA_LEAK_PATTERN =
+  /\b(type\s+adresse|complement\s*1|complement\s*2|numero\s+voie|service\s+distribution|code\s+postal|nom\s+commune|pays\s+france|continent\s+europe)\b/i;
+
 function withTimeout(promise, ms, name) {
   let timerId;
   const timeoutPromise = new Promise((_, reject) => {
@@ -53,6 +56,30 @@ function countMapItems(mapByInsee) {
     if (Array.isArray(list)) total += list.length;
   }
   return total;
+}
+
+function isBrokenSchemaAddress(addr) {
+  const s = cleanText(addr || "");
+  if (!s) return true;
+  return SCHEMA_LEAK_PATTERN.test(s);
+}
+
+function sanitizeAddress(addr) {
+  const s = cleanText(addr || "");
+  if (!s || isBrokenSchemaAddress(s)) return null;
+  return s;
+}
+
+function completenessScore(srv) {
+  if (!srv || typeof srv !== "object") return 0;
+  let score = 0;
+  if (cleanText(srv.nom)) score += 2;
+  if (sanitizeAddress(srv.adresse)) score += 4;
+  if (cleanText(srv.telephone)) score += 5;
+  if (Array.isArray(srv.horaires) && srv.horaires.length > 0) score += 2;
+  if (cleanText(srv.siteWeb)) score += 1;
+  if (cleanText(srv.siret) || cleanText(srv.rpps)) score += 1;
+  return score;
 }
 
 function isServiceClosedOrInactive(srv) {
@@ -102,15 +129,24 @@ function sanitizeMap(mapByInsee) {
   return cleaned;
 }
 
-function serviceKey(srv) {
+function canonicalDedupeKey(srv) {
   const siret = cleanText(srv?.siret || "");
   if (siret) return `siret:${siret}`;
+
+  const insee = cleanText(
+    srv?.codeInsee || srv?.implantationCommuneInsee || ""
+  );
+  const cat = normalizeKeyPart(srv?.categorie || "");
+  const nom = normalizeKeyPart(srv?.nom || "");
+  if (nom && (insee || cat)) {
+    return `canon:${cat}|${insee}|${nom}`;
+  }
 
   return (
     (srv?.idService && String(srv.idService).trim()) ||
     [
       srv?.categorie || "",
-      srv?.codeInsee || "",
+      insee,
       slugify(srv?.nom || ""),
       srv?.codePostal || "",
     ].join("|")
@@ -120,6 +156,11 @@ function serviceKey(srv) {
 function mergeServiceFields(base, incoming) {
   if (!base) return incoming;
   if (!incoming) return base;
+
+  const baseScore = completenessScore(base);
+  const incScore = completenessScore(incoming);
+  const winner = incScore > baseScore ? incoming : base;
+  const loser = winner === incoming ? base : incoming;
 
   const existingSources = Array.isArray(base.sources) ? base.sources : [];
   const incomingSources = Array.isArray(incoming.sources) ? incoming.sources : [];
@@ -135,23 +176,25 @@ function mergeServiceFields(base, incoming) {
     }
   }
 
-  const preferred =
-    incomingSources.length > existingSources.length ? incoming : base;
+  const bestAdresse =
+    sanitizeAddress(winner.adresse) || sanitizeAddress(loser.adresse) || null;
 
   return {
-    ...base,
-    ...preferred,
-    collecteur: incoming.collecteur || base.collecteur,
-    telephone: incoming.telephone || base.telephone || null,
-    siteWeb: incoming.siteWeb || base.siteWeb || null,
+    ...loser,
+    ...winner,
+    nom: cleanText(winner.nom) || cleanText(loser.nom),
+    adresse: bestAdresse,
+    collecteur: winner.collecteur || loser.collecteur,
+    telephone: cleanText(winner.telephone) || cleanText(loser.telephone) || null,
+    siteWeb: cleanText(winner.siteWeb) || cleanText(loser.siteWeb) || null,
     horaires:
-      Array.isArray(incoming.horaires) && incoming.horaires.length > 0
-        ? incoming.horaires
-        : Array.isArray(base.horaires) && base.horaires.length > 0
-          ? base.horaires
+      Array.isArray(winner.horaires) && winner.horaires.length > 0
+        ? winner.horaires
+        : Array.isArray(loser.horaires) && loser.horaires.length > 0
+          ? loser.horaires
           : [],
-    horairesTexte: incoming.horairesTexte || base.horairesTexte || null,
-    sousType: incoming.sousType || base.sousType || null,
+    horairesTexte: winner.horairesTexte || loser.horairesTexte || null,
+    sousType: winner.sousType || loser.sousType || null,
     sources: mergedSources,
   };
 }
@@ -174,9 +217,11 @@ function mergeMapWithFallback(currentMap, prevMap, { allowEmptyCommuneFallback }
       continue;
     }
 
-    const prevByKey = new Map(prevList.map((srv) => [serviceKey(srv), srv]));
+    const prevByKey = new Map(
+      prevList.map((srv) => [canonicalDedupeKey(srv), srv])
+    );
     const hydrated = curList.map((srv) => {
-      const prevSrv = prevByKey.get(serviceKey(srv));
+      const prevSrv = prevByKey.get(canonicalDedupeKey(srv));
       return prevSrv ? mergeServiceFields(prevSrv, srv) : srv;
     });
 
@@ -324,10 +369,13 @@ export function dedupeAndSortServices(services) {
   for (const srv of services) {
     if (isServiceClosedOrInactive(srv)) continue;
 
-    const key = serviceKey(srv);
+    const key = canonicalDedupeKey(srv);
     const existing = seen.get(key);
     if (!existing) {
-      seen.set(key, srv);
+      seen.set(key, {
+        ...srv,
+        adresse: sanitizeAddress(srv.adresse),
+      });
     } else {
       seen.set(key, mergeServiceFields(existing, srv));
     }
