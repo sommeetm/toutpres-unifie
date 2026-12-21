@@ -9,7 +9,7 @@ import {
   slugify,
 } from "../lib/formatters.mjs";
 import { fetchWithRetry, sleep } from "../lib/io.mjs";
-import { haversineKm, roundDistanceKm } from "../lib/proximity.mjs";
+import { haversineKm, roundDistanceKm } from "../lib/proximite.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 
