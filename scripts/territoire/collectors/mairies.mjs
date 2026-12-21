@@ -19,7 +19,7 @@ const CONCURRENCY = 6;
 
 const SP_BASE =
   "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records";
-const SP_CACHE_NS = "service-public-mairies-v5";
+const SP_CACHE_NS = "service-public-mairies-v6";
 const SP_CACHE_MS = 6 * 3600 * 1000;
 
 const OVERPASS_ENDPOINTS = [
@@ -29,6 +29,9 @@ const OVERPASS_ENDPOINTS = [
   "https://overpass.kumi.systems/api/interpreter",
 ];
 const overpassDeadEndpoints = new Set();
+
+const SCHEMA_LEAK_PATTERN =
+  /\b(type\s+adresse|complement\s*1|complement\s*2|numero\s+voie|service\s+distribution|code\s+postal|nom\s+commune|pays\s+france|continent\s+europe)\b/i;
 
 const log = (...args) => console.log("[mairies]", ...args);
 const warn = (...args) => console.warn("[mairies]", ...args);
@@ -86,6 +89,31 @@ function detectMairieSousType(nom) {
   if (n.includes("annexe") || n.includes("antenne")) return "Mairie annexe";
   if (/arrondissement/.test(n)) return "Mairie d'arrondissement";
   return "Mairie";
+}
+
+function resolveAddress(rawAdresse, sourceType, commune) {
+  const fallback = `${commune.codePostal || ""} ${commune.nom}`.trim();
+  if (!rawAdresse) return fallback;
+
+  if (sourceType === "openstreetmap") {
+    const clean = cleanText(rawAdresse);
+    return clean && !SCHEMA_LEAK_PATTERN.test(clean) ? clean : fallback;
+  }
+
+  // Toujours passer par formatServicePublicAddress (gère aussi les chaînes JSON)
+  const parsedSp = formatServicePublicAddress(rawAdresse);
+  if (parsedSp && !SCHEMA_LEAK_PATTERN.test(parsedSp)) {
+    return parsedSp;
+  }
+
+  if (typeof rawAdresse === "string") {
+    const clean = cleanText(rawAdresse);
+    if (clean && !clean.startsWith("{") && !clean.startsWith("[") && !SCHEMA_LEAK_PATTERN.test(clean)) {
+      return clean;
+    }
+  }
+
+  return fallback;
 }
 
 function extractPrimaryPhone(rawPhone) {
@@ -495,15 +523,9 @@ export async function collectMairies(deptCode, communesBase) {
       extractEmail(r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail) ||
       null;
     const siteWeb = extractSiteWeb(r.site_internet) || null;
-    const horaires = Array.isArray(r.plage_ouverture)
-      ? r.plage_ouverture
-      : extractHoraires(r.plage_ouverture ?? r.ouverture);
+    const horaires = extractHoraires(r.plage_ouverture ?? r.ouverture);
 
-    let adresse =
-      (typeof r.adresse === "string"
-        ? cleanText(r.adresse)
-        : formatServicePublicAddress(r.adresse)) ||
-      `${commune.codePostal || ""} ${commune.nom}`.trim();
+    let adresse = resolveAddress(r.adresse, r.sourceType, commune);
     let codePostal = commune.codePostal || null;
     let latitude = ownCoords
       ? rawLat
