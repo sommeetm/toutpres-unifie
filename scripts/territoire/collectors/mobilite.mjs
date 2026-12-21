@@ -31,13 +31,15 @@ const ALLOWED_MOBILITE_TYPES = new Set([
 ]);
 
 const MOBILITE_NAF_PREFIXES = [
-  "45.20", // Entretien et réparation de véhicules automobiles
-  "47.30", // Commerce de détail de carburants en magasin spécialisé
-  "49.10", // Transport ferroviaire interurbain de voyageurs
-  "49.31", // Transports urbains et suburbains de voyageurs
-  "49.39", // Autres transports terrestres de voyageurs
-  "52.21", // Services auxiliaires des transports terrestres
-  "71.20", // Contrôle technique automobile
+  "45.20A", // Entretien et réparation de véhicules automobiles légers
+  "45.20B", // Entretien et réparation d'autres véhicules automobiles
+  "47.30Z", // Commerce de détail de carburants en magasin spécialisé
+  "49.10Z", // Transport ferroviaire interurbain de voyageurs
+  "49.31Z", // Transports urbains et suburbains de voyageurs
+  "49.39A", // Transports routiers réguliers de voyageurs
+  "49.39B", // Autres transports routiers de voyageurs
+  "52.21Z", // Services auxiliaires des transports terrestres
+  "71.20A", // Contrôle technique automobile
 ];
 
 const MAX_NEARBY_RADIUS_KM = 20;
