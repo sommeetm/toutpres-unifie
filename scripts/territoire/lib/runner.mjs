@@ -14,6 +14,8 @@ const PRIORITE_CATEGORIES = {
   "Tourisme": 7,
   "Tourisme & accueil": 7,
   "Service public": 8,
+  "Commerces de proximité": 9,
+  "Mobilité": 10,
 };
 
 function withTimeout(promise, ms, name) {
@@ -97,7 +99,6 @@ function mergeMapWithFallback(currentMap, prevMap) {
     const curList = currentMap.get(insee) || [];
     const prevList = prevMap.get(insee) || [];
 
-    // Si la commune courante est vide alors que le snapshot avait des entrées, garder le repli
     if (curList.length === 0 && prevList.length > 0) {
       merged.set(insee, prevList);
       continue;
@@ -195,9 +196,12 @@ export async function runCollectors(
     const currentMap = outcome.value instanceof Map ? outcome.value : new Map();
     const currentCount = countMapItems(currentMap);
 
-    const skipVolumeGuard = name === "laposte" || name === "tourisme";
+    const skipVolumeGuard =
+      name === "laposte" ||
+      name === "tourisme" ||
+      name === "commerces" ||
+      name === "mobilite";
 
-    // Garde-fou global : couvre aussi les petits volumes (ex. déchèteries tombant à 0)
     if (
       !skipVolumeGuard &&
       prevCount > 0 &&
