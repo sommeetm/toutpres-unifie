@@ -31,6 +31,8 @@ const CLOSED_STATUS_VALUES = new Set([
   "RADIÉ",
 ]);
 
+const NO_HYDRATE_COLLECTORS = new Set(["commerces", "mobilite"]);
+
 function withTimeout(promise, ms, name) {
   let timerId;
   const timeoutPromise = new Promise((_, reject) => {
@@ -56,6 +58,13 @@ function countMapItems(mapByInsee) {
 function isServiceClosedOrInactive(srv) {
   if (!srv || typeof srv !== "object") return true;
 
+  const etatUnite = cleanText(
+    srv.etatUniteLegale || srv.etat_administratif_unite_legale || ""
+  ).toUpperCase();
+  if (etatUnite && (etatUnite !== "A" || CLOSED_STATUS_VALUES.has(etatUnite))) {
+    return true;
+  }
+
   const etat = cleanText(
     srv.etatAdministratif || srv.etat_administratif || ""
   ).toUpperCase();
@@ -70,6 +79,7 @@ function isServiceClosedOrInactive(srv) {
 
   if (
     cleanText(srv.dateFermeture || srv.date_fermeture || "") ||
+    cleanText(srv.dateCessation || srv.date_cessation || "") ||
     cleanText(srv.endDate || srv.end_date || "")
   ) {
     return true;
@@ -260,7 +270,7 @@ export async function runCollectors(
     const currentMap = sanitizeMap(rawCurrentMap);
     const currentCount = countMapItems(currentMap);
 
-    const isSireneOrOsmCollector = name === "commerces" || name === "mobilite";
+    const isSireneOrOsmCollector = NO_HYDRATE_COLLECTORS.has(name);
     const skipVolumeGuard =
       name === "laposte" || name === "tourisme" || isSireneOrOsmCollector;
 
@@ -295,9 +305,9 @@ export async function runCollectors(
     }
 
     const hydratedMap =
-      prevCount > 0
+      prevCount > 0 && !isSireneOrOsmCollector
         ? mergeMapWithFallback(currentMap, prevMap, {
-            allowEmptyCommuneFallback: !isSireneOrOsmCollector,
+            allowEmptyCommuneFallback: true,
           })
         : currentMap;
 
