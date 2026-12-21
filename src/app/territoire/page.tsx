@@ -19,11 +19,14 @@ import {
   Plus,
   Search,
   Shield,
+  Square,
   Trash2,
+  Volume2,
   X,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useLocalisation } from "@/lib/useLocalisation";
+import { useVoice } from "@/lib/useVoice";
 import territoireUiConfig from "@/config/territoire-ui.config.json";
 import { VoiceMicButton, VoiceReadButton } from "@/components/VoiceControls";
 
@@ -924,6 +927,22 @@ function getCategoryVisual(categorie: string) {
   };
 }
 
+function buildServiceSpokenSummary(srv: DisplayServiceItem): string {
+  const title = formatDisplayTitle(srv.nom);
+  const subType = resolveSousType(srv);
+  const commune = srv.implantationCommuneNom || srv.communeOrigineNom || "";
+  const dist = formatDistanceLabel(srv.distanceDepuisSelectionKm);
+
+  return [
+    title,
+    subType,
+    commune ? `à ${formatDisplayTitle(commune)}` : "",
+    dist ? `à ${dist}` : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
+
 function HorairesAccordion({
   horaires,
   horairesTexte,
@@ -1123,6 +1142,7 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
 
 export default function TerritoirePage() {
   const { localisation } = useLocalisation();
+  const { ttsSupported, speaking, speak, stopSpeaking } = useVoice();
 
   const [departementNames, setDepartementNames] = useState<
     Record<string, string>
@@ -2171,36 +2191,67 @@ out center tags;
     normalizeSearch(serviceQuery).length >= 2 &&
     searchSuggestions.length > 0;
 
-  const communeServices = useMemo(() => {
-    const q = debouncedQuery.trim();
-    if (!q) return baseRankedServices.items;
+  const filterServicesByQuery = useCallback(
+    (items: DisplayServiceItem[], rawQuery: string) => {
+      const q = rawQuery.trim();
+      if (!q) return items;
 
-    const qNorm = normalizeSearch(q);
-    const matched = baseRankedServices.items.filter((item) => {
-      const hay = item._searchHaystack || "";
-      return (
-        matchesPrefixTokens(hay, q) ||
-        (qNorm.length >= 3 && hay.includes(qNorm))
+      const qNorm = normalizeSearch(q);
+      const matched = items.filter((item) => {
+        const hay = item._searchHaystack || "";
+        return (
+          matchesPrefixTokens(hay, q) ||
+          (qNorm.length >= 3 && hay.includes(qNorm))
+        );
+      });
+
+      const getMatchScore = (item: DisplayServiceItem) => {
+        const titleNorm = normalizeSearch(item.nom);
+        const subNorm = normalizeSearch(resolveSousType(item) || "");
+        if (titleNorm.startsWith(qNorm) || subNorm.startsWith(qNorm)) return 0;
+        if (titleNorm.includes(qNorm) || subNorm.includes(qNorm)) return 1;
+        return 2;
+      };
+
+      return [...matched].sort((a, b) => {
+        const sA = getMatchScore(a);
+        const sB = getMatchScore(b);
+        if (sA !== sB) return sA - sB;
+        const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+        const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+        return dA - dB;
+      });
+    },
+    []
+  );
+
+  const communeServices = useMemo(
+    () => filterServicesByQuery(baseRankedServices.items, debouncedQuery),
+    [baseRankedServices.items, debouncedQuery, filterServicesByQuery]
+  );
+
+  const readTopTwoServices = useCallback(
+    (items: DisplayServiceItem[], queryLabel?: string) => {
+      if (!ttsSupported) return;
+      const topTwo = items.slice(0, 2);
+      if (topTwo.length === 0) {
+        speak("Aucun service trouvé dans ce périmètre.");
+        return;
+      }
+
+      const intro = queryLabel?.trim()
+        ? `${items.length} résultat${items.length > 1 ? "s" : ""} pour ${queryLabel.trim()}. `
+        : "";
+
+      const lines = topTwo.map(
+        (srv, idx) =>
+          `${idx === 0 ? "Premier" : "Deuxième"} : ${buildServiceSpokenSummary(srv)}.`
       );
-    });
 
-    const getMatchScore = (item: DisplayServiceItem) => {
-      const titleNorm = normalizeSearch(item.nom);
-      const subNorm = normalizeSearch(resolveSousType(item) || "");
-      if (titleNorm.startsWith(qNorm) || subNorm.startsWith(qNorm)) return 0;
-      if (titleNorm.includes(qNorm) || subNorm.includes(qNorm)) return 1;
-      return 2;
-    };
-
-    return [...matched].sort((a, b) => {
-      const sA = getMatchScore(a);
-      const sB = getMatchScore(b);
-      if (sA !== sB) return sA - sB;
-      const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
-      return dA - dB;
-    });
-  }, [baseRankedServices.items, debouncedQuery]);
+      speak(`${intro}${lines.join(" ")}`);
+    },
+    [ttsSupported, speak]
+  );
 
   const visibleServices = useMemo(
     () => communeServices.slice(0, visibleCount),
@@ -2228,6 +2279,7 @@ out center tags;
   }, []);
 
   function handleSelectCommune(item: CommuneIndexItem) {
+    stopSpeaking();
     setSelectedCommune(item);
     setCommuneQuery("");
     setRemoteCommunes([]);
@@ -2244,7 +2296,11 @@ out center tags;
     setDebouncedQuery(label);
     setSearchFocused(false);
     searchInputRef.current?.blur();
-    requestAnimationFrame(() => scrollToResults());
+    requestAnimationFrame(() => {
+      scrollToResults();
+      const matched = filterServicesByQuery(baseRankedServices.items, label);
+      readTopTwoServices(matched, label);
+    });
   }
 
   async function selectCommuneByCoords(lat: number, lon: number) {
@@ -2553,7 +2609,16 @@ out center tags;
                   setDebouncedQuery(serviceQuery);
                   setSearchFocused(false);
                   searchInputRef.current?.blur();
-                  requestAnimationFrame(() => scrollToResults());
+                  requestAnimationFrame(() => {
+                    scrollToResults();
+                    if (serviceQuery.trim()) {
+                      const matched = filterServicesByQuery(
+                        baseRankedServices.items,
+                        serviceQuery
+                      );
+                      readTopTwoServices(matched, serviceQuery);
+                    }
+                  });
                 }
               }}
               autoComplete="off"
@@ -2570,13 +2635,21 @@ out center tags;
                   setServiceQuery(transcript);
                   setDebouncedQuery(transcript);
                   setSearchFocused(false);
-                  requestAnimationFrame(() => scrollToResults());
+                  requestAnimationFrame(() => {
+                    scrollToResults();
+                    const matched = filterServicesByQuery(
+                      baseRankedServices.items,
+                      transcript
+                    );
+                    readTopTwoServices(matched, transcript);
+                  });
                 }}
               />
               {serviceQuery && (
                 <button
                   type="button"
                   onClick={() => {
+                    stopSpeaking();
                     setServiceQuery("");
                     setDebouncedQuery("");
                     setSearchFocused(false);
@@ -2652,6 +2725,7 @@ out center tags;
                   <button
                     type="button"
                     onClick={() => {
+                      stopSpeaking();
                       setSelectedCategory("ALL");
                       setServiceQuery("");
                       setDebouncedQuery("");
@@ -2671,6 +2745,7 @@ out center tags;
                 <button
                   type="button"
                   onClick={() => {
+                    stopSpeaking();
                     setSelectedCategory("ALL");
                     setServiceQuery("");
                     setDebouncedQuery("");
@@ -2785,13 +2860,43 @@ out center tags;
               >
                 Services rattachés à {formatDisplayTitle(selectedCommune.nom)}
               </h2>
-              <span className="text-small font-display font-bold text-ink-soft">
-                {isWaitingForDetail
-                  ? "Chargement…"
-                  : `${communeServices.length} ${
-                      communeServices.length > 1 ? "résultats" : "résultat"
-                    }${neighborLoading ? " · voisins…" : ""}`}
-              </span>
+              <div className="flex items-center gap-2 flex-wrap">
+                {!isWaitingForDetail && communeServices.length > 0 && ttsSupported && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      speaking
+                        ? stopSpeaking()
+                        : readTopTwoServices(communeServices, debouncedQuery)
+                    }
+                    aria-pressed={speaking}
+                    className={`min-h-9 px-3 rounded-full border text-xs font-display font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${focusClass} ${
+                      speaking
+                        ? "bg-primary text-white border-primary"
+                        : "bg-surface border-line text-ink hover:border-primary/50 hover:text-primary"
+                    }`}
+                  >
+                    {speaking ? (
+                      <>
+                        <Square className="w-3.5 h-3.5 fill-current" aria-hidden />
+                        <span>Stop</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-3.5 h-3.5" aria-hidden />
+                        <span>Lire les 2 premiers</span>
+                      </>
+                    )}
+                  </button>
+                )}
+                <span className="text-small font-display font-bold text-ink-soft">
+                  {isWaitingForDetail
+                    ? "Chargement…"
+                    : `${communeServices.length} ${
+                        communeServices.length > 1 ? "résultats" : "résultat"
+                      }${neighborLoading ? " · voisins…" : ""}`}
+                </span>
+              </div>
             </div>
 
             {wasAutoExpanded && (
@@ -2856,6 +2961,7 @@ out center tags;
                   <button
                     type="button"
                     onClick={() => {
+                      stopSpeaking();
                       setSelectedCategory("ALL");
                       setServiceQuery("");
                       setDebouncedQuery("");
