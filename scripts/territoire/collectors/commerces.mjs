@@ -77,6 +77,9 @@ const STRICT_COMMERCE_SHOPS = new Set([
 const EXCLUDED_COMMERCE_PATTERN =
   /\b(mairie|hotel\s+de\s+ville|hôtel\s+de\s+ville|prefecture|sous\s+prefecture|conseil\s+departemental|conseil\s+regional|communaute\s+de\s+communes|administration|service\s+public|france\s+services|poste|gendarmerie|commissariat|police|tribunal|bibliotheque|mediatheque|musee|office\s+de\s+tourisme|syndicat\s+d\s+initiative|ecole|college|lycee|universite|hopital|clinique|pharmacie|phie|phcie|dentiste|medecin|docteur|veterinaire|garage|carrosserie|controle\s+technique|station\s+service|carburant|banque|assurance|immobilier|notaire|avocat|coiffeur|estheticienne|auto\s+ecole|pompes\s+funebres)\b/i;
 
+const OSM_CLOSED_TEXT_PATTERN =
+  /\b(ferme|fermee|ferme définitivement|fermee definitivement|radie|radiee|cessation|liquidation|closed\s+permanently|permanently\s+closed|defunct)\b/i;
+
 const MAX_NEARBY_RADIUS_KM = 15;
 const NEARBY_QUOTAS_BY_TYPE = {
   boulangerie: 2,
@@ -357,7 +360,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           retries: 2,
           timeoutMs: 12000,
           label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "sirene-commerces-v4",
+          cacheNamespace: "sirene-commerces-v5",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -366,7 +369,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
 
         for (const ent of results) {
           const entEtat = cleanText(ent?.etat_administratif || "").toUpperCase();
-          if (entEtat && entEtat !== "A") continue;
+          if (entEtat !== "A") continue;
           if (cleanText(ent?.date_fermeture || "")) continue;
 
           const etabs = [
@@ -377,6 +380,13 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           ];
 
           for (const etab of etabs) {
+            const etabEtat = cleanText(
+              etab?.etat_administratif ||
+                etab?.etat_administratif_etablissement ||
+                ""
+            ).toUpperCase();
+            if (etabEtat !== "A") continue;
+            if (cleanText(etab?.date_fermeture || "")) continue;
             if (!isActiveSireneRecord(etab, ent)) continue;
             if (!isAllowedSireneCommerceNaf(etab, ent)) continue;
 
@@ -523,7 +533,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
   let json = await runOverpassQuery(
     areaQuery,
     `Overpass Commerces (${deptCode})`,
-    "overpass-commerces-v4"
+    "overpass-commerces-v5"
   );
 
   if (!json || !Array.isArray(json.elements) || json.elements.length === 0) {
@@ -534,7 +544,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
       json = await runOverpassQuery(
         bboxQuery,
         `Overpass Commerces bbox (${deptCode})`,
-        "overpass-commerces-bbox-v4"
+        "overpass-commerces-bbox-v5"
       );
     }
   }
@@ -545,6 +555,11 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
   for (const el of Array.isArray(json.elements) ? json.elements : []) {
     const tags = el.tags || {};
     if (isClosedOsmTags(tags)) continue;
+
+    const noteText = normalizeKeyPart(
+      [tags.note, tags.description, tags.remark].filter(Boolean).join(" ")
+    );
+    if (noteText && OSM_CLOSED_TEXT_PATTERN.test(noteText)) continue;
 
     const nom = cleanText(tags.name || tags.official_name || "");
     const type = classifyCommerceType({
