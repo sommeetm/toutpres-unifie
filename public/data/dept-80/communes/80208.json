@@ -15,7 +15,6 @@
       "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Conteville",
-      "adresse": "type adresse Adresse , complement1 , complement2 , numero voie 10 rue d'Auxi-le-Château , service distribution , code postal 80370 , nom commune Conteville , pays France , continent Europe , longitude",
       "implantationCommuneInsee": "80208",
       "implantationCommuneNom": "Conteville",
       "telephone": "03 22 29 05 88",
@@ -287,30 +286,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80208-finess-800015919",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Loeuillet",
-      "adresse": "58 Rue du Général Jean Crépin, 80370, Agenville",
-      "implantationCommuneInsee": "80005",
-      "implantationCommuneNom": "Agenville",
-      "gestionnaire": "Commune de Agenville",
-      "collecteur": "sante",
-      "latitude": 50.1714,
-      "longitude": 2.1078,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80208-ameli-pharma-80086-pharmacie-loeuillet-58-rue-du-general-jean-crepin-80370-bernaville",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -329,6 +304,10 @@
         "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
+        {
+          "type": "finess",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        },
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
@@ -767,102 +746,132 @@
       ]
     },
     {
-      "idService": "decheterie-prox-80208-decheterie-de-bernaville-80086",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bernaville",
-      "adresse": "Rue Du general leclerc, 80370 Bernaville",
-      "implantationCommuneInsee": "80086",
-      "implantationCommuneNom": "Bernaville",
-      "telephone": "07 52 02 18 55",
-      "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
-      "collecteur": "decheteries",
-      "latitude": 50.1251,
-      "longitude": 2.15994,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "decheterie-prox-80208-decheterie-de-domqueur-80249",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
       "nom": "Déchèterie de Domqueur",
-      "adresse": "Rte Nationale, 80620 Domqueur",
+      "adresse": "80620 Domqueur",
       "implantationCommuneInsee": "80249",
       "implantationCommuneNom": "Domqueur",
-      "telephone": "06 01 34 25 83",
       "gestionnaire": "Communauté de communes Ponthieu-Marquenterre",
       "collecteur": "decheteries",
-      "latitude": 50.1006,
-      "longitude": 2.02861,
+      "latitude": 50.100824,
+      "longitude": 2.028089,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1279799148"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1279799148"
         }
       ]
     },
     {
-      "idService": "decheterie-prox-80208-decheterie-de-doullens-80253",
+      "idService": "decheterie-prox-80208-dechetterie-de-bernaville-80086",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Doullens",
-      "adresse": "Zi De rouval, 80600 Doullens",
+      "nom": "Déchetterie de Bernaville",
+      "adresse": "80370 Bernaville",
+      "implantationCommuneInsee": "80086",
+      "implantationCommuneNom": "Bernaville",
+      "siteWeb": "https://smirtom-ppn.fr/1-infos-pratiques/18-les-decheteries.html",
+      "horaires": [
+        "Mo,We,Fr 09:00-12:00",
+        "Apr-Sep Mo,We,Tu,Fr 14:00-18:00",
+        "Apr-Sep Sa 09:00-18:00",
+        "Oct-Mar Mo,We,Tu,Fr 14:00-17:00",
+        "Oct-Mar Sa 10:00-17:00",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Mo,We,Fr 09:00-12:00; Apr-Sep Mo,We,Tu,Fr 14:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Mo,We,Tu,Fr 14:00-17:00; Oct-Mar Sa 10:00-17:00; Su off; PH off",
+      "gestionnaire": "Smirtom du Plateau Picard Nord",
+      "collecteur": "decheteries",
+      "latitude": 50.125075,
+      "longitude": 2.160008,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/520513433"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/520513433"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-80208-dechetterie-de-doullens-80253",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Doullens",
+      "adresse": "80600 Doullens",
       "implantationCommuneInsee": "80253",
       "implantationCommuneNom": "Doullens",
       "telephone": "03 22 32 80 77",
+      "siteWeb": "https://smirtom-ppn.fr/1-infos-pratiques/18-les-decheteries.html",
+      "horaires": [
+        "Mo,We,Fr 09:00-12:00",
+        "Apr-Sep Mo,Tu,We,Fr 14:00-18:00",
+        "Apr-Sep Sa 09:00-18:00",
+        "Oct-Mar Mo,Tu,We,Fr 14:00-17:00",
+        "Oct-Mar Sa 10:00-17:00",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Mo,We,Fr 09:00-12:00; Apr-Sep Mo,Tu,We,Fr 14:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Mo,Tu,We,Fr 14:00-17:00; Oct-Mar Sa 10:00-17:00; Su off; PH off",
       "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
       "collecteur": "decheteries",
-      "latitude": 50.164,
-      "longitude": 2.31371,
+      "latitude": 50.163898,
+      "longitude": 2.313633,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10004462404"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10004462404"
         }
       ]
     },
     {
-      "idService": "decheterie-prox-80208-decheterie-de-flesselles-80316",
+      "idService": "decheterie-prox-80208-dechetterie-de-flesselles-80316",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Flesselles",
-      "adresse": "Rue De la gare, 80260 Flesselles",
+      "nom": "Déchetterie de Flesselles",
+      "adresse": "Rue de la Gare, 80260 Flesselles",
       "implantationCommuneInsee": "80316",
       "implantationCommuneNom": "Flesselles",
-      "telephone": "07 52 03 02 42",
+      "siteWeb": "https://smirtom-ppn.fr/1-infos-pratiques/18-les-decheteries.html",
+      "horaires": [
+        "Tu,We,Fr 09:00-12:00",
+        "Apr-Sep Tu,We,Th,Fr 14:00-18:00",
+        "Apr-Sep Sa 09:00-18:00",
+        "Oct-Mar Tu,We,Th,Fr 14:00-17:00",
+        "Oct-Mar Sa 10:00-17:00",
+        "Mo,Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Tu,We,Fr 09:00-12:00; Apr-Sep Tu,We,Th,Fr 14:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Tu,We,Th,Fr 14:00-17:00; Oct-Mar Sa 10:00-17:00; Mo,Su off; PH off",
       "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
       "collecteur": "decheteries",
-      "latitude": 49.9914,
-      "longitude": 2.25561,
+      "latitude": 49.991346,
+      "longitude": 2.254878,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1189860917"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1189860917"
         }
       ]
     },
@@ -1694,7 +1703,7 @@
         "Lundi au Vendredi : 09h00 - 12h00 / 13h30 - 17h00"
       ],
       "gestionnaire": "Commune de Abbeville",
-      "collecteur": "service-public",
+      "collecteur": "france-services",
       "latitude": 50.1101,
       "longitude": 1.8319,
       "source": {
@@ -1726,7 +1735,7 @@
         "Vendredi : 13h30 - 17h00"
       ],
       "gestionnaire": "Commune de Doullens",
-      "collecteur": "service-public",
+      "collecteur": "france-services",
       "latitude": 50.1515,
       "longitude": 2.3516,
       "source": {
@@ -1751,7 +1760,7 @@
       "telephone": "03 22 93 09 52",
       "siteWeb": "https://www.cdad-somme.fr",
       "gestionnaire": "Commune de Doullens",
-      "collecteur": "service-public",
+      "collecteur": "france-services",
       "latitude": 50.1515,
       "longitude": 2.3516,
       "source": {
