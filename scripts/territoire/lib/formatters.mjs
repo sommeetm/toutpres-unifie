@@ -217,3 +217,33 @@ export function formatServicePublicAddress(rawAdresse) {
     return "";
   }
 }
+
+export function isActiveSireneRecord(etab = {}, ent = {}) {
+  const entEtat = cleanText(ent?.etat_administratif || "").toUpperCase();
+  if (entEtat && entEtat !== "A") return false;
+  if (cleanText(ent?.date_fermeture || "")) return false;
+
+  const etabEtat = cleanText(
+    etab?.etat_administratif || etab?.etat_administratif_etablissement || ""
+  ).toUpperCase();
+  if (etabEtat !== "A") return false;
+  if (cleanText(etab?.date_fermeture || "")) return false;
+
+  return true;
+}
+
+export function isClosedOsmTags(tags = {}) {
+  if (!tags || typeof tags !== "object") return false;
+  return Boolean(
+    tags["disused:shop"] ||
+      tags["abandoned:shop"] ||
+      tags["demolished:shop"] ||
+      tags["was:shop"] ||
+      tags["disused:amenity"] ||
+      tags["abandoned:amenity"] ||
+      tags.disused === "yes" ||
+      tags.abandoned === "yes" ||
+      tags.closed === "yes" ||
+      cleanText(tags.end_date || "")
+  );
+}
