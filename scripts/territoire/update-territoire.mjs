@@ -14,6 +14,8 @@ import { collectFranceServices } from "./collectors/france-services.mjs";
 import { collectServicePublic } from "./collectors/service-public.mjs";
 import { collectCulture } from "./collectors/culture.mjs";
 import { collectTourisme } from "./collectors/tourisme.mjs";
+import { collectCommerces } from "./collectors/commerces.mjs";
+import { collectMobilite } from "./collectors/mobilite.mjs";
 
 const GEO_BASE = "https://geo.api.gouv.fr";
 
@@ -27,6 +29,8 @@ const COLLECTORS = [
   { name: "service-public", run: collectServicePublic, critical: false, timeoutMs: 300_000 },
   { name: "culture", run: collectCulture, critical: false, timeoutMs: 300_000 },
   { name: "tourisme", run: collectTourisme, critical: false, timeoutMs: 300_000 },
+  { name: "commerces", run: collectCommerces, critical: false, timeoutMs: 300_000 },
+  { name: "mobilite", run: collectMobilite, critical: false, timeoutMs: 300_000 },
 ];
 
 function cleanText(v) {
