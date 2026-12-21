@@ -1,4 +1,4 @@
-// collectors/commerces.mjs : Commerces de proximité stricts (SIRENE + Overpass avec repli bbox)
+// collectors/commerces.mjs : Commerces de proximité stricts (SIRENE + Overpass avec repli bbox + fusion tél OSM)
 import {
   cleanText,
   extractEmail,
@@ -38,9 +38,12 @@ const COMMERCE_NAF_PREFIXES = [
   "10.71B", // Cuisson de produits de boulangerie
   "10.71C", // Boulangerie et boulangerie-pâtisserie
   "10.71D", // Pâtisserie
+  "47.11A", // Commerce de détail de produits surgelés
   "47.11B", // Commerce d'alimentation générale
   "47.11C", // Supérettes
   "47.11D", // Supermarchés
+  "47.11E", // Magasins multi-commerces
+  "47.11F", // Hypermarchés
   "47.21Z", // Commerce de détail de fruits et légumes
   "47.22Z", // Commerce de détail de viandes et de produits à base de viande
   "47.23Z", // Commerce de détail de poissons, crustacés et mollusques
@@ -242,10 +245,7 @@ function classifyCommerceType({
   ) {
     return "boulangerie";
   }
-  if (
-    normShop === "deli" ||
-    /\b(charcuterie|traiteur)\b/.test(normNom)
-  ) {
+  if (normShop === "deli" || /\b(charcuterie|traiteur)\b/.test(normNom)) {
     return "charcuterie";
   }
   if (
@@ -298,7 +298,9 @@ function classifyCommerceType({
     normNaf.startsWith("47.29") ||
     ["supermarket", "convenience", "grocery"].includes(normShop) ||
     normAmenity === "marketplace" ||
-    /\b(epicerie|suprette|alimentation|marche|multi\s+services)\b/.test(normNom)
+    /\b(epicerie|suprette|alimentation|marche|multi\s+services|cocci|proxy|spar|sherpa|utilette|carrefour\s+city|carrefour\s+express)\b/.test(
+      normNom
+    )
   ) {
     return "epicerie";
   }
@@ -336,7 +338,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
   const seenSiret = new Set();
 
   for (const naf of COMMERCE_NAF_PREFIXES) {
-    for (let page = 1; page <= 5; page++) {
+    for (let page = 1; page <= 25; page++) {
       try {
         const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=${encodeURIComponent(
           naf
@@ -347,7 +349,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           retries: 2,
           timeoutMs: 12000,
           label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "sirene-commerces-v2",
+          cacheNamespace: "sirene-commerces-v3",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -509,7 +511,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
   let json = await runOverpassQuery(
     areaQuery,
     `Overpass Commerces (${deptCode})`,
-    "overpass-commerces-v2"
+    "overpass-commerces-v3"
   );
 
   if (!json || !Array.isArray(json.elements) || json.elements.length === 0) {
@@ -520,7 +522,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
       json = await runOverpassQuery(
         bboxQuery,
         `Overpass Commerces bbox (${deptCode})`,
-        "overpass-commerces-bbox-v2"
+        "overpass-commerces-bbox-v3"
       );
     }
   }
@@ -612,14 +614,34 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
   return items;
 }
 
-function buildDedupeKey(item) {
-  const siret = cleanText(item.siret || "");
-  if (siret) return `commerce|${item.codeInsee}|siret:${siret}`;
-  const street = normalizeKeyPart(item.adresse || "")
+function normalizeNameToken(nom) {
+  const stop = new Set([
+    "sarl",
+    "sas",
+    "eurl",
+    "sa",
+    "societe",
+    "ets",
+    "etablissements",
+    "boulangerie",
+    "boucherie",
+    "charcuterie",
+    "epicerie",
+    "suprette",
+    "traiteur",
+    "le",
+    "la",
+    "les",
+    "de",
+    "du",
+    "des",
+    "au",
+    "aux",
+  ]);
+  const tokens = normalizeKeyPart(nom || "")
     .split(" ")
-    .slice(0, 4)
-    .join(" ");
-  return `commerce|${item.codeInsee}|${item.type}|${normalizeKeyPart(item.nom)}|${street}`;
+    .filter((t) => t.length >= 2 && !stop.has(t));
+  return tokens.slice(0, 2).join("-") || normalizeKeyPart(nom || "");
 }
 
 function mergeCommerce(base, incoming) {
@@ -661,12 +683,29 @@ export async function collectCommerces(deptCode, communesBase) {
   ]);
 
   const dedupeMap = new Map();
+  const fuzzyIndex = new Map();
+
   for (const item of [...sireneItems, ...osmItems]) {
-    const key = buildDedupeKey(item);
-    dedupeMap.set(
-      key,
-      dedupeMap.has(key) ? mergeCommerce(dedupeMap.get(key), item) : item
-    );
+    const siret = cleanText(item.siret || "");
+    const strictKey = siret
+      ? `commerce|${item.codeInsee}|siret:${siret}`
+      : `commerce|${item.codeInsee}|${item.type}|${normalizeKeyPart(item.nom)}`;
+    const fuzzyKey = `fuzzy|${item.codeInsee}|${item.type}|${normalizeNameToken(item.nom)}`;
+
+    const existingFuzzyKey = fuzzyIndex.get(fuzzyKey);
+    const targetKey =
+      existingFuzzyKey && dedupeMap.has(existingFuzzyKey)
+        ? existingFuzzyKey
+        : strictKey;
+
+    if (dedupeMap.has(targetKey)) {
+      dedupeMap.set(targetKey, mergeCommerce(dedupeMap.get(targetKey), item));
+    } else {
+      dedupeMap.set(targetKey, item);
+      if (!fuzzyIndex.has(fuzzyKey)) {
+        fuzzyIndex.set(fuzzyKey, targetKey);
+      }
+    }
   }
 
   const directItems = Array.from(dedupeMap.values());
