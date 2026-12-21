@@ -18,6 +18,11 @@ on:
         required: false
         default: "0"
         type: string
+      clear_cache:
+        description: "Ignorer le cache existant (recommandé après correctif)"
+        required: false
+        default: false
+        type: boolean
   schedule:
     # Tous les lundis à 03h00 UTC
     - cron: "0 3 * * 1"
@@ -48,15 +53,15 @@ jobs:
           python-version: "3.12"
 
       - name: Restaurer le cache des snapshots et collecteurs Territoire
+        if: ${{ inputs.clear_cache != true }}
         uses: actions/cache@v4
         with:
           path: |
             data/cache
             .cache/territoire
-          key: territoire-cache-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-${{ github.run_number }}
+          key: territoire-cache-v2-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-${{ hashFiles('scripts/territoire/**') }}-${{ github.run_number }}
           restore-keys: |
-            territoire-cache-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-
-            territoire-cache-${{ runner.os }}-
+            territoire-cache-v2-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-${{ hashFiles('scripts/territoire/**') }}-
 
       - name: Installer les dépendances
         run: |
