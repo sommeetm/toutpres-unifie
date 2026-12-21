@@ -1190,6 +1190,7 @@ export default function TerritoirePage() {
   const detailRequestIdRef = useRef<number>(0);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const resultsHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const pendingVoiceReadQueryRef = useRef<string | null>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -2279,6 +2280,7 @@ out center tags;
   }, []);
 
   function handleSelectCommune(item: CommuneIndexItem) {
+    pendingVoiceReadQueryRef.current = null;
     stopSpeaking();
     setSelectedCommune(item);
     setCommuneQuery("");
@@ -2292,6 +2294,7 @@ out center tags;
   }
 
   function handlePickSuggestion(label: string) {
+    pendingVoiceReadQueryRef.current = null;
     setServiceQuery(label);
     setDebouncedQuery(label);
     setSearchFocused(false);
@@ -2423,6 +2426,14 @@ out center tags;
     communeLoading &&
     (!communeDetail ||
       !doesDetailMatchSelectedCommune(communeDetail, currentCommune));
+
+  useEffect(() => {
+    const pendingQuery = pendingVoiceReadQueryRef.current;
+    if (!pendingQuery || isWaitingForDetail) return;
+
+    pendingVoiceReadQueryRef.current = null;
+    readTopTwoServices(communeServices, pendingQuery);
+  }, [communeServices, isWaitingForDetail, readTopTwoServices]);
 
   return (
     <div className="bg-sable text-ink font-sans">
@@ -2606,6 +2617,7 @@ out center tags;
                   setSearchFocused(false);
                 } else if (e.key === "Enter") {
                   e.preventDefault();
+                  pendingVoiceReadQueryRef.current = null;
                   setDebouncedQuery(serviceQuery);
                   setSearchFocused(false);
                   searchInputRef.current?.blur();
@@ -2632,23 +2644,19 @@ out center tags;
             <div className="flex items-center gap-0.5 absolute right-1.5 top-1/2 -translate-y-1/2">
               <VoiceMicButton
                 onTranscript={(transcript) => {
+                  stopSpeaking();
+                  pendingVoiceReadQueryRef.current = transcript;
                   setServiceQuery(transcript);
                   setDebouncedQuery(transcript);
                   setSearchFocused(false);
-                  requestAnimationFrame(() => {
-                    scrollToResults();
-                    const matched = filterServicesByQuery(
-                      baseRankedServices.items,
-                      transcript
-                    );
-                    readTopTwoServices(matched, transcript);
-                  });
+                  requestAnimationFrame(() => scrollToResults());
                 }}
               />
               {serviceQuery && (
                 <button
                   type="button"
                   onClick={() => {
+                    pendingVoiceReadQueryRef.current = null;
                     stopSpeaking();
                     setServiceQuery("");
                     setDebouncedQuery("");
@@ -2725,6 +2733,7 @@ out center tags;
                   <button
                     type="button"
                     onClick={() => {
+                      pendingVoiceReadQueryRef.current = null;
                       stopSpeaking();
                       setSelectedCategory("ALL");
                       setServiceQuery("");
@@ -2745,6 +2754,7 @@ out center tags;
                 <button
                   type="button"
                   onClick={() => {
+                    pendingVoiceReadQueryRef.current = null;
                     stopSpeaking();
                     setSelectedCategory("ALL");
                     setServiceQuery("");
@@ -2961,6 +2971,7 @@ out center tags;
                   <button
                     type="button"
                     onClick={() => {
+                      pendingVoiceReadQueryRef.current = null;
                       stopSpeaking();
                       setSelectedCategory("ALL");
                       setServiceQuery("");
