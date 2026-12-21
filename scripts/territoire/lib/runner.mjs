@@ -196,16 +196,21 @@ export async function runCollectors(
     const currentMap = outcome.value instanceof Map ? outcome.value : new Map();
     const currentCount = countMapItems(currentMap);
 
-    const skipVolumeGuard =
-      name === "laposte" ||
-      name === "tourisme" ||
-      name === "commerces" ||
-      name === "mobilite";
+    const skipVolumeGuard = name === "laposte" || name === "tourisme";
+
+    if (prevCount > 0 && currentCount === 0) {
+      console.warn(
+        `[Runner] ${name} : 0 entrée collectée (vs ${prevCount} précédentes) -> repli sur cache précédent.`
+      );
+      results.set(name, prevMap);
+      report.push({ name, statut: "repli-vide", count: prevCount });
+      return;
+    }
 
     if (
       !skipVolumeGuard &&
-      prevCount > 0 &&
-      (currentCount === 0 || (prevCount > 20 && currentCount < prevCount * 0.7))
+      prevCount > 20 &&
+      currentCount < prevCount * 0.7
     ) {
       console.warn(
         `[Runner] ${name} : volume anormal (${currentCount} vs ${prevCount} précédents) -> repli sur cache précédent.`
