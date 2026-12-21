@@ -251,6 +251,9 @@ const MAIRIE_SOUSTYPE_RULES = UI_MAIRIES.sousTypeRules.map((r) => ({
   label: r.label,
 }));
 
+const COMMERCE_EXCLUDED_UI_RE =
+  /\b(mairie|hotel de ville|hôtel de ville|prefecture|sous prefecture|france services|gendarmerie|commissariat|police|la poste|poste|office de tourisme|tribunal|bibliotheque|mediatheque|ecole|college|lycee|hopital|clinique|pharmacie)\b/i;
+
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -399,6 +402,14 @@ function isStrictMairieService(srv: ServiceItem): boolean {
 
   if (MAIRIE_EXCLUDED_ORG_RE.test(nom)) return false;
   return STRICT_MAIRIE_RE.test(text);
+}
+
+function isExcludedFromCommerceUi(srv: ServiceItem): boolean {
+  if (isStrictMairieService(srv)) return true;
+  const text = normalizeSearch(
+    `${srv.nom || ""} ${srv.sousType || ""} ${srv.type || ""} ${srv.famille || ""}`
+  );
+  return COMMERCE_EXCLUDED_UI_RE.test(text);
 }
 
 function getMairieRank(srv: ServiceItem): number {
@@ -638,7 +649,6 @@ function normalizeCategoryKey(cat: string): string {
   if (
     norm.includes("mairie") ||
     norm.includes("hotel de ville") ||
-    norm.includes("proximite") ||
     norm.includes("secteur") ||
     norm.includes("quartier")
   ) {
@@ -659,6 +669,7 @@ function normalizeCategoryKey(cat: string): string {
     norm.includes("epicerie") ||
     norm.includes("boulanger") ||
     norm.includes("boucher") ||
+    norm.includes("charcut") ||
     norm.includes("primeur") ||
     norm.includes("tabac") ||
     norm.includes("presse")
@@ -671,7 +682,9 @@ function normalizeCategoryKey(cat: string): string {
     norm.includes("gare") ||
     norm.includes("station service") ||
     norm.includes("station-service") ||
+    norm.includes("carburant") ||
     norm.includes("recharge") ||
+    norm.includes("borne") ||
     norm.includes("irve") ||
     norm.includes("garage") ||
     norm.includes("controle technique")
@@ -690,11 +703,21 @@ function serviceMatchesCategory(
   if (filterKey === "mairie") {
     return isStrictMairieService(srv);
   }
-  if (filterKey === "commerce" || filterKey === "mobilite") {
-    const byCat = normalizeCategoryKey(srv.categorie) === filterKey;
-    const byType = normalizeCategoryKey(srv.type || "") === filterKey;
-    const bySousType = normalizeCategoryKey(srv.sousType || "") === filterKey;
-    if (byCat || byType || bySousType) return true;
+  if (filterKey === "commerce") {
+    if (isExcludedFromCommerceUi(srv)) return false;
+    const byCat = normalizeCategoryKey(srv.categorie) === "commerce";
+    const byType = normalizeCategoryKey(srv.type || "") === "commerce";
+    const bySousType = normalizeCategoryKey(srv.sousType || "") === "commerce";
+    const byFamille = normalizeCategoryKey(srv.famille || "") === "commerce";
+    return byCat || byType || bySousType || byFamille;
+  }
+  if (filterKey === "mobilite") {
+    if (isStrictMairieService(srv)) return false;
+    const byCat = normalizeCategoryKey(srv.categorie) === "mobilite";
+    const byType = normalizeCategoryKey(srv.type || "") === "mobilite";
+    const bySousType = normalizeCategoryKey(srv.sousType || "") === "mobilite";
+    const byFamille = normalizeCategoryKey(srv.famille || "") === "mobilite";
+    return byCat || byType || bySousType || byFamille;
   }
   const srvKey = normalizeCategoryKey(srv.categorie);
   if (!srvKey || !filterKey) return false;
