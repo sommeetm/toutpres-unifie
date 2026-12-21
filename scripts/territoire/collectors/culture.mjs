@@ -1,4 +1,5 @@
 // collectors/culture.mjs : Bibliothèques, Médiathèques, Musées, Cinémas, Théâtres & Lieux culturels
+// Sources : OpenStreetMap (Overpass + cache) + Service-Public + SIRENE actif (SIREN & SIRET = "A")
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -8,6 +9,7 @@ import {
   extractSiteWeb,
   formatPhoneFr,
   formatServicePublicAddress,
+  isActiveSireneRecord,
   normalizeKeyPart,
   slugify,
 } from "../lib/formatters.mjs";
@@ -23,6 +25,13 @@ const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
 const MAX_PROXIMITY_RADIUS_KM = 25;
 const MAX_PROXIMITY_RESULTS = 4;
 const CONCURRENCY = 6;
+
+const CULTURE_NAF_PREFIXES = [
+  "91.01Z", // Gestion des bibliothèques et des archives
+  "91.02Z", // Gestion des musées
+  "59.14Z", // Projection de films cinématographiques
+  "90.04Z", // Gestion de salles de spectacles
+];
 
 const SCHEMA_LEAK_PATTERN =
   /\b(type\s+adresse|complement\s*1|complement\s*2|numero\s+voie|service\s+distribution|code\s+postal|nom\s+commune|pays\s+france|continent\s+europe)\b/i;
@@ -62,7 +71,7 @@ export async function getText(url, options = {}) {
     label: options.label || "Text/CSV",
     retries: options.retries ?? 2,
     timeoutMs: options.timeoutMs ?? 45000,
-    cacheNamespace: options.cacheNamespace || "culture-text-v3",
+    cacheNamespace: options.cacheNamespace || "culture-text-v4",
     cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
     fetchOptions: options.fetchOptions || {},
   });
@@ -83,7 +92,7 @@ export async function getJson(url, options = {}) {
     label: options.label || "JSON",
     retries: options.retries ?? 2,
     timeoutMs: options.timeoutMs ?? 30000,
-    cacheNamespace: options.cacheNamespace || "culture-json-v3",
+    cacheNamespace: options.cacheNamespace || "culture-json-v4",
     cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
     fetchOptions,
   });
@@ -151,6 +160,32 @@ function sanitizeAddress(raw, fallback) {
   const s = cleanText(raw || "");
   if (!s || SCHEMA_LEAK_PATTERN.test(s)) return fallback;
   return s;
+}
+
+function isUniteLegaleActive(ent) {
+  if (!ent || typeof ent !== "object") return false;
+  const etat = cleanText(
+    ent.etat_administratif ?? ent.etat_administratif_unite_legale ?? ""
+  ).toUpperCase();
+  if (etat !== "A") return false;
+  if (cleanText(ent.date_fermeture || ent.date_cessation || "")) return false;
+  return true;
+}
+
+function isEtablissementActive(etab, ent) {
+  if (!etab || typeof etab !== "object") return false;
+  const etat = cleanText(
+    etab.etat_administratif ?? etab.etat_administratif_etablissement ?? ""
+  ).toUpperCase();
+  if (etat !== "A") return false;
+  if (cleanText(etab.date_fermeture || "")) return false;
+  if (
+    typeof isActiveSireneRecord === "function" &&
+    !isActiveSireneRecord(etab, ent)
+  ) {
+    return false;
+  }
+  return true;
 }
 
 function computeDeptBbox(communesBase) {
@@ -258,7 +293,7 @@ async function queryOverpass(query, label) {
         retries: 0,
         timeoutMs: 35000,
         label,
-        cacheNamespace: "culture-overpass-v3",
+        cacheNamespace: "culture-overpass-v4",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       if (Array.isArray(json.elements) && json.elements.length > 0) {
@@ -372,7 +407,7 @@ async function fetchServicePublicCulture(deptCode, communesByCode) {
         retries: 1,
         timeoutMs: 15000,
         label: `Culture Service-Public (${deptCode}, offset=${offset})`,
-        cacheNamespace: "culture-sp-v3",
+        cacheNamespace: "culture-sp-v4",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
 
@@ -475,6 +510,153 @@ async function fetchServicePublicCulture(deptCode, communesByCode) {
   return items;
 }
 
+function classifyCultureSireneNaf(naf) {
+  const code = cleanText(naf).toUpperCase().replace(/\s+/g, "");
+  if (code.startsWith("91.01")) return "Bibliothèque / Médiathèque";
+  if (code.startsWith("91.02")) return "Musée";
+  if (code.startsWith("59.14")) return "Cinéma";
+  if (code.startsWith("90.04")) return "Théâtre / Salle de spectacles";
+  return "Lieu culturel";
+}
+
+async function fetchSireneCulture(deptCode, communesByCode) {
+  const items = [];
+  const seenSiret = new Set();
+
+  for (const naf of CULTURE_NAF_PREFIXES) {
+    for (let page = 1; page <= 10; page++) {
+      try {
+        const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=${encodeURIComponent(
+          naf
+        )}&departement=${encodeURIComponent(
+          deptCode
+        )}&etat_administratif=A&per_page=25&page=${page}`;
+
+        const json = await getJson(url, {
+          retries: 1,
+          timeoutMs: 12000,
+          label: `Culture SIRENE (${deptCode}, ${naf}, p=${page})`,
+          cacheNamespace: "culture-sirene-v4",
+          cacheMaxAgeMs: 24 * 3600 * 1000,
+        });
+
+        const results = Array.isArray(json?.results) ? json.results : [];
+        if (results.length === 0) break;
+
+        for (const ent of results) {
+          if (!isUniteLegaleActive(ent)) continue;
+
+          const etabs = [
+            ...(ent.siege ? [ent.siege] : []),
+            ...(Array.isArray(ent.matching_etablissements)
+              ? ent.matching_etablissements
+              : []),
+          ];
+
+          for (const etab of etabs) {
+            if (!isEtablissementActive(etab, ent)) continue;
+
+            const siret = cleanText(etab.siret || "");
+            if (siret && seenSiret.has(siret)) continue;
+
+            const insee = cleanText(etab.commune || ent.siege?.commune || "");
+            const commune = communesByCode.get(insee);
+            if (!commune) continue;
+            const communeCode = getCommuneCode(commune);
+
+            const enseigne =
+              (Array.isArray(etab.liste_enseignes) && etab.liste_enseignes[0]) ||
+              etab.enseigne_1 ||
+              etab.nom_commercial ||
+              "";
+            const nom = cleanText(
+              enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
+            );
+            if (!nom) continue;
+
+            if (siret) seenSiret.add(siret);
+            const sousType = classifyCultureSireneNaf(
+              etab.activite_principale || ent.activite_principale || naf
+            );
+            const cp = cleanText(etab.code_postal || "") || commune.codePostal;
+            const fallbackAddr = `${cp || ""} ${commune.nom}`.trim();
+            const adresse = sanitizeAddress(etab.adresse, fallbackAddr);
+            const lat = Number(etab.latitude);
+            const lon = Number(etab.longitude);
+            const id = siret
+              ? `sirene-culture-${siret}`
+              : `sirene-culture-${communeCode}-${slugify(nom)}`;
+
+            items.push({
+              id,
+              idService: siret ? `siret:${siret}` : id,
+              collecteur: "culture",
+              categorie: CATEGORY_LABEL,
+              categorieAffichage: CATEGORY_LABEL,
+              type: "culture",
+              sousType,
+              nom,
+              commune: commune.nom,
+              codeInsee: communeCode,
+              codePostal: cp || null,
+              adresse,
+              implantationCommuneInsee: communeCode,
+              implantationCommuneNom: commune.nom,
+              epciCode: commune.epciCode || null,
+              communeStrict: true,
+              distanceKm: 0,
+              etatUniteLegale: "A",
+              etatAdministratif: "A",
+              dateFermeture: null,
+              gestionnaire:
+                cleanText(ent.nom_complet || "") || `Commune de ${commune.nom}`,
+              telephone: null,
+              email: null,
+              siteWeb: null,
+              horaires: [],
+              horairesTexte: null,
+              latitude: Number.isFinite(lat) ? lat : commune.lat,
+              longitude: Number.isFinite(lon) ? lon : commune.lon,
+              siret: siret || null,
+              osmId: null,
+              statutVerification: "confirme",
+              rattachement: "confirme",
+              motifRattachement: "Équipement culturel actif (SIRENE)",
+              source: {
+                type: "sirene",
+                url: siret
+                  ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
+                  : "https://recherche-entreprises.api.gouv.fr/",
+              },
+              sources: [
+                {
+                  type: "sirene",
+                  url: siret
+                    ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
+                    : "https://recherche-entreprises.api.gouv.fr/",
+                  dateCollecte: COLLECT_DATE,
+                },
+              ],
+              dateCollecte: COLLECT_DATE,
+              preuves: ["Source : SIRENE (actif)"],
+            });
+          }
+        }
+
+        if (results.length < 25) break;
+        await sleep(350);
+      } catch (err) {
+        console.warn(
+          `[${CATEGORY_LABEL} SIRENE] ${naf} p.${page} : ${formatErrorMessage(err)}`
+        );
+        break;
+      }
+    }
+  }
+
+  return items;
+}
+
 export async function collectCulture(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const byInsee = new Map();
@@ -487,9 +669,10 @@ export async function collectCulture(deptCode, communesBase) {
       .filter(([k]) => Boolean(k))
   );
 
-  const [elements, spItems] = await Promise.all([
+  const [elements, spItems, sireneItems] = await Promise.all([
     fetchOsmCulture(cleanDept, communesBase),
     fetchServicePublicCulture(cleanDept, communesByCode),
+    fetchSireneCulture(cleanDept, communesByCode),
   ]);
 
   const resolved = await mapWithConcurrency(elements, CONCURRENCY, async (el) => {
@@ -589,7 +772,8 @@ export async function collectCulture(deptCode, communesBase) {
         formatPhoneFr(tags.phone || tags["contact:phone"] || "") || null,
       email:
         extractEmail(tags.email || tags["contact:email"] || "") || null,
-      siteWeb: extractSiteWeb(tags.website || tags["contact:website"] || "") || null,
+      siteWeb:
+        extractSiteWeb(tags.website || tags["contact:website"] || "") || null,
       horaires,
       horairesTexte: rawOpeningHours || null,
       latitude: Number(lat.toFixed(6)),
@@ -617,6 +801,9 @@ export async function collectCulture(deptCode, communesBase) {
 
   for (const spItem of spItems) {
     pushDeduped(spItem);
+  }
+  for (const sireneItem of sireneItems) {
+    pushDeduped(sireneItem);
   }
 
   for (const item of directItems) {
@@ -672,7 +859,7 @@ export async function collectCulture(deptCode, communesBase) {
   }
 
   console.log(
-    `[${CATEGORY_LABEL}] ${directItems.length} lieux culturels directs (OSM=${osmResolvedCount}, SP=${spItems.length}), ${byInsee.size} communes couvertes.`
+    `[${CATEGORY_LABEL}] ${directItems.length} lieux culturels directs (OSM=${osmResolvedCount}, SP=${spItems.length}, SIRENE=${sireneItems.length}), ${byInsee.size} communes couvertes.`
   );
   return byInsee;
 }
