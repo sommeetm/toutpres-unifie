@@ -219,12 +219,14 @@ export function formatServicePublicAddress(rawAdresse) {
 }
 
 export function isActiveSireneRecord(etab = {}, ent = {}) {
-  const entEtat = cleanText(ent?.etat_administratif || "").toUpperCase();
-  if (entEtat && entEtat !== "A") return false;
-  if (cleanText(ent?.date_fermeture || "")) return false;
+  const entEtat = cleanText(
+    ent?.etat_administratif ?? ent?.etat_administratif_unite_legale ?? ""
+  ).toUpperCase();
+  if (entEtat !== "A") return false;
+  if (cleanText(ent?.date_fermeture || ent?.date_cessation || "")) return false;
 
   const etabEtat = cleanText(
-    etab?.etat_administratif || etab?.etat_administratif_etablissement || ""
+    etab?.etat_administratif ?? etab?.etat_administratif_etablissement ?? ""
   ).toUpperCase();
   if (etabEtat !== "A") return false;
   if (cleanText(etab?.date_fermeture || "")) return false;
