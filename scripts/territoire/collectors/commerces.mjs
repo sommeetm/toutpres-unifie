@@ -1,4 +1,4 @@
-// collectors/commerces.mjs : Commerces de proximité (SIRENE + Overpass)
+// collectors/commerces.mjs : Commerces de proximité stricts (SIRENE + Overpass)
 import {
   cleanText,
   extractEmail,
@@ -30,32 +30,55 @@ const ALLOWED_COMMERCE_TYPES = new Set([
   "primeur",
   "poissonnerie",
   "fromagerie",
-  "commerce_proximite",
+  "charcuterie",
 ]);
 
 const COMMERCE_NAF_PREFIXES = [
-  "10.71", // Boulangerie-pâtisserie artisanale
-  "47.11", // Commerce de détail en magasin non spécialisé (supérettes, alimentation)
-  "47.21", // Fruits et légumes
-  "47.22", // Viandes et produits à base de viande
-  "47.23", // Poissons, crustacés et mollusques
-  "47.24", // Pain, pâtisserie et confiserie
-  "47.25", // Boissons / caviste
-  "47.26", // Produits à base de tabac
-  "47.29", // Autres commerces alimentaires
-  "47.76", // Fleurs, plantes, graines, engrais
+  "10.71", // Boulangerie-pâtisserie
+  "47.11", // Supérettes / alimentation générale
+  "47.21", // Fruits et légumes (primeur)
+  "47.22", // Viandes / boucherie / charcuterie
+  "47.23", // Poissonnerie
+  "47.24", // Pain, pâtisserie, confiserie
+  "47.25", // Caviste / boissons
+  "47.26", // Tabac / presse
+  "47.29", // Autres commerces alimentaires de détail
+  "47.76", // Fleuriste
 ];
 
+const STRICT_COMMERCE_SHOPS = new Set([
+  "bakery",
+  "pastry",
+  "butcher",
+  "deli",
+  "greengrocer",
+  "supermarket",
+  "convenience",
+  "grocery",
+  "cheese",
+  "seafood",
+  "beverages",
+  "wine",
+  "newsagent",
+  "tobacco",
+  "florist",
+]);
+
 const EXCLUDED_COMMERCE_PATTERN =
-  /\b(pharmacie|phie|phcie|dentiste|medecin|docteur|veterinaire|clinique|hopital|garage|carrosserie|controle\s+technique|station\s+service|carburant|banque|assurance|immobilier|notaire|avocat|coiffeur|salon\s+de\s+coiffure|estheticienne|auto\s+ecole|pompes\s+funebres)\b/i;
+  /\b(mairie|hotel\s+de\s+ville|hôtel\s+de\s+ville|prefecture|sous\s+prefecture|conseil\s+departemental|conseil\s+regional|communaute\s+de\s+communes|administration|service\s+public|france\s+services|poste|gendarmerie|commissariat|police|tribunal|bibliotheque|mediatheque|musee|office\s+de\s+tourisme|syndicat\s+d\s+initiative|ecole|college|lycee|universite|hopital|clinique|pharmacie|phie|phcie|dentiste|medecin|docteur|veterinaire|garage|carrosserie|controle\s+technique|station\s+service|carburant|banque|assurance|immobilier|notaire|avocat|coiffeur|estheticienne|auto\s+ecole|pompes\s+funebres)\b/i;
 
 const MAX_NEARBY_RADIUS_KM = 15;
 const NEARBY_QUOTAS_BY_TYPE = {
   boulangerie: 2,
   epicerie: 2,
   boucherie: 2,
+  charcuterie: 1,
   tabac_presse: 2,
-  commerce_proximite: 2,
+  primeur: 1,
+  fleuriste: 1,
+  caviste: 1,
+  poissonnerie: 1,
+  fromagerie: 1,
 };
 
 function formatErrorMessage(err) {
@@ -154,13 +177,31 @@ function resolveCommune(
     const match = communesBase.find((c) => normalizeKeyPart(c.nom) === normCity);
     if (match) return match;
   }
-  return null;
+  return findNearestCommune(lat, lon, communesBase, 4);
 }
 
-function classifyCommerceType({ nom = "", naf = "", shop = "", amenity = "" }) {
+function isExcludedCommerce({ nom = "", amenity = "", shop = "", tourism = "", office = "" }) {
+  if (amenity || tourism || office) {
+    if (amenity !== "marketplace") return true;
+  }
   const normNom = normalizeKeyPart(nom);
-  if (!normNom || EXCLUDED_COMMERCE_PATTERN.test(normNom)) return null;
+  if (!normNom) return true;
+  return EXCLUDED_COMMERCE_PATTERN.test(normNom);
+}
 
+function classifyCommerceType({
+  nom = "",
+  naf = "",
+  shop = "",
+  amenity = "",
+  tourism = "",
+  office = "",
+}) {
+  if (isExcludedCommerce({ nom, amenity, shop, tourism, office })) {
+    return null;
+  }
+
+  const normNom = normalizeKeyPart(nom);
   const normNaf = cleanText(naf).toUpperCase().replace(/\s+/g, "");
   const normShop = normalizeKeyPart(shop);
   const normAmenity = normalizeKeyPart(amenity);
@@ -174,9 +215,15 @@ function classifyCommerceType({ nom = "", naf = "", shop = "", amenity = "" }) {
     return "boulangerie";
   }
   if (
+    normShop === "deli" ||
+    /\b(charcuterie|traiteur)\b/.test(normNom)
+  ) {
+    return "charcuterie";
+  }
+  if (
     normNaf.startsWith("47.22") ||
-    ["butcher", "deli"].includes(normShop) ||
-    /\b(boucherie|charcuterie|triperie)\b/.test(normNom)
+    normShop === "butcher" ||
+    /\b(boucherie|triperie)\b/.test(normNom)
   ) {
     return "boucherie";
   }
@@ -227,16 +274,14 @@ function classifyCommerceType({ nom = "", naf = "", shop = "", amenity = "" }) {
   ) {
     return "epicerie";
   }
-  if (normShop) {
-    return "commerce_proximite";
-  }
   return null;
 }
 
 function sousTypeLabel(type) {
   const labels = {
     boulangerie: "Boulangerie / Pâtisserie",
-    boucherie: "Boucherie / Charcuterie",
+    boucherie: "Boucherie",
+    charcuterie: "Charcuterie / Traiteur",
     epicerie: "Épicerie / Suprette",
     tabac_presse: "Tabac / Presse",
     fleuriste: "Fleuriste",
@@ -244,9 +289,8 @@ function sousTypeLabel(type) {
     primeur: "Primeur",
     poissonnerie: "Poissonnerie",
     fromagerie: "Fromagerie / Crémerie",
-    commerce_proximite: "Commerce de proximité",
   };
-  return labels[type] || "Commerce de proximité";
+  return labels[type] || "Épicerie / Suprette";
 }
 
 function isAllowedSireneCommerceNaf(etab, ent) {
@@ -262,21 +306,11 @@ function isAllowedSireneCommerceNaf(etab, ent) {
 async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
   const items = [];
   const seenSiret = new Set();
-  const queries = [
-    { q: "boulangerie", naf: "10.71C", maxPages: 8 },
-    { q: "epicerie", naf: "47.11B", maxPages: 6 },
-    { q: "suprette", naf: "47.11C", maxPages: 5 },
-    { q: "boucherie", naf: "47.22Z", maxPages: 6 },
-    { q: "tabac presse", naf: "47.26Z", maxPages: 5 },
-    { q: "fleuriste", naf: "47.76Z", maxPages: 5 },
-  ];
 
-  for (const { q, naf, maxPages } of queries) {
-    for (let page = 1; page <= maxPages; page++) {
+  for (const naf of COMMERCE_NAF_PREFIXES) {
+    for (let page = 1; page <= 5; page++) {
       try {
-        const url = `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(
-          q
-        )}&activite_principale=${encodeURIComponent(
+        const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=${encodeURIComponent(
           naf
         )}&departement=${encodeURIComponent(
           deptCode
@@ -285,7 +319,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           retries: 1,
           timeoutMs: 10000,
           label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "sirene-commerces-v1",
+          cacheNamespace: "sirene-commerces-v2",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -314,7 +348,9 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
               etab.enseigne_1 ||
               etab.nom_commercial ||
               "";
-            const nom = cleanText(enseigne || ent.nom_raison_sociale || ent.nom_complet || "");
+            const nom = cleanText(
+              enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
+            );
             const nafCode = cleanText(
               etab.activite_principale || ent.activite_principale || naf
             );
@@ -359,8 +395,11 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
               epciCode: commune.epciCode || null,
               communeStrict: true,
               distanceKm: 0,
-              gestionnaire: cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
-              telephone: normalizePhoneSafe(pickRawPhone(etab) || pickRawPhone(ent)),
+              gestionnaire:
+                cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
+              telephone: normalizePhoneSafe(
+                pickRawPhone(etab) || pickRawPhone(ent)
+              ),
               email: null,
               siteWeb: null,
               latitude: Number.isFinite(lat) ? lat : commune.lat,
@@ -390,7 +429,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
         await sleep(120);
       } catch (err) {
         console.warn(
-          `[Commerces SIRENE] ${q} p.${page} : ${formatErrorMessage(err)}`
+          `[Commerces SIRENE] ${naf} p.${page} : ${formatErrorMessage(err)}`
         );
         break;
       }
@@ -401,7 +440,8 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
 }
 
 async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
-  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["shop"~"^(bakery|pastry|butcher|greengrocer|supermarket|convenience|deli|cheese|seafood|beverages|newsagent|tobacco|florist|wine)$"](area.d);nwr["amenity"="marketplace"](area.d););out center tags;`;
+  const shopRegex = Array.from(STRICT_COMMERCE_SHOPS).join("|");
+  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["shop"~"^(${shopRegex})$"](area.d);nwr["amenity"="marketplace"](area.d););out center tags;`;
 
   let json = null;
   for (const endpoint of OVERPASS_ENDPOINTS) {
@@ -418,7 +458,7 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cacheNamespace: "overpass-commerces-v1",
+        cacheNamespace: "overpass-commerces-v2",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       const text = await res.text();
@@ -447,6 +487,8 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
       nom,
       shop: tags.shop || "",
       amenity: tags.amenity || "",
+      tourism: tags.tourism || "",
+      office: tags.office || "",
     });
     if (!type || !ALLOWED_COMMERCE_TYPES.has(type)) continue;
 
@@ -525,7 +567,10 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
 function buildDedupeKey(item) {
   const siret = cleanText(item.siret || "");
   if (siret) return `commerce|${item.codeInsee}|siret:${siret}`;
-  const street = normalizeKeyPart(item.adresse || "").split(" ").slice(0, 4).join(" ");
+  const street = normalizeKeyPart(item.adresse || "")
+    .split(" ")
+    .slice(0, 4)
+    .join(" ");
   return `commerce|${item.codeInsee}|${item.type}|${normalizeKeyPart(item.nom)}|${street}`;
 }
 
@@ -603,7 +648,12 @@ export async function collectCommerces(deptCode, communesBase) {
       )
       .map((item) => ({
         item,
-        dist: haversineKm(commune.lat, commune.lon, item.latitude, item.longitude),
+        dist: haversineKm(
+          commune.lat,
+          commune.lon,
+          item.latitude,
+          item.longitude
+        ),
       }))
       .filter(({ dist }) => Number.isFinite(dist) && dist <= MAX_NEARBY_RADIUS_KM)
       .sort((a, b) => a.dist - b.dist)
