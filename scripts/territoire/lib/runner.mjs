@@ -231,6 +231,29 @@ function mergeMapWithFallback(currentMap, prevMap, { allowEmptyCommuneFallback }
   return merged;
 }
 
+function getDistanceValue(srv) {
+  const raw =
+    srv?.distanceKm ??
+    srv?.distance_km ??
+    srv?.distanceMeters ??
+    srv?.distance ??
+    null;
+
+  if (raw === null || raw === undefined || raw === "") {
+    return srv?.communeStrict ? 0 : Number.POSITIVE_INFINITY;
+  }
+
+  const num = Number(raw);
+  if (!Number.isFinite(num)) {
+    return srv?.communeStrict ? 0 : Number.POSITIVE_INFINITY;
+  }
+
+  if (srv?.distanceMeters !== undefined && srv?.distanceKm === undefined) {
+    return num / 1000;
+  }
+  return num;
+}
+
 export async function loadPreviousByCollector(sourceJsonPath) {
   const byCollector = new Map();
   try {
@@ -382,12 +405,17 @@ export function dedupeAndSortServices(services) {
   }
 
   return Array.from(seen.values()).sort((a, b) => {
+    const distA = getDistanceValue(a);
+    const distB = getDistanceValue(b);
+    if (distA !== distB) return distA - distB;
+
+    if (Boolean(a.communeStrict) !== Boolean(b.communeStrict)) {
+      return a.communeStrict ? -1 : 1;
+    }
+
     const prioA = PRIORITE_CATEGORIES[a.categorie] ?? 50;
     const prioB = PRIORITE_CATEGORIES[b.categorie] ?? 50;
     if (prioA !== prioB) return prioA - prioB;
-
-    const typeCmp = String(a.type || "").localeCompare(String(b.type || ""), "fr");
-    if (typeCmp !== 0) return typeCmp;
 
     return String(a.nom || "").localeCompare(String(b.nom || ""), "fr");
   });
