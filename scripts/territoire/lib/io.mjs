@@ -88,13 +88,25 @@ export async function fetchWithRetry(
         },
         signal: AbortSignal.timeout(timeoutMs),
       });
+
       if (!res.ok) {
-        if (res.status === 429 && attempt < retries) {
-          await sleep(2000 * attempt);
+        const retryable = [408, 429, 500, 502, 503, 504].includes(res.status);
+        const err = new Error(`${label} HTTP ${res.status}`);
+        if (retryable && attempt < retries) {
+          lastError = err;
+          await sleep(1500 * attempt);
+          continue;
         }
-        throw new Error(`${label} HTTP ${res.status}`);
+        throw err;
       }
-      const data = await res.json();
+
+      const rawText = await res.text();
+      const trimmed = rawText.trim();
+      if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+        throw new Error(`${label} réponse non-JSON (${trimmed.slice(0, 60)})`);
+      }
+
+      const data = JSON.parse(trimmed);
       if (cacheNamespace) {
         const effectiveKey =
           cacheKey ||
@@ -113,7 +125,7 @@ export async function fetchWithRetry(
         `${label} : tentative ${attempt}/${retries} échouée (${err.message})`
       );
       if (attempt < retries) {
-        await sleep(1200 * attempt);
+        await sleep(1500 * attempt);
       }
     }
   }
