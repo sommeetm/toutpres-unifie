@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -12,7 +11,6 @@ import {
 } from "lucide-react";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
 import { useLocalisation } from "@/lib/useLocalisation";
-import { WeeklyRituals } from "@/components/WeeklyRituals";
 
 const UNIVERS_STYLES: Record<
   BriqueItem["accentColor"],
@@ -81,32 +79,6 @@ export default function PortailHomePage() {
         })
       : []
   );
-
-  const deptCode = useMemo(() => {
-    const locRecord = localisation as unknown as
-      | Record<string, unknown>
-      | undefined;
-    const rawDept =
-      typeof locRecord?.codeDepartement === "string"
-        ? locRecord.codeDepartement.trim()
-        : typeof locRecord?.departement === "string"
-          ? locRecord.departement.trim()
-          : "";
-    if (/^[0-9A-Za-z]{2,3}$/.test(rawDept)) return rawDept;
-    const rawCp =
-      typeof locRecord?.codePostal === "string"
-        ? locRecord.codePostal.trim()
-        : typeof locRecord?.cp === "string"
-          ? locRecord.cp.trim()
-          : "";
-    if (/^(97|98)\d{3}$/.test(rawCp)) return rawCp.slice(0, 3);
-    if (/^\d{5}$/.test(rawCp)) return rawCp.slice(0, 2);
-    return undefined;
-  }, [localisation]);
-
-  const communeNom =
-    localisation?.commune?.replace(/\(\s*\d{5}\s*\)/g, "").trim() ||
-    "votre secteur";
 
   return (
     <div className="bg-sable text-ink">
@@ -207,12 +179,6 @@ export default function PortailHomePage() {
             </Link>
           </div>
         </section>
-
-        <WeeklyRituals
-          communeNom={communeNom}
-          deptCode={deptCode}
-          showShareLink={true}
-        />
       </div>
     </div>
   );
