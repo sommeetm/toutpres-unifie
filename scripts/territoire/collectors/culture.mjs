@@ -1,5 +1,5 @@
 // collectors/culture.mjs : Bibliothèques, Médiathèques, Musées, Cinémas, Théâtres & Lieux culturels
-// Sources : DATAtourisme (si clé API) + OpenStreetMap (Overpass + cache) + Service-Public + SIRENE (repli strict)
+// Sources : DATAtourisme (si clé API) + OpenStreetMap (Overpass + cache) + Service-Public + SIRENE actif (SIREN & SIRET = "A")
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -41,7 +41,7 @@ const SCHEMA_LEAK_PATTERN =
   /\b(type\s+adresse|complement\s*1|complement\s*2|numero\s+voie|service\s+distribution|code\s+postal|nom\s+commune|pays\s+france|continent\s+europe)\b/i;
 
 const SIRENE_NOISE_PATTERN =
-  /\b(syndic|copropriete|holding|sci\b|sas\b|sarl\b|cabinet|conseil|audit|association\s+syndicale|amicale|comite\s+d\s+entreprise)\b/i;
+  /\b(syndic|copropriete|holding|sci\b|cabinet|conseil|audit|association\s+syndicale|amicale|comite\s+d\s+entreprise)\b/i;
 
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
@@ -78,7 +78,7 @@ export async function getText(url, options = {}) {
     label: options.label || "Text/CSV",
     retries: options.retries ?? 2,
     timeoutMs: options.timeoutMs ?? 45000,
-    cacheNamespace: options.cacheNamespace || "culture-text-v5",
+    cacheNamespace: options.cacheNamespace || "culture-text-v6",
     cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
     fetchOptions: options.fetchOptions || {},
   });
@@ -99,7 +99,7 @@ export async function getJson(url, options = {}) {
     label: options.label || "JSON",
     retries: options.retries ?? 2,
     timeoutMs: options.timeoutMs ?? 30000,
-    cacheNamespace: options.cacheNamespace || "culture-json-v5",
+    cacheNamespace: options.cacheNamespace || "culture-json-v6",
     cacheMaxAgeMs: options.cacheMaxAgeMs ?? 24 * 3600 * 1000,
     fetchOptions,
   });
@@ -350,7 +350,7 @@ async function fetchDatatourismeCulture(deptCode, communesByCode) {
           retries: 1,
           timeoutMs: 20000,
           label: `Culture DATAtourisme (${deptCode}, offset=${offset})`,
-          cacheNamespace: "culture-datatourisme-v1",
+          cacheNamespace: "culture-datatourisme-v2",
           cacheMaxAgeMs: 24 * 3600 * 1000,
           fetchOptions: {
             headers: {
@@ -483,7 +483,7 @@ async function queryOverpass(query, label) {
         retries: 0,
         timeoutMs: 35000,
         label,
-        cacheNamespace: "culture-overpass-v5",
+        cacheNamespace: "culture-overpass-v6",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       if (Array.isArray(json.elements) && json.elements.length > 0) {
@@ -589,7 +589,7 @@ async function fetchServicePublicCulture(deptCode, communesByCode) {
         retries: 1,
         timeoutMs: 15000,
         label: `Culture Service-Public (${deptCode}, offset=${offset})`,
-        cacheNamespace: "culture-sp-v5",
+        cacheNamespace: "culture-sp-v6",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
 
@@ -718,7 +718,7 @@ async function fetchSireneCulture(deptCode, communesByCode) {
           retries: 1,
           timeoutMs: 12000,
           label: `Culture SIRENE (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "culture-sirene-v5",
+          cacheNamespace: "culture-sirene-v6",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
 
@@ -851,10 +851,11 @@ export async function collectCulture(deptCode, communesBase) {
       .filter(([k]) => Boolean(k))
   );
 
-  const [dtItems, elements, spItems] = await Promise.all([
+  const [dtItems, elements, spItems, sireneItems] = await Promise.all([
     fetchDatatourismeCulture(cleanDept, communesByCode),
     fetchOsmCulture(cleanDept, communesBase),
     fetchServicePublicCulture(cleanDept, communesByCode),
+    fetchSireneCulture(cleanDept, communesByCode),
   ]);
 
   const resolved = await mapWithConcurrency(elements, CONCURRENCY, async (el) => {
@@ -990,13 +991,8 @@ export async function collectCulture(deptCode, communesBase) {
     pushDeduped(spItem);
   }
 
-  let sireneCount = 0;
-  if (directItems.length < 15) {
-    const sireneItems = await fetchSireneCulture(cleanDept, communesByCode);
-    sireneCount = sireneItems.length;
-    for (const sireneItem of sireneItems) {
-      pushDeduped(sireneItem);
-    }
+  for (const sireneItem of sireneItems) {
+    pushDeduped(sireneItem);
   }
 
   for (const item of directItems) {
@@ -1052,7 +1048,7 @@ export async function collectCulture(deptCode, communesBase) {
   }
 
   console.log(
-    `[${CATEGORY_LABEL}] ${directItems.length} lieux culturels directs (DT=${dtItems.length}, OSM=${osmResolvedCount}, SP=${spItems.length}, SIRENE=${sireneCount}), ${byInsee.size} communes couvertes.`
+    `[${CATEGORY_LABEL}] ${directItems.length} lieux culturels directs (DT=${dtItems.length}, OSM=${osmResolvedCount}, SP=${spItems.length}, SIRENE=${sireneItems.length}), ${byInsee.size} communes couvertes.`
   );
   return byInsee;
 }
