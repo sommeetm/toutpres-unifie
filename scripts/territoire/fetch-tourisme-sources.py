@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import gzip
 import io
 import json
@@ -11,6 +12,7 @@ import os
 import re
 import sys
 import tempfile
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -34,9 +36,29 @@ URL_RE = re.compile(r"https?://[^\s|<>\"',;]+", re.IGNORECASE)
 CP_RE = re.compile(r"\b(\d{5}|2[AB]\d{3}|97[1-6]\d{2})\b")
 INSEE_RE = re.compile(r"\b((?:2[AB]|[0-9]{2})\d{3}|97[1-6]\d{2})\b")
 
-# Exclut les monuments aux morts communaux génériques et mentions de fermeture explicite
+# Motifs génériques d'exclusion (aucun nom d'établissement en dur)
 EXCLUDE_RE = re.compile(
     r"\b(monument aux morts|definitivement ferme|ferme definitivement|en liquidation|radie)\b"
+)
+
+STATUS_KEY_TOKENS = (
+    "etat",
+    "statut",
+    "disponibilite",
+    "fermeture",
+    "cessation",
+    "radiation",
+    "end_date",
+    "date_fin",
+    "valid_until",
+)
+CLOSED_VALUE_RE = re.compile(
+    r"\b(ferme|fermee|ferme definitivement|definitivement ferme|clos|cloture|"
+    r"radie|radiee|radiation|cesse|cessation|liquidation|inactif|inactive|supprime|supprimee)\b"
+)
+
+DATE_TOKEN_RE = re.compile(
+    r"\b(20\d{2}-\d{2}-\d{2}|\d{2}/\d{2}/20\d{2}|20\d{2}-\d{2}-\d{2}t\d{2}:\d{2})"
 )
 
 INCLUDE_RE = re.compile(
@@ -78,6 +100,24 @@ def clean_text(val: object) -> str:
     return re.sub(r"[\s\u00a0\u202f]+", " ", str(val or "")).strip()
 
 
+def env_bool(name: str, default: bool = False) -> bool:
+    raw = clean_text(os.environ.get(name, "")).lower()
+    if not raw:
+        return default
+    return raw in {"1", "true", "yes", "on"}
+
+
+def env_float(name: str, default: float) -> float:
+    raw = clean_text(os.environ.get(name, "")).replace(",", ".")
+    if not raw:
+        return default
+    try:
+        val = float(raw)
+        return val if val == val and val >= 0 else default
+    except ValueError:
+        return default
+
+
 def first_value(row: dict[str, str], keys: tuple[str, ...]) -> str:
     for k in keys:
         if k in row and clean_text(row[k]):
@@ -93,6 +133,88 @@ def extract_insee(row: dict[str, str]) -> str | None:
         return None
     m = INSEE_RE.search(raw)
     return m.group(1) if m else None
+
+
+def is_row_marked_closed(row: dict[str, str]) -> bool:
+    for key, val in row.items():
+        if not any(tok in key for tok in STATUS_KEY_TOKENS):
+            continue
+        norm_val = norm_text(val)
+        if norm_val and CLOSED_VALUE_RE.search(norm_val):
+            return True
+    return False
+
+
+def parse_source_date(raw: str | None) -> dt.date | None:
+    s = clean_text(raw or "").lower()
+    if not s:
+        return None
+    m = DATE_TOKEN_RE.search(s)
+    if not m:
+        return None
+    token = m.group(1)[:10]
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y"):
+        try:
+            return dt.datetime.strptime(token, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def is_stale_source_date(date_maj: str | None, max_age_days: float) -> bool:
+    if max_age_days <= 0:
+        return False
+    parsed = parse_source_date(date_maj)
+    if not parsed:
+        return False
+    age_days = (dt.date.today() - parsed).days
+    return age_days > max_age_days
+
+
+def load_external_exclusions(
+    env_var: str = "TERRITOIRE_EXCLUSIONS_FILE",
+) -> tuple[set[str], set[tuple[str, str]], set[str]]:
+    raw_path = clean_text(os.environ.get(env_var, ""))
+    if not raw_path:
+        return set(), set(), set()
+
+    path = Path(raw_path)
+    if not path.exists():
+        print(f"[Tourisme DT] Fichier d'exclusions introuvable : {path}")
+        return set(), set(), set()
+
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"[Tourisme DT] Avertissement lecture exclusions ({path}) : {exc}")
+        return set(), set(), set()
+
+    entries = (
+        payload.get("exclusions", payload)
+        if isinstance(payload, dict)
+        else payload
+    )
+    if not isinstance(entries, list):
+        return set(), set(), set()
+
+    ids: set[str] = set()
+    commune_names: set[tuple[str, str]] = set()
+    names_only: set[str] = set()
+
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        poi_id = norm_text(entry.get("id") or entry.get("idService") or "")
+        insee = clean_text(entry.get("codeInsee") or entry.get("insee") or "")
+        nom = norm_text(entry.get("nom") or entry.get("name") or "")
+        if poi_id:
+            ids.add(poi_id)
+        if nom and insee:
+            commune_names.add((insee, nom))
+        elif nom:
+            names_only.add(nom)
+
+    return ids, commune_names, names_only
 
 
 def is_relevant_tourism_poi(category_raw: str, name_raw: str) -> bool:
@@ -189,7 +311,13 @@ def pick_datatourisme_resources(region_code: str | None) -> list[tuple[int, str,
     return scored
 
 
-def download_cached_export(rid: str, url: str, cache_dir: Path) -> Path:
+def download_cached_export(
+    rid: str,
+    url: str,
+    cache_dir: Path,
+    max_age_hours: float,
+    force_refresh: bool,
+) -> Path:
     safe_name = re.sub(r"[^A-Za-z0-9._-]+", "_", rid)[:80]
     lower_url = url.lower()
     if lower_url.endswith(".zip"):
@@ -200,8 +328,10 @@ def download_cached_export(rid: str, url: str, cache_dir: Path) -> Path:
         ext = ".csv"
 
     target = cache_dir / f"dt-export-{safe_name}{ext}"
-    if target.exists() and target.stat().st_size > 0:
-        return target
+    if target.exists() and target.stat().st_size > 0 and not force_refresh:
+        age_hours = (time.time() - target.stat().st_mtime) / 3600.0
+        if max_age_hours <= 0 or age_hours <= max_age_hours:
+            return target
 
     data = http_get_bytes(url, timeout=180)
     tmp_path = target.with_suffix(target.suffix + ".part")
@@ -382,6 +512,13 @@ def main() -> int:
     cache_dir.mkdir(parents=True, exist_ok=True)
     out_path = cache_dir / f"tourisme-{dept_code.lower()}-raw.json"
 
+    dt_cache_max_age_hours = env_float("TERRITOIRE_DT_CACHE_MAX_AGE_HOURS", 168.0)
+    force_refresh = env_bool("TERRITOIRE_FORCE_REFRESH", False) or env_bool(
+        "CLEAR_CACHE", False
+    )
+    max_age_days = env_float("TERRITOIRE_TOURISME_MAX_AGE_DAYS", 0.0)
+    excluded_ids, excluded_commune_names, excluded_names = load_external_exclusions()
+
     try:
         region_code = resolve_region_code(dept_code)
         candidates = pick_datatourisme_resources(region_code)
@@ -396,7 +533,13 @@ def main() -> int:
 
         for _, rid, url in candidates[:5]:
             try:
-                export_path = download_cached_export(rid, url, cache_dir)
+                export_path = download_cached_export(
+                    rid,
+                    url,
+                    cache_dir,
+                    max_age_hours=dt_cache_max_age_hours,
+                    force_refresh=force_refresh,
+                )
                 before_count = len(items_by_key)
                 for row in iter_csv_rows(export_path):
                     scanned_rows += 1
@@ -405,16 +548,45 @@ def main() -> int:
                     if not matches_department(row, insee, postal, dept_code):
                         continue
 
+                    if is_row_marked_closed(row):
+                        filtered_out += 1
+                        continue
+
                     nom = first_value(
                         row, ("nom_du_poi", "label", "nom", "name", "titre", "nom_poi")
                     )
                     if not nom:
                         continue
 
+                    poi_id_raw = first_value(
+                        row, ("uri_id_du_poi", "id", "uri", "identifiant")
+                    )
+                    norm_nom = norm_text(nom)
+                    if (
+                        (poi_id_raw and norm_text(poi_id_raw) in excluded_ids)
+                        or (insee and (insee, norm_nom) in excluded_commune_names)
+                        or (norm_nom in excluded_names)
+                    ):
+                        filtered_out += 1
+                        continue
+
                     cat_raw = first_value(
                         row, ("categories_de_poi", "type", "categorie", "categories")
                     )
                     if not is_relevant_tourism_poi(cat_raw, nom):
+                        filtered_out += 1
+                        continue
+
+                    date_maj = first_value(
+                        row,
+                        (
+                            "date_de_mise_a_jour",
+                            "last_update",
+                            "updated_at",
+                            "date_mise_a_jour",
+                        ),
+                    )
+                    if is_stale_source_date(date_maj, max_age_days):
                         filtered_out += 1
                         continue
 
@@ -427,9 +599,6 @@ def main() -> int:
                     description = first_value(
                         row, ("description", "descriptif", "resume", "chapo")
                     )
-                    date_maj = first_value(
-                        row, ("date_de_mise_a_jour", "last_update", "updated_at", "date_mise_a_jour")
-                    )
                     accessibilite = first_value(
                         row, ("tourisme_adapte", "accessibilite", "handicap")
                     )
@@ -438,10 +607,7 @@ def main() -> int:
                     )
 
                     poi = {
-                        "id": first_value(
-                            row, ("uri_id_du_poi", "id", "uri", "identifiant")
-                        )
-                        or None,
+                        "id": poi_id_raw or None,
                         "nom": nom,
                         "type": cat_raw,
                         "description": description or None,
