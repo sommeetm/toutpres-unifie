@@ -20,7 +20,7 @@ const MAX_NEARBY_RADIUS_KM = 20;
 const GEO_DEDUPE_RADIUS_KM = 0.15;
 const NEARBY_QUOTAS_BY_TYPE = {
   camping: 3,
-  hebergement: 5,
+  hebergement: 12,
   office_tourisme: 3,
 };
 
@@ -152,23 +152,12 @@ function pickBestSireneName(ent, etab) {
   const enseigne = cleanText(
     enseignes[0] || etab?.enseigne_1 || etab?.nom_commercial || ""
   );
+  if (enseigne) return enseigne;
+
   const raison = cleanText(ent?.nom_raison_sociale || ent?.nom_complet || "");
-
-  if (!enseigne) return raison;
-  if (!raison) return enseigne;
-
-  const normEns = normalizeKeyPart(enseigne);
-  const normRaison = normalizeKeyPart(raison);
-
-  if (
-    normRaison.includes(normEns) &&
-    normRaison.length > normEns.length + 5 &&
-    !/\b(sarl|sas|eurl|sa|sci|indivision)\b/i.test(normRaison)
-  ) {
-    return raison;
-  }
-
-  return enseigne;
+  const parenMatch = raison.match(/\(([^()]{4,})\)\s*$/);
+  if (parenMatch) return cleanText(parenMatch[1]);
+  return raison;
 }
 
 function classifyTourismeType(raw = "", nom = "") {
@@ -298,7 +287,11 @@ function buildTourismeRecord({
 }
 
 async function loadPrecollectedDatatourisme(deptCode, communesBase, communesByCode) {
+  const envCacheDir = cleanText(process.env.TERRITOIRE_CACHE_DIR || "");
   const candidates = [
+    ...(envCacheDir
+      ? [path.join(envCacheDir, `tourisme-${deptCode.toLowerCase()}-raw.json`)]
+      : []),
     path.join(
       process.cwd(),
       ".cache",
@@ -406,7 +399,7 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
             retries: 1,
             timeoutMs: 12000,
             label: `Tourisme SIRENE ${naf} p.${page}`,
-            cacheNamespace: "tourisme-sirene-v4",
+            cacheNamespace: "tourisme-sirene-v5",
             cacheMaxAgeMs: 24 * 3600 * 1000,
           });
           json = await res.json();
@@ -525,7 +518,7 @@ async function fetchOsmTourismeOptional(deptCode, communesBase, communesByCode) 
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cacheNamespace: "tourisme-osm-v3",
+        cacheNamespace: "tourisme-osm-v4",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       const text = await res.text();
