@@ -34,6 +34,8 @@ jobs:
   update-territoire:
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    env:
+      TERRITOIRE_CACHE_DIR: ${{ github.workspace }}/.cache/territoire
     outputs:
       pushed: ${{ steps.publish.outputs.pushed }}
     steps:
@@ -59,9 +61,9 @@ jobs:
           path: |
             data/cache
             .cache/territoire
-          key: territoire-cache-v2-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-${{ hashFiles('scripts/territoire/**') }}-${{ github.run_number }}
+          key: territoire-cache-v3-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-${{ hashFiles('scripts/territoire/**') }}-${{ github.run_number }}
           restore-keys: |
-            territoire-cache-v2-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-${{ hashFiles('scripts/territoire/**') }}-
+            territoire-cache-v3-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-${{ hashFiles('scripts/territoire/**') }}-
 
       - name: Installer les dépendances
         run: |
@@ -142,6 +144,22 @@ jobs:
                   if res.returncode != 0:
                       print(f"::warning::Échec partiel sur {script} (dept {dept}, code {res.returncode})")
           EOF
+
+      - name: Vérifier les exports DATAtourisme dans TERRITOIRE_CACHE_DIR
+        if: steps.targets.outputs.depts != ''
+        env:
+          DEPT_LIST: ${{ steps.targets.outputs.depts }}
+        run: |
+          ls -la "$TERRITOIRE_CACHE_DIR" || true
+          for dept in $DEPT_LIST; do
+            dept_lc=$(echo "$dept" | tr '[:upper:]' '[:lower:]')
+            raw_file="$TERRITOIRE_CACHE_DIR/tourisme-${dept_lc}-raw.json"
+            if [ -f "$raw_file" ]; then
+              echo "[Tourisme DT] Présent : $raw_file ($(wc -c < "$raw_file") octets)"
+            else
+              echo "::warning::Export DATAtourisme absent pour le département ${dept} (${raw_file})"
+            fi
+          done
 
       - name: Exécuter la collecte territoire
         if: steps.targets.outputs.depts != ''
