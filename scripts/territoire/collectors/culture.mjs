@@ -1,4 +1,4 @@
-// collectors/culture.mjs : Basilic + Muséofile + CNC + SIRENE (59.14Z) + Overpass (déduplication, fusion & rattachement proximité)
+// collectors/culture.mjs : Basilic + Muséofile + CNC + SIRENE (59.14Z filtré) + Overpass (déduplication, fusion & rattachement proximité)
 import {
   cleanText,
   extractEmail,
@@ -32,16 +32,19 @@ const overpassDeadEndpoints = new Set();
 
 const MAX_NEARBY_RADIUS_KM = 20;
 const NEARBY_QUOTAS_BY_TYPE = {
-  bibliotheque: 2,
-  cinema: 2,
-  theatre: 2,
-  musee: 2,
-  patrimoine: 2,
-  culture: 2,
+  bibliotheque: 5,
+  cinema: 4,
+  theatre: 3,
+  musee: 4,
+  patrimoine: 4,
+  culture: 5,
 };
 
 const OSM_CLOSED_TEXT_PATTERN =
   /\b(ferme|fermee|ferme definitivement|fermee definitivement|closed\s+permanently|permanently\s+closed|defunct)\b/i;
+
+const SIRENE_CINEMA_KEYWORD_RE =
+  /\b(cinema|cine|cgr|pathe|gaumont|ugc|mk2|megarama|majestic|etoile|studio|rex|eden|vox|aries|hollywood|lumiere|capitol|capitole|palace|odeon|trianon|colisee|concert|theatre)\b/i;
 
 function formatErrorMessage(err) {
   if (err instanceof Error && err.message) return err.message;
@@ -535,9 +538,7 @@ async function fetchSireneCinemas(deptCode, communesBase, communesByCode) {
           await sleep(1500);
           continue;
         }
-        console.warn(
-          `[Culture SIRENE 59.14Z] p.${page} : ${msg}`
-        );
+        console.warn(`[Culture SIRENE 59.14Z] p.${page} : ${msg}`);
         json = null;
         break;
       }
@@ -570,6 +571,12 @@ async function fetchSireneCinemas(deptCode, communesBase, communesByCode) {
           enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
         );
         if (!nom) continue;
+
+        // Filtre anti-faux positifs (ex. personnes physiques / prestataires sans salle identifiée)
+        const searchable = normalizeKeyPart(
+          `${nom} ${ent.nom_raison_sociale || ""} ${ent.nom_complet || ""}`
+        );
+        if (!SIRENE_CINEMA_KEYWORD_RE.test(searchable)) continue;
 
         const lat = Number(etab.latitude);
         const lon = Number(etab.longitude);
@@ -812,11 +819,16 @@ export async function collectCulture(deptCode, communesBase) {
     ...sireneItems,
     ...osmItems,
   ]) {
+    const coreNom = normalizeKeyPart(item.nom)
+      .replace(/\b(le|la|les|l|de|du|des|d|cinema|cine|theatre)\b/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
     const officialKey = item.refMuseofile
       ? `museofile:${item.refMuseofile}`
       : item.idService.startsWith("cnc:")
         ? item.idService
-        : `culture|${item.codeInsee}|${item.type}|${normalizeKeyPart(item.nom)}`;
+        : `culture|${item.codeInsee}|${item.type}|${coreNom || normalizeKeyPart(item.nom)}`;
 
     if (dedupeMap.has(officialKey)) {
       dedupeMap.set(
