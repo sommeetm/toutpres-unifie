@@ -42,6 +42,38 @@
       ]
     },
     {
+      "idService": "mairie-80387-mairie-de-grattepanche",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Grattepanche",
+      "adresse": "11 Rue de l'Église, 80680 Grattepanche",
+      "implantationCommuneInsee": "80387",
+      "implantationCommuneNom": "Grattepanche",
+      "distanceKm": 0,
+      "telephone": "03 22 42 08 18",
+      "siteWeb": "http://www.grattepanche-mairie.fr",
+      "horaires": [
+        "Tu 14:30-16:30",
+        "We 14:30-18:30",
+        "Th 08:30-11:30"
+      ],
+      "gestionnaire": "Commune de Grattepanche",
+      "collecteur": "mairies",
+      "latitude": 49.786585,
+      "longitude": 2.2934307,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10230856727"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10230856727"
+        }
+      ]
+    },
+    {
       "idService": "finess:800012932",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -62,6 +94,7 @@
       "sources": [
         {
           "type": "finess",
+          "id": "800012932",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
@@ -414,32 +447,6 @@
       ]
     },
     {
-      "idService": "tourisme-prox-80387-dt-https-data-datatourisme-fr-28-2b628393-b712-3307-9e86-5e602c1aecca",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Gîte / Hébergement",
-      "nom": "Le Domaine des Bruyères",
-      "adresse": "Ferme Mamont Route de Cottenchy",
-      "implantationCommuneInsee": "80696",
-      "implantationCommuneNom": "Sains-en-Amiénois",
-      "distanceKm": 3.5,
-      "siteWeb": "http://www.chambres-bruyeres.fr/",
-      "gestionnaire": "Commune de Sains-en-Amiénois",
-      "collecteur": "tourisme",
-      "latitude": 49.8141482,
-      "longitude": 2.3264942,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261222-035044/datatourisme-product.csv"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261222-035044/datatourisme-product.csv"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-80387-sirene-commerce-94046989300025",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
@@ -450,6 +457,10 @@
       "implantationCommuneInsee": "80717",
       "implantationCommuneNom": "Saint-Sauflieu",
       "distanceKm": 3.5,
+      "horaires": [
+        "Tu-Su 07:00-13:00,16:00-20:00"
+      ],
+      "horairesTexte": "Tu-Su 07:00-13:00,16:00-20:00",
       "gestionnaire": "LA MAISON DU PAIN",
       "collecteur": "commerces",
       "latitude": 49.7881520533011,
@@ -462,6 +473,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94046989300025"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/290547599"
         }
       ]
     },
@@ -707,26 +722,68 @@
     {
       "idService": "tourisme-prox-80387-sirene-tourisme-83084798400036",
       "categorie": "Tourisme",
+      "family": "information",
       "type": "office_tourisme",
       "sousType": "Office / Maison du tourisme",
       "nom": "OFFICE DE TOURISME",
+      "nomCommercial": "OFFICE DE TOURISME",
+      "raisonSociale": "OFFICE DE TOURISME AVRE LUCE NOYE",
+      "nomVerifie": false,
       "adresse": "RUE DU DOCTEUR BINANT 80250 AILLY-SUR-NOYE",
       "siret": "83084798400036",
       "implantationCommuneInsee": "80010",
       "implantationCommuneNom": "Ailly-sur-Noye",
       "distanceKm": 5.3,
-      "gestionnaire": "Commune de Ailly-sur-Noye",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
       "latitude": 49.756350978,
       "longitude": 2.3622831977,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83084798400036"
+        "id": "83084798400036",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83084798400036",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83084798400036"
+          "id": "83084798400036",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83084798400036",
+          "dateConsultation": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-80387-osm-commerce-80010-amaryllis-celine-node-10024693245",
+      "categorie": "Commerces de proximité",
+      "type": "fleuriste",
+      "sousType": "Fleuriste",
+      "nom": "Amaryllis Céline",
+      "adresse": "28 Rue Saint-Martin, 80250, Ailly-sur-Noye",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "distanceKm": 5.3,
+      "telephone": "03 22 41 52 13",
+      "siteWeb": "http://www.fleuriste-ailly-sur-noye.fr/",
+      "horaires": [
+        "Mo-Sa 09:30-12:30,14:30-19:00",
+        "Su 09:30-12:30"
+      ],
+      "horairesTexte": "Mo-Sa 09:30-12:30,14:30-19:00; Su 09:30-12:30",
+      "gestionnaire": "Commune de Ailly-sur-Noye",
+      "collecteur": "commerces",
+      "latitude": 49.7567242,
+      "longitude": 2.3629136,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10024693245"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10024693245"
         }
       ]
     },
@@ -753,32 +810,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95077936300015"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80387-sirene-commerce-75119789800016",
-      "categorie": "Commerces de proximité",
-      "type": "fleuriste",
-      "sousType": "Fleuriste",
-      "nom": "L'AMARYLLIS",
-      "adresse": "28 RUE SAINT MARTIN 80250 AILLY-SUR-NOYE",
-      "siret": "75119789800016",
-      "implantationCommuneInsee": "80010",
-      "implantationCommuneNom": "Ailly-sur-Noye",
-      "distanceKm": 5.3,
-      "gestionnaire": "SARL L'AMARYLLIS CELINE",
-      "collecteur": "commerces",
-      "latitude": 49.756593536,
-      "longitude": 2.3629286865,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75119789800016"
-      },
-      "sources": [
+        },
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75119789800016"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13094580211"
         }
       ]
     },
@@ -805,6 +840,64 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10235720900018"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-80387-osm-commerce-80010-maison-de-la-presse-node-10024693224",
+      "categorie": "Commerces de proximité",
+      "type": "tabac_presse",
+      "sousType": "Tabac / Presse",
+      "nom": "Maison de la Presse",
+      "adresse": "11 Rue du Docteur Binant, 80250, Ailly-sur-Noye",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "distanceKm": 5.3,
+      "telephone": "03 22 41 05 89",
+      "siteWeb": "https://www.maisondelapresse.com/",
+      "horaires": [
+        "Mo-Sa 06:30-12:30,14:00-19:30",
+        "Su 08:00-12:15"
+      ],
+      "horairesTexte": "Mo-Sa 06:30-12:30,14:00-19:30; Su 08:00-12:15",
+      "gestionnaire": "Commune de Ailly-sur-Noye",
+      "collecteur": "commerces",
+      "latitude": 49.7564832,
+      "longitude": 2.3617438,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10024693224"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10024693224"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-80387-osm-commerce-80010-heyse-jackie-node-6862369978",
+      "categorie": "Commerces de proximité",
+      "type": "boucherie",
+      "sousType": "Boucherie",
+      "nom": "Heyse Jackie",
+      "adresse": "29 Rue Saint-Martin, 80250, Ailly-sur-Noye",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "distanceKm": 5.4,
+      "telephone": "03 22 41 01 27",
+      "gestionnaire": "Commune de Ailly-sur-Noye",
+      "collecteur": "commerces",
+      "latitude": 49.7567108,
+      "longitude": 2.363623,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6862369978"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6862369978"
         }
       ]
     },
@@ -861,6 +954,63 @@
       ]
     },
     {
+      "idService": "commerce-prox-80387-osm-commerce-80010-intermarche-super-node-8533162700",
+      "categorie": "Commerces de proximité",
+      "type": "epicerie",
+      "sousType": "Épicerie / Suprette",
+      "nom": "Intermarché Super",
+      "adresse": "Rue Sadi Carnot, 80250, Ailly-sur-Noye",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "distanceKm": 5.7,
+      "telephone": "03 22 41 11 65",
+      "siteWeb": "https://www.intermarche.com/magasins/01170/ailly-sur-noye-80250/infos-pratiques",
+      "horaires": [
+        "Mo-Sa 08:30-19:30",
+        "Su 09:00-12:00"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-19:30; Su 09:00-12:00",
+      "gestionnaire": "Commune de Ailly-sur-Noye",
+      "collecteur": "commerces",
+      "latitude": 49.7496271,
+      "longitude": 2.359558,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8533162700"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8533162700"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-80387-osm-commerce-80010-mag-presse-node-11215722888",
+      "categorie": "Commerces de proximité",
+      "type": "tabac_presse",
+      "sousType": "Tabac / Presse",
+      "nom": "Mag presse",
+      "adresse": "80250, Ailly-sur-Noye",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "distanceKm": 5.7,
+      "gestionnaire": "Commune de Ailly-sur-Noye",
+      "collecteur": "commerces",
+      "latitude": 49.7497709,
+      "longitude": 2.3599738,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11215722888"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11215722888"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-80387-sirene-mobilite-50526333500034",
       "categorie": "Mobilité",
       "type": "controle_technique",
@@ -909,32 +1059,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88184255300011"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80387-sirene-commerce-10671682200015",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Suprette",
-      "nom": "LE COMPTOIR DE MATHILDE",
-      "adresse": "ROUTE NATIONALE 80480 DURY",
-      "siret": "10671682200015",
-      "implantationCommuneInsee": "80261",
-      "implantationCommuneNom": "Dury",
-      "distanceKm": 6.5,
-      "gestionnaire": "TCHOCO",
-      "collecteur": "commerces",
-      "latitude": 49.8396643376526,
-      "longitude": 2.26862482363854,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10671682200015"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10671682200015"
         }
       ]
     },
@@ -1318,26 +1442,36 @@
     {
       "idService": "tourisme-prox-80387-sirene-tourisme-41199997200028",
       "categorie": "Tourisme",
-      "type": "hebergement",
+      "family": "hebergement",
+      "type": "gite",
       "sousType": "Gîte / Hébergement",
       "nom": "HOTELS MARMOTTE",
+      "nomCommercial": "HOTELS MARMOTTE",
+      "raisonSociale": "HOTEL RESTAURANT D'AMIENS",
+      "nomVerifie": false,
       "adresse": "4 ALLEE DE LA PEPINIERE - OASIS 80480 DURY",
       "siret": "41199997200028",
       "implantationCommuneInsee": "80261",
       "implantationCommuneNom": "Dury",
       "distanceKm": 8.5,
-      "gestionnaire": "Commune de Dury",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
       "latitude": 49.860840233,
       "longitude": 2.276564528,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41199997200028"
+        "id": "41199997200028",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41199997200028",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41199997200028"
+          "id": "41199997200028",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41199997200028",
+          "dateConsultation": "2026-12-22"
         }
       ]
     },
@@ -1376,28 +1510,33 @@
       ]
     },
     {
-      "idService": "commerce-prox-80387-sirene-commerce-48296253700031",
+      "idService": "commerce-prox-80387-osm-commerce-80261-le-totem-node-6808255877",
       "categorie": "Commerces de proximité",
-      "type": "boucherie",
-      "sousType": "Boucherie",
-      "nom": "TRADI 82",
-      "adresse": "RUE HENRI BARBUSSE 80330 CAGNY",
-      "siret": "48296253700031",
-      "implantationCommuneInsee": "80160",
-      "implantationCommuneNom": "Cagny",
+      "type": "tabac_presse",
+      "sousType": "Tabac / Presse",
+      "nom": "Le Totem",
+      "adresse": "Route d'Amiens, 80480, Dury",
+      "implantationCommuneInsee": "80261",
+      "implantationCommuneNom": "Dury",
       "distanceKm": 8.7,
-      "gestionnaire": "TRADI 82",
+      "telephone": "03 22 95 01 62",
+      "horaires": [
+        "Mo-Sa 08:30-20:00",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-20:00; Su off",
+      "gestionnaire": "Commune de Dury",
       "collecteur": "commerces",
-      "latitude": 49.859232154,
-      "longitude": 2.3467653797,
+      "latitude": 49.8624706,
+      "longitude": 2.2803135,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48296253700031"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6808255877"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48296253700031"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6808255877"
         }
       ]
     },
@@ -1436,50 +1575,110 @@
     {
       "idService": "tourisme-prox-80387-sirene-tourisme-10290641900019",
       "categorie": "Tourisme",
+      "family": "hebergement",
       "type": "camping",
       "sousType": "Camping",
       "nom": "CAMPING HAUT BUGEY",
+      "nomCommercial": "CAMPING DE LA BAIE",
+      "raisonSociale": "CAMPING HAUT BUGEY",
+      "nomVerifie": false,
       "adresse": "605 RUE SAINT-FUSCIEN 80090 AMIENS",
       "siret": "10290641900019",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "distanceKm": 9.1,
-      "gestionnaire": "Commune de Amiens",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
       "latitude": 49.867608492729,
       "longitude": 2.30779290632498,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10290641900019"
+        "id": "10290641900019",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10290641900019",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10290641900019"
+          "id": "10290641900019",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10290641900019",
+          "dateConsultation": "2026-12-22"
         },
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53041583500038"
+          "id": "53041583500038",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53041583500038",
+          "dateConsultation": "2026-12-22"
         },
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81979658200032"
+          "id": "81979658200032",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81979658200032",
+          "dateConsultation": "2026-12-22"
         },
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10288503500018"
+          "id": "10288503500018",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10288503500018",
+          "dateConsultation": "2026-12-22"
         },
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10310143200013"
+          "id": "10310143200013",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10310143200013",
+          "dateConsultation": "2026-12-22"
         },
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10288721300019"
+          "id": "10288721300019",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10288721300019",
+          "dateConsultation": "2026-12-22"
         },
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94307939200016"
+          "id": "94307939200016",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94307939200016",
+          "dateConsultation": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80387-dt-https-data-datatourisme-fr-28-04ddb417-38a2-3b95-bb1c-f1339386d1e7",
+      "categorie": "Tourisme",
+      "family": "nature",
+      "type": "site_naturel",
+      "sousType": "Site naturel",
+      "nom": "La réserve Naturelle Nationale de l'Etang Saint Ladre",
+      "nomCommercial": "La réserve Naturelle Nationale de l'Etang Saint Ladre",
+      "nomVerifie": true,
+      "description": "Une balade idéale à découvrir en famille même avec une poussette !",
+      "adresse": "Parking à l'entrée de la Réserve, près du pont sur l'Avre",
+      "implantationCommuneInsee": "80131",
+      "implantationCommuneNom": "Boves",
+      "distanceKm": 9.2,
+      "siteWeb": "https://www.datatourisme.fr/ontology/core#PointOfInterest",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-22",
+      "collecteur": "tourisme",
+      "latitude": 49.8531468,
+      "longitude": 2.37885056,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/04ddb417-38a2-3b95-bb1c-f1339386d1e7",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/1ad4899d-fab3-4abd-8df7-025004902932/20261222-040601/datatourisme-tour.csv",
+        "dateConsultation": "2026-12-22",
+        "dateMiseAJour": "2007-07-16"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/04ddb417-38a2-3b95-bb1c-f1339386d1e7",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/1ad4899d-fab3-4abd-8df7-025004902932/20261222-040601/datatourisme-tour.csv",
+          "dateConsultation": "2026-12-22",
+          "dateMiseAJour": "2007-07-16"
         }
       ]
     },
@@ -1520,6 +1719,11 @@
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "distanceKm": 9.4,
+      "telephone": "03 22 35 48 48",
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
       "gestionnaire": "IMAO",
       "collecteur": "sante",
       "latitude": 49.8704090670589,
@@ -1538,52 +1742,72 @@
     {
       "idService": "tourisme-prox-80387-sirene-tourisme-38273543900038",
       "categorie": "Tourisme",
-      "type": "hebergement",
+      "family": "hebergement",
+      "type": "gite",
       "sousType": "Gîte / Hébergement",
       "nom": "B&B HOTEL",
+      "nomCommercial": "B&B HOTEL",
+      "raisonSociale": "LES COTEAUX",
+      "nomVerifie": false,
       "adresse": "41 RUE ALEXANDRE DUMAS 80090 AMIENS",
       "siret": "38273543900038",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "distanceKm": 9.4,
-      "gestionnaire": "Commune de Amiens",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
       "latitude": 49.8703773367781,
       "longitude": 2.3025819573826,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38273543900038"
+        "id": "38273543900038",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38273543900038",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38273543900038"
+          "id": "38273543900038",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38273543900038",
+          "dateConsultation": "2026-12-22"
         }
       ]
     },
     {
       "idService": "tourisme-prox-80387-sirene-tourisme-98236344200020",
       "categorie": "Tourisme",
-      "type": "hebergement",
+      "family": "hebergement",
+      "type": "gite",
       "sousType": "Gîte / Hébergement",
       "nom": "COLOCATION AMIENS",
+      "nomCommercial": "COLOCATION AMIENS",
+      "raisonSociale": "LMNP LILIBETH",
+      "nomVerifie": false,
       "adresse": "6 RUE CHATEAUBRIAND 80090 AMIENS",
       "siret": "98236344200020",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "distanceKm": 9.4,
-      "gestionnaire": "Commune de Amiens",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
       "latitude": 49.8702412934277,
       "longitude": 2.32263131920265,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98236344200020"
+        "id": "98236344200020",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98236344200020",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98236344200020"
+          "id": "98236344200020",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98236344200020",
+          "dateConsultation": "2026-12-22"
         }
       ]
     },
@@ -1710,26 +1934,67 @@
     {
       "idService": "tourisme-prox-80387-sirene-tourisme-79069685000029",
       "categorie": "Tourisme",
-      "type": "hebergement",
+      "family": "hebergement",
+      "type": "gite",
       "sousType": "Gîte / Hébergement",
       "nom": "NOVOTEL",
+      "nomCommercial": "NOVOTEL",
+      "raisonSociale": "CAPIMHO AMIENS",
+      "nomVerifie": false,
       "adresse": "7 RUE DES INDES NOIRES 80440 BOVES",
       "siret": "79069685000029",
       "implantationCommuneInsee": "80131",
       "implantationCommuneNom": "Boves",
       "distanceKm": 10,
-      "gestionnaire": "Commune de Boves",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
       "latitude": 49.865519669,
       "longitude": 2.3711665312,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79069685000029"
+        "id": "79069685000029",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79069685000029",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79069685000029"
+          "id": "79069685000029",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79069685000029",
+          "dateConsultation": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80387-osm-sante-80261-popvet-way-64308339",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Vétérinaire",
+      "nom": "Popvet",
+      "adresse": "41 Avenue Paul Claudel, 80480, Dury",
+      "implantationCommuneInsee": "80261",
+      "implantationCommuneNom": "Dury",
+      "distanceKm": 10.1,
+      "telephone": "07 61 69 82 00",
+      "siteWeb": "https://popvet.fr/",
+      "horaires": [
+        "Mo-Fr 09:00-12:30,14:00-18:00"
+      ],
+      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-18:00",
+      "gestionnaire": "Commune de Dury",
+      "collecteur": "sante",
+      "latitude": 49.8744536,
+      "longitude": 2.2731478,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/64308339"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/64308339"
         }
       ]
     },
@@ -1803,54 +2068,110 @@
       ]
     },
     {
-      "idService": "tourisme-prox-80387-sirene-tourisme-41454170600027",
+      "idService": "tourisme-prox-80387-sirene-tourisme-37811411000836",
       "categorie": "Tourisme",
-      "type": "hebergement",
+      "family": "hebergement",
+      "type": "gite",
       "sousType": "Gîte / Hébergement",
-      "nom": "GLISY HOTEL",
-      "adresse": "ZAC LE CROIX DE FER 10 RUE DES INDES NOIRES 80440 GLISY",
-      "siret": "41454170600027",
+      "nom": "HOTEL FORMULE 1",
+      "nomCommercial": "HOTEL FORMULE 1",
+      "raisonSociale": "SOC COMMERCIALE HOTELS ECONOMIQUES",
+      "nomVerifie": false,
+      "adresse": "ZONE DE LA CROIX DE FER CHE DEPARTEMENTAL 934 80440 GLISY",
+      "siret": "37811411000836",
       "implantationCommuneInsee": "80379",
       "implantationCommuneNom": "Glisy",
       "distanceKm": 10.1,
-      "gestionnaire": "Commune de Glisy",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
-      "latitude": 49.865616677,
-      "longitude": 2.372438306,
+      "latitude": 49.866010724,
+      "longitude": 2.3725461792,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41454170600027"
+        "id": "37811411000836",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/37811411000836",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41454170600027"
+          "id": "37811411000836",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/37811411000836",
+          "dateConsultation": "2026-12-22"
+        },
+        {
+          "type": "sirene",
+          "id": "41454170600027",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41454170600027",
+          "dateConsultation": "2026-12-22"
+        },
+        {
+          "type": "sirene",
+          "id": "79936145600020",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79936145600020",
+          "dateConsultation": "2026-12-22"
         }
       ]
     },
     {
-      "idService": "commerce-prox-80387-sirene-commerce-93001517700015",
+      "idService": "commerce-prox-80387-osm-commerce-80021-fromagerie-planchon-node-6041617331",
       "categorie": "Commerces de proximité",
-      "type": "tabac_presse",
-      "sousType": "Tabac / Presse",
-      "nom": "LE NEWSPAPER",
-      "adresse": "RUE ALBERT CAMUS 80480 SALOUEL",
-      "siret": "93001517700015",
-      "implantationCommuneInsee": "80725",
-      "implantationCommuneNom": "Salouël",
+      "type": "fromagerie",
+      "sousType": "Fromagerie / Crémerie",
+      "nom": "Fromagerie Planchon",
+      "adresse": "80000, Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
       "distanceKm": 10.1,
-      "gestionnaire": "ADRIEN SAGUEZ",
+      "telephone": "03 22 72 40 71",
+      "siteWeb": "http://www.mealk.fr/",
+      "horaires": [
+        "Mo-Sa 10:00-19:30"
+      ],
+      "horairesTexte": "Mo-Sa 10:00-19:30",
+      "gestionnaire": "Commune de Amiens",
       "collecteur": "commerces",
-      "latitude": 49.874715769,
-      "longitude": 2.2709027013,
+      "latitude": 49.8754924,
+      "longitude": 2.2784073,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93001517700015"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6041617331"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93001517700015"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6041617331"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-80387-osm-commerce-80021-l-epicerie-italienne-node-6041617334",
+      "categorie": "Commerces de proximité",
+      "type": "charcuterie",
+      "sousType": "Charcuterie / Traiteur",
+      "nom": "L'Épicerie Italienne",
+      "adresse": "80000, Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "distanceKm": 10.1,
+      "horaires": [
+        "Mo-Sa 10:00-19:30"
+      ],
+      "horairesTexte": "Mo-Sa 10:00-19:30",
+      "gestionnaire": "Commune de Amiens",
+      "collecteur": "commerces",
+      "latitude": 49.8754564,
+      "longitude": 2.2780312,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6041617334"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6041617334"
         }
       ]
     },
@@ -1877,58 +2198,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99042964900017"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80387-sirene-commerce-82957122300017",
-      "categorie": "Commerces de proximité",
-      "type": "tabac_presse",
-      "sousType": "Tabac / Presse",
-      "nom": "TOUTE LA PRESSE",
-      "adresse": "470 RUE DE CAGNY 80090 AMIENS",
-      "siret": "82957122300017",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "distanceKm": 10.1,
-      "gestionnaire": "SNC BRUMAN (TOUTE LA PRESSE)",
-      "collecteur": "commerces",
-      "latitude": 49.87596627,
-      "longitude": 2.3284147877,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82957122300017"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82957122300017"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80387-sirene-sante-50302753401750",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Univet",
-      "adresse": "4 AVENUE HENRI BARBUSSE 80330 LONGUEAU",
-      "siret": "50302753401750",
-      "implantationCommuneInsee": "80489",
-      "implantationCommuneNom": "Longueau",
-      "distanceKm": 10.2,
-      "gestionnaire": "UNIVET",
-      "collecteur": "sante",
-      "latitude": 49.873003022,
-      "longitude": 2.350949172,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50302753401750"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50302753401750"
         }
       ]
     },
@@ -1960,61 +2229,36 @@
     {
       "idService": "tourisme-prox-80387-sirene-tourisme-79936141500026",
       "categorie": "Tourisme",
-      "type": "hebergement",
+      "family": "hebergement",
+      "type": "gite",
       "sousType": "Gîte / Hébergement",
       "nom": "CAMPANILLE",
+      "nomCommercial": "CAMPANILLE",
+      "raisonSociale": "LHG AMIENS",
+      "nomVerifie": false,
       "adresse": "RN 29 ZAC CROIX-DE-FER 80440 GLISY",
       "siret": "79936141500026",
       "implantationCommuneInsee": "80379",
       "implantationCommuneNom": "Glisy",
       "distanceKm": 10.2,
-      "gestionnaire": "Commune de Glisy",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
       "latitude": 49.865753242,
       "longitude": 2.3766515175,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79936141500026"
+        "id": "79936141500026",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79936141500026",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79936141500026"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-80387-dt-https-data-datatourisme-fr-28-89cedcdf-942d-313f-b15b-25fc1fb3416d",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Gîte / Hébergement",
-      "nom": "Hôtel Campanile Amiens-Glisy",
-      "adresse": "Pôle Jules Verne 38, Avenue de la Ville Idéale / RN 29",
-      "siret": "37811411000836",
-      "implantationCommuneInsee": "80379",
-      "implantationCommuneNom": "Glisy",
-      "distanceKm": 10.2,
-      "siteWeb": "https://www.datatourisme.fr/ontology/core#PointOfInterest",
-      "gestionnaire": "Commune de Glisy",
-      "collecteur": "tourisme",
-      "latitude": 49.8672547,
-      "longitude": 2.37263319,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261222-035044/datatourisme-product.csv"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261222-035044/datatourisme-product.csv"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/37811411000836"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79936145600020"
+          "id": "79936141500026",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79936141500026",
+          "dateConsultation": "2026-12-22"
         }
       ]
     },
@@ -2046,112 +2290,120 @@
     {
       "idService": "tourisme-prox-80387-sirene-tourisme-83460419100017",
       "categorie": "Tourisme",
-      "type": "hebergement",
+      "family": "hebergement",
+      "type": "gite",
       "sousType": "Gîte / Hébergement",
       "nom": "INTER HOTEL AMIENS",
+      "nomCommercial": "INTER HOTEL AMIENS",
+      "raisonSociale": "NARAYANSRI AMIENS",
+      "nomVerifie": false,
       "adresse": "ZAC DE L'ARC LONGUEAU 80330 LONGUEAU",
       "siret": "83460419100017",
       "implantationCommuneInsee": "80489",
       "implantationCommuneNom": "Longueau",
       "distanceKm": 10.6,
-      "gestionnaire": "Commune de Longueau",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
       "latitude": 49.871072617,
       "longitude": 2.3711221552,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83460419100017"
+        "id": "83460419100017",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83460419100017",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83460419100017"
+          "id": "83460419100017",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83460419100017",
+          "dateConsultation": "2026-12-22"
         },
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/37849038700016"
+          "id": "37849038700016",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/37849038700016",
+          "dateConsultation": "2026-12-22"
         },
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84267126500028"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80387-sirene-commerce-98070865500025",
-      "categorie": "Commerces de proximité",
-      "type": "tabac_presse",
-      "sousType": "Tabac / Presse",
-      "nom": "PREMIUM DISTRIBUTION",
-      "adresse": "186 CHAUSSEE JULES FERRY 80090 AMIENS",
-      "siret": "98070865500025",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "distanceKm": 10.7,
-      "gestionnaire": "PREMIUM DISTRIBUTION",
-      "collecteur": "commerces",
-      "latitude": 49.881377759,
-      "longitude": 2.3295494987,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98070865500025"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98070865500025"
+          "id": "84267126500028",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84267126500028",
+          "dateConsultation": "2026-12-22"
         }
       ]
     },
     {
       "idService": "tourisme-prox-80387-sirene-tourisme-92765632200017",
       "categorie": "Tourisme",
-      "type": "hebergement",
+      "family": "hebergement",
+      "type": "gite",
       "sousType": "Gîte / Hébergement",
       "nom": "CAJA",
+      "nomCommercial": "CAJA",
+      "raisonSociale": "CAJA",
+      "nomVerifie": false,
       "adresse": "30 RUE JEAN MOULIN 80000 AMIENS",
       "siret": "92765632200017",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "distanceKm": 10.9,
-      "gestionnaire": "Commune de Amiens",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
       "latitude": 49.883120997,
       "longitude": 2.2809043244,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92765632200017"
+        "id": "92765632200017",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92765632200017",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92765632200017"
+          "id": "92765632200017",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92765632200017",
+          "dateConsultation": "2026-12-22"
         }
       ]
     },
     {
       "idService": "tourisme-prox-80387-sirene-tourisme-88333619000011",
       "categorie": "Tourisme",
-      "type": "hebergement",
+      "family": "hebergement",
+      "type": "gite",
       "sousType": "Gîte / Hébergement",
       "nom": "DELTA PLAGNE",
+      "nomCommercial": "DELTA PLAGNE",
+      "raisonSociale": "DELTA PLAGNE",
+      "nomVerifie": false,
       "adresse": "7 AVENUE DE LONDRES 80090 AMIENS",
       "siret": "88333619000011",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "distanceKm": 11,
-      "gestionnaire": "Commune de Amiens",
+      "statutActivite": "a_verifier",
+      "niveauConfiance": "moyenne",
+      "dateDerniereVerification": "2026-12-22",
       "collecteur": "tourisme",
       "latitude": 49.884529502,
       "longitude": 2.3238403409,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88333619000011"
+        "id": "88333619000011",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88333619000011",
+        "dateConsultation": "2026-12-22"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88333619000011"
+          "id": "88333619000011",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88333619000011",
+          "dateConsultation": "2026-12-22"
         }
       ]
     },
@@ -2182,28 +2434,27 @@
       ]
     },
     {
-      "idService": "tourisme-prox-80387-sirene-tourisme-94967604300035",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Gîte / Hébergement",
-      "nom": "24 RUE ALFRED LEMAIRE 80000 AMIENS",
-      "adresse": "24 RUE ALFRED LEMAIRE 80000 AMIENS",
-      "siret": "94967604300035",
+      "idService": "commerce-prox-80387-osm-commerce-80021-hermann-node-3337982933",
+      "categorie": "Commerces de proximité",
+      "type": "charcuterie",
+      "sousType": "Charcuterie / Traiteur",
+      "nom": "Hermann",
+      "adresse": "80000, Amiens",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
-      "distanceKm": 11.2,
+      "distanceKm": 11.1,
       "gestionnaire": "Commune de Amiens",
-      "collecteur": "tourisme",
-      "latitude": 49.8859124416151,
-      "longitude": 2.28124300017755,
+      "collecteur": "commerces",
+      "latitude": 49.8863199,
+      "longitude": 2.3037648,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94967604300035"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3337982933"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94967604300035"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3337982933"
         }
       ]
     },
@@ -2230,6 +2481,44 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44456712700287"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80387-dt-https-data-datatourisme-fr-28-a828d5ae-bde0-37ef-9326-bcf6cda8e9c1",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "monument_historique",
+      "sousType": "Site patrimonial",
+      "nom": "Patrimoine à Amiens",
+      "nomCommercial": "Patrimoine à Amiens",
+      "nomVerifie": true,
+      "description": "Le verre, la pierre et la brique rythment cet itinéraire qui vous permet de prendre un premier contact avec Amiens.",
+      "adresse": "Place Alphonse Fiquet",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "distanceKm": 11.6,
+      "siteWeb": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-22",
+      "collecteur": "tourisme",
+      "latitude": 49.89085,
+      "longitude": 2.30657,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/a828d5ae-bde0-37ef-9326-bcf6cda8e9c1",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/1ad4899d-fab3-4abd-8df7-025004902932/20261222-040601/datatourisme-tour.csv",
+        "dateConsultation": "2026-12-22",
+        "dateMiseAJour": "2026-12-15"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/a828d5ae-bde0-37ef-9326-bcf6cda8e9c1",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/1ad4899d-fab3-4abd-8df7-025004902932/20261222-040601/datatourisme-tour.csv",
+          "dateConsultation": "2026-12-22",
+          "dateMiseAJour": "2026-12-15"
         }
       ]
     },
@@ -2438,32 +2727,6 @@
       ]
     },
     {
-      "idService": "tourisme-prox-80387-sirene-tourisme-83084798400028",
-      "categorie": "Tourisme",
-      "type": "office_tourisme",
-      "sousType": "Office / Maison du tourisme",
-      "nom": "OFFICE DE TOURISME AVRE LUCE NOYE",
-      "adresse": "144 RUE DU CARDINAL MERCIER 80110 MOREUIL",
-      "siret": "83084798400028",
-      "implantationCommuneInsee": "80570",
-      "implantationCommuneNom": "Moreuil",
-      "distanceKm": 12.9,
-      "gestionnaire": "Commune de Moreuil",
-      "collecteur": "tourisme",
-      "latitude": 49.7773655966646,
-      "longitude": 2.48355589883987,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83084798400028"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83084798400028"
-        }
-      ]
-    },
-    {
       "idService": "decheterie-prox-80387-decheterie-de-amiens-est-camon-80164",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -2485,32 +2748,6 @@
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80387-sirene-commerce-93434719600016",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "FROMAGERIE D'ISA",
-      "adresse": "20 RUE GAMBETTA 80110 MOREUIL",
-      "siret": "93434719600016",
-      "implantationCommuneInsee": "80570",
-      "implantationCommuneNom": "Moreuil",
-      "distanceKm": 13,
-      "gestionnaire": "ISABELLE LEBRUN (DEBEVE) (FROMAGERIE D'ISA)",
-      "collecteur": "commerces",
-      "latitude": 49.7709157991708,
-      "longitude": 2.48415138593436,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93434719600016"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93434719600016"
         }
       ]
     },
@@ -2537,6 +2774,44 @@
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80387-dt-https-data-datatourisme-fr-28-5fcb0a49-2572-3b01-97e4-7a90955d3b07",
+      "categorie": "Tourisme",
+      "family": "nature",
+      "type": "sentier_randonnee",
+      "sousType": "Sentier / Randonnée",
+      "nom": "Sentier des Marais de Daours",
+      "nomCommercial": "Sentier des Marais de Daours",
+      "nomVerifie": true,
+      "description": "Sentier des Marais de Daours",
+      "adresse": "80800 Daours",
+      "implantationCommuneInsee": "80234",
+      "implantationCommuneNom": "Daours",
+      "distanceKm": 16.8,
+      "siteWeb": "https://www.datatourisme.fr/ontology/core#PointOfInterest",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-22",
+      "collecteur": "tourisme",
+      "latitude": 49.9065228,
+      "longitude": 2.44577814,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/5fcb0a49-2572-3b01-97e4-7a90955d3b07",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/1ad4899d-fab3-4abd-8df7-025004902932/20261222-040601/datatourisme-tour.csv",
+        "dateConsultation": "2026-12-22",
+        "dateMiseAJour": "2023-06-02"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/5fcb0a49-2572-3b01-97e4-7a90955d3b07",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/1ad4899d-fab3-4abd-8df7-025004902932/20261222-040601/datatourisme-tour.csv",
+          "dateConsultation": "2026-12-22",
+          "dateMiseAJour": "2023-06-02"
         }
       ]
     }
