@@ -1,4 +1,4 @@
-// collectors/tourisme.mjs : Pré-collecte DATAtourisme (JSON local) + SIRENE (complément) + OSM (optionnel)
+// collectors/tourisme.mjs : Hébergements, gîtes & accueil touristique (DT + SIRENE + OSM optionnel)
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -20,18 +20,20 @@ const MAX_NEARBY_RADIUS_KM = 20;
 const NEARBY_QUOTAS_BY_TYPE = {
   camping: 3,
   hebergement: 5,
-  patrimoine: 4,
   office_tourisme: 3,
-  tourisme: 4,
 };
 
 const SIRENE_TOURISME_NAF = [
   "55.10Z", // Hôtels et hébergement similaire
-  "55.20Z", // Hébergement touristique et autre hébergement de courte durée
+  "55.20Z", // Hébergement touristique et autre hébergement de courte durée (gîtes, chambres d'hôtes, meublés)
   "55.30Z", // Terrains de camping et parcs pour caravanes ou véhicules de loisirs
-  "79.90Z", // Autres services de réservation et activités connexes (offices / syndicats d'initiative)
-  "91.03Z", // Gestion des sites et monuments historiques et des attractions touristiques similaires
+  "79.90Z", // Offices / syndicats d'initiative / maisons du tourisme
 ];
+
+const EXCLUDED_TOURISME_RE =
+  /\b(circuit|circuits|itineraire|itineraires|randonnee|rando|sentier|voie verte|piste cyclable|boucle|parcours|promenade|belvedere|point de vue|panorama|cascade|gorge|falaise|plage|foret|parc naturel|reserve naturelle|monument|abbaye|chateau|ruine|vestige|site naturel|attraction|loisir)\b/i;
+
+const ALLOWED_TYPES = new Set(["camping", "hebergement", "office_tourisme"]);
 
 const SIRENE_MIN_INTERVAL_MS = 220;
 let lastSireneCallAt = 0;
@@ -79,21 +81,30 @@ function normalizePhoneSafe(raw) {
   return null;
 }
 
-function classifyTourismeType(raw = "") {
-  const n = normalizeKeyPart(raw);
-  if (/\b(camping|caravane|aire de camping|mobil)\b/.test(n)) {
+function isExcludedTourisme(raw = "", nom = "") {
+  return EXCLUDED_TOURISME_RE.test(normalizeKeyPart(`${raw} ${nom}`));
+}
+
+function classifyTourismeType(raw = "", nom = "") {
+  const n = normalizeKeyPart(`${raw} ${nom}`);
+  if (/\b(camping|caravane|aire de camping|mobil home|bungalow)\b/.test(n)) {
     return { type: "camping", sousType: "Camping" };
   }
-  if (/\b(office|syndicat|information touristique)\b/.test(n)) {
-    return { type: "office_tourisme", sousType: "Office de tourisme" };
+  if (
+    /\b(office|syndicat|information touristique|maison du tourisme|accueil touristique|point info)\b/.test(
+      n
+    )
+  ) {
+    return { type: "office_tourisme", sousType: "Office / Maison du tourisme" };
   }
-  if (/\b(chateau|abbaye|monument|patrimoine|site naturel|belvedere|fort)\b/.test(n)) {
-    return { type: "patrimoine", sousType: "Site & patrimoine" };
-  }
-  if (/\b(hotel|gite|chambre|meuble|residence|auberge|hebergement)\b/.test(n)) {
+  if (
+    /\b(hotel|gite|chambre d hote|chambres d hote|meuble|residence|auberge|hebergement|refuge|chalet|village vacances)\b/.test(
+      n
+    )
+  ) {
     return { type: "hebergement", sousType: "Gîte / Hébergement" };
   }
-  return { type: "tourisme", sousType: "Lieu touristique" };
+  return null;
 }
 
 function findNearestCommune(lat, lon, communesBase, maxKm = 8) {
@@ -226,6 +237,12 @@ async function loadPrecollectedDatatourisme(deptCode, communesBase, communesByCo
         const nom = cleanText(r.nom || r.label || r.name || "");
         if (!nom) continue;
 
+        const rawCat = `${r.type || ""} ${r.sousType || ""} ${r.categories || ""}`;
+        if (isExcludedTourisme(rawCat, nom)) continue;
+
+        const classified = classifyTourismeType(rawCat, nom);
+        if (!classified || !ALLOWED_TYPES.has(classified.type)) continue;
+
         const lat = Number(r.latitude ?? r.lat);
         const lon = Number(r.longitude ?? r.lon ?? r.lng);
         const commune = resolveCommune(
@@ -241,9 +258,6 @@ async function loadPrecollectedDatatourisme(deptCode, communesBase, communesByCo
         );
         if (!commune) continue;
 
-        const { type, sousType } = classifyTourismeType(
-          `${r.type || ""} ${r.sousType || ""} ${r.categories || ""}`
-        );
         const communeCode = getCommuneCode(commune);
         const rawId = cleanText(r.id || r.idService || "");
         const id = rawId
@@ -255,8 +269,8 @@ async function loadPrecollectedDatatourisme(deptCode, communesBase, communesByCo
             id,
             idService: id,
             nom,
-            type,
-            sousType: cleanText(r.sousType || sousType),
+            type: classified.type,
+            sousType: cleanText(r.sousType || classified.sousType),
             commune,
             adresse: r.adresse || r.street || "",
             codePostal: r.codePostal || r.postalcode || "",
@@ -276,7 +290,7 @@ async function loadPrecollectedDatatourisme(deptCode, communesBase, communesByCo
       }
 
       if (items.length > 0) {
-        console.log(`[Tourisme DT] ${items.length} fiches chargées depuis ${filePath}`);
+        console.log(`[Tourisme DT] ${items.length} fiches retenues depuis ${filePath}`);
         return items;
       }
     } catch {
@@ -348,7 +362,7 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
           const nom = cleanText(
             enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
           );
-          if (!nom) continue;
+          if (!nom || isExcludedTourisme("", nom)) continue;
 
           const lat = Number(etab.latitude);
           const lon = Number(etab.longitude);
@@ -366,26 +380,25 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
           if (!commune) continue;
 
           if (siret) seenSiret.add(siret);
-          const { type, sousType } = classifyTourismeType(
+          const classified =
             naf === "55.30Z"
-              ? "camping"
+              ? { type: "camping", sousType: "Camping" }
               : naf === "79.90Z"
-                ? "office"
-                : naf === "91.03Z"
-                  ? "patrimoine"
-                  : "hebergement"
-          );
+                ? { type: "office_tourisme", sousType: "Office / Maison du tourisme" }
+                : { type: "hebergement", sousType: "Gîte / Hébergement" };
 
           const communeCode = getCommuneCode(commune);
-          const id = siret ? `sirene-tourisme-${siret}` : `sirene-tourisme-${communeCode}-${slugify(nom)}`;
+          const id = siret
+            ? `sirene-tourisme-${siret}`
+            : `sirene-tourisme-${communeCode}-${slugify(nom)}`;
 
           items.push(
             buildTourismeRecord({
               id,
               idService: siret ? `siret:${siret}` : id,
               nom,
-              type,
-              sousType,
+              type: classified.type,
+              sousType: classified.sousType,
               commune,
               adresse: etab.adresse || "",
               codePostal: etab.code_postal || "",
@@ -412,7 +425,7 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
 }
 
 async function fetchOsmTourismeOptional(deptCode, communesBase, communesByCode) {
-  const query = `[out:json][timeout:30];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["tourism"~"^(information|attraction|camp_site|hotel|guest_house)$"](area.d););out center tags;`;
+  const query = `[out:json][timeout:30];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["tourism"~"^(information|camp_site|hotel|guest_house|chalet|alpine_hut)$"](area.d););out center tags;`;
 
   for (const endpoint of OVERPASS_ENDPOINTS) {
     if (overpassDeadEndpoints.has(endpoint)) continue;
@@ -444,7 +457,10 @@ async function fetchOsmTourismeOptional(deptCode, communesBase, communesByCode) 
         const tags = el.tags || {};
         if (isClosedOsmTags(tags)) continue;
         const nom = cleanText(tags.name || "");
-        if (!nom) continue;
+        if (!nom || isExcludedTourisme(tags.tourism || "", nom)) continue;
+
+        const classified = classifyTourismeType(tags.tourism || "", nom);
+        if (!classified || !ALLOWED_TYPES.has(classified.type)) continue;
 
         const lat = Number(el.lat ?? el.center?.lat);
         const lon = Number(el.lon ?? el.center?.lon);
@@ -461,7 +477,6 @@ async function fetchOsmTourismeOptional(deptCode, communesBase, communesByCode) 
         );
         if (!commune) continue;
 
-        const { type, sousType } = classifyTourismeType(tags.tourism || "");
         const communeCode = getCommuneCode(commune);
         const osmId = `${el.type}/${el.id}`;
         const id = `osm-tourisme-${communeCode}-${slugify(`${nom}-${osmId}`)}`;
@@ -471,8 +486,8 @@ async function fetchOsmTourismeOptional(deptCode, communesBase, communesByCode) 
             id,
             idService: `osm:${osmId}`,
             nom,
-            type,
-            sousType,
+            type: classified.type,
+            sousType: classified.sousType,
             commune,
             adresse: cleanText(tags["addr:street"] || ""),
             codePostal: cleanText(tags["addr:postcode"] || ""),
