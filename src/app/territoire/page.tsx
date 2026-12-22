@@ -254,6 +254,9 @@ const MAIRIE_SOUSTYPE_RULES = UI_MAIRIES.sousTypeRules.map((r) => ({
 const COMMERCE_EXCLUDED_UI_RE =
   /\b(mairie|hotel de ville|hôtel de ville|prefecture|sous prefecture|france services|gendarmerie|commissariat|police|la poste|poste|office de tourisme|tribunal|bibliotheque|mediatheque|ecole|college|lycee|hopital|clinique|pharmacie)\b/i;
 
+const CLOSED_LABEL_UI_RE =
+  /\b(ferme|fermee|radie|radiee|cessee|cessation|inactif|inactive)\b/i;
+
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -450,7 +453,7 @@ function isNonDiffusibleService(srv: ServiceItem): boolean {
   const combined = normalizeSearch(
     `${srv.nom || ""} ${srv.adresse || ""} ${srv.sousType || ""}`
   );
-  return /\bnon[-\s]?diffusible\b/.test(combined);
+  return /\bnon[-\s]?diffusible\b/.test(combined) || CLOSED_LABEL_UI_RE.test(combined);
 }
 
 function resolveSousType(
