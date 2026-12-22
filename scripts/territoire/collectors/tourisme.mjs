@@ -37,6 +37,9 @@ const EXCLUDED_TOURISME_RE =
 const EXCLUDED_SIRENE_ENTITY_RE =
   /\b(indivision|copropriete|syndicat de coproprietaires|sci|scp|scm|gfa|gf|groupement foncier|scea|gaec|earl|fiducie|succession|hoirie)\b/i;
 
+const EXCLUDED_SIRENE_SHORT_NAME_RE =
+  /^(monsieur|madame|mme|mr|m\.|indivision|sci|sarl|sas|eurl)\b/i;
+
 const OFFICE_TOURISME_RE =
   /\b(office|tourisme|syndicat|maison du tourisme|accueil|point info|destination)\b/i;
 
@@ -115,6 +118,21 @@ function isExcludedSireneEntity(ent, etab, nom) {
   return EXCLUDED_SIRENE_ENTITY_RE.test(haystack);
 }
 
+function hasCommercialDesignation(nom, etab) {
+  const clean = cleanText(nom);
+  if (clean.length < 4) return false;
+  if (EXCLUDED_SIRENE_SHORT_NAME_RE.test(clean)) return false;
+
+  const hasEnseigne =
+    (Array.isArray(etab?.liste_enseignes) &&
+      etab.liste_enseignes.some((e) => cleanText(e))) ||
+    Boolean(cleanText(etab?.enseigne_1 || etab?.nom_commercial || ""));
+
+  if (hasEnseigne) return true;
+
+  return STRICT_SIRENE_NAME_RE.test(normalizeKeyPart(clean));
+}
+
 function isAcceptableSireneTourisme(nom, naf, ent, etab) {
   const norm = normalizeKeyPart(nom);
   if (!norm) return false;
@@ -124,7 +142,7 @@ function isAcceptableSireneTourisme(nom, naf, ent, etab) {
     return OFFICE_TOURISME_RE.test(norm);
   }
 
-  return STRICT_SIRENE_NAME_RE.test(norm);
+  return hasCommercialDesignation(nom, etab);
 }
 
 function pickBestSireneName(ent, etab) {
@@ -166,7 +184,7 @@ function classifyTourismeType(raw = "", nom = "") {
     return { type: "office_tourisme", sousType: "Office / Maison du tourisme" };
   }
   if (
-    /\b(hotel|gite|chambre d hote|chambres d hote|meuble|residence|auberge|hebergement|refuge|chalet|village vacances)\b/.test(
+    /\b(hotel|gite|chambre d hote|chambres d hote|maison d hote|maisons d hote|meuble|residence|auberge|hebergement|refuge|chalet|village vacances|hostel|motel|apartment|relais|domaine)\b/.test(
       n
     )
   ) {
@@ -264,6 +282,7 @@ function buildTourismeRecord({
     communeStrict: true,
     distanceKm: 0,
     gestionnaire: `Commune de ${commune.nom}`,
+    collecteur: "tourisme",
     telephone: normalizePhoneSafe(telephone),
     email: email || null,
     siteWeb: siteWeb || null,
@@ -387,7 +406,7 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
             retries: 1,
             timeoutMs: 12000,
             label: `Tourisme SIRENE ${naf} p.${page}`,
-            cacheNamespace: "tourisme-sirene-v3",
+            cacheNamespace: "tourisme-sirene-v4",
             cacheMaxAgeMs: 24 * 3600 * 1000,
           });
           json = await res.json();
@@ -489,7 +508,7 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
 }
 
 async function fetchOsmTourismeOptional(deptCode, communesBase, communesByCode) {
-  const query = `[out:json][timeout:30];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["tourism"~"^(information|camp_site|hotel|guest_house|chalet|alpine_hut)$"](area.d););out center tags;`;
+  const query = `[out:json][timeout:30];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["tourism"~"^(information|camp_site|hotel|guest_house|chalet|alpine_hut|hostel|motel|apartment)$"](area.d););out center tags;`;
 
   for (const endpoint of OVERPASS_ENDPOINTS) {
     if (overpassDeadEndpoints.has(endpoint)) continue;
@@ -506,7 +525,7 @@ async function fetchOsmTourismeOptional(deptCode, communesBase, communesByCode) 
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cacheNamespace: "tourisme-osm-v2",
+        cacheNamespace: "tourisme-osm-v3",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       const text = await res.text();
