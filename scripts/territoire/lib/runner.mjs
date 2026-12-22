@@ -31,6 +31,9 @@ const CLOSED_STATUS_VALUES = new Set([
   "RADIÉ",
 ]);
 
+const CLOSED_LABEL_PATTERN =
+  /\b(etablissement ferme|definitivement ferme|ferme definitivement|en liquidation|liquidation judiciaire|radie|radiation|cesse)\b/i;
+
 const NO_HYDRATE_COLLECTORS = new Set(["commerces", "mobilite", "tourisme"]);
 
 const SCHEMA_LEAK_PATTERN =
@@ -112,6 +115,13 @@ function isServiceClosedOrInactive(srv) {
     return true;
   }
 
+  const labelCheck = normalizeKeyPart(
+    `${srv.nom || ""} ${srv.statutTexte || ""} ${srv.observation || ""}`
+  );
+  if (labelCheck && CLOSED_LABEL_PATTERN.test(labelCheck)) {
+    return true;
+  }
+
   return false;
 }
 
@@ -153,6 +163,19 @@ function canonicalDedupeKey(srv) {
   );
 }
 
+function secondaryMatchKey(srv) {
+  const insee = cleanText(
+    srv?.implantationCommuneInsee || srv?.codeInsee || ""
+  );
+  const type = normalizeKeyPart(srv?.type || srv?.categorie || "");
+  const nom = normalizeKeyPart(srv?.nom || "")
+    .replace(/\b(pharmacie|cabinet|medical|centre|maison de sante|selarl|scp|scm|dr)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!insee || !type || !nom) return null;
+  return `sec:${insee}|${type}|${nom}`;
+}
+
 function mergeServiceFields(base, incoming) {
   if (!base) return incoming;
   if (!incoming) return base;
@@ -179,11 +202,24 @@ function mergeServiceFields(base, incoming) {
   const bestAdresse =
     sanitizeAddress(winner.adresse) || sanitizeAddress(loser.adresse) || null;
 
+  const localCandidate = base.communeStrict ? base : incoming.communeStrict ? incoming : null;
+  const bestDistanceKm = localCandidate
+    ? 0
+    : typeof winner.distanceKm === "number" && Number.isFinite(winner.distanceKm)
+      ? winner.distanceKm
+      : typeof loser.distanceKm === "number" && Number.isFinite(loser.distanceKm)
+        ? loser.distanceKm
+        : undefined;
+
   return {
     ...loser,
     ...winner,
     nom: cleanText(winner.nom) || cleanText(loser.nom),
     adresse: bestAdresse,
+    siret: cleanText(winner.siret) || cleanText(loser.siret) || undefined,
+    rpps: cleanText(winner.rpps) || cleanText(loser.rpps) || undefined,
+    communeStrict: Boolean(base.communeStrict || incoming.communeStrict),
+    ...(bestDistanceKm !== undefined ? { distanceKm: bestDistanceKm } : {}),
     collecteur: winner.collecteur || loser.collecteur,
     telephone: cleanText(winner.telephone) || cleanText(loser.telephone) || null,
     siteWeb: cleanText(winner.siteWeb) || cleanText(loser.siteWeb) || null,
@@ -403,7 +439,26 @@ export function dedupeAndSortServices(services) {
     }
   }
 
-  return Array.from(seen.values()).sort((a, b) => {
+  // Passe secondaire : fusionne les doublons inter-sources (ex. Améli sans SIRET + SIRENE avec SIRET)
+  const secondarySeen = new Map();
+  const finalList = [];
+
+  for (const srv of seen.values()) {
+    const secKey = secondaryMatchKey(srv);
+    if (!secKey) {
+      finalList.push(srv);
+      continue;
+    }
+    const existingIdx = secondarySeen.get(secKey);
+    if (existingIdx === undefined) {
+      secondarySeen.set(secKey, finalList.length);
+      finalList.push(srv);
+    } else {
+      finalList[existingIdx] = mergeServiceFields(finalList[existingIdx], srv);
+    }
+  }
+
+  return finalList.sort((a, b) => {
     const distA = getDistanceValue(a);
     const distB = getDistanceValue(b);
     if (distA !== distB) return distA - distB;
