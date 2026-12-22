@@ -309,13 +309,14 @@ function inferStatutActivite(sourceType, rawPeriod = "", isClosed = false) {
   return "a_verifier";
 }
 
-function computeConfidenceLevel({ sourceType, hasPhone, hasSite, hasHours, hasCommercialName }) {
+function computeConfidenceLevel({ sourceType, hasPhone, hasSite, hasHours }) {
   if (sourceType === "datatourisme") return "elevee";
   if (sourceType === "openstreetmap") {
     return hasPhone || hasSite || hasHours ? "elevee" : "moyenne";
   }
   if (sourceType === "sirene") {
-    return hasPhone || hasSite || hasCommercialName ? "moyenne" : "faible";
+    // Une fiche SIRENE isolée sans contact ni horaires reste "faible" (exclue par défaut).
+    return hasPhone || hasSite || hasHours ? "moyenne" : "faible";
   }
   return "faible";
 }
@@ -333,7 +334,6 @@ function computeRelevanceScore(item, distKm) {
   if (item.siteWeb) score += 6;
   if (item.horairesTexte || (Array.isArray(item.horaires) && item.horaires.length > 0)) score += 6;
 
-  // Pénalité progressive selon la distance
   score -= Math.min(distKm, 35) * 1.2;
   return score;
 }
@@ -431,7 +431,6 @@ function buildTourismeRecord({
     hasPhone: Boolean(phone),
     hasSite: Boolean(siteWeb),
     hasHours: Boolean(horairesTexte || (Array.isArray(horaires) && horaires.length > 0)),
-    hasCommercialName: Boolean(nomCommercial),
   });
 
   const sourceObj = {
@@ -893,20 +892,18 @@ export async function collectTourisme(deptCode, communesBase) {
       ? `siret:${item.siret}|${item.type}`
       : `tourisme|${item.codeInsee}|${item.type}|${coreNom || normalizeKeyPart(item.nom)}`;
 
-    if (dedupeMap.has(key)) {
-      dedupeMap.set(key, mergeTourisme(dedupeMap.get(key), item));
-      continue;
-    }
-
     let matchedKey = null;
-    if (typeof item.latitude === "number" && typeof item.longitude === "number") {
+    if (dedupeMap.has(key)) {
+      matchedKey = key;
+    } else if (typeof item.latitude === "number" && typeof item.longitude === "number") {
       for (const [existingKey, existing] of dedupeMap.entries()) {
-        if (existing.codeInsee !== item.codeInsee || existing.type !== item.type) continue;
+        if (existing.codeInsee !== item.codeInsee || existing.family !== item.family) continue;
         if (typeof existing.latitude !== "number" || typeof existing.longitude !== "number") continue;
-        if (
+        const sameSiret = Boolean(item.siret && existing.siret && item.siret === existing.siret);
+        const closeEnough =
           haversineKm(existing.latitude, existing.longitude, item.latitude, item.longitude) <=
-          GEO_DEDUPE_RADIUS_KM
-        ) {
+          GEO_DEDUPE_RADIUS_KM;
+        if (sameSiret || closeEnough) {
           matchedKey = existingKey;
           break;
         }
