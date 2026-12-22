@@ -32,6 +32,7 @@ PHONE_RE = re.compile(
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 URL_RE = re.compile(r"https?://[^\s|<>\"',;]+", re.IGNORECASE)
 CP_RE = re.compile(r"\b(\d{5}|2[AB]\d{3}|97[1-6]\d{2})\b")
+INSEE_RE = re.compile(r"\b((?:2[AB]|[0-9]{2})\d{3}|97[1-6]\d{2})\b")
 
 EXCLUDE_RE = re.compile(
     r"\b(circuit|circuits|itineraire|itineraires|randonnee|rando|sentier|voie verte|"
@@ -41,12 +42,14 @@ EXCLUDE_RE = re.compile(
 )
 
 INCLUDE_RE = re.compile(
-    r"\b(hotel|hotels|camping|campings|camp site|caravanning|gite|gites|chambre d hote|"
-    r"chambres d hote|guest house|meuble|meubles|residence de tourisme|village vacances|"
-    r"auberge|hebergement|hebergements|accommodation|refuge|chalet|bungalow|mobil home|"
-    r"office de tourisme|offices de tourisme|maison du tourisme|syndicat d initiative|"
-    r"point info tourisme|point d accueil|accueil touristique|bureau d information|"
-    r"tourist information)\b"
+    r"\b(hotel|hotels|camping|campings|camp site|caravanning|gite|gites|"
+    r"chambre d hote|chambres d hote|maison d hote|maisons d hote|guest house|"
+    r"meuble|meubles|location de vacances|location saisonniere|"
+    r"residence de tourisme|village vacances|auberge|ferme auberge|"
+    r"hebergement|hebergements|accommodation|refuge|chalet|bungalow|mobil home|"
+    r"relais|domaine|office de tourisme|offices de tourisme|maison du tourisme|"
+    r"syndicat d initiative|point info tourisme|point d accueil|accueil touristique|"
+    r"bureau d information|tourist information)\b"
 )
 
 
@@ -62,6 +65,16 @@ def norm_text(val: object) -> str:
 
 def clean_text(val: object) -> str:
     return re.sub(r"[\s\u00a0\u202f]+", " ", str(val or "")).strip()
+
+
+def extract_insee(row: dict[str, str]) -> str | None:
+    raw = first_value(
+        row, ("insee", "code_insee", "codeinsee", "commune_insee", "code_commune")
+    )
+    if not raw:
+        return None
+    m = INSEE_RE.search(raw)
+    return m.group(1) if m else None
 
 
 def is_relevant_tourism_poi(category_raw: str, name_raw: str) -> bool:
@@ -146,7 +159,7 @@ def pick_datatourisme_resources(region_code: str | None) -> list[tuple[int, str,
         rid = clean_text(res.get("id") or title or url)
         score = 10 if "csv" in fmt or ".csv" in haystack else 5
 
-        if reg_slug and (reg_slug in haystack.replace("_", "-") or region_code in haystack):
+        if reg_slug and (reg_slug in haystack.replace("_", "-") or (region_code and region_code in haystack)):
             score += 100
         elif "reg-" not in haystack:
             score += 20
@@ -178,10 +191,11 @@ def download_cached_export(rid: str, url: str, cache_dir: Path) -> Path:
     return target
 
 
-def iter_csv_text_rows(raw: str):
-    sample = raw[:4096]
+def iter_csv_stream_rows(stream: io.TextIOBase):
+    sample = stream.read(4096)
+    stream.seek(0)
     delimiter = ";" if sample.count(";") > sample.count(",") else ","
-    reader = csv.DictReader(io.StringIO(raw), delimiter=delimiter)
+    reader = csv.DictReader(stream, delimiter=delimiter)
     for row in reader:
         if isinstance(row, dict):
             yield {clean_text(k).lower(): v for k, v in row.items() if k}
@@ -193,14 +207,15 @@ def iter_csv_rows(export_path: Path):
         with zipfile.ZipFile(export_path, "r") as zf:
             csv_names = [n for n in zf.namelist() if n.lower().endswith(".csv")]
             for name in csv_names:
-                raw = zf.read(name).decode("utf-8-sig", errors="replace")
-                yield from iter_csv_text_rows(raw)
+                with zf.open(name, "r") as raw_bin:
+                    text_stream = io.TextIOWrapper(raw_bin, encoding="utf-8-sig", errors="replace")
+                    yield from iter_csv_stream_rows(text_stream)
     elif suffix == ".gz":
         with gzip.open(export_path, "rt", encoding="utf-8-sig", errors="replace") as gf:
-            yield from iter_csv_text_rows(gf.read())
+            yield from iter_csv_stream_rows(gf)
     else:
-        raw = export_path.read_text(encoding="utf-8-sig", errors="replace")
-        yield from iter_csv_text_rows(raw)
+        with export_path.open("r", encoding="utf-8-sig", errors="replace") as f:
+            yield from iter_csv_stream_rows(f)
 
 
 def first_value(row: dict[str, str], keys: tuple[str, ...]) -> str:
@@ -211,7 +226,9 @@ def first_value(row: dict[str, str], keys: tuple[str, ...]) -> str:
 
 
 def parse_cp_and_city(row: dict[str, str]) -> tuple[str | None, str | None]:
-    postal = first_value(row, ("postalcode", "code_postal", "cp")) or None
+    postal_raw = first_value(row, ("postalcode", "code_postal", "cp"))
+    postal_match = CP_RE.search(postal_raw) if postal_raw else None
+    postal = postal_match.group(1) if postal_match else (postal_raw or None)
     city = first_value(row, ("city", "commune", "nom_commune")) or None
 
     combo = first_value(row, ("code_postal_et_commune",))
@@ -228,10 +245,9 @@ def parse_cp_and_city(row: dict[str, str]) -> tuple[str | None, str | None]:
     return postal, city
 
 
-def matches_department(row: dict[str, str], postal: str | None, dept_code: str) -> bool:
-    insee = first_value(
-        row, ("insee", "code_insee", "codeinsee", "commune_insee", "code_commune")
-    )
+def matches_department(
+    row: dict[str, str], insee: str | None, postal: str | None, dept_code: str
+) -> bool:
     dept_field = first_value(row, ("departement", "code_departement", "dept"))
 
     if insee:
@@ -326,8 +342,9 @@ def main() -> int:
                 batch_items = []
                 for row in iter_csv_rows(export_path):
                     scanned_rows += 1
+                    insee = extract_insee(row)
                     postal, city = parse_cp_and_city(row)
-                    if not matches_department(row, postal, dept_code):
+                    if not matches_department(row, insee, postal, dept_code):
                         continue
 
                     nom = first_value(
@@ -346,9 +363,6 @@ def main() -> int:
                     phone, email, site = extract_contacts(row)
                     lat = parse_float(first_value(row, ("latitude", "lat", "y")))
                     lon = parse_float(first_value(row, ("longitude", "lon", "lng", "x")))
-                    insee = first_value(
-                        row, ("insee", "code_insee", "codeinsee", "commune_insee", "code_commune")
-                    )
                     horaires_txt = first_value(
                         row, ("ouverture", "horaires", "opening_hours", "periodes_d_ouverture")
                     )
@@ -366,7 +380,7 @@ def main() -> int:
                             ),
                             "codePostal": postal,
                             "commune": city,
-                            "codeInsee": insee or None,
+                            "codeInsee": insee,
                             "latitude": lat,
                             "longitude": lon,
                             "telephone": phone,
