@@ -12,7 +12,7 @@ import {
 } from "../lib/formatters.mjs";
 import { fetchWithRetry } from "../lib/io.mjs";
 import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
-import { km } from "./culture.mjs";
+import { haversineKm } from "../lib/proximite.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 
@@ -24,6 +24,22 @@ const ALLOWED_TYPES = new Set([
 const MAX_NEARBY_RADIUS_KM = 30;
 const MAX_NEARBY_PER_COMMUNE = 8;
 const GEO_CONCURRENCY = 6;
+
+function km(lat1, lon1, lat2, lon2) {
+  if (
+    typeof lat1 !== "number" ||
+    typeof lon1 !== "number" ||
+    typeof lat2 !== "number" ||
+    typeof lon2 !== "number" ||
+    !Number.isFinite(lat1) ||
+    !Number.isFinite(lon1) ||
+    !Number.isFinite(lat2) ||
+    !Number.isFinite(lon2)
+  ) {
+    return Number.POSITIVE_INFINITY;
+  }
+  return haversineKm(lat1, lon1, lat2, lon2);
+}
 
 function formatErrorMessage(err) {
   if (err instanceof Error && err.message) return err.message;
