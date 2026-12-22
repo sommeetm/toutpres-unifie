@@ -1,4 +1,4 @@
-// collectors/tourisme.mjs : Hébergements, gîtes & accueil touristique (DT + SIRENE + OSM optionnel)
+// collectors/tourisme.mjs : Hébergements, gîtes & accueil touristique (DT + SIRENE filtré + OSM optionnel)
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -25,13 +25,17 @@ const NEARBY_QUOTAS_BY_TYPE = {
 
 const SIRENE_TOURISME_NAF = [
   "55.10Z", // Hôtels et hébergement similaire
-  "55.20Z", // Hébergement touristique et autre hébergement de courte durée (gîtes, chambres d'hôtes, meublés)
+  "55.20Z", // Hébergement touristique et autre hébergement de courte durée
   "55.30Z", // Terrains de camping et parcs pour caravanes ou véhicules de loisirs
   "79.90Z", // Offices / syndicats d'initiative / maisons du tourisme
 ];
 
 const EXCLUDED_TOURISME_RE =
   /\b(circuit|circuits|itineraire|itineraires|randonnee|rando|sentier|voie verte|piste cyclable|boucle|parcours|promenade|belvedere|point de vue|panorama|cascade|gorge|falaise|plage|foret|parc naturel|reserve naturelle|monument|abbaye|chateau|ruine|vestige|site naturel|attraction|loisir)\b/i;
+
+// Exclut indivisions, copropriétés et montages fonciers/agricoles sans valeur d'accueil grand public
+const EXCLUDED_SIRENE_ENTITY_RE =
+  /\b(indivision|copropriete|syndicat de coproprietaires|sci|scp|scm|gfa|gf|groupement foncier|scea|gaec|earl|fiducie|succession|hoirie)\b/i;
 
 const ALLOWED_TYPES = new Set(["camping", "hebergement", "office_tourisme"]);
 
@@ -83,6 +87,46 @@ function normalizePhoneSafe(raw) {
 
 function isExcludedTourisme(raw = "", nom = "") {
   return EXCLUDED_TOURISME_RE.test(normalizeKeyPart(`${raw} ${nom}`));
+}
+
+function isExcludedSireneEntity(ent, etab, nom) {
+  const natureJuridique = cleanText(
+    ent?.nature_juridique || ent?.categorie_juridique || ""
+  );
+  // 29 = Indivision, 91 = Société à statut particulier / indivision selon millésimes
+  if (/^(29|91)/.test(natureJuridique)) return true;
+
+  const haystack = normalizeKeyPart(
+    `${nom} ${ent?.nom_raison_sociale || ""} ${ent?.nom_complet || ""} ${etab?.enseigne_1 || ""}`
+  );
+  return EXCLUDED_SIRENE_ENTITY_RE.test(haystack);
+}
+
+function pickBestSireneName(ent, etab) {
+  const enseignes = Array.isArray(etab?.liste_enseignes)
+    ? etab.liste_enseignes.map((e) => cleanText(e)).filter(Boolean)
+    : [];
+  const enseigne = cleanText(
+    enseignes[0] || etab?.enseigne_1 || etab?.nom_commercial || ""
+  );
+  const raison = cleanText(ent?.nom_raison_sociale || ent?.nom_complet || "");
+
+  if (!enseigne) return raison;
+  if (!raison) return enseigne;
+
+  const normEns = normalizeKeyPart(enseigne);
+  const normRaison = normalizeKeyPart(raison);
+
+  // Si la raison sociale contient l'enseigne et est nettement plus descriptive (ex: "Camping au paradis des oiseaux")
+  if (
+    normRaison.includes(normEns) &&
+    normRaison.length > normEns.length + 5 &&
+    !/\b(sarl|sas|eurl|sa|sci|indivision)\b/i.test(normRaison)
+  ) {
+    return raison;
+  }
+
+  return enseigne;
 }
 
 function classifyTourismeType(raw = "", nom = "") {
@@ -235,7 +279,7 @@ async function loadPrecollectedDatatourisme(deptCode, communesBase, communesByCo
       const items = [];
       for (const r of rows) {
         const nom = cleanText(r.nom || r.label || r.name || "");
-        if (!nom) continue;
+        if (!nom || EXCLUDED_SIRENE_ENTITY_RE.test(normalizeKeyPart(nom))) continue;
 
         const rawCat = `${r.type || ""} ${r.sousType || ""} ${r.categories || ""}`;
         if (isExcludedTourisme(rawCat, nom)) continue;
@@ -354,15 +398,9 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
           const siret = cleanText(etab.siret || "");
           if (siret && seenSiret.has(siret)) continue;
 
-          const enseigne =
-            (Array.isArray(etab.liste_enseignes) && etab.liste_enseignes[0]) ||
-            etab.enseigne_1 ||
-            etab.nom_commercial ||
-            "";
-          const nom = cleanText(
-            enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
-          );
+          const nom = pickBestSireneName(ent, etab);
           if (!nom || isExcludedTourisme("", nom)) continue;
+          if (isExcludedSireneEntity(ent, etab, nom)) continue;
 
           const lat = Number(etab.latitude);
           const lon = Number(etab.longitude);
@@ -523,8 +561,24 @@ function mergeTourisme(base, incoming) {
       mergedSources.push(s);
     }
   }
+
+  const baseIsSirene = base.source?.type === "sirene";
+  const incomingIsEditorial =
+    incoming.source?.type === "datatourisme" ||
+    incoming.source?.type === "openstreetmap";
+
+  const bestNom =
+    baseIsSirene && incomingIsEditorial && incoming.nom
+      ? incoming.nom
+      : incoming.nom &&
+          incoming.nom.length > (base.nom || "").length &&
+          !EXCLUDED_SIRENE_ENTITY_RE.test(normalizeKeyPart(incoming.nom))
+        ? incoming.nom
+        : base.nom;
+
   return {
     ...base,
+    nom: bestNom,
     telephone: base.telephone || incoming.telephone || null,
     email: base.email || incoming.email || null,
     siteWeb: base.siteWeb || incoming.siteWeb || null,
