@@ -309,14 +309,13 @@ function inferStatutActivite(sourceType, rawPeriod = "", isClosed = false) {
   return "a_verifier";
 }
 
-function computeConfidenceLevel({ sourceType, hasPhone, hasSite, hasHours }) {
+function computeConfidenceLevel({ sourceType, hasPhone, hasSite, hasHours, hasCommercialName }) {
   if (sourceType === "datatourisme") return "elevee";
   if (sourceType === "openstreetmap") {
     return hasPhone || hasSite || hasHours ? "elevee" : "moyenne";
   }
   if (sourceType === "sirene") {
-    // Une fiche SIRENE isolée sans contact ni horaires reste "faible" (exclue par défaut).
-    return hasPhone || hasSite || hasHours ? "moyenne" : "faible";
+    return hasPhone || hasSite || hasHours || hasCommercialName ? "moyenne" : "faible";
   }
   return "faible";
 }
@@ -431,6 +430,7 @@ function buildTourismeRecord({
     hasPhone: Boolean(phone),
     hasSite: Boolean(siteWeb),
     hasHours: Boolean(horairesTexte || (Array.isArray(horaires) && horaires.length > 0)),
+    hasCommercialName: Boolean(nomCommercial),
   });
 
   const sourceObj = {
