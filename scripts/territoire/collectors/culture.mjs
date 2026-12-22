@@ -572,7 +572,6 @@ async function fetchSireneCinemas(deptCode, communesBase, communesByCode) {
         );
         if (!nom) continue;
 
-        // Filtre anti-faux positifs (ex. personnes physiques / prestataires sans salle identifiée)
         const searchable = normalizeKeyPart(
           `${nom} ${ent.nom_raison_sociale || ""} ${ent.nom_complet || ""}`
         );
@@ -907,8 +906,12 @@ export async function collectCulture(deptCode, communesBase) {
     }
   }
 
+  const hangest = byInsee.get("80415") || [];
   console.log(
-    `[Culture] ${directItems.length} directs (Basilic=${basilicItems.length}, Muséofile=${museofileItems.length}, CNC=${cncItems.length}, SIRENE=${sireneItems.length}, OSM=${osmItems.length}), ${byInsee.size} communes couvertes.`
+    `[CULTURE-DEBUG] basilic=${basilicItems.length} museofile=${museofileItems.length} cnc=${cncItems.length} sirene=${sireneItems.length} osm=${osmItems.length} directs=${directItems.length} communes=${byInsee.size} hangest=${hangest.length} (${hangest
+      .map((x) => `${x.type}:${x.nom}`)
+      .join(" | ")})`
   );
+
   return byInsee;
 }
