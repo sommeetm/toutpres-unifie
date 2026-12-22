@@ -1,4 +1,4 @@
-// collectors/culture.mjs : Basilic + Muséofile + CNC + Overpass (déduplication, fusion & rattachement proximité)
+// collectors/culture.mjs : Basilic + Muséofile + CNC + SIRENE (59.14Z) + Overpass (déduplication, fusion & rattachement proximité)
 import {
   cleanText,
   extractEmail,
@@ -18,6 +18,10 @@ const ODS_BASE = "https://data.culture.gouv.fr/api/explore/v2.0/catalog/datasets
 const DATASET_BASILIC = "base-des-lieux-et-des-equipements-culturels";
 const DATASET_MUSEOFILE = "musees-de-france-base-museofile";
 const DATASET_CNC = "etablissements-cinematographiques";
+
+// Cadence SIRENE : max 7 req/s côté administration -> ~5,5 req/s (180 ms min)
+const SIRENE_MIN_INTERVAL_MS = 180;
+let lastSireneCallAt = 0;
 
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
@@ -45,6 +49,15 @@ function formatErrorMessage(err) {
     return String(err.message);
   }
   return String(err ?? "erreur inconnue");
+}
+
+async function paceSireneRequest() {
+  const now = Date.now();
+  const waitMs = Math.max(0, SIRENE_MIN_INTERVAL_MS - (now - lastSireneCallAt));
+  if (waitMs > 0) {
+    await sleep(waitMs);
+  }
+  lastSireneCallAt = Date.now();
 }
 
 function getCommuneCode(c) {
@@ -148,7 +161,7 @@ function resolveCommune(
 
 function classifyCultureType({ rawType = "", nom = "", osmTag = "" }) {
   const norm = normalizeKeyPart(`${rawType} ${nom} ${osmTag}`);
-  if (/\b(cinema|salle de projection|multiplexe)\b/.test(norm)) {
+  if (/\b(cinema|salle de projection|multiplexe|59\.14z)\b/.test(norm)) {
     return { type: "cinema", sousType: "Cinéma" };
   }
   if (/\b(bibliotheque|mediatheque|point lecture|bibliobus)\b/.test(norm)) {
@@ -167,7 +180,11 @@ function classifyCultureType({ rawType = "", nom = "", osmTag = "" }) {
   ) {
     return { type: "patrimoine", sousType: "Monument & patrimoine" };
   }
-  if (/\b(galerie|arts centre|centre culturel|conservatoire|spectacle|concert)\b/.test(norm)) {
+  if (
+    /\b(galerie|arts centre|centre culturel|conservatoire|spectacle|concert)\b/.test(
+      norm
+    )
+  ) {
     return { type: "culture", sousType: "Équipement culturel" };
   }
   return { type: "culture", sousType: "Lieu culturel" };
@@ -302,7 +319,7 @@ async function fetchBasilic(deptCode, communesBase, communesByCode) {
       `startswith(code_insee,"${deptCode}")`,
     ],
     label: `Basilic (${deptCode})`,
-    cacheNamespace: "culture-basilic-v1",
+    cacheNamespace: "culture-basilic-v2",
   });
 
   const items = [];
@@ -368,7 +385,7 @@ async function fetchMuseofile(deptCode, communesBase, communesByCode) {
       `startswith(cp_m,"${deptCode}")`,
     ],
     label: `Muséofile (${deptCode})`,
-    cacheNamespace: "culture-museofile-v1",
+    cacheNamespace: "culture-museofile-v2",
   });
 
   const items = [];
@@ -426,10 +443,12 @@ async function fetchCncCinemas(deptCode, communesBase, communesByCode) {
     dataset: DATASET_CNC,
     whereClauses: [
       `departement="${deptCode}"`,
+      `dep="${deptCode}"`,
+      `code_departement="${deptCode}"`,
       `startswith(code_insee,"${deptCode}")`,
     ],
     label: `CNC Cinémas (${deptCode})`,
-    cacheNamespace: "culture-cnc-v1",
+    cacheNamespace: "culture-cnc-v2",
   });
 
   const items = [];
@@ -485,6 +504,122 @@ async function fetchCncCinemas(deptCode, communesBase, communesByCode) {
       })
     );
   }
+  return items;
+}
+
+async function fetchSireneCinemas(deptCode, communesBase, communesByCode) {
+  const items = [];
+  const seenSiret = new Set();
+
+  for (let page = 1; page <= 15; page++) {
+    const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=59.14Z&departement=${encodeURIComponent(
+      deptCode
+    )}&etat_administratif=A&per_page=25&page=${page}`;
+
+    let json = null;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        await paceSireneRequest();
+        const res = await fetchWithRetry(url, {
+          retries: 1,
+          timeoutMs: 12000,
+          label: `Culture SIRENE 59.14Z (${deptCode}, p=${page})`,
+          cacheNamespace: "culture-sirene-5914z-v1",
+          cacheMaxAgeMs: 24 * 3600 * 1000,
+        });
+        json = await res.json();
+        break;
+      } catch (err) {
+        const msg = formatErrorMessage(err);
+        if (attempt < 2 && /\b429\b/.test(msg)) {
+          await sleep(1500);
+          continue;
+        }
+        console.warn(
+          `[Culture SIRENE 59.14Z] p.${page} : ${msg}`
+        );
+        json = null;
+        break;
+      }
+    }
+
+    if (!json) break;
+    const results = Array.isArray(json?.results) ? json.results : [];
+    if (results.length === 0) break;
+
+    for (const ent of results) {
+      if (cleanText(ent?.etat_administratif).toUpperCase() !== "A") continue;
+      const etabs = [
+        ...(ent.siege ? [ent.siege] : []),
+        ...(Array.isArray(ent.matching_etablissements)
+          ? ent.matching_etablissements
+          : []),
+      ];
+
+      for (const etab of etabs) {
+        if (cleanText(etab?.etat_administratif).toUpperCase() !== "A") continue;
+        const siret = cleanText(etab.siret || "");
+        if (siret && seenSiret.has(siret)) continue;
+
+        const enseigne =
+          (Array.isArray(etab.liste_enseignes) && etab.liste_enseignes[0]) ||
+          etab.enseigne_1 ||
+          etab.nom_commercial ||
+          "";
+        const nom = cleanText(
+          enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
+        );
+        if (!nom) continue;
+
+        const lat = Number(etab.latitude);
+        const lon = Number(etab.longitude);
+        const commune = resolveCommune(
+          {
+            codeInsee: etab.commune || ent.siege?.commune,
+            postcode: etab.code_postal,
+            city: etab.libelle_commune,
+            lat: Number.isFinite(lat) ? lat : null,
+            lon: Number.isFinite(lon) ? lon : null,
+          },
+          communesBase,
+          communesByCode
+        );
+        if (!commune) continue;
+
+        if (siret) seenSiret.add(siret);
+        const communeCode = getCommuneCode(commune);
+        const id = siret
+          ? `sirene-cinema-${siret}`
+          : `sirene-cinema-${communeCode}-${slugify(nom)}`;
+
+        items.push(
+          buildCultureRecord({
+            id,
+            idService: siret ? `siret:${siret}` : id,
+            nom,
+            type: "cinema",
+            sousType: "Cinéma",
+            commune,
+            adresse: etab.adresse || "",
+            codePostal: etab.code_postal || "",
+            telephone: null,
+            email: null,
+            siteWeb: null,
+            lat: Number.isFinite(lat) ? lat : null,
+            lon: Number.isFinite(lon) ? lon : null,
+            sourceType: "sirene",
+            sourceUrl: siret
+              ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
+              : "https://recherche-entreprises.api.gouv.fr/",
+            extra: { siret: siret || null },
+          })
+        );
+      }
+    }
+
+    if (results.length < 25) break;
+  }
+
   return items;
 }
 
@@ -646,6 +781,7 @@ function mergeCultureRecords(base, incoming) {
     fauteuils: base.fauteuils ?? incoming.fauteuils ?? null,
     artEtEssai: base.artEtEssai || incoming.artEtEssai || null,
     refMuseofile: base.refMuseofile || incoming.refMuseofile || null,
+    siret: base.siret || incoming.siret || null,
     osmId: base.osmId || incoming.osmId || null,
     sources: mergedSources,
   };
@@ -659,18 +795,21 @@ export async function collectCulture(deptCode, communesBase) {
       .filter(([k]) => Boolean(k))
   );
 
-  const [basilicItems, museofileItems, cncItems, osmItems] = await Promise.all([
-    fetchBasilic(cleanDept, communesBase, communesByCode),
-    fetchMuseofile(cleanDept, communesBase, communesByCode),
-    fetchCncCinemas(cleanDept, communesBase, communesByCode),
-    fetchOsmCulture(cleanDept, communesBase, communesByCode),
-  ]);
+  const [basilicItems, museofileItems, cncItems, sireneItems, osmItems] =
+    await Promise.all([
+      fetchBasilic(cleanDept, communesBase, communesByCode),
+      fetchMuseofile(cleanDept, communesBase, communesByCode),
+      fetchCncCinemas(cleanDept, communesBase, communesByCode),
+      fetchSireneCinemas(cleanDept, communesBase, communesByCode),
+      fetchOsmCulture(cleanDept, communesBase, communesByCode),
+    ]);
 
   const dedupeMap = new Map();
   for (const item of [
     ...basilicItems,
     ...museofileItems,
     ...cncItems,
+    ...sireneItems,
     ...osmItems,
   ]) {
     const officialKey = item.refMuseofile
@@ -757,7 +896,7 @@ export async function collectCulture(deptCode, communesBase) {
   }
 
   console.log(
-    `[Culture] ${directItems.length} directs (Basilic=${basilicItems.length}, Muséofile=${museofileItems.length}, CNC=${cncItems.length}, OSM=${osmItems.length}), ${byInsee.size} communes couvertes.`
+    `[Culture] ${directItems.length} directs (Basilic=${basilicItems.length}, Muséofile=${museofileItems.length}, CNC=${cncItems.length}, SIRENE=${sireneItems.length}, OSM=${osmItems.length}), ${byInsee.size} communes couvertes.`
   );
   return byInsee;
 }
