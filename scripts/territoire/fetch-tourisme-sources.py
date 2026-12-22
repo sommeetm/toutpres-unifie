@@ -302,7 +302,15 @@ def extract_contacts(row: dict[str, str]) -> tuple[str | None, str | None, str |
                 candidate = m_url.group(0).rstrip(").]>")
                 low = candidate.lower()
                 if "mailto:" in low or any(
-                    host in low for host in ("facebook.com", "instagram.com", "twitter.com", "x.com")
+                    host in low
+                    for host in (
+                        "facebook.com",
+                        "instagram.com",
+                        "twitter.com",
+                        "x.com",
+                        "datatourisme.fr/ontology/",
+                        "data.datatourisme.fr",
+                    )
                 ):
                     continue
                 site = candidate
