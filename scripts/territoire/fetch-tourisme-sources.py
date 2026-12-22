@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pré-collecte Tourisme (DATAtourisme) : 6 familles touristiques, sans valeurs en dur."""
+"""Pré-collecte Tourisme (DATAtourisme) : information & hébergements, sans valeurs en dur."""
 
 from __future__ import annotations
 
@@ -41,6 +41,17 @@ EXCLUDE_RE = re.compile(
     r"\b(monument aux morts|definitivement ferme|ferme definitivement|en liquidation|radie)\b"
 )
 
+DEFAULT_EXCLUDED_FAMILIES_PATTERN = (
+    r"\b("
+    r"musee|musees|ecomusee|museum|"
+    r"parc|parcs|parc naturel|parcs naturels|parc de loisirs|reserve naturelle|"
+    r"jardin|jardins|jardin remarquable|jardins remarquables|"
+    r"sentier|sentiers|randonnee|randonnees|circuit|circuits|itineraire|itineraires|"
+    r"voie verte|voies vertes|piste cyclable|pistes cyclables|parcours de decouverte|"
+    r"memorial|cimetiere militaire|champ de bataille|site memoriel"
+    r")\b"
+)
+
 STATUS_KEY_TOKENS = (
     "etat",
     "statut",
@@ -72,16 +83,8 @@ INCLUDE_RE = re.compile(
     r"meuble|meubles|location de vacances|location saisonniere|residence de tourisme|"
     r"village vacances|auberge|ferme auberge|hebergement|hebergements|hebergement insolite|"
     r"accommodation|refuge|chalet|bungalow|mobil home|relais|domaine|"
-    # Patrimoine & lieux de visite
-    r"monument historique|eglise|cathedrale|basilique|abbaye|chateau|manoir|musee|"
-    r"site patrimonial|jardin remarquable|patrimoine|"
-    # Nature & découverte
-    r"site naturel|parc naturel|reserve naturelle|parc|jardin|point de vue|belvedere|panorama|"
-    r"sentier|randonnee|circuit|itineraire|voie verte|piste cyclable|parcours de decouverte|"
-    # Activités touristiques
-    r"visite guidee|activite nautique|loisirs|activite equestre|parc de loisirs|experience touristique|"
-    # Tourisme de mémoire
-    r"memorial|musee de la memoire|cimetiere militaire|champ de bataille|circuit de memoire|site memoriel"
+    # Activités touristiques hors nature/randonnée/musées
+    r"visite guidee|activite nautique|loisirs|activite equestre|experience touristique"
     r")\b"
 )
 
@@ -116,6 +119,16 @@ def env_float(name: str, default: float) -> float:
         return val if val == val and val >= 0 else default
     except ValueError:
         return default
+
+
+def compile_excluded_families_re() -> re.Pattern[str]:
+    custom = clean_text(os.environ.get("TERRITOIRE_TOURISME_EXCLUDE_PATTERN", ""))
+    pattern = custom or DEFAULT_EXCLUDED_FAMILIES_PATTERN
+    try:
+        return re.compile(pattern)
+    except re.error as exc:
+        print(f"[Tourisme DT] Motif d'exclusion invalide ({exc}), repli par défaut.")
+        return re.compile(DEFAULT_EXCLUDED_FAMILIES_PATTERN)
 
 
 def first_value(row: dict[str, str], keys: tuple[str, ...]) -> str:
@@ -217,13 +230,17 @@ def load_external_exclusions(
     return ids, commune_names, names_only
 
 
-def is_relevant_tourism_poi(category_raw: str, name_raw: str) -> bool:
+def is_relevant_tourism_poi(
+    category_raw: str,
+    name_raw: str,
+    excluded_families_re: re.Pattern[str],
+) -> bool:
     cat = norm_text(category_raw)
     name = norm_text(name_raw)
     combined = f"{cat} {name}".strip()
     if not combined:
         return False
-    if EXCLUDE_RE.search(combined):
+    if EXCLUDE_RE.search(combined) or excluded_families_re.search(combined):
         return False
     return bool(INCLUDE_RE.search(combined))
 
@@ -517,6 +534,7 @@ def main() -> int:
         "CLEAR_CACHE", False
     )
     max_age_days = env_float("TERRITOIRE_TOURISME_MAX_AGE_DAYS", 0.0)
+    excluded_families_re = compile_excluded_families_re()
     excluded_ids, excluded_commune_names, excluded_names = load_external_exclusions()
 
     try:
@@ -573,7 +591,7 @@ def main() -> int:
                     cat_raw = first_value(
                         row, ("categories_de_poi", "type", "categorie", "categories")
                     )
-                    if not is_relevant_tourism_poi(cat_raw, nom):
+                    if not is_relevant_tourism_poi(cat_raw, nom, excluded_families_re):
                         filtered_out += 1
                         continue
 
