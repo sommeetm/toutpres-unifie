@@ -1,4 +1,4 @@
-// collectors/tourisme.mjs : Hébergements, gîtes & accueil touristique (DT > OSM > SIRENE filtré)
+// collectors/tourisme.mjs : Hébergements, gîtes & accueil touristique (DT > OSM > SIRENE actif & filtré)
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -89,6 +89,14 @@ function normalizePhoneSafe(raw) {
     return national.replace(/(\d{2})(?=\d)/g, "$1 ").trim();
   }
   return null;
+}
+
+function isActiveSireneRecord(record) {
+  if (!record || typeof record !== "object") return false;
+  const etat = cleanText(record.etat_administratif || "").toUpperCase();
+  if (etat !== "A") return false;
+  if (cleanText(record.date_fermeture || "")) return false;
+  return true;
 }
 
 function isExcludedTourisme(raw = "", nom = "") {
@@ -379,7 +387,7 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
             retries: 1,
             timeoutMs: 12000,
             label: `Tourisme SIRENE ${naf} p.${page}`,
-            cacheNamespace: "tourisme-sirene-v2",
+            cacheNamespace: "tourisme-sirene-v3",
             cacheMaxAgeMs: 24 * 3600 * 1000,
           });
           json = await res.json();
@@ -401,7 +409,8 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
       if (results.length === 0) break;
 
       for (const ent of results) {
-        if (cleanText(ent?.etat_administratif).toUpperCase() !== "A") continue;
+        if (!isActiveSireneRecord(ent)) continue;
+
         const etabs = [
           ...(ent.siege ? [ent.siege] : []),
           ...(Array.isArray(ent.matching_etablissements)
@@ -410,7 +419,8 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
         ];
 
         for (const etab of etabs) {
-          if (cleanText(etab?.etat_administratif).toUpperCase() !== "A") continue;
+          if (!isActiveSireneRecord(etab)) continue;
+
           const siret = cleanText(etab.siret || "");
           if (siret && seenSiret.has(siret)) continue;
 
