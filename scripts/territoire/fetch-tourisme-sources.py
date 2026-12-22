@@ -23,8 +23,9 @@ DATAGOUV_DATASET_API = (
 GEO_DEPT_API = "https://geo.api.gouv.fr/departements"
 USER_AGENT = "toutpres-unifie-territoire/1.0"
 
+SEP = r"[\s.\-/\u00a0\u202f]*"
 PHONE_RE = re.compile(
-    r"(?:(?:\+33|0033)\s*[1-9](?:[\s.\-]?\d{2}){4}|0[1-9](?:[\s.\-]?\d{2}){4})"
+    rf"(?:(?:\+|00)\s*33\s*(?:\(0\))?{SEP}[1-9](?:{SEP}\d{{2}}){{4}}|0[1-9](?:{SEP}\d{{2}}){{4}})"
 )
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 URL_RE = re.compile(r"https?://[^\s|<>\"',;]+", re.IGNORECASE)
@@ -32,21 +33,27 @@ CP_RE = re.compile(r"\b(\d{5}|2[AB]\d{3}|97[1-6]\d{2})\b")
 
 
 def clean_text(val: object) -> str:
-    return re.sub(r"\s+", " ", str(val or "")).strip()
+    return re.sub(r"[\s\u00a0\u202f]+", " ", str(val or "")).strip()
 
 
 def normalize_phone(raw: str) -> str | None:
-    m = PHONE_RE.search(raw or "")
-    if not m:
+    text = str(raw or "")
+    if not text:
         return None
-    digits = re.sub(r"[^\d+]", "", m.group(0))
-    if digits.startswith("+33"):
-        digits = "0" + digits[3:]
-    elif digits.startswith("0033"):
-        digits = "0" + digits[4:]
-    if not re.fullmatch(r"0[1-9]\d{8}", digits):
-        return None
-    return " ".join(digits[i : i + 2] for i in range(0, 10, 2))
+    for m in PHONE_RE.finditer(text):
+        match = m.group(0)
+        digits = re.sub(r"[^\d+]", "", match)
+        if digits.startswith("+330"):
+            digits = "0" + digits[4:]
+        elif digits.startswith("+33"):
+            digits = "0" + digits[3:]
+        elif digits.startswith("00330"):
+            digits = "0" + digits[5:]
+        elif digits.startswith("0033"):
+            digits = "0" + digits[4:]
+        if re.fullmatch(r"0[1-9]\d{8}", digits):
+            return " ".join(digits[i : i + 2] for i in range(0, 10, 2))
+    return None
 
 
 def http_get_bytes(url: str, timeout: int = 60) -> bytes:
@@ -180,8 +187,6 @@ def matches_department(row: dict[str, str], postal: str | None, dept_code: str) 
     if dept_field:
         return dept_field == dept_code
     if postal:
-        if dept_code in {"2A", "2B"}:
-            return postal.startswith(dept_code)
         return postal.startswith(dept_code)
     return False
 
@@ -191,12 +196,16 @@ def extract_contacts(row: dict[str, str]) -> tuple[str | None, str | None, str |
     email = None
     site = None
 
-    priority_keys = [
-        k
-        for k in row
-        if any(t in k for t in ("contacts_du_poi", "contact", "tel", "phone", "mail", "web", "url", "site"))
+    contact_keys = [
+        k for k in row if any(t in k for t in ("contacts_du_poi", "contact", "tel", "phone"))
     ]
-    ordered_keys = priority_keys + [k for k in row if k not in priority_keys]
+    web_keys = [
+        k for k in row if any(t in k for t in ("mail", "web", "url", "site")) and k not in contact_keys
+    ]
+    desc_keys = [k for k in row if "description" in k and k not in contact_keys and k not in web_keys]
+    other_keys = [k for k in row if k not in contact_keys + web_keys + desc_keys]
+
+    ordered_keys = contact_keys + web_keys + desc_keys + other_keys
 
     for key in ordered_keys:
         val = clean_text(row.get(key))
@@ -255,6 +264,7 @@ def main() -> int:
         items = []
         used_url = ""
         scanned_rows = 0
+        contact_samples: list[str] = []
 
         for _, rid, url in candidates[:2]:
             try:
@@ -272,6 +282,10 @@ def main() -> int:
                     )
                     if not nom:
                         continue
+
+                    raw_contact = first_value(row, ("contacts_du_poi",))
+                    if raw_contact and len(contact_samples) < 3:
+                        contact_samples.append(raw_contact[:180])
 
                     phone, email, site = extract_contacts(row)
                     lat = parse_float(first_value(row, ("latitude", "lat", "y")))
@@ -311,6 +325,9 @@ def main() -> int:
             except Exception as exc:
                 print(f"[Tourisme DT] Ressource ignorée ({url}) : {exc}")
                 continue
+
+        if contact_samples:
+            print(f"[Tourisme DT] Aperçu contacts_du_poi : {contact_samples}")
 
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=cache_dir, delete=False) as tf:
             json.dump(items, tf, ensure_ascii=False)
