@@ -6,12 +6,13 @@ import {
   extractEmail,
   extractSiteWeb,
   formatPhoneFr,
+  normalizeKeyPart as norm,
   slugify,
 } from "../lib/formatters.mjs";
 import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
 import { fetchWithRetry, sleep } from "../lib/io.mjs";
 import { resolveCommuneByCoords } from "../lib/commune-resolver.mjs";
-import { norm, km, getText, getJson, parseCsv } from "./culture.mjs";
+import { haversineKm } from "../lib/proximite.mjs";
 
 const LABEL = "Tourisme";
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -25,6 +26,138 @@ const OVERPASS_ENDPOINTS = [
   "https://overpass.kumi.systems/api/interpreter",
 ];
 const overpassDeadEndpoints = new Set();
+
+function km(lat1, lon1, lat2, lon2) {
+  if (
+    typeof lat1 !== "number" ||
+    typeof lon1 !== "number" ||
+    typeof lat2 !== "number" ||
+    typeof lon2 !== "number" ||
+    !Number.isFinite(lat1) ||
+    !Number.isFinite(lon1) ||
+    !Number.isFinite(lat2) ||
+    !Number.isFinite(lon2)
+  ) {
+    return Number.POSITIVE_INFINITY;
+  }
+  return haversineKm(lat1, lon1, lat2, lon2);
+}
+
+async function getText(url, opts = {}) {
+  const fetchOptions = opts.body
+    ? {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+          "User-Agent": "ToutPres-Territoire/1.0",
+        },
+        body: opts.body,
+      }
+    : undefined;
+
+  const res = await fetchWithRetry(url, {
+    retries: opts.retries ?? 2,
+    timeoutMs: opts.timeoutMs ?? 15000,
+    label: opts.label ?? url,
+    ...(fetchOptions ? { fetchOptions } : {}),
+    ...(opts.cacheNamespace ? { cacheNamespace: opts.cacheNamespace } : {}),
+    ...(opts.cacheMaxAgeMs ? { cacheMaxAgeMs: opts.cacheMaxAgeMs } : {}),
+  });
+  return res.text();
+}
+
+async function getJson(url, opts = {}) {
+  const text = await getText(url, opts);
+  const trimmed = text.trim();
+  if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+    throw new Error(
+      `Réponse non-JSON (${trimmed.slice(0, 40).replace(/\s+/g, " ")})`
+    );
+  }
+  return JSON.parse(trimmed);
+}
+
+function parseCsv(content, delimiter = ";") {
+  const lines = String(content || "")
+    .split(/\r?\n/)
+    .filter((l) => l.trim().length > 0);
+  if (lines.length === 0) return [];
+
+  const splitLine = (line) => {
+    const out = [];
+    let cur = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === delimiter && !inQuotes) {
+        out.push(cur);
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur);
+    return out;
+  };
+
+  const firstLine = lines[0];
+  const sep =
+    delimiter === ";" && !firstLine.includes(";") && firstLine.includes(",")
+      ? ","
+      : delimiter;
+
+  const headers = splitLine(firstLine).map((h) => h.trim());
+  if (sep !== delimiter) {
+    const splitWithSep = (line) => {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === sep && !inQuotes) {
+          out.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur);
+      return out;
+    };
+    const h = splitWithSep(firstLine).map((x) => x.trim());
+    return lines.slice(1).map((line) => {
+      const cols = splitWithSep(line);
+      const row = {};
+      h.forEach((key, idx) => {
+        row[key] = cols[idx] ?? "";
+      });
+      return row;
+    });
+  }
+
+  return lines.slice(1).map((line) => {
+    const cols = splitLine(line);
+    const row = {};
+    headers.forEach((h, idx) => {
+      row[h] = cols[idx] ?? "";
+    });
+    return row;
+  });
+}
 
 function formatErrorMessage(err) {
   if (err instanceof Error && err.message) return err.message;
