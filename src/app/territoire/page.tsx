@@ -257,6 +257,9 @@ const COMMERCE_EXCLUDED_UI_RE =
 const CLOSED_LABEL_UI_RE =
   /\b(ferme|fermee|radie|radiee|cessee|cessation|inactif|inactive)\b/i;
 
+const BLOCKED_ONTOLOGY_URL_RE =
+  /^https?:\/\/(?:www\.)?(?:schema\.org|purl\.org|w3\.org)(?:\/|#|$)/i;
+
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -453,7 +456,10 @@ function isNonDiffusibleService(srv: ServiceItem): boolean {
   const combined = normalizeSearch(
     `${srv.nom || ""} ${srv.adresse || ""} ${srv.sousType || ""}`
   );
-  return /\bnon[-\s]?diffusible\b/.test(combined) || CLOSED_LABEL_UI_RE.test(combined);
+  return (
+    /\bnon[-\s]?diffusible\b/.test(combined) ||
+    CLOSED_LABEL_UI_RE.test(combined)
+  );
 }
 
 function resolveSousType(
@@ -816,7 +822,10 @@ function dedupeDisplayServices(
 function normalizeExternalUrl(raw?: string | null): string | null {
   if (!raw) return null;
   const trimmed = raw.trim();
-  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+  if (
+    (trimmed.startsWith("http://") || trimmed.startsWith("https://")) &&
+    !BLOCKED_ONTOLOGY_URL_RE.test(trimmed)
+  ) {
     return trimmed;
   }
   try {
@@ -824,7 +833,8 @@ function normalizeExternalUrl(raw?: string | null): string | null {
     const val = Array.isArray(parsed) ? parsed[0]?.valeur : parsed?.valeur;
     if (
       typeof val === "string" &&
-      (val.startsWith("http://") || val.startsWith("https://"))
+      (val.startsWith("http://") || val.startsWith("https://")) &&
+      !BLOCKED_ONTOLOGY_URL_RE.test(val)
     ) {
       return val;
     }
@@ -3001,7 +3011,7 @@ out center tags;
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {visibleServices.map((srv, idx) => (
                       <ServiceCard
-                        key={srv._canonicalKey || srv.idService || String(idx)}
+                        key={`${srv._canonicalKey || srv.idService || "srv"}-${srv.implantationCommuneInsee || srv.communeOrigineInsee || idx}-${idx}`}
                         srv={srv}
                       />
                     ))}
