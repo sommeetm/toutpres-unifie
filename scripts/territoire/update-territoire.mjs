@@ -218,6 +218,9 @@ function compactServiceForPublic(srv) {
   if (srv.implantationCommuneInsee) item.implantationCommuneInsee = srv.implantationCommuneInsee;
   if (srv.implantationCommuneNom) item.implantationCommuneNom = srv.implantationCommuneNom;
   if (srv.perimetreDesserte) item.perimetreDesserte = srv.perimetreDesserte;
+  if (typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)) {
+    item.distanceKm = srv.distanceKm;
+  }
   if (srv.telephone) item.telephone = srv.telephone;
   if (srv.siteWeb) item.siteWeb = srv.siteWeb;
   if (Array.isArray(srv.horaires) && srv.horaires.length > 0) item.horaires = srv.horaires;
