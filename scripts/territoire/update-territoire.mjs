@@ -18,7 +18,13 @@ import { collectCommerces } from "./collectors/commerces.mjs";
 import { collectMobilite } from "./collectors/mobilite.mjs";
 
 const GEO_BASE = "https://geo.api.gouv.fr";
-const NO_FALLBACK_COLLECTORS = new Set(["commerces", "mobilite"]);
+const STRICT_NO_FALLBACK =
+  String(process.env.TERRITOIRE_NO_FALLBACK_TOURISME ?? "1") !== "0";
+const NO_FALLBACK_COLLECTORS = new Set([
+  "commerces",
+  "mobilite",
+  ...(STRICT_NO_FALLBACK ? ["tourisme"] : []),
+]);
 
 const COLLECTORS = [
   { name: "mairies", run: collectMairies, critical: true, timeoutMs: 300_000 },
@@ -69,7 +75,7 @@ async function fetchJson(url, { retries = 4, timeoutMs = 20000 } = {}) {
       const res = await fetch(url, {
         signal: controller.signal,
         headers: {
-          "User-Agent": "toutpres-unifie-territoire/1.0",
+          "User-Agent": "ToutPres-Territoire/1.0 (contact@sanaterrastudio.org)",
           Accept: "application/json",
         },
       });
@@ -315,7 +321,7 @@ async function processDepartment(deptCode) {
     previousByCollector
   );
 
-  // Repli cache uniquement pour les référentiels non-SIRENE/OSM (pas commerces ni mobilité)
+  // Repli cache uniquement pour les collecteurs autorisés (pas commerces, mobilité, ni tourisme strict)
   for (const col of COLLECTORS) {
     if (col.name === "mairies" || NO_FALLBACK_COLLECTORS.has(col.name)) continue;
     const currentMap = results.get(col.name);
