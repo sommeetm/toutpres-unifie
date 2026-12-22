@@ -67,6 +67,13 @@ def clean_text(val: object) -> str:
     return re.sub(r"[\s\u00a0\u202f]+", " ", str(val or "")).strip()
 
 
+def first_value(row: dict[str, str], keys: tuple[str, ...]) -> str:
+    for k in keys:
+        if k in row and clean_text(row[k]):
+            return clean_text(row[k])
+    return ""
+
+
 def extract_insee(row: dict[str, str]) -> str | None:
     raw = first_value(
         row, ("insee", "code_insee", "codeinsee", "commune_insee", "code_commune")
@@ -159,7 +166,10 @@ def pick_datatourisme_resources(region_code: str | None) -> list[tuple[int, str,
         rid = clean_text(res.get("id") or title or url)
         score = 10 if "csv" in fmt or ".csv" in haystack else 5
 
-        if reg_slug and (reg_slug in haystack.replace("_", "-") or (region_code and region_code in haystack)):
+        if reg_slug and (
+            reg_slug in haystack.replace("_", "-")
+            or (region_code and region_code in haystack)
+        ):
             score += 100
         elif "reg-" not in haystack:
             score += 20
@@ -208,7 +218,9 @@ def iter_csv_rows(export_path: Path):
             csv_names = [n for n in zf.namelist() if n.lower().endswith(".csv")]
             for name in csv_names:
                 with zf.open(name, "r") as raw_bin:
-                    text_stream = io.TextIOWrapper(raw_bin, encoding="utf-8-sig", errors="replace")
+                    text_stream = io.TextIOWrapper(
+                        raw_bin, encoding="utf-8-sig", errors="replace"
+                    )
                     yield from iter_csv_stream_rows(text_stream)
     elif suffix == ".gz":
         with gzip.open(export_path, "rt", encoding="utf-8-sig", errors="replace") as gf:
@@ -216,13 +228,6 @@ def iter_csv_rows(export_path: Path):
     else:
         with export_path.open("r", encoding="utf-8-sig", errors="replace") as f:
             yield from iter_csv_stream_rows(f)
-
-
-def first_value(row: dict[str, str], keys: tuple[str, ...]) -> str:
-    for k in keys:
-        if k in row and clean_text(row[k]):
-            return clean_text(row[k])
-    return ""
 
 
 def parse_cp_and_city(row: dict[str, str]) -> tuple[str | None, str | None]:
