@@ -385,138 +385,186 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
   const items = [];
   const seenSiret = new Set();
 
+  const ingestResults = (results, fallbackNaf = "") => {
+    for (const ent of results) {
+      if (!isUniteLegaleActive(ent)) continue;
+
+      const etabs = [
+        ...(ent.siege ? [ent.siege] : []),
+        ...(Array.isArray(ent.matching_etablissements)
+          ? ent.matching_etablissements
+          : []),
+      ];
+
+      for (const etab of etabs) {
+        if (!isEtablissementActive(etab, ent)) continue;
+        if (fallbackNaf && !isAllowedSireneCommerceNaf(etab, ent)) continue;
+
+        const siret = cleanText(etab.siret || "");
+        if (siret && seenSiret.has(siret)) continue;
+
+        const enseignes = Array.isArray(etab.liste_enseignes)
+          ? etab.liste_enseignes.map((e) => cleanText(e)).filter(Boolean)
+          : [];
+        const enseigne =
+          enseignes[0] ||
+          cleanText(etab.enseigne_1 || etab.nom_commercial || "");
+        const nom = cleanText(
+          enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
+        );
+        const nafCode = cleanText(
+          etab.activite_principale || ent.activite_principale || fallbackNaf
+        );
+        const type = classifyCommerceType({ nom, naf: nafCode });
+        if (!type || !ALLOWED_COMMERCE_TYPES.has(type)) continue;
+
+        const lat = Number(etab.latitude);
+        const lon = Number(etab.longitude);
+        const commune = resolveCommune(
+          {
+            codeInsee: etab.commune || ent.siege?.commune,
+            postcode: etab.code_postal,
+            city: etab.libelle_commune,
+            lat: Number.isFinite(lat) ? lat : null,
+            lon: Number.isFinite(lon) ? lon : null,
+          },
+          communesBase,
+          communesByCode
+        );
+        if (!commune) continue;
+        const communeCode = getCommuneCode(commune);
+
+        if (siret) seenSiret.add(siret);
+        const cp = cleanText(etab.code_postal) || commune.codePostal;
+        const adresse =
+          cleanText(etab.adresse || "") || `${cp} ${commune.nom}`.trim();
+        const id = siret
+          ? `sirene-commerce-${siret}`
+          : `sirene-commerce-${communeCode}-${slugify(nom)}`;
+
+        items.push({
+          id,
+          idService: siret ? `siret:${siret}` : id,
+          categorie: "Commerces de proximité",
+          type,
+          sousType: sousTypeLabel(type, nafCode),
+          nom,
+          commune: commune.nom,
+          codeInsee: communeCode,
+          codePostal: cp,
+          adresse,
+          implantationCommuneInsee: communeCode,
+          implantationCommuneNom: commune.nom,
+          epciCode: commune.epciCode || null,
+          communeStrict: true,
+          distanceKm: 0,
+          etatUniteLegale: "A",
+          etatAdministratif: "A",
+          dateFermeture: null,
+          gestionnaire:
+            cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
+          telephone: normalizePhoneSafe(
+            pickRawPhone(etab) || pickRawPhone(ent)
+          ),
+          email: null,
+          siteWeb: null,
+          latitude: Number.isFinite(lat) ? lat : commune.lat,
+          longitude: Number.isFinite(lon) ? lon : commune.lon,
+          siret: siret || null,
+          source: {
+            type: "sirene",
+            url: siret
+              ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
+              : "https://recherche-entreprises.api.gouv.fr/",
+          },
+          sources: [
+            {
+              type: "sirene",
+              url: siret
+                ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
+                : "https://recherche-entreprises.api.gouv.fr/",
+              dateCollecte: COLLECT_DATE,
+            },
+          ],
+          dateCollecte: COLLECT_DATE,
+        });
+      }
+    }
+  };
+
   for (const naf of COMMERCE_NAF_PREFIXES) {
     for (let page = 1; page <= 40; page++) {
-      try {
-        const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=${encodeURIComponent(
-          naf
-        )}&departement=${encodeURIComponent(
-          deptCode
-        )}&etat_administratif=A&per_page=25&page=${page}`;
-        const res = await fetchWithRetry(url, {
-          retries: 2,
-          timeoutMs: 12000,
-          label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
-          cacheNamespace: "sirene-commerces-v7",
-          cacheMaxAgeMs: 24 * 3600 * 1000,
-        });
-        const json = await res.json();
-        const results = Array.isArray(json?.results) ? json.results : [];
-        if (results.length === 0) break;
-
-        for (const ent of results) {
-          if (!isUniteLegaleActive(ent)) continue;
-
-          const etabs = [
-            ...(ent.siege ? [ent.siege] : []),
-            ...(Array.isArray(ent.matching_etablissements)
-              ? ent.matching_etablissements
-              : []),
-          ];
-
-          for (const etab of etabs) {
-            if (!isEtablissementActive(etab, ent)) continue;
-            if (!isAllowedSireneCommerceNaf(etab, ent)) continue;
-
-            const siret = cleanText(etab.siret || "");
-            if (siret && seenSiret.has(siret)) continue;
-
-            const enseignes = Array.isArray(etab.liste_enseignes)
-              ? etab.liste_enseignes.map((e) => cleanText(e)).filter(Boolean)
-              : [];
-            const enseigne =
-              enseignes[0] ||
-              cleanText(etab.enseigne_1 || etab.nom_commercial || "");
-            const nom = cleanText(
-              enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
-            );
-            const nafCode = cleanText(
-              etab.activite_principale || ent.activite_principale || naf
-            );
-            const type = classifyCommerceType({ nom, naf: nafCode });
-            if (!type || !ALLOWED_COMMERCE_TYPES.has(type)) continue;
-
-            const lat = Number(etab.latitude);
-            const lon = Number(etab.longitude);
-            const commune = resolveCommune(
-              {
-                codeInsee: etab.commune || ent.siege?.commune,
-                postcode: etab.code_postal,
-                city: etab.libelle_commune,
-                lat: Number.isFinite(lat) ? lat : null,
-                lon: Number.isFinite(lon) ? lon : null,
-              },
-              communesBase,
-              communesByCode
-            );
-            if (!commune) continue;
-            const communeCode = getCommuneCode(commune);
-
-            if (siret) seenSiret.add(siret);
-            const cp = cleanText(etab.code_postal) || commune.codePostal;
-            const adresse =
-              cleanText(etab.adresse || "") || `${cp} ${commune.nom}`.trim();
-            const id = siret
-              ? `sirene-commerce-${siret}`
-              : `sirene-commerce-${communeCode}-${slugify(nom)}`;
-
-            items.push({
-              id,
-              idService: siret ? `siret:${siret}` : id,
-              categorie: "Commerces de proximité",
-              type,
-              sousType: sousTypeLabel(type, nafCode),
-              nom,
-              commune: commune.nom,
-              codeInsee: communeCode,
-              codePostal: cp,
-              adresse,
-              implantationCommuneInsee: communeCode,
-              implantationCommuneNom: commune.nom,
-              epciCode: commune.epciCode || null,
-              communeStrict: true,
-              distanceKm: 0,
-              etatUniteLegale: "A",
-              etatAdministratif: "A",
-              dateFermeture: null,
-              gestionnaire:
-                cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
-              telephone: normalizePhoneSafe(
-                pickRawPhone(etab) || pickRawPhone(ent)
-              ),
-              email: null,
-              siteWeb: null,
-              latitude: Number.isFinite(lat) ? lat : commune.lat,
-              longitude: Number.isFinite(lon) ? lon : commune.lon,
-              siret: siret || null,
-              source: {
-                type: "sirene",
-                url: siret
-                  ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
-                  : "https://recherche-entreprises.api.gouv.fr/",
-              },
-              sources: [
-                {
-                  type: "sirene",
-                  url: siret
-                    ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
-                    : "https://recherche-entreprises.api.gouv.fr/",
-                  dateCollecte: COLLECT_DATE,
-                },
-              ],
-              dateCollecte: COLLECT_DATE,
-            });
+      let succeeded = false;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=${encodeURIComponent(
+            naf
+          )}&departement=${encodeURIComponent(
+            deptCode
+          )}&etat_administratif=A&per_page=25&page=${page}`;
+          const res = await fetchWithRetry(url, {
+            retries: 1,
+            timeoutMs: 12000,
+            label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
+            cacheNamespace: "sirene-commerces-v8",
+            cacheMaxAgeMs: 24 * 3600 * 1000,
+          });
+          const json = await res.json();
+          const results = Array.isArray(json?.results) ? json.results : [];
+          succeeded = true;
+          if (results.length === 0) {
+            page = 999;
+            break;
+          }
+          ingestResults(results, naf);
+          if (results.length < 25) {
+            page = 999;
+          }
+          break;
+        } catch (err) {
+          const msg = formatErrorMessage(err);
+          console.warn(
+            `[Commerces SIRENE] ${naf} p.${page} (essai ${attempt}/2) : ${msg}`
+          );
+          if (attempt < 2) {
+            await sleep(1500);
           }
         }
-
-        if (results.length < 25) break;
-        await sleep(120);
-      } catch (err) {
-        console.warn(
-          `[Commerces SIRENE] ${naf} p.${page} : ${formatErrorMessage(err)}`
-        );
-        break;
       }
+      if (!succeeded) break;
+      await sleep(300);
+    }
+  }
+
+  // Passe de secours ciblée sur les enseignes de supérettes (contourne la troncature pagination NAF)
+  const enseigneQueries = [
+    "coccimarket",
+    "cocci market",
+    "proxi",
+    "vival",
+    "spar",
+    "8 a huit",
+  ];
+  for (const q of enseigneQueries) {
+    try {
+      const url = `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(
+        q
+      )}&departement=${encodeURIComponent(deptCode)}&etat_administratif=A&per_page=25&page=1`;
+      const res = await fetchWithRetry(url, {
+        retries: 1,
+        timeoutMs: 12000,
+        label: `SIRENE Commerces enseigne (${deptCode}, q=${q})`,
+        cacheNamespace: "sirene-commerces-enseignes-v1",
+        cacheMaxAgeMs: 24 * 3600 * 1000,
+      });
+      const json = await res.json();
+      const results = Array.isArray(json?.results) ? json.results : [];
+      if (results.length > 0) ingestResults(results);
+      await sleep(300);
+    } catch (err) {
+      console.warn(
+        `[Commerces SIRENE enseigne] q=${q} : ${formatErrorMessage(err)}`
+      );
     }
   }
 
