@@ -42,9 +42,11 @@ export function ServiceCard({ srv }: { srv: ServiceItem }) {
   const cat = CATEGORIES.find((c) => c.id === srv.category) ?? CATEGORIES[0];
   const telDigits = srv.telephone ? srv.telephone.replace(/[^+\d]/g, "") : "";
   const telHref = telDigits.length >= 8 ? `tel:${telDigits}` : null;
-  const mapsUrl = `${territoryConfig.endpoints.googleMapsSearch}?api=1&query=${encodeURIComponent(
-    srv.adresse ? `${srv.nom}, ${srv.adresse}` : `${srv.nom}, ${srv.commune}`
-  )}`;
+  const query = srv.adresse ? `${srv.nom}, ${srv.adresse}` : `${srv.nom}, ${srv.commune}`;
+  const baseMaps = territoryConfig.endpoints.googleMapsSearch;
+  const mapsUrl = baseMaps.includes("query=")
+    ? `${baseMaps}${encodeURIComponent(query)}`
+    : `${baseMaps}?api=1&query=${encodeURIComponent(query)}`;
 
   return (
     <article className="rounded-card bg-surface border border-line p-5 shadow-card space-y-3">
