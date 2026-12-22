@@ -28,6 +28,7 @@ PHONE_RE = re.compile(
 )
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 URL_RE = re.compile(r"https?://[^\s|<>\"',;]+", re.IGNORECASE)
+CP_RE = re.compile(r"\b(\d{5}|2[AB]\d{3}|97[1-6]\d{2})\b")
 
 
 def clean_text(val: object) -> str:
@@ -72,14 +73,15 @@ def resolve_region_code(dept_code: str) -> str | None:
 
 
 def pick_datatourisme_resources(region_code: str | None) -> list[tuple[int, str, str]]:
-    """Retourne les ressources candidates triées par pertinence."""
+    """Retourne les ressources CSV/ZIP correspondant à la région (ou national en repli)."""
     meta = json.loads(http_get_bytes(DATAGOUV_DATASET_API, timeout=30).decode("utf-8"))
     resources = meta.get("resources") if isinstance(meta, dict) else []
     if not isinstance(resources, list):
         return []
 
-    candidates: list[tuple[int, str, str]] = []
-    reg_slug = f"reg-{region_code}" if region_code else ""
+    regional: list[tuple[int, str, str]] = []
+    national: list[tuple[int, str, str]] = []
+    reg_slug = f"reg-{region_code.lower()}" if region_code else ""
 
     for res in resources:
         if not isinstance(res, dict):
@@ -92,18 +94,18 @@ def pick_datatourisme_resources(region_code: str | None) -> list[tuple[int, str,
         if fmt not in {"csv", "zip"} and ".csv" not in url.lower() and ".zip" not in url.lower():
             continue
 
-        score = 0
-        if reg_slug and (reg_slug in url.lower() or reg_slug in title):
-            score += 100
-        if "datatourisme" in url.lower() or "poi" in title:
-            score += 10
-        if "csv" in fmt or url.lower().endswith(".csv"):
-            score += 5
+        haystack = f"{url.lower()} {title}"
         rid = clean_text(res.get("id") or title or url)
-        candidates.append((score, rid, url))
+        score = 10 if ".csv" in haystack or "csv" in fmt else 5
 
-    candidates.sort(key=lambda x: x[0], reverse=True)
-    return candidates
+        if reg_slug and f"-{reg_slug}" in haystack.replace("_", "-"):
+            regional.append((score + 100, rid, url))
+        elif "reg-" not in haystack:
+            national.append((score, rid, url))
+
+    regional.sort(key=lambda x: x[0], reverse=True)
+    national.sort(key=lambda x: x[0], reverse=True)
+    return regional if regional else national
 
 
 def download_cached_export(rid: str, url: str, cache_dir: Path) -> Path:
@@ -135,7 +137,7 @@ def iter_csv_rows(export_path: Path):
     reader = csv.DictReader(io.StringIO(raw), delimiter=delimiter)
     if reader.fieldnames:
         cols = [clean_text(c).lower() for c in reader.fieldnames if c]
-        print(f"[Tourisme DT] Colonnes CSV ({export_path.name}) : {', '.join(cols[:20])}")
+        print(f"[Tourisme DT] Colonnes CSV ({export_path.name}) : {', '.join(cols)}")
 
     for row in reader:
         if isinstance(row, dict):
@@ -149,13 +151,50 @@ def first_value(row: dict[str, str], keys: tuple[str, ...]) -> str:
     return ""
 
 
+def parse_cp_and_city(row: dict[str, str]) -> tuple[str | None, str | None]:
+    postal = first_value(row, ("postalcode", "code_postal", "cp")) or None
+    city = first_value(row, ("city", "commune", "nom_commune")) or None
+
+    combo = first_value(row, ("code_postal_et_commune",))
+    if combo:
+        m = CP_RE.search(combo)
+        if m:
+            postal = postal or m.group(1)
+            rest = clean_text(combo[m.end() :])
+            if rest and not city:
+                city = rest
+        elif not city:
+            city = combo
+
+    return postal, city
+
+
+def matches_department(row: dict[str, str], postal: str | None, dept_code: str) -> bool:
+    insee = first_value(
+        row, ("insee", "code_insee", "codeinsee", "commune_insee", "code_commune")
+    )
+    dept_field = first_value(row, ("departement", "code_departement", "dept"))
+
+    if insee:
+        return insee.startswith(dept_code)
+    if dept_field:
+        return dept_field == dept_code
+    if postal:
+        if dept_code in {"2A", "2B"}:
+            return postal.startswith(dept_code)
+        return postal.startswith(dept_code)
+    return False
+
+
 def extract_contacts(row: dict[str, str]) -> tuple[str | None, str | None, str | None]:
     phone = None
     email = None
     site = None
 
     priority_keys = [
-        k for k in row if any(t in k for t in ("contact", "tel", "phone", "mail", "web", "url", "site"))
+        k
+        for k in row
+        if any(t in k for t in ("contacts_du_poi", "contact", "tel", "phone", "mail", "web", "url", "site"))
     ]
     ordered_keys = priority_keys + [k for k in row if k not in priority_keys]
 
@@ -217,29 +256,19 @@ def main() -> int:
         used_url = ""
         scanned_rows = 0
 
-        for _, rid, url in candidates[:3]:
+        for _, rid, url in candidates[:2]:
             try:
                 export_path = download_cached_export(rid, url, cache_dir)
                 used_url = url
                 batch_items = []
                 for row in iter_csv_rows(export_path):
                     scanned_rows += 1
-                    insee = first_value(
-                        row, ("insee", "code_insee", "codeinsee", "commune_insee", "code_commune")
-                    )
-                    postal = first_value(row, ("postalcode", "code_postal", "cp"))
-                    dept_field = first_value(row, ("departement", "code_departement", "dept"))
-
-                    matches_dept = (
-                        insee.startswith(dept_code)
-                        or dept_field == dept_code
-                        or (not insee and not dept_field and postal.startswith(dept_code))
-                    )
-                    if not matches_dept:
+                    postal, city = parse_cp_and_city(row)
+                    if not matches_department(row, postal, dept_code):
                         continue
 
                     nom = first_value(
-                        row, ("label", "nom", "name", "titre", "nom_du_poi", "nom_poi")
+                        row, ("nom_du_poi", "label", "nom", "name", "titre", "nom_poi")
                     )
                     if not nom:
                         continue
@@ -247,17 +276,25 @@ def main() -> int:
                     phone, email, site = extract_contacts(row)
                     lat = parse_float(first_value(row, ("latitude", "lat", "y")))
                     lon = parse_float(first_value(row, ("longitude", "lon", "lng", "x")))
+                    insee = first_value(
+                        row, ("insee", "code_insee", "codeinsee", "commune_insee", "code_commune")
+                    )
 
                     batch_items.append(
                         {
-                            "id": first_value(row, ("id", "uri", "identifiant")) or None,
+                            "id": first_value(
+                                row, ("uri_id_du_poi", "id", "uri", "identifiant")
+                            )
+                            or None,
                             "nom": nom,
                             "type": first_value(
-                                row, ("type", "categories_de_poi", "categorie", "categories")
+                                row, ("categories_de_poi", "type", "categorie", "categories")
                             ),
-                            "adresse": first_value(row, ("street", "adresse", "adresse_postale")),
-                            "codePostal": postal or None,
-                            "commune": first_value(row, ("city", "commune", "nom_commune")) or None,
+                            "adresse": first_value(
+                                row, ("adresse_postale", "street", "adresse")
+                            ),
+                            "codePostal": postal,
+                            "commune": city,
                             "codeInsee": insee or None,
                             "latitude": lat,
                             "longitude": lon,
