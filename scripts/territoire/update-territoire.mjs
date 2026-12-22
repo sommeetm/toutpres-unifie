@@ -199,7 +199,10 @@ function compactSource(src) {
   if (typeof src === "object") {
     const out = {};
     if (src.type) out.type = src.type;
+    if (src.id) out.id = src.id;
     if (src.url) out.url = src.url;
+    if (src.dateConsultation) out.dateConsultation = src.dateConsultation;
+    if (src.dateMiseAJour) out.dateMiseAJour = src.dateMiseAJour;
     return Object.keys(out).length ? out : undefined;
   }
   return undefined;
@@ -209,9 +212,14 @@ function compactServiceForPublic(srv) {
   const item = {};
   if (srv.idService || srv.id) item.idService = srv.idService || srv.id;
   if (srv.categorie) item.categorie = srv.categorie;
+  if (srv.family) item.family = srv.family;
   if (srv.type) item.type = srv.type;
   if (srv.sousType) item.sousType = srv.sousType;
   if (srv.nom) item.nom = srv.nom;
+  if (srv.nomCommercial) item.nomCommercial = srv.nomCommercial;
+  if (srv.raisonSociale) item.raisonSociale = srv.raisonSociale;
+  if (typeof srv.nomVerifie === "boolean") item.nomVerifie = srv.nomVerifie;
+  if (srv.description) item.description = srv.description;
   if (srv.adresse) item.adresse = srv.adresse;
   if (srv.siret) item.siret = srv.siret;
   if (srv.rpps) item.rpps = srv.rpps;
@@ -223,8 +231,16 @@ function compactServiceForPublic(srv) {
   }
   if (srv.telephone) item.telephone = srv.telephone;
   if (srv.siteWeb) item.siteWeb = srv.siteWeb;
+  if (srv.reservationUrl) item.reservationUrl = srv.reservationUrl;
+  if (srv.accessibilite) item.accessibilite = srv.accessibilite;
   if (Array.isArray(srv.horaires) && srv.horaires.length > 0) item.horaires = srv.horaires;
   if (srv.horairesTexte) item.horairesTexte = srv.horairesTexte;
+  if (srv.periodeOuverture) item.periodeOuverture = srv.periodeOuverture;
+  if (srv.statutActivite) item.statutActivite = srv.statutActivite;
+  if (srv.niveauConfiance) item.niveauConfiance = srv.niveauConfiance;
+  if (srv.dateDerniereVerification) {
+    item.dateDerniereVerification = srv.dateDerniereVerification;
+  }
   if (srv.collectiviteCompetente) item.collectiviteCompetente = srv.collectiviteCompetente;
   if (srv.gestionnaire) item.gestionnaire = srv.gestionnaire;
   if (srv.collecteur) item.collecteur = srv.collecteur;
