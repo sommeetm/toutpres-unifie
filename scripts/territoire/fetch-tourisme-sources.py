@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import csv
+import gzip
 import io
 import json
 import os
@@ -22,7 +23,7 @@ DATAGOUV_DATASET_API = (
     "datatourisme-la-plateforme-nationale-des-donnees-touristiques/"
 )
 GEO_DEPT_API = "https://geo.api.gouv.fr/departements"
-USER_AGENT = "toutpres-unifie-territoire/1.0"
+USER_AGENT = "ToutPres-Territoire/1.0 (contact@sanaterrastudio.org)"
 
 SEP = r"[\s.\-/\u00a0\u202f]*"
 PHONE_RE = re.compile(
@@ -40,11 +41,12 @@ EXCLUDE_RE = re.compile(
 )
 
 INCLUDE_RE = re.compile(
-    r"\b(hotel|hotels|camping|campings|aire de camping|gite|gites|chambre d hote|"
-    r"chambres d hote|meuble|meubles|residence de tourisme|village vacances|"
-    r"auberge|hebergement|hebergements|refuge|chalet|bungalow|mobil home|"
+    r"\b(hotel|hotels|camping|campings|camp site|caravanning|gite|gites|chambre d hote|"
+    r"chambres d hote|guest house|meuble|meubles|residence de tourisme|village vacances|"
+    r"auberge|hebergement|hebergements|accommodation|refuge|chalet|bungalow|mobil home|"
     r"office de tourisme|offices de tourisme|maison du tourisme|syndicat d initiative|"
-    r"point info tourisme|point d accueil|accueil touristique|bureau d information)\b"
+    r"point info tourisme|point d accueil|accueil touristique|bureau d information|"
+    r"tourist information)\b"
 )
 
 
@@ -68,7 +70,9 @@ def is_relevant_tourism_poi(category_raw: str, name_raw: str) -> bool:
     combined = f"{cat} {name}".strip()
     if not combined:
         return False
-    if EXCLUDE_RE.search(cat) or (EXCLUDE_RE.search(name) and not INCLUDE_RE.search(cat)):
+    if EXCLUDE_RE.search(cat) and not INCLUDE_RE.search(cat):
+        return False
+    if EXCLUDE_RE.search(name) and not INCLUDE_RE.search(combined):
         return False
     return bool(INCLUDE_RE.search(combined))
 
@@ -122,8 +126,7 @@ def pick_datatourisme_resources(region_code: str | None) -> list[tuple[int, str,
     if not isinstance(resources, list):
         return []
 
-    regional: list[tuple[int, str, str]] = []
-    national: list[tuple[int, str, str]] = []
+    scored: list[tuple[int, str, str]] = []
     reg_slug = f"reg-{region_code.lower()}" if region_code else ""
 
     for res in resources:
@@ -134,26 +137,36 @@ def pick_datatourisme_resources(region_code: str | None) -> list[tuple[int, str,
         title = clean_text(res.get("title")).lower()
         if not url:
             continue
-        if fmt not in {"csv", "zip"} and ".csv" not in url.lower() and ".zip" not in url.lower():
+        haystack = f"{url.lower()} {title}"
+        if fmt not in {"csv", "zip", "gz", "csv.gz"} and not any(
+            ext in haystack for ext in (".csv", ".zip", ".gz")
+        ):
             continue
 
-        haystack = f"{url.lower()} {title}"
         rid = clean_text(res.get("id") or title or url)
-        score = 10 if ".csv" in haystack or "csv" in fmt else 5
+        score = 10 if "csv" in fmt or ".csv" in haystack else 5
 
-        if reg_slug and f"-{reg_slug}" in haystack.replace("_", "-"):
-            regional.append((score + 100, rid, url))
+        if reg_slug and (reg_slug in haystack.replace("_", "-") or region_code in haystack):
+            score += 100
         elif "reg-" not in haystack:
-            national.append((score, rid, url))
+            score += 20
 
-    regional.sort(key=lambda x: x[0], reverse=True)
-    national.sort(key=lambda x: x[0], reverse=True)
-    return regional if regional else national
+        scored.append((score, rid, url))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return scored
 
 
 def download_cached_export(rid: str, url: str, cache_dir: Path) -> Path:
     safe_name = re.sub(r"[^A-Za-z0-9._-]+", "_", rid)[:80]
-    ext = ".zip" if url.lower().endswith(".zip") else ".csv"
+    lower_url = url.lower()
+    if lower_url.endswith(".zip"):
+        ext = ".zip"
+    elif lower_url.endswith(".gz") or lower_url.endswith(".csv.gz"):
+        ext = ".csv.gz"
+    else:
+        ext = ".csv"
+
     target = cache_dir / f"dt-export-{safe_name}{ext}"
     if target.exists() and target.stat().st_size > 0:
         return target
@@ -165,22 +178,29 @@ def download_cached_export(rid: str, url: str, cache_dir: Path) -> Path:
     return target
 
 
-def iter_csv_rows(export_path: Path):
-    if export_path.suffix.lower() == ".zip":
-        with zipfile.ZipFile(export_path, "r") as zf:
-            csv_names = [n for n in zf.namelist() if n.lower().endswith(".csv")]
-            if not csv_names:
-                return
-            raw = zf.read(csv_names[0]).decode("utf-8-sig", errors="replace")
-    else:
-        raw = export_path.read_text(encoding="utf-8-sig", errors="replace")
-
+def iter_csv_text_rows(raw: str):
     sample = raw[:4096]
     delimiter = ";" if sample.count(";") > sample.count(",") else ","
     reader = csv.DictReader(io.StringIO(raw), delimiter=delimiter)
     for row in reader:
         if isinstance(row, dict):
             yield {clean_text(k).lower(): v for k, v in row.items() if k}
+
+
+def iter_csv_rows(export_path: Path):
+    suffix = export_path.suffix.lower()
+    if suffix == ".zip":
+        with zipfile.ZipFile(export_path, "r") as zf:
+            csv_names = [n for n in zf.namelist() if n.lower().endswith(".csv")]
+            for name in csv_names:
+                raw = zf.read(name).decode("utf-8-sig", errors="replace")
+                yield from iter_csv_text_rows(raw)
+    elif suffix == ".gz":
+        with gzip.open(export_path, "rt", encoding="utf-8-sig", errors="replace") as gf:
+            yield from iter_csv_text_rows(gf.read())
+    else:
+        raw = export_path.read_text(encoding="utf-8-sig", errors="replace")
+        yield from iter_csv_text_rows(raw)
 
 
 def first_value(row: dict[str, str], keys: tuple[str, ...]) -> str:
@@ -250,7 +270,10 @@ def extract_contacts(row: dict[str, str]) -> tuple[str | None, str | None, str |
         if not site:
             for m_url in URL_RE.finditer(val):
                 candidate = m_url.group(0).rstrip(").]>")
-                if "mailto:" in candidate.lower():
+                low = candidate.lower()
+                if "mailto:" in low or any(
+                    host in low for host in ("facebook.com", "instagram.com", "twitter.com", "x.com")
+                ):
                     continue
                 site = candidate
                 break
@@ -288,7 +311,7 @@ def main() -> int:
         region_code = resolve_region_code(dept_code)
         candidates = pick_datatourisme_resources(region_code)
         if not candidates:
-            print(f"[Tourisme DT] Aucune ressource CSV trouvée pour dept={dept_code}.")
+            print(f"[Tourisme DT] Aucune ressource CSV/ZIP trouvée pour dept={dept_code}.")
             return 0
 
         items = []
@@ -296,7 +319,7 @@ def main() -> int:
         scanned_rows = 0
         filtered_out = 0
 
-        for _, rid, url in candidates[:2]:
+        for _, rid, url in candidates[:3]:
             try:
                 export_path = download_cached_export(rid, url, cache_dir)
                 used_url = url
@@ -326,6 +349,9 @@ def main() -> int:
                     insee = first_value(
                         row, ("insee", "code_insee", "codeinsee", "commune_insee", "code_commune")
                     )
+                    horaires_txt = first_value(
+                        row, ("ouverture", "horaires", "opening_hours", "periodes_d_ouverture")
+                    )
 
                     batch_items.append(
                         {
@@ -346,6 +372,7 @@ def main() -> int:
                             "telephone": phone,
                             "email": email,
                             "siteWeb": site,
+                            "horairesTexte": horaires_txt or None,
                             "sourceUrl": url,
                         }
                     )
