@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pré-collecte Tourisme (DATAtourisme) multi-départements sans valeurs en dur."""
+"""Pré-collecte Tourisme (DATAtourisme) : hébergements & accueil uniquement, sans valeurs en dur."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import os
 import re
 import sys
 import tempfile
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -31,9 +32,45 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 URL_RE = re.compile(r"https?://[^\s|<>\"',;]+", re.IGNORECASE)
 CP_RE = re.compile(r"\b(\d{5}|2[AB]\d{3}|97[1-6]\d{2})\b")
 
+EXCLUDE_RE = re.compile(
+    r"\b(circuit|circuits|itineraire|itineraires|randonnee|rando|sentier|voie verte|"
+    r"piste cyclable|boucle|parcours|promenade|belvedere|point de vue|panorama|"
+    r"cascade|gorge|falaise|plage|foret|parc naturel|reserve naturelle|monument|"
+    r"abbaye|chateau|ruine|vestige|site naturel|attraction|loisir|parc d attraction)\b"
+)
+
+INCLUDE_RE = re.compile(
+    r"\b(hotel|hotels|camping|campings|aire de camping|gite|gites|chambre d hote|"
+    r"chambres d hote|meuble|meubles|residence de tourisme|village vacances|"
+    r"auberge|hebergement|hebergements|refuge|chalet|bungalow|mobil home|"
+    r"office de tourisme|offices de tourisme|maison du tourisme|syndicat d initiative|"
+    r"point info tourisme|point d accueil|accueil touristique|bureau d information)\b"
+)
+
+
+def strip_accents(text: str) -> str:
+    norm = unicodedata.normalize("NFD", text)
+    return "".join(ch for ch in norm if unicodedata.category(ch) != "Mn")
+
+
+def norm_text(val: object) -> str:
+    cleaned = re.sub(r"[\s\u00a0\u202f]+", " ", str(val or "")).strip().lower()
+    return re.sub(r"[^a-z0-9]+", " ", strip_accents(cleaned)).strip()
+
 
 def clean_text(val: object) -> str:
     return re.sub(r"[\s\u00a0\u202f]+", " ", str(val or "")).strip()
+
+
+def is_relevant_tourism_poi(category_raw: str, name_raw: str) -> bool:
+    cat = norm_text(category_raw)
+    name = norm_text(name_raw)
+    combined = f"{cat} {name}".strip()
+    if not combined:
+        return False
+    if EXCLUDE_RE.search(cat) or (EXCLUDE_RE.search(name) and not INCLUDE_RE.search(cat)):
+        return False
+    return bool(INCLUDE_RE.search(combined))
 
 
 def normalize_phone(raw: str) -> str | None:
@@ -80,7 +117,6 @@ def resolve_region_code(dept_code: str) -> str | None:
 
 
 def pick_datatourisme_resources(region_code: str | None) -> list[tuple[int, str, str]]:
-    """Retourne les ressources CSV/ZIP correspondant à la région (ou national en repli)."""
     meta = json.loads(http_get_bytes(DATAGOUV_DATASET_API, timeout=30).decode("utf-8"))
     resources = meta.get("resources") if isinstance(meta, dict) else []
     if not isinstance(resources, list):
@@ -142,10 +178,6 @@ def iter_csv_rows(export_path: Path):
     sample = raw[:4096]
     delimiter = ";" if sample.count(";") > sample.count(",") else ","
     reader = csv.DictReader(io.StringIO(raw), delimiter=delimiter)
-    if reader.fieldnames:
-        cols = [clean_text(c).lower() for c in reader.fieldnames if c]
-        print(f"[Tourisme DT] Colonnes CSV ({export_path.name}) : {', '.join(cols)}")
-
     for row in reader:
         if isinstance(row, dict):
             yield {clean_text(k).lower(): v for k, v in row.items() if k}
@@ -205,9 +237,7 @@ def extract_contacts(row: dict[str, str]) -> tuple[str | None, str | None, str |
     desc_keys = [k for k in row if "description" in k and k not in contact_keys and k not in web_keys]
     other_keys = [k for k in row if k not in contact_keys + web_keys + desc_keys]
 
-    ordered_keys = contact_keys + web_keys + desc_keys + other_keys
-
-    for key in ordered_keys:
+    for key in contact_keys + web_keys + desc_keys + other_keys:
         val = clean_text(row.get(key))
         if not val:
             continue
@@ -264,7 +294,7 @@ def main() -> int:
         items = []
         used_url = ""
         scanned_rows = 0
-        contact_samples: list[str] = []
+        filtered_out = 0
 
         for _, rid, url in candidates[:2]:
             try:
@@ -283,9 +313,12 @@ def main() -> int:
                     if not nom:
                         continue
 
-                    raw_contact = first_value(row, ("contacts_du_poi",))
-                    if raw_contact and len(contact_samples) < 3:
-                        contact_samples.append(raw_contact[:180])
+                    cat_raw = first_value(
+                        row, ("categories_de_poi", "type", "categorie", "categories")
+                    )
+                    if not is_relevant_tourism_poi(cat_raw, nom):
+                        filtered_out += 1
+                        continue
 
                     phone, email, site = extract_contacts(row)
                     lat = parse_float(first_value(row, ("latitude", "lat", "y")))
@@ -301,9 +334,7 @@ def main() -> int:
                             )
                             or None,
                             "nom": nom,
-                            "type": first_value(
-                                row, ("categories_de_poi", "type", "categorie", "categories")
-                            ),
+                            "type": cat_raw,
                             "adresse": first_value(
                                 row, ("adresse_postale", "street", "adresse")
                             ),
@@ -326,9 +357,6 @@ def main() -> int:
                 print(f"[Tourisme DT] Ressource ignorée ({url}) : {exc}")
                 continue
 
-        if contact_samples:
-            print(f"[Tourisme DT] Aperçu contacts_du_poi : {contact_samples}")
-
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=cache_dir, delete=False) as tf:
             json.dump(items, tf, ensure_ascii=False)
             tmp_out = Path(tf.name)
@@ -336,7 +364,7 @@ def main() -> int:
 
         with_phone = sum(1 for x in items if x.get("telephone"))
         print(
-            f"[Tourisme DT] dept={dept_code} (reg={region_code or '?'}, lignes={scanned_rows}) : "
+            f"[Tourisme DT] dept={dept_code} (reg={region_code or '?'}, lignes={scanned_rows}, exclus={filtered_out}) : "
             f"{len(items)} POI retenus, {with_phone} avec téléphone -> {out_path} ({used_url})"
         )
         return 0
