@@ -331,6 +331,43 @@ def parse_float(val: str) -> float | None:
         return None
 
 
+def make_dedupe_key(item: dict) -> str:
+    raw_id = clean_text(item.get("id") or "")
+    if raw_id:
+        return f"id:{norm_text(raw_id)}"
+    return (
+        f"poi:{clean_text(item.get('codeInsee') or '')}|"
+        f"{norm_text(item.get('nom') or '')}|"
+        f"{norm_text(item.get('commune') or '')}"
+    )
+
+
+def merge_poi(existing: dict, incoming: dict) -> dict:
+    merged = dict(existing)
+    for field in (
+        "description",
+        "adresse",
+        "codePostal",
+        "commune",
+        "codeInsee",
+        "telephone",
+        "email",
+        "siteWeb",
+        "reservationUrl",
+        "accessibilite",
+        "horairesTexte",
+        "periodeOuverture",
+        "dateMiseAJourSource",
+    ):
+        if not merged.get(field) and incoming.get(field):
+            merged[field] = incoming[field]
+    if merged.get("latitude") is None and incoming.get("latitude") is not None:
+        merged["latitude"] = incoming["latitude"]
+    if merged.get("longitude") is None and incoming.get("longitude") is not None:
+        merged["longitude"] = incoming["longitude"]
+    return merged
+
+
 def main() -> int:
     dept_code = clean_text(
         sys.argv[1] if len(sys.argv) > 1 else os.environ.get("TERRITOIRE_DEPT", "")
@@ -352,16 +389,15 @@ def main() -> int:
             print(f"[Tourisme DT] Aucune ressource CSV/ZIP trouvée pour dept={dept_code}.")
             return 0
 
-        items = []
-        used_url = ""
+        items_by_key: dict[str, dict] = {}
+        used_urls: list[str] = []
         scanned_rows = 0
         filtered_out = 0
 
-        for _, rid, url in candidates[:3]:
+        for _, rid, url in candidates[:5]:
             try:
                 export_path = download_cached_export(rid, url, cache_dir)
-                used_url = url
-                batch_items = []
+                before_count = len(items_by_key)
                 for row in iter_csv_rows(export_path):
                     scanned_rows += 1
                     insee = extract_insee(row)
@@ -401,41 +437,46 @@ def main() -> int:
                         row, ("reservation", "url_reservation", "booking_url")
                     )
 
-                    batch_items.append(
-                        {
-                            "id": first_value(
-                                row, ("uri_id_du_poi", "id", "uri", "identifiant")
-                            )
-                            or None,
-                            "nom": nom,
-                            "type": cat_raw,
-                            "description": description or None,
-                            "adresse": first_value(
-                                row, ("adresse_postale", "street", "adresse")
-                            ),
-                            "codePostal": postal,
-                            "commune": city,
-                            "codeInsee": insee,
-                            "latitude": lat,
-                            "longitude": lon,
-                            "telephone": phone,
-                            "email": email,
-                            "siteWeb": site,
-                            "reservationUrl": reservation_url or None,
-                            "accessibilite": accessibilite or None,
-                            "horairesTexte": horaires_txt or None,
-                            "periodeOuverture": horaires_txt or None,
-                            "dateMiseAJourSource": date_maj or None,
-                            "sourceUrl": url,
-                        }
-                    )
+                    poi = {
+                        "id": first_value(
+                            row, ("uri_id_du_poi", "id", "uri", "identifiant")
+                        )
+                        or None,
+                        "nom": nom,
+                        "type": cat_raw,
+                        "description": description or None,
+                        "adresse": first_value(
+                            row, ("adresse_postale", "street", "adresse")
+                        ),
+                        "codePostal": postal,
+                        "commune": city,
+                        "codeInsee": insee,
+                        "latitude": lat,
+                        "longitude": lon,
+                        "telephone": phone,
+                        "email": email,
+                        "siteWeb": site,
+                        "reservationUrl": reservation_url or None,
+                        "accessibilite": accessibilite or None,
+                        "horairesTexte": horaires_txt or None,
+                        "periodeOuverture": horaires_txt or None,
+                        "dateMiseAJourSource": date_maj or None,
+                        "sourceUrl": url,
+                    }
 
-                if batch_items:
-                    items = batch_items
-                    break
+                    key = make_dedupe_key(poi)
+                    if key in items_by_key:
+                        items_by_key[key] = merge_poi(items_by_key[key], poi)
+                    else:
+                        items_by_key[key] = poi
+
+                if len(items_by_key) > before_count:
+                    used_urls.append(url)
             except Exception as exc:
                 print(f"[Tourisme DT] Ressource ignorée ({url}) : {exc}")
                 continue
+
+        items = list(items_by_key.values())
 
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=cache_dir, delete=False) as tf:
             json.dump(items, tf, ensure_ascii=False)
@@ -444,8 +485,9 @@ def main() -> int:
 
         with_phone = sum(1 for x in items if x.get("telephone"))
         print(
-            f"[Tourisme DT] dept={dept_code} (reg={region_code or '?'}, lignes={scanned_rows}, exclus={filtered_out}) : "
-            f"{len(items)} POI retenus, {with_phone} avec téléphone -> {out_path} ({used_url})"
+            f"[Tourisme DT] dept={dept_code} (reg={region_code or '?'}, sources={len(used_urls)}, "
+            f"lignes={scanned_rows}, exclus={filtered_out}) : "
+            f"{len(items)} POI retenus, {with_phone} avec téléphone -> {out_path}"
         )
         return 0
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
