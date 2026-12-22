@@ -31,7 +31,7 @@ const CLOSED_STATUS_VALUES = new Set([
   "RADIÉ",
 ]);
 
-const NO_HYDRATE_COLLECTORS = new Set(["commerces", "mobilite"]);
+const NO_HYDRATE_COLLECTORS = new Set(["commerces", "mobilite", "tourisme"]);
 
 const SCHEMA_LEAK_PATTERN =
   /\b(type\s+adresse|complement\s*1|complement\s*2|numero\s+voie|service\s+distribution|code\s+postal|nom\s+commune|pays\s+france|continent\s+europe)\b/i;
@@ -309,17 +309,18 @@ export async function runCollectors(
     const { name, critical } = collectors[index];
     const prevMap = sanitizeMap(previousByCollector.get(name) || new Map());
     const prevCount = countMapItems(prevMap);
+    const isNoHydrateCollector = NO_HYDRATE_COLLECTORS.has(name);
 
     if (outcome.status === "rejected") {
       const errMsg = outcome.reason?.message || "erreur";
-      if (prevCount === 0) {
-        if (critical) {
+      if (isNoHydrateCollector || prevCount === 0) {
+        if (critical && prevCount === 0) {
           throw new Error(
             `[${name}] échec critique sans cache de repli disponible : ${errMsg}`
           );
         }
         console.warn(
-          `[Runner] ${name} en échec (${errMsg}) sans cache précédent -> repli sur carte vide.`
+          `[Runner] ${name} en échec (${errMsg}) -> pas de repli snapshot.`
         );
         results.set(name, new Map());
         report.push({ name, statut: "repli-vide", count: 0 });
@@ -338,14 +339,12 @@ export async function runCollectors(
     const currentMap = sanitizeMap(rawCurrentMap);
     const currentCount = countMapItems(currentMap);
 
-    const isSireneOrOsmCollector = NO_HYDRATE_COLLECTORS.has(name);
-    const skipVolumeGuard =
-      name === "laposte" || name === "tourisme" || isSireneOrOsmCollector;
+    const skipVolumeGuard = name === "laposte" || isNoHydrateCollector;
 
     if (prevCount > 0 && currentCount === 0) {
-      if (isSireneOrOsmCollector) {
+      if (isNoHydrateCollector) {
         console.warn(
-          `[Runner] ${name} : 0 entrée active collectée (vs ${prevCount} précédentes) -> pas de repli sur ancien snapshot pour éviter les fermées.`
+          `[Runner] ${name} : 0 entrée active collectée (vs ${prevCount} précédentes) -> pas de repli sur ancien snapshot.`
         );
         results.set(name, new Map());
         report.push({ name, statut: "vide-assaini", count: 0 });
@@ -373,7 +372,7 @@ export async function runCollectors(
     }
 
     const hydratedMap =
-      prevCount > 0 && !isSireneOrOsmCollector
+      prevCount > 0 && !isNoHydrateCollector
         ? mergeMapWithFallback(currentMap, prevMap, {
             allowEmptyCommuneFallback: true,
           })
