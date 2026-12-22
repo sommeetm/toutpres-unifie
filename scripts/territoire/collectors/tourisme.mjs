@@ -115,6 +115,14 @@ function normalizePhoneSafe(raw) {
   return null;
 }
 
+function cleanTourismeUrl(raw) {
+  const url = extractSiteWeb(raw || "");
+  if (!url) return null;
+  if (/datatourisme\.fr\/ontology\//i.test(url)) return null;
+  if (/^https?:\/\/data\.datatourisme\.fr\//i.test(url)) return null;
+  return url;
+}
+
 function isActiveSireneRecord(record) {
   if (!record || typeof record !== "object") return false;
   const etat = cleanText(record.etat_administratif || "").toUpperCase();
@@ -551,8 +559,8 @@ async function loadPrecollectedDatatourisme(deptCode, communesBase, communesByCo
             description: cleanText(r.description || "") || null,
             telephone: r.telephone || r.phone || "",
             email: extractEmail(r.email || ""),
-            siteWeb: extractSiteWeb(r.siteWeb || r.website || r.url || ""),
-            reservationUrl: extractSiteWeb(r.reservationUrl || "") || null,
+            siteWeb: cleanTourismeUrl(r.siteWeb || r.website || r.url || ""),
+            reservationUrl: cleanTourismeUrl(r.reservationUrl || ""),
             accessibilite: cleanText(r.accessibilite || "") || null,
             horaires: Array.isArray(r.horaires) ? r.horaires : [],
             horairesTexte: cleanText(r.horairesTexte || "") || null,
