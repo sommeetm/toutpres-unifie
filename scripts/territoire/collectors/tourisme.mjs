@@ -99,6 +99,7 @@ function isActiveSireneRecord(record) {
   const etat = cleanText(record.etat_administratif || "").toUpperCase();
   if (etat !== "A") return false;
   if (cleanText(record.date_fermeture || "")) return false;
+  if (cleanText(record.date_cessation || "")) return false;
   return true;
 }
 
@@ -108,9 +109,12 @@ function isExcludedTourisme(raw = "", nom = "") {
 
 function isExcludedSireneEntity(ent, etab, nom) {
   const natureJuridique = cleanText(
-    ent?.nature_juridique || ent?.categorie_juridique || ""
+    ent?.nature_juridique ||
+      ent?.categorie_juridique ||
+      etab?.categorie_juridique ||
+      ""
   );
-  if (/^(29|91)/.test(natureJuridique)) return true;
+  if (/^(29|65|91)/.test(natureJuridique)) return true;
 
   const haystack = normalizeKeyPart(
     `${nom} ${ent?.nom_raison_sociale || ""} ${ent?.nom_complet || ""} ${etab?.enseigne_1 || ""}`
@@ -399,7 +403,7 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
             retries: 1,
             timeoutMs: 12000,
             label: `Tourisme SIRENE ${naf} p.${page}`,
-            cacheNamespace: "tourisme-sirene-v5",
+            cacheNamespace: "tourisme-sirene-v6",
             cacheMaxAgeMs: 24 * 3600 * 1000,
           });
           json = await res.json();
@@ -518,7 +522,7 @@ async function fetchOsmTourismeOptional(deptCode, communesBase, communesByCode) 
           },
           body: `data=${encodeURIComponent(query)}`,
         },
-        cacheNamespace: "tourisme-osm-v4",
+        cacheNamespace: "tourisme-osm-v5",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
       const text = await res.text();
