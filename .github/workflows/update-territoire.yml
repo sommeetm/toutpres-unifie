@@ -111,7 +111,7 @@ jobs:
               out.write(f"depts={target_str}\n")
           EOF
 
-      - name: Pré-collecte Python (santé, La Poste, gendarmerie, déchèteries, France Services)
+      - name: Pré-collecte Python (santé, La Poste, gendarmerie, déchèteries, France Services, tourisme)
         if: steps.targets.outputs.depts != ''
         env:
           DEPT_LIST: ${{ steps.targets.outputs.depts }}
@@ -127,6 +127,7 @@ jobs:
               "scripts/territoire/fetch-gendarmerie-sources.py",
               "scripts/territoire/fetch-decheteries-sources.py",
               "scripts/territoire/fetch-france-services-sources.py",
+              "scripts/territoire/fetch-tourisme-sources.py",
           ]
 
           for dept in dept_codes:
