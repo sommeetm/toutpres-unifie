@@ -1,4 +1,6 @@
-// collectors/culture.mjs : Basilic + Muséofile + CNC + SIRENE (59.14Z filtré) + Overpass (déduplication, fusion & rattachement proximité)
+// collectors/culture.mjs : Basilic + Muséofile + CNC + SIRENE (59.14Z filtré) + Overpass + fallback local optionnel
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import {
   cleanText,
   extractEmail,
@@ -52,6 +54,10 @@ function formatErrorMessage(err) {
     return String(err.message);
   }
   return String(err ?? "erreur inconnue");
+}
+
+function isHtmlOrNonJsonMessage(msg) {
+  return /non-json|<!doctype|<html/i.test(String(msg || ""));
 }
 
 async function paceSireneRequest() {
@@ -222,6 +228,7 @@ async function fetchOdsDatasetAll({ dataset, whereClauses, label, cacheNamespace
   for (const where of whereClauses) {
     let offset = 0;
     let okForClause = false;
+    let blockedByHtml = false;
 
     for (let page = 0; page < maxPages; page++) {
       const params = new URLSearchParams({
@@ -232,13 +239,24 @@ async function fetchOdsDatasetAll({ dataset, whereClauses, label, cacheNamespace
       const url = `${ODS_BASE}/${dataset}/records?${params.toString()}`;
       try {
         const res = await fetchWithRetry(url, {
-          retries: 2,
+          retries: 1,
           timeoutMs: 15000,
           label: `${label} (${where}, offset=${offset})`,
+          fetchOptions: {
+            headers: {
+              Accept: "application/json, text/plain;q=0.9, */*;q=0.8",
+              "User-Agent": "ToutPres-Territoire/1.0 (contact@sanaterrastudio.org)",
+            },
+          },
           cacheNamespace,
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
-        const json = await res.json();
+        const text = await res.text();
+        const trimmed = text.trim();
+        if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+          throw new Error(`Réponse non-JSON (${trimmed.slice(0, 40)})`);
+        }
+        const json = JSON.parse(trimmed);
         const rows = Array.isArray(json?.results) ? json.results : [];
         okForClause = true;
         allRows.push(...rows);
@@ -246,11 +264,16 @@ async function fetchOdsDatasetAll({ dataset, whereClauses, label, cacheNamespace
         offset += limit;
         await sleep(150);
       } catch (err) {
-        console.warn(`[Culture ODS] ${label} : ${formatErrorMessage(err)}`);
+        const msg = formatErrorMessage(err);
+        console.warn(`[Culture ODS] ${label} : ${msg}`);
+        if (isHtmlOrNonJsonMessage(msg)) {
+          blockedByHtml = true;
+        }
         break;
       }
     }
 
+    if (blockedByHtml) break;
     if (okForClause && allRows.length > 0) break;
   }
 
@@ -763,6 +786,82 @@ async function fetchOsmCulture(deptCode, communesBase, communesByCode) {
   return items;
 }
 
+async function loadLocalCultureFallback(deptCode, communesBase, communesByCode) {
+  const candidates = [
+    path.join(process.cwd(), "data", "fallback", `culture-${deptCode.toLowerCase()}.json`),
+    path.join(
+      process.cwd(),
+      "scripts",
+      "territoire",
+      "data",
+      "fallback",
+      `culture-${deptCode.toLowerCase()}.json`
+    ),
+  ];
+
+  for (const filePath of candidates) {
+    try {
+      const raw = JSON.parse(await readFile(filePath, "utf8"));
+      const list = Array.isArray(raw) ? raw : Array.isArray(raw?.items) ? raw.items : [];
+      if (list.length === 0) continue;
+
+      const items = [];
+      for (const r of list) {
+        const nom = cleanText(r.nom || "");
+        if (!nom) continue;
+        const lat = Number(r.latitude ?? r.lat);
+        const lon = Number(r.longitude ?? r.lon);
+        const commune = resolveCommune(
+          {
+            codeInsee: r.codeInsee || r.implantationCommuneInsee,
+            postcode: r.codePostal,
+            city: r.commune,
+            lat: Number.isFinite(lat) ? lat : null,
+            lon: Number.isFinite(lon) ? lon : null,
+          },
+          communesBase,
+          communesByCode
+        );
+        if (!commune) continue;
+        const { type, sousType } = classifyCultureType({
+          rawType: r.type || r.sousType || "",
+          nom,
+        });
+        const communeCode = getCommuneCode(commune);
+        const id = cleanText(r.id || r.idService || `fallback-${communeCode}-${slugify(nom)}`);
+        items.push(
+          buildCultureRecord({
+            id,
+            idService: id,
+            nom,
+            type,
+            sousType: cleanText(r.sousType || sousType),
+            commune,
+            adresse: r.adresse || "",
+            codePostal: r.codePostal || "",
+            telephone: r.telephone || null,
+            email: r.email || null,
+            siteWeb: r.siteWeb || null,
+            horaires: Array.isArray(r.horaires) ? r.horaires : [],
+            horairesTexte: r.horairesTexte || null,
+            lat: Number.isFinite(lat) ? lat : null,
+            lon: Number.isFinite(lon) ? lon : null,
+            sourceType: "fallback_local",
+            sourceUrl: r.source?.url || "local://fallback-culture",
+          })
+        );
+      }
+      if (items.length > 0) {
+        console.warn(`[Culture fallback] Chargé ${items.length} fiches depuis ${filePath}`);
+        return items;
+      }
+    } catch {
+      // Fichier absent ou invalide : ignoré
+    }
+  }
+  return [];
+}
+
 function mergeCultureRecords(base, incoming) {
   const mergedSources = [...(base.sources || [])];
   for (const s of incoming.sources || []) {
@@ -810,6 +909,13 @@ export async function collectCulture(deptCode, communesBase) {
       fetchOsmCulture(cleanDept, communesBase, communesByCode),
     ]);
 
+  const odsAndOsmCount =
+    basilicItems.length + museofileItems.length + cncItems.length + osmItems.length;
+  const fallbackItems =
+    odsAndOsmCount === 0
+      ? await loadLocalCultureFallback(cleanDept, communesBase, communesByCode)
+      : [];
+
   const dedupeMap = new Map();
   for (const item of [
     ...basilicItems,
@@ -817,6 +923,7 @@ export async function collectCulture(deptCode, communesBase) {
     ...cncItems,
     ...sireneItems,
     ...osmItems,
+    ...fallbackItems,
   ]) {
     const coreNom = normalizeKeyPart(item.nom)
       .replace(/\b(le|la|les|l|de|du|des|d|cinema|cine|theatre)\b/g, " ")
@@ -908,7 +1015,7 @@ export async function collectCulture(deptCode, communesBase) {
 
   const hangest = byInsee.get("80415") || [];
   console.log(
-    `[CULTURE-DEBUG] basilic=${basilicItems.length} museofile=${museofileItems.length} cnc=${cncItems.length} sirene=${sireneItems.length} osm=${osmItems.length} directs=${directItems.length} communes=${byInsee.size} hangest=${hangest.length} (${hangest
+    `[CULTURE-DEBUG] basilic=${basilicItems.length} museofile=${museofileItems.length} cnc=${cncItems.length} sirene=${sireneItems.length} osm=${osmItems.length} fallback=${fallbackItems.length} directs=${directItems.length} communes=${byInsee.size} hangest=${hangest.length} (${hangest
       .map((x) => `${x.type}:${x.nom}`)
       .join(" | ")})`
   );
