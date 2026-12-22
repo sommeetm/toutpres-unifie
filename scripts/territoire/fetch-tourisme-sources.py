@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pré-collecte Tourisme (DATAtourisme) : hébergements & accueil uniquement, sans valeurs en dur."""
+"""Pré-collecte Tourisme (DATAtourisme) : 6 familles touristiques, sans valeurs en dur."""
 
 from __future__ import annotations
 
@@ -34,22 +34,33 @@ URL_RE = re.compile(r"https?://[^\s|<>\"',;]+", re.IGNORECASE)
 CP_RE = re.compile(r"\b(\d{5}|2[AB]\d{3}|97[1-6]\d{2})\b")
 INSEE_RE = re.compile(r"\b((?:2[AB]|[0-9]{2})\d{3}|97[1-6]\d{2})\b")
 
+# Exclut les monuments aux morts communaux génériques et mentions de fermeture explicite
 EXCLUDE_RE = re.compile(
-    r"\b(circuit|circuits|itineraire|itineraires|randonnee|rando|sentier|voie verte|"
-    r"piste cyclable|boucle|parcours|promenade|belvedere|point de vue|panorama|"
-    r"cascade|gorge|falaise|plage|foret|parc naturel|reserve naturelle|monument|"
-    r"abbaye|chateau|ruine|vestige|site naturel|attraction|loisir|parc d attraction)\b"
+    r"\b(monument aux morts|definitivement ferme|ferme definitivement|en liquidation|radie)\b"
 )
 
 INCLUDE_RE = re.compile(
-    r"\b(hotel|hotels|camping|campings|camp site|caravanning|gite|gites|"
+    r"\b("
+    # Information touristique
+    r"office de tourisme|offices de tourisme|bureau d information|maison du tourisme|"
+    r"syndicat d initiative|point info tourisme|point d accueil|accueil touristique|tourist information|"
+    # Hébergements
+    r"hotel|hotels|camping|campings|camp site|caravanning|aire de camping car|gite|gites|"
     r"chambre d hote|chambres d hote|maison d hote|maisons d hote|guest house|"
-    r"meuble|meubles|location de vacances|location saisonniere|"
-    r"residence de tourisme|village vacances|auberge|ferme auberge|"
-    r"hebergement|hebergements|accommodation|refuge|chalet|bungalow|mobil home|"
-    r"relais|domaine|office de tourisme|offices de tourisme|maison du tourisme|"
-    r"syndicat d initiative|point info tourisme|point d accueil|accueil touristique|"
-    r"bureau d information|tourist information)\b"
+    r"meuble|meubles|location de vacances|location saisonniere|residence de tourisme|"
+    r"village vacances|auberge|ferme auberge|hebergement|hebergements|hebergement insolite|"
+    r"accommodation|refuge|chalet|bungalow|mobil home|relais|domaine|"
+    # Patrimoine & lieux de visite
+    r"monument historique|eglise|cathedrale|basilique|abbaye|chateau|manoir|musee|"
+    r"site patrimonial|jardin remarquable|patrimoine|"
+    # Nature & découverte
+    r"site naturel|parc naturel|reserve naturelle|parc|jardin|point de vue|belvedere|panorama|"
+    r"sentier|randonnee|circuit|itineraire|voie verte|piste cyclable|parcours de decouverte|"
+    # Activités touristiques
+    r"visite guidee|activite nautique|loisirs|activite equestre|parc de loisirs|experience touristique|"
+    # Tourisme de mémoire
+    r"memorial|musee de la memoire|cimetiere militaire|champ de bataille|circuit de memoire|site memoriel"
+    r")\b"
 )
 
 
@@ -90,9 +101,7 @@ def is_relevant_tourism_poi(category_raw: str, name_raw: str) -> bool:
     combined = f"{cat} {name}".strip()
     if not combined:
         return False
-    if EXCLUDE_RE.search(cat) and not INCLUDE_RE.search(cat):
-        return False
-    if EXCLUDE_RE.search(name) and not INCLUDE_RE.search(combined):
+    if EXCLUDE_RE.search(combined):
         return False
     return bool(INCLUDE_RE.search(combined))
 
@@ -371,6 +380,18 @@ def main() -> int:
                     horaires_txt = first_value(
                         row, ("ouverture", "horaires", "opening_hours", "periodes_d_ouverture")
                     )
+                    description = first_value(
+                        row, ("description", "descriptif", "resume", "chapo")
+                    )
+                    date_maj = first_value(
+                        row, ("date_de_mise_a_jour", "last_update", "updated_at", "date_mise_a_jour")
+                    )
+                    accessibilite = first_value(
+                        row, ("tourisme_adapte", "accessibilite", "handicap")
+                    )
+                    reservation_url = first_value(
+                        row, ("reservation", "url_reservation", "booking_url")
+                    )
 
                     batch_items.append(
                         {
@@ -380,6 +401,7 @@ def main() -> int:
                             or None,
                             "nom": nom,
                             "type": cat_raw,
+                            "description": description or None,
                             "adresse": first_value(
                                 row, ("adresse_postale", "street", "adresse")
                             ),
@@ -391,7 +413,11 @@ def main() -> int:
                             "telephone": phone,
                             "email": email,
                             "siteWeb": site,
+                            "reservationUrl": reservation_url or None,
+                            "accessibilite": accessibilite or None,
                             "horairesTexte": horaires_txt or None,
+                            "periodeOuverture": horaires_txt or None,
+                            "dateMiseAJourSource": date_maj or None,
                             "sourceUrl": url,
                         }
                     )
