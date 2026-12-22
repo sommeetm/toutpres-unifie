@@ -11,6 +11,7 @@ import re
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -22,7 +23,9 @@ DATAGOUV_DATASET_API = (
 GEO_DEPT_API = "https://geo.api.gouv.fr/departements"
 USER_AGENT = "toutpres-unifie-territoire/1.0"
 
-PHONE_RE = re.compile(r"(?:(?:\+33|0033)\s*[1-9](?:[\s.\-]?\d{2}){4}|0[1-9](?:[\s.\-]?\d{2}){4})")
+PHONE_RE = re.compile(
+    r"(?:(?:\+33|0033)\s*[1-9](?:[\s.\-]?\d{2}){4}|0[1-9](?:[\s.\-]?\d{2}){4})"
+)
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 URL_RE = re.compile(r"https?://[^\s|<>\"',;]+", re.IGNORECASE)
 
@@ -63,18 +66,19 @@ def resolve_region_code(dept_code: str) -> str | None:
         data = json.loads(http_get_bytes(url, timeout=20).decode("utf-8"))
         reg = clean_text(data.get("codeRegion"))
         return reg or None
-    except Exception:
+    except Exception as exc:
+        print(f"[Tourisme DT] Avertissement résolution région ({dept_code}) : {exc}")
         return None
 
 
-def pick_datatourisme_resource(region_code: str | None) -> tuple[str, str] | None:
-    """Retourne (resource_id_ou_titre, url_csv) depuis l'API data.gouv.fr."""
+def pick_datatourisme_resources(region_code: str | None) -> list[tuple[int, str, str]]:
+    """Retourne les ressources candidates triées par pertinence."""
     meta = json.loads(http_get_bytes(DATAGOUV_DATASET_API, timeout=30).decode("utf-8"))
     resources = meta.get("resources") if isinstance(meta, dict) else []
     if not isinstance(resources, list):
-        return None
+        return []
 
-    csv_candidates: list[tuple[int, str, str]] = []
+    candidates: list[tuple[int, str, str]] = []
     reg_slug = f"reg-{region_code}" if region_code else ""
 
     for res in resources:
@@ -85,7 +89,7 @@ def pick_datatourisme_resource(region_code: str | None) -> tuple[str, str] | Non
         title = clean_text(res.get("title")).lower()
         if not url:
             continue
-        if fmt not in {"csv", "zip"} and ".csv" not in url.lower():
+        if fmt not in {"csv", "zip"} and ".csv" not in url.lower() and ".zip" not in url.lower():
             continue
 
         score = 0
@@ -96,13 +100,10 @@ def pick_datatourisme_resource(region_code: str | None) -> tuple[str, str] | Non
         if "csv" in fmt or url.lower().endswith(".csv"):
             score += 5
         rid = clean_text(res.get("id") or title or url)
-        csv_candidates.append((score, rid, url))
+        candidates.append((score, rid, url))
 
-    if not csv_candidates:
-        return None
-    csv_candidates.sort(key=lambda x: x[0], reverse=True)
-    _, rid, url = csv_candidates[0]
-    return rid, url
+    candidates.sort(key=lambda x: x[0], reverse=True)
+    return candidates
 
 
 def download_cached_export(rid: str, url: str, cache_dir: Path) -> Path:
@@ -132,6 +133,10 @@ def iter_csv_rows(export_path: Path):
     sample = raw[:4096]
     delimiter = ";" if sample.count(";") > sample.count(",") else ","
     reader = csv.DictReader(io.StringIO(raw), delimiter=delimiter)
+    if reader.fieldnames:
+        cols = [clean_text(c).lower() for c in reader.fieldnames if c]
+        print(f"[Tourisme DT] Colonnes CSV ({export_path.name}) : {', '.join(cols[:20])}")
+
     for row in reader:
         if isinstance(row, dict):
             yield {clean_text(k).lower(): v for k, v in row.items() if k}
@@ -149,7 +154,9 @@ def extract_contacts(row: dict[str, str]) -> tuple[str | None, str | None, str |
     email = None
     site = None
 
-    priority_keys = [k for k in row if any(t in k for t in ("contact", "tel", "phone", "mail", "web", "url", "site"))]
+    priority_keys = [
+        k for k in row if any(t in k for t in ("contact", "tel", "phone", "mail", "web", "url", "site"))
+    ]
     ordered_keys = priority_keys + [k for k in row if k not in priority_keys]
 
     for key in ordered_keys:
@@ -193,53 +200,80 @@ def main() -> int:
         print("[Tourisme DT] Département manquant (arg ou TERRITOIRE_DEPT).", file=sys.stderr)
         return 1
 
-    cache_dir = Path(os.environ.get("TERRITOIRE_CACHE_DIR") or Path.cwd() / ".cache" / "territoire")
+    cache_dir = Path(
+        os.environ.get("TERRITOIRE_CACHE_DIR") or Path.cwd() / ".cache" / "territoire"
+    )
     cache_dir.mkdir(parents=True, exist_ok=True)
     out_path = cache_dir / f"tourisme-{dept_code.lower()}-raw.json"
 
     try:
         region_code = resolve_region_code(dept_code)
-        picked = pick_datatourisme_resource(region_code)
-        if not picked:
+        candidates = pick_datatourisme_resources(region_code)
+        if not candidates:
             print(f"[Tourisme DT] Aucune ressource CSV trouvée pour dept={dept_code}.")
             return 0
 
-        rid, url = picked
-        export_path = download_cached_export(rid, url, cache_dir)
-
         items = []
-        for row in iter_csv_rows(export_path):
-            insee = first_value(row, ("insee", "code_insee", "codeinsee", "commune_insee"))
-            postal = first_value(row, ("postalcode", "code_postal", "cp"))
-            matches_dept = (insee.startswith(dept_code)) or (not insee and postal.startswith(dept_code))
-            if not matches_dept:
+        used_url = ""
+        scanned_rows = 0
+
+        for _, rid, url in candidates[:3]:
+            try:
+                export_path = download_cached_export(rid, url, cache_dir)
+                used_url = url
+                batch_items = []
+                for row in iter_csv_rows(export_path):
+                    scanned_rows += 1
+                    insee = first_value(
+                        row, ("insee", "code_insee", "codeinsee", "commune_insee", "code_commune")
+                    )
+                    postal = first_value(row, ("postalcode", "code_postal", "cp"))
+                    dept_field = first_value(row, ("departement", "code_departement", "dept"))
+
+                    matches_dept = (
+                        insee.startswith(dept_code)
+                        or dept_field == dept_code
+                        or (not insee and not dept_field and postal.startswith(dept_code))
+                    )
+                    if not matches_dept:
+                        continue
+
+                    nom = first_value(
+                        row, ("label", "nom", "name", "titre", "nom_du_poi", "nom_poi")
+                    )
+                    if not nom:
+                        continue
+
+                    phone, email, site = extract_contacts(row)
+                    lat = parse_float(first_value(row, ("latitude", "lat", "y")))
+                    lon = parse_float(first_value(row, ("longitude", "lon", "lng", "x")))
+
+                    batch_items.append(
+                        {
+                            "id": first_value(row, ("id", "uri", "identifiant")) or None,
+                            "nom": nom,
+                            "type": first_value(
+                                row, ("type", "categories_de_poi", "categorie", "categories")
+                            ),
+                            "adresse": first_value(row, ("street", "adresse", "adresse_postale")),
+                            "codePostal": postal or None,
+                            "commune": first_value(row, ("city", "commune", "nom_commune")) or None,
+                            "codeInsee": insee or None,
+                            "latitude": lat,
+                            "longitude": lon,
+                            "telephone": phone,
+                            "email": email,
+                            "siteWeb": site,
+                            "sourceUrl": url,
+                        }
+                    )
+
+                if batch_items:
+                    items = batch_items
+                    break
+            except Exception as exc:
+                print(f"[Tourisme DT] Ressource ignorée ({url}) : {exc}")
                 continue
-
-            nom = first_value(row, ("label", "nom", "name", "titre", "nom_du_poi"))
-            if not nom:
-                continue
-
-            phone, email, site = extract_contacts(row)
-            lat = parse_float(first_value(row, ("latitude", "lat", "y")))
-            lon = parse_float(first_value(row, ("longitude", "lon", "lng", "x")))
-
-            items.append(
-                {
-                    "id": first_value(row, ("id", "uri", "identifiant")) or None,
-                    "nom": nom,
-                    "type": first_value(row, ("type", "categories_de_poi", "categorie", "categories")),
-                    "adresse": first_value(row, ("street", "adresse", "adresse_postale")),
-                    "codePostal": postal or None,
-                    "commune": first_value(row, ("city", "commune", "nom_commune")) or None,
-                    "codeInsee": insee or None,
-                    "latitude": lat,
-                    "longitude": lon,
-                    "telephone": phone,
-                    "email": email,
-                    "siteWeb": site,
-                    "sourceUrl": url,
-                }
-            )
 
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=cache_dir, delete=False) as tf:
             json.dump(items, tf, ensure_ascii=False)
@@ -248,8 +282,8 @@ def main() -> int:
 
         with_phone = sum(1 for x in items if x.get("telephone"))
         print(
-            f"[Tourisme DT] dept={dept_code} (reg={region_code or '?'}) : "
-            f"{len(items)} POI retenus, {with_phone} avec téléphone -> {out_path}"
+            f"[Tourisme DT] dept={dept_code} (reg={region_code or '?'}, lignes={scanned_rows}) : "
+            f"{len(items)} POI retenus, {with_phone} avec téléphone -> {out_path} ({used_url})"
         )
         return 0
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
