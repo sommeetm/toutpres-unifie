@@ -321,7 +321,6 @@ async function processDepartment(deptCode) {
     previousByCollector
   );
 
-  // Repli cache uniquement pour les collecteurs autorisés (pas commerces, mobilité, ni tourisme strict)
   for (const col of COLLECTORS) {
     if (col.name === "mairies" || NO_FALLBACK_COLLECTORS.has(col.name)) continue;
     const currentMap = results.get(col.name);
