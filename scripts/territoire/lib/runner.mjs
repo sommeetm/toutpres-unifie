@@ -164,6 +164,8 @@ function canonicalDedupeKey(srv) {
 }
 
 function secondaryMatchKey(srv) {
+  if (srv?.collecteur === "commerces") return null;
+
   const insee = cleanText(
     srv?.implantationCommuneInsee || srv?.codeInsee || ""
   );
@@ -174,6 +176,18 @@ function secondaryMatchKey(srv) {
     .trim();
   if (!insee || !type || !nom) return null;
   return `sec:${insee}|${type}|${nom}`;
+}
+
+function mergeSecondaryPhones(base, incoming) {
+  const primary = cleanText(base?.telephone || incoming?.telephone || "");
+  const combined = [
+    ...(Array.isArray(base?.telephonesSecondaires) ? base.telephonesSecondaires : []),
+    ...(Array.isArray(incoming?.telephonesSecondaires) ? incoming.telephonesSecondaires : []),
+  ]
+    .map((t) => cleanText(t))
+    .filter((t) => t && t !== primary);
+
+  return Array.from(new Set(combined));
 }
 
 function mergeServiceFields(base, incoming) {
@@ -211,10 +225,18 @@ function mergeServiceFields(base, incoming) {
         ? loser.distanceKm
         : undefined;
 
+  const mergedSecondary = mergeSecondaryPhones(winner, loser);
+
   return {
     ...loser,
     ...winner,
     nom: cleanText(winner.nom) || cleanText(loser.nom),
+    ...(cleanText(winner.nomCommercial || loser.nomCommercial)
+      ? { nomCommercial: cleanText(winner.nomCommercial || loser.nomCommercial) }
+      : {}),
+    ...(cleanText(winner.raisonSociale || loser.raisonSociale)
+      ? { raisonSociale: cleanText(winner.raisonSociale || loser.raisonSociale) }
+      : {}),
     adresse: bestAdresse,
     siret: cleanText(winner.siret) || cleanText(loser.siret) || undefined,
     rpps: cleanText(winner.rpps) || cleanText(loser.rpps) || undefined,
@@ -222,6 +244,9 @@ function mergeServiceFields(base, incoming) {
     ...(bestDistanceKm !== undefined ? { distanceKm: bestDistanceKm } : {}),
     collecteur: winner.collecteur || loser.collecteur,
     telephone: cleanText(winner.telephone) || cleanText(loser.telephone) || null,
+    ...(mergedSecondary.length > 0
+      ? { telephonesSecondaires: mergedSecondary }
+      : {}),
     siteWeb: cleanText(winner.siteWeb) || cleanText(loser.siteWeb) || null,
     horaires:
       Array.isArray(winner.horaires) && winner.horaires.length > 0
@@ -439,7 +464,7 @@ export function dedupeAndSortServices(services) {
     }
   }
 
-  // Passe secondaire : fusionne les doublons inter-sources (ex. Améli sans SIRET + SIRENE avec SIRET)
+  // Passe secondaire : fusionne les doublons inter-sources (hors commerces déjà dédoublonnés strictement)
   const secondarySeen = new Map();
   const finalList = [];
 
@@ -474,3 +499,4 @@ export function dedupeAndSortServices(services) {
     return String(a.nom || "").localeCompare(String(b.nom || ""), "fr");
   });
 }
+
