@@ -1,0 +1,201 @@
+{
+  "version": "1.0.0",
+  "category": {
+    "id": "commerce",
+    "label": "Commerces de proximité",
+    "quickLabel": "Commerces"
+  },
+  "nafs": [
+    "10.71A",
+    "10.71B",
+    "10.71C",
+    "10.71D",
+    "47.11A",
+    "47.11B",
+    "47.11C",
+    "47.11D",
+    "47.11E",
+    "47.11F",
+    "47.21Z",
+    "47.22Z",
+    "47.23Z",
+    "47.24Z",
+    "47.25Z",
+    "47.26Z",
+    "47.29Z",
+    "47.76Z"
+  ],
+  "allowedTypes": [
+    "boulangerie",
+    "boucherie",
+    "charcuterie",
+    "epicerie",
+    "tabac_presse",
+    "fleuriste",
+    "caviste",
+    "primeur",
+    "poissonnerie",
+    "fromagerie"
+  ],
+  "typeLabels": {
+    "boulangerie": "Boulangerie / Pâtisserie",
+    "boucherie": "Boucherie",
+    "charcuterie": "Charcuterie / Traiteur",
+    "epicerie": "Épicerie / Supérette",
+    "tabac_presse": "Tabac / Presse",
+    "fleuriste": "Fleuriste",
+    "caviste": "Caviste",
+    "primeur": "Primeur",
+    "poissonnerie": "Poissonnerie",
+    "fromagerie": "Fromagerie / Crémerie"
+  },
+  "nafSubTypeLabels": {
+    "47.11B": "Alimentation générale",
+    "47.11C": "Supérette"
+  },
+  "osm": {
+    "shops": [
+      "bakery",
+      "pastry",
+      "butcher",
+      "deli",
+      "greengrocer",
+      "supermarket",
+      "convenience",
+      "grocery",
+      "cheese",
+      "seafood",
+      "beverages",
+      "wine",
+      "newsagent",
+      "tobacco",
+      "florist"
+    ],
+    "allowedAmenities": ["marketplace"],
+    "closedTextPattern": "\\b(ferme|fermee|ferme définitivement|fermee definitivement|radie|radiee|cessation|liquidation|closed\\s+permanently|permanently\\s+closed|defunct)\\b",
+    "bboxPaddingDeg": 0.05,
+    "timeoutSec": 45
+  },
+  "classificationRules": [
+    {
+      "type": "boulangerie",
+      "nafPrefixes": ["10.71", "47.24"],
+      "shops": ["bakery", "pastry"],
+      "namePattern": "\\b(boulangerie|patisserie|fournil)\\b"
+    },
+    {
+      "type": "charcuterie",
+      "nafPrefixes": [],
+      "shops": ["deli"],
+      "namePattern": "\\b(charcuterie|traiteur)\\b"
+    },
+    {
+      "type": "boucherie",
+      "nafPrefixes": ["47.22"],
+      "shops": ["butcher"],
+      "namePattern": "\\b(boucherie|triperie)\\b"
+    },
+    {
+      "type": "tabac_presse",
+      "nafPrefixes": ["47.26"],
+      "shops": ["tobacco", "newsagent"],
+      "namePattern": "\\b(tabac|presse|journaux|bimbeloterie)\\b"
+    },
+    {
+      "type": "fleuriste",
+      "nafPrefixes": ["47.76"],
+      "shops": ["florist"],
+      "namePattern": "\\b(fleuriste|jardinerie|horticulteur)\\b"
+    },
+    {
+      "type": "caviste",
+      "nafPrefixes": ["47.25"],
+      "shops": ["wine", "beverages"],
+      "namePattern": "\\b(caviste|cave\\s+a\\s+vins|spiritueux)\\b"
+    },
+    {
+      "type": "primeur",
+      "nafPrefixes": ["47.21"],
+      "shops": ["greengrocer"],
+      "namePattern": "\\b(primeur|fruits\\s+et\\s+legumes)\\b"
+    },
+    {
+      "type": "poissonnerie",
+      "nafPrefixes": ["47.23"],
+      "shops": ["seafood"],
+      "namePattern": "\\b(poissonnerie|maree)\\b"
+    },
+    {
+      "type": "fromagerie",
+      "nafPrefixes": [],
+      "shops": ["cheese"],
+      "namePattern": "\\b(fromagerie|cremerie)\\b"
+    },
+    {
+      "type": "epicerie",
+      "nafPrefixes": ["47.11", "47.29"],
+      "shops": ["supermarket", "convenience", "grocery"],
+      "amenities": ["marketplace"],
+      "namePattern": "\\b(epicerie|suprette|superette|alimentation|marche|multi\\s+services|cocci|proxy|spar|sherpa|utilette|carrefour\\s+city|carrefour\\s+express|vival|proxi|8\\s+a\\s+huit|aldi|lidl|intermarche|netto)\\b"
+    }
+  ],
+  "exclusions": {
+    "collectPattern": "\\b(mairie|hotel\\s+de\\s+ville|hôtel\\s+de\\s+ville|prefecture|sous\\s+prefecture|conseil\\s+departemental|conseil\\s+regional|communaute\\s+de\\s+communes|administration|service\\s+public|france\\s+services|poste|gendarmerie|commissariat|police|tribunal|bibliotheque|mediatheque|musee|office\\s+de\\s+tourisme|syndicat\\s+d\\s+initiative|ecole|college|lycee|universite|hopital|clinique|pharmacie|phie|phcie|dentiste|medecin|docteur|veterinaire|garage|carrosserie|controle\\s+technique|station\\s+service|carburant|banque|assurance|immobilier|notaire|avocat|coiffeur|estheticienne|auto\\s+ecole|pompes\\s+funebres)\\b",
+    "uiPattern": "\\b(mairie|hotel de ville|hôtel de ville|prefecture|sous prefecture|france services|gendarmerie|commissariat|police|la poste|poste|office de tourisme|tribunal|bibliotheque|mediatheque|ecole|college|lycee|hopital|clinique|pharmacie|veterinaire|garage|carrosserie|controle technique|station service)\\b",
+    "nameStopWords": [
+      "sarl", "sas", "sasu", "eurl", "sa", "societe", "ets", "etablissements",
+      "boulangerie", "boucherie", "charcuterie", "epicerie", "suprette", "superette",
+      "traiteur", "le", "la", "les", "de", "du", "des", "au", "aux"
+    ]
+  },
+  "sirene": {
+    "maxPagesPerNaf": 40,
+    "perPage": 25,
+    "workerDelayMs": 300,
+    "fallbackEnseigneQueries": [
+      "coccimarket",
+      "cocci market",
+      "proxi",
+      "vival",
+      "spar",
+      "8 a huit"
+    ]
+  },
+  "proximity": {
+    "maxNearbyRadiusKm": 15,
+    "quotasByType": {
+      "boulangerie": 3,
+      "epicerie": 5,
+      "boucherie": 3,
+      "charcuterie": 2,
+      "tabac_presse": 3,
+      "primeur": 2,
+      "fleuriste": 2,
+      "caviste": 2,
+      "poissonnerie": 2,
+      "fromagerie": 2
+    }
+  },
+  "sourcePriority": ["override", "sirene", "openstreetmap", "annuaire_public"],
+  "dedupe": {
+    "keyOrder": ["idService", "siret", "osmId", "canonical", "geoAndName"],
+    "maxGeoDistanceMetersForMatch": 60,
+    "minSharedNameTokens": 2,
+    "forbidMergeOnNameOnly": true,
+    "forbidMergeOnAddressOnly": true
+  },
+  "phoneEnrichment": {
+    "enabled": true,
+    "overwriteExistingValid": false,
+    "keepSecondaryPhones": true,
+    "maxGeoDistanceMetersForMatch": 60,
+    "frenchPhonePattern": "^(?:\\+33|0033|0)[1-9]\\d{8}$",
+    "warnOnSharedPhone": true,
+    "sources": ["openstreetmap", "sirene"]
+  },
+  "overrides": {
+    "matchOrder": ["id_service", "siret", "canonical", "nom_insee_unique"],
+    "skipAmbiguousMatches": true,
+    "logAmbiguousMatches": true
+  }
+}
