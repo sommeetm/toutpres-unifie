@@ -24,7 +24,7 @@ def resolve_data_root() -> Path:
 
 def apply_for_dept(dept: str) -> int:
     dept_lc = dept.strip().lower()
-    override_file = Path("data/territoire/overrides") / f"dept-{dept_lc}.json"
+    override_file = resolve_data_root() / "territoire" / "overrides" / f"dept-{dept_lc}.json"
     communes_dir = resolve_data_root() / f"dept-{dept_lc}" / "communes"
 
     if not override_file.is_file() or not communes_dir.is_dir():
