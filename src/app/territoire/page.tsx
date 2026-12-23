@@ -10,6 +10,7 @@ import {
   Clock,
   Cross,
   ExternalLink,
+  Globe,
   Info,
   LayoutGrid,
   LocateFixed,
@@ -97,6 +98,22 @@ interface SupabaseServiceRow {
   longitude: number | null;
 }
 
+interface ValidatedSuggestionRow {
+  id: string;
+  dept: string;
+  commune_insee: string | null;
+  id_service: string;
+  nom_service: string;
+  categorie: string | null;
+  telephone: string | null;
+  telephones_secondaires: string | null;
+  email: string | null;
+  site_web: string | null;
+  commentaire: string | null;
+  updated_at: string;
+  created_at: string;
+}
+
 interface DisplayServiceItem extends ServiceItem {
   communeOrigineNom: string;
   communeOrigineCp: string;
@@ -104,6 +121,7 @@ interface DisplayServiceItem extends ServiceItem {
   niveauAffichage: 1 | 2 | 3;
   isIntercommunalManaged?: boolean;
   distanceDepuisSelectionKm?: number;
+  appliedSuggestionId?: string;
   _cleanAddress?: string;
   _searchHaystack?: string;
   _canonicalKey?: string;
@@ -607,6 +625,14 @@ function formatPhoneEntry(
   return { display: cleaned, href };
 }
 
+function parseSecondaryPhones(raw?: string | null): string[] {
+  if (!raw) return [];
+  return raw
+    .split(/[,;\n|]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 function resolveServicePhone(
   srv: Pick<ServiceItem, "telephone" | "tel" | "phone">
 ): { display: string | null; href: string | null } {
@@ -841,11 +867,19 @@ function dedupeDisplayServices(
 function normalizeExternalUrl(raw?: string | null): string | null {
   if (!raw) return null;
   const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  const candidate = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : /^[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(trimmed)
+      ? `https://${trimmed}`
+      : trimmed;
+
   if (
-    (trimmed.startsWith("http://") || trimmed.startsWith("https://")) &&
-    !BLOCKED_ONTOLOGY_URL_RE.test(trimmed)
+    (candidate.startsWith("http://") || candidate.startsWith("https://")) &&
+    !BLOCKED_ONTOLOGY_URL_RE.test(candidate)
   ) {
-    return trimmed;
+    return candidate;
   }
   try {
     const parsed = JSON.parse(trimmed);
@@ -1141,7 +1175,7 @@ function ProposerModificationModal({
       const { error: dbErr } = await supabase
         .from("territoire_suggestions")
         .insert({
-          dept: deptCode || "00",
+          dept: (deptCode || "00").toUpperCase(),
           commune_insee:
             srv.implantationCommuneInsee || srv.communeOrigineInsee || "",
           id_service: srv.idService || srv._canonicalKey || srv.nom,
@@ -1316,6 +1350,7 @@ function ServiceCard({
   const displayTitle = formatDisplayTitle(srv.nom);
   const displaySousType = resolveSousType(srv);
   const cleanUrl = normalizeExternalUrl(srv.siteWeb);
+  const cleanEmail = (srv.email || "").trim() || null;
   const thumbUrl = !imgFailed ? normalizeExternalUrl(srv.imageUrl) : null;
   const cleanAddress = srv._cleanAddress ?? formatCleanAddress(srv.adresse);
   const directionsUrl = buildDirectionsUrl(displayTitle, cleanAddress);
@@ -1376,6 +1411,11 @@ function ServiceCard({
             )}
             {cleanAddress && (
               <p className="text-small text-ink-soft mt-0.5">{cleanAddress}</p>
+            )}
+            {srv.appliedSuggestionId && (
+              <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-ok/10 text-ok text-[11px] font-display font-bold">
+                Infos validées
+              </span>
             )}
           </div>
         </div>
@@ -1447,6 +1487,32 @@ function ServiceCard({
         </div>
       )}
 
+      {(cleanUrl || cleanEmail) && (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {cleanUrl && (
+            <a
+              href={cleanUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-sable hover:bg-primary-tint border border-line font-display font-bold text-primary transition ${focusClass}`}
+            >
+              <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden />
+              <span>Site internet</span>
+              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden />
+            </a>
+          )}
+          {cleanEmail && (
+            <a
+              href={`mailto:${cleanEmail}`}
+              className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-sable hover:bg-primary-tint border border-line font-display font-bold text-ink transition break-all ${focusClass}`}
+            >
+              <Mail className="w-3.5 h-3.5 text-territoire shrink-0" aria-hidden />
+              <span>{cleanEmail}</span>
+            </a>
+          )}
+        </div>
+      )}
+
       <div className="pt-2 border-t border-line flex flex-wrap items-center justify-between gap-3 text-small">
         {cleanUrl ? (
           <a
@@ -1492,6 +1558,9 @@ export default function TerritoirePage() {
   const [deptIndexCommunes, setDeptIndexCommunes] = useState<CommuneIndexItem[]>(
     []
   );
+  const [validatedSuggestions, setValidatedSuggestions] = useState<
+    ValidatedSuggestionRow[]
+  >([]);
   const [neighborDetails, setNeighborDetails] = useState<CommuneDetailPayload[]>(
     []
   );
@@ -1805,6 +1874,7 @@ export default function TerritoirePage() {
 
     if (!deptCode || !/^[0-9A-Za-z]{2,3}$/.test(deptCode)) {
       setDeptIndexCommunes([]);
+      setValidatedSuggestions([]);
       return;
     }
 
@@ -1824,6 +1894,25 @@ export default function TerritoirePage() {
       .catch(() => {
         if (!controller.signal.aborted) setDeptIndexCommunes([]);
       });
+
+    if (supabase) {
+      supabase
+        .from("territoire_suggestions")
+        .select(
+          "id, dept, commune_insee, id_service, nom_service, categorie, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at"
+        )
+        .eq("dept", deptCode.toUpperCase())
+        .eq("statut", "validee")
+        .order("updated_at", { ascending: false })
+        .then(({ data, error }) => {
+          if (controller.signal.aborted) return;
+          if (!error && Array.isArray(data)) {
+            setValidatedSuggestions(data as ValidatedSuggestionRow[]);
+          } else {
+            setValidatedSuggestions([]);
+          }
+        });
+    }
 
     return () => controller.abort();
   }, [selectedCommune]);
@@ -2292,6 +2381,25 @@ out center tags;
     };
   }, [selectedCommune]);
 
+  const validatedOverrideMap = useMemo(() => {
+    const map = new Map<string, ValidatedSuggestionRow>();
+    for (const row of validatedSuggestions) {
+      const key = (row.id_service || "").trim();
+      if (key && !map.has(key)) {
+        map.set(key, row);
+      }
+      const normNom = normalizeSearch(row.nom_service || "");
+      const insee = (row.commune_insee || "").trim();
+      if (normNom) {
+        const nameKey = `nom:${normNom}|${insee}`;
+        if (!map.has(nameKey)) {
+          map.set(nameKey, row);
+        }
+      }
+    }
+    return map;
+  }, [validatedSuggestions]);
+
   const matchesCategoryAndBaseFilters = useCallback(
     (srv: ServiceItem) => {
       if (isNonServiceNaturalArea(srv) || isNonDiffusibleService(srv)) {
@@ -2380,8 +2488,40 @@ out center tags;
         const cleanAddress = formatCleanAddress(srv.adresse);
         const canonicalKey = getServiceCanonicalKey(srv, cleanAddress, i);
 
+        const matchedSuggestion =
+          (srv.idService && validatedOverrideMap.get(srv.idService.trim())) ||
+          validatedOverrideMap.get(canonicalKey) ||
+          validatedOverrideMap.get(
+            `nom:${normalizeSearch(srv.nom)}|${implInsee}`
+          ) ||
+          null;
+
+        const mergedTelephone =
+          matchedSuggestion?.telephone?.trim() || srv.telephone || null;
+        const mergedSecondary = matchedSuggestion?.telephones_secondaires?.trim()
+          ? parseSecondaryPhones(matchedSuggestion.telephones_secondaires)
+          : srv.telephonesSecondaires;
+        const mergedEmail =
+          matchedSuggestion?.email?.trim() || srv.email || null;
+        const mergedSiteWeb =
+          normalizeExternalUrl(matchedSuggestion?.site_web) ||
+          srv.siteWeb ||
+          null;
+        const mergedDateVerif = matchedSuggestion
+          ? (matchedSuggestion.updated_at || matchedSuggestion.created_at || "").slice(
+              0,
+              10
+            ) || srv.dateDerniereVerification
+          : srv.dateDerniereVerification;
+
         candidates.push({
           ...srv,
+          telephone: mergedTelephone,
+          telephonesSecondaires: mergedSecondary,
+          email: mergedEmail,
+          siteWeb: mergedSiteWeb,
+          dateDerniereVerification: mergedDateVerif,
+          appliedSuggestionId: matchedSuggestion?.id,
           implantationCommuneInsee: implInsee,
           implantationCommuneNom: implNom,
           communeOrigineNom: originNom,
@@ -2462,6 +2602,7 @@ out center tags;
     liveCommuneMairies,
     neighborDetails,
     activeEpci,
+    validatedOverrideMap,
     userCoords,
     selectedCategory,
     maxDistanceKm,
