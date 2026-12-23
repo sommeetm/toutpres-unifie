@@ -487,13 +487,21 @@ export default function AdminPage() {
     setFeedback(null);
     try {
       const client = requireSupabase();
-      const { error } = await client
+      const { data, error } = await client
         .from("territoire_suggestions")
         .update({ statut, updated_at: new Date().toISOString() })
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
 
       if (error) {
         setFeedback({ type: "err", text: error.message });
+        return;
+      }
+      if (!data || data.length === 0) {
+        setFeedback({
+          type: "err",
+          text: "Mise à jour bloquée par RLS (politique UPDATE manquante sur territoire_suggestions).",
+        });
         return;
       }
       setFeedback({
@@ -518,13 +526,21 @@ export default function AdminPage() {
     setFeedback(null);
     try {
       const client = requireSupabase();
-      const { error } = await client
+      const { data, error } = await client
         .from("territoire_suggestions")
         .delete()
-        .eq("id", id);
+        .eq("id", id)
+        .select("id");
       setPendingSuggestionDeleteId(null);
       if (error) {
         setFeedback({ type: "err", text: error.message });
+        return;
+      }
+      if (!data || data.length === 0) {
+        setFeedback({
+          type: "err",
+          text: "Suppression bloquée par RLS (politique DELETE manquante sur territoire_suggestions).",
+        });
         return;
       }
       setFeedback({ type: "ok", text: "Proposition supprimée." });
