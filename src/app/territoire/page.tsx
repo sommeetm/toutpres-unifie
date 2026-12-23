@@ -57,6 +57,8 @@ interface ServiceItem {
   distanceKm?: number | null;
   perimetreDesserte?: string;
   telephone?: string | null;
+  tel?: string | null;
+  phone?: string | null;
   siteWeb?: string | null;
   imageUrl?: string | null;
   horaires?: string[];
@@ -591,10 +593,15 @@ function formatDistanceLabel(km?: number): string | null {
   return `${km.toFixed(1).replace(".", ",")} km`;
 }
 
-function normalizePhoneHref(raw?: string | null): string | null {
-  if (!raw) return null;
-  const digits = String(raw).replace(/[^+\d]/g, "");
-  return digits.length >= 8 ? digits : null;
+function resolveServicePhone(
+  srv: Pick<ServiceItem, "telephone" | "tel" | "phone">
+): { display: string | null; href: string | null } {
+  const raw = srv.telephone || srv.tel || srv.phone || "";
+  if (!raw) return { display: null, href: null };
+  const cleaned = String(raw).replace(/^tel:/i, "").trim();
+  const href = cleaned.replace(/[^+\d]/g, "");
+  if (href.length < 8) return { display: null, href: null };
+  return { display: cleaned, href };
 }
 
 function isServiceOnSelectedCommune(
@@ -759,8 +766,9 @@ function getServiceCanonicalKey(
   if (srv.idService && srv.idService.trim()) {
     return `${nomKey}|${inseeKey}|${srv.idService.trim()}`;
   }
+  const phoneKey = resolveServicePhone(srv).href || "";
   return `${nomKey}|${inseeKey}|${normalizeSearch(
-    srv.telephone || ""
+    phoneKey
   )}|${normalizeSearch(srv.siteWeb || "")}|${fallbackIndex}`;
 }
 
@@ -1095,7 +1103,7 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
   const thumbUrl = !imgFailed ? normalizeExternalUrl(srv.imageUrl) : null;
   const cleanAddress = srv._cleanAddress ?? formatCleanAddress(srv.adresse);
   const directionsUrl = buildDirectionsUrl(displayTitle, cleanAddress);
-  const phoneHref = normalizePhoneHref(srv.telephone);
+  const phone = resolveServicePhone(srv);
   const communeImplantation =
     srv.implantationCommuneNom || srv.communeOrigineNom || "";
   const isNearbyService = Boolean(
@@ -1172,15 +1180,15 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
         horairesOuverture={srv.horairesOuverture}
       />
 
-      {(phoneHref || directionsUrl) && (
+      {(phone.href || directionsUrl) && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
-          {phoneHref ? (
+          {phone.href ? (
             <a
-              href={`tel:${phoneHref}`}
+              href={`tel:${phone.href}`}
               className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
             >
               <Phone className="w-4 h-4 shrink-0" aria-hidden />
-              <span>Appeler</span>
+              <span>Appeler · {phone.display}</span>
             </a>
           ) : (
             <span
@@ -1815,6 +1823,10 @@ out center tags;
               nom,
               implantationCommuneInsee: insee,
               implantationCommuneNom: selectedCommune.nom,
+              telephone:
+                typeof r?.telephone === "string"
+                  ? r.telephone.trim() || null
+                  : null,
               siteWeb:
                 normalizeExternalUrl(
                   typeof r?.site_internet === "string"
@@ -1892,6 +1904,10 @@ out center tags;
                 nom,
                 implantationCommuneInsee: insee,
                 implantationCommuneNom: selectedCommune.nom,
+                telephone:
+                  typeof (tags.phone || tags["contact:phone"]) === "string"
+                    ? String(tags.phone || tags["contact:phone"]).trim() || null
+                    : null,
                 siteWeb: normalizeExternalUrl(
                   tags.website || tags["contact:website"]
                 ),
