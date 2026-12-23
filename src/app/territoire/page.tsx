@@ -105,6 +105,7 @@ interface ValidatedSuggestionRow {
   id_service: string;
   nom_service: string;
   categorie: string | null;
+  sous_type: string | null;
   telephone: string | null;
   telephones_secondaires: string | null;
   email: string | null;
@@ -489,22 +490,15 @@ function isNonDiffusibleService(srv: ServiceItem): boolean {
 function resolveSousType(
   srv: Pick<ServiceItem, "categorie" | "nom" | "sousType" | "type" | "adresse">
 ): string | null {
+  if (srv.sousType && srv.sousType.trim()) {
+    return formatDisplayTitle(srv.sousType);
+  }
+
   const normNom = normalizeSearch(srv.nom);
   const normCat = normalizeSearch(srv.categorie);
 
   for (const rule of MAIRIE_SOUSTYPE_RULES) {
     if (rule.re.test(normNom)) return rule.label;
-  }
-
-  if (srv.sousType && srv.sousType.trim()) {
-    const formatted = formatDisplayTitle(srv.sousType);
-    if (
-      normalizeSearch(formatted) === UI_MAIRIES.hotelToken &&
-      MAIRIE_RANK_RULES[0]?.re.test(normNom)
-    ) {
-      return MAIRIE_SOUSTYPE_RULES[0]?.label ?? formatted;
-    }
-    return formatted;
   }
 
   if (normCat.includes("tourisme")) {
@@ -1151,6 +1145,9 @@ function ProposerModificationModal({
 }) {
   const lastUpdateDate =
     srv.dateDerniereVerification || srv.dateVerification || null;
+  const [sousType, setSousType] = useState(
+    resolveSousType(srv) || srv.sousType || ""
+  );
   const [telephone, setTelephone] = useState(
     resolveServicePhone(srv).display || ""
   );
@@ -1181,6 +1178,7 @@ function ProposerModificationModal({
           id_service: srv.idService || srv._canonicalKey || srv.nom,
           nom_service: srv.nom,
           categorie: srv.categorie,
+          sous_type: sousType.trim() || null,
           telephone: telephone.trim() || null,
           telephones_secondaires: telephonesSecondaires.trim() || null,
           email: email.trim() || null,
@@ -1247,6 +1245,19 @@ function ProposerModificationModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3">
+            <div>
+              <label className="block text-xs font-display font-bold text-ink mb-1">
+                Type de service
+              </label>
+              <input
+                type="text"
+                value={sousType}
+                onChange={(e) => setSousType(e.target.value)}
+                placeholder="Chambre d'hôtes, Gîte, Mairie..."
+                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+              />
+            </div>
+
             <div>
               <label className="block text-xs font-display font-bold text-ink mb-1">
                 Téléphone principal
@@ -1882,7 +1893,7 @@ export default function TerritoirePage() {
       supabase
         .from("territoire_suggestions")
         .select(
-          "id, dept, commune_insee, id_service, nom_service, categorie, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at"
+          "id, dept, commune_insee, id_service, nom_service, categorie, sous_type, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at"
         )
         .eq("dept", deptCode.toUpperCase())
         .eq("statut", "validee")
@@ -2479,6 +2490,8 @@ out center tags;
           ) ||
           null;
 
+        const mergedSousType =
+          matchedSuggestion?.sous_type?.trim() || srv.sousType || null;
         const mergedTelephone =
           matchedSuggestion?.telephone?.trim() || srv.telephone || null;
         const mergedSecondary = matchedSuggestion?.telephones_secondaires?.trim()
@@ -2499,6 +2512,7 @@ out center tags;
 
         candidates.push({
           ...srv,
+          sousType: mergedSousType,
           telephone: mergedTelephone,
           telephonesSecondaires: mergedSecondary,
           email: mergedEmail,
@@ -2514,7 +2528,10 @@ out center tags;
           isIntercommunalManaged: intercoKeys.has(canonicalKey),
           distanceDepuisSelectionKm: distKm,
           _cleanAddress: cleanAddress,
-          _searchHaystack: buildServiceHaystack(srv, cleanAddress),
+          _searchHaystack: buildServiceHaystack(
+            { ...srv, sousType: mergedSousType },
+            cleanAddress
+          ),
           _canonicalKey: canonicalKey,
         });
       }
