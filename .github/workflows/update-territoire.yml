@@ -177,6 +177,16 @@ jobs:
             python3 scripts/territoire/verify-tourisme-phones.py "$d" HEAD
           done
 
+      - name: Appliquer les overrides validés (toutes catégories)
+        if: steps.targets.outputs.depts != ''
+        env:
+          DEPT_LIST: ${{ steps.targets.outputs.depts }}
+        run: |
+          for d in $DEPT_LIST; do
+            python3 scripts/territoire/apply-overrides.py "$d" || echo "::warning::Overrides en échec ($d)"
+          done
+
+
       - name: Valider les fichiers JSON générés (dont déchèteries)
         run: |
           node -e '
