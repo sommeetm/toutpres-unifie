@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   CloudSun,
   Compass,
+  Copy,
   Database,
   Eye,
   Lock,
@@ -19,11 +20,13 @@ import {
   Pencil,
   Plus,
   RefreshCw,
+  RotateCcw,
   Search,
   Send,
   Sparkles,
   Star,
   Trash2,
+  Wrench,
   XCircle,
 } from "lucide-react";
 import {
@@ -46,7 +49,25 @@ import {
   type WorkflowRunRow,
 } from "@/lib/admin-notifications";
 
-type AdminTab = "notifications" | "events";
+type AdminTab = "notifications" | "events" | "suggestions";
+type SuggestionStatus = "en_attente" | "validee" | "refusee";
+
+interface TerritoireSuggestionRow {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  dept: string;
+  commune_insee: string;
+  id_service: string;
+  nom_service: string;
+  categorie: string | null;
+  telephone: string | null;
+  telephones_secondaires: string | null;
+  email: string | null;
+  site_web: string | null;
+  commentaire: string | null;
+  statut: SuggestionStatus;
+}
 
 const btnPrimary =
   "inline-flex items-center gap-1.5 bg-sky-700 hover:bg-sky-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer";
@@ -54,6 +75,27 @@ const btnSecondary =
   "inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold px-3.5 py-2 rounded-xl text-sm transition cursor-pointer";
 const btnSuccess =
   "inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer";
+
+function buildOverrideSnippet(row: TerritoireSuggestionRow): string {
+  const secondaryList = (row.telephones_secondaires || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const today = getTodayIso();
+
+  const patch: Record<string, unknown> = {
+    telephone: row.telephone?.trim() || null,
+    telephonesSecondaires: secondaryList,
+    email: row.email?.trim() || null,
+    siteWeb: row.site_web?.trim() || null,
+    updatedAt: today,
+    note:
+      row.commentaire?.trim() ||
+      `Validé via modération (${row.nom_service})`,
+  };
+
+  return JSON.stringify({ [row.id_service]: patch }, null, 2);
+}
 
 export default function AdminPage() {
   const [session, setSession] = useState<Session | null>(null);
@@ -104,6 +146,18 @@ export default function AdminPage() {
   );
   const [savingEdit, setSavingEdit] = useState(false);
 
+  // --- ÉTAT MODIFICATION SERVICES (MODÉRATION) ---
+  const [suggestions, setSuggestions] = useState<TerritoireSuggestionRow[]>([]);
+  const [suggestionStatusFilter, setSuggestionStatusFilter] =
+    useState<string>("en_attente");
+  const [suggestionDeptFilter, setSuggestionDeptFilter] =
+    useState<string>("all");
+  const [suggestionSearch, setSuggestionSearch] = useState<string>("");
+  const [pendingSuggestionDeleteId, setPendingSuggestionDeleteId] = useState<
+    string | null
+  >(null);
+  const [busySuggestionId, setBusySuggestionId] = useState<string | null>(null);
+
   const [newTitle, setNewTitle] = useState("");
   const [newCommune, setNewCommune] = useState("");
   const [newVenueName, setNewVenueName] = useState("");
@@ -128,26 +182,31 @@ export default function AdminPage() {
 
     try {
       const client = requireSupabase();
-      const [evRes, catRes, notifRes, runsRes, proposalsRes] = await Promise.all([
-        client
-          .from("events")
-          .select("*, event_categories(categories(id, slug, name))")
-          .order("start_date", { ascending: true }),
-        client.from("categories").select("id, name, slug").order("display_order"),
-        client
-          .from("portal_notifications")
-          .select("*")
-          .order("created_at", { ascending: false }),
-        client
-          .from("workflow_runs")
-          .select("*")
-          .order("ran_at", { ascending: false })
-          .limit(15),
-        client
-          .from("balade_proposals")
-          .select("id", { count: "exact", head: true })
-          .eq("status", "pending"),
-      ]);
+      const [evRes, catRes, notifRes, runsRes, proposalsRes, suggRes] =
+        await Promise.all([
+          client
+            .from("events")
+            .select("*, event_categories(categories(id, slug, name))")
+            .order("start_date", { ascending: true }),
+          client.from("categories").select("id, name, slug").order("display_order"),
+          client
+            .from("portal_notifications")
+            .select("*")
+            .order("created_at", { ascending: false }),
+          client
+            .from("workflow_runs")
+            .select("*")
+            .order("ran_at", { ascending: false })
+            .limit(15),
+          client
+            .from("balade_proposals")
+            .select("id", { count: "exact", head: true })
+            .eq("status", "pending"),
+          client
+            .from("territoire_suggestions")
+            .select("*")
+            .order("created_at", { ascending: false }),
+        ]);
 
       if (evRes.error) {
         setFeedback({ type: "err", text: evRes.error.message });
@@ -192,6 +251,10 @@ export default function AdminPage() {
       if (!proposalsRes.error && typeof proposalsRes.count === "number") {
         setPendingBaladesCount(proposalsRes.count);
       }
+
+      if (!suggRes.error && Array.isArray(suggRes.data)) {
+        setSuggestions(suggRes.data as TerritoireSuggestionRow[]);
+      }
     } catch (err) {
       setFeedback({ type: "err", text: (err as Error).message });
     } finally {
@@ -225,6 +288,7 @@ export default function AdminPage() {
             setEvents([]);
             setNotifications([]);
             setWorkflowRuns([]);
+            setSuggestions([]);
             setPendingBaladesCount(0);
           }
         }
@@ -412,6 +476,80 @@ export default function AdminPage() {
       await loadAllAdminData();
     } catch (err) {
       setFeedback({ type: "err", text: (err as Error).message });
+    }
+  }
+
+  async function updateSuggestionStatus(
+    id: string,
+    statut: SuggestionStatus
+  ) {
+    setBusySuggestionId(id);
+    setFeedback(null);
+    try {
+      const client = requireSupabase();
+      const { error } = await client
+        .from("territoire_suggestions")
+        .update({ statut, updated_at: new Date().toISOString() })
+        .eq("id", id);
+
+      if (error) {
+        setFeedback({ type: "err", text: error.message });
+        return;
+      }
+      setFeedback({
+        type: "ok",
+        text:
+          statut === "validee"
+            ? "Proposition validée. Pensez à l'intégrer dans overrides/dept-<d>.json."
+            : statut === "refusee"
+              ? "Proposition refusée."
+              : "Proposition remise en attente.",
+      });
+      await loadAllAdminData();
+    } catch (err) {
+      setFeedback({ type: "err", text: (err as Error).message });
+    } finally {
+      setBusySuggestionId(null);
+    }
+  }
+
+  async function confirmDeleteSuggestion(id: string) {
+    setBusySuggestionId(id);
+    setFeedback(null);
+    try {
+      const client = requireSupabase();
+      const { error } = await client
+        .from("territoire_suggestions")
+        .delete()
+        .eq("id", id);
+      setPendingSuggestionDeleteId(null);
+      if (error) {
+        setFeedback({ type: "err", text: error.message });
+        return;
+      }
+      setFeedback({ type: "ok", text: "Proposition supprimée." });
+      await loadAllAdminData();
+    } catch (err) {
+      setPendingSuggestionDeleteId(null);
+      setFeedback({ type: "err", text: (err as Error).message });
+    } finally {
+      setBusySuggestionId(null);
+    }
+  }
+
+  async function handleCopyOverride(row: TerritoireSuggestionRow) {
+    const snippet = buildOverrideSnippet(row);
+    try {
+      await navigator.clipboard.writeText(snippet);
+      setFeedback({
+        type: "ok",
+        text: `JSON override copié pour ${row.nom_service} (dept-${row.dept.toLowerCase()}.json).`,
+      });
+    } catch {
+      setFeedback({
+        type: "err",
+        text: "Copie impossible dans le presse-papiers.",
+      });
     }
   }
 
@@ -656,6 +794,48 @@ export default function AdminPage() {
     [notifications]
   );
 
+  const suggestionStats = useMemo(
+    () => ({
+      en_attente: suggestions.filter((s) => s.statut === "en_attente").length,
+      validee: suggestions.filter((s) => s.statut === "validee").length,
+      refusee: suggestions.filter((s) => s.statut === "refusee").length,
+    }),
+    [suggestions]
+  );
+
+  const suggestionDepts = useMemo(() => {
+    const set = new Set<string>();
+    for (const s of suggestions) {
+      if (s.dept) set.add(s.dept.toUpperCase());
+    }
+    return Array.from(set).sort();
+  }, [suggestions]);
+
+  const displayedSuggestions = useMemo(() => {
+    const q = suggestionSearch.toLowerCase().trim();
+    return suggestions.filter((s) => {
+      const matchesStatus =
+        suggestionStatusFilter === "all" || s.statut === suggestionStatusFilter;
+      const matchesDept =
+        suggestionDeptFilter === "all" ||
+        (s.dept || "").toUpperCase() === suggestionDeptFilter;
+      const matchesQuery =
+        !q ||
+        s.nom_service?.toLowerCase().includes(q) ||
+        s.commune_insee?.toLowerCase().includes(q) ||
+        (s.categorie || "").toLowerCase().includes(q) ||
+        (s.telephone || "").toLowerCase().includes(q) ||
+        (s.email || "").toLowerCase().includes(q) ||
+        (s.commentaire || "").toLowerCase().includes(q);
+      return matchesStatus && matchesDept && matchesQuery;
+    });
+  }, [
+    suggestions,
+    suggestionStatusFilter,
+    suggestionDeptFilter,
+    suggestionSearch,
+  ]);
+
   if (authChecking) {
     return (
       <div className="max-w-6xl mx-auto px-4 py-12">
@@ -750,7 +930,8 @@ export default function AdminPage() {
             Tableau de bord Administrateur
           </h1>
           <p className="text-sm text-slate-600">
-            Notifications, alertes météo, workflows, propositions balades et événements
+            Notifications, alertes météo, workflows, propositions balades,
+            modération services et événements
           </p>
         </div>
 
@@ -827,6 +1008,24 @@ export default function AdminPage() {
           <Calendar className="w-4 h-4" />
           <span>Événements ({events.length})</span>
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("suggestions")}
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer ${
+            activeTab === "suggestions"
+              ? "bg-sky-700 text-white shadow-sm hover:bg-sky-800"
+              : "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50"
+          }`}
+        >
+          <Wrench className="w-4 h-4" />
+          <span>
+            Modifications services
+            {suggestionStats.en_attente > 0
+              ? ` (${suggestionStats.en_attente})`
+              : ""}
+          </span>
+        </button>
       </div>
 
       {feedback && (
@@ -838,6 +1037,280 @@ export default function AdminPage() {
           }`}
         >
           {feedback.text}
+        </div>
+      )}
+
+      {activeTab === "suggestions" && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="bg-white p-4 rounded-2xl border border-slate-200">
+              <span className="text-xs text-slate-500">En attente</span>
+              <p className="text-2xl font-extrabold text-amber-600 mt-1">
+                {suggestionStats.en_attente}
+              </p>
+            </div>
+            <div className="bg-white p-4 rounded-2xl border border-slate-200">
+              <span className="text-xs text-slate-500">Validées</span>
+              <p className="text-2xl font-extrabold text-emerald-700 mt-1">
+                {suggestionStats.validee}
+              </p>
+            </div>
+            <div className="bg-white p-4 rounded-2xl border border-slate-200">
+              <span className="text-xs text-slate-500">Refusées</span>
+              <p className="text-2xl font-extrabold text-slate-600 mt-1">
+                {suggestionStats.refusee}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              {[
+                {
+                  id: "en_attente",
+                  label: `En attente (${suggestionStats.en_attente})`,
+                },
+                {
+                  id: "validee",
+                  label: `Validées (${suggestionStats.validee})`,
+                },
+                {
+                  id: "refusee",
+                  label: `Refusées (${suggestionStats.refusee})`,
+                },
+                { id: "all", label: `Toutes (${suggestions.length})` },
+              ].map((st) => (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => setSuggestionStatusFilter(st.id)}
+                  className={`px-3.5 py-1.5 rounded-full font-semibold transition cursor-pointer ${
+                    suggestionStatusFilter === st.id
+                      ? "bg-sky-700 text-white"
+                      : "bg-white border border-slate-300 text-slate-800 hover:bg-slate-50"
+                  }`}
+                >
+                  {st.label}
+                </button>
+              ))}
+
+              {suggestionDepts.length > 0 && (
+                <select
+                  value={suggestionDeptFilter}
+                  onChange={(e) => setSuggestionDeptFilter(e.target.value)}
+                  aria-label="Filtrer par département"
+                  className="px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-800 font-semibold"
+                >
+                  <option value="all">Tous départements</option>
+                  {suggestionDepts.map((d) => (
+                    <option key={d} value={d}>
+                      Dept {d}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+
+            <div className="relative w-full sm:w-64">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+              <input
+                type="text"
+                placeholder="Rechercher service, INSEE, tél..."
+                value={suggestionSearch}
+                onChange={(e) => setSuggestionSearch(e.target.value)}
+                className="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900"
+              />
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+            {displayedSuggestions.length === 0 ? (
+              <p className="p-6 text-sm text-slate-500 text-center">
+                Aucune proposition de modification ne correspond à ces filtres.
+              </p>
+            ) : (
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 border-b border-slate-200 text-xs text-slate-500 uppercase">
+                  <tr>
+                    <th className="p-4">Service &amp; ID</th>
+                    <th className="p-4">Dept / INSEE</th>
+                    <th className="p-4">Coordonnées proposées</th>
+                    <th className="p-4">Statut</th>
+                    <th className="p-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {displayedSuggestions.map((row) => {
+                    const isBusy = busySuggestionId === row.id;
+                    const isConfirmingDel =
+                      pendingSuggestionDeleteId === row.id;
+
+                    return (
+                      <tr key={row.id} className="hover:bg-slate-50/70 align-top">
+                        <td className="p-4 max-w-xs">
+                          <p className="font-semibold text-slate-900">
+                            {row.nom_service}
+                          </p>
+                          <p className="text-xs text-slate-500">
+                            {row.categorie || "Catégorie non précisée"}
+                          </p>
+                          <p className="text-[11px] font-mono text-slate-400 break-all mt-1">
+                            {row.id_service}
+                          </p>
+                          {row.commentaire && (
+                            <p className="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 mt-2">
+                              {row.commentaire}
+                            </p>
+                          )}
+                        </td>
+                        <td className="p-4 text-xs text-slate-700 whitespace-nowrap">
+                          <p className="font-bold">Dept {row.dept}</p>
+                          <p className="font-mono text-slate-500">
+                            {row.commune_insee || "—"}
+                          </p>
+                          <p className="text-[11px] text-slate-400 mt-1">
+                            {new Date(row.created_at).toLocaleDateString("fr-FR")}
+                          </p>
+                        </td>
+                        <td className="p-4 text-xs text-slate-700 space-y-1">
+                          {row.telephone && (
+                            <p>
+                              <span className="font-semibold">Tél :</span>{" "}
+                              {row.telephone}
+                            </p>
+                          )}
+                          {row.telephones_secondaires && (
+                            <p>
+                              <span className="font-semibold">Autres :</span>{" "}
+                              {row.telephones_secondaires}
+                            </p>
+                          )}
+                          {row.email && (
+                            <p>
+                              <span className="font-semibold">Email :</span>{" "}
+                              {row.email}
+                            </p>
+                          )}
+                          {row.site_web && (
+                            <p className="break-all">
+                              <span className="font-semibold">Site :</span>{" "}
+                              {row.site_web}
+                            </p>
+                          )}
+                          {!row.telephone &&
+                            !row.telephones_secondaires &&
+                            !row.email &&
+                            !row.site_web && (
+                              <span className="italic text-slate-400">
+                                Aucun champ renseigné
+                              </span>
+                            )}
+                        </td>
+                        <td className="p-4 whitespace-nowrap">
+                          <span
+                            className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${
+                              row.statut === "validee"
+                                ? "bg-emerald-100 text-emerald-800"
+                                : row.statut === "en_attente"
+                                  ? "bg-amber-100 text-amber-800"
+                                  : "bg-slate-100 text-slate-700"
+                            }`}
+                          >
+                            {row.statut}
+                          </span>
+                        </td>
+                        <td className="p-4">
+                          <div className="flex items-center justify-end gap-1.5 flex-wrap">
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              title="Copier le bloc JSON override"
+                              onClick={() => handleCopyOverride(row)}
+                              className="p-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer disabled:opacity-50"
+                            >
+                              <Copy className="w-4 h-4" />
+                            </button>
+                            {row.statut !== "validee" && (
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                title="Valider"
+                                onClick={() =>
+                                  updateSuggestionStatus(row.id, "validee")
+                                }
+                                className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 cursor-pointer disabled:opacity-50"
+                              >
+                                <CheckCircle2 className="w-4 h-4" />
+                              </button>
+                            )}
+                            {row.statut !== "refusee" && (
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                title="Refuser"
+                                onClick={() =>
+                                  updateSuggestionStatus(row.id, "refusee")
+                                }
+                                className="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 cursor-pointer disabled:opacity-50"
+                              >
+                                <XCircle className="w-4 h-4" />
+                              </button>
+                            )}
+                            {row.statut !== "en_attente" && (
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                title="Remettre en attente"
+                                onClick={() =>
+                                  updateSuggestionStatus(row.id, "en_attente")
+                                }
+                                className="p-1.5 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 cursor-pointer disabled:opacity-50"
+                              >
+                                <RotateCcw className="w-4 h-4" />
+                              </button>
+                            )}
+                            {isConfirmingDel ? (
+                              <div className="inline-flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() => confirmDeleteSuggestion(row.id)}
+                                  className="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer"
+                                >
+                                  Confirmer
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setPendingSuggestionDeleteId(null)
+                                  }
+                                  className="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer"
+                                >
+                                  Non
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                title="Supprimer"
+                                onClick={() =>
+                                  setPendingSuggestionDeleteId(row.id)
+                                }
+                                className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer disabled:opacity-50"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+          </div>
         </div>
       )}
 
@@ -1449,8 +1922,8 @@ export default function AdminPage() {
                       editingEvent.is_free === true
                         ? "true"
                         : editingEvent.is_free === false
-                        ? "false"
-                        : "unknown"
+                          ? "false"
+                          : "unknown"
                     }
                     onChange={(e) =>
                       setEditingEvent({
@@ -1459,8 +1932,8 @@ export default function AdminPage() {
                           e.target.value === "true"
                             ? true
                             : e.target.value === "false"
-                            ? false
-                            : null,
+                              ? false
+                              : null,
                       })
                     }
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
@@ -1853,8 +2326,8 @@ export default function AdminPage() {
                             ev.status === "published"
                               ? "bg-emerald-100 text-emerald-800"
                               : ev.status === "to_verify"
-                              ? "bg-amber-100 text-amber-800"
-                              : "bg-slate-100 text-slate-700"
+                                ? "bg-amber-100 text-amber-800"
+                                : "bg-slate-100 text-slate-700"
                           }`}
                         >
                           {ev.status}
