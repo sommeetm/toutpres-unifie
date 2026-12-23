@@ -367,32 +367,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80241-sirene-sante-39206362400044",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Sylvie Gosse",
-      "adresse": "80 RUE DU GENERAL DE GAULLE 80610 SAINT-OUEN",
-      "siret": "39206362400044",
-      "implantationCommuneInsee": "80711",
-      "implantationCommuneNom": "Saint-Ouen",
-      "distanceKm": 4.1,
-      "gestionnaire": "SYLVIE GOSSE",
-      "collecteur": "sante",
-      "latitude": 50.04249502,
-      "longitude": 2.1234802939,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39206362400044"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39206362400044"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80241-sirene-sante-49018447000014",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -872,6 +846,33 @@
       ]
     },
     {
+      "idService": "sante-prox-80241-finess-800021396",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "MSP de St-Ouen",
+      "adresse": "80 R DU GENERAL DE GAULLE, 80610, Bettencourt-Saint-Ouen",
+      "implantationCommuneInsee": "80100",
+      "implantationCommuneNom": "Bettencourt-Saint-Ouen",
+      "distanceKm": 6.6,
+      "telephone": "03 22 52 91 24",
+      "gestionnaire": "Commune de Bettencourt-Saint-Ouen",
+      "collecteur": "sante",
+      "latitude": 50.02,
+      "longitude": 2.1216,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "800021396",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-80241-sirene-commerce-10737290600019",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
@@ -896,6 +897,54 @@
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10737290600019"
         }
       ]
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-2656aeee-a0fb-3626-9f3e-928dd865039f",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Le Gîte de la Vache Bleue",
+      "nomCommercial": "Le Gîte de la Vache Bleue",
+      "nomVerifie": true,
+      "description": "A 30 kms d'Amiens et 45kms de la Baie de Somme; Sylvie vous accueille dans le gîte de la vache bleue. Situé dans une aile de leur habitation principale, vous disposerez d'un gîte de 60m² tout confort. Il se compose d'un grand séjour, d'une cuisine aménagée et équipée, d'une grande salle d'eau avec WC et d'une belle chambre avec un lit en 160. Vous aurez accès à la piscine chauffée de 9h à 18h, de mai à septembre, et d'un grand jardin et parc magnifique pour vous détendre. Parking à l'intérieur de la propriété avec borne de recharge pour véhicule électrique. Pour votre confort le lit est fait à l'arrivée, le linge de toilette est fourni.",
+      "adresse": "123 Route Nationale",
+      "implantationCommuneInsee": "80086",
+      "implantationCommuneNom": "Bernaville",
+      "distanceKm": 6.8,
+      "siteWeb": "https://gite-somme-lavachebleue.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.13629,
+      "longitude": 2.15635,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/2656aeee-a0fb-3626-9f3e-928dd865039f",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2022-04-08"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/2656aeee-a0fb-3626-9f3e-928dd865039f",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2022-04-08"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "71ee11d7-7398-33e8-b44f-2fa05a80861b",
+          "url": "https://data.datatourisme.fr/28/2656aeee-a0fb-3626-9f3e-928dd865039f",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "06 03 54 26 03"
     },
     {
       "idService": "mobilite-prox-80241-sirene-mobilite-43387209000017",
@@ -1141,42 +1190,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-80241-sirene-tourisme-92960130000015",
-      "categorie": "Tourisme",
-      "family": "hebergement",
-      "type": "gite",
-      "sousType": "Gîte / Hébergement",
-      "nom": "LE GAMBETTA",
-      "nomCommercial": "LE GAMBETTA",
-      "raisonSociale": "NICOLAS HOLTZMANN (LE GAMBETTA)",
-      "nomVerifie": false,
-      "adresse": "6 RUE GAMBETTA 80420 FLIXECOURT",
-      "siret": "92960130000015",
-      "implantationCommuneInsee": "80318",
-      "implantationCommuneNom": "Flixecourt",
-      "distanceKm": 7.7,
-      "statutActivite": "a_verifier",
-      "niveauConfiance": "moyenne",
-      "dateDerniereVerification": "2026-12-23",
-      "collecteur": "tourisme",
-      "latitude": 50.0160426326914,
-      "longitude": 2.0775445513306,
-      "source": {
-        "type": "sirene",
-        "id": "92960130000015",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92960130000015",
-        "dateConsultation": "2026-12-23"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "id": "92960130000015",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92960130000015",
-          "dateConsultation": "2026-12-23"
         }
       ]
     },
@@ -1567,78 +1580,6 @@
       ]
     },
     {
-      "idService": "tourisme-prox-80241-sirene-tourisme-90431107300020",
-      "categorie": "Tourisme",
-      "family": "hebergement",
-      "type": "gite",
-      "sousType": "Gîte / Hébergement",
-      "nom": "LA FERME DE ZEPHIR",
-      "nomCommercial": "LA FERME DE ZEPHIR",
-      "raisonSociale": "F.A.A.C",
-      "nomVerifie": false,
-      "adresse": "20 RUE DE LA MAILLERE 80135 BUSSUS-BUSSUEL",
-      "siret": "90431107300020",
-      "implantationCommuneInsee": "80155",
-      "implantationCommuneNom": "Bussus-lès-Yaucourt",
-      "distanceKm": 9.7,
-      "statutActivite": "a_verifier",
-      "niveauConfiance": "moyenne",
-      "dateDerniereVerification": "2026-12-23",
-      "collecteur": "tourisme",
-      "latitude": 50.110941627,
-      "longitude": 1.9944438533,
-      "source": {
-        "type": "sirene",
-        "id": "90431107300020",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90431107300020",
-        "dateConsultation": "2026-12-23"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "id": "90431107300020",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90431107300020",
-          "dateConsultation": "2026-12-23"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-80241-sirene-tourisme-89116257000016",
-      "categorie": "Tourisme",
-      "family": "hebergement",
-      "type": "gite",
-      "sousType": "Gîte / Hébergement",
-      "nom": "CHATEAU HELOISE",
-      "nomCommercial": "CHATEAU HELOISE",
-      "raisonSociale": "CHATEAU HELOISE",
-      "nomVerifie": false,
-      "adresse": "559 RUE DE FOLLEMPRISE 80650 VIGNACOURT",
-      "siret": "89116257000016",
-      "implantationCommuneInsee": "80793",
-      "implantationCommuneNom": "Vignacourt",
-      "distanceKm": 9.9,
-      "statutActivite": "a_verifier",
-      "niveauConfiance": "moyenne",
-      "dateDerniereVerification": "2026-12-23",
-      "collecteur": "tourisme",
-      "latitude": 50.0011979237109,
-      "longitude": 2.18856739906577,
-      "source": {
-        "type": "sirene",
-        "id": "89116257000016",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89116257000016",
-        "dateConsultation": "2026-12-23"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "id": "89116257000016",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89116257000016",
-          "dateConsultation": "2026-12-23"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80241-finess-800000069",
       "categorie": "Santé",
       "type": "hopital",
@@ -1665,74 +1606,190 @@
       ]
     },
     {
-      "idService": "tourisme-prox-80241-sirene-tourisme-83812593800012",
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-4927d7ba-e054-3e5d-b33a-e7f234eae194",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Gîte Pomme d'Happy",
+      "nomCommercial": "Gîte Pomme d'Happy",
+      "nomVerifie": true,
+      "description": "Très beau gite en plein cœur de la nature avec vue sur un verger et son potager attenant en permaculture. Beaucoup de possibilités pour randonner. Vous apprécierez le calme du lieu et son magnifique jardin. Un gîte spacieux, véritable nid douillet qui vous attend avec une décoration intérieure très soignée. Proche de Doullens, le gîte est idéalement situé à 50 minutes de la Baie de Somme. Cuisine aménagée et toute équipée donnant sur un grand séjour cosy avec un espace repas, un salon duquel vous pourrez profiter de la vue sur le jardin et le verger. 2 chambres (1 lit de 160x200 et 1 lit de 140x190cm) et autant de salle d'eau avec toilettes. Possibilité d'un couchage supplémentaire dans un canapé convertible pour 2 jeunes enfants ou 1 adulte. La cuisine est équipée d'un lave-vaisselle, frigidaire-congélateur, micro-onde, plaque de cuisson induction, four, grille-pain, bouilloire électrique. A votre disposition, lave-linge et sèche-linge. Vous pourrez profiter manger, flâner et vous reposer dans le jardin. Linge de lit et de toilette fournis, produits lessiviels et torchons également. Le ménage est compris. Parking privatif. Un barbecue peut être mis à votre disposition Pour parfaire votre séjour au gîte, Delphine, praticien-masseur \"Douce parenthèse\" à Outrebois s'occupe de vous pour un massage en duo d'une heure (tarif : 120 €) ou massage solo balinais, californien, suédois, aux pierres chaudes,Lomi-Lomi ou réflexologie plantaire à Outrebois. Appelez directement Delphine avant de réserver votre séjour pour connaître ses disponibilités le vendredi de 9h30 à 18h30, le samedi de 9h30 à 12h30 et de 14h30 à 18h30 ou je peux me charger d'organiser votre séance, qui pourra avoir lieu au gîte ou à Outrebois.",
+      "adresse": "6 rue des Juifs",
+      "implantationCommuneInsee": "80042",
+      "implantationCommuneNom": "Autheux",
+      "distanceKm": 10.4,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.14227,
+      "longitude": 2.23003,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/4927d7ba-e054-3e5d-b33a-e7f234eae194",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2022-12-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/4927d7ba-e054-3e5d-b33a-e7f234eae194",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2022-12-28"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-f4098a21-35f0-3f61-988e-6d93af70c9f6",
       "categorie": "Tourisme",
       "family": "hebergement",
       "type": "camping",
       "sousType": "Camping",
-      "nom": "LE GRAND PRE",
-      "nomCommercial": "LE GRAND PRE",
+      "nom": "La Peupleraie",
+      "nomCommercial": "La Peupleraie",
+      "nomVerifie": true,
+      "description": "Camping situé aux portes du Parc Naturel Régional Baie de Somme Picardie Maritime, le village de LONG, labellisé Station verte, permet de faire une pause entre nature et patrimoine. Bordé par la Somme, le village est reconnu comme l'un des plus beaux de la vallée de la Somme.",
+      "adresse": "Rue de la Chasse à Vaches",
+      "implantationCommuneInsee": "80486",
+      "implantationCommuneNom": "Long",
+      "distanceKm": 11.1,
+      "siteWeb": "https://www.campinglapeupleraie.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.035123,
+      "longitude": 1.983164,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/f4098a21-35f0-3f61-988e-6d93af70c9f6",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2002-06-06"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/f4098a21-35f0-3f61-988e-6d93af70c9f6",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2002-06-06"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "1d5bed1c-2aae-3d50-ab70-46e4df09f818",
+          "url": "https://data.datatourisme.fr/28/f4098a21-35f0-3f61-988e-6d93af70c9f6",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 31 84 27"
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-f67a28fe-563e-3dfe-9fe7-5230cf1f0f4e",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping du Grand Pré",
+      "nomCommercial": "Camping du Grand Pré",
       "raisonSociale": "CAMPING DU GRAND PRE",
-      "nomVerifie": false,
-      "adresse": "10 RUE DU 8 MAI 1945 80510 LONG",
+      "nomVerifie": true,
+      "description": "Camping d'une superficie de 2 hectares au cœur de la nature. Tout confort, location de mobil-homes, parcelles tentes et caravanes. Emplacements à l'année. Etangs privés. NOUVEAUTE : Une tente 6 personnes en plus de la tente de 4 personnes \"prêt à camper\" adaptée aux randonneurs à pied ou à vélo ainsi qu'aux vacanciers voulant essayer le camping sans investir dans le matériel, incluant matelas , oreillers, une table avec 4 chaises et espace cuisine. Le camping vous propose à la vente des plats individuels si besoin. Création d'un espace bivouac en 2025.",
+      "adresse": "10 Rue du 8 Mai 1945",
       "siret": "83812593800012",
       "implantationCommuneInsee": "80486",
       "implantationCommuneNom": "Long",
       "distanceKm": 11.3,
-      "statutActivite": "a_verifier",
-      "niveauConfiance": "moyenne",
+      "siteWeb": "https://www.campingdugrandpre.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
       "dateDerniereVerification": "2026-12-23",
       "collecteur": "tourisme",
-      "latitude": 50.036485742,
-      "longitude": 1.9780981912,
+      "latitude": 50.0363694,
+      "longitude": 1.97815961,
       "source": {
-        "type": "sirene",
-        "id": "83812593800012",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83812593800012",
-        "dateConsultation": "2026-12-23"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/f67a28fe-563e-3dfe-9fe7-5230cf1f0f4e",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2002-06-06"
       },
       "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/f67a28fe-563e-3dfe-9fe7-5230cf1f0f4e",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2002-06-06"
+        },
         {
           "type": "sirene",
           "id": "83812593800012",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83812593800012",
           "dateConsultation": "2026-12-23"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "b6d23250-ead4-3dd6-9b37-20a6608f5844",
+          "url": "https://data.datatourisme.fr/28/f67a28fe-563e-3dfe-9fe7-5230cf1f0f4e",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
         }
-      ]
+      ],
+      "telephone": "03 22 29 09 90"
     },
     {
-      "idService": "tourisme-prox-80241-sirene-tourisme-53845674000017",
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-9a649065-e976-3e28-9d35-be8c988f286f",
       "categorie": "Tourisme",
       "family": "hebergement",
-      "type": "gite",
-      "sousType": "Gîte / Hébergement",
-      "nom": "RESTAURANT DU CANARD",
-      "nomCommercial": "RESTAURANT DU CANARD",
-      "raisonSociale": "DDHM",
-      "nomVerifie": false,
-      "adresse": "7 PLACE DE LA GARE 80310 HANGEST-SUR-SOMME",
-      "siret": "53845674000017",
-      "implantationCommuneInsee": "80416",
-      "implantationCommuneNom": "Hangest-sur-Somme",
+      "type": "hotel",
+      "sousType": "Hôtel",
+      "nom": "Hôtel Restaurant du Canard réceptions",
+      "nomCommercial": "Hôtel-restaurant du Canard",
+      "nomVerifie": true,
+      "description": "L'Hôtel restaurant du Canard vous accueille du mardi au dimanche pour toutes vos réceptions, cocktails, mariages diners spectacles, fêtes familiales, réunions de travail. L'établissement dispose de 3 salles : le restaurant traditionnel, le salon privé, la salle de réception équipée d'un espace scénique. Le restaurant est situé face à la gare d'Hangest-sur-Somme et à proximité de l'A16 ce qui le rend très accessible, que vous veniez d'Amiens, d'Abbeville, de Rouen ou de Paris...",
+      "adresse": "7 place de la Gare",
+      "implantationCommuneInsee": "80123",
+      "implantationCommuneNom": "Bourdon",
       "distanceKm": 11.6,
-      "statutActivite": "a_verifier",
-      "niveauConfiance": "moyenne",
+      "telephone": "01 76 38 95 98",
+      "siteWeb": "http://www.restaurantducanard.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
       "dateDerniereVerification": "2026-12-23",
       "collecteur": "tourisme",
-      "latitude": 49.981999798,
-      "longitude": 2.0659633476,
+      "latitude": 49.9820221,
+      "longitude": 2.0658453,
       "source": {
-        "type": "sirene",
-        "id": "53845674000017",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53845674000017",
-        "dateConsultation": "2026-12-23"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/9a649065-e976-3e28-9d35-be8c988f286f",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261223-035029/datatourisme-product.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2012-03-02"
       },
       "sources": [
         {
-          "type": "sirene",
-          "id": "53845674000017",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53845674000017",
-          "dateConsultation": "2026-12-23"
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/9a649065-e976-3e28-9d35-be8c988f286f",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261223-035029/datatourisme-product.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2012-03-02"
+        },
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/d5906fe4-0176-3895-9849-acad2bdcb310",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2002-05-27"
         }
       ]
     },
@@ -1767,40 +1824,99 @@
       ]
     },
     {
-      "idService": "tourisme-prox-80241-sirene-tourisme-91185145900022",
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-476f05b0-63c0-3fa5-a1e3-9f860e489772",
+      "categorie": "Tourisme",
+      "family": "information",
+      "type": "office_tourisme",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme de la Baie de Somme - Bureau de Longpré-les-Corps-Saints",
+      "nomCommercial": "Office de Tourisme de la Baie de Somme - Bureau de Longpré-les-Corps-Saints",
+      "nomVerifie": true,
+      "adresse": "Maison des Marais",
+      "implantationCommuneInsee": "80488",
+      "implantationCommuneNom": "Longpré-les-Corps-Saints",
+      "distanceKm": 11.8,
+      "siteWeb": "https://www.tourisme-baiedesomme.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.0208024,
+      "longitude": 1.9850713,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/476f05b0-63c0-3fa5-a1e3-9f860e489772",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2025-09-18"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/476f05b0-63c0-3fa5-a1e3-9f860e489772",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2025-09-18"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "da1070f6-e7e4-3bbb-aa80-9ed6a113f406",
+          "url": "https://data.datatourisme.fr/28/476f05b0-63c0-3fa5-a1e3-9f860e489772",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 31 86 93"
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-b4688713-95fe-3a7d-a4e9-f560a6ecdb1d",
       "categorie": "Tourisme",
       "family": "hebergement",
       "type": "camping",
       "sousType": "Camping",
-      "nom": "LE CAMPING D'O",
-      "nomCommercial": "LE CAMPING D'O",
-      "raisonSociale": "CAMPING LA HAUTE BORNE",
-      "nomVerifie": false,
-      "adresse": "CAVEE VINCENT 80510 LONGPRE-LES-CORPS-SAINTS",
-      "siret": "91185145900022",
+      "nom": "La Haute borne",
+      "nomCommercial": "La Haute borne",
+      "nomVerifie": true,
+      "description": "Un camping de pleine nature au cœur de la vallée de Somme.",
+      "adresse": "rue Cavée Vincent",
       "implantationCommuneInsee": "80488",
       "implantationCommuneNom": "Longpré-les-Corps-Saints",
-      "distanceKm": 12.1,
-      "statutActivite": "a_verifier",
-      "niveauConfiance": "moyenne",
+      "distanceKm": 12.2,
+      "siteWeb": "https://camping-lahauteborne.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
       "dateDerniereVerification": "2026-12-23",
       "collecteur": "tourisme",
-      "latitude": 50.014621236,
-      "longitude": 1.9859224696,
+      "latitude": 50.0132777,
+      "longitude": 1.98622947,
       "source": {
-        "type": "sirene",
-        "id": "91185145900022",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91185145900022",
-        "dateConsultation": "2026-12-23"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/b4688713-95fe-3a7d-a4e9-f560a6ecdb1d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2004-04-09"
       },
       "sources": [
         {
-          "type": "sirene",
-          "id": "91185145900022",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91185145900022",
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/b4688713-95fe-3a7d-a4e9-f560a6ecdb1d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2004-04-09"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "6fe913cd-6712-3d2d-bed0-e7eba7d29a62",
+          "url": "https://data.datatourisme.fr/28/b4688713-95fe-3a7d-a4e9-f560a6ecdb1d",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
           "dateConsultation": "2026-12-23"
         }
-      ]
+      ],
+      "telephone": "03 22 24 42 50"
     },
     {
       "idService": "decheterie-prox-80241-decheterie-la-chaussee-tirancourt-80187",
@@ -1829,40 +1945,107 @@
       ]
     },
     {
-      "idService": "tourisme-prox-80241-sirene-tourisme-78841752500011",
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-1a25002a-3076-3704-bb72-5bd6b458a979",
       "categorie": "Tourisme",
       "family": "hebergement",
-      "type": "gite",
-      "sousType": "Gîte / Hébergement",
-      "nom": "HOTEL JEAN DE BRUGES",
-      "nomCommercial": "HOTEL JEAN DE BRUGES",
+      "type": "hotel",
+      "sousType": "Hôtel",
+      "nom": "Hôtel Jean de Bruges",
+      "nomCommercial": "Hôtel Jean de Bruges",
       "raisonSociale": "PLUME",
-      "nomVerifie": false,
-      "adresse": "18 PLACE DE L'EGLISE 80135 SAINT-RIQUIER",
+      "nomVerifie": true,
+      "description": "Vous aimerez cet hôtel de charme et de caractère au pied de l'Abbaye.",
+      "adresse": "18, place de l'église",
       "siret": "78841752500011",
       "implantationCommuneInsee": "80716",
       "implantationCommuneNom": "Saint-Riquier",
-      "distanceKm": 13.8,
-      "statutActivite": "a_verifier",
-      "niveauConfiance": "moyenne",
+      "distanceKm": 13.9,
+      "siteWeb": "https://www.hotel-jean-de-bruges.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
       "dateDerniereVerification": "2026-12-23",
       "collecteur": "tourisme",
-      "latitude": 50.134179256,
-      "longitude": 1.9475582474,
+      "latitude": 50.133949,
+      "longitude": 1.94672,
       "source": {
-        "type": "sirene",
-        "id": "78841752500011",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78841752500011",
-        "dateConsultation": "2026-12-23"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/1a25002a-3076-3704-bb72-5bd6b458a979",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2002-04-23"
       },
       "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/1a25002a-3076-3704-bb72-5bd6b458a979",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2002-04-23"
+        },
         {
           "type": "sirene",
           "id": "78841752500011",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78841752500011",
           "dateConsultation": "2026-12-23"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "158aa009-9560-3271-8d39-165404474c69",
+          "url": "https://data.datatourisme.fr/28/1a25002a-3076-3704-bb72-5bd6b458a979",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
         }
-      ]
+      ],
+      "telephone": "03 22 24 78 40"
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-485e84dc-7371-38d8-b248-739a032eee69",
+      "categorie": "Tourisme",
+      "family": "information",
+      "type": "office_tourisme",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Terres et Merveilles - Bureau de Saint-Riquier",
+      "nomCommercial": "Office de Tourisme Terres et Merveilles - Bureau de Saint-Riquier",
+      "nomVerifie": true,
+      "adresse": "7 Place du Beffroi",
+      "implantationCommuneInsee": "80716",
+      "implantationCommuneNom": "Saint-Riquier",
+      "distanceKm": 13.9,
+      "siteWeb": "https://www.terresetmerveilles-baiedesomme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.13414,
+      "longitude": 1.94634,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/485e84dc-7371-38d8-b248-739a032eee69",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2025-09-18"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/485e84dc-7371-38d8-b248-739a032eee69",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2025-09-18"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "2284bd85-3557-356e-b850-7247774c5ecc",
+          "url": "https://data.datatourisme.fr/28/485e84dc-7371-38d8-b248-739a032eee69",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 23 62 65"
     },
     {
       "idService": "commerce-prox-80241-sirene-commerce-82202990600010",
@@ -1891,112 +2074,251 @@
       ]
     },
     {
-      "idService": "tourisme-prox-80241-sirene-tourisme-80811438300017",
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-3f53088d-1412-3cbc-8382-b91cfbb8fa06",
       "categorie": "Tourisme",
-      "family": "hebergement",
-      "type": "camping",
-      "sousType": "Camping",
-      "nom": "CAMPING DE L'ABIME",
-      "nomCommercial": "CAMPING DE L'ABIME",
-      "raisonSociale": "CATHERINE DEFOULOY (VALLAT) (CAMPING DE L'ABIME)",
-      "nomVerifie": false,
-      "adresse": "66 CHE DU MARAIS 80310 PICQUIGNY",
-      "siret": "80811438300017",
+      "family": "information",
+      "type": "maison_tourisme",
+      "sousType": "Maison du tourisme",
+      "nom": "Location de vélos - Maison du Tourisme Nièvre & Somme",
+      "nomCommercial": "Office de Tourisme Nièvre et Somme",
+      "nomVerifie": true,
+      "description": "Au coeur de la vallée de la Somme, la Maison du Tourisme Nièvre & Somme installée dans la maison éclusière de Picquigny propose de la location vélo.",
+      "adresse": "5 chemin de halage",
       "implantationCommuneInsee": "80622",
       "implantationCommuneNom": "Picquigny",
-      "distanceKm": 15.2,
-      "statutActivite": "a_verifier",
-      "niveauConfiance": "moyenne",
+      "distanceKm": 14.8,
+      "siteWeb": "https://www.nievresomme-tourisme.fr/planifier/sur-les-chemins/location-de-velo/ascpic080fs0007h/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
       "dateDerniereVerification": "2026-12-23",
       "collecteur": "tourisme",
-      "latitude": 49.943794017,
-      "longitude": 2.1462795768,
+      "latitude": 49.9470634,
+      "longitude": 2.14231737,
       "source": {
-        "type": "sirene",
-        "id": "80811438300017",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80811438300017",
-        "dateConsultation": "2026-12-23"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/3f53088d-1412-3cbc-8382-b91cfbb8fa06",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261223-035029/datatourisme-product.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2013-07-24"
       },
       "sources": [
         {
-          "type": "sirene",
-          "id": "80811438300017",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80811438300017",
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/3f53088d-1412-3cbc-8382-b91cfbb8fa06",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261223-035029/datatourisme-product.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2013-07-24"
+        },
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/c134995b-d55d-360e-ba9c-4f0ccb4d03d2",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2026-02-19"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "695aaa9a-24b4-3881-a450-b6e7324652b2",
+          "url": "https://data.datatourisme.fr/28/3f53088d-1412-3cbc-8382-b91cfbb8fa06",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
           "dateConsultation": "2026-12-23"
         }
-      ]
+      ],
+      "telephone": "03 22 51 46 85"
     },
     {
-      "idService": "tourisme-prox-80241-sirene-tourisme-85121948500014",
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-17ec1e3f-e7f1-3cdd-9c37-0405d49e01e5",
       "categorie": "Tourisme",
       "family": "hebergement",
       "type": "camping",
       "sousType": "Camping",
-      "nom": "LES PRES MARCOTTE",
-      "nomCommercial": "LES PRES MARCOTTE",
-      "raisonSociale": "SAS CAMPING LES PRES MARCOTTE",
-      "nomVerifie": false,
-      "adresse": "53 B RTE DE DOULLENS 80600 OCCOCHES",
-      "siret": "85121948500014",
+      "nom": "Les Prés Marcotte",
+      "nomCommercial": "Les Prés Marcotte",
+      "nomVerifie": true,
+      "description": "Le camping Les Prés Marcotte vous accueille dans un cadre verdoyant, fait de calme et de nature préservée.",
+      "adresse": "53, route de Doullens",
       "implantationCommuneInsee": "80602",
       "implantationCommuneNom": "Occoches",
-      "distanceKm": 15.3,
-      "statutActivite": "a_verifier",
-      "niveauConfiance": "moyenne",
+      "distanceKm": 15.2,
+      "siteWeb": "https://www.campinglespresmarcotte.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
       "dateDerniereVerification": "2026-12-23",
       "collecteur": "tourisme",
-      "latitude": 50.170902139,
-      "longitude": 2.2833330066,
+      "latitude": 50.1693498,
+      "longitude": 2.2822326,
       "source": {
-        "type": "sirene",
-        "id": "85121948500014",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85121948500014",
-        "dateConsultation": "2026-12-23"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/17ec1e3f-e7f1-3cdd-9c37-0405d49e01e5",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2004-04-08"
       },
       "sources": [
         {
-          "type": "sirene",
-          "id": "85121948500014",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85121948500014",
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/17ec1e3f-e7f1-3cdd-9c37-0405d49e01e5",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2004-04-08"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "cb5be966-442b-3e61-abc2-7024c8b4a9f9",
+          "url": "https://data.datatourisme.fr/28/17ec1e3f-e7f1-3cdd-9c37-0405d49e01e5",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
           "dateConsultation": "2026-12-23"
         }
-      ]
+      ],
+      "telephone": "03 22 77 17 18"
     },
     {
-      "idService": "tourisme-prox-80241-sirene-tourisme-79106234200021",
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-b214647a-b8c3-3b92-9c7b-4f96ce7636b5",
       "categorie": "Tourisme",
-      "family": "hebergement",
-      "type": "gite",
-      "sousType": "Gîte / Hébergement",
-      "nom": "GITE CHEZ LULU",
-      "nomCommercial": "GITE CHEZ LULU",
-      "raisonSociale": "HERVE REGNIER (GITE CHEZ LULU)",
-      "nomVerifie": false,
-      "adresse": "8 RUE DU PETIT BOIS 80260 VILLERS-BOCAGE",
-      "siret": "79106234200021",
-      "implantationCommuneInsee": "80798",
-      "implantationCommuneNom": "Villers-Bocage",
-      "distanceKm": 17,
-      "statutActivite": "a_verifier",
-      "niveauConfiance": "moyenne",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Aura Castle",
+      "nomCommercial": "Aura Castle",
+      "nomVerifie": true,
+      "description": "Dans le village de Picquigny situé en périphérie ouest d'Amiens, 5 chambres d'hôtes situées dans une grand maison de style de petit château. Chaque chambre est équipée de salle d'eau avec WC, plateau de courtoisie, télévision, coffre-fort, peignoirs. Au 1er étage : 2 chambres (chacune 1 lit 180x200). Au 2ème étage : 1 suite mansardée avec (1 lit 180x200), 1 suite avec (1 lit 180x200), 1 chambre mansardée (2 fenêtres de toit) avec (1 lit 180x200). Petits déjeuners servis dans une salle à disposition des hôtes au rez-de-chaussée avec accès direct à la terrasse et la piscine. Cour et parking fermés. Terrasse, salons de jardin, piscine chauffée d'avril à octobre, sauna dans le jardin (8 places), balançoires et toboggan, cabane en bois pour les enfants, terrain de pétanque. 2 bornes de recharges pour véhicules électriques dans la cour (règlement auprès des propriétaires). A 400 m de la gare de Picquigny, du chemin de halage, d'un loueur de vélos, d'un loueur de barques. Labellisée Accueil Vélos avec abri sécurisé pour vélos. Animal accepté avec un supplément de 15 €/nuit (à régler sur place). Table d'hôtes sur réservation.",
+      "adresse": "PICQUIGNY 194 rue Jean-Jacques Rousseaux",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "distanceKm": 15.3,
+      "siteWeb": "https://auracastle.sumupstore.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
       "dateDerniereVerification": "2026-12-23",
       "collecteur": "tourisme",
-      "latitude": 49.9932150634612,
-      "longitude": 2.31801292656339,
+      "latitude": 49.943057,
+      "longitude": 2.146783,
       "source": {
-        "type": "sirene",
-        "id": "79106234200021",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79106234200021",
-        "dateConsultation": "2026-12-23"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/b214647a-b8c3-3b92-9c7b-4f96ce7636b5",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2025-03-12"
       },
       "sources": [
         {
-          "type": "sirene",
-          "id": "79106234200021",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79106234200021",
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/b214647a-b8c3-3b92-9c7b-4f96ce7636b5",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2025-03-12"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "ae7628d8-7d4d-33b7-be13-b7e711863fa4",
+          "url": "https://data.datatourisme.fr/28/b214647a-b8c3-3b92-9c7b-4f96ce7636b5",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
           "dateConsultation": "2026-12-23"
         }
-      ]
+      ],
+      "telephone": "06 44 24 29 02"
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-8c14a938-521b-3b9e-b647-cef616107925",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de l'Abîme",
+      "nomCommercial": "Camping de l'Abîme",
+      "nomVerifie": true,
+      "description": "Terrain de camping et de loisirs. Terrain fermé la nuit (portail automatisé). Détente, pêche, promenades, sites historiques à proximité...",
+      "adresse": "Rue du marais",
+      "implantationCommuneInsee": "80622",
+      "implantationCommuneNom": "Picquigny",
+      "distanceKm": 15.3,
+      "siteWeb": "http://www.campingdelabime-picquigny.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 49.943264,
+      "longitude": 2.148408,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/8c14a938-521b-3b9e-b647-cef616107925",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2002-06-12"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/8c14a938-521b-3b9e-b647-cef616107925",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2002-06-12"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "e992ba14-4f9b-338c-9709-b18e4925dcd5",
+          "url": "https://data.datatourisme.fr/28/8c14a938-521b-3b9e-b647-cef616107925",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 51 25 83"
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-b4cfadb5-6f5e-3836-b1dd-cf2501a3b160",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "hotel",
+      "sousType": "Hôtel",
+      "nom": "Château de Gézaincourt",
+      "nomCommercial": "Château de Gézaincourt",
+      "nomVerifie": true,
+      "description": "Le Château de Gézaincourt vous propose une cuisine raffinée dans un cadre idyllique.",
+      "adresse": "30 Rue Neuve",
+      "implantationCommuneInsee": "80377",
+      "implantationCommuneNom": "Gézaincourt",
+      "distanceKm": 15.7,
+      "siteWeb": "https://www.chateaudegezaincourt.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.140905,
+      "longitude": 2.319799,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/b4cfadb5-6f5e-3836-b1dd-cf2501a3b160",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2020-11-10"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/b4cfadb5-6f5e-3836-b1dd-cf2501a3b160",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2020-11-10"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "a7498b82-8038-3bed-841f-f70ba634c74c",
+          "url": "https://data.datatourisme.fr/28/7ce7ad65-2170-3fab-9ba3-a1965a47a551",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 77 00 77"
     },
     {
       "idService": "secu-prox-80241-brigade-de-gendarmerie-picquigny-80622",
@@ -2221,30 +2543,319 @@
       ]
     },
     {
-      "idService": "sante-prox-80241-sirene-sante-51904089300017",
+      "idService": "sante-prox-80241-finess-800013138",
       "categorie": "Santé",
       "type": "hopital",
       "sousType": "Hôpital / Établissement de soins",
-      "nom": "Scanner et Irm du Doullennais",
-      "adresse": "CENTRE HOSPITALIER RUE DE ROUTEQUEUE 80600 DOULLENS",
-      "siret": "51904089300017",
-      "implantationCommuneInsee": "80253",
-      "implantationCommuneNom": "Doullens",
-      "distanceKm": 18.3,
-      "gestionnaire": "SCANNER ET IRM DU DOULLENNAIS",
+      "nom": "Sas Clinique de l'Europe",
+      "adresse": "5 ALL DES PAYS BAS, 80090, Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "distanceKm": 23.2,
+      "telephone": "03 22 44 97 34",
+      "gestionnaire": "Commune de Amiens",
       "collecteur": "sante",
-      "latitude": 50.150037247,
-      "longitude": 2.3536015945,
+      "latitude": 49.8987,
+      "longitude": 2.2847,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51904089300017"
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51904089300017"
+          "type": "finess",
+          "id": "800013138",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-4e1dec18-f966-3d86-854f-7d0fd1e469a2",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Château des Alleux",
+      "nomCommercial": "Château des Alleux",
+      "nomVerifie": true,
+      "description": "2 chambres dans une propriété familiale du XVIIème siècle. avec une ferme, (moutons et poules) au milieu d'un grand parc. 2 chambres dans le château : au 1er étage, 1 chambre (1 lit 160x200), salle de bains, WC indépendant. Au 2ème étage : 1 chambre (1 lit 140x190), salle de bains, WC indépendant. Salon à disposition. Possibilité garage. Côte Picarde et Baie de Somme à 25 km, GR125 sur place. Table d'hôtes (sauf le samedi) sur demande et sur réservation. 2 gîtes ruraux à proximité. A 1 km de la sortie n°3 Monts-Caubert sur l'A28 (Abbeville 12 km), dans la région du Vimeu Vert. Borne de recharge pour véhicule électrique à 1 km à Huppy.",
+      "adresse": "Les Alleux 2 impasse château des Alleux",
+      "implantationCommuneInsee": "80076",
+      "implantationCommuneNom": "Béhen",
+      "distanceKm": 25.5,
+      "siteWeb": "http://www.chambres-gites-somme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.0439,
+      "longitude": 1.76861,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/4e1dec18-f966-3d86-854f-7d0fd1e469a2",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2012-06-01"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/4e1dec18-f966-3d86-854f-7d0fd1e469a2",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2012-06-01"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "858957dd-a7e9-3d0d-ba36-dd80dbdd99dc",
+          "url": "https://data.datatourisme.fr/28/4e1dec18-f966-3d86-854f-7d0fd1e469a2",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 31 64 88"
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-6a06e687-6053-3aec-8495-79b28492653e",
+      "categorie": "Tourisme",
+      "family": "nature",
+      "type": "site_naturel",
+      "sousType": "Site naturel",
+      "nom": "Brume des marais",
+      "nomCommercial": "Brume des marais",
+      "nomVerifie": true,
+      "description": "Dans le village, gîte indépendant (97m²) de plain pied avec jardin clos (2000 m²) et terrain de boules. Maison non fumeurs. Grande pièce de vie (50 m²) avec cuisine aménagée (réfrigérateur/congélateur, cafetière électrique et cafetière à dosettes Senséo) ouverte sur le séjour. 2 chambres chacune (1 lit 140x190), 1 chambre (2 lits 90x190), salle d'eau, WC indépendant. Buanderie avec lave-linge. Chauffage électrique en supplément. Terrasse (40 m²). Parking dans la propriété, abri vélos sécurisé. Animaux non admis. Caution rendue sous 8 jours. Le gîte est à une courte distance des pistes cyclables le long de la Somme, idéal pour les cyclistes. A 15 km de St Valery sur Somme et de la Baie de Somme. Borne de recharge sur place, réglement au propriétaire.",
+      "adresse": "Cambron 49 rue du marais",
+      "implantationCommuneInsee": "80163",
+      "implantationCommuneNom": "Cambron",
+      "distanceKm": 25.7,
+      "siteWeb": "https://www.booking-somme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.118909,
+      "longitude": 1.76615702,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/6a06e687-6053-3aec-8495-79b28492653e",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2022-10-20"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/6a06e687-6053-3aec-8495-79b28492653e",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2022-10-20"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "53907b50-8d64-33a2-9b5b-870d9e7ba13b",
+          "url": "https://data.datatourisme.fr/28/6a06e687-6053-3aec-8495-79b28492653e",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 71 22 70"
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-caa99f70-5e2e-3026-9afd-1973e5d9ca8e",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Cottage du château-Côté ferme",
+      "nomCommercial": "Cottage du château-Côté mer",
+      "nomVerifie": true,
+      "description": "Dans les communs du château, gîte indépendant ( 130m²) dans la même propriété que les cottages \"côté Chasse\", \"côté Mer\"et \"côté Jardin\". Au rez-de-chaussée : très grande cuisine aménagée de 37 m² avec espace repas (cafetière électrique et à dosettes Nespresso, réfrigérateur/congélateur), WC. A l'étage : salon avec canapés et télévision, 1 grande chambre (1 lit 160x200), un lit bébé peut être mis à disposition, salle de bains avec baignoire et WC et lave linge séchant, 1 chambre avec 3 lits : 2 lits en 90 et un lit enfant (80x190). Terrasse et jardin privatif (400 m²) équipé pour les repas en extérieur. Accès à la propriété de 10 ha avec sous-bois, terrain de tennis à disposition. L'ensemble de la propriété est clôturé par un mur mais le terrain de chaque gîte n'est pas fermé. Lits faits, linge de toilette et de maison fournis. Ménage et chauffage électrique inclus. Parking dans la propriété. Animal accepté avec supplément de 8€/jour/animal ( à régler sur place). Local sécurisé pour vélos. Prise de recharge pour véhicule électrique dans la propriété.",
+      "adresse": "24 grande rue LE TITRE",
+      "implantationCommuneInsee": "80763",
+      "implantationCommuneNom": "Le Titre",
+      "distanceKm": 25.8,
+      "siteWeb": "https://www.booking-somme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.1844888,
+      "longitude": 1.79916667,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/caa99f70-5e2e-3026-9afd-1973e5d9ca8e",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2017-09-05"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/caa99f70-5e2e-3026-9afd-1973e5d9ca8e",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2017-09-05"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "6f61ca7d-6f39-384d-a63e-05e81f960c9e",
+          "url": "https://data.datatourisme.fr/28/caa99f70-5e2e-3026-9afd-1973e5d9ca8e",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 71 22 70"
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-3c228da6-7562-3f33-a29c-91e2f3f6f9ed",
+      "categorie": "Tourisme",
+      "family": "nature",
+      "type": "site_naturel",
+      "sousType": "Site naturel",
+      "nom": "Au bout d'un étang",
+      "nomCommercial": "Au bout d'un étang",
+      "nomVerifie": true,
+      "description": "Dans la vallée de l'Authie, gîte indépendant accessible par 4 marches (120 m2) située à l'entrée de la propriété. Au rez-de-chaussée : séjour avec cuisine aménagée (réfrigérateur/congélateur, cafetière filtre et à dosettes Senséo), salon, 1 chambre (2 lits 90x190), 1 chambre (1 lit 160x200), salle d'eau, WC indépendant. A l'étage : 1 chambre (1 lit 140x190, 1 lit d'appoint 110x190). Cheminée avec insert. Chauffage central au fioul et radiateurs électriques d'appoint (en supplément). Buanderie extérieure (lave- linge). Terrasse, cour privative (100 m2), terrain clos commun (2000 m2). 2 vélos adultes sur demande. Local sécurisé pour vélos. La clientèle entreprise n'est pas acceptée dans ce gîte. Caution ménage de 45 € demandée à l'arrivée. Basse cour sur place, âne. Prise de recharge électrique sur place ( en supplément). Gîte n°95015 à proximité.Accès gratuit à la WIFIPêche No-Kill en étang privé (2000 m2) sur place à disposition(après accord préalable du propriétaire ) : gardons, carpes.. mais pas de carnassiers. Basse cour sur place, âne. Gîte n°95015 à proximité.Accès gratuit à la WIFI- A 1,5km grand étang communal (18€/semaine)l . Gîte labellisé 2 truffes par le site emmenetonchien.com. Les propriétaires accueillent jusqu'à 2 chiens, dès votre arrivée, vous aurez à disposition : gamelle, plaid pour protéger le canapé et des sacs canicrottes., pour votre chat : d'un grifoir, de gamelles, d'un plaid et prêt d'un bac à litière sur demande.",
+      "adresse": "17 Grand' Rue St-Léger-les-Authie",
+      "implantationCommuneInsee": "80705",
+      "implantationCommuneNom": "Saint-Léger-lès-Authie",
+      "distanceKm": 28.2,
+      "siteWeb": "https://www.booking-somme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.1259432,
+      "longitude": 2.51015811,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/3c228da6-7562-3f33-a29c-91e2f3f6f9ed",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2012-06-01"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/3c228da6-7562-3f33-a29c-91e2f3f6f9ed",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2012-06-01"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "ee0f793e-4c07-3f52-9a34-99101ba4225c",
+          "url": "https://data.datatourisme.fr/28/3c228da6-7562-3f33-a29c-91e2f3f6f9ed",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 71 22 70"
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-fe662b91-6ea8-39fd-9bf0-96f31af75a54",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Le château",
+      "nomCommercial": "Le château",
+      "nomVerifie": true,
+      "description": "Situé dans un cadre pittoresque et paisible aux alentours d'Abbeville, notre gîte offre un séjour idéal pour les familles, les couples ou les amis à la recherche d'un endroit relaxant au contact direct de la nature. Le gîte (100 m² dans une aile du château, mitoyen au logement des propriétaires) est spacieux et confortable, avec au rez-de-chaussée une cuisine équipée (réfrigérateur/compartiment congélateur, cafetière à dosettes Senséo), un séjour/salon, une salle de bain et un WC indépendant. A l'étage, 1 chambre (1 lit de 160x200) avec une salle d'eau avec WC, et une autre chambre ( 3 lits de 90x190). A l'extérieur, il dispose d'un jardin avec table ainsi que des lits soleils pour les soirées cosy. Vous pourrez également profiter d'un joli pré en présence de vaches, de chèvres et d'ânes devant le gîte. A côté du château, se trouve 2 campings 4* où vous pouvez accéder gratuitement du 01/04 au 31/10 aux infrastructures et activités : wifi, piscines couvertes, trampolines, châteaux gonflables, fitness, animations. Un supplément est demandé pour les massages et le SPA (1 séance spa offerte pour 1 semaine de location en été) . En juillet et août , le club enfants est gratuit de 10h à 12h, 6 jours par semaine pour leur grand bonheur. Les soirées du camping sont également accessibles aux familles du gîte. Pour accueillir les voyageurs qui ont opté pour un mode de transport écologique, notre camping est équipé d'une borne de recharge électrique pour les voitures et les vélos afin que nos hôtes puissent recharger leurs véhicules pendant leur séjour . Et pour les adeptes du calme et de la pêche, un étang privé de 2000 m² (sans permis de pêche) vous attend à 50m du château. Le chauffage central fioul est inclus . Pour rappel, nos compagnons à fourrure ne sont pas autorisés. Les options supplémentaires (location draps, forfait ménage...) sont à régler sur place.",
+      "adresse": "MOYENNEVILLE 3 rue des sources- Bouillanco",
+      "implantationCommuneInsee": "80578",
+      "implantationCommuneNom": "Moyenneville",
+      "distanceKm": 28.8,
+      "siteWeb": "https://www.booking-somme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.0862517,
+      "longitude": 1.71881929,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/fe662b91-6ea8-39fd-9bf0-96f31af75a54",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2012-06-01"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/fe662b91-6ea8-39fd-9bf0-96f31af75a54",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2012-06-01"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "d540fbeb-e658-3510-a7bf-6545a82b4e95",
+          "url": "https://data.datatourisme.fr/28/fe662b91-6ea8-39fd-9bf0-96f31af75a54",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 71 22 70"
+    },
+    {
+      "idService": "tourisme-prox-80241-dt-https-data-datatourisme-fr-28-4366d051-4c55-300c-8239-5a175aca9ed8",
+      "categorie": "Tourisme",
+      "family": "nature",
+      "type": "site_naturel",
+      "sousType": "Site naturel",
+      "nom": "Du marais",
+      "nomCommercial": "Du marais",
+      "nomVerifie": true,
+      "description": "A 1 km de la forêt de Crécy en Ponthieu, dans une longère picarde restaurée, gîte indépendant (83 m²). Au rez-de-chaussée : cuisine équipée (réfrigérateur/congélateur), séjour, salon avec cheminée décorative, 1 chambre (1 lit 140), 1 chambre (2 lits 90), salle de bains (douche et baignoire), WC indépendant. A l'étage : 1 chambre mansardée (2 lits 120), un espace détente sur mezzanine. Sur l'arrière, jardin (120 m²), terrasse (16 m²) avec tonnelle. Parking clos dans la propriété pour 3 véhicules. Abri couvert pour vélos. TV et téléphone portable à carte sur demande. Lits faits inclus. Les options (forfait ménage, linge de toilette.. ) seront à régler sur place. Chauffage électrique (en supplément). A 13 km de la Baie de Somme. Animaux non admis. Borne de recharge pour véhicule électrique à 500m, dans le village.",
+      "adresse": "12 rue de Ponthoile NOUVION",
+      "implantationCommuneInsee": "80598",
+      "implantationCommuneNom": "Nouvion",
+      "distanceKm": 28.9,
+      "siteWeb": "https://www.booking-somme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-23",
+      "collecteur": "tourisme",
+      "latitude": 50.2121341,
+      "longitude": 1.7724123,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/4366d051-4c55-300c-8239-5a175aca9ed8",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+        "dateConsultation": "2026-12-23",
+        "dateMiseAJour": "2012-06-01"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/4366d051-4c55-300c-8239-5a175aca9ed8",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261223-034936/datatourisme-place.csv",
+          "dateConsultation": "2026-12-23",
+          "dateMiseAJour": "2012-06-01"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "b0ffbf06-29e4-3da9-8331-b0ee76180a8d",
+          "url": "https://data.datatourisme.fr/28/4366d051-4c55-300c-8239-5a175aca9ed8",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-23"
+        }
+      ],
+      "telephone": "03 22 71 22 70"
     }
   ]
 }
