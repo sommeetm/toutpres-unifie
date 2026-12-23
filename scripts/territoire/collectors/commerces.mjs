@@ -1,4 +1,6 @@
-// collectors/commerces.mjs : Commerces de proximité stricts (SIRENE actif SIREN+SIRET + Overpass + fusion tél OSM)
+// collectors/commerces.mjs : Commerces de proximité pilotés par src/config/commerces.config.json
+import fs from "node:fs/promises";
+import path from "node:path";
 import {
   cleanText,
   extractEmail,
@@ -14,85 +16,133 @@ import { fetchWithRetry, sleep } from "../lib/io.mjs";
 import { haversineKm, roundDistanceKm } from "../lib/proximite.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
+const DEFAULT_TERRITOIRE_CONFIG_PATH = "src/config/territoire.config.json";
+const DEFAULT_COMMERCES_CONFIG_PATH = "src/config/commerces.config.json";
 
-const OVERPASS_ENDPOINTS = [
-  "https://overpass-api.de/api/interpreter",
-  "https://overpass.private.coffee/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter",
-];
 const overpassDeadEndpoints = new Set();
+let cachedCommercesConfig = null;
+let cachedEndpoints = null;
 
-const ALLOWED_COMMERCE_TYPES = new Set([
-  "boulangerie",
-  "boucherie",
-  "epicerie",
-  "tabac_presse",
-  "fleuriste",
-  "caviste",
-  "primeur",
-  "poissonnerie",
-  "fromagerie",
-  "charcuterie",
-]);
+async function readJsonFile(relOrAbsPath, label) {
+  const fullPath = path.isAbsolute(relOrAbsPath)
+    ? relOrAbsPath
+    : path.join(process.cwd(), relOrAbsPath);
+  const raw = await fs.readFile(fullPath, "utf8");
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    throw new Error(`JSON invalide dans ${label} (${fullPath}) : ${err.message}`);
+  }
+}
 
-const COMMERCE_NAF_PREFIXES = [
-  "10.71A",
-  "10.71B",
-  "10.71C",
-  "10.71D",
-  "47.11A",
-  "47.11B", // Commerce d'alimentation générale
-  "47.11C", // Supérettes
-  "47.11D",
-  "47.11E",
-  "47.11F",
-  "47.21Z",
-  "47.22Z",
-  "47.23Z",
-  "47.24Z",
-  "47.25Z",
-  "47.26Z",
-  "47.29Z",
-  "47.76Z",
-];
+function assertNonEmptyArray(val, name) {
+  if (!Array.isArray(val) || val.length === 0) {
+    throw new Error(`Configuration commerces invalide : "${name}" doit être un tableau non vide.`);
+  }
+}
 
-const STRICT_COMMERCE_SHOPS = new Set([
-  "bakery",
-  "pastry",
-  "butcher",
-  "deli",
-  "greengrocer",
-  "supermarket",
-  "convenience",
-  "grocery",
-  "cheese",
-  "seafood",
-  "beverages",
-  "wine",
-  "newsagent",
-  "tobacco",
-  "florist",
-]);
+function assertPlainObject(val, name) {
+  if (!val || typeof val !== "object" || Array.isArray(val)) {
+    throw new Error(`Configuration commerces invalide : "${name}" doit être un objet.`);
+  }
+}
 
-const EXCLUDED_COMMERCE_PATTERN =
-  /\b(mairie|hotel\s+de\s+ville|hôtel\s+de\s+ville|prefecture|sous\s+prefecture|conseil\s+departemental|conseil\s+regional|communaute\s+de\s+communes|administration|service\s+public|france\s+services|poste|gendarmerie|commissariat|police|tribunal|bibliotheque|mediatheque|musee|office\s+de\s+tourisme|syndicat\s+d\s+initiative|ecole|college|lycee|universite|hopital|clinique|pharmacie|phie|phcie|dentiste|medecin|docteur|veterinaire|garage|carrosserie|controle\s+technique|station\s+service|carburant|banque|assurance|immobilier|notaire|avocat|coiffeur|estheticienne|auto\s+ecole|pompes\s+funebres)\b/i;
+function compileRegex(pattern, name, flags = "i") {
+  if (typeof pattern !== "string" || !pattern.trim()) {
+    throw new Error(`Configuration commerces invalide : regex "${name}" manquante.`);
+  }
+  try {
+    return new RegExp(pattern, flags);
+  } catch (err) {
+    throw new Error(`Configuration commerces invalide : regex "${name}" invalide (${err.message}).`);
+  }
+}
 
-const OSM_CLOSED_TEXT_PATTERN =
-  /\b(ferme|fermee|ferme définitivement|fermee definitivement|radie|radiee|cessation|liquidation|closed\s+permanently|permanently\s+closed|defunct)\b/i;
+async function loadCommercesRuntimeConfig() {
+  if (cachedCommercesConfig && cachedEndpoints) {
+    return { cfg: cachedCommercesConfig, endpoints: cachedEndpoints };
+  }
 
-const MAX_NEARBY_RADIUS_KM = 15;
-const NEARBY_QUOTAS_BY_TYPE = {
-  boulangerie: 3,
-  epicerie: 5,
-  boucherie: 3,
-  charcuterie: 2,
-  tabac_presse: 3,
-  primeur: 2,
-  fleuriste: 2,
-  caviste: 2,
-  poissonnerie: 2,
-  fromagerie: 2,
-};
+  const territoireCfg = await readJsonFile(
+    DEFAULT_TERRITOIRE_CONFIG_PATH,
+    "territoire.config.json"
+  );
+  const commercesConfigPath =
+    cleanText(territoireCfg?.commercesConfigPath) || DEFAULT_COMMERCES_CONFIG_PATH;
+
+  const cfg = await readJsonFile(commercesConfigPath, "commerces.config.json");
+
+  assertNonEmptyArray(cfg?.nafs, "nafs");
+  assertNonEmptyArray(cfg?.allowedTypes, "allowedTypes");
+  assertPlainObject(cfg?.typeLabels, "typeLabels");
+  assertPlainObject(cfg?.osm, "osm");
+  assertNonEmptyArray(cfg?.osm?.shops, "osm.shops");
+  assertNonEmptyArray(cfg?.classificationRules, "classificationRules");
+  assertPlainObject(cfg?.exclusions, "exclusions");
+  assertPlainObject(cfg?.sirene, "sirene");
+  assertPlainObject(cfg?.proximity, "proximity");
+  assertPlainObject(cfg?.dedupe, "dedupe");
+
+  const collectExclusionRe = compileRegex(
+    cfg.exclusions.collectPattern,
+    "exclusions.collectPattern",
+    "i"
+  );
+  const osmClosedTextRe = compileRegex(
+    cfg.osm.closedTextPattern,
+    "osm.closedTextPattern",
+    "i"
+  );
+
+  const compiledRules = cfg.classificationRules.map((rule, idx) => ({
+    type: cleanText(rule?.type),
+    nafPrefixes: Array.isArray(rule?.nafPrefixes) ? rule.nafPrefixes : [],
+    shops: new Set(
+      (Array.isArray(rule?.shops) ? rule.shops : []).map((s) => normalizeKeyPart(s))
+    ),
+    amenities: new Set(
+      (Array.isArray(rule?.amenities) ? rule.amenities : []).map((a) => normalizeKeyPart(a))
+    ),
+    nameRe: rule?.namePattern
+      ? compileRegex(rule.namePattern, `classificationRules[${idx}].namePattern`, "i")
+      : null,
+  }));
+
+  const endpoints = Array.isArray(territoireCfg?.endpoints?.overpassInterpreters) &&
+    territoireCfg.endpoints.overpassInterpreters.length > 0
+    ? territoireCfg.endpoints.overpassInterpreters
+    : territoireCfg?.endpoints?.overpassInterpreter
+      ? [territoireCfg.endpoints.overpassInterpreter]
+      : [];
+
+  if (endpoints.length === 0) {
+    throw new Error(
+      "Configuration territoire invalide : aucun endpoint Overpass configuré."
+    );
+  }
+
+  cachedCommercesConfig = {
+    ...cfg,
+    allowedTypesSet: new Set(cfg.allowedTypes.map((t) => cleanText(t))),
+    strictShopsSet: new Set(cfg.osm.shops.map((s) => normalizeKeyPart(s))),
+    allowedAmenitiesSet: new Set(
+      (Array.isArray(cfg.osm.allowedAmenities) ? cfg.osm.allowedAmenities : []).map((a) =>
+        normalizeKeyPart(a)
+      )
+    ),
+    stopWordsSet: new Set(
+      (Array.isArray(cfg.exclusions.nameStopWords) ? cfg.exclusions.nameStopWords : []).map(
+        (w) => normalizeKeyPart(w)
+      )
+    ),
+    collectExclusionRe,
+    osmClosedTextRe,
+    compiledRules,
+  };
+  cachedEndpoints = endpoints;
+
+  return { cfg: cachedCommercesConfig, endpoints: cachedEndpoints };
+}
 
 function formatErrorMessage(err) {
   if (err instanceof Error && err.message) return err.message;
@@ -188,7 +238,7 @@ function findNearestCommune(lat, lon, communesBase, maxKm = 6) {
   return bestDist <= maxKm ? best : null;
 }
 
-function computeDeptBbox(communesBase, padDeg = 0.05) {
+function computeDeptBbox(communesBase, padDeg) {
   let minLat = Infinity;
   let maxLat = -Infinity;
   let minLon = Infinity;
@@ -248,22 +298,23 @@ function resolveCommune(
   return findNearestCommune(lat, lon, communesBase, 4);
 }
 
-function isExcludedCommerce({
+function isExcludedCommerce(cfg, {
   nom = "",
   amenity = "",
   shop = "",
   tourism = "",
   office = "",
 }) {
-  if (amenity || tourism || office) {
-    if (amenity !== "marketplace") return true;
+  const normAmenity = normalizeKeyPart(amenity);
+  if (normAmenity || tourism || office) {
+    if (!cfg.allowedAmenitiesSet.has(normAmenity)) return true;
   }
   const normNom = normalizeKeyPart(nom);
   if (!normNom) return true;
-  return EXCLUDED_COMMERCE_PATTERN.test(normNom);
+  return cfg.collectExclusionRe.test(normNom);
 }
 
-function classifyCommerceType({
+function classifyCommerceType(cfg, {
   nom = "",
   naf = "",
   shop = "",
@@ -271,7 +322,7 @@ function classifyCommerceType({
   tourism = "",
   office = "",
 }) {
-  if (isExcludedCommerce({ nom, amenity, shop, tourism, office })) {
+  if (isExcludedCommerce(cfg, { nom, amenity, shop, tourism, office })) {
     return null;
   }
 
@@ -280,114 +331,59 @@ function classifyCommerceType({
   const normShop = normalizeKeyPart(shop);
   const normAmenity = normalizeKeyPart(amenity);
 
-  if (
-    normNaf.startsWith("10.71") ||
-    normNaf.startsWith("47.24") ||
-    ["bakery", "pastry"].includes(normShop) ||
-    /\b(boulangerie|patisserie|fournil)\b/.test(normNom)
-  ) {
-    return "boulangerie";
-  }
-  if (normShop === "deli" || /\b(charcuterie|traiteur)\b/.test(normNom)) {
-    return "charcuterie";
-  }
-  if (
-    normNaf.startsWith("47.22") ||
-    normShop === "butcher" ||
-    /\b(boucherie|triperie)\b/.test(normNom)
-  ) {
-    return "boucherie";
-  }
-  if (
-    normNaf.startsWith("47.26") ||
-    ["tobacco", "newsagent"].includes(normShop) ||
-    /\b(tabac|presse|journaux|bimbeloterie)\b/.test(normNom)
-  ) {
-    return "tabac_presse";
-  }
-  if (
-    normNaf.startsWith("47.76") ||
-    normShop === "florist" ||
-    /\b(fleuriste|jardinerie|horticulteur)\b/.test(normNom)
-  ) {
-    return "fleuriste";
-  }
-  if (
-    normNaf.startsWith("47.25") ||
-    ["wine", "beverages"].includes(normShop) ||
-    /\b(caviste|cave\s+a\s+vins|spiritueux)\b/.test(normNom)
-  ) {
-    return "caviste";
-  }
-  if (
-    normNaf.startsWith("47.21") ||
-    normShop === "greengrocer" ||
-    /\b(primeur|fruits\s+et\s+legumes)\b/.test(normNom)
-  ) {
-    return "primeur";
-  }
-  if (
-    normNaf.startsWith("47.23") ||
-    normShop === "seafood" ||
-    /\b(poissonnerie|maree)\b/.test(normNom)
-  ) {
-    return "poissonnerie";
-  }
-  if (normShop === "cheese" || /\b(fromagerie|cremerie)\b/.test(normNom)) {
-    return "fromagerie";
-  }
-  if (
-    normNaf.startsWith("47.11") ||
-    normNaf.startsWith("47.29") ||
-    ["supermarket", "convenience", "grocery"].includes(normShop) ||
-    normAmenity === "marketplace" ||
-    /\b(epicerie|suprette|alimentation|marche|multi\s+services|cocci|proxy|spar|sherpa|utilette|carrefour\s+city|carrefour\s+express|vival|proxi|8\s+a\s+huit|aldi|lidl|intermarche|netto)\b/.test(
-      normNom
-    )
-  ) {
-    return "epicerie";
+  for (const rule of cfg.compiledRules) {
+    const nafMatch =
+      normNaf &&
+      rule.nafPrefixes.some((prefix) =>
+        normNaf.startsWith(cleanText(prefix).toUpperCase().replace(/\s+/g, ""))
+      );
+    const shopMatch = normShop && rule.shops.has(normShop);
+    const amenityMatch = normAmenity && rule.amenities.has(normAmenity);
+    const nameMatch = rule.nameRe ? rule.nameRe.test(normNom) : false;
+
+    if (nafMatch || shopMatch || amenityMatch || nameMatch) {
+      return rule.type;
+    }
   }
   return null;
 }
 
-function sousTypeLabel(type, naf = "") {
+function sousTypeLabel(cfg, type, naf = "") {
   const normNaf = cleanText(naf).toUpperCase().replace(/\s+/g, "");
-  if (type === "epicerie") {
-    if (normNaf.startsWith("47.11C")) return "Supérette";
-    if (normNaf.startsWith("47.11B")) return "Alimentation générale";
-    return "Épicerie / Suprette";
+  if (cfg.nafSubTypeLabels && typeof cfg.nafSubTypeLabels === "object") {
+    for (const [prefix, label] of Object.entries(cfg.nafSubTypeLabels)) {
+      if (normNaf.startsWith(prefix.toUpperCase())) {
+        return label;
+      }
+    }
   }
-  const labels = {
-    boulangerie: "Boulangerie / Pâtisserie",
-    boucherie: "Boucherie",
-    charcuterie: "Charcuterie / Traiteur",
-    tabac_presse: "Tabac / Presse",
-    fleuriste: "Fleuriste",
-    caviste: "Caviste",
-    primeur: "Primeur",
-    poissonnerie: "Poissonnerie",
-    fromagerie: "Fromagerie / Crémerie",
-  };
-  return labels[type] || "Épicerie / Suprette";
+  return cfg.typeLabels[type] || cfg.category.label;
 }
 
-function isAllowedSireneCommerceNaf(etab, ent) {
+function isAllowedSireneCommerceNaf(cfg, etab, ent) {
   const raw = cleanText(
     etab?.activite_principale || ent?.activite_principale || ""
   )
     .toUpperCase()
     .replace(/\s+/g, "");
   if (!raw) return false;
-  return COMMERCE_NAF_PREFIXES.some((prefix) => raw.startsWith(prefix));
+  return cfg.nafs.some((prefix) => raw.startsWith(cleanText(prefix).toUpperCase()));
 }
 
-async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
+async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode) {
   const items = [];
   const seenSiret = new Set();
+  const maxPages = Number(cfg.sirene.maxPagesPerNaf) || 40;
+  const perPage = Number(cfg.sirene.perPage) || 25;
+  const delayMs = Number(cfg.sirene.workerDelayMs) || 300;
 
   const ingestResults = (results, fallbackNaf = "") => {
     for (const ent of results) {
       if (!isUniteLegaleActive(ent)) continue;
+
+      const raisonSociale = cleanText(
+        ent.nom_raison_sociale || ent.nom_complet || ""
+      );
 
       const etabs = [
         ...(ent.siege ? [ent.siege] : []),
@@ -398,7 +394,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
 
       for (const etab of etabs) {
         if (!isEtablissementActive(etab, ent)) continue;
-        if (fallbackNaf && !isAllowedSireneCommerceNaf(etab, ent)) continue;
+        if (fallbackNaf && !isAllowedSireneCommerceNaf(cfg, etab, ent)) continue;
 
         const siret = cleanText(etab.siret || "");
         if (siret && seenSiret.has(siret)) continue;
@@ -409,14 +405,12 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
         const enseigne =
           enseignes[0] ||
           cleanText(etab.enseigne_1 || etab.nom_commercial || "");
-        const nom = cleanText(
-          enseigne || ent.nom_raison_sociale || ent.nom_complet || ""
-        );
+        const nom = cleanText(enseigne || raisonSociale || "");
         const nafCode = cleanText(
           etab.activite_principale || ent.activite_principale || fallbackNaf
         );
-        const type = classifyCommerceType({ nom, naf: nafCode });
-        if (!type || !ALLOWED_COMMERCE_TYPES.has(type)) continue;
+        const type = classifyCommerceType(cfg, { nom, naf: nafCode });
+        if (!type || !cfg.allowedTypesSet.has(type)) continue;
 
         const lat = Number(etab.latitude);
         const lon = Number(etab.longitude);
@@ -445,10 +439,12 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
         items.push({
           id,
           idService: siret ? `siret:${siret}` : id,
-          categorie: "Commerces de proximité",
+          categorie: cfg.category.label,
           type,
-          sousType: sousTypeLabel(type, nafCode),
+          sousType: sousTypeLabel(cfg, type, nafCode),
           nom,
+          ...(enseigne ? { nomCommercial: enseigne } : {}),
+          ...(raisonSociale ? { raisonSociale } : {}),
           commune: commune.nom,
           codeInsee: communeCode,
           codePostal: cp,
@@ -461,8 +457,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           etatUniteLegale: "A",
           etatAdministratif: "A",
           dateFermeture: null,
-          gestionnaire:
-            cleanText(ent.nom_complet) || `Commune de ${commune.nom}`,
+          gestionnaire: raisonSociale || `Commune de ${commune.nom}`,
           telephone: normalizePhoneSafe(
             pickRawPhone(etab) || pickRawPhone(ent)
           ),
@@ -492,8 +487,8 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
     }
   };
 
-  for (const naf of COMMERCE_NAF_PREFIXES) {
-    for (let page = 1; page <= 40; page++) {
+  for (const naf of cfg.nafs) {
+    for (let page = 1; page <= maxPages; page++) {
       let succeeded = false;
       for (let attempt = 1; attempt <= 2; attempt++) {
         try {
@@ -501,7 +496,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
             naf
           )}&departement=${encodeURIComponent(
             deptCode
-          )}&etat_administratif=A&per_page=25&page=${page}`;
+          )}&etat_administratif=A&per_page=${perPage}&page=${page}`;
           const res = await fetchWithRetry(url, {
             retries: 1,
             timeoutMs: 12000,
@@ -513,12 +508,12 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
           const results = Array.isArray(json?.results) ? json.results : [];
           succeeded = true;
           if (results.length === 0) {
-            page = 999;
+            page = maxPages + 1;
             break;
           }
           ingestResults(results, naf);
-          if (results.length < 25) {
-            page = 999;
+          if (results.length < perPage) {
+            page = maxPages + 1;
           }
           break;
         } catch (err) {
@@ -532,24 +527,18 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
         }
       }
       if (!succeeded) break;
-      await sleep(300);
+      await sleep(delayMs);
     }
   }
 
-  // Passe de secours ciblée sur les enseignes de supérettes (contourne la troncature pagination NAF)
-  const enseigneQueries = [
-    "coccimarket",
-    "cocci market",
-    "proxi",
-    "vival",
-    "spar",
-    "8 a huit",
-  ];
+  const enseigneQueries = Array.isArray(cfg.sirene.fallbackEnseigneQueries)
+    ? cfg.sirene.fallbackEnseigneQueries
+    : [];
   for (const q of enseigneQueries) {
     try {
       const url = `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(
         q
-      )}&departement=${encodeURIComponent(deptCode)}&etat_administratif=A&per_page=25&page=1`;
+      )}&departement=${encodeURIComponent(deptCode)}&etat_administratif=A&per_page=${perPage}&page=1`;
       const res = await fetchWithRetry(url, {
         retries: 1,
         timeoutMs: 12000,
@@ -560,7 +549,7 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
       const json = await res.json();
       const results = Array.isArray(json?.results) ? json.results : [];
       if (results.length > 0) ingestResults(results);
-      await sleep(300);
+      await sleep(delayMs);
     } catch (err) {
       console.warn(
         `[Commerces SIRENE enseigne] q=${q} : ${formatErrorMessage(err)}`
@@ -571,13 +560,13 @@ async function fetchSireneCommerces(deptCode, communesBase, communesByCode) {
   return items;
 }
 
-async function runOverpassQuery(query, label, cacheNamespace) {
-  for (const endpoint of OVERPASS_ENDPOINTS) {
+async function runOverpassQuery(endpoints, query, label, cacheNamespace, timeoutSec) {
+  for (const endpoint of endpoints) {
     if (overpassDeadEndpoints.has(endpoint)) continue;
     try {
       const res = await fetchWithRetry(endpoint, {
         retries: 2,
-        timeoutMs: 35000,
+        timeoutMs: (timeoutSec + 5) * 1000,
         label,
         fetchOptions: {
           method: "POST",
@@ -606,25 +595,30 @@ async function runOverpassQuery(query, label, cacheNamespace) {
   return null;
 }
 
-async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
-  const shopRegex = Array.from(STRICT_COMMERCE_SHOPS).join("|");
-  const areaQuery = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["shop"~"^(${shopRegex})$"](area.d);nwr["amenity"="marketplace"](area.d););out center tags;`;
+async function fetchOsmCommerces(cfg, endpoints, deptCode, communesBase, communesByCode) {
+  const shopRegex = Array.from(cfg.strictShopsSet).join("|");
+  const timeoutSec = Number(cfg.osm.timeoutSec) || 45;
+  const areaQuery = `[out:json][timeout:${timeoutSec}];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["shop"~"^(${shopRegex})$"](area.d);nwr["amenity"="marketplace"](area.d););out center tags;`;
 
   let json = await runOverpassQuery(
+    endpoints,
     areaQuery,
     `Overpass Commerces (${deptCode})`,
-    "overpass-commerces-v7"
+    "overpass-commerces-v7",
+    timeoutSec
   );
 
   if (!json || !Array.isArray(json.elements) || json.elements.length === 0) {
-    const bbox = computeDeptBbox(communesBase);
+    const bbox = computeDeptBbox(communesBase, Number(cfg.osm.bboxPaddingDeg) || 0.05);
     if (bbox) {
       const b = `${bbox.south},${bbox.west},${bbox.north},${bbox.east}`;
-      const bboxQuery = `[out:json][timeout:45];(nwr["shop"~"^(${shopRegex})$"](${b});nwr["amenity"="marketplace"](${b}););out center tags;`;
+      const bboxQuery = `[out:json][timeout:${timeoutSec}];(nwr["shop"~"^(${shopRegex})$"](${b});nwr["amenity"="marketplace"](${b}););out center tags;`;
       json = await runOverpassQuery(
+        endpoints,
         bboxQuery,
         `Overpass Commerces bbox (${deptCode})`,
-        "overpass-commerces-bbox-v7"
+        "overpass-commerces-bbox-v7",
+        timeoutSec
       );
     }
   }
@@ -639,17 +633,17 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
     const noteText = normalizeKeyPart(
       [tags.note, tags.description, tags.remark].filter(Boolean).join(" ")
     );
-    if (noteText && OSM_CLOSED_TEXT_PATTERN.test(noteText)) continue;
+    if (noteText && cfg.osmClosedTextRe.test(noteText)) continue;
 
     const nom = cleanText(tags.name || tags.official_name || "");
-    const type = classifyCommerceType({
+    const type = classifyCommerceType(cfg, {
       nom,
       shop: tags.shop || "",
       amenity: tags.amenity || "",
       tourism: tags.tourism || "",
       office: tags.office || "",
     });
-    if (!type || !ALLOWED_COMMERCE_TYPES.has(type)) continue;
+    if (!type || !cfg.allowedTypesSet.has(type)) continue;
 
     const lat = el.lat ?? el.center?.lat;
     const lon = el.lon ?? el.center?.lon;
@@ -682,10 +676,11 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
     items.push({
       id,
       idService: `osm:${osmId}`,
-      categorie: "Commerces de proximité",
+      categorie: cfg.category.label,
       type,
-      sousType: sousTypeLabel(type),
-      nom: nom || sousTypeLabel(type),
+      sousType: sousTypeLabel(cfg, type),
+      nom: nom || sousTypeLabel(cfg, type),
+      ...(nom ? { nomCommercial: nom } : {}),
       commune: commune.nom,
       codeInsee: communeCode,
       codePostal: cp,
@@ -726,34 +721,54 @@ async function fetchOsmCommerces(deptCode, communesBase, communesByCode) {
   return items;
 }
 
-function normalizeNameToken(nom) {
-  const stop = new Set([
-    "sarl",
-    "sas",
-    "eurl",
-    "sa",
-    "societe",
-    "ets",
-    "etablissements",
-    "boulangerie",
-    "boucherie",
-    "charcuterie",
-    "epicerie",
-    "suprette",
-    "traiteur",
-    "le",
-    "la",
-    "les",
-    "de",
-    "du",
-    "des",
-    "au",
-    "aux",
-  ]);
-  const tokens = normalizeKeyPart(nom || "")
+function significantNameTokens(cfg, nom) {
+  return normalizeKeyPart(nom || "")
     .split(" ")
-    .filter((t) => t.length >= 2 && !stop.has(t));
-  return tokens.slice(0, 2).join("-") || normalizeKeyPart(nom || "");
+    .filter((t) => t.length >= 2 && !cfg.stopWordsSet.has(t));
+}
+
+function areDistinctGeoAndNameCompatible(cfg, a, b) {
+  if (a.siret && b.siret) return a.siret === b.siret;
+  if (a.osmId && b.osmId) return a.osmId === b.osmId;
+  if (a.codeInsee !== b.codeInsee || a.type !== b.type) return false;
+
+  const normA = normalizeKeyPart(a.nom || "");
+  const normB = normalizeKeyPart(b.nom || "");
+  if (normA && normA === normB) {
+    if (
+      typeof a.latitude === "number" &&
+      typeof a.longitude === "number" &&
+      typeof b.latitude === "number" &&
+      typeof b.longitude === "number"
+    ) {
+      const distMeters =
+        haversineKm(a.latitude, a.longitude, b.latitude, b.longitude) * 1000;
+      return distMeters <= (Number(cfg.dedupe.maxGeoDistanceMetersForMatch) || 60);
+    }
+    return true;
+  }
+
+  if (cfg.dedupe.forbidMergeOnNameOnly) {
+    const tokensA = new Set(significantNameTokens(cfg, a.nom));
+    const tokensB = significantNameTokens(cfg, b.nom);
+    const shared = tokensB.filter((t) => tokensA.has(t));
+    const minTokens = Number(cfg.dedupe.minSharedNameTokens) || 2;
+    if (shared.length < minTokens) return false;
+
+    if (
+      typeof a.latitude !== "number" ||
+      typeof a.longitude !== "number" ||
+      typeof b.latitude !== "number" ||
+      typeof b.longitude !== "number"
+    ) {
+      return false;
+    }
+    const distMeters =
+      haversineKm(a.latitude, a.longitude, b.latitude, b.longitude) * 1000;
+    return distMeters <= (Number(cfg.dedupe.maxGeoDistanceMetersForMatch) || 60);
+  }
+
+  return false;
 }
 
 function mergeCommerce(base, incoming) {
@@ -763,13 +778,23 @@ function mergeCommerce(base, incoming) {
       mergedSources.push(s);
     }
   }
+  const secondaryPhones = Array.from(
+    new Set([
+      ...(Array.isArray(base.telephonesSecondaires) ? base.telephonesSecondaires : []),
+      ...(Array.isArray(incoming.telephonesSecondaires) ? incoming.telephonesSecondaires : []),
+      ...(base.telephone && incoming.telephone && base.telephone !== incoming.telephone
+        ? [incoming.telephone]
+        : []),
+    ])
+  );
+
   return {
     ...base,
-    nom:
-      incoming.nom && incoming.nom.length > (base.nom || "").length
-        ? incoming.nom
-        : base.nom,
+    nom: incoming.nomCommercial || base.nomCommercial || base.nom,
+    nomCommercial: incoming.nomCommercial || base.nomCommercial || null,
+    raisonSociale: base.raisonSociale || incoming.raisonSociale || null,
     telephone: base.telephone || incoming.telephone || null,
+    ...(secondaryPhones.length > 0 ? { telephonesSecondaires: secondaryPhones } : {}),
     email: base.email || incoming.email || null,
     siteWeb: base.siteWeb || incoming.siteWeb || null,
     horaires:
@@ -782,6 +807,7 @@ function mergeCommerce(base, incoming) {
 }
 
 export async function collectCommerces(deptCode, communesBase) {
+  const { cfg, endpoints } = await loadCommercesRuntimeConfig();
   const cleanDept = cleanText(deptCode);
   const communesByCode = new Map(
     communesBase
@@ -790,44 +816,51 @@ export async function collectCommerces(deptCode, communesBase) {
   );
 
   const [sireneItems, osmItems] = await Promise.all([
-    fetchSireneCommerces(cleanDept, communesBase, communesByCode),
-    fetchOsmCommerces(cleanDept, communesBase, communesByCode),
+    fetchSireneCommerces(cfg, cleanDept, communesBase, communesByCode),
+    fetchOsmCommerces(cfg, endpoints, cleanDept, communesBase, communesByCode),
   ]);
 
-  const dedupeMap = new Map();
-  const fuzzyIndex = new Map();
+  const deduped = [];
+  const indexByExactKey = new Map();
 
   for (const item of [...sireneItems, ...osmItems]) {
     const siret = cleanText(item.siret || "");
-    const strictKey = siret
-      ? `commerce|${item.codeInsee}|siret:${siret}`
-      : `commerce|${item.codeInsee}|${item.type}|${normalizeKeyPart(item.nom)}`;
-    const fuzzyKey = `fuzzy|${item.codeInsee}|${item.type}|${normalizeNameToken(item.nom)}`;
+    const osmId = cleanText(item.osmId || "");
+    const exactKey = siret
+      ? `siret:${siret}`
+      : osmId
+        ? `osm:${osmId}`
+        : `exact:${item.codeInsee}|${item.type}|${normalizeKeyPart(item.nom)}`;
 
-    const existingFuzzyKey = fuzzyIndex.get(fuzzyKey);
-    const targetKey =
-      existingFuzzyKey && dedupeMap.has(existingFuzzyKey)
-        ? existingFuzzyKey
-        : strictKey;
-
-    if (dedupeMap.has(targetKey)) {
-      dedupeMap.set(targetKey, mergeCommerce(dedupeMap.get(targetKey), item));
-    } else {
-      dedupeMap.set(targetKey, item);
-      if (!fuzzyIndex.has(fuzzyKey)) {
-        fuzzyIndex.set(fuzzyKey, targetKey);
-      }
+    if (indexByExactKey.has(exactKey)) {
+      const idx = indexByExactKey.get(exactKey);
+      deduped[idx] = mergeCommerce(deduped[idx], item);
+      continue;
     }
+
+    const matchIdx = deduped.findIndex((existing) =>
+      areDistinctGeoAndNameCompatible(cfg, existing, item)
+    );
+    if (matchIdx >= 0) {
+      deduped[matchIdx] = mergeCommerce(deduped[matchIdx], item);
+      indexByExactKey.set(exactKey, matchIdx);
+      continue;
+    }
+
+    const idx = deduped.length;
+    deduped.push(item);
+    indexByExactKey.set(exactKey, idx);
   }
 
-  const directItems = Array.from(dedupeMap.values());
+  const maxRadiusKm = Number(cfg.proximity.maxNearbyRadiusKm) || 15;
+  const quotasByType = cfg.proximity.quotasByType || {};
   const byInsee = new Map();
 
   for (const commune of communesBase) {
     const communeCode = getCommuneCode(commune);
     if (!communeCode) continue;
 
-    const localItems = directItems
+    const localItems = deduped
       .filter((item) => item.codeInsee === communeCode)
       .map((item) => ({
         ...item,
@@ -838,7 +871,7 @@ export async function collectCommerces(deptCode, communesBase) {
       }));
 
     const countsByType = {};
-    const nearbyItems = directItems
+    const nearbyItems = deduped
       .filter(
         (item) =>
           item.codeInsee !== communeCode &&
@@ -854,10 +887,10 @@ export async function collectCommerces(deptCode, communesBase) {
           item.longitude
         ),
       }))
-      .filter(({ dist }) => Number.isFinite(dist) && dist <= MAX_NEARBY_RADIUS_KM)
+      .filter(({ dist }) => Number.isFinite(dist) && dist <= maxRadiusKm)
       .sort((a, b) => a.dist - b.dist)
       .flatMap(({ item, dist }) => {
-        const quota = NEARBY_QUOTAS_BY_TYPE[item.type] ?? 1;
+        const quota = quotasByType[item.type] ?? 1;
         if ((countsByType[item.type] || 0) >= quota) return [];
         countsByType[item.type] = (countsByType[item.type] || 0) + 1;
 
@@ -888,7 +921,7 @@ export async function collectCommerces(deptCode, communesBase) {
   }
 
   console.log(
-    `[Commerces] ${directItems.length} directs (SIRENE=${sireneItems.length}, OSM=${osmItems.length}), ${byInsee.size} communes couvertes.`
+    `[Commerces] ${deduped.length} directs (SIRENE=${sireneItems.length}, OSM=${osmItems.length}), ${byInsee.size} communes couvertes.`
   );
   return byInsee;
 }
