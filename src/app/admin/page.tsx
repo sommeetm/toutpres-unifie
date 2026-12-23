@@ -1,63 +1,107 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import type { Session } from "@supabase/supabase-js";
 import {
-  AlertTriangle,
-  ArrowLeft,
-  Bell,
-  Calendar,
-  CheckCircle2,
-  CloudSun,
-  Compass,
-  Copy,
-  Database,
-  Eye,
-  Lock,
-  LogOut,
-  Network,
-  Pencil,
+  BookOpen,
+  Building2,
+  CarFront,
+  ChevronDown,
+  Clock,
+  Cross,
+  ExternalLink,
+  Globe,
+  Info,
+  LayoutGrid,
+  LocateFixed,
+  Mail,
+  MapPin,
+  Navigation,
+  PencilLine,
+  Phone,
   Plus,
-  RefreshCw,
-  RotateCcw,
   Search,
-  Send,
-  Sparkles,
-  Star,
+  Shield,
+  Square,
+  Store,
   Trash2,
-  Wrench,
-  XCircle,
+  Volume2,
+  X,
 } from "lucide-react";
-import {
-  getDefaultHrefForBrique,
-  getDefaultLabelForBrique,
-  getLocalIso,
-  getTodayIso,
-  parseCoord,
-  publishWorkflowRunToBell,
-  requireSupabase,
-  type AdminEventRow,
-  type BriqueSnapshot,
-  type CategoryOption,
-  type EditableEventState,
-  type EventStatus,
-  type NotificationKind,
-  type NotificationSeverity,
-  type PortalNotificationRow,
-  type SourceBrique,
-  type WorkflowRunRow,
-} from "@/lib/admin-notifications";
+import { supabase } from "@/lib/supabase";
+import { useLocalisation } from "@/lib/useLocalisation";
+import { useVoice } from "@/lib/useVoice";
+import territoireUiConfig from "@/config/territoire-ui.config.json";
+import { VoiceMicButton, VoiceReadButton } from "@/components/VoiceControls";
 
-type AdminTab = "notifications" | "events" | "suggestions";
-type SuggestionStatus = "en_attente" | "validee" | "refusee";
+type RattachementStatut =
+  | "confirme"
+  | "epci"
+  | "a_verifier"
+  | "non_confirme"
+  | "inconnu";
 
-interface TerritoireSuggestionRow {
+type SourceInfo = string | { type?: string; url?: string };
+
+interface ServiceItem {
+  idService?: string;
+  rpps?: string | null;
+  siret?: string | null;
+  categorie: string;
+  type?: string;
+  famille?: string;
+  sousType?: string | null;
+  nom: string;
+  adresse: string;
+  implantationCommuneInsee?: string;
+  implantationCommuneNom?: string;
+  communeStrict?: boolean;
+  distanceKm?: number | null;
+  perimetreDesserte?: string;
+  telephone?: string | null;
+  telephonesSecondaires?: string[];
+  tel?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  siteWeb?: string | null;
+  imageUrl?: string | null;
+  horaires?: string[];
+  horairesTexte?: string | null;
+  horairesOuverture?: string | string[] | null;
+  collectiviteCompetente?: string;
+  gestionnaire?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  rattachement?: RattachementStatut;
+  motifRattachement?: string;
+  source?: SourceInfo;
+  urlSource?: string;
+  dateVerification?: string;
+  dateDerniereVerification?: string;
+  fiabilite?: string;
+  preuves?: string[];
+}
+
+interface SupabaseServiceRow {
   id: string;
-  created_at: string;
-  updated_at: string;
+  commune_insee: string | null;
+  commune_nom: string;
+  categorie: string;
+  sous_type: string | null;
+  nom: string;
+  adresse: string | null;
+  perimetre_desserte: string | null;
+  telephone: string | null;
+  site_web: string | null;
+  horaires_texte: string | null;
+  latitude: number | null;
+  longitude: number | null;
+}
+
+interface ValidatedSuggestionRow {
+  id: string;
   dept: string;
-  commune_insee: string;
+  commune_insee: string | null;
   id_service: string;
   nom_service: string;
   categorie: string | null;
@@ -66,2385 +110,3352 @@ interface TerritoireSuggestionRow {
   email: string | null;
   site_web: string | null;
   commentaire: string | null;
-  statut: SuggestionStatus;
+  updated_at: string;
+  created_at: string;
 }
 
-const btnPrimary =
-  "inline-flex items-center gap-1.5 bg-sky-700 hover:bg-sky-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer";
-const btnSecondary =
-  "inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold px-3.5 py-2 rounded-xl text-sm transition cursor-pointer";
-const btnSuccess =
-  "inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer";
+interface DisplayServiceItem extends ServiceItem {
+  communeOrigineNom: string;
+  communeOrigineCp: string;
+  communeOrigineInsee: string;
+  niveauAffichage: 1 | 2 | 3;
+  isIntercommunalManaged?: boolean;
+  distanceDepuisSelectionKm?: number;
+  appliedSuggestionId?: string;
+  _cleanAddress?: string;
+  _searchHaystack?: string;
+  _canonicalKey?: string;
+}
 
-function buildOverrideSnippet(row: TerritoireSuggestionRow): string {
-  const secondaryList = (row.telephones_secondaires || "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-  const today = getTodayIso();
+interface GroupementTerritoire {
+  id?: string;
+  nom: string;
+  nature?: string;
+  competences?: string[];
+}
 
-  const patch: Record<string, unknown> = {
-    telephone: row.telephone?.trim() || null,
-    telephonesSecondaires: secondaryList,
-    email: row.email?.trim() || null,
-    siteWeb: row.site_web?.trim() || null,
-    updatedAt: today,
-    note:
-      row.commentaire?.trim() ||
-      `Validé via modération (${row.nom_service})`,
+interface CommuneIndexItem {
+  id: string;
+  insee: string;
+  nom: string;
+  codePostal: string;
+  departementCode?: string;
+  departementNom?: string;
+  epciCode?: string;
+  epciNom?: string;
+  groupements?: GroupementTerritoire[];
+  population?: number;
+  secteur?: string;
+  lat: number;
+  lon: number;
+}
+
+interface DeptIndexPayload {
+  updatedAt?: string;
+  departement?: {
+    code: string;
+    nom: string;
+    totalCommunes?: number;
+    totalServices?: number;
+  };
+  communes: CommuneIndexItem[];
+}
+
+interface CommuneDetailPayload {
+  insee: string;
+  nom: string;
+  codePostal: string;
+  departementCode?: string;
+  departementNom?: string;
+  epciCode?: string | null;
+  epciNom?: string | null;
+  lat: number;
+  lon: number;
+  services: ServiceItem[];
+}
+
+interface EpciTerritoire {
+  code: string;
+  nom: string;
+  nature?: string;
+  communesMembresInsee?: string[];
+  competences?: string[];
+  servicesIntercommunaux?: ServiceItem[];
+}
+
+interface DepartementOption {
+  code: string;
+  nom: string;
+}
+
+interface GeoCommuneResponseItem {
+  code: string;
+  nom: string;
+  codesPostaux?: string[];
+  population?: number;
+  centre?: {
+    coordinates?: [number, number];
+  };
+  epci?: {
+    code?: string;
+    nom?: string;
+  };
+  departement?: {
+    code?: string;
+    nom?: string;
+  };
+}
+
+interface SuggestionItem {
+  key: string;
+  label: string;
+  meta?: string;
+  distanceLabel: string | null;
+  distanceKm: number;
+}
+
+const UI_PATHS = territoireUiConfig.paths;
+const UI_ENDPOINTS = territoireUiConfig.endpoints;
+const UI_SUPABASE = territoireUiConfig.supabase;
+const UI_LIMITS = territoireUiConfig.limits;
+const UI_SEARCH = territoireUiConfig.searchConfig;
+const UI_MAIRIES = territoireUiConfig.mairieMatchers;
+
+const SERVICES_PAGE_SIZE = UI_LIMITS.servicesPageSize;
+const DEFAULT_MAX_DISTANCE_KM = UI_LIMITS.defaultMaxDistanceKm;
+const MAX_SUGGESTIONS = UI_LIMITS.maxSuggestions;
+const SERVICE_PUBLIC_MAIRIE_LIMIT =
+  UI_LIMITS.servicePublicMairieLimit ?? UI_LIMITS.servicePublicLimit;
+const DETAIL_FETCH_TIMEOUT_MS = UI_LIMITS.detailFetchTimeoutMs;
+const NEIGHBOR_FETCH_CONCURRENCY = UI_LIMITS.neighborFetchConcurrency;
+const MAX_NEIGHBOR_COMMUNES = UI_LIMITS.maxNeighborCommunes;
+const CACHE_BUST_WINDOW_MS = UI_LIMITS.cacheBustWindowMs;
+const SEARCH_DEBOUNCE_MS = 120;
+
+const AUTO_EXPAND_CATEGORIES = new Set<string>(
+  territoireUiConfig.autoExpandCategories
+);
+
+const DISTANCE_OPTIONS: {
+  value: number | null;
+  label: string;
+  shortLabel: string;
+}[] = territoireUiConfig.distanceOptions;
+
+const QUICK_CATEGORIES: { id: string; label: string }[] =
+  territoireUiConfig.quickCategories;
+
+const SYNONYM_GROUPS: string[][] = territoireUiConfig.synonymGroups;
+const UPPER_ACRONYMS = new Set<string>(
+  territoireUiConfig.upperAcronyms.map((s) => s.toUpperCase())
+);
+const LOWER_WORDS = new Set<string>(
+  territoireUiConfig.lowerWords.map((s) => s.toLowerCase())
+);
+const OSM_DAY_MAP: Record<string, string> = territoireUiConfig.osmDayMap;
+const OSM_MONTH_MAP: Record<string, string> = territoireUiConfig.osmMonthMap;
+
+const SEARCH_EXCLUDED_ORG_RE = new RegExp(UI_SEARCH.excludedOrgPattern, "i");
+const IGNORED_CATEGORY_LABELS = new Set<string>(
+  UI_SEARCH.ignoredCategoryLabels.map((s) => s.toLowerCase())
+);
+
+const MAIRIE_EXCLUDED_ORG_RE = new RegExp(UI_MAIRIES.excludedOrgPattern, "i");
+const STRICT_MAIRIE_RE = new RegExp(UI_MAIRIES.strictMairiePattern, "i");
+const PRIMARY_MAIRIE_PREFIX_RE = new RegExp(
+  UI_MAIRIES.primaryMairiePrefixPattern
+);
+const ANTENNA_TOKENS_RE = new RegExp(UI_MAIRIES.antennaTokensPattern);
+const MAIRIE_RANK_RULES = UI_MAIRIES.rankRules.map((r) => ({
+  re: new RegExp(r.pattern),
+  rank: r.rank,
+}));
+const MAIRIE_SOUSTYPE_RULES = UI_MAIRIES.sousTypeRules.map((r) => ({
+  re: new RegExp(r.pattern),
+  label: r.label,
+}));
+
+const COMMERCE_EXCLUDED_UI_RE =
+  /\b(mairie|hotel de ville|hôtel de ville|prefecture|sous prefecture|france services|gendarmerie|commissariat|police|la poste|poste|office de tourisme|tribunal|bibliotheque|mediatheque|ecole|college|lycee|hopital|clinique|pharmacie)\b/i;
+
+const CLOSED_LABEL_UI_RE =
+  /\b(ferme|fermee|radie|radiee|cessee|cessation|inactif|inactive)\b/i;
+
+const BLOCKED_ONTOLOGY_URL_RE =
+  /^https?:\/\/(?:www\.)?(?:schema\.org|purl\.org|w3\.org)(?:\/|#|$)/i;
+
+const focusClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+function getBasePath(): string {
+  return (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
+}
+
+function isInseeCode(val?: string | null): boolean {
+  return typeof val === "string" && /^\d{5}$/.test(val.trim());
+}
+
+function resolveDeptCodeFromCommune(
+  insee?: string | null,
+  codePostal?: string | null,
+  explicitDept?: string | null
+): string {
+  if (explicitDept && /^[0-9A-Za-z]{2,3}$/.test(explicitDept.trim())) {
+    return explicitDept.trim();
+  }
+  const cleanInsee = (insee || "").trim();
+  if (/^(97|98)\d{3}$/.test(cleanInsee)) return cleanInsee.slice(0, 3);
+  if (/^\d{5}$/.test(cleanInsee)) return cleanInsee.slice(0, 2);
+
+  const cleanCp = (codePostal || "").trim();
+  if (/^(97|98)\d{3}$/.test(cleanCp)) return cleanCp.slice(0, 3);
+  if (/^\d{5}$/.test(cleanCp)) return cleanCp.slice(0, 2);
+
+  return "";
+}
+
+function mapGeoCommune(item: GeoCommuneResponseItem): CommuneIndexItem {
+  const deptCode = resolveDeptCodeFromCommune(
+    item.code,
+    item.codesPostaux?.[0],
+    item.departement?.code
+  );
+  return {
+    id: item.code,
+    insee: item.code,
+    nom: item.nom,
+    codePostal: item.codesPostaux?.[0] || "",
+    departementCode: deptCode,
+    departementNom:
+      item.departement?.nom || (deptCode ? `Département ${deptCode}` : ""),
+    epciCode: item.epci?.code,
+    epciNom: item.epci?.nom,
+    population: item.population || 0,
+    lon: item.centre?.coordinates?.[0] ?? 0,
+    lat: item.centre?.coordinates?.[1] ?? 0,
+  };
+}
+
+function formatDisplayTitle(raw?: string | null): string {
+  const cleaned = String(raw ?? "").replace(/\s+/g, " ").trim();
+  if (!cleaned) return "";
+
+  const isAllUpper =
+    cleaned === cleaned.toUpperCase() && /[A-ZÀ-ÖØ-Þ]/.test(cleaned);
+
+  const fixPart = (part: string, isFirst: boolean, isLast: boolean): string => {
+    const upper = part.toUpperCase();
+    if (UPPER_ACRONYMS.has(upper)) return upper;
+
+    const base = isAllUpper ? part.toLowerCase() : part;
+    const normWord = base
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+
+    if (!isFirst && !isLast && LOWER_WORDS.has(normWord)) {
+      return base.toLowerCase();
+    }
+    return base.charAt(0).toUpperCase() + base.slice(1);
   };
 
-  return JSON.stringify({ [row.id_service]: patch }, null, 2);
+  const out = cleaned
+    .split(/\s+/)
+    .map((token, idx, arr) => {
+      const isFirst = idx === 0;
+      const isLast = idx === arr.length - 1;
+      const elision = token.match(/^([a-zA-ZÀ-ÿ]+['’])(.+)$/);
+      if (elision) {
+        const prefix = elision[1];
+        const rest = elision[2];
+        const prefixNorm = prefix
+          .slice(0, -1)
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase();
+        const fixedPrefix =
+          !isFirst && LOWER_WORDS.has(prefixNorm)
+            ? `${prefixNorm}${prefix.slice(-1)}`
+            : `${prefix.charAt(0).toUpperCase()}${prefix.slice(1).toLowerCase()}`;
+        const fixedRest = rest
+          .split("-")
+          .map((p, pIdx, pArr) =>
+            fixPart(p, false, isLast && pIdx === pArr.length - 1)
+          )
+          .join("-");
+        return `${fixedPrefix}${fixedRest}`;
+      }
+
+      return token
+        .split("-")
+        .map((p, pIdx, pArr) =>
+          fixPart(p, isFirst && pIdx === 0, isLast && pIdx === pArr.length - 1)
+        )
+        .join("-");
+    })
+    .join(" ");
+
+  return out.charAt(0).toUpperCase() + out.slice(1);
 }
 
-export default function AdminPage() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [authChecking, setAuthChecking] = useState(true);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [authError, setAuthError] = useState("");
-  const [loggingIn, setLoggingIn] = useState(false);
+const normalizeCache = new Map<string, string>();
 
-  const [activeTab, setActiveTab] = useState<AdminTab>("notifications");
-  const [feedback, setFeedback] = useState<{
-    type: "ok" | "err";
-    text: string;
-  } | null>(null);
+function normalizeSearch(str: string): string {
+  if (!str) return "";
+  const cached = normalizeCache.get(str);
+  if (cached !== undefined) return cached;
 
-  // --- ÉTAT NOTIFICATIONS & WORKFLOWS ---
-  const [notifications, setNotifications] = useState<PortalNotificationRow[]>([]);
-  const [workflowRuns, setWorkflowRuns] = useState<WorkflowRunRow[]>([]);
-  const [pendingBaladesCount, setPendingBaladesCount] = useState<number>(0);
-  const [briqueSnapshot, setBriqueSnapshot] = useState<BriqueSnapshot>({
-    upcomingEventsCount: 0,
-    todayOrSoonEventsCount: 0,
-  });
-  const [loadingNotifs, setLoadingNotifs] = useState(false);
-  const [submittingNotif, setSubmittingNotif] = useState(false);
+  const out = String(str)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/dechetterr+/g, "decheter")
+    .replace(/\broute\s+departementale\b/g, "route")
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
-  const [kind, setKind] = useState<NotificationKind>("weather_alert");
-  const [severity, setSeverity] = useState<NotificationSeverity>("vigilance");
-  const [sourceBrique, setSourceBrique] = useState<SourceBrique>("meteo");
-  const [notifTitle, setNotifTitle] = useState("");
-  const [notifBody, setNotifBody] = useState("");
-  const [itemsCount, setItemsCount] = useState("");
-  const [actionLabel, setActionLabel] = useState("Voir les prévisions");
-  const [actionHref, setActionHref] = useState("/meteo");
-  const [expiresAt, setExpiresAt] = useState("");
-  const [isActive, setIsActive] = useState(true);
+  if (normalizeCache.size > 4000) normalizeCache.clear();
+  normalizeCache.set(str, out);
+  return out;
+}
 
-  // --- ÉTAT ÉVÉNEMENTS ---
-  const [events, setEvents] = useState<AdminEventRow[]>([]);
-  const [categories, setCategories] = useState<CategoryOption[]>([]);
-  const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [showCreateForm, setShowCreateForm] = useState(false);
-  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+function slugifyLike(str: string): string {
+  return normalizeSearch(str).replace(/\s+/g, "-");
+}
 
-  const [editingEvent, setEditingEvent] = useState<EditableEventState | null>(
-    null
+function isStrictMairieService(srv: ServiceItem): boolean {
+  const nom = normalizeSearch(srv.nom || "");
+  const sousType = normalizeSearch(srv.sousType || "");
+  const type = normalizeSearch(srv.type || "");
+  const text = `${nom} ${sousType} ${type}`;
+
+  if (MAIRIE_EXCLUDED_ORG_RE.test(nom)) return false;
+  return STRICT_MAIRIE_RE.test(text);
+}
+
+function isExcludedFromCommerceUi(srv: ServiceItem): boolean {
+  if (isStrictMairieService(srv)) return true;
+  const text = normalizeSearch(
+    `${srv.nom || ""} ${srv.sousType || ""} ${srv.type || ""} ${srv.famille || ""}`
   );
-  const [savingEdit, setSavingEdit] = useState(false);
+  return COMMERCE_EXCLUDED_UI_RE.test(text);
+}
 
-  // --- ÉTAT MODIFICATION SERVICES (MODÉRATION) ---
-  const [suggestions, setSuggestions] = useState<TerritoireSuggestionRow[]>([]);
-  const [suggestionStatusFilter, setSuggestionStatusFilter] =
-    useState<string>("en_attente");
-  const [suggestionDeptFilter, setSuggestionDeptFilter] =
-    useState<string>("all");
-  const [suggestionSearch, setSuggestionSearch] = useState<string>("");
-  const [pendingSuggestionDeleteId, setPendingSuggestionDeleteId] = useState<
-    string | null
-  >(null);
-  const [busySuggestionId, setBusySuggestionId] = useState<string | null>(null);
+function getMairieRank(srv: ServiceItem): number {
+  const text = normalizeSearch(
+    `${srv.nom} ${srv.sousType || ""} ${srv.type || ""}`
+  );
+  if (MAIRIE_RANK_RULES[0]?.re.test(text)) return MAIRIE_RANK_RULES[0].rank;
 
-  const [newTitle, setNewTitle] = useState("");
-  const [newCommune, setNewCommune] = useState("");
-  const [newVenueName, setNewVenueName] = useState("");
-  const [newAddress, setNewAddress] = useState("");
-  const [newLatitude, setNewLatitude] = useState("");
-  const [newLongitude, setNewLongitude] = useState("");
-  const [newStartDate, setNewStartDate] = useState("");
-  const [newEndDate, setNewEndDate] = useState("");
-  const [newStartTime, setNewStartTime] = useState("");
-  const [newEndTime, setNewEndTime] = useState("");
-  const [newDescription, setNewDescription] = useState("");
-  const [newOfficialUrl, setNewOfficialUrl] = useState("");
-  const [newImageUrl, setNewImageUrl] = useState("");
-  const [newIsFree, setNewIsFree] = useState<string>("true");
-  const [newPriceInfo, setNewPriceInfo] = useState("");
-  const [newCategoryId, setNewCategoryId] = useState<number>(1);
-  const [saving, setSaving] = useState(false);
-
-  const loadAllAdminData = useCallback(async () => {
-    setLoadingNotifs(true);
-    const todayStr = getTodayIso();
-
-    try {
-      const client = requireSupabase();
-      const [evRes, catRes, notifRes, runsRes, proposalsRes, suggRes] =
-        await Promise.all([
-          client
-            .from("events")
-            .select("*, event_categories(categories(id, slug, name))")
-            .order("start_date", { ascending: true }),
-          client.from("categories").select("id, name, slug").order("display_order"),
-          client
-            .from("portal_notifications")
-            .select("*")
-            .order("created_at", { ascending: false }),
-          client
-            .from("workflow_runs")
-            .select("*")
-            .order("ran_at", { ascending: false })
-            .limit(15),
-          client
-            .from("balade_proposals")
-            .select("id", { count: "exact", head: true })
-            .eq("status", "pending"),
-          client
-            .from("territoire_suggestions")
-            .select("*")
-            .order("created_at", { ascending: false }),
-        ]);
-
-      if (evRes.error) {
-        setFeedback({ type: "err", text: evRes.error.message });
-      } else if (evRes.data) {
-        const list = evRes.data as AdminEventRow[];
-        setEvents(list);
-
-        const in7Days = new Date();
-        in7Days.setDate(in7Days.getDate() + 7);
-        const limit7Str = getLocalIso(in7Days);
-
-        const upcoming = list.filter(
-          (e) =>
-            e.status === "published" && String(e.start_date || "") >= todayStr
-        );
-        const soon = upcoming.filter(
-          (e) => String(e.start_date || "").slice(0, 10) <= limit7Str
-        );
-
-        setBriqueSnapshot({
-          upcomingEventsCount: upcoming.length,
-          todayOrSoonEventsCount: soon.length,
-        });
-      }
-
-      if (catRes.data) {
-        const cats = catRes.data as CategoryOption[];
-        setCategories(cats);
-        if (cats[0]) {
-          setNewCategoryId((prev) => prev || cats[0].id);
-        }
-      }
-
-      if (notifRes.data) {
-        setNotifications(notifRes.data as PortalNotificationRow[]);
-      }
-
-      if (runsRes.data) {
-        setWorkflowRuns(runsRes.data as WorkflowRunRow[]);
-      }
-
-      if (!proposalsRes.error && typeof proposalsRes.count === "number") {
-        setPendingBaladesCount(proposalsRes.count);
-      }
-
-      if (!suggRes.error && Array.isArray(suggRes.data)) {
-        setSuggestions(suggRes.data as TerritoireSuggestionRow[]);
-      }
-    } catch (err) {
-      setFeedback({ type: "err", text: (err as Error).message });
-    } finally {
-      setLoadingNotifs(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    let mounted = true;
-
-    try {
-      const client = requireSupabase();
-      client.auth.getSession().then(({ data }) => {
-        if (!mounted) return;
-        const sess = data.session ?? null;
-        setSession(sess);
-        setAuthChecking(false);
-        if (sess) {
-          loadAllAdminData();
-        }
-      });
-
-      const { data: listener } = client.auth.onAuthStateChange(
-        (_event, sess) => {
-          if (!mounted) return;
-          setSession(sess);
-          setAuthChecking(false);
-          if (sess) {
-            loadAllAdminData();
-          } else {
-            setEvents([]);
-            setNotifications([]);
-            setWorkflowRuns([]);
-            setSuggestions([]);
-            setPendingBaladesCount(0);
-          }
-        }
-      );
-
-      return () => {
-        mounted = false;
-        listener.subscription.unsubscribe();
-      };
-    } catch (err) {
-      if (mounted) {
-        setAuthError((err as Error).message);
-        setAuthChecking(false);
-      }
-    }
-  }, [loadAllAdminData]);
-
-  async function handleLogin(e: React.FormEvent) {
-    e.preventDefault();
-    setAuthError("");
-    setLoggingIn(true);
-    try {
-      const client = requireSupabase();
-      const { error } = await client.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
-      if (error) {
-        setAuthError("Identifiants incorrects.");
-      } else {
-        setPassword("");
-      }
-    } catch (err) {
-      setAuthError((err as Error).message);
-    } finally {
-      setLoggingIn(false);
-    }
+  if (PRIMARY_MAIRIE_PREFIX_RE.test(text)) {
+    return ANTENNA_TOKENS_RE.test(text)
+      ? UI_MAIRIES.rankRules.find((r) => r.rank === 2)?.rank ?? 2
+      : UI_MAIRIES.primaryMairieRank;
   }
 
-  async function handleLogout() {
-    setFeedback(null);
-    try {
-      const client = requireSupabase();
-      await client.auth.signOut();
-    } catch {
-      // ignorer
-    }
-    setSession(null);
+  for (const rule of MAIRIE_RANK_RULES.slice(1)) {
+    if (rule.re.test(text)) return rule.rank;
   }
+  return UI_MAIRIES.fallbackMairieRank;
+}
 
-  function applyNotifPreset(preset: "weather" | "workflow" | "agenda_digest") {
-    if (preset === "weather") {
-      setKind("weather_alert");
-      setSeverity("vigilance");
-      setSourceBrique("meteo");
-      setNotifTitle("Alerte vents forts / conditions sensibles");
-      setNotifBody(
-        "Rafales annoncées dans le département : prudence sur le littoral, les plans d'eau et les parcours exposés."
-      );
-      setItemsCount("");
-      setActionLabel(getDefaultLabelForBrique("meteo"));
-      setActionHref(getDefaultHrefForBrique("meteo"));
-    } else if (preset === "workflow") {
-      setKind("workflow");
-      setSeverity("info");
-      setSourceBrique("balades");
-      setNotifTitle("Mise à jour des données balades");
-      setNotifBody(
-        "Synchronisation des parcours, lieux et itinéraires terminée."
-      );
-      setItemsCount("12");
-      setActionLabel(getDefaultLabelForBrique("balades"));
-      setActionHref(getDefaultHrefForBrique("balades"));
-    } else {
-      setKind("workflow");
-      setSeverity("info");
-      setSourceBrique("agenda");
-      setNotifTitle(
-        `${briqueSnapshot.todayOrSoonEventsCount} sorties à venir sous 7 jours`
-      );
-      setNotifBody(
-        `${briqueSnapshot.upcomingEventsCount} événements publiés au total dans l'agenda local.`
-      );
-      setItemsCount(String(briqueSnapshot.todayOrSoonEventsCount));
-      setActionLabel(getDefaultLabelForBrique("agenda"));
-      setActionHref(getDefaultHrefForBrique("agenda"));
-    }
-  }
-
-  async function handleCreateNotification(e: React.FormEvent) {
-    e.preventDefault();
-    if (!notifTitle.trim() || !notifBody.trim()) return;
-
-    setSubmittingNotif(true);
-    setFeedback(null);
-
-    try {
-      const client = requireSupabase();
-      const parsedCount =
-        itemsCount.trim() !== "" && Number.isFinite(Number(itemsCount))
-          ? Math.max(0, Math.floor(Number(itemsCount)))
-          : null;
-
-      const { error } = await client.from("portal_notifications").insert({
-        kind,
-        severity,
-        source_brique: sourceBrique,
-        title: notifTitle.trim(),
-        body: notifBody.trim(),
-        items_count: parsedCount,
-        action_label: actionLabel.trim() || null,
-        action_href: actionHref.trim() || null,
-        trigger_intro: kind === "intro",
-        is_active: isActive,
-        expires_at: expiresAt ? new Date(expiresAt).toISOString() : null,
-      });
-
-      if (error) {
-        setFeedback({ type: "err", text: error.message });
-        return;
-      }
-
-      setNotifTitle("");
-      setNotifBody("");
-      setItemsCount("");
-      setExpiresAt("");
-      setFeedback({ type: "ok", text: "Notification publiée dans la cloche." });
-      await loadAllAdminData();
-    } catch (err) {
-      setFeedback({ type: "err", text: (err as Error).message });
-    } finally {
-      setSubmittingNotif(false);
-    }
-  }
-
-  async function handlePublishWorkflowRun(run: WorkflowRunRow) {
-    setSubmittingNotif(true);
-    setFeedback(null);
-    const { error } = await publishWorkflowRunToBell(run);
-    setSubmittingNotif(false);
-
-    if (error) {
-      setFeedback({ type: "err", text: error });
-      return;
-    }
-
-    setFeedback({
-      type: "ok",
-      text: `Mise à jour « ${run.workflow_name} » ajoutée à la cloche.`,
-    });
-    await loadAllAdminData();
-  }
-
-  async function handleToggleNotifActive(row: PortalNotificationRow) {
-    try {
-      const client = requireSupabase();
-      const { error } = await client
-        .from("portal_notifications")
-        .update({ is_active: !row.is_active })
-        .eq("id", row.id);
-
-      if (error) {
-        setFeedback({ type: "err", text: error.message });
-        return;
-      }
-      await loadAllAdminData();
-    } catch (err) {
-      setFeedback({ type: "err", text: (err as Error).message });
-    }
-  }
-
-  async function handleDeleteNotif(id: string) {
-    try {
-      const client = requireSupabase();
-      const { error } = await client
-        .from("portal_notifications")
-        .delete()
-        .eq("id", id);
-
-      if (error) {
-        setFeedback({ type: "err", text: error.message });
-        return;
-      }
-      setFeedback({ type: "ok", text: "Notification supprimée." });
-      await loadAllAdminData();
-    } catch (err) {
-      setFeedback({ type: "err", text: (err as Error).message });
-    }
-  }
-
-  async function updateSuggestionStatus(
-    id: string,
-    statut: SuggestionStatus
+function isNonServiceNaturalArea(srv: ServiceItem): boolean {
+  const normFam = normalizeSearch(srv.famille || srv.type || "");
+  const normSousType = normalizeSearch(srv.sousType || "");
+  const normNom = normalizeSearch(srv.nom);
+  if (normFam === "nature" || normSousType === "espace nature") return true;
+  if (
+    /\b(reserve naturelle|espace naturel sensible)\b/.test(normNom) &&
+    !/\b(office|maison du tourisme|maison de la baie|camping|gite|hotel|chambres? d hotes?)\b/.test(
+      normNom
+    )
   ) {
-    setBusySuggestionId(id);
-    setFeedback(null);
-    try {
-      const client = requireSupabase();
-      const { data, error } = await client
-        .from("territoire_suggestions")
-        .update({ statut, updated_at: new Date().toISOString() })
-        .eq("id", id)
-        .select("id");
+    return true;
+  }
+  return false;
+}
 
-      if (error) {
-        setFeedback({ type: "err", text: error.message });
-        return;
-      }
-      if (!data || data.length === 0) {
-        setFeedback({
-          type: "err",
-          text: "Mise à jour bloquée par RLS (politique UPDATE manquante sur territoire_suggestions).",
-        });
-        return;
-      }
-      setFeedback({
-        type: "ok",
-        text:
-          statut === "validee"
-            ? "Proposition validée. Pensez à l'intégrer dans overrides/dept-<d>.json."
-            : statut === "refusee"
-              ? "Proposition refusée."
-              : "Proposition remise en attente.",
-      });
-      await loadAllAdminData();
-    } catch (err) {
-      setFeedback({ type: "err", text: (err as Error).message });
-    } finally {
-      setBusySuggestionId(null);
-    }
+function isNonDiffusibleService(srv: ServiceItem): boolean {
+  const combined = normalizeSearch(
+    `${srv.nom || ""} ${srv.adresse || ""} ${srv.sousType || ""}`
+  );
+  return (
+    /\bnon[-\s]?diffusible\b/.test(combined) ||
+    CLOSED_LABEL_UI_RE.test(combined)
+  );
+}
+
+function resolveSousType(
+  srv: Pick<ServiceItem, "categorie" | "nom" | "sousType" | "type" | "adresse">
+): string | null {
+  const normNom = normalizeSearch(srv.nom);
+  const normCat = normalizeSearch(srv.categorie);
+
+  for (const rule of MAIRIE_SOUSTYPE_RULES) {
+    if (rule.re.test(normNom)) return rule.label;
   }
 
-  async function confirmDeleteSuggestion(id: string) {
-    setBusySuggestionId(id);
-    setFeedback(null);
-    try {
-      const client = requireSupabase();
-      const { data, error } = await client
-        .from("territoire_suggestions")
-        .delete()
-        .eq("id", id)
-        .select("id");
-      setPendingSuggestionDeleteId(null);
-      if (error) {
-        setFeedback({ type: "err", text: error.message });
-        return;
-      }
-      if (!data || data.length === 0) {
-        setFeedback({
-          type: "err",
-          text: "Suppression bloquée par RLS (politique DELETE manquante sur territoire_suggestions).",
-        });
-        return;
-      }
-      setFeedback({ type: "ok", text: "Proposition supprimée." });
-      await loadAllAdminData();
-    } catch (err) {
-      setPendingSuggestionDeleteId(null);
-      setFeedback({ type: "err", text: (err as Error).message });
-    } finally {
-      setBusySuggestionId(null);
+  if (srv.sousType && srv.sousType.trim()) {
+    const formatted = formatDisplayTitle(srv.sousType);
+    if (
+      normalizeSearch(formatted) === UI_MAIRIES.hotelToken &&
+      MAIRIE_RANK_RULES[0]?.re.test(normNom)
+    ) {
+      return MAIRIE_SOUSTYPE_RULES[0]?.label ?? formatted;
     }
+    return formatted;
   }
 
-  async function handleCopyOverride(row: TerritoireSuggestionRow) {
-    const snippet = buildOverrideSnippet(row);
+  if (normCat.includes("tourisme")) {
+    return UI_SEARCH.defaultTourismLabel;
+  }
+  return null;
+}
+
+function isPersonLikeTitle(raw?: string | null): boolean {
+  const s = String(raw || "").trim();
+  if (!s) return false;
+  if (SEARCH_EXCLUDED_ORG_RE.test(normalizeSearch(s))) return false;
+  const parts = s.split(/\s+/).filter(Boolean);
+  return (
+    parts.length >= UI_SEARCH.personNameMinParts &&
+    parts.length <= UI_SEARCH.personNameMaxParts &&
+    !/\d/.test(s)
+  );
+}
+
+function formatCleanAddress(raw?: string | null): string {
+  if (!raw) return "";
+  const trimmed = String(raw).trim();
+  if (!trimmed) return "";
+
+  if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
     try {
-      await navigator.clipboard.writeText(snippet);
-      setFeedback({
-        type: "ok",
-        text: `JSON override copié pour ${row.nom_service} (dept-${row.dept.toLowerCase()}.json).`,
-      });
+      const parsed = JSON.parse(trimmed);
+      const list = Array.isArray(parsed) ? parsed : [parsed];
+      const formatted = list
+        .map((entry) => {
+          if (!entry || typeof entry !== "object") return "";
+          return [
+            entry.numero_voie,
+            entry.type_voie,
+            entry.nom_voie,
+            entry.complement1,
+            entry.complement2,
+            entry.code_postal,
+            entry.nom_commune,
+          ]
+            .filter((part) => typeof part === "string" && part.trim().length > 0)
+            .join(" ")
+            .trim();
+        })
+        .filter(Boolean)
+        .join(" — ");
+
+      if (formatted) {
+        return formatted.replace(/\s+/g, " ").trim();
+      }
     } catch {
-      setFeedback({
-        type: "err",
-        text: "Copie impossible dans le presse-papiers.",
-      });
+      // ignore
     }
   }
 
-  async function updateStatus(id: string, status: EventStatus) {
-    try {
-      const client = requireSupabase();
-      const { error } = await client
-        .from("events")
-        .update({ status, updated_at: new Date().toISOString() })
-        .eq("id", id);
-      if (error) {
-        setFeedback({ type: "err", text: error.message });
-        return;
-      }
-      await loadAllAdminData();
-    } catch (err) {
-      setFeedback({ type: "err", text: (err as Error).message });
-    }
-  }
+  return trimmed.replace(/\s+/g, " ").trim();
+}
 
-  async function toggleFeatured(id: string, current: boolean) {
-    try {
-      const client = requireSupabase();
-      const { error } = await client
-        .from("events")
-        .update({ is_featured: !current })
-        .eq("id", id);
-      if (error) {
-        setFeedback({ type: "err", text: error.message });
-        return;
-      }
-      await loadAllAdminData();
-    } catch (err) {
-      setFeedback({ type: "err", text: (err as Error).message });
-    }
-  }
-
-  async function confirmDeleteEvent(id: string) {
-    try {
-      const client = requireSupabase();
-      const { error } = await client.from("events").delete().eq("id", id);
-      setPendingDeleteId(null);
-      if (error) {
-        setFeedback({ type: "err", text: error.message });
-        return;
-      }
-      setFeedback({ type: "ok", text: "Événement supprimé." });
-      await loadAllAdminData();
-    } catch (err) {
-      setPendingDeleteId(null);
-      setFeedback({ type: "err", text: (err as Error).message });
-    }
-  }
-
-  async function handleSaveEdit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!editingEvent) return;
-    setSavingEdit(true);
-    setFeedback(null);
-
-    try {
-      const client = requireSupabase();
-      const lat = parseCoord(editingEvent.latitude);
-      const lon = parseCoord(editingEvent.longitude);
-
-      const { error } = await client
-        .from("events")
-        .update({
-          title: editingEvent.title.trim(),
-          commune_name: (editingEvent.commune_name || "").trim(),
-          venue_name: editingEvent.venue_name?.trim() || null,
-          address: editingEvent.address?.trim() || null,
-          latitude: lat,
-          longitude: lon,
-          is_exact_location: Boolean(editingEvent.is_exact_location),
-          start_date: editingEvent.start_date,
-          end_date: editingEvent.end_date || editingEvent.start_date,
-          start_time: editingEvent.start_time || null,
-          end_time: editingEvent.end_time || null,
-          schedule_details: editingEvent.schedule_details?.trim() || null,
-          is_free: editingEvent.is_free ?? null,
-          price_info: editingEvent.price_info?.trim() || null,
-          official_url: editingEvent.official_url?.trim() || null,
-          image_url: editingEvent.image_url?.trim() || null,
-          description: (editingEvent.description || "").trim(),
-          manual_override: true,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", editingEvent.id);
-
-      if (error) {
-        setFeedback({
-          type: "err",
-          text: `Erreur lors de la mise à jour : ${error.message}`,
-        });
-        return;
-      }
-
-      const nextCategoryId = editingEvent.category_id ?? null;
-      const prevCategoryId = editingEvent.initial_category_id ?? null;
-
-      if (nextCategoryId !== prevCategoryId) {
-        const { error: delCatError } = await client
-          .from("event_categories")
-          .delete()
-          .eq("event_id", editingEvent.id);
-
-        if (delCatError) {
-          setFeedback({
-            type: "err",
-            text: `Événement enregistré, mais impossible de réinitialiser la catégorie : ${delCatError.message}`,
-          });
-          return;
-        }
-
-        if (nextCategoryId !== null) {
-          const { error: insCatError } = await client
-            .from("event_categories")
-            .insert({
-              event_id: editingEvent.id,
-              category_id: nextCategoryId,
-            });
-
-          if (insCatError) {
-            setFeedback({
-              type: "err",
-              text: `Événement enregistré, mais erreur lors de l'ajout de la catégorie : ${insCatError.message}`,
-            });
-            return;
-          }
-        }
-      }
-
-      setEditingEvent(null);
-      setFeedback({ type: "ok", text: "Événement enregistré et verrouillé." });
-      await loadAllAdminData();
-    } catch (err) {
-      setFeedback({ type: "err", text: (err as Error).message });
-    } finally {
-      setSavingEdit(false);
-    }
-  }
-
-  async function handleCreateEvent(e: React.FormEvent) {
-    e.preventDefault();
-    setSaving(true);
-    setFeedback(null);
-
-    try {
-      const client = requireSupabase();
-      const { data: communeMatch } = await client
-        .from("communes")
-        .select("code_insee, name, latitude, longitude")
-        .ilike("name", newCommune.trim())
-        .limit(1)
-        .single();
-
-      const manualLat = parseCoord(newLatitude);
-      const manualLon = parseCoord(newLongitude);
-      const hasManualCoords = manualLat !== null && manualLon !== null;
-
-      const finalLat = hasManualCoords
-        ? manualLat
-        : communeMatch?.latitude ?? null;
-      const finalLon = hasManualCoords
-        ? manualLon
-        : communeMatch?.longitude ?? null;
-
-      const slug = `${newTitle
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "-")}-${newStartDate}-${Date.now()
-        .toString()
-        .slice(-4)}`;
-
-      const { data: created, error } = await client
-        .from("events")
-        .insert({
-          slug,
-          title: newTitle.trim(),
-          description: newDescription.trim(),
-          start_date: newStartDate,
-          end_date: newEndDate || newStartDate,
-          start_time: newStartTime || null,
-          end_time: newEndTime || null,
-          commune_insee: communeMatch?.code_insee || null,
-          commune_name: communeMatch?.name || newCommune.trim(),
-          venue_name: newVenueName.trim() || null,
-          address: newAddress.trim() || null,
-          latitude: finalLat,
-          longitude: finalLon,
-          is_exact_location: hasManualCoords,
-          is_free:
-            newIsFree === "true" ? true : newIsFree === "false" ? false : null,
-          price_info: newPriceInfo.trim() || null,
-          image_url: newImageUrl.trim() || null,
-          official_url: newOfficialUrl.trim() || null,
-          status: "published",
-          manual_override: true,
-        })
-        .select("id")
-        .single();
-
-      if (!error && created) {
-        await client
-          .from("event_categories")
-          .insert({ event_id: created.id, category_id: newCategoryId });
-
-        setNewTitle("");
-        setNewCommune("");
-        setNewVenueName("");
-        setNewAddress("");
-        setNewLatitude("");
-        setNewLongitude("");
-        setNewStartDate("");
-        setNewEndDate("");
-        setNewStartTime("");
-        setNewEndTime("");
-        setNewDescription("");
-        setNewOfficialUrl("");
-        setNewImageUrl("");
-        setNewPriceInfo("");
-        setShowCreateForm(false);
-        setFeedback({ type: "ok", text: "Événement publié." });
-        await loadAllAdminData();
-      } else if (error) {
-        setFeedback({
-          type: "err",
-          text: `Erreur lors de la création : ${error.message}`,
-        });
-      }
-    } catch (err) {
-      setFeedback({ type: "err", text: (err as Error).message });
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  const activeNotifsCount = useMemo(
-    () => notifications.filter((n) => n.is_active).length,
-    [notifications]
+function buildServiceHaystack(srv: ServiceItem, cleanAddress: string): string {
+  const sousType = resolveSousType(srv) || "";
+  return normalizeSearch(
+    `${srv.categorie} ${sousType} ${srv.type || ""} ${srv.famille || ""} ${srv.nom} ${cleanAddress} ${srv.implantationCommuneNom || ""}`
   );
+}
 
-  const suggestionStats = useMemo(
-    () => ({
-      en_attente: suggestions.filter((s) => s.statut === "en_attente").length,
-      validee: suggestions.filter((s) => s.statut === "validee").length,
-      refusee: suggestions.filter((s) => s.statut === "refusee").length,
-    }),
-    [suggestions]
+function getMetierSearchLabel(srv: ServiceItem): string | null {
+  if (isNonDiffusibleService(srv) || isPersonLikeTitle(srv.nom)) return null;
+  const sousType = resolveSousType(srv);
+  if (sousType && !isPersonLikeTitle(sousType)) {
+    return sousType;
+  }
+  const cat = (srv.categorie || "").trim();
+  if (cat && !IGNORED_CATEGORY_LABELS.has(normalizeSearch(cat))) {
+    return formatDisplayTitle(cat);
+  }
+  return null;
+}
+
+function distanceKm(
+  lat1?: number | null,
+  lon1?: number | null,
+  lat2?: number | null,
+  lon2?: number | null
+): number {
+  if (
+    typeof lat1 !== "number" ||
+    typeof lon1 !== "number" ||
+    typeof lat2 !== "number" ||
+    typeof lon2 !== "number"
+  ) {
+    return Number.POSITIVE_INFINITY;
+  }
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function formatDistanceLabel(km?: number): string | null {
+  if (typeof km !== "number" || !Number.isFinite(km) || km < 0.1) return null;
+  if (km < 1) {
+    return `${Math.round(km * 1000)} m`;
+  }
+  return `${km.toFixed(1).replace(".", ",")} km`;
+}
+
+function formatPhoneEntry(
+  raw?: string | null
+): { display: string; href: string } | null {
+  if (!raw) return null;
+  const cleaned = String(raw).replace(/^tel:/i, "").trim();
+  const href = cleaned.replace(/[^+\d]/g, "");
+  if (href.length < 4) return null;
+  return { display: cleaned, href };
+}
+
+function parseSecondaryPhones(raw?: string | null): string[] {
+  if (!raw) return [];
+  return raw
+    .split(/[,;\n|]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function resolveServicePhone(
+  srv: Pick<ServiceItem, "telephone" | "tel" | "phone">
+): { display: string | null; href: string | null } {
+  const entry = formatPhoneEntry(srv.telephone || srv.tel || srv.phone || "");
+  if (!entry || entry.href.length < 4) return { display: null, href: null };
+  return entry;
+}
+
+function isServiceOnSelectedCommune(
+  srv: {
+    implantationCommuneInsee?: string;
+    implantationCommuneNom?: string;
+    communeOrigineInsee?: string;
+    communeOrigineNom?: string;
+  },
+  selectedCommune: CommuneIndexItem
+): boolean {
+  const implInsee = (srv.implantationCommuneInsee || "").trim();
+  const originInsee = (srv.communeOrigineInsee || "").trim();
+  if (
+    isInseeCode(selectedCommune.insee) &&
+    (implInsee === selectedCommune.insee ||
+      (!implInsee && originInsee === selectedCommune.insee))
+  ) {
+    return true;
+  }
+  const normSelected = normalizeSearch(selectedCommune.nom);
+  const normImpl = normalizeSearch(srv.implantationCommuneNom || "");
+  const normOrigin = normalizeSearch(srv.communeOrigineNom || "");
+  return Boolean(
+    normSelected &&
+      (normImpl === normSelected || (!normImpl && normOrigin === normSelected))
   );
+}
 
-  const suggestionDepts = useMemo(() => {
-    const set = new Set<string>();
-    for (const s of suggestions) {
-      if (s.dept) set.add(s.dept.toUpperCase());
+function doesDetailMatchSelectedCommune(
+  detail: CommuneDetailPayload,
+  selected: CommuneIndexItem
+): boolean {
+  const detailInsee = detail.insee.trim();
+  const selectedInsee = selected.insee.trim();
+  if (isInseeCode(detailInsee) && isInseeCode(selectedInsee)) {
+    return detailInsee === selectedInsee;
+  }
+  return (
+    Boolean(detail.nom && selected.nom) &&
+    normalizeSearch(detail.nom) === normalizeSearch(selected.nom)
+  );
+}
+
+function normalizeCategoryKey(cat: string): string {
+  const norm = normalizeSearch(cat);
+  if (!norm) return "";
+  if (norm === "all") return "all";
+  if (norm.includes("decheter") || norm.includes("recycl")) {
+    return "decheterie";
+  }
+  if (norm.includes("sante") || norm.includes("urgence")) {
+    return "sante";
+  }
+  if (norm.includes("gendarmerie") || norm.includes("police")) {
+    return "gendarmerie";
+  }
+  if (norm.includes("tourisme")) {
+    return "tourisme";
+  }
+  if (
+    norm.includes("mairie") ||
+    norm.includes("hotel de ville") ||
+    norm.includes("secteur") ||
+    norm.includes("quartier")
+  ) {
+    return "mairie";
+  }
+  if (
+    norm.includes("bibliotheque") ||
+    norm.includes("mediatheque") ||
+    norm.includes("culture")
+  ) {
+    return "bibliotheque-culture";
+  }
+  if (norm.includes("service public") || norm.includes("france services")) {
+    return "service-public-france-services";
+  }
+  if (
+    norm.includes("commerce") ||
+    norm.includes("epicerie") ||
+    norm.includes("boulanger") ||
+    norm.includes("boucher") ||
+    norm.includes("charcut") ||
+    norm.includes("primeur") ||
+    norm.includes("tabac") ||
+    norm.includes("presse")
+  ) {
+    return "commerce";
+  }
+  if (
+    norm.includes("mobilite") ||
+    norm.includes("transport") ||
+    norm.includes("gare") ||
+    norm.includes("station service") ||
+    norm.includes("station-service") ||
+    norm.includes("carburant") ||
+    norm.includes("recharge") ||
+    norm.includes("borne") ||
+    norm.includes("irve") ||
+    norm.includes("garage") ||
+    norm.includes("controle technique")
+  ) {
+    return "mobilite";
+  }
+  return norm.replace(/s\b/g, "");
+}
+
+function serviceMatchesCategory(
+  srv: ServiceItem,
+  filterCategory: string
+): boolean {
+  if (!filterCategory || filterCategory === "ALL") return true;
+  const filterKey = normalizeCategoryKey(filterCategory);
+  if (filterKey === "mairie") {
+    return isStrictMairieService(srv);
+  }
+  if (filterKey === "commerce") {
+    if (isExcludedFromCommerceUi(srv)) return false;
+    const byCat = normalizeCategoryKey(srv.categorie) === "commerce";
+    const byType = normalizeCategoryKey(srv.type || "") === "commerce";
+    const bySousType = normalizeCategoryKey(srv.sousType || "") === "commerce";
+    const byFamille = normalizeCategoryKey(srv.famille || "") === "commerce";
+    return byCat || byType || bySousType || byFamille;
+  }
+  if (filterKey === "mobilite") {
+    if (isStrictMairieService(srv)) return false;
+    const byCat = normalizeCategoryKey(srv.categorie) === "mobilite";
+    const byType = normalizeCategoryKey(srv.type || "") === "mobilite";
+    const bySousType = normalizeCategoryKey(srv.sousType || "") === "mobilite";
+    const byFamille = normalizeCategoryKey(srv.famille || "") === "mobilite";
+    return byCat || byType || bySousType || byFamille;
+  }
+  const srvKey = normalizeCategoryKey(srv.categorie);
+  if (!srvKey || !filterKey) return false;
+  if (srvKey === filterKey) return true;
+  return srvKey.startsWith(filterKey) || filterKey.startsWith(srvKey);
+}
+
+function getServiceCanonicalKey(
+  srv: ServiceItem,
+  cleanAddress: string,
+  fallbackIndex = 0
+): string {
+  const rpps = (srv.rpps || "").trim();
+  if (/^\d{11}$/.test(rpps)) {
+    return `rpps:${rpps}`;
+  }
+
+  const siret = (srv.siret || "").trim();
+  const inseeKey = (srv.implantationCommuneInsee || "").trim() || "sans-insee";
+  const nomKey = normalizeSearch(srv.nom) || "service";
+  const addrKey = normalizeSearch(cleanAddress);
+
+  if (/^\d{14}$/.test(siret)) {
+    return `siret:${siret}|${inseeKey}|${normalizeSearch(srv.type || "")}|${nomKey}`;
+  }
+
+  if (addrKey) {
+    return `${nomKey}|${addrKey}|${inseeKey}`;
+  }
+  if (srv.idService && srv.idService.trim()) {
+    return `${nomKey}|${inseeKey}|${srv.idService.trim()}`;
+  }
+  const phoneKey = resolveServicePhone(srv).href || "";
+  return `${nomKey}|${inseeKey}|${normalizeSearch(
+    phoneKey
+  )}|${normalizeSearch(srv.siteWeb || "")}|${fallbackIndex}`;
+}
+
+function expandTokenWithSynonyms(token: string): string[] {
+  const clean = normalizeSearch(token);
+  if (!clean || clean.length < 2) return clean ? [clean] : [];
+  const expanded = new Set<string>([clean]);
+
+  for (const group of SYNONYM_GROUPS) {
+    const normalizedGroup = group.map((g) => normalizeSearch(g));
+    if (normalizedGroup.some((g) => g.startsWith(clean))) {
+      for (const g of normalizedGroup) {
+        expanded.add(g);
+      }
     }
-    return Array.from(set).sort();
-  }, [suggestions]);
+  }
 
-  const displayedSuggestions = useMemo(() => {
-    const q = suggestionSearch.toLowerCase().trim();
-    return suggestions.filter((s) => {
-      const matchesStatus =
-        suggestionStatusFilter === "all" || s.statut === suggestionStatusFilter;
-      const matchesDept =
-        suggestionDeptFilter === "all" ||
-        (s.dept || "").toUpperCase() === suggestionDeptFilter;
-      const matchesQuery =
-        !q ||
-        s.nom_service?.toLowerCase().includes(q) ||
-        s.commune_insee?.toLowerCase().includes(q) ||
-        (s.categorie || "").toLowerCase().includes(q) ||
-        (s.telephone || "").toLowerCase().includes(q) ||
-        (s.email || "").toLowerCase().includes(q) ||
-        (s.commentaire || "").toLowerCase().includes(q);
-      return matchesStatus && matchesDept && matchesQuery;
+  return Array.from(expanded);
+}
+
+function matchesPrefixTokens(text: string, rawQuery: string): boolean {
+  const normQuery = normalizeSearch(rawQuery);
+  if (!normQuery) return true;
+
+  const words = text.split(/[\s-]+/).filter(Boolean);
+  const tokens = normQuery.split(" ").filter(Boolean);
+
+  return tokens.every((tok) => {
+    const variants = expandTokenWithSynonyms(tok);
+    return variants.some((v) => {
+      if (/^\d+$/.test(v)) {
+        return words.some((w) => /^\d+$/.test(w) && w.startsWith(v));
+      }
+      const vParts = v.split(" ").filter(Boolean);
+      return vParts.every((vp) => words.some((w) => w.startsWith(vp)));
     });
-  }, [
-    suggestions,
-    suggestionStatusFilter,
-    suggestionDeptFilter,
-    suggestionSearch,
-  ]);
+  });
+}
 
-  if (authChecking) {
+function dedupeDisplayServices(
+  items: DisplayServiceItem[]
+): DisplayServiceItem[] {
+  const seen = new Set<string>();
+  const out: DisplayServiceItem[] = [];
+
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    const key =
+      item._canonicalKey ||
+      getServiceCanonicalKey(item, item._cleanAddress || "", i);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+  }
+
+  return out;
+}
+
+function normalizeExternalUrl(raw?: string | null): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  const candidate = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : /^[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(trimmed)
+      ? `https://${trimmed}`
+      : trimmed;
+
+  if (
+    (candidate.startsWith("http://") || candidate.startsWith("https://")) &&
+    !BLOCKED_ONTOLOGY_URL_RE.test(candidate)
+  ) {
+    return candidate;
+  }
+  try {
+    const parsed = JSON.parse(trimmed);
+    const val = Array.isArray(parsed) ? parsed[0]?.valeur : parsed?.valeur;
+    if (
+      typeof val === "string" &&
+      (val.startsWith("http://") || val.startsWith("https://")) &&
+      !BLOCKED_ONTOLOGY_URL_RE.test(val)
+    ) {
+      return val;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function buildDirectionsUrl(
+  serviceName: string,
+  address?: string
+): string | null {
+  const cleanAddress = formatCleanAddress(address);
+  const query = cleanAddress
+    ? `${serviceName}, ${cleanAddress}`
+    : (serviceName || "").trim();
+  if (!query) return null;
+  return `${UI_ENDPOINTS.googleMapsSearch}${encodeURIComponent(query)}`;
+}
+
+function formatTimeTokenFr(raw: string): string {
+  return raw
+    .replace(/\b(\d{1,2}):(\d{2})\b/g, "$1h$2")
+    .replace(/\s*-\s*/g, " - ")
+    .replace(/\s*,\s*/g, " / ")
+    .trim();
+}
+
+function formatHoraireLineFr(ligne: string): string {
+  const clean = ligne.trim();
+  if (!clean) return "";
+
+  if (clean.includes(" : ")) return clean;
+
+  if (/^24\/7$/i.test(clean)) {
+    return "Ouvert 24h/24 et 7j/7";
+  }
+
+  const phMatch = clean.match(/^PH\s+(.+)$/i);
+  if (phMatch) {
+    const val = phMatch[1].trim();
+    if (/^(off|closed)$/i.test(val)) return "Jours fériés : Fermé";
+    return `Jours fériés : ${formatTimeTokenFr(val)}`;
+  }
+
+  const dateMatch = clean.match(
+    /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s+(.+)$/i
+  );
+  if (dateMatch) {
+    const month = OSM_MONTH_MAP[dateMatch[1].toLowerCase()] || dateMatch[1];
+    const day = dateMatch[2];
+    const val = dateMatch[3].trim();
+    const label = `${day} ${month}`;
+    if (/^(off|closed)$/i.test(val)) return `${label} : Fermé`;
+    return `${label} : ${formatTimeTokenFr(val)}`;
+  }
+
+  const dayMatch = clean.match(
+    /^(Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(Mo|Tu|We|Th|Fr|Sa|Su))?\s+(.+)$/i
+  );
+  if (dayMatch) {
+    const startDay = OSM_DAY_MAP[dayMatch[1].toLowerCase()];
+    const endDay = dayMatch[2]
+      ? OSM_DAY_MAP[dayMatch[2].toLowerCase()]
+      : null;
+    const val = dayMatch[3].trim();
+    const label = endDay ? `${startDay} au ${endDay}` : startDay;
+    if (/^(off|closed)$/i.test(val)) return `${label} : Fermé`;
+    return `${label} : ${formatTimeTokenFr(val)}`;
+  }
+
+  return clean
+    .replace(/\boff\b|\bclosed\b/gi, "Fermé")
+    .replace(/\b(\d{1,2}):(\d{2})\b/g, "$1h$2");
+}
+
+function renderHoraireLigne(ligne: string) {
+  const formatted = formatHoraireLineFr(ligne);
+  const sepIndex = formatted.indexOf(" : ");
+  if (sepIndex > 0) {
+    const jour = formatted.slice(0, sepIndex).trim();
+    const heures = formatted.slice(sepIndex + 3).trim();
     return (
-      <div className="max-w-6xl mx-auto px-4 py-12">
-        <p className="text-sm text-slate-600">Vérification de la session...</p>
-      </div>
+      <>
+        <span className="font-bold text-ink">{jour}</span>
+        <span className="text-ink-soft"> : </span>
+        <span className="text-ink-soft">{heures}</span>
+      </>
     );
   }
+  return <span className="text-ink-soft">{formatted}</span>;
+}
 
-  if (!session) {
-    return (
-      <div className="max-w-md mx-auto px-4 py-16">
-        <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
-          <h1 className="text-2xl font-bold text-slate-900">
-            Espace Administrateur
-          </h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Connectez-vous pour gérer les notifications et les événements.
-          </p>
+function getCategoryVisual(categorie: string) {
+  const key = normalizeCategoryKey(categorie);
 
-          <form onSubmit={handleLogin} className="mt-6 space-y-4">
+  if (key === "all") {
+    return {
+      bg: "bg-primary-tint",
+      text: "text-primary",
+      Icon: LayoutGrid,
+    };
+  }
+  if (key.includes("mairie")) {
+    return {
+      bg: "bg-cat-mairie-tint",
+      text: "text-cat-mairie",
+      Icon: Building2,
+    };
+  }
+  if (key.includes("decheter")) {
+    return {
+      bg: "bg-cat-dechet-tint",
+      text: "text-cat-dechet",
+      Icon: Trash2,
+    };
+  }
+  if (key.includes("sante")) {
+    return {
+      bg: "bg-cat-sante-tint",
+      text: "text-cat-sante",
+      Icon: Cross,
+    };
+  }
+  if (key.includes("poste")) {
+    return {
+      bg: "bg-cat-poste-tint",
+      text: "text-cat-poste",
+      Icon: Mail,
+    };
+  }
+  if (key.includes("gendarmerie") || key.includes("police")) {
+    return {
+      bg: "bg-cat-ordre-tint",
+      text: "text-cat-ordre",
+      Icon: Shield,
+    };
+  }
+  if (key.includes("service-public") || key.includes("france")) {
+    return {
+      bg: "bg-cat-services-tint",
+      text: "text-cat-services",
+      Icon: Info,
+    };
+  }
+  if (key.includes("bibliotheque") || key.includes("culture")) {
+    return {
+      bg: "bg-cat-culture-tint",
+      text: "text-cat-culture",
+      Icon: BookOpen,
+    };
+  }
+  if (key === "commerce") {
+    return {
+      bg: "bg-amber/15",
+      text: "text-amber",
+      Icon: Store,
+    };
+  }
+  if (key === "mobilite") {
+    return {
+      bg: "bg-meteo-tint",
+      text: "text-meteo",
+      Icon: CarFront,
+    };
+  }
+  return {
+    bg: "bg-territoire-tint",
+    text: "text-territoire",
+    Icon: MapPin,
+  };
+}
+
+function buildServiceSpokenSummary(srv: DisplayServiceItem): string {
+  const title = formatDisplayTitle(srv.nom);
+  const subType = resolveSousType(srv);
+  const commune = srv.implantationCommuneNom || srv.communeOrigineNom || "";
+  const dist = formatDistanceLabel(srv.distanceDepuisSelectionKm);
+
+  return [
+    title,
+    subType,
+    commune ? `à ${formatDisplayTitle(commune)}` : "",
+    dist ? `à ${dist}` : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
+
+function HorairesAccordion({
+  horaires,
+  horairesTexte,
+  horairesOuverture,
+}: {
+  horaires?: string[];
+  horairesTexte?: string | null;
+  horairesOuverture?: string | string[] | null;
+}) {
+  const structuredFromFallback = Array.isArray(horairesOuverture)
+    ? horairesOuverture
+    : [];
+  const structured =
+    Array.isArray(horaires) && horaires.length > 0
+      ? horaires
+      : structuredFromFallback;
+
+  const fallbackText =
+    typeof horairesOuverture === "string" ? horairesOuverture : "";
+  const rawText = (horairesTexte || fallbackText || "").trim();
+  const splitLines =
+    structured.length === 0 && rawText
+      ? rawText
+          .split(/\s*(?:·|;)\s*/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : structured;
+
+  const hasStructured = splitLines.length > 0;
+  if (!hasStructured && !rawText) return null;
+
+  return (
+    <details className="pt-1 group">
+      <summary
+        className={`min-h-11 inline-flex items-center gap-1.5 px-3 py-2 rounded-control bg-sable hover:bg-primary-tint border border-line text-small font-display font-bold text-ink transition cursor-pointer list-none ${focusClass}`}
+      >
+        <span className="w-2 h-2 rounded-full bg-ok shrink-0" aria-hidden />
+        <Clock className="w-4 h-4 text-territoire shrink-0" aria-hidden />
+        <span>Horaires d&apos;ouverture</span>
+        <ChevronDown
+          className="w-4 h-4 text-ink-soft transition-transform duration-200 group-open:rotate-180"
+          aria-hidden
+        />
+      </summary>
+
+      {hasStructured ? (
+        <ul className="mt-2 rounded-control bg-sable border border-line px-3.5 py-2.5 space-y-1 text-small text-ink-soft">
+          {splitLines.map((ligne, i) => (
+            <li key={i} className="leading-snug">
+              {renderHoraireLigne(ligne)}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-2 rounded-control bg-sable border border-line px-3.5 py-2.5 text-small text-ink-soft leading-snug">
+          {formatHoraireLineFr(rawText)}
+        </p>
+      )}
+    </details>
+  );
+}
+
+function ProposerModificationModal({
+  srv,
+  deptCode,
+  onClose,
+}: {
+  srv: DisplayServiceItem;
+  deptCode: string;
+  onClose: () => void;
+}) {
+  const lastUpdateDate =
+    srv.dateDerniereVerification || srv.dateVerification || null;
+  const [telephone, setTelephone] = useState(
+    resolveServicePhone(srv).display || ""
+  );
+  const [telephonesSecondaires, setTelephonesSecondaires] = useState(
+    (srv.telephonesSecondaires || []).join(", ")
+  );
+  const [email, setEmail] = useState(srv.email || "");
+  const [siteWeb, setSiteWeb] = useState(normalizeExternalUrl(srv.siteWeb) || "");
+  const [commentaire, setCommentaire] = useState("");
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSending(true);
+    setError(null);
+    try {
+      if (!supabase) {
+        throw new Error("Service de suggestion indisponible.");
+      }
+      const { error: dbErr } = await supabase
+        .from("territoire_suggestions")
+        .insert({
+          dept: (deptCode || "00").toUpperCase(),
+          commune_insee:
+            srv.implantationCommuneInsee || srv.communeOrigineInsee || "",
+          id_service: srv.idService || srv._canonicalKey || srv.nom,
+          nom_service: srv.nom,
+          categorie: srv.categorie,
+          telephone: telephone.trim() || null,
+          telephones_secondaires: telephonesSecondaires.trim() || null,
+          email: email.trim() || null,
+          site_web: siteWeb.trim() || null,
+          commentaire: commentaire.trim() || null,
+          statut: "en_attente",
+        });
+      if (dbErr) {
+        throw new Error(dbErr.message || "Envoi impossible.");
+      }
+      setDone(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Envoi impossible.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Proposer une modification"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    >
+      <div className="w-full max-w-md rounded-card bg-surface border border-line p-5 shadow-card space-y-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="font-display text-h2 text-ink">
+              Proposer une modification
+            </h2>
+            <p className="text-small text-ink-soft truncate">
+              {formatDisplayTitle(srv.nom)} · {srv.categorie}
+            </p>
+            {lastUpdateDate && (
+              <p className="text-xs text-ink-soft mt-0.5">
+                Dernière mise à jour de la fiche : {lastUpdateDate}
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fermer"
+            className={`min-h-9 min-w-9 rounded-full flex items-center justify-center text-ink-soft hover:bg-sable cursor-pointer ${focusClass}`}
+          >
+            <X className="w-4 h-4" aria-hidden />
+          </button>
+        </div>
+
+        {done ? (
+          <div className="space-y-4 py-3 text-center">
+            <p className="text-small font-semibold text-ok">
+              Merci ! Votre proposition a été enregistrée et sera vérifiée avant
+              publication.
+            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              className={`min-h-11 w-full rounded-control bg-primary text-white text-small font-display font-bold cursor-pointer ${focusClass}`}
+            >
+              Fermer
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-display font-bold text-ink mb-1">
+                Téléphone principal
+              </label>
+              <input
+                type="tel"
+                value={telephone}
+                onChange={(e) => setTelephone(e.target.value)}
+                placeholder="06 73 93 75 93"
+                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-display font-bold text-ink mb-1">
+                Autres téléphones (séparés par une virgule)
+              </label>
+              <input
+                type="text"
+                value={telephonesSecondaires}
+                onChange={(e) => setTelephonesSecondaires(e.target.value)}
+                placeholder="06 79 97 86 71, 03 22 72 76 47"
+                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-display font-bold text-ink mb-1">
                 Email
               </label>
               <input
                 type="email"
-                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white text-slate-900"
+                placeholder="contact@exemple.fr"
+                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
               />
             </div>
+
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Mot de passe
+              <label className="block text-xs font-display font-bold text-ink mb-1">
+                Site internet
               </label>
               <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white text-slate-900"
+                type="url"
+                value={siteWeb}
+                onChange={(e) => setSiteWeb(e.target.value)}
+                placeholder="https://exemple.fr"
+                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
               />
             </div>
-            {authError && (
-              <p className="text-xs text-red-600 font-medium">{authError}</p>
-            )}
-            <button
-              type="submit"
-              disabled={loggingIn}
-              className={`${btnPrimary} w-full justify-center py-2.5`}
-            >
-              {loggingIn ? "Connexion..." : "Se connecter"}
-            </button>
-          </form>
-        </div>
-      </div>
-    );
-  }
 
-  const stats = {
-    published: events.filter((e) => e.status === "published").length,
-    to_verify: events.filter((e) => e.status === "to_verify").length,
-    cancelled: events.filter((e) => e.status === "cancelled").length,
-    expired: events.filter((e) => e.status === "expired").length,
-  };
-
-  const displayedEvents = events.filter((e) => {
-    const matchesStatus = statusFilter === "all" || e.status === statusFilter;
-    const q = searchQuery.toLowerCase().trim();
-    const categoryName = e.event_categories?.[0]?.categories?.name || "";
-    const matchesQuery =
-      !q ||
-      e.title?.toLowerCase().includes(q) ||
-      e.commune_name?.toLowerCase().includes(q) ||
-      categoryName.toLowerCase().includes(q);
-    return matchesStatus && matchesQuery;
-  });
-
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-8 text-slate-900">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 hover:underline mb-1"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Retour au portail</span>
-          </Link>
-          <h1 className="text-2xl font-extrabold text-slate-900">
-            Tableau de bord Administrateur
-          </h1>
-          <p className="text-sm text-slate-600">
-            Notifications, alertes météo, workflows, propositions balades,
-            modération services et événements
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={loadAllAdminData}
-            className={btnSecondary}
-          >
-            <RefreshCw
-              className={`w-4 h-4 ${loadingNotifs ? "animate-spin" : ""}`}
-            />
-            <span>Actualiser</span>
-          </button>
-          <Link href="/admin/balades" className={btnSecondary}>
-            <Compass className="w-4 h-4" />
-            <span>
-              Propositions balades
-              {pendingBaladesCount > 0 ? ` (${pendingBaladesCount})` : ""}
-            </span>
-          </Link>
-          <Link href="/admin/kit-reseaux" className={btnSecondary}>
-            <Network className="w-4 h-4" />
-            <span>Kit réseaux</span>
-          </Link>
-          <Link href="/admin/notifications" className={btnSecondary}>
-            <Bell className="w-4 h-4" />
-            <span>Page notifications</span>
-          </Link>
-          {activeTab === "events" && (
-            <button
-              type="button"
-              onClick={() => {
-                setEditingEvent(null);
-                setShowCreateForm(!showCreateForm);
-              }}
-              className={btnSuccess}
-            >
-              <Plus className="w-4 h-4" />
-              <span>Ajouter un événement</span>
-            </button>
-          )}
-          <button type="button" onClick={handleLogout} className={btnSecondary}>
-            <LogOut className="w-4 h-4" />
-            <span>Déconnexion</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Onglets principaux en style bouton */}
-      <div className="flex flex-wrap items-center gap-2.5 border-b border-slate-200 pb-4">
-        <button
-          type="button"
-          onClick={() => setActiveTab("notifications")}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer ${
-            activeTab === "notifications"
-              ? "bg-sky-700 text-white shadow-sm hover:bg-sky-800"
-              : "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50"
-          }`}
-        >
-          <Bell className="w-4 h-4" />
-          <span>Notifications &amp; Workflows ({activeNotifsCount} actives)</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab("events")}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer ${
-            activeTab === "events"
-              ? "bg-sky-700 text-white shadow-sm hover:bg-sky-800"
-              : "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50"
-          }`}
-        >
-          <Calendar className="w-4 h-4" />
-          <span>Événements ({events.length})</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab("suggestions")}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer ${
-            activeTab === "suggestions"
-              ? "bg-sky-700 text-white shadow-sm hover:bg-sky-800"
-              : "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50"
-          }`}
-        >
-          <Wrench className="w-4 h-4" />
-          <span>
-            Modifications services
-            {suggestionStats.en_attente > 0
-              ? ` (${suggestionStats.en_attente})`
-              : ""}
-          </span>
-        </button>
-      </div>
-
-      {feedback && (
-        <div
-          className={`rounded-xl border px-4 py-3 text-sm font-medium ${
-            feedback.type === "ok"
-              ? "bg-emerald-50 border-emerald-300 text-emerald-900"
-              : "bg-red-50 border-red-300 text-red-900"
-          }`}
-        >
-          {feedback.text}
-        </div>
-      )}
-
-      {activeTab === "suggestions" && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200">
-              <span className="text-xs text-slate-500">En attente</span>
-              <p className="text-2xl font-extrabold text-amber-600 mt-1">
-                {suggestionStats.en_attente}
-              </p>
-            </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200">
-              <span className="text-xs text-slate-500">Validées</span>
-              <p className="text-2xl font-extrabold text-emerald-700 mt-1">
-                {suggestionStats.validee}
-              </p>
-            </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200">
-              <span className="text-xs text-slate-500">Refusées</span>
-              <p className="text-2xl font-extrabold text-slate-600 mt-1">
-                {suggestionStats.refusee}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              {[
-                {
-                  id: "en_attente",
-                  label: `En attente (${suggestionStats.en_attente})`,
-                },
-                {
-                  id: "validee",
-                  label: `Validées (${suggestionStats.validee})`,
-                },
-                {
-                  id: "refusee",
-                  label: `Refusées (${suggestionStats.refusee})`,
-                },
-                { id: "all", label: `Toutes (${suggestions.length})` },
-              ].map((st) => (
-                <button
-                  key={st.id}
-                  type="button"
-                  onClick={() => setSuggestionStatusFilter(st.id)}
-                  className={`px-3.5 py-1.5 rounded-full font-semibold transition cursor-pointer ${
-                    suggestionStatusFilter === st.id
-                      ? "bg-sky-700 text-white"
-                      : "bg-white border border-slate-300 text-slate-800 hover:bg-slate-50"
-                  }`}
-                >
-                  {st.label}
-                </button>
-              ))}
-
-              {suggestionDepts.length > 0 && (
-                <select
-                  value={suggestionDeptFilter}
-                  onChange={(e) => setSuggestionDeptFilter(e.target.value)}
-                  aria-label="Filtrer par département"
-                  className="px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-800 font-semibold"
-                >
-                  <option value="all">Tous départements</option>
-                  {suggestionDepts.map((d) => (
-                    <option key={d} value={d}>
-                      Dept {d}
-                    </option>
-                  ))}
-                </select>
-              )}
-            </div>
-
-            <div className="relative w-full sm:w-64">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-              <input
-                type="text"
-                placeholder="Rechercher service, INSEE, tél..."
-                value={suggestionSearch}
-                onChange={(e) => setSuggestionSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900"
-              />
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-            {displayedSuggestions.length === 0 ? (
-              <p className="p-6 text-sm text-slate-500 text-center">
-                Aucune proposition de modification ne correspond à ces filtres.
-              </p>
-            ) : (
-              <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 border-b border-slate-200 text-xs text-slate-500 uppercase">
-                  <tr>
-                    <th className="p-4">Service &amp; ID</th>
-                    <th className="p-4">Dept / INSEE</th>
-                    <th className="p-4">Coordonnées proposées</th>
-                    <th className="p-4">Statut</th>
-                    <th className="p-4 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {displayedSuggestions.map((row) => {
-                    const isBusy = busySuggestionId === row.id;
-                    const isConfirmingDel =
-                      pendingSuggestionDeleteId === row.id;
-
-                    return (
-                      <tr key={row.id} className="hover:bg-slate-50/70 align-top">
-                        <td className="p-4 max-w-xs">
-                          <p className="font-semibold text-slate-900">
-                            {row.nom_service}
-                          </p>
-                          <p className="text-xs text-slate-500">
-                            {row.categorie || "Catégorie non précisée"}
-                          </p>
-                          <p className="text-[11px] font-mono text-slate-400 break-all mt-1">
-                            {row.id_service}
-                          </p>
-                          {row.commentaire && (
-                            <p className="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 mt-2">
-                              {row.commentaire}
-                            </p>
-                          )}
-                        </td>
-                        <td className="p-4 text-xs text-slate-700 whitespace-nowrap">
-                          <p className="font-bold">Dept {row.dept}</p>
-                          <p className="font-mono text-slate-500">
-                            {row.commune_insee || "—"}
-                          </p>
-                          <p className="text-[11px] text-slate-400 mt-1">
-                            {new Date(row.created_at).toLocaleDateString("fr-FR")}
-                          </p>
-                        </td>
-                        <td className="p-4 text-xs text-slate-700 space-y-1">
-                          {row.telephone && (
-                            <p>
-                              <span className="font-semibold">Tél :</span>{" "}
-                              {row.telephone}
-                            </p>
-                          )}
-                          {row.telephones_secondaires && (
-                            <p>
-                              <span className="font-semibold">Autres :</span>{" "}
-                              {row.telephones_secondaires}
-                            </p>
-                          )}
-                          {row.email && (
-                            <p>
-                              <span className="font-semibold">Email :</span>{" "}
-                              {row.email}
-                            </p>
-                          )}
-                          {row.site_web && (
-                            <p className="break-all">
-                              <span className="font-semibold">Site :</span>{" "}
-                              {row.site_web}
-                            </p>
-                          )}
-                          {!row.telephone &&
-                            !row.telephones_secondaires &&
-                            !row.email &&
-                            !row.site_web && (
-                              <span className="italic text-slate-400">
-                                Aucun champ renseigné
-                              </span>
-                            )}
-                        </td>
-                        <td className="p-4 whitespace-nowrap">
-                          <span
-                            className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${
-                              row.statut === "validee"
-                                ? "bg-emerald-100 text-emerald-800"
-                                : row.statut === "en_attente"
-                                  ? "bg-amber-100 text-amber-800"
-                                  : "bg-slate-100 text-slate-700"
-                            }`}
-                          >
-                            {row.statut}
-                          </span>
-                        </td>
-                        <td className="p-4">
-                          <div className="flex items-center justify-end gap-1.5 flex-wrap">
-                            <button
-                              type="button"
-                              disabled={isBusy}
-                              title="Copier le bloc JSON override"
-                              onClick={() => handleCopyOverride(row)}
-                              className="p-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer disabled:opacity-50"
-                            >
-                              <Copy className="w-4 h-4" />
-                            </button>
-                            {row.statut !== "validee" && (
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                title="Valider"
-                                onClick={() =>
-                                  updateSuggestionStatus(row.id, "validee")
-                                }
-                                className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 cursor-pointer disabled:opacity-50"
-                              >
-                                <CheckCircle2 className="w-4 h-4" />
-                              </button>
-                            )}
-                            {row.statut !== "refusee" && (
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                title="Refuser"
-                                onClick={() =>
-                                  updateSuggestionStatus(row.id, "refusee")
-                                }
-                                className="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 cursor-pointer disabled:opacity-50"
-                              >
-                                <XCircle className="w-4 h-4" />
-                              </button>
-                            )}
-                            {row.statut !== "en_attente" && (
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                title="Remettre en attente"
-                                onClick={() =>
-                                  updateSuggestionStatus(row.id, "en_attente")
-                                }
-                                className="p-1.5 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 cursor-pointer disabled:opacity-50"
-                              >
-                                <RotateCcw className="w-4 h-4" />
-                              </button>
-                            )}
-                            {isConfirmingDel ? (
-                              <div className="inline-flex items-center gap-1">
-                                <button
-                                  type="button"
-                                  disabled={isBusy}
-                                  onClick={() => confirmDeleteSuggestion(row.id)}
-                                  className="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer"
-                                >
-                                  Confirmer
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setPendingSuggestionDeleteId(null)
-                                  }
-                                  className="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer"
-                                >
-                                  Non
-                                </button>
-                              </div>
-                            ) : (
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                title="Supprimer"
-                                onClick={() =>
-                                  setPendingSuggestionDeleteId(row.id)
-                                }
-                                className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer disabled:opacity-50"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            )}
-          </div>
-        </div>
-      )}
-
-      {activeTab === "notifications" && (
-        <div className="space-y-8">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200">
-              <span className="text-xs text-slate-500">
-                Notifications actives
-              </span>
-              <p className="text-2xl font-extrabold text-sky-700 mt-1">
-                {activeNotifsCount} / {notifications.length}
-              </p>
-            </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200">
-              <span className="text-xs text-slate-500">
-                Aperçu brique Événements
-              </span>
-              <p className="text-2xl font-extrabold text-slate-900 mt-1">
-                {briqueSnapshot.todayOrSoonEventsCount} sous 7j
-              </p>
-              <p className="text-xs text-slate-500 mt-0.5">
-                {briqueSnapshot.upcomingEventsCount} publiés au total
-              </p>
-            </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200">
-              <span className="text-xs text-slate-500 flex items-center gap-1">
-                <Database className="w-3.5 h-3.5" /> Retours de workflows
-              </span>
-              <p className="text-2xl font-extrabold text-slate-900 mt-1">
-                {workflowRuns.length} exécutions
-              </p>
-            </div>
-          </div>
-
-          <form
-            onSubmit={handleCreateNotification}
-            className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-bold text-lg text-slate-900 flex items-center gap-2">
-                <Plus className="w-5 h-5 text-sky-700" />
-                <span>Publier dans la cloche</span>
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => applyNotifPreset("weather")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200 text-xs font-semibold cursor-pointer hover:bg-sky-100"
-                >
-                  <CloudSun className="w-3.5 h-3.5" /> Alerte météo
-                </button>
-                <button
-                  type="button"
-                  onClick={() => applyNotifPreset("workflow")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-semibold cursor-pointer hover:bg-emerald-100"
-                >
-                  <Sparkles className="w-3.5 h-3.5" /> Mise à jour workflow
-                </button>
-                <button
-                  type="button"
-                  onClick={() => applyNotifPreset("agenda_digest")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-semibold cursor-pointer hover:bg-amber-100"
-                >
-                  <Calendar className="w-3.5 h-3.5" /> Point agenda auto
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-              <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">
-                  Type
-                </label>
-                <select
-                  value={kind}
-                  onChange={(e) => setKind(e.target.value as NotificationKind)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                >
-                  <option value="weather_alert">Alerte météo</option>
-                  <option value="workflow">Mise à jour workflow</option>
-                  <option value="intro">Découvrir Tout près (slides)</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">
-                  Niveau
-                </label>
-                <select
-                  value={severity}
-                  onChange={(e) =>
-                    setSeverity(e.target.value as NotificationSeverity)
-                  }
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                >
-                  <option value="info">Info</option>
-                  <option value="vigilance">Vigilance</option>
-                  <option value="alerte">Alerte forte</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">
-                  Brique source
-                </label>
-                <select
-                  value={sourceBrique}
-                  onChange={(e) =>
-                    setSourceBrique(e.target.value as SourceBrique)
-                  }
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                >
-                  <option value="meteo">Météo</option>
-                  <option value="agenda">Événements / Agenda</option>
-                  <option value="balades">Balades</option>
-                  <option value="services">Services</option>
-                  <option value="portail">Portail</option>
-                </select>
-              </div>
-
-              <div className="sm:col-span-2">
-                <label className="text-xs font-semibold text-slate-600 block mb-1">
-                  Titre *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={notifTitle}
-                  onChange={(e) => setNotifTitle(e.target.value)}
-                  placeholder="Ex. : Vents forts jusqu'à 80 km/h sur le littoral"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">
-                  Occurrences mises à jour
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  value={itemsCount}
-                  onChange={(e) => setItemsCount(e.target.value)}
-                  placeholder="Ex. : 18"
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-              </div>
-
-              <div className="sm:col-span-3">
-                <label className="text-xs font-semibold text-slate-600 block mb-1">
-                  Message *
-                </label>
-                <textarea
-                  rows={2}
-                  required
-                  value={notifBody}
-                  onChange={(e) => setNotifBody(e.target.value)}
-                  placeholder="Détails de l'alerte ou de la mise à jour..."
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">
-                  Libellé du lien
-                </label>
-                <input
-                  type="text"
-                  value={actionLabel}
-                  onChange={(e) => setActionLabel(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">
-                  URL cible
-                </label>
-                <input
-                  type="text"
-                  value={actionHref}
-                  onChange={(e) => setActionHref(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-slate-600 block mb-1">
-                  Expiration (optionnel)
-                </label>
-                <input
-                  type="datetime-local"
-                  value={expiresAt}
-                  onChange={(e) => setExpiresAt(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <label className="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={isActive}
-                  onChange={(e) => setIsActive(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300"
-                />
-                <span>Activer immédiatement</span>
+            <div>
+              <label className="block text-xs font-display font-bold text-ink mb-1">
+                Précision / commentaire
               </label>
+              <textarea
+                rows={2}
+                value={commentaire}
+                onChange={(e) => setCommentaire(e.target.value)}
+                placeholder="Numéro mis à jour, horaires, accueil..."
+                className={`w-full rounded-control bg-sable border border-line p-3 text-small text-ink ${focusClass}`}
+              />
+            </div>
 
+            {error && (
+              <p className="text-xs font-semibold text-danger">{error}</p>
+            )}
+
+            <div className="flex gap-2 pt-1">
+              <button
+                type="button"
+                onClick={onClose}
+                className={`min-h-11 w-1/3 rounded-control bg-sable border border-line text-small font-display font-bold text-ink cursor-pointer ${focusClass}`}
+              >
+                Annuler
+              </button>
               <button
                 type="submit"
-                disabled={submittingNotif}
-                className={`${btnPrimary} px-5 py-2.5`}
+                disabled={sending}
+                className={`min-h-11 w-2/3 rounded-control bg-primary text-white text-small font-display font-bold disabled:opacity-60 cursor-pointer ${focusClass}`}
               >
-                <Send className="w-4 h-4" />
-                <span>Publier dans la cloche</span>
+                {sending ? "Envoi..." : "Envoyer"}
               </button>
             </div>
           </form>
+        )}
+      </div>
+    </div>
+  );
+}
 
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
-            <h2 className="font-bold text-lg text-slate-900">
-              Derniers workflows (mises à jour de données)
-            </h2>
-            {workflowRuns.length === 0 ? (
-              <p className="text-sm text-slate-500">
-                Aucun retour de workflow enregistré pour l&apos;instant.
+function ServiceCard({
+  srv,
+  onSuggestEdit,
+}: {
+  srv: DisplayServiceItem;
+  onSuggestEdit: (srv: DisplayServiceItem) => void;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const displayTitle = formatDisplayTitle(srv.nom);
+  const displaySousType = resolveSousType(srv);
+  const cleanUrl = normalizeExternalUrl(srv.siteWeb);
+  const cleanEmail = (srv.email || "").trim() || null;
+  const thumbUrl = !imgFailed ? normalizeExternalUrl(srv.imageUrl) : null;
+  const cleanAddress = srv._cleanAddress ?? formatCleanAddress(srv.adresse);
+  const directionsUrl = buildDirectionsUrl(displayTitle, cleanAddress);
+  const phone = resolveServicePhone(srv);
+  const secondaryPhones = (srv.telephonesSecondaires || [])
+    .map((p) => formatPhoneEntry(p))
+    .filter((p): p is { display: string; href: string } => Boolean(p));
+  const communeImplantation =
+    srv.implantationCommuneNom || srv.communeOrigineNom || "";
+  const isNearbyService = Boolean(
+    communeImplantation &&
+      srv.implantationCommuneInsee &&
+      srv.communeOrigineInsee &&
+      srv.implantationCommuneInsee !== srv.communeOrigineInsee
+  );
+  const distLabel = formatDistanceLabel(srv.distanceDepuisSelectionKm);
+  const { bg, text, Icon } = getCategoryVisual(
+    isStrictMairieService(srv) ? "Mairie & démarches" : srv.categorie
+  );
+
+  const spokenSummary = [
+    displayTitle,
+    displaySousType,
+    cleanAddress,
+    communeImplantation ? `à ${formatDisplayTitle(communeImplantation)}` : "",
+  ]
+    .filter(Boolean)
+    .join(". ");
+
+  return (
+    <article className="rounded-card bg-surface border border-line p-5 shadow-card space-y-3.5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start gap-3 min-w-0">
+          {thumbUrl ? (
+            <img
+              src={thumbUrl}
+              alt={displayTitle}
+              loading="lazy"
+              decoding="async"
+              onError={() => setImgFailed(true)}
+              className="w-14 h-14 rounded-[14px] object-cover border border-line shrink-0 bg-sable"
+            />
+          ) : (
+            <span
+              className={`w-11 h-11 rounded-[14px] ${bg} ${text} flex items-center justify-center shrink-0`}
+            >
+              <Icon className="w-5 h-5" aria-hidden />
+            </span>
+          )}
+          <div className="min-w-0">
+            <h3 className="font-display text-card font-bold text-ink leading-snug">
+              {displayTitle}
+            </h3>
+            {displaySousType && (
+              <p className="text-small font-semibold text-territoire mt-0.5">
+                {displaySousType}
               </p>
-            ) : (
-              <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl">
-                {workflowRuns.map((run) => (
-                  <div
-                    key={run.id}
-                    className="p-3.5 flex flex-wrap items-center justify-between gap-3"
-                  >
-                    <div>
-                      <p className="text-sm font-bold text-slate-900">
-                        {run.workflow_name}{" "}
-                        <span className="text-sky-700">
-                          - {run.items_updated} occurrence
-                          {run.items_updated > 1 ? "s" : ""}
-                        </span>
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        Brique : <strong>{run.source_brique}</strong> •{" "}
-                        {new Date(run.ran_at).toLocaleString("fr-FR")}
-                        {run.summary ? ` — ${run.summary}` : ""}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={submittingNotif || run.published_to_bell}
-                      onClick={() => handlePublishWorkflowRun(run)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
-                        run.published_to_bell
-                          ? "bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-default"
-                          : "bg-sky-700 text-white hover:bg-sky-800"
-                      }`}
-                    >
-                      {run.published_to_bell
-                        ? "Publié dans la cloche"
-                        : "Ajouter à la cloche"}
-                    </button>
-                  </div>
-                ))}
-              </div>
+            )}
+            {cleanAddress && (
+              <p className="text-small text-ink-soft mt-0.5">{cleanAddress}</p>
             )}
           </div>
+        </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 space-y-3">
-            <h2 className="font-bold text-lg text-slate-900">
-              Notifications enregistrées ({notifications.length})
-            </h2>
-            <div className="space-y-2.5">
-              {notifications.map((row) => (
-                <div
-                  key={row.id}
-                  className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-3"
-                >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="px-2.5 py-0.5 rounded-full bg-white border border-slate-300 font-bold text-slate-800">
-                        {row.kind}
-                      </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-sky-100 font-bold text-sky-900">
-                        {row.source_brique}
-                      </span>
-                      {typeof row.items_count === "number" && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-amber-100 font-bold text-amber-900">
-                          {row.items_count} occurrence
-                          {row.items_count > 1 ? "s" : ""}
-                        </span>
-                      )}
-                      <span
-                        className={`font-bold ${
-                          row.is_active ? "text-emerald-700" : "text-slate-500"
-                        }`}
-                      >
-                        {row.is_active ? "Active" : "Masquée"}
-                      </span>
-                    </div>
-                    <p className="text-sm font-bold text-slate-900">
-                      {row.title}
-                    </p>
-                    <p className="text-xs text-slate-600">{row.body}</p>
-                    <p className="text-[11px] text-slate-400">
-                      Expiration :{" "}
-                      {row.expires_at
-                        ? new Date(row.expires_at).toLocaleString("fr-FR")
-                        : "Aucune expiration"}
-                    </p>
-                  </div>
+        <div className="flex flex-col items-end gap-1.5 shrink-0">
+          <span className="px-3 py-1 rounded-full bg-primary-tint text-primary text-[13px] font-display font-bold">
+            {distLabel ?? "Sur place"}
+          </span>
+          {isNearbyService && (
+            <span className="text-[12px] text-ink-soft">
+              À {formatDisplayTitle(communeImplantation)}
+            </span>
+          )}
+          <VoiceReadButton text={spokenSummary} compact />
+        </div>
+      </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleToggleNotifActive(row)}
-                      className={`${btnSecondary} px-3 py-1.5 text-xs`}
-                    >
-                      {row.is_active ? "Désactiver" : "Activer"}
-                    </button>
-                    {!row.trigger_intro && (
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteNotif(row.id)}
-                        title="Supprimer"
-                        className="p-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 cursor-pointer"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+      <HorairesAccordion
+        horaires={srv.horaires}
+        horairesTexte={srv.horairesTexte}
+        horairesOuverture={srv.horairesOuverture}
+      />
+
+      {(phone.href || directionsUrl) && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+          {phone.href ? (
+            <a
+              href={`tel:${phone.href}`}
+              className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
+            >
+              <Phone className="w-4 h-4 shrink-0" aria-hidden />
+              <span>Appeler · {phone.display}</span>
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-sable border border-line text-ink-soft text-small font-display font-bold"
+            >
+              <Phone className="w-4 h-4 shrink-0 opacity-60" aria-hidden />
+              <span>N° indisponible</span>
+            </span>
+          )}
+          {directionsUrl && (
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary-tint text-primary text-small font-display font-bold hover:opacity-95 transition ${focusClass}`}
+            >
+              <Navigation className="w-4 h-4 shrink-0" aria-hidden />
+              <span>Itinéraire</span>
+            </a>
+          )}
         </div>
       )}
 
-      {activeTab === "events" && (
-        <div className="space-y-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-white p-4 rounded-2xl border border-slate-200">
-              <span className="text-xs text-slate-500">Événements publiés</span>
-              <p className="text-2xl font-extrabold text-emerald-700 mt-1">
-                {stats.published}
-              </p>
-            </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200">
-              <span className="text-xs text-slate-500">À vérifier</span>
-              <p className="text-2xl font-extrabold text-amber-600 mt-1">
-                {stats.to_verify}
-              </p>
-            </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200">
-              <span className="text-xs text-slate-500">Annulés</span>
-              <p className="text-2xl font-extrabold text-red-600 mt-1">
-                {stats.cancelled}
-              </p>
-            </div>
-            <div className="bg-white p-4 rounded-2xl border border-slate-200">
-              <span className="text-xs text-slate-500">Expirés / Archivés</span>
-              <p className="text-2xl font-extrabold text-slate-600 mt-1">
-                {stats.expired}
-              </p>
-            </div>
+      {secondaryPhones.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="text-ink-soft font-semibold">Autres numéros :</span>
+          {secondaryPhones.map((sp) => (
+            <a
+              key={sp.href}
+              href={`tel:${sp.href}`}
+              className={`px-2.5 py-1 rounded-full bg-sable border border-line text-ink font-display font-bold hover:bg-primary-tint ${focusClass}`}
+            >
+              {sp.display}
+            </a>
+          ))}
+        </div>
+      )}
+
+      {cleanEmail && (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <a
+            href={`mailto:${cleanEmail}`}
+            className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line font-display font-bold text-ink transition break-all ${focusClass}`}
+          >
+            <Mail className="w-3.5 h-3.5 text-territoire shrink-0" aria-hidden />
+            <span>{cleanEmail}</span>
+          </a>
+        </div>
+      )}
+
+      <div className="pt-2 border-t border-line flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {cleanUrl && (
+            <a
+              href={cleanUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`min-h-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition ${focusClass}`}
+            >
+              <Globe className="w-3.5 h-3.5 text-territoire shrink-0" aria-hidden />
+              <span>Site internet</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
+            </a>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onSuggestEdit(srv)}
+          className={`min-h-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
+        >
+          <PencilLine className="w-3.5 h-3.5 text-territoire" aria-hidden />
+          <span>Proposer une modification</span>
+        </button>
+      </div>
+    </article>
+  );
+}
+
+export default function TerritoirePage() {
+  const { localisation } = useLocalisation();
+  const { ttsSupported, speaking, speak, stopSpeaking } = useVoice();
+
+  const [departementNames, setDepartementNames] = useState<
+    Record<string, string>
+  >({});
+  const [selectedCommune, setSelectedCommune] = useState<CommuneIndexItem | null>(
+    null
+  );
+  const [communeDetail, setCommuneDetail] = useState<CommuneDetailPayload | null>(
+    null
+  );
+  const [liveCommuneMairies, setLiveCommuneMairies] =
+    useState<CommuneDetailPayload | null>(null);
+  const [deptIndexCommunes, setDeptIndexCommunes] = useState<CommuneIndexItem[]>(
+    []
+  );
+  const [validatedSuggestions, setValidatedSuggestions] = useState<
+    ValidatedSuggestionRow[]
+  >([]);
+  const [neighborDetails, setNeighborDetails] = useState<CommuneDetailPayload[]>(
+    []
+  );
+  const [neighborLoading, setNeighborLoading] = useState<boolean>(false);
+  const [communeLoading, setCommuneLoading] = useState<boolean>(false);
+  const [communeError, setCommuneError] = useState<string | null>(null);
+  const [serviceToEdit, setServiceToEdit] = useState<DisplayServiceItem | null>(
+    null
+  );
+
+  const [pickerOpen, setPickerOpen] = useState<boolean>(false);
+  const [communeQuery, setCommuneQuery] = useState<string>("");
+  const [remoteCommunes, setRemoteCommunes] = useState<CommuneIndexItem[]>([]);
+  const [serviceQuery, setServiceQuery] = useState<string>("");
+  const [debouncedQuery, setDebouncedQuery] = useState<string>("");
+  const [searchFocused, setSearchFocused] = useState<boolean>(false);
+  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
+  const [maxDistanceKm, setMaxDistanceKm] = useState<number | null>(
+    DEFAULT_MAX_DISTANCE_KM
+  );
+  const [visibleCount, setVisibleCount] = useState<number>(SERVICES_PAGE_SIZE);
+
+  const [userCoords, setUserCoords] = useState<{
+    lat: number;
+    lon: number;
+  } | null>(null);
+  const [geoLoading, setGeoLoading] = useState<boolean>(false);
+  const [geoInfo, setGeoInfo] = useState<string | null>(null);
+  const [geoError, setGeoError] = useState<string | null>(null);
+
+  const communeAbortRef = useRef<AbortController | null>(null);
+  const syncedLocKeyRef = useRef<string>("");
+  const detailRequestIdRef = useRef<number>(0);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const resultsHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const pendingVoiceReadQueryRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(serviceQuery);
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [serviceQuery]);
+
+  useEffect(() => {
+    return () => {
+      syncedLocKeyRef.current = "";
+    };
+  }, []);
+
+  useEffect(() => {
+    const lat = localisation?.lat;
+    const lon = localisation?.lon;
+    const commune = localisation?.commune?.trim();
+    if (!commune) return;
+
+    const hasCoords =
+      typeof lat === "number" &&
+      typeof lon === "number" &&
+      Number.isFinite(lat) &&
+      Number.isFinite(lon) &&
+      lat !== 0 &&
+      lon !== 0;
+
+    const locRecord = localisation as unknown as Record<string, unknown> | undefined;
+    const rawInsee =
+      typeof locRecord?.insee === "string"
+        ? locRecord.insee.trim()
+        : typeof locRecord?.code_insee === "string"
+          ? locRecord.code_insee.trim()
+          : "";
+    const rawCp =
+      typeof locRecord?.codePostal === "string"
+        ? locRecord.codePostal.trim()
+        : typeof locRecord?.cp === "string"
+          ? locRecord.cp.trim()
+          : "";
+    const rawDept =
+      typeof locRecord?.codeDepartement === "string"
+        ? locRecord.codeDepartement.trim()
+        : typeof locRecord?.departement === "string"
+          ? locRecord.departement.trim()
+          : "";
+
+    const locKey = `${localisation?.source || ""}|${normalizeSearch(commune)}|${rawInsee}|${rawCp}|${rawDept}|${
+      hasCoords ? `${lat.toFixed(4)}|${lon.toFixed(4)}` : "no-coords"
+    }`;
+    if (syncedLocKeyRef.current === locKey) return;
+
+    const deptCode = resolveDeptCodeFromCommune(rawInsee, rawCp, rawDept);
+    const cleanName = commune.replace(/\(\s*\d{5}\s*\)/g, "").trim();
+
+    setPickerOpen(false);
+    setCommuneError(null);
+
+    setCommuneDetail((prev) =>
+      prev &&
+      isInseeCode(prev.insee) &&
+      rawInsee &&
+      prev.insee === rawInsee
+        ? prev
+        : null
+    );
+
+    setSelectedCommune((prev) => {
+      const sameCommune =
+        prev &&
+        normalizeSearch(prev.nom) === normalizeSearch(cleanName) &&
+        isInseeCode(prev.insee);
+      return {
+        id: isInseeCode(rawInsee)
+          ? rawInsee
+          : sameCommune
+            ? prev.insee
+            : cleanName,
+        insee: isInseeCode(rawInsee)
+          ? rawInsee
+          : sameCommune
+            ? prev.insee
+            : cleanName,
+        nom: cleanName,
+        codePostal: rawCp || (sameCommune ? prev.codePostal : ""),
+        departementCode: deptCode || (sameCommune ? prev.departementCode : ""),
+        lat: hasCoords ? lat : sameCommune ? prev.lat : 0,
+        lon: hasCoords ? lon : sameCommune ? prev.lon : 0,
+      };
+    });
+
+    if (hasCoords) {
+      setUserCoords({ lat, lon });
+    }
+
+    if (isInseeCode(rawInsee) && rawInsee !== rawCp) {
+      syncedLocKeyRef.current = locKey;
+    }
+
+    const controller = new AbortController();
+    const geoTimer = setTimeout(
+      () => controller.abort(),
+      DETAIL_FETCH_TIMEOUT_MS
+    );
+
+    const geoUrl = hasCoords
+      ? `${UI_ENDPOINTS.geoApiBase}/communes?lat=${encodeURIComponent(
+          lat
+        )}&lon=${encodeURIComponent(
+          lon
+        )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`
+      : (() => {
+          const params = new URLSearchParams({
+            nom: cleanName,
+            fields: "code,nom,codesPostaux,population,centre,epci,departement",
+            boost: "population",
+            limit: "1",
+          });
+          if (deptCode && /^\d{2,3}$/.test(deptCode)) {
+            params.set("codeDepartement", deptCode);
+          }
+          return `${UI_ENDPOINTS.geoApiBase}/communes?${params.toString()}`;
+        })();
+
+    fetch(geoUrl, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((list: GeoCommuneResponseItem[]) => {
+        if (controller.signal.aborted) return;
+        const first = Array.isArray(list) ? list[0] : null;
+        if (!first) return;
+        const mapped = mapGeoCommune(first);
+        syncedLocKeyRef.current = locKey;
+        const finalLat = hasCoords ? lat : mapped.lat;
+        const finalLon = hasCoords ? lon : mapped.lon;
+
+        setSelectedCommune((prev) => {
+          if (prev && normalizeSearch(prev.nom) !== normalizeSearch(cleanName)) {
+            return prev;
+          }
+          return { ...mapped, lat: finalLat, lon: finalLon };
+        });
+        if (finalLat && finalLon) {
+          setUserCoords({ lat: finalLat, lon: finalLon });
+        }
+      })
+      .catch(() => {
+        // Ne pas verrouiller locKey si l'appel a été annulé ou a échoué
+      })
+      .finally(() => clearTimeout(geoTimer));
+
+    return () => {
+      clearTimeout(geoTimer);
+      controller.abort();
+    };
+  }, [localisation]);
+
+  useEffect(() => {
+    setVisibleCount(SERVICES_PAGE_SIZE);
+  }, [
+    selectedCommune?.insee,
+    selectedCategory,
+    debouncedQuery,
+    maxDistanceKm,
+    userCoords,
+  ]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const catParam = new URLSearchParams(window.location.search).get("cat");
+    if (!catParam) return;
+
+    const matched = QUICK_CATEGORIES.find(
+      (cat) =>
+        cat.id !== "ALL" &&
+        normalizeCategoryKey(cat.id) === normalizeCategoryKey(catParam)
+    );
+    if (matched) {
+      setSelectedCategory(matched.id);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!pickerOpen || Object.keys(departementNames).length > 0) return;
+    const controller = new AbortController();
+    fetch(`${UI_ENDPOINTS.geoApiBase}/departements?fields=code,nom`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((list: DepartementOption[]) => {
+        if (!Array.isArray(list)) return;
+        const map: Record<string, string> = {};
+        for (const d of list) {
+          if (d?.code && d?.nom) map[d.code] = d.nom;
+        }
+        setDepartementNames(map);
+      })
+      .catch(() => {
+        // Chargement silencieux
+      });
+
+    return () => controller.abort();
+  }, [pickerOpen, departementNames]);
+
+  useEffect(() => {
+    const raw = communeQuery.trim();
+    if (normalizeSearch(raw).length < 2) {
+      setRemoteCommunes([]);
+      return;
+    }
+
+    const refLat = userCoords?.lat ?? selectedCommune?.lat;
+    const refLon = userCoords?.lon ?? selectedCommune?.lon;
+    const hasRefCoords =
+      typeof refLat === "number" &&
+      typeof refLon === "number" &&
+      Number.isFinite(refLat) &&
+      Number.isFinite(refLon) &&
+      (refLat !== 0 || refLon !== 0);
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({
+          fields: "code,nom,codesPostaux,population,centre,epci,departement",
+          limit: String(UI_LIMITS.communeAutocompleteLimit),
+        });
+
+        if (/^\d{4,5}$/.test(raw)) {
+          params.set("codePostal", raw);
+        } else {
+          params.set("nom", raw);
+          params.set("boost", "population");
+        }
+
+        const res = await fetch(
+          `${UI_ENDPOINTS.geoApiBase}/communes?${params.toString()}`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as GeoCommuneResponseItem[];
+        const mapped = (Array.isArray(data) ? data : []).map(mapGeoCommune);
+
+        if (hasRefCoords) {
+          mapped.sort((a, b) => {
+            const dA = distanceKm(refLat, refLon, a.lat, a.lon);
+            const dB = distanceKm(refLat, refLon, b.lat, b.lon);
+            if (Math.abs(dA - dB) > UI_SEARCH.distanceTieThresholdKm) {
+              return dA - dB;
+            }
+            return (b.population || 0) - (a.population || 0);
+          });
+        }
+
+        setRemoteCommunes(mapped);
+      } catch {
+        // Ignorer les annulations ou erreurs réseau ponctuelles
+      }
+    }, UI_LIMITS.communeAutocompleteDebounceMs);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [communeQuery, userCoords, selectedCommune?.lat, selectedCommune?.lon]);
+
+  useEffect(() => {
+    const deptCode = selectedCommune
+      ? resolveDeptCodeFromCommune(
+          selectedCommune.insee,
+          selectedCommune.codePostal,
+          selectedCommune.departementCode
+        )
+      : "";
+
+    if (!deptCode || !/^[0-9A-Za-z]{2,3}$/.test(deptCode)) {
+      setDeptIndexCommunes([]);
+      setValidatedSuggestions([]);
+      return;
+    }
+
+    const controller = new AbortController();
+    const basePath = getBasePath();
+    const cacheBust = Math.floor(Date.now() / CACHE_BUST_WINDOW_MS);
+    const url = `${basePath}${UI_PATHS.snapshotDataBase}/${UI_PATHS.deptPrefix}${deptCode.toLowerCase()}/${UI_PATHS.indexFile}?v=${cacheBust}`;
+
+    fetch(url, { cache: "no-store", signal: controller.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<DeptIndexPayload>) : null))
+      .then((payload) => {
+        if (controller.signal.aborted) return;
+        setDeptIndexCommunes(
+          Array.isArray(payload?.communes) ? payload.communes : []
+        );
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setDeptIndexCommunes([]);
+      });
+
+    if (supabase) {
+      supabase
+        .from("territoire_suggestions")
+        .select(
+          "id, dept, commune_insee, id_service, nom_service, categorie, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at"
+        )
+        .eq("dept", deptCode.toUpperCase())
+        .eq("statut", "validee")
+        .order("updated_at", { ascending: false })
+        .then(({ data, error }) => {
+          if (controller.signal.aborted) return;
+          if (!error && Array.isArray(data)) {
+            setValidatedSuggestions(data as ValidatedSuggestionRow[]);
+          } else {
+            setValidatedSuggestions([]);
+          }
+        });
+    }
+
+    return () => controller.abort();
+  }, [selectedCommune]);
+
+  useEffect(() => {
+    if (communeAbortRef.current) {
+      communeAbortRef.current.abort();
+      communeAbortRef.current = null;
+    }
+
+    if (!selectedCommune) {
+      detailRequestIdRef.current += 1;
+      setCommuneDetail(null);
+      setLiveCommuneMairies(null);
+      setNeighborDetails([]);
+      setCommuneLoading(false);
+      setCommuneError(null);
+      return;
+    }
+
+    const requestId = ++detailRequestIdRef.current;
+    const controller = new AbortController();
+    communeAbortRef.current = controller;
+    const targetInsee = selectedCommune.insee.trim();
+    setCommuneLoading(true);
+    setCommuneError(null);
+
+    const basePath = getBasePath();
+    const deptCode = resolveDeptCodeFromCommune(
+      targetInsee,
+      selectedCommune.codePostal,
+      selectedCommune.departementCode
+    );
+
+    const cacheBust = Math.floor(Date.now() / CACHE_BUST_WINDOW_MS);
+    const staticUrl =
+      deptCode && isInseeCode(targetInsee)
+        ? `${basePath}${UI_PATHS.snapshotDataBase}/${UI_PATHS.deptPrefix}${deptCode.toLowerCase()}/${UI_PATHS.communesDir}/${targetInsee}.json?v=${cacheBust}`
+        : null;
+
+    const withTimeout = async <T,>(
+      promise: Promise<T>,
+      timeoutMs: number,
+      fallback: T
+    ): Promise<T> => {
+      let timer: ReturnType<typeof setTimeout> | null = null;
+      try {
+        return await Promise.race([
+          promise,
+          new Promise<T>((resolve) => {
+            timer = setTimeout(() => resolve(fallback), timeoutMs);
+          }),
+        ]);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    };
+
+    const staticPromise = staticUrl
+      ? withTimeout(
+          fetch(staticUrl, { cache: "no-store", signal: controller.signal })
+            .then((res) =>
+              res.ok ? (res.json() as Promise<CommuneDetailPayload>) : null
+            )
+            .catch(() => null),
+          DETAIL_FETCH_TIMEOUT_MS,
+          null
+        )
+      : Promise.resolve(null);
+
+    const supabasePromise = withTimeout(
+      (async (): Promise<SupabaseServiceRow[]> => {
+        if (!supabase || !isInseeCode(targetInsee)) return [];
+        try {
+          const { data: dbRows, error: dbError } = await supabase
+            .from(UI_SUPABASE.table)
+            .select(UI_SUPABASE.selectColumns)
+            .eq("commune_insee", targetInsee)
+            .eq("status", UI_SUPABASE.statusPublished);
+
+          if (dbError || !Array.isArray(dbRows)) return [];
+          return dbRows as unknown as SupabaseServiceRow[];
+        } catch {
+          return [];
+        }
+      })(),
+      DETAIL_FETCH_TIMEOUT_MS,
+      [] as SupabaseServiceRow[]
+    );
+
+    let disposed = false;
+
+    Promise.all([staticPromise, supabasePromise])
+      .then(([json, dbRows]) => {
+        if (
+          disposed ||
+          controller.signal.aborted ||
+          requestId !== detailRequestIdRef.current
+        ) {
+          return;
+        }
+
+        const extraServices: ServiceItem[] = dbRows.map((row) => ({
+          idService: row.id,
+          categorie: row.categorie,
+          sousType: row.sous_type,
+          nom: row.nom,
+          adresse: row.adresse || "",
+          implantationCommuneInsee: row.commune_insee || targetInsee,
+          implantationCommuneNom: row.commune_nom || selectedCommune.nom,
+          perimetreDesserte: row.perimetre_desserte || undefined,
+          telephone: row.telephone,
+          siteWeb: row.site_web,
+          horairesTexte: row.horaires_texte,
+          latitude: row.latitude,
+          longitude: row.longitude,
+          source: "Contribution locale vérifiée",
+        }));
+
+        const basePayload: CommuneDetailPayload = json || {
+          insee: targetInsee,
+          nom: selectedCommune.nom,
+          codePostal: selectedCommune.codePostal,
+          departementCode: deptCode,
+          departementNom: selectedCommune.departementNom,
+          epciCode: selectedCommune.epciCode || null,
+          epciNom: selectedCommune.epciNom || null,
+          lat: selectedCommune.lat,
+          lon: selectedCommune.lon,
+          services: [],
+        };
+
+        setCommuneDetail({
+          ...basePayload,
+          insee: (basePayload.insee || targetInsee).trim(),
+          services: [...(basePayload.services || []), ...extraServices],
+        });
+      })
+      .catch((e) => {
+        if (
+          disposed ||
+          controller.signal.aborted ||
+          e?.name === "AbortError" ||
+          requestId !== detailRequestIdRef.current
+        ) {
+          return;
+        }
+        setCommuneDetail({
+          insee: targetInsee,
+          nom: selectedCommune.nom,
+          codePostal: selectedCommune.codePostal,
+          departementCode: deptCode,
+          departementNom: selectedCommune.departementNom,
+          epciCode: selectedCommune.epciCode || null,
+          epciNom: selectedCommune.epciNom || null,
+          lat: selectedCommune.lat,
+          lon: selectedCommune.lon,
+          services: [],
+        });
+        setCommuneError(
+          typeof e?.message === "string" && e.message
+            ? e.message
+            : "Chargement incomplet des services."
+        );
+      })
+      .finally(() => {
+        if (!disposed && requestId === detailRequestIdRef.current) {
+          setCommuneLoading(false);
+        }
+      });
+
+    return () => {
+      disposed = true;
+      controller.abort();
+    };
+  }, [selectedCommune]);
+
+  useEffect(() => {
+    if (!selectedCommune || !isInseeCode(selectedCommune.insee)) {
+      setLiveCommuneMairies(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    const insee = selectedCommune.insee.trim();
+    const hasCoords =
+      typeof selectedCommune.lat === "number" &&
+      typeof selectedCommune.lon === "number" &&
+      Number.isFinite(selectedCommune.lat) &&
+      Number.isFinite(selectedCommune.lon) &&
+      (selectedCommune.lat !== 0 || selectedCommune.lon !== 0);
+
+    const spKeywords = UI_MAIRIES.servicePublicWhereKeywords
+      .map((kw) => `search(nom, "${kw}")`)
+      .join(" OR ");
+
+    const spUrl =
+      `${UI_ENDPOINTS.servicePublicRecords}?` +
+      new URLSearchParams({
+        where: `code_insee_commune="${insee}" AND (${spKeywords})`,
+        limit: String(SERVICE_PUBLIC_MAIRIE_LIMIT),
+      }).toString();
+
+    const overpassQuery = hasCoords
+      ? `
+[out:json][timeout:${UI_LIMITS.overpassTimeoutSec}];
+(
+  nwr["amenity"="townhall"](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
+  nwr["office"="government"](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
+  nwr["name"~"${UI_MAIRIES.overpassNameRegex}",i](around:${UI_LIMITS.overpassRadiusMeters},${selectedCommune.lat},${selectedCommune.lon});
+);
+out center tags;
+`.trim()
+      : null;
+
+    const fallbackAddress =
+      `${selectedCommune.codePostal} ${selectedCommune.nom}`.trim();
+
+    (async () => {
+      const items: ServiceItem[] = [];
+
+      try {
+        const spRes = await fetch(spUrl, { signal: controller.signal });
+        if (spRes.ok) {
+          const spJson = await spRes.json();
+          const rows = Array.isArray(spJson?.results) ? spJson.results : [];
+          for (const r of rows) {
+            const nom = String(r?.nom || "").trim();
+            const addr = formatCleanAddress(
+              typeof r?.adresse === "string"
+                ? r.adresse
+                : JSON.stringify(r?.adresse || "")
+            );
+            const resolvedAddr = addr || fallbackAddress;
+            const candidate: ServiceItem = {
+              idService: String(r?.id || `sp-${insee}-${slugifyLike(nom)}`),
+              categorie: "Mairie & démarches",
+              adresse: resolvedAddr,
+              sousType: resolveSousType({
+                categorie: "Mairie & démarches",
+                nom,
+                adresse: resolvedAddr,
+              }),
+              nom,
+              implantationCommuneInsee: insee,
+              implantationCommuneNom: selectedCommune.nom,
+              telephone:
+                typeof r?.telephone === "string"
+                  ? r.telephone.trim() || null
+                  : null,
+              siteWeb:
+                normalizeExternalUrl(
+                  typeof r?.site_internet === "string"
+                    ? r.site_internet
+                    : JSON.stringify(r?.site_internet || "")
+                ) || undefined,
+              horaires: Array.isArray(r?.plage_ouverture)
+                ? r.plage_ouverture
+                : undefined,
+              latitude:
+                typeof r?.latitude === "number"
+                  ? r.latitude
+                  : typeof r?.geopoint?.lat === "number"
+                    ? r.geopoint.lat
+                    : null,
+              longitude:
+                typeof r?.longitude === "number"
+                  ? r.longitude
+                  : typeof r?.geopoint?.lon === "number"
+                    ? r.geopoint.lon
+                    : null,
+              source: "Service-Public (temps réel)",
+            };
+
+            if (!isStrictMairieService(candidate)) continue;
+            items.push(candidate);
+          }
+        }
+      } catch {
+        // ignorer
+      }
+
+      if (overpassQuery) {
+        try {
+          const osmRes = await fetch(UI_ENDPOINTS.overpassInterpreter, {
+            method: "POST",
+            signal: controller.signal,
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `data=${encodeURIComponent(overpassQuery)}`,
+          });
+          if (osmRes.ok) {
+            const osmJson = await osmRes.json();
+            const els = Array.isArray(osmJson?.elements)
+              ? osmJson.elements
+              : [];
+            for (const el of els) {
+              const tags = el?.tags || {};
+              const nom = String(
+                tags.name || tags.official_name || ""
+              ).trim();
+              if (!nom) continue;
+              const lat = Number(el?.lat ?? el?.center?.lat);
+              const lon = Number(el?.lon ?? el?.center?.lon);
+              const addr = [
+                [tags["addr:housenumber"], tags["addr:street"]]
+                  .filter(Boolean)
+                  .join(" "),
+                [tags["addr:postcode"], tags["addr:city"]]
+                  .filter(Boolean)
+                  .join(" "),
+              ]
+                .filter(Boolean)
+                .join(", ");
+              const resolvedAddr = addr || fallbackAddress;
+
+              const candidate: ServiceItem = {
+                idService: `osm-${el.type}-${el.id}`,
+                categorie: "Mairie & démarches",
+                adresse: resolvedAddr,
+                sousType: resolveSousType({
+                  categorie: "Mairie & démarches",
+                  nom,
+                  adresse: resolvedAddr,
+                }),
+                nom,
+                implantationCommuneInsee: insee,
+                implantationCommuneNom: selectedCommune.nom,
+                telephone:
+                  typeof (tags.phone || tags["contact:phone"]) === "string"
+                    ? String(tags.phone || tags["contact:phone"]).trim() || null
+                    : null,
+                siteWeb: normalizeExternalUrl(
+                  tags.website || tags["contact:website"]
+                ),
+                horairesTexte: tags.opening_hours || null,
+                latitude: Number.isFinite(lat) ? lat : null,
+                longitude: Number.isFinite(lon) ? lon : null,
+                source: "OpenStreetMap (temps réel)",
+              };
+
+              if (!isStrictMairieService(candidate)) continue;
+              items.push(candidate);
+            }
+          }
+        } catch {
+          // ignorer
+        }
+      }
+
+      if (!controller.signal.aborted) {
+        setLiveCommuneMairies({
+          insee,
+          nom: selectedCommune.nom,
+          codePostal: selectedCommune.codePostal,
+          lat: selectedCommune.lat,
+          lon: selectedCommune.lon,
+          services: items,
+        });
+      }
+    })();
+
+    return () => controller.abort();
+  }, [selectedCommune]);
+
+  useEffect(() => {
+    if (
+      !selectedCommune ||
+      typeof maxDistanceKm !== "number" ||
+      deptIndexCommunes.length === 0
+    ) {
+      setNeighborDetails([]);
+      setNeighborLoading(false);
+      return;
+    }
+
+    const refLat = userCoords?.lat ?? selectedCommune.lat;
+    const refLon = userCoords?.lon ?? selectedCommune.lon;
+    if (
+      !Number.isFinite(refLat) ||
+      !Number.isFinite(refLon) ||
+      (refLat === 0 && refLon === 0)
+    ) {
+      setNeighborDetails([]);
+      return;
+    }
+
+    const targetInsee = selectedCommune.insee.trim();
+    const candidates = deptIndexCommunes
+      .filter((c) => isInseeCode(c.insee) && c.insee.trim() !== targetInsee)
+      .map((c) => ({
+        commune: c,
+        dist: distanceKm(refLat, refLon, c.lat, c.lon),
+      }))
+      .filter(
+        (entry) => Number.isFinite(entry.dist) && entry.dist <= maxDistanceKm
+      )
+      .sort((a, b) => a.dist - b.dist)
+      .slice(0, MAX_NEIGHBOR_COMMUNES);
+
+    if (candidates.length === 0) {
+      setNeighborDetails([]);
+      return;
+    }
+
+    const controller = new AbortController();
+    const basePath = getBasePath();
+    const cacheBust = Math.floor(Date.now() / CACHE_BUST_WINDOW_MS);
+    let disposed = false;
+
+    setNeighborLoading(true);
+
+    (async () => {
+      const loaded: CommuneDetailPayload[] = [];
+      let cursor = 0;
+
+      async function worker() {
+        while (cursor < candidates.length && !controller.signal.aborted) {
+          const { commune } = candidates[cursor++];
+          const deptCode = resolveDeptCodeFromCommune(
+            commune.insee,
+            commune.codePostal,
+            commune.departementCode
+          );
+          if (!deptCode) continue;
+          const url = `${basePath}${UI_PATHS.snapshotDataBase}/${UI_PATHS.deptPrefix}${deptCode.toLowerCase()}/${UI_PATHS.communesDir}/${commune.insee}.json?v=${cacheBust}`;
+          try {
+            const res = await fetch(url, {
+              cache: "no-store",
+              signal: controller.signal,
+            });
+            if (!res.ok) continue;
+            const payload = (await res.json()) as CommuneDetailPayload;
+            if (payload && Array.isArray(payload.services)) {
+              loaded.push(payload);
+            }
+          } catch {
+            // Ignorer les erreurs ponctuelles sur une commune voisine
+          }
+        }
+      }
+
+      const workers = Array.from(
+        { length: Math.min(NEIGHBOR_FETCH_CONCURRENCY, candidates.length) },
+        () => worker()
+      );
+      await Promise.all(workers);
+
+      if (!disposed && !controller.signal.aborted) {
+        setNeighborDetails(loaded);
+        setNeighborLoading(false);
+      }
+    })();
+
+    return () => {
+      disposed = true;
+      controller.abort();
+    };
+  }, [selectedCommune, deptIndexCommunes, maxDistanceKm, userCoords]);
+
+  const activeEpci = useMemo<EpciTerritoire | null>(() => {
+    if (!selectedCommune?.epciCode) return null;
+    return {
+      code: selectedCommune.epciCode,
+      nom: selectedCommune.epciNom || "",
+      servicesIntercommunaux: [],
+    };
+  }, [selectedCommune]);
+
+  const validatedOverrideMap = useMemo(() => {
+    const map = new Map<string, ValidatedSuggestionRow>();
+    for (const row of validatedSuggestions) {
+      const key = (row.id_service || "").trim();
+      if (key && !map.has(key)) {
+        map.set(key, row);
+      }
+      const normNom = normalizeSearch(row.nom_service || "");
+      const insee = (row.commune_insee || "").trim();
+      if (normNom) {
+        const nameKey = `nom:${normNom}|${insee}`;
+        if (!map.has(nameKey)) {
+          map.set(nameKey, row);
+        }
+      }
+    }
+    return map;
+  }, [validatedSuggestions]);
+
+  const matchesCategoryAndBaseFilters = useCallback(
+    (srv: ServiceItem) => {
+      if (isNonServiceNaturalArea(srv) || isNonDiffusibleService(srv)) {
+        return false;
+      }
+      return serviceMatchesCategory(srv, selectedCategory);
+    },
+    [selectedCategory]
+  );
+
+  const baseRankedServices = useMemo(() => {
+    if (
+      !selectedCommune ||
+      !communeDetail ||
+      !doesDetailMatchSelectedCommune(communeDetail, selectedCommune)
+    ) {
+      return {
+        items: [] as DisplayServiceItem[],
+        effectiveMaxDistanceKm: maxDistanceKm,
+        wasAutoExpanded: false,
+      };
+    }
+
+    const refLat = userCoords?.lat ?? selectedCommune.lat;
+    const refLon = userCoords?.lon ?? selectedCommune.lon;
+
+    const rawInterco = activeEpci?.servicesIntercommunaux || [];
+    const intercoKeys = new Set<string>();
+    for (let i = 0; i < rawInterco.length; i++) {
+      intercoKeys.add(
+        getServiceCanonicalKey(
+          rawInterco[i],
+          formatCleanAddress(rawInterco[i].adresse),
+          i
+        )
+      );
+    }
+
+    const payloads: CommuneDetailPayload[] = [
+      communeDetail,
+      ...(liveCommuneMairies &&
+      doesDetailMatchSelectedCommune(liveCommuneMairies, selectedCommune)
+        ? [liveCommuneMairies]
+        : []),
+      ...neighborDetails.filter((d) => d.insee !== communeDetail.insee),
+    ];
+
+    const candidates: DisplayServiceItem[] = [];
+    for (const payload of payloads) {
+      const originInsee = (payload.insee || "").trim();
+      const originNom = payload.nom || "";
+      const originCp = payload.codePostal || "";
+
+      for (let i = 0; i < (payload.services || []).length; i++) {
+        const srv = payload.services[i];
+        if (!matchesCategoryAndBaseFilters(srv)) continue;
+
+        const implInsee = srv.implantationCommuneInsee || originInsee;
+        const implNom = srv.implantationCommuneNom || originNom;
+        const isOnCommune = isServiceOnSelectedCommune(
+          {
+            implantationCommuneInsee: implInsee,
+            implantationCommuneNom: implNom,
+            communeOrigineInsee: originInsee,
+            communeOrigineNom: originNom,
+          },
+          selectedCommune
+        );
+
+        const targetLat =
+          typeof srv.latitude === "number" ? srv.latitude : payload.lat;
+        const targetLon =
+          typeof srv.longitude === "number" ? srv.longitude : payload.lon;
+
+        const computedKm = distanceKm(refLat, refLon, targetLat, targetLon);
+        const distKm = isOnCommune
+          ? Number.isFinite(computedKm)
+            ? Math.min(computedKm, 0.4)
+            : 0
+          : Number.isFinite(computedKm)
+            ? computedKm
+            : typeof srv.distanceKm === "number" && Number.isFinite(srv.distanceKm)
+              ? srv.distanceKm
+              : Number.POSITIVE_INFINITY;
+
+        const cleanAddress = formatCleanAddress(srv.adresse);
+        const canonicalKey = getServiceCanonicalKey(srv, cleanAddress, i);
+
+        const matchedSuggestion =
+          (srv.idService && validatedOverrideMap.get(srv.idService.trim())) ||
+          validatedOverrideMap.get(canonicalKey) ||
+          validatedOverrideMap.get(
+            `nom:${normalizeSearch(srv.nom)}|${implInsee}`
+          ) ||
+          null;
+
+        const mergedTelephone =
+          matchedSuggestion?.telephone?.trim() || srv.telephone || null;
+        const mergedSecondary = matchedSuggestion?.telephones_secondaires?.trim()
+          ? parseSecondaryPhones(matchedSuggestion.telephones_secondaires)
+          : srv.telephonesSecondaires;
+        const mergedEmail =
+          matchedSuggestion?.email?.trim() || srv.email || null;
+        const mergedSiteWeb =
+          normalizeExternalUrl(matchedSuggestion?.site_web) ||
+          srv.siteWeb ||
+          null;
+        const mergedDateVerif = matchedSuggestion
+          ? (matchedSuggestion.updated_at || matchedSuggestion.created_at || "").slice(
+              0,
+              10
+            ) || srv.dateDerniereVerification
+          : srv.dateDerniereVerification;
+
+        candidates.push({
+          ...srv,
+          telephone: mergedTelephone,
+          telephonesSecondaires: mergedSecondary,
+          email: mergedEmail,
+          siteWeb: mergedSiteWeb,
+          dateDerniereVerification: mergedDateVerif,
+          appliedSuggestionId: matchedSuggestion?.id,
+          implantationCommuneInsee: implInsee,
+          implantationCommuneNom: implNom,
+          communeOrigineNom: originNom,
+          communeOrigineCp: originCp,
+          communeOrigineInsee: originInsee,
+          niveauAffichage: isOnCommune ? 1 : 2,
+          isIntercommunalManaged: intercoKeys.has(canonicalKey),
+          distanceDepuisSelectionKm: distKm,
+          _cleanAddress: cleanAddress,
+          _searchHaystack: buildServiceHaystack(srv, cleanAddress),
+          _canonicalKey: canonicalKey,
+        });
+      }
+    }
+
+    const dedupedAll = dedupeDisplayServices(candidates);
+    const isMairieFilter = normalizeCategoryKey(selectedCategory) === "mairie";
+
+    dedupedAll.sort((a, b) => {
+      const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      if (Math.abs(dA - dB) > 0.05) {
+        return dA - dB;
+      }
+
+      if (isMairieFilter) {
+        const mA = getMairieRank(a);
+        const mB = getMairieRank(b);
+        if (mA !== mB) return mA - mB;
+      }
+
+      return formatDisplayTitle(a.nom).localeCompare(
+        formatDisplayTitle(b.nom),
+        "fr"
+      );
+    });
+
+    if (typeof maxDistanceKm !== "number") {
+      return {
+        items: dedupedAll,
+        effectiveMaxDistanceKm: null,
+        wasAutoExpanded: false,
+      };
+    }
+
+    const catKey = normalizeCategoryKey(selectedCategory);
+    const canAutoExpand = AUTO_EXPAND_CATEGORIES.has(catKey);
+    let currentLimit = maxDistanceKm;
+    const filterByLimit = (limit: number) =>
+      dedupedAll.filter((item) => {
+        if (isServiceOnSelectedCommune(item, selectedCommune)) return true;
+        return (
+          typeof item.distanceDepuisSelectionKm === "number" &&
+          Number.isFinite(item.distanceDepuisSelectionKm) &&
+          item.distanceDepuisSelectionKm <= limit
+        );
+      });
+
+    let filtered = filterByLimit(currentLimit);
+
+    if (filtered.length === 0 && canAutoExpand && dedupedAll.length > 0) {
+      const maxExpandKm = UI_LIMITS.maxExpandDistanceKm;
+      const stepKm = UI_LIMITS.expandStepKm;
+      while (filtered.length === 0 && currentLimit < maxExpandKm) {
+        currentLimit += stepKm;
+        filtered = filterByLimit(currentLimit);
+      }
+    }
+
+    return {
+      items: filtered,
+      effectiveMaxDistanceKm: currentLimit,
+      wasAutoExpanded: currentLimit > maxDistanceKm && filtered.length > 0,
+    };
+  }, [
+    selectedCommune,
+    communeDetail,
+    liveCommuneMairies,
+    neighborDetails,
+    activeEpci,
+    validatedOverrideMap,
+    userCoords,
+    selectedCategory,
+    maxDistanceKm,
+    matchesCategoryAndBaseFilters,
+  ]);
+
+  const { effectiveMaxDistanceKm, wasAutoExpanded } = baseRankedServices;
+
+  const metierIndex = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        label: string;
+        normLabel: string;
+        meta: string;
+        distanceKm: number;
+        count: number;
+      }
+    >();
+
+    for (const item of baseRankedServices.items) {
+      const label = getMetierSearchLabel(item);
+      if (!label) continue;
+      const normLabel = normalizeSearch(label);
+      const dist = item.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+      const prev = map.get(normLabel);
+      if (!prev) {
+        map.set(normLabel, {
+          label,
+          normLabel,
+          meta: item.categorie,
+          distanceKm: dist,
+          count: 1,
+        });
+      } else {
+        prev.count += 1;
+        if (dist < prev.distanceKm) prev.distanceKm = dist;
+      }
+    }
+    return Array.from(map.values());
+  }, [baseRankedServices.items]);
+
+  const searchSuggestions = useMemo<SuggestionItem[]>(() => {
+    const qNorm = normalizeSearch(serviceQuery);
+    if (qNorm.length < 2 || metierIndex.length === 0) return [];
+
+    return metierIndex
+      .filter((entry) => matchesPrefixTokens(entry.normLabel, serviceQuery))
+      .sort((a, b) => {
+        const aStarts = a.normLabel.startsWith(qNorm) ? 0 : 1;
+        const bStarts = b.normLabel.startsWith(qNorm) ? 0 : 1;
+        if (aStarts !== bStarts) return aStarts - bStarts;
+        if (Math.abs(a.distanceKm - b.distanceKm) > UI_SEARCH.distanceTieThresholdKm) {
+          return a.distanceKm - b.distanceKm;
+        }
+        return b.count - a.count;
+      })
+      .slice(0, MAX_SUGGESTIONS)
+      .map((entry) => ({
+        key: `metier:${entry.normLabel}`,
+        label: entry.label,
+        meta: `${entry.meta} · ${entry.count}`,
+        distanceLabel: formatDistanceLabel(entry.distanceKm),
+        distanceKm: entry.distanceKm,
+      }));
+  }, [metierIndex, serviceQuery]);
+
+  const showSuggestions =
+    searchFocused &&
+    normalizeSearch(serviceQuery).length >= 2 &&
+    searchSuggestions.length > 0;
+
+  const filterServicesByQuery = useCallback(
+    (items: DisplayServiceItem[], rawQuery: string) => {
+      const q = rawQuery.trim();
+      if (!q) return items;
+
+      const qNorm = normalizeSearch(q);
+      const matched = items.filter((item) => {
+        const hay = item._searchHaystack || "";
+        return (
+          matchesPrefixTokens(hay, q) ||
+          (qNorm.length >= 3 && hay.includes(qNorm))
+        );
+      });
+
+      return [...matched].sort((a, b) => {
+        const dA = a.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+        const dB = b.distanceDepuisSelectionKm ?? Number.POSITIVE_INFINITY;
+        if (Math.abs(dA - dB) > 0.05) {
+          return dA - dB;
+        }
+        return formatDisplayTitle(a.nom).localeCompare(
+          formatDisplayTitle(b.nom),
+          "fr"
+        );
+      });
+    },
+    []
+  );
+
+  const communeServices = useMemo(
+    () => filterServicesByQuery(baseRankedServices.items, debouncedQuery),
+    [baseRankedServices.items, debouncedQuery, filterServicesByQuery]
+  );
+
+  const readTopTwoServices = useCallback(
+    (items: DisplayServiceItem[], queryLabel?: string) => {
+      if (!ttsSupported) return;
+      const topTwo = items.slice(0, 2);
+      if (topTwo.length === 0) {
+        speak("Aucun service trouvé dans ce périmètre.");
+        return;
+      }
+
+      const intro = queryLabel?.trim()
+        ? `${items.length} résultat${items.length > 1 ? "s" : ""} pour ${queryLabel.trim()}. `
+        : "";
+
+      const lines = topTwo.map(
+        (srv, idx) =>
+          `${idx === 0 ? "Premier" : "Deuxième"} : ${buildServiceSpokenSummary(srv)}.`
+      );
+
+      speak(`${intro}${lines.join(" ")}`);
+    },
+    [ttsSupported, speak]
+  );
+
+  const visibleServices = useMemo(
+    () => communeServices.slice(0, visibleCount),
+    [communeServices, visibleCount]
+  );
+
+  const remainingCount = Math.max(0, communeServices.length - visibleCount);
+
+  const activeDistanceIdx = Math.max(
+    0,
+    DISTANCE_OPTIONS.findIndex((opt) => opt.value === maxDistanceKm)
+  );
+  const activeDistanceOption =
+    DISTANCE_OPTIONS[activeDistanceIdx] ?? DISTANCE_OPTIONS[0];
+  const distancePct =
+    DISTANCE_OPTIONS.length > 1
+      ? (activeDistanceIdx / (DISTANCE_OPTIONS.length - 1)) * 100
+      : 0;
+
+  const scrollToResults = useCallback(() => {
+    resultsHeadingRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, []);
+
+  function handleSelectCommune(item: CommuneIndexItem) {
+    pendingVoiceReadQueryRef.current = null;
+    stopSpeaking();
+    setSelectedCommune(item);
+    setCommuneQuery("");
+    setRemoteCommunes([]);
+    setServiceQuery("");
+    setDebouncedQuery("");
+    setMaxDistanceKm(DEFAULT_MAX_DISTANCE_KM);
+    setUserCoords(null);
+    setGeoInfo(null);
+    setPickerOpen(false);
+  }
+
+  function handlePickSuggestion(label: string) {
+    pendingVoiceReadQueryRef.current = null;
+    setServiceQuery(label);
+    setDebouncedQuery(label);
+    setSearchFocused(false);
+    searchInputRef.current?.blur();
+    requestAnimationFrame(() => {
+      scrollToResults();
+      const matched = filterServicesByQuery(baseRankedServices.items, label);
+      readTopTwoServices(matched, label);
+    });
+  }
+
+  async function selectCommuneByCoords(lat: number, lon: number) {
+    try {
+      const res = await fetch(
+        `${UI_ENDPOINTS.geoApiBase}/communes?lat=${encodeURIComponent(
+          lat
+        )}&lon=${encodeURIComponent(
+          lon
+        )}&fields=code,nom,codesPostaux,population,centre,epci,departement&limit=1`
+      );
+      if (!res.ok) return;
+      const list = (await res.json()) as GeoCommuneResponseItem[];
+      const first = Array.isArray(list) ? list[0] : null;
+      if (!first) return;
+      const mapped = mapGeoCommune(first);
+      setUserCoords({ lat, lon });
+      setSelectedCommune(mapped);
+      setCommuneQuery("");
+      setRemoteCommunes([]);
+      setServiceQuery("");
+      setDebouncedQuery("");
+      setMaxDistanceKm(DEFAULT_MAX_DISTANCE_KM);
+      setPickerOpen(false);
+      setGeoInfo(
+        `Position mise à jour : ${mapped.nom} (${mapped.codePostal})`
+      );
+    } catch {
+      // ignore
+    }
+  }
+
+  async function fallbackIpGeolocation() {
+    try {
+      const res = await fetch(UI_ENDPOINTS.ipGeoFallback);
+      if (!res.ok) throw new Error("IP geoloc indisponible");
+      const json = await res.json();
+      if (
+        json?.success &&
+        typeof json.latitude === "number" &&
+        typeof json.longitude === "number"
+      ) {
+        await selectCommuneByCoords(json.latitude, json.longitude);
+        return true;
+      }
+    } catch {
+      // ignore
+    }
+    return false;
+  }
+
+  function handleLocateMe() {
+    setGeoError(null);
+    setGeoInfo(null);
+
+    if (typeof window === "undefined" || !("geolocation" in navigator)) {
+      setGeoLoading(true);
+      fallbackIpGeolocation().then((ok) => {
+        setGeoLoading(false);
+        if (!ok) {
+          setGeoError(
+            "La géolocalisation n'est pas prise en charge par ce navigateur."
+          );
+        }
+      });
+      return;
+    }
+
+    setGeoLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        await selectCommuneByCoords(pos.coords.latitude, pos.coords.longitude);
+        setGeoLoading(false);
+      },
+      async (err) => {
+        if (err.code === err.PERMISSION_DENIED) {
+          setGeoLoading(false);
+          setGeoError(
+            "Accès à la position refusé. Utilisez le bandeau du haut ou saisissez une commune."
+          );
+          return;
+        }
+        const ok = await fallbackIpGeolocation();
+        setGeoLoading(false);
+        if (!ok) {
+          setGeoError(
+            "Position GPS/Wi-Fi indisponible. Saisissez le nom de votre commune."
+          );
+        }
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: UI_LIMITS.geolocationTimeoutMs,
+        maximumAge: UI_LIMITS.geolocationMaxAgeMs,
+      }
+    );
+  }
+
+  const hasActiveServiceFilter =
+    selectedCategory !== "ALL" ||
+    serviceQuery.trim().length > 0 ||
+    maxDistanceKm !== null;
+
+  const activeDeptCode = selectedCommune
+    ? resolveDeptCodeFromCommune(
+        selectedCommune.insee,
+        selectedCommune.codePostal,
+        selectedCommune.departementCode
+      )
+    : "";
+
+  const activeDeptLabel =
+    selectedCommune?.departementNom ||
+    (activeDeptCode ? departementNames[activeDeptCode] : "") ||
+    (activeDeptCode ? `Département ${activeDeptCode}` : "");
+
+  const currentCommune = selectedCommune;
+  const isWaitingForDetail =
+    currentCommune !== null &&
+    communeLoading &&
+    (!communeDetail ||
+      !doesDetailMatchSelectedCommune(communeDetail, currentCommune));
+
+  useEffect(() => {
+    const pendingQuery = pendingVoiceReadQueryRef.current;
+    if (!pendingQuery || isWaitingForDetail) return;
+
+    pendingVoiceReadQueryRef.current = null;
+    readTopTwoServices(communeServices, pendingQuery);
+  }, [communeServices, isWaitingForDetail, readTopTwoServices]);
+
+  return (
+    <div className="bg-sable text-ink font-sans">
+      <section className="bg-surface border-b border-line">
+        <div className="max-w-6xl mx-auto px-4 py-3.5 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-ink leading-tight">
+              Les services près de chez vous
+            </h1>
+            <p className="text-body text-ink-soft mt-1 max-w-2xl leading-relaxed">
+              Mairies, santé, services, démarches… retrouvez tous les services du
+              quotidien.
+            </p>
           </div>
 
-          {editingEvent && (
-            <form
-              onSubmit={handleSaveEdit}
-              className="bg-amber-50/40 p-6 rounded-2xl border-2 border-amber-300 shadow-sm space-y-4"
+          <div className="flex flex-col items-start sm:items-end gap-1 shrink-0 w-fit self-start sm:self-end">
+            <Link
+              href={UI_PATHS.proposeRoute}
+              className={`min-h-10 w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber hover:brightness-95 text-white text-small font-display font-bold transition shrink-0 shadow-xs ${focusClass}`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-bold text-lg text-slate-900">
-                  Modifier : {editingEvent.title}
-                </h2>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full">
-                  <Lock className="w-3 h-3" /> Sera verrouillé contre
-                  l&apos;écrasement automatique
+              <Plus className="w-4 h-4 shrink-0" aria-hidden />
+              <span>Proposer votre service</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6 space-y-5">
+        <section className="space-y-4">
+          <div className="flex items-center justify-between gap-2 rounded-control bg-surface border border-line px-3.5 py-2 shadow-card">
+            <div className="flex items-center gap-2 min-w-0">
+              <MapPin className="w-4 h-4 text-territoire shrink-0" aria-hidden />
+              <span className="text-small font-display font-bold text-ink truncate">
+                {selectedCommune
+                  ? `${formatDisplayTitle(selectedCommune.nom)}${
+                      selectedCommune.codePostal
+                        ? ` (${selectedCommune.codePostal})`
+                        : ""
+                    }`
+                  : "Position du bandeau"}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setPickerOpen((prev) => !prev)}
+              aria-expanded={pickerOpen}
+              className={`min-h-9 px-3 rounded-full text-xs font-display font-bold text-primary hover:bg-primary-tint inline-flex items-center gap-1 shrink-0 cursor-pointer ${focusClass}`}
+            >
+              <span>{selectedCommune ? "Autre commune" : "Choisir"}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  pickerOpen ? "rotate-180" : ""
+                }`}
+                aria-hidden
+              />
+            </button>
+          </div>
+
+          {pickerOpen && (
+            <div className="rounded-card bg-surface border border-line p-3.5 shadow-card space-y-2.5">
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1">
+                  <Search
+                    className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2"
+                    aria-hidden
+                  />
+                  <input
+                    type="text"
+                    value={communeQuery}
+                    onChange={(e) => setCommuneQuery(e.target.value)}
+                    placeholder="Commune ou code postal..."
+                    className={`min-h-11 w-full pl-10 pr-9 rounded-control bg-sable border border-line text-small text-ink placeholder:text-ink-soft focus:outline-none focus:border-primary ${focusClass}`}
+                  />
+                  {communeQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setCommuneQuery("")}
+                      aria-label="Effacer la commune"
+                      className={`min-h-9 min-w-9 flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
+                    >
+                      <X className="w-4 h-4" aria-hidden />
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleLocateMe}
+                  disabled={geoLoading}
+                  aria-label="Me géolocaliser"
+                  className={`min-h-11 min-w-11 shrink-0 rounded-control bg-territoire text-white flex items-center justify-center hover:brightness-105 transition cursor-pointer ${focusClass}`}
+                >
+                  <LocateFixed className="w-4 h-4" aria-hidden />
+                </button>
+              </div>
+
+              {remoteCommunes.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {remoteCommunes.map((c) => {
+                    const refLat = userCoords?.lat ?? selectedCommune?.lat;
+                    const refLon = userCoords?.lon ?? selectedCommune?.lon;
+                    const distLabel =
+                      typeof refLat === "number" &&
+                      typeof refLon === "number" &&
+                      (refLat !== 0 || refLon !== 0)
+                        ? formatDistanceLabel(
+                            distanceKm(refLat, refLon, c.lat, c.lon)
+                          )
+                        : null;
+
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => handleSelectCommune(c)}
+                        className={`min-h-10 px-3 py-1.5 rounded-control bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
+                      >
+                        {formatDisplayTitle(c.nom)}{" "}
+                        {c.codePostal ? `(${c.codePostal})` : ""}
+                        {c.departementCode ? ` (${c.departementCode})` : ""}
+                        {distLabel ? ` · ${distLabel}` : ""}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {selectedCommune &&
+                (activeDeptLabel ||
+                  selectedCommune.epciNom ||
+                  (selectedCommune.groupements &&
+                    selectedCommune.groupements.length > 0)) && (
+                  <div className="pt-2 border-t border-line text-xs text-ink-soft space-y-1">
+                    {activeDeptLabel && (
+                      <p>
+                        Département :{" "}
+                        <strong className="text-ink">
+                          {activeDeptLabel}
+                          {activeDeptCode ? ` (${activeDeptCode})` : ""}
+                        </strong>
+                      </p>
+                    )}
+                    {selectedCommune.epciNom && (
+                      <p>
+                        EPCI :{" "}
+                        <strong className="text-ink">
+                          {formatDisplayTitle(selectedCommune.epciNom)}
+                        </strong>
+                      </p>
+                    )}
+                  </div>
+                )}
+            </div>
+          )}
+
+          {geoInfo && (
+            <p className="text-xs font-semibold text-ok px-1">{geoInfo}</p>
+          )}
+          {geoError && (
+            <p className="text-xs font-semibold text-danger px-1">{geoError}</p>
+          )}
+
+          <div className="relative">
+            <Search
+              className="w-5 h-5 text-ink-soft absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden
+            />
+            <input
+              ref={searchInputRef}
+              type="text"
+              value={serviceQuery}
+              onChange={(e) => {
+                setServiceQuery(e.target.value);
+                setSearchFocused(true);
+              }}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  setSearchFocused(false);
+                } else if (e.key === "Enter") {
+                  e.preventDefault();
+                  pendingVoiceReadQueryRef.current = null;
+                  setDebouncedQuery(serviceQuery);
+                  setSearchFocused(false);
+                  searchInputRef.current?.blur();
+                  requestAnimationFrame(() => {
+                    scrollToResults();
+                    if (serviceQuery.trim()) {
+                      const matched = filterServicesByQuery(
+                        baseRankedServices.items,
+                        serviceQuery
+                      );
+                      readTopTwoServices(matched, serviceQuery);
+                    }
+                  });
+                }
+              }}
+              autoComplete="off"
+              aria-autocomplete="list"
+              aria-expanded={showSuggestions}
+              placeholder="Rechercher un métier (kiné, dentiste, mairie...)"
+              className={`h-12 w-full pl-11 ${
+                serviceQuery ? "pr-20" : "pr-12"
+              } rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
+            />
+            <div className="flex items-center gap-0.5 absolute right-1.5 top-1/2 -translate-y-1/2">
+              <VoiceMicButton
+                onTranscript={(transcript) => {
+                  stopSpeaking();
+                  pendingVoiceReadQueryRef.current = transcript;
+                  setServiceQuery(transcript);
+                  setDebouncedQuery(transcript);
+                  setSearchFocused(false);
+                  requestAnimationFrame(() => scrollToResults());
+                }}
+              />
+              {serviceQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    pendingVoiceReadQueryRef.current = null;
+                    stopSpeaking();
+                    setServiceQuery("");
+                    setDebouncedQuery("");
+                    setSearchFocused(false);
+                  }}
+                  aria-label="Effacer la recherche"
+                  className={`min-h-10 min-w-10 flex items-center justify-center text-ink-soft hover:text-ink rounded-full cursor-pointer ${focusClass}`}
+                >
+                  <X className="w-4 h-4" aria-hidden />
+                </button>
+              )}
+            </div>
+
+            {showSuggestions && (
+              <ul
+                role="listbox"
+                aria-label="Suggestions de métiers"
+                className="absolute z-30 left-0 right-0 mt-1.5 rounded-card bg-surface border border-line shadow-card overflow-hidden divide-y divide-line"
+              >
+                {searchSuggestions.map((s) => (
+                  <li key={s.key} role="option" aria-selected={false}>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        handlePickSuggestion(s.label);
+                      }}
+                      className={`w-full px-4 py-2.5 text-left hover:bg-primary-tint transition flex items-center justify-between gap-3 cursor-pointer ${focusClass}`}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-small font-display font-bold text-ink truncate">
+                          {s.label}
+                        </p>
+                        {s.meta && (
+                          <p className="text-xs text-ink-soft truncate">
+                            {s.meta}
+                          </p>
+                        )}
+                      </div>
+                      <span className="shrink-0 text-xs font-display font-bold text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                        {s.distanceLabel ?? "Sur place"}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {selectedCommune &&
+            (serviceQuery.trim().length > 0 || selectedCategory !== "ALL") && (
+              <div className="flex items-center justify-between gap-2 rounded-control bg-surface border border-line px-3.5 py-2 shadow-card">
+                <p className="text-small font-display font-bold text-ink truncate">
+                  {isWaitingForDetail
+                    ? "Recherche en cours…"
+                    : `${communeServices.length} ${
+                        communeServices.length > 1 ? "résultats" : "résultat"
+                      }${
+                        serviceQuery.trim()
+                          ? ` pour « ${serviceQuery.trim()} »`
+                          : ""
+                      }`}
+                </p>
+                <div className="flex items-center gap-2 shrink-0">
+                  {communeServices.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={scrollToResults}
+                      className={`min-h-9 px-3 rounded-full bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
+                    >
+                      Voir
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      pendingVoiceReadQueryRef.current = null;
+                      stopSpeaking();
+                      setSelectedCategory("ALL");
+                      setServiceQuery("");
+                      setDebouncedQuery("");
+                    }}
+                    className={`min-h-9 px-2.5 rounded-full text-xs font-display font-bold text-primary hover:bg-primary-tint transition cursor-pointer ${focusClass}`}
+                  >
+                    Effacer
+                  </button>
+                </div>
+              </div>
+            )}
+
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-h2 text-ink">Catégories</h2>
+              {hasActiveServiceFilter && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    pendingVoiceReadQueryRef.current = null;
+                    stopSpeaking();
+                    setSelectedCategory("ALL");
+                    setServiceQuery("");
+                    setDebouncedQuery("");
+                    setMaxDistanceKm(null);
+                  }}
+                  className={`min-h-9 px-3 text-small font-display font-bold text-primary hover:underline rounded-control cursor-pointer ${focusClass}`}
+                >
+                  Tout afficher
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-4 gap-2.5">
+              {QUICK_CATEGORIES.map((cat) => {
+                const active = selectedCategory === cat.id;
+                const { bg, text, Icon } = getCategoryVisual(cat.id);
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.id)}
+                    aria-pressed={active}
+                    className={`flex flex-col items-center text-center gap-1 p-1 rounded-control transition cursor-pointer ${focusClass}`}
+                  >
+                    <span
+                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-[18px] ${bg} ${text} flex items-center justify-center transition ${
+                        active ? "ring-2 ring-primary" : ""
+                      }`}
+                    >
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden />
+                    </span>
+                    <span className="text-[12px] sm:text-[13px] leading-tight font-display font-bold text-ink">
+                      {cat.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {!selectedCommune && (
+          <section className="rounded-card bg-surface border border-line p-5 text-center space-y-2">
+            <p className="text-[16px] font-display font-bold text-ink">
+              Chargement de votre position…
+            </p>
+            <p className="text-small text-ink-soft max-w-xl mx-auto">
+              Si aucune commune ne s&apos;affiche, utilisez le bandeau en haut
+              ou cliquez sur « Choisir » ci-dessus.
+            </p>
+          </section>
+        )}
+
+        {selectedCommune && (
+          <section className="space-y-4">
+            <div className="rounded-card bg-surface border border-line p-4 sm:p-5 shadow-card space-y-2.5">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <label
+                  htmlFor="territoire-radius-range"
+                  className="font-display text-small font-bold text-ink"
+                >
+                  Rayon autour de {formatDisplayTitle(selectedCommune.nom)}
+                </label>
+                <span className="px-3 py-1 rounded-full bg-territoire text-white text-small font-display font-extrabold shadow-xs">
+                  {activeDistanceOption.label}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Titre *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={editingEvent.title || ""}
-                    onChange={(e) =>
-                      setEditingEvent({ ...editingEvent, title: e.target.value })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Commune *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={editingEvent.commune_name || ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        commune_name: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Catégorie
-                  </label>
-                  <select
-                    value={editingEvent.category_id ?? ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        category_id: e.target.value
-                          ? Number(e.target.value)
-                          : null,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  >
-                    <option value="">-- Aucune catégorie --</option>
-                    {categories.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Nom du lieu / Salle
-                  </label>
-                  <input
-                    type="text"
-                    value={editingEvent.venue_name || ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        venue_name: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Adresse complète
-                  </label>
-                  <input
-                    type="text"
-                    value={editingEvent.address || ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        address: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Latitude GPS (ex. : 49.9412)
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={editingEvent.latitude ?? ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        latitude: e.target.value,
-                      })
-                    }
-                    placeholder="Ex. : 49.9412"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-xs"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Longitude GPS (ex. : 2.4876)
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={editingEvent.longitude ?? ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        longitude: e.target.value,
-                      })
-                    }
-                    placeholder="Ex. : 2.4876"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-xs"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(editingEvent.is_exact_location)}
-                      onChange={(e) =>
-                        setEditingEvent({
-                          ...editingEvent,
-                          is_exact_location: e.target.checked,
-                        })
-                      }
-                      className="h-4 w-4 rounded border-slate-300"
-                    />
-                    <span>Coordonnées GPS vérifiées sur le lieu précis</span>
-                  </label>
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Date de début *
-                  </label>
-                  <input
-                    type="date"
-                    required
-                    value={editingEvent.start_date || ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        start_date: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Date de fin
-                  </label>
-                  <input
-                    type="date"
-                    value={editingEvent.end_date || ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        end_date: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Heure de début
-                  </label>
-                  <input
-                    type="time"
-                    value={
-                      editingEvent.start_time
-                        ? editingEvent.start_time.slice(0, 5)
-                        : ""
-                    }
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        start_time: e.target.value
-                          ? `${e.target.value}:00`
-                          : null,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Heure de fin
-                  </label>
-                  <input
-                    type="time"
-                    value={
-                      editingEvent.end_time
-                        ? editingEvent.end_time.slice(0, 5)
-                        : ""
-                    }
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        end_time: e.target.value
-                          ? `${e.target.value}:00`
-                          : null,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Gratuité
-                  </label>
-                  <select
-                    value={
-                      editingEvent.is_free === true
-                        ? "true"
-                        : editingEvent.is_free === false
-                          ? "false"
-                          : "unknown"
-                    }
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        is_free:
-                          e.target.value === "true"
-                            ? true
-                            : e.target.value === "false"
-                              ? false
-                              : null,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  >
-                    <option value="true">Gratuit</option>
-                    <option value="false">Payant</option>
-                    <option value="unknown">Non précisé</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Libellé tarif
-                  </label>
-                  <input
-                    type="text"
-                    value={editingEvent.price_info || ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        price_info: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Lien officiel
-                  </label>
-                  <input
-                    type="url"
-                    value={editingEvent.official_url || ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        official_url: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    URL de l&apos;image
-                  </label>
-                  <input
-                    type="url"
-                    value={editingEvent.image_url || ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        image_url: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Précisions horaires affichées sur la fiche
-                  </label>
-                  <input
-                    type="text"
-                    value={editingEvent.schedule_details || ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        schedule_details: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold text-slate-600 block mb-1">
-                    Description
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={editingEvent.description || ""}
-                    onChange={(e) =>
-                      setEditingEvent({
-                        ...editingEvent,
-                        description: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setEditingEvent(null)}
-                  className="px-4 py-2 text-sm text-slate-600 cursor-pointer"
-                >
-                  Annuler
-                </button>
-                <button
-                  type="submit"
-                  disabled={savingEdit}
-                  className={btnPrimary}
-                >
-                  {savingEdit
-                    ? "Enregistrement..."
-                    : "Enregistrer et verrouiller"}
-                </button>
-              </div>
-            </form>
-          )}
-
-          {showCreateForm && (
-            <form
-              onSubmit={handleCreateEvent}
-              className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4"
-            >
-              <h2 className="font-bold text-lg text-slate-900">
-                Publier un événement vérifié
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div className="pt-1 pb-0.5">
                 <input
-                  type="text"
-                  required
-                  placeholder="Nom de l'événement *"
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
+                  id="territoire-radius-range"
+                  type="range"
+                  min={0}
+                  max={DISTANCE_OPTIONS.length - 1}
+                  step={1}
+                  value={activeDistanceIdx}
+                  onChange={(e) => {
+                    const idx = Number(e.target.value);
+                    const next = DISTANCE_OPTIONS[idx];
+                    if (next) setMaxDistanceKm(next.value);
+                  }}
+                  aria-valuetext={activeDistanceOption.label}
+                  style={{
+                    background: `linear-gradient(to right, var(--color-territoire, #0f766e) 0%, var(--color-territoire, #0f766e) ${distancePct}%, var(--color-line, #e2ddd2) ${distancePct}%, var(--color-line, #e2ddd2) 100%)`,
+                  }}
+                  className={`w-full h-2.5 rounded-full appearance-none cursor-pointer accent-territoire ${focusClass}`}
                 />
-                <select
-                  value={newCategoryId}
-                  onChange={(e) => setNewCategoryId(Number(e.target.value))}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                >
-                  {categories.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                  {DISTANCE_OPTIONS.map((opt, idx) => (
+                    <button
+                      key={String(opt.value ?? "all")}
+                      type="button"
+                      onClick={() => setMaxDistanceKm(opt.value)}
+                      className={`cursor-pointer transition hover:text-territoire ${
+                        idx === activeDistanceIdx
+                          ? "text-territoire font-extrabold"
+                          : ""
+                      }`}
+                    >
+                      {opt.shortLabel}
+                    </button>
                   ))}
-                </select>
-                <input
-                  type="text"
-                  required
-                  placeholder="Commune *"
-                  value={newCommune}
-                  onChange={(e) => setNewCommune(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-                <input
-                  type="text"
-                  placeholder="Nom du lieu"
-                  value={newVenueName}
-                  onChange={(e) => setNewVenueName(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-                <input
-                  type="text"
-                  placeholder="Adresse postale complète"
-                  value={newAddress}
-                  onChange={(e) => setNewAddress(e.target.value)}
-                  className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  placeholder="Latitude GPS (optionnel, défaut : commune)"
-                  value={newLatitude}
-                  onChange={(e) => setNewLatitude(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-xs"
-                />
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  placeholder="Longitude GPS (optionnel, défaut : commune)"
-                  value={newLongitude}
-                  onChange={(e) => setNewLongitude(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-xs"
-                />
-                <div>
-                  <label className="text-xs text-slate-500 block mb-1">
-                    Date de début *
-                  </label>
-                  <input
-                    type="date"
-                    required
-                    value={newStartDate}
-                    onChange={(e) => setNewStartDate(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
                 </div>
-                <div>
-                  <label className="text-xs text-slate-500 block mb-1">
-                    Date de fin
-                  </label>
-                  <input
-                    type="date"
-                    value={newEndDate}
-                    onChange={(e) => setNewEndDate(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs text-slate-500 block mb-1">
-                    Horaire de début
-                  </label>
-                  <input
-                    type="time"
-                    value={newStartTime}
-                    onChange={(e) => setNewStartTime(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs text-slate-500 block mb-1">
-                    Horaire de fin
-                  </label>
-                  <input
-                    type="time"
-                    value={newEndTime}
-                    onChange={(e) => setNewEndTime(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs text-slate-500 block mb-1">
-                    Gratuité
-                  </label>
-                  <select
-                    value={newIsFree}
-                    onChange={(e) => setNewIsFree(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <h2
+                id="resultats-territoire"
+                ref={resultsHeadingRef}
+                className="font-display text-h2 text-ink scroll-mt-24"
+              >
+                Services rattachés à {formatDisplayTitle(selectedCommune.nom)}
+              </h2>
+              <div className="flex items-center gap-2 flex-wrap">
+                {!isWaitingForDetail && communeServices.length > 0 && ttsSupported && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      speaking
+                        ? stopSpeaking()
+                        : readTopTwoServices(communeServices, debouncedQuery)
+                    }
+                    aria-pressed={speaking}
+                    className={`min-h-9 px-3 rounded-full border text-xs font-display font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${focusClass} ${
+                      speaking
+                        ? "bg-primary text-white border-primary"
+                        : "bg-surface border-line text-ink hover:border-primary/50 hover:text-primary"
+                    }`}
                   >
-                    <option value="true">Gratuit</option>
-                    <option value="false">Payant</option>
-                    <option value="unknown">Non précisé</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="text-xs text-slate-500 block mb-1">
-                    Détails tarif
-                  </label>
-                  <input
-                    type="text"
-                    value={newPriceInfo}
-                    onChange={(e) => setNewPriceInfo(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                  />
-                </div>
-                <input
-                  type="url"
-                  placeholder="Lien officiel"
-                  value={newOfficialUrl}
-                  onChange={(e) => setNewOfficialUrl(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-                <input
-                  type="url"
-                  placeholder="URL d'une photo ou affiche"
-                  value={newImageUrl}
-                  onChange={(e) => setNewImageUrl(e.target.value)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
-                <textarea
-                  required
-                  rows={3}
-                  placeholder="Description factuelle de l'événement *"
-                  value={newDescription}
-                  onChange={(e) => setNewDescription(e.target.value)}
-                  className="sm:col-span-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900"
-                />
+                    {speaking ? (
+                      <>
+                        <Square className="w-3.5 h-3.5 fill-current" aria-hidden />
+                        <span>Stop</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-3.5 h-3.5" aria-hidden />
+                        <span>Lire les 2 premiers</span>
+                      </>
+                    )}
+                  </button>
+                )}
+                <span className="text-small font-display font-bold text-ink-soft">
+                  {isWaitingForDetail
+                    ? "Chargement…"
+                    : `${communeServices.length} ${
+                        communeServices.length > 1 ? "résultats" : "résultat"
+                      }${neighborLoading ? " · voisins…" : ""}`}
+                </span>
               </div>
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowCreateForm(false)}
-                  className="px-4 py-2 text-sm text-slate-600 cursor-pointer"
-                >
-                  Annuler
-                </button>
-                <button type="submit" disabled={saving} className={btnPrimary}>
-                  {saving ? "Enregistrement..." : "Publier immédiatement"}
-                </button>
-              </div>
-            </form>
-          )}
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2 text-xs">
-              {[
-                { id: "all", label: `Tous (${events.length})` },
-                { id: "to_verify", label: `À vérifier (${stats.to_verify})` },
-                { id: "published", label: `Publiés (${stats.published})` },
-                { id: "cancelled", label: `Annulés (${stats.cancelled})` },
-                { id: "refused", label: "Refusés" },
-              ].map((st) => (
-                <button
-                  key={st.id}
-                  type="button"
-                  onClick={() => setStatusFilter(st.id)}
-                  className={`px-3.5 py-1.5 rounded-full font-semibold transition cursor-pointer ${
-                    statusFilter === st.id
-                      ? "bg-sky-700 text-white"
-                      : "bg-white border border-slate-300 text-slate-800 hover:bg-slate-50"
-                  }`}
-                >
-                  {st.label}
-                </button>
-              ))}
             </div>
 
-            <div className="relative w-full sm:w-64">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-              <input
-                type="text"
-                placeholder="Rechercher titre, ville, catégorie..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900"
-              />
-            </div>
-          </div>
+            {wasAutoExpanded && (
+              <p className="text-small text-ink-soft bg-sable border border-line rounded-control px-4 py-2">
+                Aucun résultat dans un rayon de {maxDistanceKm} km : recherche
+                élargie automatiquement à{" "}
+                <strong>≤ {effectiveMaxDistanceKm} km</strong>.
+              </p>
+            )}
 
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs text-slate-500 uppercase">
-                <tr>
-                  <th className="p-4">Événement</th>
-                  <th className="p-4">Catégorie</th>
-                  <th className="p-4">Commune &amp; Date</th>
-                  <th className="p-4">Statut</th>
-                  <th className="p-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {displayedEvents.map((ev) => {
-                  const currentCategory =
-                    ev.event_categories?.[0]?.categories ?? null;
-                  const currentCategoryId = currentCategory?.id ?? null;
-                  const currentCategoryName = currentCategory?.name ?? null;
-                  const isConfirmingDelete = pendingDeleteId === ev.id;
+            {isWaitingForDetail && (
+              <div className="rounded-card bg-surface border border-line p-6 text-body font-semibold text-ink shadow-card">
+                Chargement des services de{" "}
+                {formatDisplayTitle(selectedCommune.nom)}...
+              </div>
+            )}
 
-                  return (
-                    <tr key={ev.id} className="hover:bg-slate-50/70">
-                      <td className="p-4">
-                        <div className="flex items-center gap-2 font-semibold text-slate-900">
-                          <span>{ev.title}</span>
-                          {ev.manual_override && (
-                            <span
-                              title="Fiche verrouillée manuellement (protégée du cron)"
-                              className="inline-flex items-center text-amber-600"
-                            >
-                              <Lock className="w-3.5 h-3.5" />
-                            </span>
-                          )}
-                        </div>
-                        {ev.quality_alerts && ev.quality_alerts.length > 0 && (
-                          <div className="flex items-center gap-1 text-xs text-amber-600 mt-1">
-                            <AlertTriangle className="w-3.5 h-3.5" />
-                            <span>
-                              Alertes : {ev.quality_alerts.join(", ")}
-                            </span>
-                          </div>
-                        )}
-                      </td>
-                      <td className="p-4">
-                        {currentCategoryName ? (
-                          <span className="inline-block text-xs font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">
-                            {currentCategoryName}
-                          </span>
-                        ) : (
-                          <span className="text-xs italic text-slate-400">
-                            Non classé
-                          </span>
-                        )}
-                      </td>
-                      <td className="p-4 text-slate-600">
-                        <div className="font-medium text-slate-800">
-                          {ev.commune_name}
-                        </div>
-                        <div className="text-xs">
-                          {ev.start_date}{" "}
-                          {ev.start_time
-                            ? `· ${ev.start_time.slice(0, 5)}`
-                            : ""}
-                        </div>
-                      </td>
-                      <td className="p-4">
-                        <span
-                          className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${
-                            ev.status === "published"
-                              ? "bg-emerald-100 text-emerald-800"
-                              : ev.status === "to_verify"
-                                ? "bg-amber-100 text-amber-800"
-                                : "bg-slate-100 text-slate-700"
-                          }`}
-                        >
-                          {ev.status}
-                        </span>
-                      </td>
-                      <td className="p-4">
-                        <div className="flex items-center justify-end gap-2">
-                          <button
-                            type="button"
-                            title="Modifier la fiche"
-                            onClick={() => {
-                              setShowCreateForm(false);
-                              setEditingEvent({
-                                ...ev,
-                                category_id: currentCategoryId,
-                                initial_category_id: currentCategoryId,
-                              });
-                              window.scrollTo({ top: 0, behavior: "smooth" });
-                            }}
-                            className="p-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer"
-                          >
-                            <Pencil className="w-4 h-4" />
-                          </button>
-                          <button
-                            type="button"
-                            title="Mettre à la une (À ne pas manquer)"
-                            onClick={() =>
-                              toggleFeatured(ev.id, Boolean(ev.is_featured))
-                            }
-                            className={`p-1.5 rounded-lg border cursor-pointer ${
-                              ev.is_featured
-                                ? "bg-amber-50 border-amber-300 text-amber-600"
-                                : "border-slate-200 text-slate-400"
-                            }`}
-                          >
-                            <Star className="w-4 h-4" />
-                          </button>
-                          {ev.status !== "published" && (
-                            <button
-                              type="button"
-                              title="Valider et publier"
-                              onClick={() => updateStatus(ev.id, "published")}
-                              className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 cursor-pointer"
-                            >
-                              <CheckCircle2 className="w-4 h-4" />
-                            </button>
-                          )}
-                          {ev.status === "published" && (
-                            <button
-                              type="button"
-                              title="Repasser en vérification"
-                              onClick={() => updateStatus(ev.id, "to_verify")}
-                              className="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 cursor-pointer"
-                            >
-                              <Eye className="w-4 h-4" />
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            title="Marquer comme annulé"
-                            onClick={() => updateStatus(ev.id, "cancelled")}
-                            className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
-                          >
-                            <XCircle className="w-4 h-4" />
-                          </button>
-                          {isConfirmingDelete ? (
-                            <div className="inline-flex items-center gap-1">
-                              <button
-                                type="button"
-                                onClick={() => confirmDeleteEvent(ev.id)}
-                                className="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer"
-                              >
-                                Confirmer
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setPendingDeleteId(null)}
-                                className="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer"
-                              >
-                                Non
-                              </button>
-                            </div>
-                          ) : (
-                            <button
-                              type="button"
-                              title="Supprimer"
-                              onClick={() => setPendingDeleteId(ev.id)}
-                              className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
+            {!isWaitingForDetail && communeError && (
+              <div className="rounded-card bg-surface border-2 border-danger p-6 text-body text-danger font-semibold shadow-card">
+                {communeError}
+              </div>
+            )}
+
+            {!isWaitingForDetail &&
+              !communeError &&
+              visibleServices.length > 0 && (
+                <>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {visibleServices.map((srv, idx) => (
+                      <ServiceCard
+                        key={`${srv._canonicalKey || srv.idService || "srv"}-${srv.implantationCommuneInsee || srv.communeOrigineInsee || idx}-${idx}`}
+                        srv={srv}
+                        onSuggestEdit={(target) => setServiceToEdit(target)}
+                      />
+                    ))}
+                  </div>
+
+                  {remainingCount > 0 && (
+                    <div className="pt-2 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisibleCount((prev) => prev + SERVICES_PAGE_SIZE)
+                        }
+                        className={`min-h-12 px-6 py-3 rounded-full bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink shadow-card transition cursor-pointer ${focusClass}`}
+                      >
+                        Afficher plus de résultats ({remainingCount}{" "}
+                        {remainingCount > 1 ? "restants" : "restant"})
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
+
+            {!isWaitingForDetail &&
+              !communeError &&
+              communeServices.length === 0 && (
+                <div className="rounded-card bg-sable border border-line p-6 text-center space-y-3">
+                  <p className="text-[16px] font-semibold text-ink">
+                    Aucun service correspondant dans ce périmètre autour de{" "}
+                    {formatDisplayTitle(selectedCommune.nom)}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      pendingVoiceReadQueryRef.current = null;
+                      stopSpeaking();
+                      setSelectedCategory("ALL");
+                      setServiceQuery("");
+                      setDebouncedQuery("");
+                      setMaxDistanceKm(null);
+                    }}
+                    className={`min-h-12 px-5 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
+                  >
+                    Voir tous les services
+                  </button>
+                </div>
+              )}
+          </section>
+        )}
+      </div>
+
+      {serviceToEdit && (
+        <ProposerModificationModal
+          srv={serviceToEdit}
+          deptCode={activeDeptCode}
+          onClose={() => setServiceToEdit(null)}
+        />
       )}
     </div>
   );
