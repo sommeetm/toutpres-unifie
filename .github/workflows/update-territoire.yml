@@ -145,6 +145,14 @@ jobs:
                       print(f"::warning::Échec partiel sur {script} (dept {dept}, code {res.returncode})")
           EOF
 
+      - name: Pré-collecte sources Commerces
+        if: steps.targets.outputs.depts != ''
+        env:
+          DEPT_LIST: ${{ steps.targets.outputs.depts }}
+          TERRITOIRE_DEPT: ${{ steps.targets.outputs.depts }}
+        run: |
+          python3 scripts/territoire/fetch-commerces-sources.py ${{ steps.targets.outputs.depts }} || echo "::warning::Pré-collecte Commerces partielle"
+
       - name: Vérifier les exports DATAtourisme dans TERRITOIRE_CACHE_DIR
         if: steps.targets.outputs.depts != ''
         env:
@@ -171,11 +179,21 @@ jobs:
           DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
           DEPT_LIST: ${{ steps.targets.outputs.depts }}
         run: |
+          ENABLED_DEPTS=" $(python3 -c 'import json; cfg=json.load(open("src/config/territoire.config.json", encoding="utf-8")); print(" ".join(str(d) for d in cfg.get("departments", {}).get("enabled", [])))') "
           for d in $DEPT_LIST; do
-            case " 80 60 02 59 62 " in *" $d "*) ;; *) continue ;; esac
+            case "$ENABLED_DEPTS" in *" $d "*) ;; *) continue ;; esac
             python3 scripts/territoire/enrich-tourisme-phones.py "$d" || echo "::warning::Enrichissement téléphones en échec ($d)"
             python3 scripts/territoire/verify-tourisme-phones.py "$d" HEAD
           done
+
+      - name: Enrichir et vérifier les téléphones Commerces
+        if: steps.targets.outputs.depts != ''
+        env:
+          DEPT_LIST: ${{ steps.targets.outputs.depts }}
+          TERRITOIRE_DEPT: ${{ steps.targets.outputs.depts }}
+        run: |
+          python3 scripts/territoire/enrich-commerces-phones.py ${{ steps.targets.outputs.depts }} || echo "::warning::Enrichissement téléphones Commerces partiel"
+          python3 scripts/territoire/verify-commerces-phones.py ${{ steps.targets.outputs.depts }} || echo "::warning::Vérification téléphones Commerces partielle"
 
       - name: Appliquer les overrides validés (toutes catégories)
         if: steps.targets.outputs.depts != ''
@@ -185,7 +203,6 @@ jobs:
           for d in $DEPT_LIST; do
             python3 scripts/territoire/apply-overrides.py "$d" || echo "::warning::Overrides en échec ($d)"
           done
-
 
       - name: Valider les fichiers JSON générés (dont déchèteries)
         run: |
