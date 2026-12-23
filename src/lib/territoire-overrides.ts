@@ -1,9 +1,9 @@
-import { requireSupabase } from "@/lib/admin-notifications";
+import { supabase } from "@/lib/supabase";
 
 export interface ValidatedServiceSuggestion {
   id: string;
   dept: string;
-  commune_insee: string;
+  commune_insee: string | null;
   id_service: string;
   nom_service: string;
   categorie: string | null;
@@ -12,34 +12,38 @@ export interface ValidatedServiceSuggestion {
   email: string | null;
   site_web: string | null;
   commentaire: string | null;
+  statut?: string | null;
   updated_at: string;
   created_at: string;
 }
 
-export interface ServiceContactFields {
-  id?: string;
-  telephone?: string | null;
-  telephonesSecondaires?: string[] | null;
-  email?: string | null;
-  siteWeb?: string | null;
-  site_web?: string | null;
-  noteModeration?: string | null;
-  updatedFromSuggestion?: boolean;
+function normalizeOverrideKey(raw?: string | null): string {
+  return String(raw || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 }
 
-function parseSecondaryPhones(raw: string | null | undefined): string[] {
-  if (!raw) return [];
-  return raw
-    .split(/[,;\n|]+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
+export function buildSuggestionLookupKeys(params: {
+  idService?: string | null;
+  canonicalKey?: string | null;
+  nom?: string | null;
+  communeInsee?: string | null;
+}): string[] {
+  const keys: string[] = [];
+  const idService = (params.idService || "").trim();
+  const canonicalKey = (params.canonicalKey || "").trim();
+  const normNom = normalizeOverrideKey(params.nom);
+  const insee = (params.communeInsee || "").trim();
 
-function normalizeUrl(raw: string | null | undefined): string | null {
-  const trimmed = (raw || "").trim();
-  if (!trimmed) return null;
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  return `https://${trimmed}`;
+  if (idService) keys.push(`id:${idService}`);
+  if (canonicalKey) keys.push(`key:${canonicalKey}`);
+  if (normNom && insee) keys.push(`nom:${normNom}|${insee}`);
+  if (normNom) keys.push(`nom:${normNom}`);
+
+  return keys;
 }
 
 export async function fetchValidatedSuggestionsByDept(
@@ -47,63 +51,42 @@ export async function fetchValidatedSuggestionsByDept(
 ): Promise> {
   const map = new Map<string, ValidatedServiceSuggestion>();
   const cleanDept = (dept || "").trim().toUpperCase();
-  if (!cleanDept) return map;
+  if (!cleanDept || !supabase) return map;
 
-  try {
-    const client = requireSupabase();
-    const { data, error } = await client
-      .from("territoire_suggestions")
-      .select(
-        "id, dept, commune_insee, id_service, nom_service, categorie, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at"
-      )
-      .eq("dept", cleanDept)
-      .eq("statut", "validee")
-      .order("updated_at", { ascending: false });
+  const { data, error } = await supabase
+    .from("territoire_suggestions")
+    .select(
+      "id, dept, commune_insee, id_service, nom_service, categorie, telephone, telephones_secondaires, email, site_web, commentaire, statut, updated_at, created_at"
+    )
+    .eq("dept", cleanDept)
+    .eq("statut", "validee")
+    .order("updated_at", { ascending: false });
 
-    if (error || !Array.isArray(data)) return map;
+  if (error || !Array.isArray(data)) {
+    return map;
+  }
 
-    for (const row of data as ValidatedServiceSuggestion[]) {
-      if (!row.id_service) continue;
-      // Comme trié par updated_at DESC, on garde la validation la plus récente
-      if (!map.has(row.id_service)) {
-        map.set(row.id_service, row);
+  for (const row of data as ValidatedServiceSuggestion[]) {
+    const keys = buildSuggestionLookupKeys({
+      idService: row.id_service,
+      nom: row.nom_service,
+      communeInsee: row.commune_insee,
+    });
+
+    for (const key of keys) {
+      if (!map.has(key)) {
+        map.set(key, row);
       }
     }
-  } catch {
-    // En cas d'erreur réseau/Supabase, on garde les données locales intactes
   }
 
   return map;
 }
 
-export function mergeServiceWithSuggestion<T extends ServiceContactFields>(
-  service: T,
-  suggestion?: ValidatedServiceSuggestion | null
-): T & ServiceContactFields {
-  if (!suggestion) return service;
-
-  const mergedSecondary = suggestion.telephones_secondaires?.trim()
-    ? parseSecondaryPhones(suggestion.telephones_secondaires)
-    : service.telephonesSecondaires ?? [];
-
-  const mergedSite =
-    normalizeUrl(suggestion.site_web) ??
-    normalizeUrl(service.siteWeb ?? service.site_web);
-
-  const mergedEmail =
-    suggestion.email?.trim() || service.email?.trim() || null;
-
-  const mergedPhone =
-    suggestion.telephone?.trim() || service.telephone?.trim() || null;
-
-  return {
-    ...service,
-    telephone: mergedPhone,
-    telephonesSecondaires: mergedSecondary,
-    email: mergedEmail,
-    siteWeb: mergedSite,
-    site_web: mergedSite,
-    noteModeration: suggestion.commentaire?.trim() || service.noteModeration || null,
-    updatedFromSuggestion: true,
-  };
+export function parseSecondaryPhonesList(raw?: string | null): string[] {
+  if (!raw) return [];
+  return raw
+    .split(/[,;\n|]+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
 }
