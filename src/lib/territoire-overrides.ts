@@ -5,6 +5,7 @@ export interface ValidatedServiceSuggestion {
   dept: string;
   commune_insee: string | null;
   id_service: string;
+  siret?: string | null;
   nom_service: string;
   categorie: string | null;
   sous_type: string | null;
@@ -29,22 +30,43 @@ function normalizeOverrideKey(raw?: string | null): string {
     .trim();
 }
 
+function normalizeSiret(raw?: string | null): string {
+  const digits = String(raw || "").replace(/\D/g, "");
+  return digits.length === 14 ? digits : "";
+}
+
 export function buildSuggestionLookupKeys(params: {
   idService?: string | null;
+  siret?: string | null;
   canonicalKey?: string | null;
+  categorie?: string | null;
   nom?: string | null;
   communeInsee?: string | null;
 }): string[] {
   const keys: string[] = [];
   const idService = (params.idService || "").trim();
+  const explicitSiret = normalizeSiret(params.siret);
+  const idSiret = idService.startsWith("siret:")
+    ? normalizeSiret(idService.slice(6))
+    : "";
+  const siret = explicitSiret || idSiret;
   const canonicalKey = (params.canonicalKey || "").trim();
+  const normCat = normalizeOverrideKey(params.categorie);
   const normNom = normalizeOverrideKey(params.nom);
   const insee = (params.communeInsee || "").trim();
 
+  // 1. Identifiant exact
   if (idService) keys.push(`id:${idService}`);
-  if (canonicalKey) keys.push(`key:${canonicalKey}`);
+  // 2. SIRET normalisé (14 chiffres)
+  if (siret) keys.push(`siret:${siret}`);
+  // 3. Clé canonique explicite ou reconstruite (categorie|insee|nom)
+  if (canonicalKey) {
+    keys.push(`key:${canonicalKey}`);
+  } else if (normCat && insee && normNom) {
+    keys.push(`key:canon:${normCat}|${insee}|${normNom}`);
+  }
+  // 4. Nom + commune INSEE (pas de repli sur le nom seul pour éviter les collisions inter-communes)
   if (normNom && insee) keys.push(`nom:${normNom}|${insee}`);
-  if (normNom) keys.push(`nom:${normNom}`);
 
   return keys;
 }
@@ -53,6 +75,7 @@ export async function fetchValidatedSuggestionsByDept(
   dept: string
 ): Promise<ValidatedSuggestionsMap> {
   const overrides: ValidatedSuggestionsMap = {};
+  const ambiguousKeys = new Set<string>();
   const cleanDept = (dept || "").trim().toUpperCase();
   if (!cleanDept || !supabase) return overrides;
 
@@ -74,14 +97,30 @@ export async function fetchValidatedSuggestionsByDept(
     const row = rows[i];
     const keys = buildSuggestionLookupKeys({
       idService: row.id_service,
+      siret: row.siret,
+      categorie: row.categorie,
       nom: row.nom_service,
       communeInsee: row.commune_insee,
     });
 
     for (let j = 0; j < keys.length; j += 1) {
       const key = keys[j];
-      if (!overrides[key]) {
+      const isFallbackKey = key.startsWith("nom:");
+
+      if (!overrides[key] && !ambiguousKeys.has(key)) {
         overrides[key] = row;
+      } else if (
+        isFallbackKey &&
+        overrides[key] &&
+        overrides[key].id !== row.id &&
+        overrides[key].id_service !== row.id_service
+      ) {
+        // Deux suggestions distinctes partagent le même nom+INSEE : on neutralise la clé ambiguë
+        delete overrides[key];
+        ambiguousKeys.add(key);
+        console.warn(
+          `[Overrides] Clé ambiguë ignorée (${key}) pour dept=${cleanDept}.`
+        );
       }
     }
   }
