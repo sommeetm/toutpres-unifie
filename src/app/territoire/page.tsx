@@ -103,6 +103,7 @@ interface ValidatedSuggestionRow {
   dept: string;
   commune_insee: string | null;
   id_service: string;
+  siret?: string | null;
   nom_service: string;
   categorie: string | null;
   sous_type: string | null;
@@ -221,6 +222,14 @@ const UI_SUPABASE = territoireUiConfig.supabase;
 const UI_LIMITS = territoireUiConfig.limits;
 const UI_SEARCH = territoireUiConfig.searchConfig;
 const UI_MAIRIES = territoireUiConfig.mairieMatchers;
+const UI_COMMERCES = (
+  territoireUiConfig as unknown as {
+    commerceMatchers?: {
+      excludedUiPattern?: string;
+      closedLabelPattern?: string;
+    };
+  }
+).commerceMatchers;
 
 const SERVICES_PAGE_SIZE = UI_LIMITS.servicesPageSize;
 const DEFAULT_MAX_DISTANCE_KM = UI_LIMITS.defaultMaxDistanceKm;
@@ -276,11 +285,25 @@ const MAIRIE_SOUSTYPE_RULES = UI_MAIRIES.sousTypeRules.map((r) => ({
   label: r.label,
 }));
 
-const COMMERCE_EXCLUDED_UI_RE =
-  /\b(mairie|hotel de ville|hôtel de ville|prefecture|sous prefecture|france services|gendarmerie|commissariat|police|la poste|poste|office de tourisme|tribunal|bibliotheque|mediatheque|ecole|college|lycee|hopital|clinique|pharmacie)\b/i;
+function compileConfigRegex(pattern: string | undefined, flags = "i"): RegExp {
+  const raw = (pattern || "").trim();
+  if (!raw) return /(?!)/;
+  try {
+    return new RegExp(raw, flags);
+  } catch {
+    return /(?!)/;
+  }
+}
 
-const CLOSED_LABEL_UI_RE =
-  /\b(ferme|fermee|radie|radiee|cessee|cessation|inactif|inactive)\b/i;
+const COMMERCE_EXCLUDED_UI_RE = compileConfigRegex(
+  UI_COMMERCES?.excludedUiPattern,
+  "i"
+);
+
+const CLOSED_LABEL_UI_RE = compileConfigRegex(
+  UI_COMMERCES?.closedLabelPattern,
+  "i"
+);
 
 const BLOCKED_ONTOLOGY_URL_RE =
   /^https?:\/\/(?:www\.)?(?:schema\.org|purl\.org|w3\.org)(?:\/|#|$)/i;
@@ -294,6 +317,11 @@ function getBasePath(): string {
 
 function isInseeCode(val?: string | null): boolean {
   return typeof val === "string" && /^\d{5}$/.test(val.trim());
+}
+
+function normalizeSiretDigits(val?: string | null): string {
+  const digits = String(val || "").replace(/\D/g, "");
+  return digits.length === 14 ? digits : "";
 }
 
 function resolveDeptCodeFromCommune(
@@ -782,12 +810,12 @@ function getServiceCanonicalKey(
     return `rpps:${rpps}`;
   }
 
-  const siret = (srv.siret || "").trim();
+  const siret = normalizeSiretDigits(srv.siret);
   const inseeKey = (srv.implantationCommuneInsee || "").trim() || "sans-insee";
   const nomKey = normalizeSearch(srv.nom) || "service";
   const addrKey = normalizeSearch(cleanAddress);
 
-  if (/^\d{14}$/.test(siret)) {
+  if (siret) {
     return `siret:${siret}|${inseeKey}|${normalizeSearch(srv.type || "")}|${nomKey}`;
   }
 
@@ -2376,22 +2404,38 @@ out center tags;
   }, [selectedCommune]);
 
   const validatedOverrideMap = useMemo(() => {
-    const map = new Map<string, ValidatedSuggestionRow>();
+    const byId = new Map<string, ValidatedSuggestionRow>();
+    const bySiret = new Map<string, ValidatedSuggestionRow>();
+    const byNomInsee = new Map<string, ValidatedSuggestionRow>();
+    const ambiguousNomInsee = new Set<string>();
+
     for (const row of validatedSuggestions) {
       const key = (row.id_service || "").trim();
-      if (key && !map.has(key)) {
-        map.set(key, row);
+      if (key && !byId.has(key)) {
+        byId.set(key, row);
+      }
+      const siret =
+        normalizeSiretDigits(row.siret) ||
+        (key.startsWith("siret:") ? normalizeSiretDigits(key.slice(6)) : "");
+      if (siret && !bySiret.has(siret)) {
+        bySiret.set(siret, row);
       }
       const normNom = normalizeSearch(row.nom_service || "");
       const insee = (row.commune_insee || "").trim();
-      if (normNom) {
+      if (normNom && insee) {
         const nameKey = `nom:${normNom}|${insee}`;
-        if (!map.has(nameKey)) {
-          map.set(nameKey, row);
+        if (!ambiguousNomInsee.has(nameKey)) {
+          const prev = byNomInsee.get(nameKey);
+          if (!prev) {
+            byNomInsee.set(nameKey, row);
+          } else if (prev.id !== row.id && prev.id_service !== row.id_service) {
+            byNomInsee.delete(nameKey);
+            ambiguousNomInsee.add(nameKey);
+          }
         }
       }
     }
-    return map;
+    return { byId, bySiret, byNomInsee };
   }, [validatedSuggestions]);
 
   const matchesCategoryAndBaseFilters = useCallback(
@@ -2481,11 +2525,12 @@ out center tags;
 
         const cleanAddress = formatCleanAddress(srv.adresse);
         const canonicalKey = getServiceCanonicalKey(srv, cleanAddress, i);
+        const srvSiret = normalizeSiretDigits(srv.siret);
 
         const matchedSuggestion =
-          (srv.idService && validatedOverrideMap.get(srv.idService.trim())) ||
-          validatedOverrideMap.get(canonicalKey) ||
-          validatedOverrideMap.get(
+          (srv.idService && validatedOverrideMap.byId.get(srv.idService.trim())) ||
+          (srvSiret && validatedOverrideMap.bySiret.get(srvSiret)) ||
+          validatedOverrideMap.byNomInsee.get(
             `nom:${normalizeSearch(srv.nom)}|${implInsee}`
           ) ||
           null;
