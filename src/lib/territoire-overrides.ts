@@ -17,6 +17,8 @@ export interface ValidatedServiceSuggestion {
   created_at: string;
 }
 
+export type ValidatedSuggestionsMap = Record<string, ValidatedServiceSuggestion>;
+
 function normalizeOverrideKey(raw?: string | null): string {
   return String(raw || "")
     .normalize("NFD")
@@ -48,8 +50,8 @@ export function buildSuggestionLookupKeys(params: {
 
 export async function fetchValidatedSuggestionsByDept(
   dept: string
-): Promise> {
-  const map = new Map<string, ValidatedServiceSuggestion>();
+): Promise<ValidatedSuggestionsMap> {
+  const map: ValidatedSuggestionsMap = {};
   const cleanDept = (dept || "").trim().toUpperCase();
   if (!cleanDept || !supabase) return map;
 
@@ -74,8 +76,8 @@ export async function fetchValidatedSuggestionsByDept(
     });
 
     for (const key of keys) {
-      if (!map.has(key)) {
-        map.set(key, row);
+      if (!map[key]) {
+        map[key] = row;
       }
     }
   }
