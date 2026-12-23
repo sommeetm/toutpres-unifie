@@ -1412,11 +1412,6 @@ function ServiceCard({
             {cleanAddress && (
               <p className="text-small text-ink-soft mt-0.5">{cleanAddress}</p>
             )}
-            {srv.appliedSuggestionId && (
-              <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-ok/10 text-ok text-[11px] font-display font-bold">
-                Infos validées
-              </span>
-            )}
           </div>
         </div>
 
@@ -1487,50 +1482,38 @@ function ServiceCard({
         </div>
       )}
 
-      {(cleanUrl || cleanEmail) && (
+      {cleanEmail && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
+          <a
+            href={`mailto:${cleanEmail}`}
+            className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line font-display font-bold text-ink transition break-all ${focusClass}`}
+          >
+            <Mail className="w-3.5 h-3.5 text-territoire shrink-0" aria-hidden />
+            <span>{cleanEmail}</span>
+          </a>
+        </div>
+      )}
+
+      <div className="pt-2 border-t border-line flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {cleanUrl && (
             <a
               href={cleanUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-sable hover:bg-primary-tint border border-line font-display font-bold text-primary transition ${focusClass}`}
+              className={`min-h-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition ${focusClass}`}
             >
-              <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden />
+              <Globe className="w-3.5 h-3.5 text-territoire shrink-0" aria-hidden />
               <span>Site internet</span>
-              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden />
-            </a>
-          )}
-          {cleanEmail && (
-            <a
-              href={`mailto:${cleanEmail}`}
-              className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-sable hover:bg-primary-tint border border-line font-display font-bold text-ink transition break-all ${focusClass}`}
-            >
-              <Mail className="w-3.5 h-3.5 text-territoire shrink-0" aria-hidden />
-              <span>{cleanEmail}</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
             </a>
           )}
         </div>
-      )}
 
-      <div className="pt-2 border-t border-line flex flex-wrap items-center justify-between gap-3 text-small">
-        {cleanUrl ? (
-          <a
-            href={cleanUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`min-h-11 inline-flex items-center gap-1 font-semibold text-primary hover:underline rounded ${focusClass}`}
-          >
-            <span>Site officiel</span>
-            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
-          </a>
-        ) : (
-          <span />
-        )}
         <button
           type="button"
           onClick={() => onSuggestEdit(srv)}
-          className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
+          className={`min-h-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
         >
           <PencilLine className="w-3.5 h-3.5 text-territoire" aria-hidden />
           <span>Proposer une modification</span>
