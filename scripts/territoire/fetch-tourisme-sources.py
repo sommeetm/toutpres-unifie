@@ -28,7 +28,8 @@ GEO_DEPT_API = "https://geo.api.gouv.fr/departements"
 USER_AGENT = "ToutPres-Territoire/1.0 (contact@sanaterrastudio.org)"
 
 SEP = r"[\s.\-/\u00a0\u202f]*"
-PHONE_RE = re.compile(
+TEL_SCHEME_RE = re.compile(r"tel:\s*([+\d\s().\-/\u00a0\u202f]{7,25})", re.IGNORECASE)
+PHONE_CANDIDATE_RE = re.compile(
     rf"(?:(?:\+|00)\s*33\s*(?:\(0\))?{SEP}[1-9](?:{SEP}\d{{2}}){{4}}|0[1-9](?:{SEP}\d{{2}}){{4}})"
 )
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -86,6 +87,17 @@ INCLUDE_RE = re.compile(
     # Activités touristiques hors nature/randonnée/musées
     r"visite guidee|activite nautique|loisirs|activite equestre|experience touristique"
     r")\b"
+)
+
+PHONE_HEADER_TOKENS = (
+    "telephone",
+    "tel",
+    "phone",
+    "mobile",
+    "moyens_de_communication",
+    "contacts_du_poi",
+    "contact",
+    "coordonnees",
 )
 
 
@@ -245,23 +257,46 @@ def is_relevant_tourism_poi(
     return bool(INCLUDE_RE.search(combined))
 
 
-def normalize_phone(raw: str) -> str | None:
-    text = str(raw or "")
+def _format_fr_phone(digits: str) -> str | None:
+    if digits.startswith("+330"):
+        digits = "0" + digits[4:]
+    elif digits.startswith("+33"):
+        digits = "0" + digits[3:]
+    elif digits.startswith("00330"):
+        digits = "0" + digits[5:]
+    elif digits.startswith("0033"):
+        digits = "0" + digits[4:]
+    if re.fullmatch(r"0[1-9]\d{8}", digits):
+        return " ".join(digits[i : i + 2] for i in range(0, 10, 2))
+    return None
+
+
+def normalize_phone(raw: object) -> str | None:
+    if raw is None:
+        return None
+    text = raw if isinstance(raw, str) else json.dumps(raw, ensure_ascii=False)
     if not text:
         return None
-    for m in PHONE_RE.finditer(text):
-        match = m.group(0)
-        digits = re.sub(r"[^\d+]", "", match)
-        if digits.startswith("+330"):
-            digits = "0" + digits[4:]
-        elif digits.startswith("+33"):
-            digits = "0" + digits[3:]
-        elif digits.startswith("00330"):
-            digits = "0" + digits[5:]
-        elif digits.startswith("0033"):
-            digits = "0" + digits[4:]
-        if re.fullmatch(r"0[1-9]\d{8}", digits):
-            return " ".join(digits[i : i + 2] for i in range(0, 10, 2))
+
+    for m in TEL_SCHEME_RE.finditer(text):
+        digits = re.sub(r"[^\d+]", "", m.group(1))
+        formatted = _format_fr_phone(digits)
+        if formatted:
+            return formatted
+
+    for m in PHONE_CANDIDATE_RE.finditer(text):
+        digits = re.sub(r"[^\d+]", "", m.group(0))
+        formatted = _format_fr_phone(digits)
+        if formatted:
+            return formatted
+
+    for chunk in re.split(r"[|;\n\r]+", text):
+        cleaned = re.sub(r"[^\d+]", " ", chunk)
+        for token in cleaned.split():
+            formatted = _format_fr_phone(token)
+            if formatted:
+                return formatted
+
     return None
 
 
@@ -425,16 +460,27 @@ def extract_contacts(row: dict[str, str]) -> tuple[str | None, str | None, str |
     email = None
     site = None
 
-    contact_keys = [
-        k for k in row if any(t in k for t in ("contacts_du_poi", "contact", "tel", "phone"))
+    priority_phone_keys = [
+        k for k in row if any(t in k for t in PHONE_HEADER_TOKENS)
     ]
     web_keys = [
-        k for k in row if any(t in k for t in ("mail", "web", "url", "site")) and k not in contact_keys
+        k
+        for k in row
+        if any(t in k for t in ("mail", "web", "url", "site", "reservation"))
+        and k not in priority_phone_keys
     ]
-    desc_keys = [k for k in row if "description" in k and k not in contact_keys and k not in web_keys]
-    other_keys = [k for k in row if k not in contact_keys + web_keys + desc_keys]
+    desc_keys = [
+        k
+        for k in row
+        if "description" in k
+        and k not in priority_phone_keys
+        and k not in web_keys
+    ]
+    other_keys = [
+        k for k in row if k not in priority_phone_keys + web_keys + desc_keys
+    ]
 
-    for key in contact_keys + web_keys + desc_keys + other_keys:
+    for key in priority_phone_keys + web_keys + desc_keys + other_keys:
         val = clean_text(row.get(key))
         if not val:
             continue
@@ -546,6 +592,7 @@ def main() -> int:
 
         items_by_key: dict[str, dict] = {}
         used_urls: list[str] = []
+        logged_phone_cols = False
         scanned_rows = 0
         filtered_out = 0
 
@@ -560,6 +607,15 @@ def main() -> int:
                 )
                 before_count = len(items_by_key)
                 for row in iter_csv_rows(export_path):
+                    if not logged_phone_cols:
+                        detected_cols = [
+                            k for k in row if any(t in k for t in PHONE_HEADER_TOKENS)
+                        ]
+                        print(
+                            f"[Tourisme DT] Colonnes téléphone/contact détectées : {detected_cols}"
+                        )
+                        logged_phone_cols = True
+
                     scanned_rows += 1
                     insee = extract_insee(row)
                     postal, city = parse_cp_and_city(row)
