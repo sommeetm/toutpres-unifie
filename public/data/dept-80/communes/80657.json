@@ -41,6 +41,37 @@
       ]
     },
     {
+      "idService": "mairie-80657-mairie-de-quiry-le-sec",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Quiry-le-Sec",
+      "adresse": "2 Rue de l'École",
+      "implantationCommuneInsee": "80657",
+      "implantationCommuneNom": "Quiry-le-Sec",
+      "distanceKm": 0,
+      "telephone": "03 22 41 41 00",
+      "siteWeb": "https://www.quirylesec.fr",
+      "horaires": [
+        "We 08:45-12:00",
+        "Fr 17:30-19:00"
+      ],
+      "gestionnaire": "Commune de Quiry-le-Sec",
+      "collecteur": "mairies",
+      "latitude": 49.6738165,
+      "longitude": 2.383927,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/319564272"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/319564272"
+        }
+      ]
+    },
+    {
       "idService": "siret:48409675500018",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
@@ -301,24 +332,30 @@
       ]
     },
     {
-      "idService": "sante-prox-80657-finess-800003774",
+      "idService": "sante-prox-80657-ameli-pharma-80010-pharmacie-detoisien-2-rue-du-docteur-binant-80250-ailly-sur-noye",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
-      "nom": "Pharmacie Detoisien",
-      "adresse": "2 R DU DR BINANT, 80250, Ailly-sur-Noye",
+      "nom": "Pharmacie DETOISIEN",
+      "adresse": "2 RUE DU DOCTEUR BINANT, 80250, Ailly-sur-Noye",
       "siret": "41766671600028",
       "implantationCommuneInsee": "80010",
       "implantationCommuneNom": "Ailly-sur-Noye",
       "distanceKm": 9,
       "telephone": "03 22 41 01 28",
+      "siteWeb": "https://www.pharmacie-detoisien.fr/",
+      "horaires": [
+        "Mo-Fr 09:00-12:15,14:00-19:00",
+        "Sa 09:00-12:15,14:00-17:00"
+      ],
+      "horairesTexte": "Mo-Fr 09:00-12:15,14:00-19:00; Sa 09:00-12:15,14:00-17:00",
       "gestionnaire": "Commune de Ailly-sur-Noye",
       "collecteur": "sante",
       "latitude": 49.7493,
       "longitude": 2.3524,
       "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
@@ -331,8 +368,38 @@
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5287229859"
+        },
+        {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41766671600028"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80657-sirene-sante-52998786900037",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Vétérinaire",
+      "nom": "Selas Jb Veterinaire",
+      "adresse": "91 RUE SADI CARNOT 80250 AILLY-SUR-NOYE",
+      "siret": "52998786900037",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "distanceKm": 9,
+      "gestionnaire": "SELAS JB VETERINAIRE",
+      "collecteur": "sante",
+      "latitude": 49.7506486599226,
+      "longitude": 2.35984525643321,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52998786900037"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52998786900037"
         }
       ]
     },
@@ -415,6 +482,33 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80657-osm-sante-80010-maison-de-sante-pluriprofessionnelle-d-ailly-sur-noye-node-10020757307",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "General;kinesitherapy",
+      "nom": "Maison de Santé Pluriprofessionnelle d'Ailly-sur-Noye",
+      "adresse": "60 Rue Sadi Carnot, 80250, Ailly-sur-Noye",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "distanceKm": 9.3,
+      "telephone": "03 22 41 48 06",
+      "siteWeb": "https://finess.esante.gouv.fr/fininter/jsp/actionDetailEtablissement.do?noFiness=800020521",
+      "gestionnaire": "Commune de Ailly-sur-Noye",
+      "collecteur": "sante",
+      "latitude": 49.7542005,
+      "longitude": 2.3612794,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10020757307"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10020757307"
         }
       ]
     },
@@ -815,32 +909,6 @@
       "telephone": "03 22 71 22 70"
     },
     {
-      "idService": "sante-prox-80657-maison-sante-80625-80625-104-marcel-thomas",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "MSP de l'Avre",
-      "adresse": "104 RUE MARCEL THOMAS, 80500, Trois-Rivières",
-      "implantationCommuneInsee": "80625",
-      "implantationCommuneNom": "Trois-Rivières",
-      "distanceKm": 12.2,
-      "telephone": "03 22 88 49 50",
-      "gestionnaire": "Commune de Trois-Rivières",
-      "collecteur": "sante",
-      "latitude": 49.7139,
-      "longitude": 2.5409,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-80657-15335A-80625",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -1169,6 +1237,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53005150700016"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80657-sirene-sante-80209967100074",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Hôpital / Établissement de soins",
+      "nom": "Imao",
+      "adresse": "14 PLACE NORBERT MALTERRE 80110 MOREUIL",
+      "siret": "80209967100074",
+      "implantationCommuneInsee": "80570",
+      "implantationCommuneNom": "Moreuil",
+      "distanceKm": 13.2,
+      "gestionnaire": "IMAO",
+      "collecteur": "sante",
+      "latitude": 49.771835423,
+      "longitude": 2.4826742138,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80209967100074"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80209967100074"
         }
       ]
     },
@@ -1790,6 +1884,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80657-sirene-sante-26800016300124",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Hôpital / Établissement de soins",
+      "nom": "Cattp CH Montdidier",
+      "adresse": "7 RUE DU CHEMIN VERT 80500 MONTDIDIER",
+      "siret": "26800016300124",
+      "implantationCommuneInsee": "80561",
+      "implantationCommuneNom": "Montdidier",
+      "distanceKm": 13.7,
+      "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL MONTDIDIER-ROYE",
+      "collecteur": "sante",
+      "latitude": 49.65045383,
+      "longitude": 2.5717652693,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800016300124"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26800016300124"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-80657-sirene-mobilite-34905459300026",
       "categorie": "Mobilité",
       "type": "controle_technique",
@@ -2028,32 +2148,6 @@
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80657-finess-800000085",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "CH Intercommunal Montdidier-Roye",
-      "adresse": "25 R AMAND DE VIENNE, 80500, Assainvillers",
-      "implantationCommuneInsee": "80032",
-      "implantationCommuneNom": "Assainvillers",
-      "distanceKm": 16.4,
-      "gestionnaire": "Commune de Assainvillers",
-      "collecteur": "sante",
-      "latitude": 49.6236,
-      "longitude": 2.5991,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "800000085",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
     },
@@ -2445,58 +2539,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80657-sirene-sante-51288601100042",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Clinique vétérinaire",
-      "nom": "Clinique Veterinaire Scherpereel-Mezine",
-      "adresse": "12 ALLEE DE MAITRE ZACHARIUS 80440 GLISY",
-      "siret": "51288601100042",
-      "implantationCommuneInsee": "80379",
-      "implantationCommuneNom": "Glisy",
-      "distanceKm": 21.8,
-      "gestionnaire": "CLINIQUE VETERINAIRE SCHERPEREEL-MEZINE",
-      "collecteur": "sante",
-      "latitude": 49.8674977458669,
-      "longitude": 2.39524328060252,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51288601100042"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51288601100042"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80657-finess-800000051",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Centre Hospitalier de Corbie",
-      "adresse": "33 R GAMBETTA, 80800, Aubigny",
-      "implantationCommuneInsee": "80036",
-      "implantationCommuneNom": "Aubigny",
-      "distanceKm": 25,
-      "gestionnaire": "Commune de Aubigny",
-      "collecteur": "sante",
-      "latitude": 49.8893,
-      "longitude": 2.472,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "800000051",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
     }
