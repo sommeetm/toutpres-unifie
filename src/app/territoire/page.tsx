@@ -16,6 +16,7 @@ import {
   Mail,
   MapPin,
   Navigation,
+  PencilLine,
   Phone,
   Plus,
   Search,
@@ -57,8 +58,10 @@ interface ServiceItem {
   distanceKm?: number | null;
   perimetreDesserte?: string;
   telephone?: string | null;
+  telephonesSecondaires?: string[];
   tel?: string | null;
   phone?: string | null;
+  email?: string | null;
   siteWeb?: string | null;
   imageUrl?: string | null;
   horaires?: string[];
@@ -73,6 +76,7 @@ interface ServiceItem {
   source?: SourceInfo;
   urlSource?: string;
   dateVerification?: string;
+  dateDerniereVerification?: string;
   fiabilite?: string;
   preuves?: string[];
 }
@@ -593,15 +597,22 @@ function formatDistanceLabel(km?: number): string | null {
   return `${km.toFixed(1).replace(".", ",")} km`;
 }
 
+function formatPhoneEntry(
+  raw?: string | null
+): { display: string; href: string } | null {
+  if (!raw) return null;
+  const cleaned = String(raw).replace(/^tel:/i, "").trim();
+  const href = cleaned.replace(/[^+\d]/g, "");
+  if (href.length < 4) return null;
+  return { display: cleaned, href };
+}
+
 function resolveServicePhone(
   srv: Pick<ServiceItem, "telephone" | "tel" | "phone">
 ): { display: string | null; href: string | null } {
-  const raw = srv.telephone || srv.tel || srv.phone || "";
-  if (!raw) return { display: null, href: null };
-  const cleaned = String(raw).replace(/^tel:/i, "").trim();
-  const href = cleaned.replace(/[^+\d]/g, "");
-  if (href.length < 8) return { display: null, href: null };
-  return { display: cleaned, href };
+  const entry = formatPhoneEntry(srv.telephone || srv.tel || srv.phone || "");
+  if (!entry || entry.href.length < 4) return { display: null, href: null };
+  return entry;
 }
 
 function isServiceOnSelectedCommune(
@@ -1095,7 +1106,212 @@ function HorairesAccordion({
   );
 }
 
-function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
+function ProposerModificationModal({
+  srv,
+  deptCode,
+  onClose,
+}: {
+  srv: DisplayServiceItem;
+  deptCode: string;
+  onClose: () => void;
+}) {
+  const lastUpdateDate =
+    srv.dateDerniereVerification || srv.dateVerification || null;
+  const [telephone, setTelephone] = useState(
+    resolveServicePhone(srv).display || ""
+  );
+  const [telephonesSecondaires, setTelephonesSecondaires] = useState(
+    (srv.telephonesSecondaires || []).join(", ")
+  );
+  const [email, setEmail] = useState(srv.email || "");
+  const [siteWeb, setSiteWeb] = useState(normalizeExternalUrl(srv.siteWeb) || "");
+  const [commentaire, setCommentaire] = useState("");
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSending(true);
+    setError(null);
+    try {
+      if (!supabase) {
+        throw new Error("Service de suggestion indisponible.");
+      }
+      const { error: dbErr } = await supabase
+        .from("territoire_suggestions")
+        .insert({
+          dept: deptCode || "00",
+          commune_insee:
+            srv.implantationCommuneInsee || srv.communeOrigineInsee || "",
+          id_service: srv.idService || srv._canonicalKey || srv.nom,
+          nom_service: srv.nom,
+          categorie: srv.categorie,
+          telephone: telephone.trim() || null,
+          telephones_secondaires: telephonesSecondaires.trim() || null,
+          email: email.trim() || null,
+          site_web: siteWeb.trim() || null,
+          commentaire: commentaire.trim() || null,
+          statut: "en_attente",
+        });
+      if (dbErr) {
+        throw new Error(dbErr.message || "Envoi impossible.");
+      }
+      setDone(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Envoi impossible.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Proposer une modification"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+    >
+      <div className="w-full max-w-md rounded-card bg-surface border border-line p-5 shadow-card space-y-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="font-display text-h2 text-ink">
+              Proposer une modification
+            </h2>
+            <p className="text-small text-ink-soft truncate">
+              {formatDisplayTitle(srv.nom)} · {srv.categorie}
+            </p>
+            {lastUpdateDate && (
+              <p className="text-xs text-ink-soft mt-0.5">
+                Dernière mise à jour de la fiche : {lastUpdateDate}
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fermer"
+            className={`min-h-9 min-w-9 rounded-full flex items-center justify-center text-ink-soft hover:bg-sable cursor-pointer ${focusClass}`}
+          >
+            <X className="w-4 h-4" aria-hidden />
+          </button>
+        </div>
+
+        {done ? (
+          <div className="space-y-4 py-3 text-center">
+            <p className="text-small font-semibold text-ok">
+              Merci ! Votre proposition a été enregistrée et sera vérifiée avant
+              publication.
+            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              className={`min-h-11 w-full rounded-control bg-primary text-white text-small font-display font-bold cursor-pointer ${focusClass}`}
+            >
+              Fermer
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <div>
+              <label className="block text-xs font-display font-bold text-ink mb-1">
+                Téléphone principal
+              </label>
+              <input
+                type="tel"
+                value={telephone}
+                onChange={(e) => setTelephone(e.target.value)}
+                placeholder="06 73 93 75 93"
+                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-display font-bold text-ink mb-1">
+                Autres téléphones (séparés par une virgule)
+              </label>
+              <input
+                type="text"
+                value={telephonesSecondaires}
+                onChange={(e) => setTelephonesSecondaires(e.target.value)}
+                placeholder="06 79 97 86 71, 03 22 72 76 47"
+                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-display font-bold text-ink mb-1">
+                Email
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="contact@exemple.fr"
+                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-display font-bold text-ink mb-1">
+                Site internet
+              </label>
+              <input
+                type="url"
+                value={siteWeb}
+                onChange={(e) => setSiteWeb(e.target.value)}
+                placeholder="https://exemple.fr"
+                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-display font-bold text-ink mb-1">
+                Précision / commentaire
+              </label>
+              <textarea
+                rows={2}
+                value={commentaire}
+                onChange={(e) => setCommentaire(e.target.value)}
+                placeholder="Numéro mis à jour, horaires, accueil..."
+                className={`w-full rounded-control bg-sable border border-line p-3 text-small text-ink ${focusClass}`}
+              />
+            </div>
+
+            {error && (
+              <p className="text-xs font-semibold text-danger">{error}</p>
+            )}
+
+            <div className="flex gap-2 pt-1">
+              <button
+                type="button"
+                onClick={onClose}
+                className={`min-h-11 w-1/3 rounded-control bg-sable border border-line text-small font-display font-bold text-ink cursor-pointer ${focusClass}`}
+              >
+                Annuler
+              </button>
+              <button
+                type="submit"
+                disabled={sending}
+                className={`min-h-11 w-2/3 rounded-control bg-primary text-white text-small font-display font-bold disabled:opacity-60 cursor-pointer ${focusClass}`}
+              >
+                {sending ? "Envoi..." : "Envoyer"}
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ServiceCard({
+  srv,
+  onSuggestEdit,
+}: {
+  srv: DisplayServiceItem;
+  onSuggestEdit: (srv: DisplayServiceItem) => void;
+}) {
   const [imgFailed, setImgFailed] = useState(false);
   const displayTitle = formatDisplayTitle(srv.nom);
   const displaySousType = resolveSousType(srv);
@@ -1104,6 +1320,9 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
   const cleanAddress = srv._cleanAddress ?? formatCleanAddress(srv.adresse);
   const directionsUrl = buildDirectionsUrl(displayTitle, cleanAddress);
   const phone = resolveServicePhone(srv);
+  const secondaryPhones = (srv.telephonesSecondaires || [])
+    .map((p) => formatPhoneEntry(p))
+    .filter((p): p is { display: string; href: string } => Boolean(p));
   const communeImplantation =
     srv.implantationCommuneNom || srv.communeOrigineNom || "";
   const isNearbyService = Boolean(
@@ -1213,8 +1432,23 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
         </div>
       )}
 
-      {cleanUrl && (
-        <div className="pt-2 border-t border-line flex flex-wrap items-center gap-4 text-small">
+      {secondaryPhones.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="text-ink-soft font-semibold">Autres numéros :</span>
+          {secondaryPhones.map((sp) => (
+            <a
+              key={sp.href}
+              href={`tel:${sp.href}`}
+              className={`px-2.5 py-1 rounded-full bg-sable border border-line text-ink font-display font-bold hover:bg-primary-tint ${focusClass}`}
+            >
+              {sp.display}
+            </a>
+          ))}
+        </div>
+      )}
+
+      <div className="pt-2 border-t border-line flex flex-wrap items-center justify-between gap-3 text-small">
+        {cleanUrl ? (
           <a
             href={cleanUrl}
             target="_blank"
@@ -1224,8 +1458,18 @@ function ServiceCard({ srv }: { srv: DisplayServiceItem }) {
             <span>Site officiel</span>
             <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />
           </a>
-        </div>
-      )}
+        ) : (
+          <span />
+        )}
+        <button
+          type="button"
+          onClick={() => onSuggestEdit(srv)}
+          className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
+        >
+          <PencilLine className="w-3.5 h-3.5 text-territoire" aria-hidden />
+          <span>Proposer une modification</span>
+        </button>
+      </div>
     </article>
   );
 }
@@ -1254,6 +1498,9 @@ export default function TerritoirePage() {
   const [neighborLoading, setNeighborLoading] = useState<boolean>(false);
   const [communeLoading, setCommuneLoading] = useState<boolean>(false);
   const [communeError, setCommuneError] = useState<string | null>(null);
+  const [serviceToEdit, setServiceToEdit] = useState<DisplayServiceItem | null>(
+    null
+  );
 
   const [pickerOpen, setPickerOpen] = useState<boolean>(false);
   const [communeQuery, setCommuneQuery] = useState<string>("");
@@ -3029,6 +3276,7 @@ out center tags;
                       <ServiceCard
                         key={`${srv._canonicalKey || srv.idService || "srv"}-${srv.implantationCommuneInsee || srv.communeOrigineInsee || idx}-${idx}`}
                         srv={srv}
+                        onSuggestEdit={(target) => setServiceToEdit(target)}
                       />
                     ))}
                   </div>
@@ -3077,6 +3325,14 @@ out center tags;
           </section>
         )}
       </div>
+
+      {serviceToEdit && (
+        <ProposerModificationModal
+          srv={serviceToEdit}
+          deptCode={activeDeptCode}
+          onClose={() => setServiceToEdit(null)}
+        />
+      )}
     </div>
   );
 }
