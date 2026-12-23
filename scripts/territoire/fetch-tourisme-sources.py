@@ -6,6 +6,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import gzip
+import html
 import io
 import json
 import os
@@ -275,6 +276,7 @@ def normalize_phone(raw: object) -> str | None:
     if raw is None:
         return None
     text = raw if isinstance(raw, str) else json.dumps(raw, ensure_ascii=False)
+    text = html.unescape(text)
     if not text:
         return None
 
@@ -487,11 +489,11 @@ def extract_contacts(row: dict[str, str]) -> tuple[str | None, str | None, str |
         if not phone:
             phone = normalize_phone(val)
         if not email:
-            m_mail = EMAIL_RE.search(val)
+            m_mail = EMAIL_RE.search(html.unescape(val))
             if m_mail:
                 email = m_mail.group(0).lower()
         if not site:
-            for m_url in URL_RE.finditer(val):
+            for m_url in URL_RE.finditer(html.unescape(val)):
                 candidate = m_url.group(0).rstrip(").]>")
                 low = candidate.lower()
                 if "mailto:" in low or any(
