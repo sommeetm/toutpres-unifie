@@ -7,6 +7,7 @@ export interface ValidatedServiceSuggestion {
   id_service: string;
   nom_service: string;
   categorie: string | null;
+  sous_type: string | null;
   telephone: string | null;
   telephones_secondaires: string | null;
   email: string | null;
@@ -51,38 +52,41 @@ export function buildSuggestionLookupKeys(params: {
 export async function fetchValidatedSuggestionsByDept(
   dept: string
 ): Promise<ValidatedSuggestionsMap> {
-  const map: ValidatedSuggestionsMap = {};
+  const overrides: ValidatedSuggestionsMap = {};
   const cleanDept = (dept || "").trim().toUpperCase();
-  if (!cleanDept || !supabase) return map;
+  if (!cleanDept || !supabase) return overrides;
 
   const { data, error } = await supabase
     .from("territoire_suggestions")
     .select(
-      "id, dept, commune_insee, id_service, nom_service, categorie, telephone, telephones_secondaires, email, site_web, commentaire, statut, updated_at, created_at"
+      "id, dept, commune_insee, id_service, nom_service, categorie, sous_type, telephone, telephones_secondaires, email, site_web, commentaire, statut, updated_at, created_at"
     )
     .eq("dept", cleanDept)
     .eq("statut", "validee")
     .order("updated_at", { ascending: false });
 
   if (error || !Array.isArray(data)) {
-    return map;
+    return overrides;
   }
 
-  for (const row of data as ValidatedServiceSuggestion[]) {
+  const rows = data as ValidatedServiceSuggestion[];
+  for (let i = 0; i < rows.length; i += 1) {
+    const row = rows[i];
     const keys = buildSuggestionLookupKeys({
       idService: row.id_service,
       nom: row.nom_service,
       communeInsee: row.commune_insee,
     });
 
-    for (const key of keys) {
-      if (!map[key]) {
-        map[key] = row;
+    for (let j = 0; j < keys.length; j += 1) {
+      const key = keys[j];
+      if (!overrides[key]) {
+        overrides[key] = row;
       }
     }
   }
 
-  return map;
+  return overrides;
 }
 
 export function parseSecondaryPhonesList(raw?: string | null): string[] {
