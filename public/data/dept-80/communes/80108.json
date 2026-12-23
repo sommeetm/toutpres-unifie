@@ -39,35 +39,6 @@
       ]
     },
     {
-      "idService": "mairie-80108-mairie-de-boisbergues",
-      "categorie": "Mairie & démarches",
-      "type": "mairie",
-      "sousType": "Mairie",
-      "nom": "Mairie de Boisbergues",
-      "adresse": "1 Place de l'Église",
-      "implantationCommuneInsee": "80108",
-      "implantationCommuneNom": "Boisbergues",
-      "distanceKm": 0,
-      "telephone": "03 22 32 53 69",
-      "horaires": [
-        "Mo 14:30-16:30"
-      ],
-      "gestionnaire": "Commune de Boisbergues",
-      "collecteur": "mairies",
-      "latitude": 50.1562376,
-      "longitude": 2.2298986,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/296127000"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/296127000"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80108-dt-https-data-datatourisme-fr-28-4927d7ba-e054-3e5d-b33a-e7f234eae194",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -241,6 +212,7 @@
       "type": "epicerie",
       "sousType": "Alimentation générale",
       "nom": "FABIENNE NICOLAS (KALSCH)",
+      "raisonSociale": "FABIENNE NICOLAS (KALSCH)",
       "adresse": "1 ROUTE D'AUXI 80600 OUTREBOIS",
       "siret": "79407430200017",
       "implantationCommuneInsee": "80614",
@@ -319,12 +291,14 @@
       "type": "epicerie",
       "sousType": "Alimentation générale",
       "nom": "LA PIZZ'AIOLA",
+      "nomCommercial": "LA PIZZ'AIOLA",
+      "raisonSociale": "LA PIZZ'AIOLA",
       "adresse": "36 RUE DE DOULLENS 80600 OCCOCHES",
       "siret": "88849913400011",
       "implantationCommuneInsee": "80602",
       "implantationCommuneNom": "Occoches",
       "distanceKm": 4.1,
-      "gestionnaire": "LA PIZZ'AIOLA (LA PIZZ'AIOLA)",
+      "gestionnaire": "LA PIZZ'AIOLA",
       "collecteur": "commerces",
       "latitude": 50.17444538,
       "longitude": 2.2714472943,
@@ -395,8 +369,10 @@
       "idService": "commerce-prox-80108-sirene-commerce-53850414300016",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
-      "sousType": "Épicerie / Suprette",
+      "sousType": "Épicerie / Supérette",
       "nom": "CARREFOUR CONTACT",
+      "nomCommercial": "CARREFOUR CONTACT",
+      "raisonSociale": "FCL DISTRI",
       "adresse": "11 RUE DE CANAPLES 80370 BERNAVILLE",
       "siret": "53850414300016",
       "implantationCommuneInsee": "80086",
@@ -497,6 +473,7 @@
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
       "nom": "LE FOURNIL BERNAVILLOIS",
+      "raisonSociale": "LE FOURNIL BERNAVILLOIS",
       "adresse": "39 RUE DU GENERAL JEAN CREPIN 80370 BERNAVILLE",
       "siret": "10737290600019",
       "implantationCommuneInsee": "80086",
@@ -581,6 +558,7 @@
       "type": "epicerie",
       "sousType": "Alimentation générale",
       "nom": "ANS DISTRIBUTION",
+      "raisonSociale": "ANS DISTRIBUTION",
       "adresse": "17 RUE DU GENERAL JEAN CREPIN 80370 BERNAVILLE",
       "siret": "10301911300010",
       "implantationCommuneInsee": "80086",
@@ -702,28 +680,38 @@
       "telephone": "06 03 54 26 03"
     },
     {
-      "idService": "decheterie-prox-80108-decheterie-de-bernaville-80086",
+      "idService": "decheterie-prox-80108-dechetterie-de-bernaville-80086",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bernaville",
-      "adresse": "Rue Du general leclerc, 80370 Bernaville",
+      "nom": "Déchetterie de Bernaville",
+      "adresse": "80370 Bernaville",
       "implantationCommuneInsee": "80086",
       "implantationCommuneNom": "Bernaville",
       "distanceKm": 5.5,
-      "telephone": "07 52 02 18 55",
-      "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
+      "siteWeb": "https://smirtom-ppn.fr/1-infos-pratiques/18-les-decheteries.html",
+      "horaires": [
+        "Mo,We,Fr 09:00-12:00",
+        "Apr-Sep Mo,We,Tu,Fr 14:00-18:00",
+        "Apr-Sep Sa 09:00-18:00",
+        "Oct-Mar Mo,We,Tu,Fr 14:00-17:00",
+        "Oct-Mar Sa 10:00-17:00",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Mo,We,Fr 09:00-12:00; Apr-Sep Mo,We,Tu,Fr 14:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Mo,We,Tu,Fr 14:00-17:00; Oct-Mar Sa 10:00-17:00; Su off; PH off",
+      "gestionnaire": "Smirtom du Plateau Picard Nord",
       "collecteur": "decheteries",
-      "latitude": 50.1251,
-      "longitude": 2.15994,
+      "latitude": 50.125075,
+      "longitude": 2.160008,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/520513433"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/520513433"
         }
       ]
     },
@@ -733,6 +721,7 @@
       "type": "fleuriste",
       "sousType": "Fleuriste",
       "nom": "THOMAS GALASSE",
+      "raisonSociale": "THOMAS GALASSE",
       "adresse": "180 RUE DE L'EGLISE 80600 HEM-HARDINVAL",
       "siret": "51112117000035",
       "implantationCommuneInsee": "80427",
@@ -759,6 +748,8 @@
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
       "nom": "BOULANGERIE VINCENT",
+      "nomCommercial": "BOULANGERIE VINCENT",
+      "raisonSociale": "RAPHAEL VINCENT",
       "adresse": "7 RUE NEUVE 80750 CANDAS",
       "siret": "79908048600019",
       "implantationCommuneInsee": "80168",
@@ -785,6 +776,7 @@
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
       "nom": "THIERRY BOCQUET",
+      "raisonSociale": "THIERRY BOCQUET",
       "adresse": "7 RUE NEUVE 80750 CANDAS",
       "siret": "43930372800026",
       "implantationCommuneInsee": "80168",
@@ -843,12 +835,14 @@
       "type": "epicerie",
       "sousType": "Supérette",
       "nom": "COCCIMARKET",
+      "nomCommercial": "COCCIMARKET",
+      "raisonSociale": "TIMVICO",
       "adresse": "4 RUE DE DOULLENS 80750 CANDAS",
       "siret": "10734553000011",
       "implantationCommuneInsee": "80168",
       "implantationCommuneNom": "Candas",
       "distanceKm": 5.9,
-      "gestionnaire": "TIMVICO (TIMVICO)",
+      "gestionnaire": "TIMVICO",
       "collecteur": "commerces",
       "latitude": 50.1067404871387,
       "longitude": 2.25978399331456,
@@ -864,28 +858,39 @@
       ]
     },
     {
-      "idService": "decheterie-prox-80108-decheterie-de-doullens-80253",
+      "idService": "decheterie-prox-80108-dechetterie-de-doullens-80253",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Doullens",
-      "adresse": "Zi De rouval, 80600 Doullens",
+      "nom": "Déchetterie de Doullens",
+      "adresse": "80600 Doullens",
       "implantationCommuneInsee": "80253",
       "implantationCommuneNom": "Doullens",
       "distanceKm": 6.6,
       "telephone": "03 22 32 80 77",
+      "siteWeb": "https://smirtom-ppn.fr/1-infos-pratiques/18-les-decheteries.html",
+      "horaires": [
+        "Mo,We,Fr 09:00-12:00",
+        "Apr-Sep Mo,Tu,We,Fr 14:00-18:00",
+        "Apr-Sep Sa 09:00-18:00",
+        "Oct-Mar Mo,Tu,We,Fr 14:00-17:00",
+        "Oct-Mar Sa 10:00-17:00",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Mo,We,Fr 09:00-12:00; Apr-Sep Mo,Tu,We,Fr 14:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Mo,Tu,We,Fr 14:00-17:00; Oct-Mar Sa 10:00-17:00; Su off; PH off",
       "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
       "collecteur": "decheteries",
-      "latitude": 50.164,
-      "longitude": 2.31371,
+      "latitude": 50.163898,
+      "longitude": 2.313633,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10004462404"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10004462404"
         }
       ]
     },
@@ -995,12 +1000,13 @@
       "type": "boucherie",
       "sousType": "Boucherie",
       "nom": "FOVET",
+      "raisonSociale": "FOVET",
       "adresse": "24 RUE DU PONT SAINT-LADRE 80600 DOULLENS",
       "siret": "48980075500014",
       "implantationCommuneInsee": "80253",
       "implantationCommuneNom": "Doullens",
       "distanceKm": 8.1,
-      "gestionnaire": "FOVET (FOVET SARL)",
+      "gestionnaire": "FOVET",
       "collecteur": "commerces",
       "latitude": 50.159374468,
       "longitude": 2.3361512102,
@@ -1021,6 +1027,7 @@
       "type": "boucherie",
       "sousType": "Boucherie",
       "nom": "SARL ABEL LEULIER",
+      "raisonSociale": "SARL ABEL LEULIER",
       "adresse": "57 RUE ANDRE TEMPEZ 80600 DOULLENS",
       "siret": "40750473700013",
       "implantationCommuneInsee": "80253",
@@ -1163,6 +1170,8 @@
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
       "nom": "GOMES-SEMEDO CARLA",
+      "nomCommercial": "GOMES-SEMEDO CARLA",
+      "raisonSociale": "CARLA GOMES-SEMEDO (GOMES-SEMEDO CARLA)",
       "adresse": "17 RUE DES BOUCHERIES 80600 DOULLENS",
       "siret": "92252362600013",
       "implantationCommuneInsee": "80253",
@@ -1189,12 +1198,14 @@
       "type": "fleuriste",
       "sousType": "Fleuriste",
       "nom": "LES JOLIES FLEURS",
+      "nomCommercial": "LES JOLIES FLEURS",
+      "raisonSociale": "SARL LES JOLIES FLEURS",
       "adresse": "34 RUE DU COMMANDEMENT UNIQUE 80600 DOULLENS",
       "siret": "98061787200018",
       "implantationCommuneInsee": "80253",
       "implantationCommuneNom": "Doullens",
       "distanceKm": 8.5,
-      "gestionnaire": "SARL LES JOLIES FLEURS (LES JOLIES FLEURS)",
+      "gestionnaire": "SARL LES JOLIES FLEURS",
       "collecteur": "commerces",
       "latitude": 50.156691618,
       "longitude": 2.3414094682,
@@ -1215,6 +1226,7 @@
       "type": "poissonnerie",
       "sousType": "Poissonnerie",
       "nom": "MAREE DIEPPOISE",
+      "raisonSociale": "MAREE DIEPPOISE",
       "adresse": "54 RUE DU BOURG 80600 DOULLENS",
       "siret": "43241095900014",
       "implantationCommuneInsee": "80253",
@@ -1267,6 +1279,8 @@
       "type": "caviste",
       "sousType": "Caviste",
       "nom": "LES CAVES DU BRASSEUR DOULLENS",
+      "nomCommercial": "LES CAVES DU BRASSEUR DOULLENS",
+      "raisonSociale": "CAVES DEVASSENNE",
       "adresse": "IMPASSE TIVOLI 80600 DOULLENS",
       "siret": "94044447400016",
       "implantationCommuneInsee": "80253",
@@ -1669,6 +1683,7 @@
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
       "nom": "MONIQUE LUTIGNEAUX (GRENIER)",
+      "raisonSociale": "MONIQUE LUTIGNEAUX (GRENIER)",
       "adresse": "30 RUE CHARLES CAGNY 80630 BEAUVAL",
       "siret": "53227973400026",
       "implantationCommuneInsee": "80071",
@@ -1695,6 +1710,7 @@
       "type": "boucherie",
       "sousType": "Boucherie",
       "nom": "SARL LA BEAUVALOISE",
+      "raisonSociale": "SARL LA BEAUVALOISE",
       "adresse": "18 RUE CHARLES CAGNY 80630 BEAUVAL",
       "siret": "43941407900012",
       "implantationCommuneInsee": "80071",
@@ -1964,23 +1980,22 @@
       "type": "decheterie",
       "sousType": "Déchèterie",
       "nom": "Déchèterie de Domqueur",
-      "adresse": "Rte Nationale, 80620 Domqueur",
+      "adresse": "80620 Domqueur",
       "implantationCommuneInsee": "80249",
       "implantationCommuneNom": "Domqueur",
       "distanceKm": 15.1,
-      "telephone": "06 01 34 25 83",
       "gestionnaire": "Communauté de communes Ponthieu-Marquenterre",
       "collecteur": "decheteries",
-      "latitude": 50.1006,
-      "longitude": 2.02861,
+      "latitude": 50.100824,
+      "longitude": 2.028089,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1279799148"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1279799148"
         }
       ]
     },
@@ -2085,28 +2100,38 @@
       ]
     },
     {
-      "idService": "decheterie-prox-80108-decheterie-de-flesselles-80316",
+      "idService": "decheterie-prox-80108-dechetterie-de-flesselles-80316",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Flesselles",
-      "adresse": "Rue De la gare, 80260 Flesselles",
+      "nom": "Déchetterie de Flesselles",
+      "adresse": "Rue de la Gare, 80260 Flesselles",
       "implantationCommuneInsee": "80316",
       "implantationCommuneNom": "Flesselles",
       "distanceKm": 18.3,
-      "telephone": "07 52 03 02 42",
+      "siteWeb": "https://smirtom-ppn.fr/1-infos-pratiques/18-les-decheteries.html",
+      "horaires": [
+        "Tu,We,Fr 09:00-12:00",
+        "Apr-Sep Tu,We,Th,Fr 14:00-18:00",
+        "Apr-Sep Sa 09:00-18:00",
+        "Oct-Mar Tu,We,Th,Fr 14:00-17:00",
+        "Oct-Mar Sa 10:00-17:00",
+        "Mo,Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Tu,We,Fr 09:00-12:00; Apr-Sep Tu,We,Th,Fr 14:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Tu,We,Th,Fr 14:00-17:00; Oct-Mar Sa 10:00-17:00; Mo,Su off; PH off",
       "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
       "collecteur": "decheteries",
-      "latitude": 49.9914,
-      "longitude": 2.25561,
+      "latitude": 49.991346,
+      "longitude": 2.254878,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1189860917"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1189860917"
         }
       ]
     },
