@@ -134,7 +134,10 @@ def main() -> int:
     )
 
     paths_cfg = territoire_cfg.get("paths", {})
-    snapshot_root = Path(str(paths_cfg.get("snapshotRoot") or "public/data"))
+    snapshot_root = Path(
+        os.environ.get("TERRITOIRE_SNAPSHOT_ROOT")
+        or str(paths_cfg.get("snapshotRoot") or "public/data")
+    )
     dept_prefix = str(paths_cfg.get("deptPrefix") or "dept-")
     cache_root = Path(
         os.environ.get("TERRITOIRE_CACHE_DIR") or str(DEFAULT_CACHE_DIR)
