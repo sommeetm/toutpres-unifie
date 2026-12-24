@@ -80,6 +80,35 @@ def is_commerce_service(srv: dict[str, Any], commerce_label: str) -> bool:
     return cat == commerce_label.lower() or col == "commerces"
 
 
+def load_dept_communes(
+    dept: str,
+    snapshot_root: Path,
+    dept_prefix: str,
+) -> tuple[str, list[dict[str, Any]], Path]:
+    d = dept.lower()
+    monolith_path = snapshot_root / f"{dept_prefix}{d}.json"
+    communes_dir = snapshot_root / f"{dept_prefix}{d}" / "communes"
+
+    if monolith_path.exists():
+        snap = load_json(monolith_path, f"snapshot {dept_prefix}{d}.json")
+        communes = snap.get("communes")
+        if isinstance(communes, list):
+            return "monolith", [c for c in communes if isinstance(c, dict)], monolith_path
+
+    if communes_dir.is_dir():
+        communes_docs: list[dict[str, Any]] = []
+        for p in sorted(communes_dir.glob("*.json")):
+            try:
+                payload = load_json(p, f"commune {p.name}")
+                if isinstance(payload.get("services"), list):
+                    communes_docs.append(payload)
+            except Exception as exc:
+                print(f"[verify-phones] avertissement {p} : {exc}", file=sys.stderr)
+        return "per-commune", communes_docs, communes_dir
+
+    return "missing", [], monolith_path
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Vérification téléphones Commerces")
     parser.add_argument("depts", nargs="*", help="Codes départements cibles")
@@ -105,7 +134,7 @@ def main() -> int:
     )
 
     paths_cfg = territoire_cfg.get("paths", {})
-    snapshot_root = Path(str(paths_cfg.get("snapshotRoot") or "public/data/territoire"))
+    snapshot_root = Path(str(paths_cfg.get("snapshotRoot") or "public/data"))
     dept_prefix = str(paths_cfg.get("deptPrefix") or "dept-")
     cache_root = Path(
         os.environ.get("TERRITOIRE_CACHE_DIR") or str(DEFAULT_CACHE_DIR)
@@ -131,21 +160,18 @@ def main() -> int:
     by_dept: dict[str, dict[str, Any]] = {}
 
     for dept in depts:
-        snap_path = snapshot_root / f"{dept_prefix}{dept.lower()}.json"
-        if not snap_path.exists():
-            print(f"[verify-phones] snapshot absent pour dept={dept} ({snap_path}), ignoré.")
+        mode, communes, target_path = load_dept_communes(dept, snapshot_root, dept_prefix)
+        if mode == "missing":
+            print(f"[verify-phones] snapshot absent pour dept={dept} ({target_path}), ignoré.")
             continue
 
-        snapshot = load_json(snap_path, f"snapshot dept-{dept.lower()}")
         d_total = 0
         d_with_phone = 0
         d_invalid = 0
         d_secondary = 0
         seen_ids: set[str] = set()
 
-        for commune in snapshot.get("communes") or []:
-            if not isinstance(commune, dict):
-                continue
+        for commune in communes:
             for srv in commune.get("services") or []:
                 if not isinstance(srv, dict) or not is_commerce_service(srv, commerce_label):
                     continue
@@ -187,6 +213,7 @@ def main() -> int:
 
         enrich_rep = enrich_by_dept.get(dept, {})
         by_dept[dept] = {
+            "mode": mode,
             "total": d_total,
             "withPhone": d_with_phone,
             "coveragePct": round((d_with_phone / d_total) * 100, 2) if d_total else 0.0,
