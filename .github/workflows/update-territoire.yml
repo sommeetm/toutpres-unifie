@@ -145,14 +145,6 @@ jobs:
                       print(f"::warning::Échec partiel sur {script} (dept {dept}, code {res.returncode})")
           EOF
 
-      - name: Pré-collecte sources Commerces
-        if: steps.targets.outputs.depts != ''
-        env:
-          DEPT_LIST: ${{ steps.targets.outputs.depts }}
-          TERRITOIRE_DEPT: ${{ steps.targets.outputs.depts }}
-        run: |
-          python3 scripts/territoire/fetch-commerces-sources.py ${{ steps.targets.outputs.depts }} || echo "::warning::Pré-collecte Commerces partielle"
-
       - name: Vérifier les exports DATAtourisme dans TERRITOIRE_CACHE_DIR
         if: steps.targets.outputs.depts != ''
         env:
@@ -186,14 +178,27 @@ jobs:
             python3 scripts/territoire/verify-tourisme-phones.py "$d" HEAD
           done
 
+      - name: Exporter les suggestions Supabase validées
+        if: steps.targets.outputs.depts != ''
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TERRITOIRE_SNAPSHOT_ROOT: public/data
+        run: python3 scripts/territoire/export-suggestions.py ${{ steps.targets.outputs.depts }}
+
       - name: Enrichir et vérifier les téléphones Commerces
         if: steps.targets.outputs.depts != ''
         env:
           DEPT_LIST: ${{ steps.targets.outputs.depts }}
           TERRITOIRE_DEPT: ${{ steps.targets.outputs.depts }}
+          TERRITOIRE_SNAPSHOT_ROOT: public/data
         run: |
-          python3 scripts/territoire/enrich-commerces-phones.py ${{ steps.targets.outputs.depts }} || echo "::warning::Enrichissement téléphones Commerces partiel"
-          python3 scripts/territoire/verify-commerces-phones.py ${{ steps.targets.outputs.depts }} || echo "::warning::Vérification téléphones Commerces partielle"
+          set -o pipefail
+          python3 scripts/territoire/enrich-commerces-phones.py ${{ steps.targets.outputs.depts }} | tee /tmp/enrich.log
+          if grep -q "total=0," /tmp/enrich.log; then
+            echo "::warning::Aucun commerce lu : vérifier le dossier des snapshots"
+          fi
+          python3 scripts/territoire/verify-commerces-phones.py ${{ steps.targets.outputs.depts }}
 
       - name: Appliquer les overrides validés (toutes catégories)
         if: steps.targets.outputs.depts != ''
@@ -203,6 +208,26 @@ jobs:
           for d in $DEPT_LIST; do
             python3 scripts/territoire/apply-overrides.py "$d" || echo "::warning::Overrides en échec ($d)"
           done
+
+      - name: Contrôler 80415.json avant publication
+        run: |
+          python3 - << 'EOF'
+          import json, pathlib
+          p = pathlib.Path("public/data/dept-80/communes/80415.json")
+          if not p.exists():
+              print("80415.json absent (département 80 non traité)")
+              raise SystemExit(0)
+          services = json.loads(p.read_text("utf-8"))["services"]
+          com = [s for s in services if s.get("collecteur") == "commerces"]
+          tel = [s for s in com if s.get("telephone")]
+          print(f"::notice::80415 : {len(com)} commerces, {len(tel)} avec téléphone")
+          for s in tel:
+              src = ", ".join(x["source"] for x in s.get("phoneSources", [])) or "collecte"
+              print(f"  {s['nom']} : {s['telephone']} ({src})")
+          if not com:
+              raise SystemExit("::error::Aucun commerce dans 80415.json, publication bloquée")
+          EOF
+          git diff --stat -- public/data/dept-80/communes/80415.json
 
       - name: Valider les fichiers JSON générés (dont déchèteries)
         run: |
@@ -249,6 +274,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add public/data/
+          if [ -d data/commerces-lastgood ]; then git add data/commerces-lastgood/; fi
           if git diff --staged --quiet; then
             echo "Aucun changement détecté dans public/data/."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
