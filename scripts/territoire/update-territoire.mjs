@@ -36,7 +36,7 @@ const COLLECTORS = [
   { name: "service-public", run: collectServicePublic, critical: false, timeoutMs: 300_000 },
   { name: "culture", run: collectCulture, critical: false, timeoutMs: 300_000 },
   { name: "tourisme", run: collectTourisme, critical: false, timeoutMs: 300_000 },
-  { name: "commerces", run: collectCommerces, critical: false, timeoutMs: 300_000 },
+  { name: "commerces", run: collectCommerces, critical: false, timeoutMs: 900_000 },
   { name: "mobilite", run: collectMobilite, critical: false, timeoutMs: 300_000 },
 ];
 
@@ -333,12 +333,21 @@ async function processDepartment(deptCode) {
   ]);
 
   const previousByCollector = await loadPreviousByCollector(snapshotPath);
-  const { results, report } = await runCollectors(
-    COLLECTORS,
+  // Commerces en dernier, seul : évite de cumuler les requêtes SIRENE/Overpass (429).
+  const first = await runCollectors(
+    COLLECTORS.filter((c) => c.name !== "commerces"),
     deptCode,
     communesBase,
     previousByCollector
   );
+  const last = await runCollectors(
+    COLLECTORS.filter((c) => c.name === "commerces"),
+    deptCode,
+    communesBase,
+    previousByCollector
+  );
+  const results = new Map([...first.results, ...last.results]);
+  const report = [...first.report, ...last.report];
 
   for (const col of COLLECTORS) {
     if (col.name === "mairies" || NO_FALLBACK_COLLECTORS.has(col.name)) continue;
