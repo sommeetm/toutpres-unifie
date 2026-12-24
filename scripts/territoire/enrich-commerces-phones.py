@@ -77,13 +77,15 @@ def normalize_phone_fr(raw: Any, pattern: re.Pattern[str]) -> str | None:
         digits = "+33" + digits[4:]
     if not pattern.match(digits):
         return None
-    if digits.startswith("+33"):
-        national = "0" + digits[3:]
-    else:
-        national = digits
+    national = "0" + digits[3:] if digits.startswith("+33") else digits
     if len(national) != 10:
         return None
     return " ".join(national[i : i + 2] for i in range(0, 10, 2))
+
+
+def normalize_siret(raw: Any) -> str:
+    digits = re.sub(r"\D", "", str(raw or ""))
+    return digits if len(digits) == 14 else ""
 
 
 def norm_text(val: Any) -> str:
@@ -111,9 +113,20 @@ def is_commerce_service(srv: dict[str, Any], commerce_label: str) -> bool:
     return cat == commerce_label.lower() or col == "commerces"
 
 
+def extract_records_from_payload(payload: Any) -> list[dict[str, Any]]:
+    if isinstance(payload, list):
+        return [r for r in payload if isinstance(r, dict)]
+    if isinstance(payload, dict):
+        for key in ("records", "items", "services", "elements", "features"):
+            val = payload.get(key)
+            if isinstance(val, list):
+                return [r for r in val if isinstance(r, dict)]
+    return []
+
+
 def collect_donor_phones(
     communes: list[dict[str, Any]],
-    raw_cache_records: list[dict[str, Any]],
+    donor_records: list[dict[str, Any]],
     commerce_label: str,
     phone_re: re.Pattern[str],
 ) -> tuple[dict[str, list[tuple[str, str]]], dict[str, list[dict[str, Any]]]]:
@@ -121,9 +134,9 @@ def collect_donor_phones(
     by_commune: dict[str, list[dict[str, Any]]] = {}
 
     def register(
-        siret: str | None,
-        insee: str | None,
-        nom: str,
+        siret: Any,
+        insee: Any,
+        nom: Any,
         lat: Any,
         lon: Any,
         phone_raw: Any,
@@ -132,7 +145,7 @@ def collect_donor_phones(
         formatted = normalize_phone_fr(phone_raw, phone_re)
         if not formatted:
             return
-        clean_siret = str(siret or "").strip()
+        clean_siret = normalize_siret(siret)
         if clean_siret:
             entries = by_siret.setdefault(clean_siret, [])
             if (formatted, source_name) not in entries:
@@ -149,29 +162,53 @@ def collect_donor_phones(
                 }
             )
 
-    for rec in raw_cache_records:
-        if not isinstance(rec, dict):
-            continue
-        register(
-            rec.get("siret"),
-            rec.get("commune_insee"),
-            rec.get("nom_commercial") or rec.get("raison_sociale") or "",
-            rec.get("latitude"),
-            rec.get("longitude"),
-            rec.get("telephone"),
-            str(rec.get("source") or "cache-commerces"),
+    for rec in donor_records:
+        tags = rec.get("tags") if isinstance(rec.get("tags"), dict) else {}
+        phone_val = (
+            rec.get("telephone")
+            or rec.get("phone")
+            or rec.get("tel")
+            or tags.get("phone")
+            or tags.get("contact:phone")
         )
+        insee_val = (
+            rec.get("commune_insee")
+            or rec.get("implantationCommuneInsee")
+            or rec.get("codeInsee")
+            or rec.get("insee")
+        )
+        nom_val = (
+            rec.get("nom_commercial")
+            or rec.get("raison_sociale")
+            or rec.get("nom")
+            or rec.get("name")
+            or tags.get("name")
+            or ""
+        )
+        lat_val = rec.get("latitude") if rec.get("latitude") is not None else rec.get("lat")
+        lon_val = rec.get("longitude") if rec.get("longitude") is not None else rec.get("lon")
+        src_val = (
+            rec.get("source_name")
+            or (rec.get("source") or {}).get("type")
+            if isinstance(rec.get("source"), dict)
+            else rec.get("source")
+        ) or "cache-donneur"
+        register(rec.get("siret"), insee_val, nom_val, lat_val, lon_val, phone_val, str(src_val))
 
     for commune in communes:
         insee = str(commune.get("insee") or "").strip()
         for srv in commune.get("services") or []:
-            if not isinstance(srv, dict) or not is_commerce_service(srv, commerce_label):
+            if not isinstance(srv, dict):
                 continue
-            src_type = str(
-                (srv.get("source") or {}).get("type")
-                or srv.get("collecteur")
-                or "snapshot"
-            )
+            src_obj = srv.get("source")
+            src_type = (
+                str(src_obj.get("type") or "").strip()
+                if isinstance(src_obj, dict)
+                else str(src_obj or "").strip()
+            ) or str(srv.get("collecteur") or "snapshot")
+
+            # On accepte aussi les fiches non-commerce de la même commune (ex: DataTourisme/OSM)
+            # comme donneurs potentiels si nom + coordonnées concordent.
             register(
                 srv.get("siret"),
                 srv.get("implantationCommuneInsee") or srv.get("codeInsee") or insee,
@@ -181,18 +218,40 @@ def collect_donor_phones(
                 srv.get("telephone"),
                 src_type,
             )
-            for sec in srv.get("telephonesSecondaires") or []:
-                register(
-                    srv.get("siret"),
-                    srv.get("implantationCommuneInsee") or srv.get("codeInsee") or insee,
-                    srv.get("nomCommercial") or srv.get("nom") or "",
-                    srv.get("latitude"),
-                    srv.get("longitude"),
-                    sec,
-                    f"{src_type}:secondaire",
-                )
+            if is_commerce_service(srv, commerce_label):
+                for sec in srv.get("telephonesSecondaires") or []:
+                    register(
+                        srv.get("siret"),
+                        srv.get("implantationCommuneInsee") or srv.get("codeInsee") or insee,
+                        srv.get("nomCommercial") or srv.get("nom") or "",
+                        srv.get("latitude"),
+                        srv.get("longitude"),
+                        sec,
+                        f"{src_type}:secondaire",
+                    )
 
     return by_siret, by_commune
+
+
+def load_donor_cache_records(cache_dir: Path, dept: str) -> list[dict[str, Any]]:
+    d = dept.lower()
+    candidates = [
+        cache_dir / "commerces" / f"commerces-{d}-raw.json",
+        cache_dir / "commerces" / f"suggestions-validees-{d}.json",
+        cache_dir / "tourisme" / f"tourisme-{d}-raw.json",
+        cache_dir / "osm" / f"osm-{d}-raw.json",
+    ]
+    records: list[dict[str, Any]] = []
+    for p in candidates:
+        if not p.exists():
+            continue
+        try:
+            with p.open("r", encoding="utf-8") as fh:
+                payload = json.load(fh)
+            records.extend(extract_records_from_payload(payload))
+        except Exception as exc:
+            print(f"[enrich-phones] avertissement lecture donneur {p} : {exc}", file=sys.stderr)
+    return records
 
 
 def find_unambiguous_geo_phone(
@@ -209,7 +268,11 @@ def find_unambiguous_geo_phone(
     srv_nom = norm_text(srv.get("nomCommercial") or srv.get("nom") or "")
     srv_lat = srv.get("latitude")
     srv_lon = srv.get("longitude")
-    if not srv_nom or not isinstance(srv_lat, (int, float)) or not isinstance(srv_lon, (int, float)):
+    if (
+        not srv_nom
+        or not isinstance(srv_lat, (int, float))
+        or not isinstance(srv_lon, (int, float))
+    ):
         return None, None, None
 
     matched_phones: dict[str, str] = {}
@@ -234,17 +297,53 @@ def find_unambiguous_geo_phone(
     return None, None, None
 
 
+def load_dept_communes_targets(
+    dept: str,
+    snapshot_root: Path,
+    dept_prefix: str,
+) -> tuple[str, dict[str, Any] | None, list[tuple[Path, dict[str, Any]]]]:
+    d = dept.lower()
+    monolith_path = snapshot_root / f"{dept_prefix}{d}.json"
+    communes_dir = snapshot_root / f"{dept_prefix}{d}" / "communes"
+
+    if monolith_path.exists():
+        snap = load_json(monolith_path, f"snapshot {dept_prefix}{d}.json")
+        communes = snap.get("communes")
+        if isinstance(communes, list):
+            targets = [
+                (monolith_path, c) for c in communes if isinstance(c, dict)
+            ]
+            return "monolith", snap, targets
+
+    if communes_dir.is_dir():
+        targets = []
+        for p in sorted(communes_dir.glob("*.json")):
+            try:
+                payload = load_json(p, f"commune {p.name}")
+                if isinstance(payload.get("services"), list):
+                    targets.append((p, payload))
+            except Exception as exc:
+                print(f"[enrich-phones] avertissement {p} : {exc}", file=sys.stderr)
+        return "per-commune", None, targets
+
+    return "missing", None, []
+
+
 def enrich_dept(
     dept: str,
-    snapshot_path: Path,
+    snapshot_root: Path,
+    dept_prefix: str,
     cache_dir: Path,
     commerces_cfg: dict[str, Any],
-) -> dict[str, Any]:
+) -> dict[str, Any] | None:
+    mode, monolith_snap, targets = load_dept_communes_targets(dept, snapshot_root, dept_prefix)
+    if mode == "missing":
+        return None
+
     phone_cfg = commerces_cfg["phoneEnrichment"]
-    phone_pattern_raw = str(
-        phone_cfg.get("frenchPhonePattern") or r"^(?:\+33|0033|0)[1-9]\d{8}$"
+    phone_re = re.compile(
+        str(phone_cfg.get("frenchPhonePattern") or r"^(?:\+33|0033|0)[1-9]\d{8}$")
     )
-    phone_re = re.compile(phone_pattern_raw)
     overwrite_valid = bool(phone_cfg.get("overwriteExistingValid", False))
     keep_secondary = bool(phone_cfg.get("keepSecondaryPhones", True))
     max_dist_m = float(phone_cfg.get("maxGeoDistanceMetersForMatch", 60))
@@ -252,20 +351,10 @@ def enrich_dept(
         commerces_cfg.get("category", {}).get("label") or "Commerces de proximité"
     )
 
-    snapshot = load_json(snapshot_path, f"snapshot dept-{dept.lower()}")
-    communes = snapshot.get("communes")
-    if not isinstance(communes, list):
-        raise ValueError(f"Snapshot invalide : 'communes' absent dans {snapshot_path}")
-
-    raw_cache_path = cache_dir / "commerces" / f"commerces-{dept.lower()}-raw.json"
-    raw_records: list[dict[str, Any]] = []
-    if raw_cache_path.exists():
-        raw_payload = load_json(raw_cache_path, "cache commerces")
-        if isinstance(raw_payload.get("records"), list):
-            raw_records = raw_payload["records"]
-
+    communes_docs = [doc for _, doc in targets]
+    donor_records = load_donor_cache_records(cache_dir, dept)
     by_siret, by_commune = collect_donor_phones(
-        communes, raw_records, commerce_label, phone_re
+        communes_docs, donor_records, commerce_label, phone_re
     )
 
     total_commerces = 0
@@ -273,8 +362,9 @@ def enrich_dept(
     enriched_count = 0
     rejected_ambiguous = 0
     secondary_added = 0
+    modified_files: set[Path] = set()
 
-    for commune in communes:
+    for file_path, commune in targets:
         insee = str(commune.get("insee") or "").strip()
         for srv in commune.get("services") or []:
             if not isinstance(srv, dict) or not is_commerce_service(srv, commerce_label):
@@ -283,11 +373,13 @@ def enrich_dept(
 
             current_phone = normalize_phone_fr(srv.get("telephone"), phone_re)
             if current_phone and not overwrite_valid:
-                srv["telephone"] = current_phone
+                if srv.get("telephone") != current_phone:
+                    srv["telephone"] = current_phone
+                    modified_files.add(file_path)
                 already_valid += 1
                 continue
 
-            siret = str(srv.get("siret") or "").strip()
+            siret = normalize_siret(srv.get("siret"))
             candidate_phone: str | None = None
             candidate_source: str | None = None
 
@@ -298,19 +390,19 @@ def enrich_dept(
                     candidate_phone, candidate_source = phones_for_siret[0]
                 elif len(distinct_phones) > 1:
                     rejected_ambiguous += 1
-                    candidate_phone, candidate_source = phones_for_siret[0]
                     if keep_secondary:
                         sec_list = [
                             str(x).strip()
                             for x in (srv.get("telephonesSecondaires") or [])
                             if str(x).strip()
                         ]
-                        for p, _ in phones_for_siret[1:]:
-                            if p not in sec_list and p != candidate_phone:
+                        for p, _ in phones_for_siret:
+                            if p not in sec_list:
                                 sec_list.append(p)
                                 secondary_added += 1
                         if sec_list:
                             srv["telephonesSecondaires"] = sec_list
+                            modified_files.add(file_path)
 
             if not candidate_phone:
                 geo_phone, geo_src, reason = find_unambiguous_geo_phone(
@@ -342,13 +434,25 @@ def enrich_dept(
                     provenance.append(entry)
                 srv["phoneSources"] = provenance
                 enriched_count += 1
+                modified_files.add(file_path)
 
-    with snapshot_path.open("w", encoding="utf-8") as fh:
-        json.dump(snapshot, fh, ensure_ascii=False, indent=2)
-        fh.write("\n")
+    if mode == "monolith" and monolith_snap is not None and modified_files:
+        monolith_path = snapshot_root / f"{dept_prefix}{dept.lower()}.json"
+        with monolith_path.open("w", encoding="utf-8") as fh:
+            json.dump(monolith_snap, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+    elif mode == "per-commune":
+        for file_path, commune in targets:
+            if file_path not in modified_files:
+                continue
+            with file_path.open("w", encoding="utf-8") as fh:
+                json.dump(commune, fh, ensure_ascii=False, indent=2)
+                fh.write("\n")
 
     return {
         "dept": dept,
+        "mode": mode,
+        "filesUpdated": len(modified_files),
         "totalCommerces": total_commerces,
         "alreadyValid": already_valid,
         "enriched": enriched_count,
@@ -374,7 +478,7 @@ def main() -> int:
         return 1
 
     paths_cfg = territoire_cfg.get("paths", {})
-    snapshot_root = Path(str(paths_cfg.get("snapshotRoot") or "public/data/territoire"))
+    snapshot_root = Path(str(paths_cfg.get("snapshotRoot") or "public/data"))
     dept_prefix = str(paths_cfg.get("deptPrefix") or "dept-")
     cache_root = Path(
         os.environ.get("TERRITOIRE_CACHE_DIR") or str(DEFAULT_CACHE_DIR)
@@ -382,16 +486,16 @@ def main() -> int:
 
     reports = []
     for dept in depts:
-        snap_path = snapshot_root / f"{dept_prefix}{dept.lower()}.json"
-        if not snap_path.exists():
-            print(f"[enrich-phones] snapshot absent pour dept={dept} ({snap_path}), ignoré.")
+        rep = enrich_dept(dept, snapshot_root, dept_prefix, cache_root, commerces_cfg)
+        if rep is None:
+            print(f"[enrich-phones] snapshot absent pour dept={dept}, ignoré.")
             continue
-        rep = enrich_dept(dept, snap_path, cache_root, commerces_cfg)
         reports.append(rep)
         print(
-            f"[enrich-phones] dept={dept} : total={rep['totalCommerces']}, "
+            f"[enrich-phones] dept={dept} ({rep['mode']}) : total={rep['totalCommerces']}, "
             f"valides={rep['alreadyValid']}, enrichis={rep['enriched']}, "
-            f"secondaires={rep['secondaryAdded']}, ambigus={rep['rejectedAmbiguous']}."
+            f"secondaires={rep['secondaryAdded']}, ambigus={rep['rejectedAmbiguous']}, "
+            f"fichiers={rep['filesUpdated']}."
         )
 
     report_dir = cache_root / "commerces"
