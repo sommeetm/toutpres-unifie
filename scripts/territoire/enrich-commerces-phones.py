@@ -207,8 +207,6 @@ def collect_donor_phones(
                 else str(src_obj or "").strip()
             ) or str(srv.get("collecteur") or "snapshot")
 
-            # On accepte aussi les fiches non-commerce de la même commune (ex: DataTourisme/OSM)
-            # comme donneurs potentiels si nom + coordonnées concordent.
             register(
                 srv.get("siret"),
                 srv.get("implantationCommuneInsee") or srv.get("codeInsee") or insee,
@@ -310,9 +308,7 @@ def load_dept_communes_targets(
         snap = load_json(monolith_path, f"snapshot {dept_prefix}{d}.json")
         communes = snap.get("communes")
         if isinstance(communes, list):
-            targets = [
-                (monolith_path, c) for c in communes if isinstance(c, dict)
-            ]
+            targets = [(monolith_path, c) for c in communes if isinstance(c, dict)]
             return "monolith", snap, targets
 
     if communes_dir.is_dir():
