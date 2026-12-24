@@ -498,7 +498,7 @@ async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode)
             deptCode
           )}&etat_administratif=A&per_page=${perPage}&page=${page}`;
           const res = await fetchWithRetry(url, {
-            retries: 1,
+            retries: 3,
             timeoutMs: 12000,
             label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
             cacheNamespace: "sirene-commerces-v8",
@@ -558,6 +558,39 @@ async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode)
   }
 
   return items;
+}
+
+// Repli versionné : remplace une collecte dégradée par la dernière collecte saine.
+async function withLastGood(source, deptCode, fresh) {
+  const file = path.join(
+    process.cwd(),
+    "data",
+    "commerces-lastgood",
+    `${source}-${deptCode}.json`
+  );
+  let prev = null;
+  try {
+    prev = JSON.parse(await fs.readFile(file, "utf8"));
+  } catch {
+    // premier passage : pas encore de repli
+  }
+  const ageDays = prev ? (Date.now() - Date.parse(prev.savedAt)) / 86400000 : Infinity;
+  if (prev && ageDays <= 60 && fresh.length < prev.items.length * 0.7) {
+    console.warn(
+      `[Commerces repli] ${source} : ${fresh.length} frais, repli sur ${prev.items.length} du ${prev.savedAt.slice(0, 10)}`
+    );
+    return prev.items;
+  }
+  if (fresh.length > 0) {
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    await fs.writeFile(
+      file,
+      JSON.stringify({ savedAt: new Date().toISOString(), items: fresh }) + "\n",
+      "utf8"
+    );
+  }
+  console.log(`[Commerces] ${source} : ${fresh.length} fiches fraîches`);
+  return fresh;
 }
 
 async function runOverpassQuery(endpoints, query, label, cacheNamespace, timeoutSec) {
@@ -815,10 +848,12 @@ export async function collectCommerces(deptCode, communesBase) {
       .filter(([k]) => Boolean(k))
   );
 
-  const [sireneItems, osmItems] = await Promise.all([
+  const [sireneFresh, osmFresh] = await Promise.all([
     fetchSireneCommerces(cfg, cleanDept, communesBase, communesByCode),
     fetchOsmCommerces(cfg, endpoints, cleanDept, communesBase, communesByCode),
   ]);
+  const sireneItems = await withLastGood("sirene", cleanDept, sireneFresh);
+  const osmItems = await withLastGood("osm", cleanDept, osmFresh);
 
   const deduped = [];
   const indexByExactKey = new Map();
