@@ -3,7 +3,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { cleanText, normalizeKeyPart } from "./formatters.mjs";
 
-const DEFAULT_CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
+const DEFAULT_CACHE_DIR = path.resolve(
+  process.env.TERRITOIRE_CACHE_DIR || path.join(process.cwd(), ".cache", "territoire")
+);
 
 export function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -94,7 +96,14 @@ export async function fetchWithRetry(
         const err = new Error(`${label} HTTP ${res.status}`);
         if (retryable && attempt < retries) {
           lastError = err;
-          await sleep(1500 * attempt);
+          const retryAfter = Number(res.headers.get("retry-after")) * 1000;
+          const delay =
+            Number.isFinite(retryAfter) && retryAfter > 0
+              ? retryAfter
+              : 3000 * 2 ** (attempt - 1);
+          const cappedDelay = Math.min(delay, 30000) + Math.floor(Math.random() * 500);
+          console.warn(`${label} HTTP ${res.status} : nouvel essai dans ${cappedDelay} ms`);
+          await sleep(cappedDelay);
           continue;
         }
         throw err;
