@@ -36,6 +36,7 @@ jobs:
     timeout-minutes: 240
     env:
       TERRITOIRE_CACHE_DIR: ${{ github.workspace }}/.cache/territoire
+      TERRITOIRE_SNAPSHOT_ROOT: ${{ github.workspace }}/public/data
     outputs:
       pushed: ${{ steps.publish.outputs.pushed }}
     steps:
@@ -147,6 +148,7 @@ jobs:
 
       - name: Vérifier les exports DATAtourisme dans TERRITOIRE_CACHE_DIR
         if: steps.targets.outputs.depts != ''
+        shell: bash
         env:
           DEPT_LIST: ${{ steps.targets.outputs.depts }}
         run: |
@@ -167,8 +169,9 @@ jobs:
 
       - name: Enrichir les téléphones Tourisme
         if: steps.targets.outputs.depts != ''
+        shell: bash
         env:
-          DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
+          DATOURISME_API_KEY: ${{ secrets.DATOURISME_API_KEY }}
           DEPT_LIST: ${{ steps.targets.outputs.depts }}
         run: |
           ENABLED_DEPTS=" $(python3 -c 'import json; cfg=json.load(open("src/config/territoire.config.json", encoding="utf-8")); print(" ".join(str(d) for d in cfg.get("departments", {}).get("enabled", [])))') "
@@ -178,35 +181,32 @@ jobs:
             python3 scripts/territoire/verify-tourisme-phones.py "$d" HEAD
           done
 
-      - name: Exporter les suggestions Supabase validées
+      - name: Enrichir et vérifier les téléphones (toutes catégories)
         if: steps.targets.outputs.depts != ''
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          TERRITOIRE_SNAPSHOT_ROOT: public/data
-        run: python3 scripts/territoire/export-suggestions.py ${{ steps.targets.outputs.depts }}
-
-      - name: Enrichir et vérifier les téléphones Commerces
-        if: steps.targets.outputs.depts != ''
+        shell: bash
         env:
           DEPT_LIST: ${{ steps.targets.outputs.depts }}
           TERRITOIRE_DEPT: ${{ steps.targets.outputs.depts }}
-          TERRITOIRE_SNAPSHOT_ROOT: public/data
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           set -o pipefail
           python3 scripts/territoire/enrich-commerces-phones.py ${{ steps.targets.outputs.depts }} | tee /tmp/enrich.log
           if grep -q "total=0," /tmp/enrich.log; then
-            echo "::warning::Aucun commerce lu : vérifier le dossier des snapshots"
+            echo "::warning::Aucun service lu : vérifier le dossier des snapshots"
           fi
           python3 scripts/territoire/verify-commerces-phones.py ${{ steps.targets.outputs.depts }}
 
       - name: Appliquer les overrides validés (toutes catégories)
         if: steps.targets.outputs.depts != ''
+        shell: bash
         env:
           DEPT_LIST: ${{ steps.targets.outputs.depts }}
         run: |
           for d in $DEPT_LIST; do
-            python3 scripts/territoire/apply-overrides.py "$d" || echo "::warning::Overrides en échec ($d)"
+            if [ -f scripts/territoire/apply-overrides.py ]; then
+              python3 scripts/territoire/apply-overrides.py "$d" || echo "::warning::Overrides en échec ($d)"
+            fi
           done
 
       - name: Contrôler 80415.json avant publication
@@ -267,6 +267,7 @@ jobs:
 
       - name: Publier les mises à jour sur le dépôt
         id: publish
+        shell: bash
         env:
           DEPT_LABEL: ${{ steps.targets.outputs.depts || inputs.departements || 'all' }}
         run: |
@@ -287,6 +288,7 @@ jobs:
 
       - name: Déclencher le déploiement GitHub Pages
         if: steps.publish.outputs.pushed == 'true'
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.DEPLOY_WORKFLOW_TOKEN }}
         run: |
