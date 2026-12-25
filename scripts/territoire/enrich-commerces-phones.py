@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enrichissement prudent des téléphones pour la catégorie Commerces de proximité."""
+"""Enrichissement prudent des téléphones commun à toutes les catégories."""
 
 from __future__ import annotations
 
@@ -9,7 +9,10 @@ import math
 import os
 import re
 import sys
+import time
 import unicodedata
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -18,6 +21,10 @@ from typing import Any
 DEFAULT_TERRITOIRE_CONFIG = Path("src/config/territoire.config.json")
 DEFAULT_COMMERCES_CONFIG = Path("src/config/commerces.config.json")
 DEFAULT_CACHE_DIR = Path(".cache/territoire")
+OVERPASS_ENDPOINTS = (
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+)
 
 
 def load_json(path: Path, label: str) -> dict[str, Any]:
@@ -43,7 +50,7 @@ def resolve_configs() -> tuple[dict[str, Any], dict[str, Any]]:
     phone_cfg = commerces_cfg.get("phoneEnrichment")
     if not isinstance(phone_cfg, dict):
         raise ValueError(
-            "Configuration commerces invalide : 'phoneEnrichment' manquant."
+            "Configuration invalide : 'phoneEnrichment' manquant."
         )
     return territoire_cfg, commerces_cfg
 
@@ -107,10 +114,10 @@ def haversine_meters(lat1: float, lon1: float, lat2: float, lon2: float) -> floa
     return 2 * r * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
 
-def is_commerce_service(srv: dict[str, Any], commerce_label: str) -> bool:
+def is_eligible_service(srv: dict[str, Any]) -> bool:
     cat = str(srv.get("categorie") or "").strip().lower()
-    col = str(srv.get("collecteur") or "").strip().lower()
-    return cat == commerce_label.lower() or col == "commerces"
+    # On évite de réécrire les numéros courts dédiés (ex: 3631 La Poste) si non demandés
+    return cat != "la poste"
 
 
 def extract_records_from_payload(payload: Any) -> list[dict[str, Any]]:
@@ -124,10 +131,134 @@ def extract_records_from_payload(payload: Any) -> list[dict[str, Any]]:
     return []
 
 
+def ensure_osm_cache(cache_dir: Path, dept: str, ttl_days: float = 7.0) -> None:
+    if os.environ.get("TERRITOIRE_SKIP_OSM", "").strip() == "1":
+        return
+    d = dept.lower()
+    osm_path = cache_dir / "osm" / f"osm-{d}-raw.json"
+    if osm_path.exists():
+        age_s = time.time() - osm_path.stat().st_mtime
+        if age_s < ttl_days * 86400:
+            return
+
+    query = f"""
+[out:json][timeout:60];
+area["ISO3166-2"="FR-{dept.upper()}"][admin_level=6]->.dept;
+(
+  node["phone"]["name"](area.dept);
+  way["phone"]["name"](area.dept);
+  node["contact:phone"]["name"](area.dept);
+  way["contact:phone"]["name"](area.dept);
+);
+out center tags;
+""".strip()
+    body = urllib.parse.urlencode({"data": query}).encode("utf-8")
+    payload: dict[str, Any] | None = None
+    for endpoint in OVERPASS_ENDPOINTS:
+        for attempt in range(1, 3):
+            try:
+                req = urllib.request.Request(
+                    endpoint,
+                    data=body,
+                    headers={
+                        "User-Agent": "ToutPresTerritoire/0.3",
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                )
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    payload = json.load(resp)
+                break
+            except Exception as exc:
+                print(
+                    f"[enrich-phones] OSM {endpoint} essai {attempt}/2 ({dept}) : {exc}",
+                    file=sys.stderr,
+                )
+                time.sleep(2 * attempt)
+        if payload is not None:
+            break
+
+    if not payload:
+        return
+
+    records: list[dict[str, Any]] = []
+    for el in payload.get("elements") or []:
+        if not isinstance(el, dict):
+            continue
+        tags = el.get("tags") if isinstance(el.get("tags"), dict) else {}
+        name = str(tags.get("name") or "").strip()
+        phone = str(tags.get("phone") or tags.get("contact:phone") or "").strip()
+        if not name or not phone:
+            continue
+        center = el.get("center") if isinstance(el.get("center"), dict) else {}
+        lat = el.get("lat") if el.get("lat") is not None else center.get("lat")
+        lon = el.get("lon") if el.get("lon") is not None else center.get("lon")
+        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+            continue
+        records.append({
+            "nom": name,
+            "telephone": phone,
+            "latitude": float(lat),
+            "longitude": float(lon),
+            "siret": tags.get("ref:FR:SIRET") or tags.get("siret"),
+            "source": "osm-overpass",
+        })
+
+    osm_path.parent.mkdir(parents=True, exist_ok=True)
+    osm_path.write_text(
+        json.dumps({"records": records}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def ensure_supabase_suggestions_cache(cache_dir: Path, dept: str) -> None:
+    base = os.environ.get("SUPABASE_URL", "").strip()
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    if not (base and key):
+        return
+    out_path = cache_dir / "commerces" / f"suggestions-validees-{dept.lower()}.json"
+    query = urllib.parse.urlencode({
+        "select": "id_service,nom_service,commune_insee,telephone,updated_at",
+        "dept": f"eq.{dept.upper()}",
+        "statut": "eq.validee",
+        "telephone": "not.is.null",
+        "order": "updated_at.desc",
+        "limit": "1000",
+    })
+    try:
+        req = urllib.request.Request(
+            f"{base.rstrip('/')}/rest/v1/territoire_suggestions?{query}",
+            headers={"apikey": key, "Authorization": f"Bearer {key}"},
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            rows = json.load(resp)
+        records, seen = [], set()
+        for row in rows or []:
+            sid = str(row.get("id_service") or "")
+            m = re.search(r"(?:siret:|sirene-commerce-)(\d{14})", sid)
+            siret = m.group(1) if m else None
+            ident = siret or sid
+            if not ident or ident in seen:
+                continue
+            seen.add(ident)
+            records.append({
+                "siret": siret,
+                "codeInsee": row.get("commune_insee"),
+                "nom": row.get("nom_service"),
+                "telephone": row.get("telephone"),
+                "source": "suggestion-validee",
+            })
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(
+            json.dumps({"records": records}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    except Exception as exc:
+        print(f"[enrich-phones] suggestions Supabase ({dept}) ignorées : {exc}", file=sys.stderr)
+
+
 def collect_donor_phones(
     communes: list[dict[str, Any]],
     donor_records: list[dict[str, Any]],
-    commerce_label: str,
     phone_re: re.Pattern[str],
 ) -> tuple[dict[str, list[tuple[str, str]]], dict[str, list[dict[str, Any]]]]:
     by_siret: dict[str, list[tuple[str, str]]] = {}
@@ -150,17 +281,16 @@ def collect_donor_phones(
             entries = by_siret.setdefault(clean_siret, [])
             if (formatted, source_name) not in entries:
                 entries.append((formatted, source_name))
-        clean_insee = str(insee or "").strip()
-        if clean_insee:
-            by_commune.setdefault(clean_insee, []).append(
-                {
-                    "nom": norm_text(nom),
-                    "lat": lat,
-                    "lon": lon,
-                    "phone": formatted,
-                    "source": source_name,
-                }
-            )
+        clean_insee = str(insee or "").strip() or "*"
+        by_commune.setdefault(clean_insee, []).append(
+            {
+                "nom": norm_text(nom),
+                "lat": lat,
+                "lon": lon,
+                "phone": formatted,
+                "source": source_name,
+            }
+        )
 
     for rec in donor_records:
         tags = rec.get("tags") if isinstance(rec.get("tags"), dict) else {}
@@ -216,17 +346,16 @@ def collect_donor_phones(
                 srv.get("telephone"),
                 src_type,
             )
-            if is_commerce_service(srv, commerce_label):
-                for sec in srv.get("telephonesSecondaires") or []:
-                    register(
-                        srv.get("siret"),
-                        srv.get("implantationCommuneInsee") or srv.get("codeInsee") or insee,
-                        srv.get("nomCommercial") or srv.get("nom") or "",
-                        srv.get("latitude"),
-                        srv.get("longitude"),
-                        sec,
-                        f"{src_type}:secondaire",
-                    )
+            for sec in srv.get("telephonesSecondaires") or []:
+                register(
+                    srv.get("siret"),
+                    srv.get("implantationCommuneInsee") or srv.get("codeInsee") or insee,
+                    srv.get("nomCommercial") or srv.get("nom") or "",
+                    srv.get("latitude"),
+                    srv.get("longitude"),
+                    sec,
+                    f"{src_type}:secondaire",
+                )
 
     return by_siret, by_commune
 
@@ -259,7 +388,7 @@ def find_unambiguous_geo_phone(
     max_dist_m: float,
     phone_re: re.Pattern[str],
 ) -> tuple[str | None, str | None, str | None]:
-    candidates = by_commune.get(insee, [])
+    candidates = by_commune.get(insee, []) + by_commune.get("*", [])
     if not candidates:
         return None, None, None
 
@@ -336,6 +465,9 @@ def enrich_dept(
     if mode == "missing":
         return None
 
+    ensure_supabase_suggestions_cache(cache_dir, dept)
+    ensure_osm_cache(cache_dir, dept)
+
     phone_cfg = commerces_cfg["phoneEnrichment"]
     phone_re = re.compile(
         str(phone_cfg.get("frenchPhonePattern") or r"^(?:\+33|0033|0)[1-9]\d{8}$")
@@ -343,29 +475,25 @@ def enrich_dept(
     overwrite_valid = bool(phone_cfg.get("overwriteExistingValid", False))
     keep_secondary = bool(phone_cfg.get("keepSecondaryPhones", True))
     max_dist_m = float(phone_cfg.get("maxGeoDistanceMetersForMatch", 60))
-    commerce_label = str(
-        commerces_cfg.get("category", {}).get("label") or "Commerces de proximité"
-    )
 
     communes_docs = [doc for _, doc in targets]
     donor_records = load_donor_cache_records(cache_dir, dept)
-    by_siret, by_commune = collect_donor_phones(
-        communes_docs, donor_records, commerce_label, phone_re
-    )
+    by_siret, by_commune = collect_donor_phones(communes_docs, donor_records, phone_re)
 
-    total_commerces = 0
+    total_services = 0
     already_valid = 0
     enriched_count = 0
     rejected_ambiguous = 0
     secondary_added = 0
+    by_category: dict[str, int] = {}
     modified_files: set[Path] = set()
 
     for file_path, commune in targets:
         insee = str(commune.get("insee") or "").strip()
         for srv in commune.get("services") or []:
-            if not isinstance(srv, dict) or not is_commerce_service(srv, commerce_label):
+            if not isinstance(srv, dict) or not is_eligible_service(srv):
                 continue
-            total_commerces += 1
+            total_services += 1
 
             current_phone = normalize_phone_fr(srv.get("telephone"), phone_re)
             if current_phone and not overwrite_valid:
@@ -430,6 +558,8 @@ def enrich_dept(
                     provenance.append(entry)
                 srv["phoneSources"] = provenance
                 enriched_count += 1
+                cat = str(srv.get("categorie") or "Autre")
+                by_category[cat] = by_category.get(cat, 0) + 1
                 modified_files.add(file_path)
 
     if mode == "monolith" and monolith_snap is not None and modified_files:
@@ -449,16 +579,17 @@ def enrich_dept(
         "dept": dept,
         "mode": mode,
         "filesUpdated": len(modified_files),
-        "totalCommerces": total_commerces,
+        "totalCommerces": total_services,
         "alreadyValid": already_valid,
         "enriched": enriched_count,
+        "enrichedByCategory": by_category,
         "secondaryAdded": secondary_added,
         "rejectedAmbiguous": rejected_ambiguous,
     }
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Enrichissement téléphones Commerces")
+    parser = argparse.ArgumentParser(description="Enrichissement téléphones multi-catégories")
     parser.add_argument("depts", nargs="*", help="Codes départements cibles")
     args = parser.parse_args()
 
