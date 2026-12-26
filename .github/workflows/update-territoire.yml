@@ -174,6 +174,12 @@ jobs:
           DATOURISME_API_KEY: ${{ secrets.DATOURISME_API_KEY }}
           DEPT_LIST: ${{ steps.targets.outputs.depts }}
         run: |
+          if [ -z "${DATOURISME_API_KEY:-}" ]; then
+            echo "::warning::DATATOURISME_API_KEY vide côté runner"
+          else
+            echo "DATATOURISME_API_KEY présente (longueur=${#DATATOURISME_API_KEY})"
+          fi
+
           ENABLED_DEPTS=" $(python3 -c 'import json; cfg=json.load(open("src/config/territoire.config.json", encoding="utf-8")); print(" ".join(str(d) for d in cfg.get("departments", {}).get("enabled", [])))') "
           for d in $DEPT_LIST; do
             case "$ENABLED_DEPTS" in *" $d "*) ;; *) continue ;; esac
@@ -265,7 +271,7 @@ jobs:
             console.log(`Validation JSON OK (${dirs.length} département(s) vérifié(s)).`);
           '
 
-      - name: Garde-fou anti-régression téléphones Tourisme
+      - name: Garde-fou anti-régression téléphones (collecteurs majeurs)
         if: steps.targets.outputs.depts != ''
         shell: bash
         env:
@@ -277,17 +283,20 @@ jobs:
           import os
           import subprocess
 
-          def count_tourisme_phones(ref: str | None, dept: str) -> int:
+          TARGETS = ("tourisme", "decheteries", "mobilite", "commerces")
+
+          def count_phones(ref: str | None, dept: str) -> dict[str, int]:
               dept_lc = dept.lower()
+              counts = {k: 0 for k in TARGETS}
               if ref is None:
                   files = glob.glob(f"public/data/dept-{dept_lc}/communes/*.json")
-                  total = 0
                   for p in files:
                       data = json.loads(open(p, encoding="utf-8").read())
                       for s in data.get("services") or []:
-                          if s.get("collecteur") == "tourisme" and str(s.get("telephone") or "").strip():
-                              total += 1
-                  return total
+                          col = s.get("collecteur")
+                          if col in counts and str(s.get("telephone") or "").strip():
+                              counts[col] += 1
+                  return counts
               try:
                   out = subprocess.check_output(
                       ["git", "ls-tree", "-r", "--name-only", ref, f"public/data/dept-{dept_lc}/communes"],
@@ -295,24 +304,30 @@ jobs:
                       stderr=subprocess.DEVNULL,
                   )
               except subprocess.CalledProcessError:
-                  return 0
-              total = 0
+                  return counts
               for p in out.splitlines():
                   if not p.endswith(".json"):
                       continue
                   raw = subprocess.check_output(["git", "show", f"{ref}:{p}"], text=True)
                   data = json.loads(raw)
                   for s in data.get("services") or []:
-                      if s.get("collecteur") == "tourisme" and str(s.get("telephone") or "").strip():
-                          total += 1
-              return total
+                      col = s.get("collecteur")
+                      if col in counts and str(s.get("telephone") or "").strip():
+                          counts[col] += 1
+              return counts
 
+          failures = []
           for dept in (os.environ.get("DEPT_LIST") or "").split():
-              before = count_tourisme_phones("HEAD", dept)
-              after = count_tourisme_phones(None, dept)
-              if before > 0 and after < before * 0.85:
-                  raise SystemExit(f"::error::Régression téléphones tourisme dept={dept}: {before} -> {after}")
-              print(f"[Garde-fou tourisme] dept={dept}: {before} -> {after}")
+              before = count_phones("HEAD", dept)
+              after = count_phones(None, dept)
+              for col in TARGETS:
+                  b, a = before[col], after[col]
+                  if b > 0 and a < b * 0.85:
+                      failures.append(f"{dept}/{col}: {b} -> {a}")
+                  print(f"[Garde-fou phones] dept={dept} {col}: {b} -> {a}")
+
+          if failures:
+              raise SystemExit("::error::Régression téléphones détectée : " + ", ".join(failures))
           EOF
 
       - name: Publier les mises à jour sur le dépôt
