@@ -26,13 +26,20 @@ CACHE = Path(os.environ.get("TERRITOIRE_CACHE_DIR") or ".cache/territoire")
 TTL = float(os.environ.get("TERRITOIRE_PHONES_CACHE_HOURS", "144")) * 3600
 API = "https://api.datatourisme.fr/v1/catalog"
 UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
-BAD_SITE_RE = re.compile(r"^https?://(?:[\w-]+\.)?(?:schema\.org|purl\.org|w3\.org|xmlns\.com)(?:[/#?]|$)|^https?://(?:data\.|www\.)?datatourisme(?:\.gouv)?\.fr/", re.I)
+BAD_SITE_RE = re.compile(
+    r"^https?://(?:[\w-]+\.)?(?:schema\.org|purl\.org|w3\.org|xmlns\.com)(?:[/#?]|$)"
+    r"|^https?://(?:data\.|www\.)?datatourisme(?:\.gouv)?\.fr/",
+    re.I,
+)
 PHONE_RE = re.compile(r"(?<!\d)(?:(?:\+|00)\s*33\s*(?:\(0\))?|0)\s*[1-9](?:[\s.\-]*\d{2}){4}(?!\d)")
-STOP = set("le la les l de du des d a au aux en et sur sous sarl sas eurl hotel camping gite gites chambre chambres hote hotes auberge restaurant office tourisme maison meuble residence".split())
+STOP = set(
+    "le la les l de du des d a au aux en et sur sous sarl sas eurl hotel camping gite gites "
+    "chambre chambres hote hotes auberge restaurant office tourisme maison meuble residence".split()
+)
 
 
 def resolve_data_root() -> Path:
-    explicit = os.environ.get("TERRITOIRE_DATA_DIR")
+    explicit = os.environ.get("TERRITOIRE_DATA_DIR") or os.environ.get("TERRITOIRE_SNAPSHOT_ROOT")
     if explicit:
         return Path(explicit)
     for candidate in ("public/data", "Public/data"):
@@ -52,7 +59,7 @@ def phone_fr(raw: object) -> str | None:
     elif d.startswith("33"):
         d = d[2:]
     d = d if d.startswith("0") and len(d) == 10 else "0" + d
-    return " ".join(d[i:i + 2] for i in range(0, 10, 2)) if len(d) == 10 else None
+    return " ".join(d[i : i + 2] for i in range(0, 10, 2)) if len(d) == 10 else None
 
 
 def words(name: object) -> frozenset[str]:
@@ -96,17 +103,28 @@ def http_json(url: str, headers=None, data=None, tries=4):
 
 def cached(name: str, loader) -> list[dict]:
     path = CACHE / name
-    if path.exists() and time.time() - json.loads(path.read_text("utf-8"))["at"] < TTL:
-        return json.loads(path.read_text("utf-8"))["items"]
+    if path.exists():
+        try:
+            payload = json.loads(path.read_text("utf-8"))
+            items = payload.get("items") or []
+            if time.time() - float(payload.get("at") or 0) < TTL:
+                return items
+        except Exception:
+            items = []
+    else:
+        items = []
+
     try:
-        items = loader()
-        if not items:
+        fresh = loader()
+        if not fresh:
             raise ValueError("réponse vide")
-        save(path, {"at": time.time(), "items": items}, indent=None)
-        return items
+        save(path, {"at": time.time(), "items": fresh}, indent=None)
+        return fresh
     except Exception as e:
         print(f"::warning::{name} indisponible ({e})")
-        return json.loads(path.read_text("utf-8"))["items"] if path.exists() else []
+        if items:
+            print(f"[Cache repli] Réutilisation de {path} ({len(items)} entrées)")
+        return items
 
 
 def save(path: Path, data, indent=2) -> None:
@@ -126,6 +144,28 @@ def walk(node):
             yield from walk(v)
 
 
+def extract_geo(node) -> tuple[object, object]:
+    if isinstance(node, dict):
+        geo = node.get("geo")
+        if isinstance(geo, list) and geo:
+            geo = geo[0]
+        if isinstance(geo, dict):
+            lat = geo.get("lat") if geo.get("lat") is not None else geo.get("latitude")
+            lon = geo.get("lon") if geo.get("lon") is not None else geo.get("longitude")
+            if lat is not None and lon is not None:
+                return lat, lon
+        for v in node.values():
+            lat, lon = extract_geo(v)
+            if lat is not None and lon is not None:
+                return lat, lon
+    elif isinstance(node, list):
+        for v in node:
+            lat, lon = extract_geo(v)
+            if lat is not None and lon is not None:
+                return lat, lon
+    return None, None
+
+
 def first_phone(node) -> str | None:
     for k, v in walk(node):
         if k.split(":")[-1].split("/")[-1] == "telephone":
@@ -136,11 +176,12 @@ def first_phone(node) -> str | None:
 
 
 def load_datatourisme(dept: str) -> list[dict]:
-    key = os.environ.get("DATATOURISME_API_KEY")
+    key = (os.environ.get("DATATOURISME_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("DATATOURISME_API_KEY absente")
     url = API + "?" + urllib.parse.urlencode({
-        "page_size": 100, "lang": "fr",
+        "page_size": 100,
+        "lang": "fr",
         "fields": "uuid,uri,label,isLocatedAt.geo,hasContact,hasCommunicationContact,hasBookingContact",
         "filters": f"isLocatedAt.address.hasAddressCity.isPartOfDepartment.insee[eq]={dept}",
     })
@@ -148,17 +189,26 @@ def load_datatourisme(dept: str) -> list[dict]:
     while url:
         page = http_json(url, {"X-API-Key": key})
         for o in page.get("objects") or []:
-            tel = next((p for f in ("hasContact", "hasCommunicationContact", "hasBookingContact")
-                        if (p := first_phone(o.get(f)))), None)
-            geo = dict(walk(o.get("isLocatedAt")))
+            tel = next(
+                (p for f in ("hasContact", "hasCommunicationContact", "hasBookingContact")
+                 if (p := first_phone(o.get(f)))),
+                None,
+            )
+            lat, lon = extract_geo(o.get("isLocatedAt"))
             label = o.get("label")
             if isinstance(label, dict):
                 label = next(iter(label.values()), "")
             if isinstance(label, list):
                 label = label[0] if label else ""
             if tel and o.get("uuid"):
-                out.append({"id": o["uuid"].lower(), "uri": o.get("uri"), "nom": label, "tel": tel,
-                            "lat": geo.get("latitude"), "lon": geo.get("longitude")})
+                out.append({
+                    "id": o["uuid"].lower(),
+                    "uri": o.get("uri"),
+                    "nom": label,
+                    "tel": tel,
+                    "lat": lat,
+                    "lon": lon,
+                })
         nxt = (page.get("meta") or {}).get("next")
         url = None
         if nxt:
@@ -183,24 +233,43 @@ def load_osm(dept: str) -> list[dict]:
         tel = phone_fr(t.get("phone") or t.get("contact:phone"))
         if tel and t.get("name"):
             c = el.get("center") or el
-            out.append({"id": f"{el['type']}/{el['id']}", "nom": t["name"], "tel": tel,
-                        "lat": c.get("lat"), "lon": c.get("lon")})
+            out.append({
+                "id": f"{el['type']}/{el['id']}",
+                "nom": t["name"],
+                "tel": tel,
+                "lat": c.get("lat"),
+                "lon": c.get("lon"),
+            })
+    print(f"[OSM Tourisme] {len(out)} POI avec téléphone (dept {dept})")
     return out
 
 
 def find(srv: dict, dt_items: list, dt_by_id: dict, osm_items: list):
     def trace(kind, ident, url, conf, how):
-        return {"type": kind, "id": ident, "url": url, "champ": "telephone",
-                "confiance": conf, "methode": how, "dateConsultation": TODAY}
+        return {
+            "type": kind,
+            "id": ident,
+            "url": url,
+            "champ": "telephone",
+            "confiance": conf,
+            "methode": how,
+            "dateConsultation": TODAY,
+        }
 
     for s in [srv.get("source") or {}, *(srv.get("sources") or [])]:
-        if s.get("type") == "datatourisme" and (m := UUID_RE.search(str(s.get("id") or ""))):
+        if isinstance(s, dict) and s.get("type") == "datatourisme" and (m := UUID_RE.search(str(s.get("id") or ""))):
             if hit := dt_by_id.get(m.group(0).lower()):
                 return hit["tel"], trace("datatourisme-api", hit["id"], hit["uri"], "elevee", "uuid")
-    for items, kind, radius, strict in ((dt_items, "datatourisme-api", 150, True), (osm_items, "openstreetmap", 75, False)):
-        hits = [h for h in items
-                if meters(srv.get("latitude"), srv.get("longitude"), h["lat"], h["lon"]) <= radius
-                and same_name(srv.get("nom"), h["nom"], strict)]
+
+    for items, kind, radius, strict in (
+        (dt_items, "datatourisme-api", 150, True),
+        (osm_items, "openstreetmap", 75, False),
+    ):
+        hits = [
+            h for h in items
+            if meters(srv.get("latitude"), srv.get("longitude"), h["lat"], h["lon"]) <= radius
+            and same_name(srv.get("nom"), h["nom"], strict)
+        ]
         if len({h["tel"] for h in hits}) == 1:
             h = hits[0]
             url = h.get("uri") or f"https://www.openstreetmap.org/{h['id']}"
@@ -222,14 +291,20 @@ def main() -> int:
         data = json.loads(path.read_text("utf-8"))
         dirty = False
         for srv in data.get("services") or []:
-            if BAD_SITE_RE.match(str(srv.get("siteWeb") or "").strip()):
-                srv["siteWeb"], dirty, cleaned = None, True, cleaned + 1
-            if srv.get("collecteur") != "tourisme" or str(srv.get("telephone") or "").strip():
+            if not isinstance(srv, dict) or srv.get("collecteur") != "tourisme":
+                continue
+            site = str(srv.get("siteWeb") or "").strip()
+            if site and BAD_SITE_RE.match(site):
+                srv["siteWeb"] = None
+                dirty = True
+                cleaned += 1
+            if str(srv.get("telephone") or "").strip():
                 continue
             if found := find(srv, dt_items, dt_by_id, osm_items):
                 srv["telephone"] = found[0]
                 srv["sources"] = [*(srv.get("sources") or []), found[1]]
-                dirty, added = True, added + 1
+                dirty = True
+                added += 1
             else:
                 missing += 1
         if dirty:
