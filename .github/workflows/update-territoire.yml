@@ -197,6 +197,94 @@ jobs:
           fi
           python3 scripts/territoire/verify-commerces-phones.py ${{ steps.targets.outputs.depts }}
 
+      - name: Préserver les téléphones existants (mobilite, commerces)
+        if: steps.targets.outputs.depts != ''
+        shell: bash
+        env:
+          DEPT_LIST: ${{ steps.targets.outputs.depts }}
+        run: |
+          python3 - << 'EOF'
+          import glob
+          import json
+          import os
+          import re
+          import subprocess
+          import unicodedata
+
+          TARGETS = ("mobilite", "commerces")
+
+          def norm(v: object) -> str:
+              s = unicodedata.normalize("NFD", str(v or "").lower())
+              s = "".join(c for c in s if not unicodedata.combining(c))
+              return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+          def srv_keys(s: dict) -> list[str]:
+              col = str(s.get("collecteur") or "").strip().lower()
+              keys = []
+              for field in ("id", "siret", "siren"):
+                  val = str(s.get(field) or "").strip().lower()
+                  if val:
+                      keys.append(f"{col}:{field}:{val}")
+              nom = norm(s.get("nom"))
+              if nom:
+                  keys.append(f"{col}:nom:{nom}")
+              return keys
+
+          for dept in (os.environ.get("DEPT_LIST") or "").split():
+              dept_lc = dept.lower()
+              restored = 0
+              files_touched = 0
+              for path in sorted(glob.glob(f"public/data/dept-{dept_lc}/communes/*.json")):
+                  try:
+                      old_raw = subprocess.check_output(
+                          ["git", "show", f"HEAD:{path}"],
+                          text=True,
+                          stderr=subprocess.DEVNULL,
+                      )
+                  except subprocess.CalledProcessError:
+                      continue
+
+                  old_data = json.loads(old_raw)
+                  old_map: dict[str, str] = {}
+                  for osrv in old_data.get("services") or []:
+                      if osrv.get("collecteur") not in TARGETS:
+                          continue
+                      tel = str(osrv.get("telephone") or "").strip()
+                      if not tel:
+                          continue
+                      for k in srv_keys(osrv):
+                          old_map.setdefault(k, tel)
+
+                  if not old_map:
+                      continue
+
+                  new_data = json.loads(open(path, encoding="utf-8").read())
+                  dirty = False
+                  for nsrv in new_data.get("services") or []:
+                      if nsrv.get("collecteur") not in TARGETS:
+                          continue
+                      if str(nsrv.get("telephone") or "").strip():
+                          continue
+                      for k in srv_keys(nsrv):
+                          if k in old_map:
+                              nsrv["telephone"] = old_map[k]
+                              srcs = nsrv.get("phoneSources") or []
+                              if not any(isinstance(x, dict) and x.get("source") == "preserve-head" for x in srcs):
+                                  srcs.append({"source": "preserve-head", "champ": "telephone"})
+                              nsrv["phoneSources"] = srcs
+                              dirty = True
+                              restored += 1
+                              break
+
+                  if dirty:
+                      with open(path, "w", encoding="utf-8") as f:
+                          json.dump(new_data, f, ensure_ascii=False, indent=2)
+                          f.write("\n")
+                      files_touched += 1
+
+              print(f"[Preserve HEAD] dept={dept} : +{restored} téléphones restaurés ({files_touched} fichiers)")
+          EOF
+
       - name: Appliquer les overrides validés (toutes catégories)
         if: steps.targets.outputs.depts != ''
         shell: bash
