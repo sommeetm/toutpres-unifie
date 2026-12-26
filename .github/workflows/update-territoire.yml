@@ -265,6 +265,56 @@ jobs:
             console.log(`Validation JSON OK (${dirs.length} département(s) vérifié(s)).`);
           '
 
+      - name: Garde-fou anti-régression téléphones Tourisme
+        if: steps.targets.outputs.depts != ''
+        shell: bash
+        env:
+          DEPT_LIST: ${{ steps.targets.outputs.depts }}
+        run: |
+          python3 - << 'EOF'
+          import glob
+          import json
+          import os
+          import subprocess
+
+          def count_tourisme_phones(ref: str | None, dept: str) -> int:
+              dept_lc = dept.lower()
+              if ref is None:
+                  files = glob.glob(f"public/data/dept-{dept_lc}/communes/*.json")
+                  total = 0
+                  for p in files:
+                      data = json.loads(open(p, encoding="utf-8").read())
+                      for s in data.get("services") or []:
+                          if s.get("collecteur") == "tourisme" and str(s.get("telephone") or "").strip():
+                              total += 1
+                  return total
+              try:
+                  out = subprocess.check_output(
+                      ["git", "ls-tree", "-r", "--name-only", ref, f"public/data/dept-{dept_lc}/communes"],
+                      text=True,
+                      stderr=subprocess.DEVNULL,
+                  )
+              except subprocess.CalledProcessError:
+                  return 0
+              total = 0
+              for p in out.splitlines():
+                  if not p.endswith(".json"):
+                      continue
+                  raw = subprocess.check_output(["git", "show", f"{ref}:{p}"], text=True)
+                  data = json.loads(raw)
+                  for s in data.get("services") or []:
+                      if s.get("collecteur") == "tourisme" and str(s.get("telephone") or "").strip():
+                          total += 1
+              return total
+
+          for dept in (os.environ.get("DEPT_LIST") or "").split():
+              before = count_tourisme_phones("HEAD", dept)
+              after = count_tourisme_phones(None, dept)
+              if before > 0 and after < before * 0.85:
+                  raise SystemExit(f"::error::Régression téléphones tourisme dept={dept}: {before} -> {after}")
+              print(f"[Garde-fou tourisme] dept={dept}: {before} -> {after}")
+          EOF
+
       - name: Publier les mises à jour sur le dépôt
         id: publish
         shell: bash
