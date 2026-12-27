@@ -103,7 +103,7 @@ const GEO_ID = "ma-position";
 const SEARCH_ID = "commune-recherche";
 const PORTAL_ID = "commune-portail";
 
-const COMMUNES_REPERES_PICARDIE: SpotTarget[] = [
+const COMMUNES_REPERES_HDF: SpotTarget[] = [
   // Somme (80)
   { id: "amiens-80", nom: "Amiens", dept: "80", zone: "Somme (80) • Centre & Vallée de Somme", lat: 49.8941, lon: 2.2958 },
   { id: "abbeville-80", nom: "Abbeville", dept: "80", zone: "Somme (80) • Picardie Maritime", lat: 50.1058, lon: 1.8358 },
@@ -127,6 +127,22 @@ const COMMUNES_REPERES_PICARDIE: SpotTarget[] = [
   { id: "chateau-thierry-02", nom: "Château-Thierry", dept: "02", zone: "Aisne (02) • Sud de l'Aisne", lat: 49.0461, lon: 3.4033 },
   { id: "chauny-02", nom: "Chauny", dept: "02", zone: "Aisne (02) • Chaunois", lat: 49.6156, lon: 3.2194 },
   { id: "hirson-02", nom: "Hirson", dept: "02", zone: "Aisne (02) • Thiérache", lat: 49.9214, lon: 4.0842 },
+
+  // Nord (59)
+  { id: "lille-59", nom: "Lille", dept: "59", zone: "Nord (59) • Métropole lilloise", lat: 50.6292, lon: 3.0573 },
+  { id: "dunkerque-59", nom: "Dunkerque", dept: "59", zone: "Nord (59) • Littoral & Flandre", lat: 51.0344, lon: 2.3768 },
+  { id: "valenciennes-59", nom: "Valenciennes", dept: "59", zone: "Nord (59) • Valenciennois", lat: 50.3571, lon: 3.5183 },
+  { id: "douai-59", nom: "Douai", dept: "59", zone: "Nord (59) • Douaisis", lat: 50.3676, lon: 3.08 },
+  { id: "cambrai-59", nom: "Cambrai", dept: "59", zone: "Nord (59) • Cambrésis", lat: 50.1759, lon: 3.2342 },
+  { id: "maubeuge-59", nom: "Maubeuge", dept: "59", zone: "Nord (59) • Sambre-Avesnois", lat: 50.2775, lon: 3.9725 },
+
+  // Pas-de-Calais (62)
+  { id: "arras-62", nom: "Arras", dept: "62", zone: "Pas-de-Calais (62) • Artois", lat: 50.291, lon: 2.7775 },
+  { id: "calais-62", nom: "Calais", dept: "62", zone: "Pas-de-Calais (62) • Côte d'Opale", lat: 50.9513, lon: 1.8587 },
+  { id: "boulogne-sur-mer-62", nom: "Boulogne-sur-Mer", dept: "62", zone: "Pas-de-Calais (62) • Boulonnais", lat: 50.7264, lon: 1.6147 },
+  { id: "lens-62", nom: "Lens", dept: "62", zone: "Pas-de-Calais (62) • Bassin minier", lat: 50.4289, lon: 2.8318 },
+  { id: "bethune-62", nom: "Béthune", dept: "62", zone: "Pas-de-Calais (62) • Béthunois", lat: 50.531, lon: 2.639 },
+  { id: "le-touquet-62", nom: "Le Touquet-Paris-Plage", dept: "62", zone: "Pas-de-Calais (62) • Côte d'Opale", lat: 50.5217, lon: 1.5881 },
 ];
 
 function shuffleArray<T>(items: T[]): T[] {
@@ -141,14 +157,16 @@ function shuffleArray<T>(items: T[]): T[] {
 function extractDeptCode(raw?: string | null): string {
   if (!raw) return "";
   const str = String(raw).trim();
-  const cpMatch = str.match(/\b(02|60|80)\d{3}\b/);
+  const cpMatch = str.match(/\b(02|59|60|62|80)\d{3}\b/);
   if (cpMatch) return cpMatch[1];
-  const codeMatch = str.match(/\b(02|60|80)\b/);
+  const codeMatch = str.match(/\b(02|59|60|62|80)\b/);
   if (codeMatch) return codeMatch[1];
   const lower = normalizeKey(str);
   if (lower.includes("somme")) return "80";
   if (lower.includes("oise")) return "60";
   if (lower.includes("aisne")) return "02";
+  if (lower.includes("pas-de-calais") || lower.includes("pas de calais")) return "62";
+  if (lower.includes("nord")) return "59";
   return "";
 }
 
@@ -172,9 +190,11 @@ function selectBalancedFamousSpots(
     "80": [],
     "60": [],
     "02": [],
+    "59": [],
+    "62": [],
   };
 
-  for (const spot of COMMUNES_REPERES_PICARDIE) {
+  for (const spot of COMMUNES_REPERES_HDF) {
     const key = normalizeKey(spot.nom);
     if (excludedKeys.has(key)) continue;
     if (byDept[spot.dept]) {
@@ -184,7 +204,7 @@ function selectBalancedFamousSpots(
 
   const picked: SpotTarget[] = [];
   const usedIds = new Set<string>();
-  const deptOrder = ["80", "60", "02"];
+  const deptOrder = ["80", "60", "02", "59", "62"];
 
   for (const dept of deptOrder) {
     if (picked.length >= count) break;
@@ -199,7 +219,7 @@ function selectBalancedFamousSpots(
     }
   }
 
-  for (const dept of deptOrder) {
+  for (const dept of shuffleArray(deptOrder)) {
     if (picked.length >= count) break;
     const remaining = shuffleArray(
       (byDept[dept] || []).filter((s) => !usedIds.has(s.id))
@@ -593,9 +613,9 @@ async function searchCommunesFr(
   return [...list].sort((a, b) => {
     const aDept = extractDeptCode(a.postcode || a.admin2);
     const bDept = extractDeptCode(b.postcode || b.admin2);
-    const aPic = aDept ? 0 : 1;
-    const bPic = bDept ? 0 : 1;
-    return aPic - bPic;
+    const aHdf = aDept ? 0 : 1;
+    const bHdf = bDept ? 0 : 1;
+    return aHdf - bHdf;
   });
 }
 
@@ -670,7 +690,7 @@ export default function MeteoPage() {
               .departement
         );
 
-        const knownMatch = COMMUNES_REPERES_PICARDIE.find(
+        const knownMatch = COMMUNES_REPERES_HDF.find(
           (c) => normalizeKey(c.nom) === key
         );
         if (!portalDept && knownMatch) {
