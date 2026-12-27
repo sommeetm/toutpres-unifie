@@ -81,10 +81,12 @@ const MISSING_COORD_PENALTY_KM = 80;
 const TIME_WEIGHT_KM_PER_DAY = 1.5;
 const LONG_EVENT_PENALTY_KM = 20;
 
-const DEPT_ORDER = ["80", "60", "02"] as const;
+const DEPT_ORDER = ["80", "60", "02", "59", "62"] as const;
 const DEPT_NAMES: Record<string, string> = {
   "02": "Aisne",
+  "59": "Nord",
   "60": "Oise",
+  "62": "Pas-de-Calais",
   "80": "Somme",
 };
 
@@ -1149,9 +1151,11 @@ export default function SortirAgendaPage() {
                     className="min-h-11 px-3 py-2 bg-sable rounded-control border border-line text-small text-ink focus:outline-none focus:border-primary"
                   >
                     <option value="all">Tous dép.</option>
-                    <option value="80">Somme (80)</option>
-                    <option value="60">Oise (60)</option>
                     <option value="02">Aisne (02)</option>
+                    <option value="59">Nord (59)</option>
+                    <option value="60">Oise (60)</option>
+                    <option value="62">Pas-de-Calais (62)</option>
+                    <option value="80">Somme (80)</option>
                   </select>
 
                   <select
