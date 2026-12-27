@@ -49,13 +49,20 @@ const FicheDetailModal = dynamic(
   { ssr: false }
 );
 
-const DEPT_LABELS: Record<string, string> = {
+const HDF_DEPTS = ["80", "60", "02", "59", "62"] as const;
+type HdfDeptCode = (typeof HDF_DEPTS)[number];
+
+const DEPT_LABELS: Record<HdfDeptCode, string> = {
   "80": "Somme",
   "60": "Oise",
   "02": "Aisne",
   "59": "Nord",
   "62": "Pas-de-Calais",
 };
+
+function isHdfDept(code: string): code is HdfDeptCode {
+  return (HDF_DEPTS as readonly string[]).includes(code);
+}
 
 function inferDeptFromCommune(commune = ""): string {
   const m = commune.match(/\((02|59|60|62|80)\d{3}\)/);
@@ -539,28 +546,23 @@ export default function BaladesExplorer({
   const availableDepts = useMemo(() => {
     const countsByDept = new Map<string, number>();
     for (const it of allItems) {
-      if (!it.departement) continue;
-      countsByDept.set(
-        it.departement,
-        (countsByDept.get(it.departement) || 0) + 1
-      );
+      const dept = it.departement || inferDeptFromCommune(it.commune);
+      if (!dept || !isHdfDept(dept)) continue;
+      countsByDept.set(dept, (countsByDept.get(dept) || 0) + 1);
     }
-    const ordered = ["80", "60", "02", "59", "62"];
-    const extras = Array.from(countsByDept.keys()).filter(
-      (d) => !ordered.includes(d)
-    );
-    return [...ordered, ...extras]
-      .filter((d) => (countsByDept.get(d) || 0) > 0)
-      .map((code) => ({
-        code,
-        label: DEPT_LABELS[code] || `Département ${code}`,
-        count: countsByDept.get(code) || 0,
-      }));
+
+    return HDF_DEPTS.map((code) => ({
+      code,
+      label: DEPT_LABELS[code],
+      count: countsByDept.get(code) || 0,
+    })).filter((d) => d.count > 0);
   }, [allItems]);
 
   const deptScopedItems = useMemo(() => {
     if (deptFiltre === "tous") return allItems;
-    return allItems.filter((it) => it.departement === deptFiltre);
+    return allItems.filter(
+      (it) => (it.departement || inferDeptFromCommune(it.commune)) === deptFiltre
+    );
   }, [allItems, deptFiltre]);
 
   const counts = useMemo(() => {
