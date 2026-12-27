@@ -28,6 +28,8 @@ const DEPT_NAMES: Record<string, string> = {
   "80": "Somme (80)",
   "60": "Oise (60)",
   "02": "Aisne (02)",
+  "59": "Nord (59)",
+  "62": "Pas-de-Calais (62)",
 };
 
 function capFirst(str = ""): string {
@@ -86,6 +88,7 @@ const STOPWORDS_LIEUX = new Set([
   "somme",
   "oise",
   "aisne",
+  "pas-de-calais",
   "baie",
   "vallée",
   "vallee",
@@ -644,8 +647,8 @@ export function ProposerLieuModal({
           <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
             <p className="text-small text-ink-soft">
               Partagez un sentier, un point de vue ou un élément du patrimoine
-              permanent (Somme 80, Oise 60, Aisne 02 — hors événements
-              ponctuels).
+              permanent (Somme 80, Oise 60, Aisne 02, Nord 59, Pas-de-Calais 62 —
+              hors événements ponctuels).
             </p>
 
             <div className="grid grid-cols-2 gap-2">
