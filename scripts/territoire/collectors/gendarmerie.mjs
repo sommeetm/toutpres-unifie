@@ -21,6 +21,7 @@ const CATEGORY_LABEL = "Gendarmerie & police";
 const MAX_PROXIMITY_RADIUS_KM = 25;
 const MAX_PROXIMITY_RESULTS = 4;
 const CONCURRENCY = 6;
+const INSEE_CODE_RE = /^(?:\d{5}|2[AB]\d{3})$/i;
 
 const POLICE_RE =
   /\b(commissariat|police\s+municipale|police\s+nationale|hotel\s+de\s+police|poste\s+de\s+police|direction\s+(inter)?departementale\s+de\s+la\s+police|ddsp|dipn|police\s+aux\s+frontieres|\bpaf\b|\bcrs\b|\bpolice\b)\b/i;
@@ -117,23 +118,24 @@ async function mapWithConcurrency(items, limit, worker) {
 }
 
 async function fetchSecuriteRecords(deptCode) {
+  const deptUpper = cleanText(deptCode).toUpperCase();
   const records = [];
   const limit = 100;
   let offset = 0;
   let total = Infinity;
   let pages = 0;
 
-  while (offset < total && pages < 120) {
+  while (offset < total && pages < 200) {
     pages += 1;
     const where = encodeURIComponent(
-      `startswith(code_insee_commune, "${deptCode}")`
+      `startswith(code_insee_commune, "${deptUpper}")`
     );
     const url = `https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?where=${where}&limit=${limit}&offset=${offset}`;
 
     const res = await fetchWithRetry(url, {
       retries: 2,
       timeoutMs: 12000,
-      label: `Gendarmerie & Police (${deptCode}, offset=${offset})`,
+      label: `Gendarmerie & Police (${deptUpper}, offset=${offset})`,
       cacheNamespace: "service-public-securite-v1",
       cacheMaxAgeMs: 24 * 3600 * 1000,
     });
@@ -156,8 +158,10 @@ async function fetchSecuriteRecords(deptCode) {
 }
 
 export async function collectGendarmerie(deptCode, communesBase) {
-  const cleanDept = cleanText(deptCode);
-  const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
+  const cleanDept = cleanText(deptCode).toUpperCase();
+  const communesByCode = new Map(
+    communesBase.map((c) => [cleanText(c.code).toUpperCase(), c])
+  );
   const byInsee = new Map();
   const directItems = [];
   const seenKeys = new Set();
@@ -180,8 +184,8 @@ export async function collectGendarmerie(deptCode, communesBase) {
       ? r.code_insee_commune
       : String(r.code_insee_commune || "").split(/[,;|]+/);
     const codeInsee = rawCodes
-      .map((c) => cleanText(c))
-      .find((c) => /^\d{5}$/.test(c) && communesByCode.has(c));
+      .map((c) => cleanText(c).toUpperCase())
+      .find((c) => INSEE_CODE_RE.test(c) && communesByCode.has(c));
 
     let commune = codeInsee ? communesByCode.get(codeInsee) : null;
     const rawLat = Number(r.latitude ?? r.geopoint?.lat);
