@@ -51,6 +51,11 @@ import {
 
 type AdminTab = "notifications" | "events" | "suggestions";
 type SuggestionStatus = "en_attente" | "validee" | "refusee";
+type SuggestionActivityStatus =
+  | "actif"
+  | "ferme_definitivement"
+  | "ferme_temporairement"
+  | "demenage";
 
 interface TerritoireSuggestionRow {
   id: string;
@@ -61,6 +66,8 @@ interface TerritoireSuggestionRow {
   id_service: string;
   nom_service: string;
   categorie: string | null;
+  sous_type?: string | null;
+  statut_activite?: SuggestionActivityStatus | string | null;
   telephone: string | null;
   telephones_secondaires: string | null;
   email: string | null;
@@ -76,23 +83,101 @@ const btnSecondary =
 const btnSuccess =
   "inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer";
 
+function resolveSuggestionActivityStatus(
+  row: TerritoireSuggestionRow
+): SuggestionActivityStatus {
+  const raw = String(row.statut_activite || "").trim().toLowerCase();
+  if (
+    raw === "ferme_definitivement" ||
+    raw === "ferme_temporairement" ||
+    raw === "demenage" ||
+    raw === "actif"
+  ) {
+    return raw;
+  }
+
+  const comment = String(row.commentaire || "");
+  const tagMatch = comment.match(
+    /\[statut:(ferme_definitivement|ferme_temporairement|demenage|actif)\]/i
+  );
+  if (tagMatch) {
+    return tagMatch[1].toLowerCase() as SuggestionActivityStatus;
+  }
+
+  const normComment = comment
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+  if (
+    /\b(ferme definitivement|plus en activite|cessation d activite|radiation|en liquidation)\b/.test(
+      normComment
+    )
+  ) {
+    return "ferme_definitivement";
+  }
+
+  return "actif";
+}
+
+function getActivityBadge(status: SuggestionActivityStatus): {
+  label: string;
+  className: string;
+} {
+  switch (status) {
+    case "ferme_definitivement":
+      return {
+        label: "Plus en activité (fermé)",
+        className: "bg-red-100 text-red-800",
+      };
+    case "ferme_temporairement":
+      return {
+        label: "Fermeture temporaire",
+        className: "bg-orange-100 text-orange-800",
+      };
+    case "demenage":
+      return {
+        label: "Déménagé",
+        className: "bg-purple-100 text-purple-800",
+      };
+    default:
+      return {
+        label: "Actif",
+        className: "bg-sky-50 text-sky-800",
+      };
+  }
+}
+
 function buildOverrideSnippet(row: TerritoireSuggestionRow): string {
+  const activity = resolveSuggestionActivityStatus(row);
+  const isClosed = activity === "ferme_definitivement";
   const secondaryList = (row.telephones_secondaires || "")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
   const today = getTodayIso();
 
-  const patch: Record<string, unknown> = {
-    telephone: row.telephone?.trim() || null,
-    telephonesSecondaires: secondaryList,
-    email: row.email?.trim() || null,
-    siteWeb: row.site_web?.trim() || null,
-    updatedAt: today,
-    note:
-      row.commentaire?.trim() ||
-      `Validé via modération (${row.nom_service})`,
-  };
+  const patch: Record<string, unknown> = isClosed
+    ? {
+        actif: false,
+        estActif: false,
+        statutActivite: "ferme_definitivement",
+        updatedAt: today,
+        note:
+          row.commentaire?.trim() ||
+          `Fermeture définitive validée (${row.nom_service})`,
+      }
+    : {
+        statutActivite: activity,
+        sousType: row.sous_type?.trim() || null,
+        telephone: row.telephone?.trim() || null,
+        telephonesSecondaires: secondaryList,
+        email: row.email?.trim() || null,
+        siteWeb: row.site_web?.trim() || null,
+        updatedAt: today,
+        note:
+          row.commentaire?.trim() ||
+          `Validé via modération (${row.nom_service})`,
+      };
 
   return JSON.stringify({ [row.id_service]: patch }, null, 2);
 }
@@ -835,11 +920,13 @@ export default function AdminPage() {
       const matchesDept =
         suggestionDeptFilter === "all" ||
         (s.dept || "").toUpperCase() === suggestionDeptFilter;
+      const activity = resolveSuggestionActivityStatus(s);
       const matchesQuery =
         !q ||
         s.nom_service?.toLowerCase().includes(q) ||
         s.commune_insee?.toLowerCase().includes(q) ||
         (s.categorie || "").toLowerCase().includes(q) ||
+        activity.toLowerCase().includes(q) ||
         (s.telephone || "").toLowerCase().includes(q) ||
         (s.email || "").toLowerCase().includes(q) ||
         (s.commentaire || "").toLowerCase().includes(q);
@@ -1160,6 +1247,8 @@ export default function AdminPage() {
                     const isBusy = busySuggestionId === row.id;
                     const isConfirmingDel =
                       pendingSuggestionDeleteId === row.id;
+                    const activityStatus = resolveSuggestionActivityStatus(row);
+                    const activityBadge = getActivityBadge(activityStatus);
 
                     return (
                       <tr key={row.id} className="hover:bg-slate-50/70 align-top">
@@ -1169,6 +1258,7 @@ export default function AdminPage() {
                           </p>
                           <p className="text-xs text-slate-500">
                             {row.categorie || "Catégorie non précisée"}
+                            {row.sous_type ? ` · ${row.sous_type}` : ""}
                           </p>
                           <p className="text-[11px] font-mono text-slate-400 break-all mt-1">
                             {row.id_service}
@@ -1222,7 +1312,7 @@ export default function AdminPage() {
                               </span>
                             )}
                         </td>
-                        <td className="p-4 whitespace-nowrap">
+                        <td className="p-4 whitespace-nowrap space-y-1.5">
                           <span
                             className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${
                               row.statut === "validee"
@@ -1234,6 +1324,13 @@ export default function AdminPage() {
                           >
                             {row.statut}
                           </span>
+                          <div>
+                            <span
+                              className={`inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full ${activityBadge.className}`}
+                            >
+                              {activityBadge.label}
+                            </span>
+                          </div>
                         </td>
                         <td className="p-4">
                           <div className="flex items-center justify-end gap-1.5 flex-wrap">
