@@ -10,9 +10,9 @@ import type {
 } from "@/types/balade";
 
 export const metadata: Metadata = {
-  title: "Balades & Patrimoine — Somme, Oise & Aisne",
+  title: "Balades & Patrimoine — Hauts-de-France",
   description:
-    "Carte interactive des sentiers, boucles vélo, sites naturels et lieux de patrimoine en Somme (80), Oise (60) et Aisne (02), avec tracés GPX et suggestions locales.",
+    "Carte interactive des sentiers, boucles vélo, sites naturels et lieux de patrimoine en Somme (80), Oise (60), Aisne (02), Nord (59) et Pas-de-Calais (62), avec tracés GPX et suggestions locales.",
 };
 
 function normalizePmr(raw: unknown): AccessibilitePmr | undefined {
@@ -45,7 +45,7 @@ async function loadBalades(): Promise<DonneesBalades> {
 
     return {
       departement: parsed.departement || "",
-      departements: parsed.departements || ["80", "60", "02"],
+      departements: parsed.departements || ["80", "60", "02", "59", "62"],
       misAJourLe: parsed.misAJourLe || new Date().toISOString(),
       total: items.length,
       items,
@@ -53,7 +53,7 @@ async function loadBalades(): Promise<DonneesBalades> {
   } catch {
     return {
       departement: "",
-      departements: ["80", "60", "02"],
+      departements: ["80", "60", "02", "59", "62"],
       misAJourLe: new Date().toISOString(),
       total: 0,
       items: [],
