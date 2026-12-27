@@ -6,7 +6,7 @@ on:
       departements:
         description: "Codes départements séparés par un espace (ex: 80, 62 59) ou 'all'"
         required: true
-        default: "all"
+        default: "80 60 02 59 62"
         type: string
       batch_size:
         description: "Taille de lot si 'all' (0 = tout en une fois, recommandé: 20)"
@@ -62,9 +62,9 @@ jobs:
           path: |
             data/cache
             .cache/territoire
-          key: territoire-cache-v3-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-${{ hashFiles('scripts/territoire/**') }}-${{ github.run_number }}
+          key: territoire-cache-v3-${{ runner.os }}-${{ github.event.inputs.departements || '80 60 02 59 62' }}-${{ hashFiles('scripts/territoire/**') }}-${{ github.run_number }}
           restore-keys: |
-            territoire-cache-v3-${{ runner.os }}-${{ github.event.inputs.departements || 'cron' }}-${{ hashFiles('scripts/territoire/**') }}-
+            territoire-cache-v3-${{ runner.os }}-${{ github.event.inputs.departements || '80 60 02 59 62' }}-${{ hashFiles('scripts/territoire/**') }}-
 
       - name: Installer les dépendances
         run: |
@@ -77,7 +77,7 @@ jobs:
       - name: Résoudre la liste des départements cibles
         id: targets
         env:
-          DEPARTMENTS_INPUT: ${{ inputs.departements || 'all' }}
+          DEPARTMENTS_INPUT: ${{ inputs.departements || '80 60 02 59 62' }}
           BATCH_SIZE_INPUT: ${{ inputs.batch_size || '0' }}
           BATCH_INDEX_INPUT: ${{ inputs.batch_index || '0' }}
         run: |
@@ -87,7 +87,7 @@ jobs:
           import re
           import urllib.request
 
-          raw_input = (os.environ.get("DEPARTMENTS_INPUT") or "all").strip()
+          raw_input = (os.environ.get("DEPARTMENTS_INPUT") or "80 60 02 59 62").strip()
           tokens = [t.strip() for t in re.split(r"[\s,]+", raw_input) if t.strip()]
 
           if not tokens or any(t.lower() == "all" for t in tokens):
@@ -396,7 +396,7 @@ jobs:
         id: publish
         shell: bash
         env:
-          DEPT_LABEL: ${{ steps.targets.outputs.depts || inputs.departements || 'all' }}
+          DEPT_LABEL: ${{ steps.targets.outputs.depts || inputs.departements || '80 60 02 59 62' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
