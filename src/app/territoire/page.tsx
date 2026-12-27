@@ -2020,28 +2020,37 @@ export default function TerritoirePage() {
         "id, dept, commune_insee, id_service, nom_service, categorie, sous_type, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at";
 
       (async () => {
-        let res = await supabase
+        let rows: ValidatedSuggestionRow[] = [];
+
+        const resWithStatus = await supabase
           .from("territoire_suggestions")
           .select(colsWithStatus)
           .eq("dept", deptCode.toUpperCase())
           .eq("statut", "validee")
           .order("updated_at", { ascending: false });
 
-        if (res.error && /statut_activite|schema cache/i.test(res.error.message || "")) {
-          res = await supabase
+        if (!resWithStatus.error && Array.isArray(resWithStatus.data)) {
+          rows = resWithStatus.data as unknown as ValidatedSuggestionRow[];
+        } else if (
+          resWithStatus.error &&
+          /statut_activite|schema cache/i.test(
+            resWithStatus.error.message || ""
+          )
+        ) {
+          const resFallback = await supabase
             .from("territoire_suggestions")
             .select(colsFallback)
             .eq("dept", deptCode.toUpperCase())
             .eq("statut", "validee")
             .order("updated_at", { ascending: false });
+
+          if (!resFallback.error && Array.isArray(resFallback.data)) {
+            rows = resFallback.data as unknown as ValidatedSuggestionRow[];
+          }
         }
 
         if (controller.signal.aborted) return;
-        if (!res.error && Array.isArray(res.data)) {
-          setValidatedSuggestions(res.data as ValidatedSuggestionRow[]);
-        } else {
-          setValidatedSuggestions([]);
-        }
+        setValidatedSuggestions(rows);
       })();
     }
 
