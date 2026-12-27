@@ -433,16 +433,12 @@ async function fetchWeatherAtCoords(
 
   const airQuery = `latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5&timezone=Europe%2FParis`;
 
-  let weatherRes = await fetch(
-    `https://api.open-meteo.com/v1/meteofrance?${query}`,
+  // /v1/forecast couvre réellement 7 jours et fournit precipitation_probability_max
+  // (contrairement à /v1/meteofrance qui renvoie souvent null sur J+5..J+7)
+  const weatherRes = await fetch(
+    `https://api.open-meteo.com/v1/forecast?${query}`,
     { cache: "no-store", signal }
   );
-  if (!weatherRes.ok) {
-    weatherRes = await fetch(
-      `https://api.open-meteo.com/v1/forecast?${query}`,
-      { cache: "no-store", signal }
-    );
-  }
 
   const airRes = await fetch(
     `https://air-quality-api.open-meteo.com/v1/air-quality?${airQuery}`,
@@ -486,19 +482,39 @@ async function fetchWeatherAtCoords(
     });
 
   const dDates: string[] = wJson.daily?.time ?? [];
-  const daily: DailyItem[] = dDates.map((date, idx) => ({
-    date,
-    weather: wmoToWeatherInfo(wJson.daily.weather_code?.[idx] ?? 0),
-    tempMin: Math.round(wJson.daily.temperature_2m_min?.[idx] ?? 0),
-    tempMax: Math.round(wJson.daily.temperature_2m_max?.[idx] ?? 0),
-    pluieMm: Number((wJson.daily.precipitation_sum?.[idx] ?? 0).toFixed(1)),
-    pluieProb: Math.round(wJson.daily.precipitation_probability_max?.[idx] ?? 0),
-    ventMax: Math.round(wJson.daily.wind_speed_10m_max?.[idx] ?? 0),
-    rafalesMax: Math.round(wJson.daily.wind_gusts_10m_max?.[idx] ?? 0),
-    uvMax: Math.round(wJson.daily.uv_index_max?.[idx] ?? 0),
-    leverSoleil: (wJson.daily.sunrise?.[idx] ?? "").slice(11, 16) || "--:--",
-    coucherSoleil: (wJson.daily.sunset?.[idx] ?? "").slice(11, 16) || "--:--",
-  }));
+  const daily: DailyItem[] = dDates
+    .map((date, idx) => {
+      const code = wJson.daily?.weather_code?.[idx];
+      const tMin = wJson.daily?.temperature_2m_min?.[idx];
+      const tMax = wJson.daily?.temperature_2m_max?.[idx];
+      if (
+        code === null ||
+        code === undefined ||
+        tMin === null ||
+        tMin === undefined ||
+        tMax === null ||
+        tMax === undefined
+      ) {
+        return null;
+      }
+
+      return {
+        date,
+        weather: wmoToWeatherInfo(code),
+        tempMin: Math.round(tMin),
+        tempMax: Math.round(tMax),
+        pluieMm: Number((wJson.daily.precipitation_sum?.[idx] ?? 0).toFixed(1)),
+        pluieProb: Math.round(
+          wJson.daily.precipitation_probability_max?.[idx] ?? 0
+        ),
+        ventMax: Math.round(wJson.daily.wind_speed_10m_max?.[idx] ?? 0),
+        rafalesMax: Math.round(wJson.daily.wind_gusts_10m_max?.[idx] ?? 0),
+        uvMax: Math.round(wJson.daily.uv_index_max?.[idx] ?? 0),
+        leverSoleil: (wJson.daily.sunrise?.[idx] ?? "").slice(11, 16) || "--:--",
+        coucherSoleil: (wJson.daily.sunset?.[idx] ?? "").slice(11, 16) || "--:--",
+      };
+    })
+    .filter((d): d is DailyItem => d !== null);
 
   const aqi = Math.round(aJson?.current?.european_aqi ?? 30);
   const niveau =
