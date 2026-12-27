@@ -19,7 +19,7 @@ const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
 const MAX_BAN_BUDGET_MS = 45_000;
 const OSM_ENRICH_TTL_MS = 30 * 24 * 3600 * 1000;
 const OSM_ENRICH_MAX_QUERIES = 60;
-const MAX_DENTISTE_CP_QUERIES = 120;
+const CODE_INSEE_OR_CP_RE = /^(?:\d{5}|2[AB]\d{3})$/i;
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
@@ -42,7 +42,7 @@ const ALLOWED_SIRENE_NAF_PREFIXES = [
   "86.23", // Pratique dentaire
   "86.90", // Autres activités pour la santé humaine (dont maisons / centres / soins / psy)
   "47.73", // Commerce de détail de produits pharmaceutiques en magasin spécialisé
-  "75.00", // Activités vétérinaires
+  "75.00", // Activités vétérivaires
 ];
 
 const MAX_NEARBY_RADIUS_KM = 30;
@@ -439,19 +439,20 @@ function resolveCommune(
   communesBase,
   communesByCode
 ) {
-  const cleanInsee = cleanText(codeInsee || "");
+  const cleanInsee = cleanText(codeInsee || "").toUpperCase();
   if (cleanInsee && communesByCode.has(cleanInsee)) {
     return communesByCode.get(cleanInsee);
   }
 
-  const cleanCp = cleanText(postcode || "");
+  const cleanCp = cleanText(postcode || "").toUpperCase();
   const normCity = normalizeKeyPart(city || "");
 
   if (cleanCp) {
     const cpMatches = communesBase.filter(
       (c) =>
-        c.codePostal === cleanCp ||
-        (Array.isArray(c.codesPostaux) && c.codesPostaux.includes(cleanCp))
+        String(c.codePostal || "").toUpperCase() === cleanCp ||
+        (Array.isArray(c.codesPostaux) &&
+          c.codesPostaux.some((cp) => String(cp || "").toUpperCase() === cleanCp))
     );
     if (cpMatches.length === 1) return cpMatches[0];
     if (cpMatches.length > 1) {
@@ -1090,16 +1091,16 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
   const items = [];
   const seenSiret = new Set();
   const queries = [
-    { q: "pharmacie", naf: null, maxPages: 8 },
-    { q: "dentiste", naf: "86.23Z", maxPages: 10 },
-    { q: "chirurgien dentiste", naf: "86.23Z", maxPages: 10 },
-    { q: "cabinet dentaire", naf: "86.23Z", maxPages: 6 },
-    { q: "maison de sante", naf: null, maxPages: 4 },
-    { q: "maison medicale", naf: null, maxPages: 4 },
-    { q: "centre hospitalier", naf: null, maxPages: 3 },
-    { q: "veterinaire", naf: "75.00Z", maxPages: 10 },
-    { q: "clinique veterinaire", naf: "75.00Z", maxPages: 6 },
-    { q: "univet", naf: "75.00Z", maxPages: 3 },
+    { q: "pharmacie", naf: null, maxPages: 40 },
+    { q: "dentiste", naf: "86.23Z", maxPages: 60 },
+    { q: "chirurgien dentiste", naf: "86.23Z", maxPages: 60 },
+    { q: "cabinet dentaire", naf: "86.23Z", maxPages: 40 },
+    { q: "maison de sante", naf: null, maxPages: 20 },
+    { q: "maison medicale", naf: null, maxPages: 20 },
+    { q: "centre hospitalier", naf: null, maxPages: 20 },
+    { q: "veterinaire", naf: "75.00Z", maxPages: 60 },
+    { q: "clinique veterinaire", naf: "75.00Z", maxPages: 40 },
+    { q: "univet", naf: "75.00Z", maxPages: 20 },
   ];
 
   for (const { q, naf, maxPages } of queries) {
@@ -1147,13 +1148,13 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
           c?.codePostal,
           ...(Array.isArray(c?.codesPostaux) ? c.codesPostaux : []),
         ])
-        .map((cp) => cleanText(cp || ""))
-        .filter((cp) => /^\d{5}$/.test(cp))
+        .map((cp) => cleanText(cp || "").toUpperCase())
+        .filter((cp) => CODE_INSEE_OR_CP_RE.test(cp))
     )
-  ).slice(0, MAX_DENTISTE_CP_QUERIES);
+  );
 
   for (const cp of dentistePostcodes) {
-    for (let page = 1; page <= 4; page++) {
+    for (let page = 1; page <= 20; page++) {
       try {
         const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=86.23Z&code_postal=${encodeURIComponent(
           cp
@@ -1397,7 +1398,9 @@ async function fetchServicePublicSante(deptCode, communesByCode) {
       if (records.length === 0) break;
 
       for (const r of records) {
-        const inseeMatch = String(r.code_insee_commune || "").match(/\d{5}/);
+        const inseeMatch = String(r.code_insee_commune || "")
+          .toUpperCase()
+          .match(/(?:\d{5}|2[AB]\d{3})/);
         const insee = inseeMatch ? inseeMatch[0] : "";
         const commune = communesByCode.get(insee);
         if (!commune) continue;
@@ -1704,7 +1707,7 @@ export async function collectSante(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
   const communesByCode = new Map(
     communesBase
-      .map((c) => [getCommuneCode(c), c])
+      .map((c) => [getCommuneCode(c).toUpperCase(), c])
       .filter(([k]) => Boolean(k))
   );
   const byInsee = new Map();
