@@ -16,7 +16,8 @@ import { haversineKm, roundDistanceKm } from "../lib/proximite.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 
-const ODS_BASE = "https://data.culture.gouv.fr/api/explore/v2.0/catalog/datasets";
+const ODS_BASE =
+  "https://data.culture.gouv.fr/api/explore/v2.0/catalog/datasets";
 const DATASET_BASILIC = "base-des-lieux-et-des-equipements-culturels";
 const DATASET_MUSEOFILE = "musees-de-france-base-museofile";
 const DATASET_CNC = "etablissements-cinematographiques";
@@ -72,7 +73,7 @@ async function paceSireneRequest() {
 function getCommuneCode(c) {
   return cleanText(
     c?.code || c?.codeInsee || c?.code_commune || c?.insee || ""
-  );
+  ).toUpperCase();
 }
 
 function normalizePhoneSafe(raw) {
@@ -140,17 +141,18 @@ function resolveCommune(
   communesBase,
   communesByCode
 ) {
-  const cleanInsee = cleanText(codeInsee || "");
+  const cleanInsee = cleanText(codeInsee || "").toUpperCase();
   if (cleanInsee && communesByCode.has(cleanInsee)) {
     return communesByCode.get(cleanInsee);
   }
-  const cleanCp = cleanText(postcode || "");
+  const cleanCp = cleanText(postcode || "").toUpperCase();
   const normCity = normalizeKeyPart(city || "");
   if (cleanCp) {
     const matches = communesBase.filter(
       (c) =>
-        c.codePostal === cleanCp ||
-        (Array.isArray(c.codesPostaux) && c.codesPostaux.includes(cleanCp))
+        String(c.codePostal || "").toUpperCase() === cleanCp ||
+        (Array.isArray(c.codesPostaux) &&
+          c.codesPostaux.some((cp) => String(cp || "").toUpperCase() === cleanCp))
     );
     if (matches.length === 1) return matches[0];
     if (matches.length > 1 && normCity) {
@@ -220,7 +222,12 @@ function computeDeptBbox(communesBase, padDeg = 0.05) {
   };
 }
 
-async function fetchOdsDatasetAll({ dataset, whereClauses, label, cacheNamespace }) {
+async function fetchOdsDatasetAll({
+  dataset,
+  whereClauses,
+  label,
+  cacheNamespace,
+}) {
   const limit = 100;
   const maxPages = 30;
   const allRows = [];
@@ -245,7 +252,8 @@ async function fetchOdsDatasetAll({ dataset, whereClauses, label, cacheNamespace
           fetchOptions: {
             headers: {
               Accept: "application/json, text/plain;q=0.9, */*;q=0.8",
-              "User-Agent": "ToutPres-Territoire/1.0 (contact@sanaterrastudio.org)",
+              "User-Agent":
+                "ToutPres-Territoire/1.0 (contact@sanaterrastudio.org)",
             },
           },
           cacheNamespace,
@@ -328,7 +336,8 @@ function buildCultureRecord({
     ...(Array.isArray(horaires) && horaires.length > 0 ? { horaires } : {}),
     ...(horairesTexte ? { horairesTexte } : {}),
     latitude: typeof lat === "number" && Number.isFinite(lat) ? lat : commune.lat,
-    longitude: typeof lon === "number" && Number.isFinite(lon) ? lon : commune.lon,
+    longitude:
+      typeof lon === "number" && Number.isFinite(lon) ? lon : commune.lon,
     ...extra,
     source: { type: sourceType, url: sourceUrl },
     sources: [{ type: sourceType, url: sourceUrl, dateCollecte: COLLECT_DATE }],
@@ -354,7 +363,9 @@ async function fetchBasilic(deptCode, communesBase, communesByCode) {
     if (!nom) continue;
 
     const { lat, lon } = extractCoords(r);
-    const codeInsee = cleanText(r.code_insee || r.insee || r.code_commune || "");
+    const codeInsee = cleanText(
+      r.code_insee || r.insee || r.code_commune || ""
+    ).toUpperCase();
     const commune = resolveCommune(
       {
         codeInsee,
@@ -391,7 +402,8 @@ async function fetchBasilic(deptCode, communesBase, communesByCode) {
         telephone: r.telephone || r.tel || "",
         email: extractEmail(r.email || r.courriel || ""),
         siteWeb: extractSiteWeb(r.site_web || r.url || r.site_internet || ""),
-        horairesTexte: cleanText(r.horaires || r.horaires_ouverture || "") || null,
+        horairesTexte:
+          cleanText(r.horaires || r.horaires_ouverture || "") || null,
         lat,
         lon,
         sourceType: "basilic",
@@ -404,11 +416,13 @@ async function fetchBasilic(deptCode, communesBase, communesByCode) {
 }
 
 async function fetchMuseofile(deptCode, communesBase, communesByCode) {
+  const cpPrefix =
+    deptCode === "2A" || deptCode === "2B" ? "20" : deptCode;
   const rows = await fetchOdsDatasetAll({
     dataset: DATASET_MUSEOFILE,
     whereClauses: [
       `departement="${deptCode}"`,
-      `startswith(cp_m,"${deptCode}")`,
+      `startswith(cp_m,"${cpPrefix}")`,
     ],
     label: `Muséofile (${deptCode})`,
     cacheNamespace: "culture-museofile-v2",
@@ -508,7 +522,8 @@ async function fetchCncCinemas(deptCode, communesBase, communesByCode) {
         idService: cncId ? `cnc:${cncId}` : id,
         nom,
         type: "cinema",
-        sousType: cleanText(r.multiplexe) === "Oui" ? "Cinéma multiplexe" : "Cinéma",
+        sousType:
+          cleanText(r.multiplexe) === "Oui" ? "Cinéma multiplexe" : "Cinéma",
         commune,
         adresse: r.adresse || "",
         codePostal: r.code_postal || r.cp || "",
@@ -664,7 +679,8 @@ async function runOverpassQuery(query, label, cacheNamespace) {
           method: "POST",
           headers: {
             "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-            "User-Agent": "ToutPres-Territoire/1.0 (contact@sanaterrastudio.org)",
+            "User-Agent":
+              "ToutPres-Territoire/1.0 (contact@sanaterrastudio.org)",
           },
           body: `data=${encodeURIComponent(query)}`,
         },
@@ -788,7 +804,12 @@ async function fetchOsmCulture(deptCode, communesBase, communesByCode) {
 
 async function loadLocalCultureFallback(deptCode, communesBase, communesByCode) {
   const candidates = [
-    path.join(process.cwd(), "data", "fallback", `culture-${deptCode.toLowerCase()}.json`),
+    path.join(
+      process.cwd(),
+      "data",
+      "fallback",
+      `culture-${deptCode.toLowerCase()}.json`
+    ),
     path.join(
       process.cwd(),
       "scripts",
@@ -802,7 +823,11 @@ async function loadLocalCultureFallback(deptCode, communesBase, communesByCode) 
   for (const filePath of candidates) {
     try {
       const raw = JSON.parse(await readFile(filePath, "utf8"));
-      const list = Array.isArray(raw) ? raw : Array.isArray(raw?.items) ? raw.items : [];
+      const list = Array.isArray(raw)
+        ? raw
+        : Array.isArray(raw?.items)
+          ? raw.items
+          : [];
       if (list.length === 0) continue;
 
       const items = [];
@@ -828,7 +853,9 @@ async function loadLocalCultureFallback(deptCode, communesBase, communesByCode) 
           nom,
         });
         const communeCode = getCommuneCode(commune);
-        const id = cleanText(r.id || r.idService || `fallback-${communeCode}-${slugify(nom)}`);
+        const id = cleanText(
+          r.id || r.idService || `fallback-${communeCode}-${slugify(nom)}`
+        );
         items.push(
           buildCultureRecord({
             id,
@@ -852,7 +879,9 @@ async function loadLocalCultureFallback(deptCode, communesBase, communesByCode) 
         );
       }
       if (items.length > 0) {
-        console.warn(`[Culture fallback] Chargé ${items.length} fiches depuis ${filePath}`);
+        console.warn(
+          `[Culture fallback] Chargé ${items.length} fiches depuis ${filePath}`
+        );
         return items;
       }
     } catch {
@@ -893,7 +922,7 @@ function mergeCultureRecords(base, incoming) {
 }
 
 export async function collectCulture(deptCode, communesBase) {
-  const cleanDept = cleanText(deptCode);
+  const cleanDept = cleanText(deptCode).toUpperCase();
   const communesByCode = new Map(
     communesBase
       .map((c) => [getCommuneCode(c), c])
@@ -910,7 +939,10 @@ export async function collectCulture(deptCode, communesBase) {
     ]);
 
   const odsAndOsmCount =
-    basilicItems.length + museofileItems.length + cncItems.length + osmItems.length;
+    basilicItems.length +
+    museofileItems.length +
+    cncItems.length +
+    osmItems.length;
   const fallbackItems =
     odsAndOsmCount === 0
       ? await loadLocalCultureFallback(cleanDept, communesBase, communesByCode)
