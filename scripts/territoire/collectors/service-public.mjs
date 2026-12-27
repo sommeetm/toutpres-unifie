@@ -23,6 +23,8 @@ const MAX_PROXIMITY_RESULTS = 8;
 const MAX_PAGES = 250;
 const CONCURRENCY = 6;
 
+const INSEE_CODE_RE = /^(?:\d{5}|2[AB]\d{3})$/i;
+
 const FRANCE_SERVICES_RE = /\bfrance\s+services?\b/i;
 const ITINERANT_RE =
   /\b(itinerant|itineraire|bus|mobile|permanence|antenne)\b/;
@@ -148,19 +150,20 @@ function extractPrimaryPhone(rawPhone) {
 }
 
 function parseCommuneCodes(rawInsee, deptCode) {
+  const deptUpper = cleanText(deptCode).toUpperCase();
   const candidates = [];
   if (Array.isArray(rawInsee)) {
-    for (const v of rawInsee) candidates.push(cleanText(v));
+    for (const v of rawInsee) candidates.push(cleanText(v).toUpperCase());
   } else if (typeof rawInsee === "string") {
     for (const part of rawInsee.split(/[,;|]+/)) {
-      const c = cleanText(part);
+      const c = cleanText(part).toUpperCase();
       if (c) candidates.push(c);
     }
   }
   return Array.from(
     new Set(
       candidates.filter(
-        (code) => /^\d{5}$/.test(code) && code.startsWith(deptCode)
+        (code) => INSEE_CODE_RE.test(code) && code.startsWith(deptUpper)
       )
     )
   );
