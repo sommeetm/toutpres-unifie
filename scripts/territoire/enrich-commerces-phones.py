@@ -23,6 +23,7 @@ DEFAULT_COMMERCES_CONFIG = Path("src/config/commerces.config.json")
 DEFAULT_CACHE_DIR = Path(".cache/territoire")
 OVERPASS_ENDPOINTS = (
     "https://overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
 )
 
@@ -49,9 +50,7 @@ def resolve_configs() -> tuple[dict[str, Any], dict[str, Any]]:
 
     phone_cfg = commerces_cfg.get("phoneEnrichment")
     if not isinstance(phone_cfg, dict):
-        raise ValueError(
-            "Configuration invalide : 'phoneEnrichment' manquant."
-        )
+        raise ValueError("Configuration invalide : 'phoneEnrichment' manquant.")
     return territoire_cfg, commerces_cfg
 
 
@@ -116,7 +115,6 @@ def haversine_meters(lat1: float, lon1: float, lat2: float, lon2: float) -> floa
 
 def is_eligible_service(srv: dict[str, Any]) -> bool:
     cat = str(srv.get("categorie") or "").strip().lower()
-    # On évite de réécrire les numéros courts dédiés (ex: 3631 La Poste) si non demandés
     return cat != "la poste"
 
 
@@ -131,29 +129,22 @@ def extract_records_from_payload(payload: Any) -> list[dict[str, Any]]:
     return []
 
 
-def ensure_osm_cache(cache_dir: Path, dept: str, ttl_days: float = 7.0) -> None:
-    if os.environ.get("TERRITOIRE_SKIP_OSM", "").strip() == "1":
-        return
-    d = dept.lower()
-    osm_path = cache_dir / "osm" / f"osm-{d}-raw.json"
-    if osm_path.exists():
-        age_s = time.time() - osm_path.stat().st_mtime
-        if age_s < ttl_days * 86400:
-            return
+def compute_communes_bbox(communes: list[dict[str, Any]], pad: float = 0.05) -> str | None:
+    lats: list[float] = []
+    lons: list[float] = []
+    for c in communes:
+        lat = c.get("lat") if c.get("lat") is not None else c.get("latitude")
+        lon = c.get("lon") if c.get("lon") is not None else c.get("longitude")
+        if isinstance(lat, (int, float)) and isinstance(lon, (int, float)):
+            lats.append(float(lat))
+            lons.append(float(lon))
+    if not lats or not lons:
+        return None
+    return f"{min(lats) - pad},{min(lons) - pad},{max(lats) + pad},{max(lons) + pad}"
 
-    query = f"""
-[out:json][timeout:60];
-area["ISO3166-2"="FR-{dept.upper()}"][admin_level=6]->.dept;
-(
-  node["phone"]["name"](area.dept);
-  way["phone"]["name"](area.dept);
-  node["contact:phone"]["name"](area.dept);
-  way["contact:phone"]["name"](area.dept);
-);
-out center tags;
-""".strip()
+
+def _query_overpass(query: str, dept: str) -> dict[str, Any] | None:
     body = urllib.parse.urlencode({"data": query}).encode("utf-8")
-    payload: dict[str, Any] | None = None
     for endpoint in OVERPASS_ENDPOINTS:
         for attempt in range(1, 3):
             try:
@@ -161,53 +152,107 @@ out center tags;
                     endpoint,
                     data=body,
                     headers={
-                        "User-Agent": "ToutPresTerritoire/0.3",
+                        "User-Agent": "ToutPresTerritoire/0.4 (contact@sanaterrastudio.org)",
                         "Content-Type": "application/x-www-form-urlencoded",
                     },
                 )
                 with urllib.request.urlopen(req, timeout=90) as resp:
                     payload = json.load(resp)
-                break
+                if isinstance(payload, dict) and isinstance(payload.get("elements"), list):
+                    return payload
             except Exception as exc:
                 print(
                     f"[enrich-phones] OSM {endpoint} essai {attempt}/2 ({dept}) : {exc}",
                     file=sys.stderr,
                 )
                 time.sleep(2 * attempt)
-        if payload is not None:
-            break
+    return None
 
-    if not payload:
+
+def ensure_osm_cache(
+    cache_dir: Path,
+    dept: str,
+    communes: list[dict[str, Any]],
+    ttl_days: float = 7.0,
+) -> None:
+    if os.environ.get("TERRITOIRE_SKIP_OSM", "").strip() == "1":
         return
+    d = dept.lower()
+    osm_path = cache_dir / "osm" / f"osm-{d}-raw.json"
+    lastgood_path = cache_dir / "osm" / f"osm-{d}-lastgood.json"
+
+    if osm_path.exists():
+        age_s = time.time() - osm_path.stat().st_mtime
+        if age_s < ttl_days * 86400:
+            try:
+                existing = json.loads(osm_path.read_text(encoding="utf-8"))
+                if len(extract_records_from_payload(existing)) > 0:
+                    return
+            except Exception:
+                pass
+
+    area_query = f"""
+[out:json][timeout:60];
+area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="{dept.upper()}"]->.dept;
+(
+  nwr["phone"]["name"](area.dept);
+  nwr["contact:phone"]["name"](area.dept);
+);
+out center tags;
+""".strip()
+    payload = _query_overpass(area_query, dept)
+
+    if not payload or not payload.get("elements"):
+        bbox = compute_communes_bbox(communes)
+        if bbox:
+            bbox_query = f"""
+[out:json][timeout:60];
+(
+  nwr["phone"]["name"]({bbox});
+  nwr["contact:phone"]["name"]({bbox});
+);
+out center tags;
+""".strip()
+            payload = _query_overpass(bbox_query, f"{dept}-bbox")
 
     records: list[dict[str, Any]] = []
-    for el in payload.get("elements") or []:
-        if not isinstance(el, dict):
-            continue
-        tags = el.get("tags") if isinstance(el.get("tags"), dict) else {}
-        name = str(tags.get("name") or "").strip()
-        phone = str(tags.get("phone") or tags.get("contact:phone") or "").strip()
-        if not name or not phone:
-            continue
-        center = el.get("center") if isinstance(el.get("center"), dict) else {}
-        lat = el.get("lat") if el.get("lat") is not None else center.get("lat")
-        lon = el.get("lon") if el.get("lon") is not None else center.get("lon")
-        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
-            continue
-        records.append({
-            "nom": name,
-            "telephone": phone,
-            "latitude": float(lat),
-            "longitude": float(lon),
-            "siret": tags.get("ref:FR:SIRET") or tags.get("siret"),
-            "source": "osm-overpass",
-        })
+    if payload:
+        for el in payload.get("elements") or []:
+            if not isinstance(el, dict):
+                continue
+            tags = el.get("tags") if isinstance(el.get("tags"), dict) else {}
+            name = str(tags.get("name") or "").strip()
+            phone = str(tags.get("phone") or tags.get("contact:phone") or "").strip()
+            if not name or not phone:
+                continue
+            center = el.get("center") if isinstance(el.get("center"), dict) else {}
+            lat = el.get("lat") if el.get("lat") is not None else center.get("lat")
+            lon = el.get("lon") if el.get("lon") is not None else center.get("lon")
+            if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+                continue
+            records.append(
+                {
+                    "nom": name,
+                    "telephone": phone,
+                    "latitude": float(lat),
+                    "longitude": float(lon),
+                    "siret": tags.get("ref:FR:SIRET") or tags.get("siret"),
+                    "osmId": f"{el.get('type')}/{el.get('id')}",
+                    "source": "osm-overpass",
+                }
+            )
 
     osm_path.parent.mkdir(parents=True, exist_ok=True)
-    osm_path.write_text(
-        json.dumps({"records": records}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    if records:
+        serialized = json.dumps({"records": records}, ensure_ascii=False, indent=2) + "\n"
+        osm_path.write_text(serialized, encoding="utf-8")
+        lastgood_path.write_text(serialized, encoding="utf-8")
+    elif lastgood_path.exists():
+        print(
+            f"[enrich-phones] OSM vide pour {dept} : conservation du dernier cache sain.",
+            file=sys.stderr,
+        )
+        osm_path.write_text(lastgood_path.read_text(encoding="utf-8"), encoding="utf-8")
 
 
 def ensure_supabase_suggestions_cache(cache_dir: Path, dept: str) -> None:
@@ -216,14 +261,16 @@ def ensure_supabase_suggestions_cache(cache_dir: Path, dept: str) -> None:
     if not (base and key):
         return
     out_path = cache_dir / "commerces" / f"suggestions-validees-{dept.lower()}.json"
-    query = urllib.parse.urlencode({
-        "select": "id_service,nom_service,commune_insee,telephone,updated_at",
-        "dept": f"eq.{dept.upper()}",
-        "statut": "eq.validee",
-        "telephone": "not.is.null",
-        "order": "updated_at.desc",
-        "limit": "1000",
-    })
+    query = urllib.parse.urlencode(
+        {
+            "select": "id_service,nom_service,commune_insee,telephone,updated_at",
+            "dept": f"eq.{dept.upper()}",
+            "statut": "eq.validee",
+            "telephone": "not.is.null",
+            "order": "updated_at.desc",
+            "limit": "1000",
+        }
+    )
     try:
         req = urllib.request.Request(
             f"{base.rstrip('/')}/rest/v1/territoire_suggestions?{query}",
@@ -233,39 +280,54 @@ def ensure_supabase_suggestions_cache(cache_dir: Path, dept: str) -> None:
             rows = json.load(resp)
         records, seen = [], set()
         for row in rows or []:
-            sid = str(row.get("id_service") or "")
-            m = re.search(r"(?:siret:|sirene-commerce-)(\d{14})", sid)
+            sid = str(row.get("id_service") or "").strip()
+            m = re.search(r"(?:siret:|sirene-(?:commerce|mobilite)-)(\d{14})", sid)
             siret = m.group(1) if m else None
-            ident = siret or sid
+            osm_match = re.search(r"(node|way|relation)/\d+", sid)
+            osm_id = osm_match.group(0) if osm_match else None
+            ident = siret or osm_id or sid
             if not ident or ident in seen:
                 continue
             seen.add(ident)
-            records.append({
-                "siret": siret,
-                "codeInsee": row.get("commune_insee"),
-                "nom": row.get("nom_service"),
-                "telephone": row.get("telephone"),
-                "source": "suggestion-validee",
-            })
+            records.append(
+                {
+                    "siret": siret,
+                    "osmId": osm_id,
+                    "idService": sid or None,
+                    "codeInsee": row.get("commune_insee"),
+                    "nom": row.get("nom_service"),
+                    "telephone": row.get("telephone"),
+                    "source": "suggestion-validee",
+                }
+            )
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(
             json.dumps({"records": records}, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
     except Exception as exc:
-        print(f"[enrich-phones] suggestions Supabase ({dept}) ignorées : {exc}", file=sys.stderr)
+        print(
+            f"[enrich-phones] suggestions Supabase ({dept}) ignorées : {exc}",
+            file=sys.stderr,
+        )
 
 
 def collect_donor_phones(
     communes: list[dict[str, Any]],
     donor_records: list[dict[str, Any]],
     phone_re: re.Pattern[str],
-) -> tuple[dict[str, list[tuple[str, str]]], dict[str, list[dict[str, Any]]]]:
+) -> tuple[
+    dict[str, list[tuple[str, str]]],
+    dict[str, list[tuple[str, str]]],
+    dict[str, list[dict[str, Any]]],
+]:
     by_siret: dict[str, list[tuple[str, str]]] = {}
+    by_osm: dict[str, list[tuple[str, str]]] = {}
     by_commune: dict[str, list[dict[str, Any]]] = {}
 
     def register(
         siret: Any,
+        osm_id: Any,
         insee: Any,
         nom: Any,
         lat: Any,
@@ -279,6 +341,11 @@ def collect_donor_phones(
         clean_siret = normalize_siret(siret)
         if clean_siret:
             entries = by_siret.setdefault(clean_siret, [])
+            if (formatted, source_name) not in entries:
+                entries.append((formatted, source_name))
+        clean_osm = str(osm_id or "").strip().lower()
+        if clean_osm:
+            entries = by_osm.setdefault(clean_osm, [])
             if (formatted, source_name) not in entries:
                 entries.append((formatted, source_name))
         clean_insee = str(insee or "").strip() or "*"
@@ -323,7 +390,16 @@ def collect_donor_phones(
             if isinstance(rec.get("source"), dict)
             else rec.get("source")
         ) or "cache-donneur"
-        register(rec.get("siret"), insee_val, nom_val, lat_val, lon_val, phone_val, str(src_val))
+        register(
+            rec.get("siret"),
+            rec.get("osmId"),
+            insee_val,
+            nom_val,
+            lat_val,
+            lon_val,
+            phone_val,
+            str(src_val),
+        )
 
     for commune in communes:
         insee = str(commune.get("insee") or "").strip()
@@ -339,6 +415,7 @@ def collect_donor_phones(
 
             register(
                 srv.get("siret"),
+                srv.get("osmId"),
                 srv.get("implantationCommuneInsee") or srv.get("codeInsee") or insee,
                 srv.get("nomCommercial") or srv.get("nom") or "",
                 srv.get("latitude"),
@@ -349,6 +426,7 @@ def collect_donor_phones(
             for sec in srv.get("telephonesSecondaires") or []:
                 register(
                     srv.get("siret"),
+                    srv.get("osmId"),
                     srv.get("implantationCommuneInsee") or srv.get("codeInsee") or insee,
                     srv.get("nomCommercial") or srv.get("nom") or "",
                     srv.get("latitude"),
@@ -357,7 +435,7 @@ def collect_donor_phones(
                     f"{src_type}:secondaire",
                 )
 
-    return by_siret, by_commune
+    return by_siret, by_osm, by_commune
 
 
 def load_donor_cache_records(cache_dir: Path, dept: str) -> list[dict[str, Any]]:
@@ -369,15 +447,22 @@ def load_donor_cache_records(cache_dir: Path, dept: str) -> list[dict[str, Any]]
         cache_dir / "osm" / f"osm-{d}-raw.json",
     ]
     records: list[dict[str, Any]] = []
+    loaded_summary: list[str] = []
     for p in candidates:
         if not p.exists():
             continue
         try:
             with p.open("r", encoding="utf-8") as fh:
                 payload = json.load(fh)
-            records.extend(extract_records_from_payload(payload))
+            part = extract_records_from_payload(payload)
+            records.extend(part)
+            loaded_summary.append(f"{p.name}={len(part)}")
         except Exception as exc:
-            print(f"[enrich-phones] avertissement lecture donneur {p} : {exc}", file=sys.stderr)
+            print(
+                f"[enrich-phones] avertissement lecture donneur {p} : {exc}",
+                file=sys.stderr,
+            )
+    print(f"[enrich-phones] donneurs {dept.upper()} : {', '.join(loaded_summary) or 'aucun'}")
     return records
 
 
@@ -465,8 +550,9 @@ def enrich_dept(
     if mode == "missing":
         return None
 
+    communes_docs = [doc for _, doc in targets]
     ensure_supabase_suggestions_cache(cache_dir, dept)
-    ensure_osm_cache(cache_dir, dept)
+    ensure_osm_cache(cache_dir, dept, communes_docs)
 
     phone_cfg = commerces_cfg["phoneEnrichment"]
     phone_re = re.compile(
@@ -476,15 +562,15 @@ def enrich_dept(
     keep_secondary = bool(phone_cfg.get("keepSecondaryPhones", True))
     max_dist_m = float(phone_cfg.get("maxGeoDistanceMetersForMatch", 60))
 
-    communes_docs = [doc for _, doc in targets]
     donor_records = load_donor_cache_records(cache_dir, dept)
-    by_siret, by_commune = collect_donor_phones(communes_docs, donor_records, phone_re)
+    by_siret, by_osm, by_commune = collect_donor_phones(communes_docs, donor_records, phone_re)
 
     total_services = 0
     already_valid = 0
     enriched_count = 0
     rejected_ambiguous = 0
     secondary_added = 0
+    rejection_reasons: dict[str, int] = {}
     by_category: dict[str, int] = {}
     modified_files: set[Path] = set()
 
@@ -504,6 +590,7 @@ def enrich_dept(
                 continue
 
             siret = normalize_siret(srv.get("siret"))
+            osm_id = str(srv.get("osmId") or "").strip().lower()
             candidate_phone: str | None = None
             candidate_source: str | None = None
 
@@ -514,6 +601,9 @@ def enrich_dept(
                     candidate_phone, candidate_source = phones_for_siret[0]
                 elif len(distinct_phones) > 1:
                     rejected_ambiguous += 1
+                    rejection_reasons["ambiguous_siret"] = (
+                        rejection_reasons.get("ambiguous_siret", 0) + 1
+                    )
                     if keep_secondary:
                         sec_list = [
                             str(x).strip()
@@ -528,6 +618,12 @@ def enrich_dept(
                             srv["telephonesSecondaires"] = sec_list
                             modified_files.add(file_path)
 
+            if not candidate_phone and osm_id and osm_id in by_osm:
+                phones_for_osm = by_osm[osm_id]
+                distinct_osm = {p for p, _ in phones_for_osm}
+                if len(distinct_osm) == 1:
+                    candidate_phone, candidate_source = phones_for_osm[0]
+
             if not candidate_phone:
                 geo_phone, geo_src, reason = find_unambiguous_geo_phone(
                     srv,
@@ -538,6 +634,7 @@ def enrich_dept(
                 )
                 if reason:
                     rejected_ambiguous += 1
+                    rejection_reasons[reason] = rejection_reasons.get(reason, 0) + 1
                 else:
                     candidate_phone, candidate_source = geo_phone, geo_src
 
@@ -561,6 +658,9 @@ def enrich_dept(
                 cat = str(srv.get("categorie") or "Autre")
                 by_category[cat] = by_category.get(cat, 0) + 1
                 modified_files.add(file_path)
+            else:
+                key = "no_siret_and_no_geo" if not siret else "no_donor_for_siret_or_geo"
+                rejection_reasons[key] = rejection_reasons.get(key, 0) + 1
 
     if mode == "monolith" and monolith_snap is not None and modified_files:
         monolith_path = snapshot_root / f"{dept_prefix}{dept.lower()}.json"
@@ -585,6 +685,7 @@ def enrich_dept(
         "enrichedByCategory": by_category,
         "secondaryAdded": secondary_added,
         "rejectedAmbiguous": rejected_ambiguous,
+        "rejectionReasons": rejection_reasons,
     }
 
 
