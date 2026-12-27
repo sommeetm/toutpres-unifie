@@ -8,7 +8,8 @@ const SUPABASE_URL = (
 ).replace(/\/+$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = getEnv("SUPABASE_SERVICE_ROLE_KEY");
 const SERPER_API_KEY = getEnv("SERPER_API_KEY");
-const BATCH_SIZE = Number(getEnv("BATCH_SIZE") || "50");
+const BATCH_SIZE = Math.max(1, Number(getEnv("BATCH_SIZE") || "50") || 50);
+const MAX_BATCHES = Math.max(0, Number(getEnv("MAX_BATCHES") || "0") || 0);
 const DRY_RUN = getEnv("DRY_RUN") === "true";
 
 if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
@@ -28,7 +29,9 @@ interface EventRow {
 
 const DEPT_LABELS: Record<string, string> = {
   "02": "Aisne",
+  "59": "Nord",
   "60": "Oise",
+  "62": "Pas-de-Calais",
   "80": "Somme",
 };
 
@@ -52,6 +55,18 @@ function normalizeDeptCode(code: string | null): string {
   if (!raw) return "";
   return raw.length === 1 ? `0${raw}` : raw;
 }
+
+function parseDepartmentsFilter(): string[] {
+  const raw = getEnv("DEPARTMENTS");
+  if (!raw) return [];
+  const items = raw
+    .split(",")
+    .map((s) => normalizeDeptCode(s))
+    .filter(Boolean);
+  return Array.from(new Set(items));
+}
+
+const DEPARTMENT_FILTER = parseDepartmentsFilter();
 
 function getDeptLabel(code: string | null): string {
   const norm = normalizeDeptCode(code);
@@ -170,13 +185,19 @@ async function searchImageSerper(
   }
 }
 
-async function fetchMissingEvents(limit: number): Promise<EventRow[]> {
-  const url =
+async function fetchMissingEvents(limit: number, offset = 0): Promise<EventRow[]> {
+  let url =
     `${SUPABASE_URL}/rest/v1/events` +
     `?select=id,title,description,commune_name,code_departement,image_url` +
     `&or=(image_url.is.null,image_url.eq.)` +
     `&order=start_date.asc` +
-    `&limit=${encodeURIComponent(String(limit))}`;
+    `&limit=${encodeURIComponent(String(limit))}` +
+    `&offset=${encodeURIComponent(String(offset))}`;
+
+  if (DEPARTMENT_FILTER.length > 0) {
+    const encoded = DEPARTMENT_FILTER.map((d) => encodeURIComponent(d)).join(",");
+    url += `&code_departement=in.(${encoded})`;
+  }
 
   const res = await fetch(url, {
     headers: {
@@ -221,13 +242,21 @@ async function runBackfill() {
   let fromSerper = 0;
   let fromFallback = 0;
   let errors = 0;
+  let batchCount = 0;
+  let dryRunOffset = 0;
 
   while (true) {
+    if (MAX_BATCHES > 0 && batchCount >= MAX_BATCHES) {
+      console.log(`Limite MAX_BATCHES (${MAX_BATCHES}) atteinte.`);
+      break;
+    }
+
     let rows: EventRow[];
     try {
-      rows = await fetchMissingEvents(BATCH_SIZE);
+      rows = await fetchMissingEvents(BATCH_SIZE, DRY_RUN ? dryRunOffset : 0);
     } catch (err) {
       console.error("Erreur lecture events :", err instanceof Error ? err.message : String(err));
+      errors++;
       break;
     }
 
@@ -235,6 +264,9 @@ async function runBackfill() {
       console.log("Plus aucun événement sans image_url.");
       break;
     }
+
+    batchCount++;
+    let batchErrors = 0;
 
     for (const ev of rows) {
       const deptNorm = normalizeDeptCode(ev.code_departement);
@@ -260,6 +292,7 @@ async function runBackfill() {
         } catch (err) {
           console.error(`Erreur update ${ev.id} :`, err instanceof Error ? err.message : String(err));
           errors++;
+          batchErrors++;
         }
       }
 
@@ -269,10 +302,18 @@ async function runBackfill() {
       }
     }
 
-    if (DRY_RUN) break;
+    if (DRY_RUN) {
+      dryRunOffset += rows.length;
+      if (rows.length < BATCH_SIZE) break;
+    } else if (batchErrors === rows.length) {
+      console.error("Lot entier en échec, arrêt de sécurité.");
+      break;
+    }
   }
 
   console.log("Terminé :", {
+    departmentsFilter: DEPARTMENT_FILTER.length > 0 ? DEPARTMENT_FILTER : "ALL",
+    batchCount,
     totalProcessed,
     fromSerper,
     fromFallback,
