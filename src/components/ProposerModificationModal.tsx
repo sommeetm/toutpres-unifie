@@ -2,6 +2,12 @@
 
 import React, { useState } from "react";
 
+export type StatutActiviteProposition =
+  | "actif"
+  | "ferme_definitivement"
+  | "ferme_temporairement"
+  | "demenage";
+
 export interface ServiceSuggestionTarget {
   idService: string;
   nom: string;
@@ -20,16 +26,30 @@ interface Props {
   deptCode: string;
   supabaseUrl: string;
   supabaseAnonKey: string;
+  suggestionsTable?: string;
   onClose: () => void;
 }
+
+const STATUT_OPTIONS: ReadonlyArray<{
+  value: StatutActiviteProposition;
+  label: string;
+}> = [
+  { value: "actif", label: "Toujours en activité (mise à jour d'infos)" },
+  { value: "ferme_definitivement", label: "Ce service n'est plus en activité" },
+  { value: "ferme_temporairement", label: "Fermeture temporaire" },
+  { value: "demenage", label: "Déménagé / remplacé" },
+];
 
 export default function ProposerModificationModal({
   service,
   deptCode,
   supabaseUrl,
   supabaseAnonKey,
+  suggestionsTable = "territoire_suggestions",
   onClose,
 }: Props) {
+  const [statutActivite, setStatutActivite] =
+    useState<StatutActiviteProposition>("actif");
   const [telephone, setTelephone] = useState(service.telephone || "");
   const [telephonesSecondaires, setTelephonesSecondaires] = useState(
     (service.telephonesSecondaires || []).join(", ")
@@ -41,12 +61,18 @@ export default function ProposerModificationModal({
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const isClosed = statutActivite === "ferme_definitivement";
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSending(true);
     setError(null);
+
     try {
-      const res = await fetch(`${supabaseUrl}/rest/v1/territoire_suggestions`, {
+      const cleanUrl = supabaseUrl.replace(/\/+$/, "");
+      const endpoint = `${cleanUrl}/rest/v1/${suggestionsTable}`;
+
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -60,14 +86,19 @@ export default function ProposerModificationModal({
           id_service: service.idService,
           nom_service: service.nom,
           categorie: service.categorie || null,
-          telephone: telephone.trim() || null,
-          telephones_secondaires: telephonesSecondaires.trim() || null,
-          email: email.trim() || null,
-          site_web: siteWeb.trim() || null,
+          statut_activite: statutActivite,
+          est_actif: !isClosed,
+          telephone: isClosed ? null : telephone.trim() || null,
+          telephones_secondaires: isClosed
+            ? null
+            : telephonesSecondaires.trim() || null,
+          email: isClosed ? null : email.trim() || null,
+          site_web: isClosed ? null : siteWeb.trim() || null,
           commentaire: commentaire.trim() || null,
           statut: "en_attente",
         }),
       });
+
       if (!res.ok) {
         throw new Error(`Erreur serveur (${res.status})`);
       }
@@ -120,56 +151,83 @@ export default function ProposerModificationModal({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">
-                Téléphone principal
+              <label
+                htmlFor="statut-activite"
+                className="mb-1 block text-xs font-medium text-slate-700"
+              >
+                État de l&apos;activité
               </label>
-              <input
-                type="tel"
-                value={telephone}
-                onChange={(e) => setTelephone(e.target.value)}
-                placeholder="06 73 93 75 93"
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-              />
+              <select
+                id="statut-activite"
+                value={statutActivite}
+                onChange={(e) =>
+                  setStatutActivite(e.target.value as StatutActiviteProposition)
+                }
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+              >
+                {STATUT_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">
-                Autres téléphones (séparés par une virgule)
-              </label>
-              <input
-                type="text"
-                value={telephonesSecondaires}
-                onChange={(e) => setTelephonesSecondaires(e.target.value)}
-                placeholder="06 79 97 86 71, 03 22 72 76 47"
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
+            {!isClosed && (
+              <>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                    Téléphone principal
+                  </label>
+                  <input
+                    type="tel"
+                    value={telephone}
+                    onChange={(e) => setTelephone(e.target.value)}
+                    placeholder="06 73 93 75 93"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
 
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">
-                Email
-              </label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="contact@exemple.fr"
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                    Autres téléphones (séparés par une virgule)
+                  </label>
+                  <input
+                    type="text"
+                    value={telephonesSecondaires}
+                    onChange={(e) => setTelephonesSecondaires(e.target.value)}
+                    placeholder="06 79 97 86 71, 03 22 72 76 47"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
 
-            <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">
-                Site internet
-              </label>
-              <input
-                type="url"
-                value={siteWeb}
-                onChange={(e) => setSiteWeb(e.target.value)}
-                placeholder="https://exemple.fr"
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="contact@exemple.fr"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-slate-700">
+                    Site internet
+                  </label>
+                  <input
+                    type="url"
+                    value={siteWeb}
+                    onChange={(e) => setSiteWeb(e.target.value)}
+                    placeholder="https://exemple.fr"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </div>
+              </>
+            )}
 
             <div>
               <label className="mb-1 block text-xs font-medium text-slate-700">
@@ -179,7 +237,11 @@ export default function ProposerModificationModal({
                 rows={2}
                 value={commentaire}
                 onChange={(e) => setCommentaire(e.target.value)}
-                placeholder="Ex : nouveau numéro, horaire modifié..."
+                placeholder={
+                  isClosed
+                    ? "Ex : fermeture définitive, liquidation, reprise sous un autre nom..."
+                    : "Ex : nouveau numéro, horaire modifié..."
+                }
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
