@@ -107,6 +107,7 @@ interface ValidatedSuggestionRow {
   nom_service: string;
   categorie: string | null;
   sous_type: string | null;
+  statut_activite?: string | null;
   telephone: string | null;
   telephones_secondaires: string | null;
   email: string | null;
@@ -505,12 +506,25 @@ function isNonServiceNaturalArea(srv: ServiceItem): boolean {
   return false;
 }
 
+function isClosedSuggestionRow(row: ValidatedSuggestionRow | null | undefined): boolean {
+  if (!row) return false;
+  const status = normalizeSearch(row.statut_activite || "");
+  if (status === "ferme definitivement" || status === "ferme_definitivement" || status === "ferme") {
+    return true;
+  }
+  const comment = normalizeSearch(row.commentaire || "");
+  return /\[statut:ferme_definitivement\]/.test(comment);
+}
+
 function isNonDiffusibleService(srv: ServiceItem): boolean {
   const combined = normalizeSearch(
-    `${srv.nom || ""} ${srv.adresse || ""} ${srv.sousType || ""}`
+    `${srv.nom || ""} ${srv.adresse || ""} ${srv.sousType || ""} ${srv.type || ""} ${srv.famille || ""}`
   );
   return (
     /\bnon[-\s]?diffusible\b/.test(combined) ||
+    /\b(ferme definitivement|cesseation d activite|radiation|en liquidation)\b/.test(
+      combined
+    ) ||
     CLOSED_LABEL_UI_RE.test(combined)
   );
 }
@@ -1207,27 +1221,45 @@ function ProposerModificationModal({
       if (!supabase) {
         throw new Error("Service de suggestion indisponible.");
       }
-      const { error: dbErr } = await supabase
+
+      const trimmedComment = commentaire.trim();
+      const basePayload = {
+        dept: (deptCode || "00").toUpperCase(),
+        commune_insee:
+          srv.implantationCommuneInsee || srv.communeOrigineInsee || "",
+        id_service: srv.idService || srv._canonicalKey || srv.nom,
+        nom_service: srv.nom,
+        categorie: srv.categorie,
+        sous_type: isClosed ? null : sousType.trim() || null,
+        telephone: isClosed ? null : telephone.trim() || null,
+        telephones_secondaires: isClosed
+          ? null
+          : telephonesSecondaires.trim() || null,
+        email: isClosed ? null : email.trim() || null,
+        site_web: isClosed ? null : siteWeb.trim() || null,
+        commentaire: trimmedComment || null,
+        statut: "en_attente",
+      };
+
+      let { error: dbErr } = await supabase
         .from("territoire_suggestions")
         .insert({
-          dept: (deptCode || "00").toUpperCase(),
-          commune_insee:
-            srv.implantationCommuneInsee || srv.communeOrigineInsee || "",
-          id_service: srv.idService || srv._canonicalKey || srv.nom,
-          nom_service: srv.nom,
-          categorie: srv.categorie,
+          ...basePayload,
           statut_activite: statutActivite,
-          est_actif: !isClosed,
-          sous_type: isClosed ? null : sousType.trim() || null,
-          telephone: isClosed ? null : telephone.trim() || null,
-          telephones_secondaires: isClosed
-            ? null
-            : telephonesSecondaires.trim() || null,
-          email: isClosed ? null : email.trim() || null,
-          site_web: isClosed ? null : siteWeb.trim() || null,
-          commentaire: commentaire.trim() || null,
-          statut: "en_attente",
         });
+
+      if (dbErr && /statut_activite|schema cache/i.test(dbErr.message || "")) {
+        const tag = `[statut:${statutActivite}]`;
+        const fallbackComment = trimmedComment
+          ? `${tag} ${trimmedComment}`
+          : tag;
+        const retry = await supabase.from("territoire_suggestions").insert({
+          ...basePayload,
+          commentaire: fallbackComment,
+        });
+        dbErr = retry.error;
+      }
+
       if (dbErr) {
         throw new Error(dbErr.message || "Envoi impossible.");
       }
@@ -2584,6 +2616,8 @@ out center tags;
             `nom:${normalizeSearch(srv.nom)}|${implInsee}`
           ) ||
           null;
+
+        if (isClosedSuggestionRow(matchedSuggestion)) continue;
 
         const mergedSousType =
           matchedSuggestion?.sous_type?.trim() || srv.sousType || null;
