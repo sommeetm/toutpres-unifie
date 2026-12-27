@@ -108,6 +108,7 @@ interface ValidatedSuggestionRow {
   categorie: string | null;
   sous_type: string | null;
   statut_activite?: string | null;
+  est_actif?: boolean | null;
   telephone: string | null;
   telephones_secondaires: string | null;
   email: string | null;
@@ -506,14 +507,27 @@ function isNonServiceNaturalArea(srv: ServiceItem): boolean {
   return false;
 }
 
-function isClosedSuggestionRow(row: ValidatedSuggestionRow | null | undefined): boolean {
+function isClosedSuggestionRow(
+  row: ValidatedSuggestionRow | null | undefined
+): boolean {
   if (!row) return false;
+  if (row.est_actif === false) return true;
   const status = normalizeSearch(row.statut_activite || "");
-  if (status === "ferme definitivement" || status === "ferme_definitivement" || status === "ferme") {
+  if (
+    status === "ferme definitivement" ||
+    status === "ferme_definitivement" ||
+    status === "ferme" ||
+    status === "inactive"
+  ) {
     return true;
   }
   const comment = normalizeSearch(row.commentaire || "");
-  return /\[statut:ferme_definitivement\]/.test(comment);
+  return (
+    /\[statut:ferme_definitivement\]/.test(comment) ||
+    /\b(ferme definitivement|plus en activite|cessation d activite|radiation|en liquidation)\b/.test(
+      comment
+    )
+  );
 }
 
 function isNonDiffusibleService(srv: ServiceItem): boolean {
@@ -522,7 +536,7 @@ function isNonDiffusibleService(srv: ServiceItem): boolean {
   );
   return (
     /\bnon[-\s]?diffusible\b/.test(combined) ||
-    /\b(ferme definitivement|cesseation d activite|radiation|en liquidation)\b/.test(
+    /\b(ferme definitivement|cessation d activite|radiation|en liquidation)\b/.test(
       combined
     ) ||
     CLOSED_LABEL_UI_RE.test(combined)
@@ -2000,22 +2014,35 @@ export default function TerritoirePage() {
       });
 
     if (supabase) {
-      supabase
-        .from("territoire_suggestions")
-        .select(
-          "id, dept, commune_insee, id_service, nom_service, categorie, sous_type, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at"
-        )
-        .eq("dept", deptCode.toUpperCase())
-        .eq("statut", "validee")
-        .order("updated_at", { ascending: false })
-        .then(({ data, error }) => {
-          if (controller.signal.aborted) return;
-          if (!error && Array.isArray(data)) {
-            setValidatedSuggestions(data as ValidatedSuggestionRow[]);
-          } else {
-            setValidatedSuggestions([]);
-          }
-        });
+      const colsWithStatus =
+        "id, dept, commune_insee, id_service, nom_service, categorie, sous_type, statut_activite, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at";
+      const colsFallback =
+        "id, dept, commune_insee, id_service, nom_service, categorie, sous_type, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at";
+
+      (async () => {
+        let res = await supabase
+          .from("territoire_suggestions")
+          .select(colsWithStatus)
+          .eq("dept", deptCode.toUpperCase())
+          .eq("statut", "validee")
+          .order("updated_at", { ascending: false });
+
+        if (res.error && /statut_activite|schema cache/i.test(res.error.message || "")) {
+          res = await supabase
+            .from("territoire_suggestions")
+            .select(colsFallback)
+            .eq("dept", deptCode.toUpperCase())
+            .eq("statut", "validee")
+            .order("updated_at", { ascending: false });
+        }
+
+        if (controller.signal.aborted) return;
+        if (!res.error && Array.isArray(res.data)) {
+          setValidatedSuggestions(res.data as ValidatedSuggestionRow[]);
+        } else {
+          setValidatedSuggestions([]);
+        }
+      })();
     }
 
     return () => controller.abort();
@@ -2489,7 +2516,9 @@ out center tags;
     const byId = new Map<string, ValidatedSuggestionRow>();
     const bySiret = new Map<string, ValidatedSuggestionRow>();
     const byNomInsee = new Map<string, ValidatedSuggestionRow>();
+    const byNomDept = new Map<string, ValidatedSuggestionRow>();
     const ambiguousNomInsee = new Set<string>();
+    const ambiguousNomDept = new Set<string>();
 
     for (const row of validatedSuggestions) {
       const key = (row.id_service || "").trim();
@@ -2504,6 +2533,8 @@ out center tags;
       }
       const normNom = normalizeSearch(row.nom_service || "");
       const insee = (row.commune_insee || "").trim();
+      const dept = (row.dept || "").trim().toUpperCase();
+
       if (normNom && insee) {
         const nameKey = `nom:${normNom}|${insee}`;
         if (!ambiguousNomInsee.has(nameKey)) {
@@ -2516,8 +2547,21 @@ out center tags;
           }
         }
       }
+
+      if (normNom && dept) {
+        const deptKey = `nom:${normNom}|dept:${dept}`;
+        if (!ambiguousNomDept.has(deptKey)) {
+          const prev = byNomDept.get(deptKey);
+          if (!prev) {
+            byNomDept.set(deptKey, row);
+          } else if (prev.id !== row.id && prev.id_service !== row.id_service) {
+            byNomDept.delete(deptKey);
+            ambiguousNomDept.add(deptKey);
+          }
+        }
+      }
     }
-    return { byId, bySiret, byNomInsee };
+    return { byId, bySiret, byNomInsee, byNomDept };
   }, [validatedSuggestions]);
 
   const matchesCategoryAndBaseFilters = useCallback(
@@ -2572,6 +2616,11 @@ out center tags;
       const originInsee = (payload.insee || "").trim();
       const originNom = payload.nom || "";
       const originCp = payload.codePostal || "";
+      const payloadDept = resolveDeptCodeFromCommune(
+        originInsee,
+        originCp,
+        payload.departementCode || selectedCommune.departementCode
+      ).toUpperCase();
 
       for (let i = 0; i < (payload.services || []).length; i++) {
         const srv = payload.services[i];
@@ -2608,13 +2657,16 @@ out center tags;
         const cleanAddress = formatCleanAddress(srv.adresse);
         const canonicalKey = getServiceCanonicalKey(srv, cleanAddress, i);
         const srvSiret = normalizeSiretDigits(srv.siret);
+        const normNom = normalizeSearch(srv.nom);
 
         const matchedSuggestion =
           (srv.idService && validatedOverrideMap.byId.get(srv.idService.trim())) ||
+          validatedOverrideMap.byId.get(canonicalKey) ||
           (srvSiret && validatedOverrideMap.bySiret.get(srvSiret)) ||
-          validatedOverrideMap.byNomInsee.get(
-            `nom:${normalizeSearch(srv.nom)}|${implInsee}`
-          ) ||
+          validatedOverrideMap.byNomInsee.get(`nom:${normNom}|${implInsee}`) ||
+          (payloadDept
+            ? validatedOverrideMap.byNomDept.get(`nom:${normNom}|dept:${payloadDept}`)
+            : null) ||
           null;
 
         if (isClosedSuggestionRow(matchedSuggestion)) continue;
