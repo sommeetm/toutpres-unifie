@@ -53,10 +53,12 @@ const DEPT_LABELS: Record<string, string> = {
   "80": "Somme",
   "60": "Oise",
   "02": "Aisne",
+  "59": "Nord",
+  "62": "Pas-de-Calais",
 };
 
 function inferDeptFromCommune(commune = ""): string {
-  const m = commune.match(/\((02|60|80)\d{3}\)/);
+  const m = commune.match(/\((02|59|60|62|80)\d{3}\)/);
   return m ? m[1] : "";
 }
 
@@ -543,7 +545,7 @@ export default function BaladesExplorer({
         (countsByDept.get(it.departement) || 0) + 1
       );
     }
-    const ordered = ["80", "60", "02"];
+    const ordered = ["80", "60", "02", "59", "62"];
     const extras = Array.from(countsByDept.keys()).filter(
       (d) => !ordered.includes(d)
     );
