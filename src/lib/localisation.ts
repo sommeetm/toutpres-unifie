@@ -18,7 +18,7 @@ export const LOCALISATION_DEFAUT: LocalisationActive = {
 
 export function formatAttacheTerritoriale(loc: LocalisationActive): string {
   if (loc.source === "defaut") {
-    return "Aisne · Oise · Somme";
+    return "Aisne · Nord · Oise · Pas-de-Calais · Somme";
   }
   const parts = [loc.departement, loc.region].filter(Boolean);
   return parts.join(" / ");
