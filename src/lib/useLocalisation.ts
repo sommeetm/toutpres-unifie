@@ -122,6 +122,18 @@ export function useLocalisation() {
     []
   );
 
+  const definirLocalisationGps = useCallback(
+    (nouvelleLoc: LocalisationActive) => {
+      const locGps: LocalisationActive = {
+        ...nouvelleLoc,
+        source: "gps",
+      };
+      setLocalisation(locGps);
+      sauvegarderLocalisation(locGps);
+    },
+    []
+  );
+
   const demanderGeolocalisation = useCallback(() => {
     if (typeof window === "undefined" || !("geolocation" in navigator)) return;
     setChargementGps(true);
@@ -151,6 +163,7 @@ export function useLocalisation() {
     titreBandeau: formatTitreBandeau(localisation),
     attacheTerritoriale: formatAttacheTerritoriale(localisation),
     definirLocalisationManuelle,
+    definirLocalisationGps,
     demanderGeolocalisation,
     rechercherCommunes,
   };
