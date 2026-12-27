@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import {
   Bell,
   Calendar,
@@ -42,8 +42,20 @@ interface PortalNotification {
   created_at: string;
 }
 
+interface GeoCommuneApiItem {
+  code: string;
+  nom: string;
+  codesPostaux?: string[];
+  departement?: { code?: string; nom?: string };
+  region?: { nom?: string };
+  centre?: { coordinates?: [number, number] };
+}
+
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const DISMISSED_STORAGE_KEY = "toutpres_dismissed_notifs_v1";
+const GEO_API_BASE = "https://geo.api.gouv.fr";
+const MIN_MOVE_DISTANCE_KM = 0.35; // Rafraîchit au-delà de ~350 m
+const GEO_WATCH_DEBOUNCE_MS = 2500;
 
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
@@ -53,6 +65,29 @@ function withBasePath(href: string): string {
   if (/^https?:\/\//i.test(href)) return href;
   if (BASE_PATH && href.startsWith(BASE_PATH)) return href;
   return `${BASE_PATH}${href.startsWith("/") ? href : `/${href}`}`;
+}
+
+function distanceKm(
+  lat1?: number | null,
+  lon1?: number | null,
+  lat2?: number | null,
+  lon2?: number | null
+): number {
+  if (
+    typeof lat1 !== "number" ||
+    typeof lon1 !== "number" ||
+    typeof lat2 !== "number" ||
+    typeof lon2 !== "number"
+  ) {
+    return Number.POSITIVE_INFINITY;
+  }
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
 function formatTitreBandeau(titre: string, isDefaultLoc: boolean): string {
@@ -104,6 +139,7 @@ export default function AppHeader({
   const [communeQuery, setCommuneQuery] = useState("");
   const [communeResults, setCommuneResults] = useState<LocalisationActive[]>([]);
   const [searchingCommune, setSearchingCommune] = useState(false);
+  const [gpsWatchActive, setGpsWatchActive] = useState(false);
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
@@ -114,12 +150,134 @@ export default function AppHeader({
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
+  const lastCoordsRef = useRef<{ lat: number; lon: number } | null>(null);
+  const watchDebounceRef = useRef<number | null>(null);
+  const reverseAbortRef = useRef<AbortController | null>(null);
 
   const isDefaultLoc = localisation.source === "defaut";
+  const isGpsLoc = localisation.source === "gps";
   const communeBoutonLabel = isDefaultLoc
     ? "Choisir ma commune"
     : localisation.commune;
   const titreBandeauAffiche = formatTitreBandeau(titreBandeau, isDefaultLoc);
+
+  const syncCommuneFromCoords = useCallback(
+    async (lat: number, lon: number, force = false) => {
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+
+      const prev = lastCoordsRef.current;
+      if (
+        !force &&
+        prev &&
+        distanceKm(prev.lat, prev.lon, lat, lon) < MIN_MOVE_DISTANCE_KM
+      ) {
+        return;
+      }
+
+      reverseAbortRef.current?.abort();
+      const controller = new AbortController();
+      reverseAbortRef.current = controller;
+
+      try {
+        const url = `${GEO_API_BASE}/communes?lat=${encodeURIComponent(
+          lat
+        )}&lon=${encodeURIComponent(
+          lon
+        )}&fields=code,nom,codesPostaux,departement,region,centre&limit=1`;
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) return;
+
+        const list = (await res.json()) as GeoCommuneApiItem[];
+        const first = Array.isArray(list) ? list[0] : null;
+        if (!first?.nom) return;
+
+        lastCoordsRef.current = { lat, lon };
+
+        const nextCommune = first.nom.trim();
+        const nextCp = first.codesPostaux?.[0] || "";
+        const nextDept = first.departement?.code || "";
+        const nextRegion = first.region?.nom || "";
+
+        const sameAsCurrent =
+          localisation.commune.trim().toLowerCase() ===
+            nextCommune.toLowerCase() &&
+          (localisation.codePostal || "") === nextCp &&
+          localisation.source === "gps";
+
+        if (sameAsCurrent) return;
+
+        const updated: LocalisationActive = {
+          ...(localisation as LocalisationActive),
+          commune: nextCommune,
+          codePostal: nextCp,
+          departement: nextDept || localisation.departement,
+          region: nextRegion || localisation.region,
+          lat,
+          lon,
+          source: "gps",
+        };
+
+        definirLocalisationManuelle(updated);
+      } catch {
+        // Ignorer les annulations ou erreurs réseau ponctuelles
+      }
+    },
+    [definirLocalisationManuelle, localisation]
+  );
+
+  // Suivi continu uniquement quand la géolocalisation est activée
+  useEffect(() => {
+    const shouldWatch = isGpsLoc || gpsWatchActive;
+    if (!shouldWatch) {
+      setGpsWatchActive(false);
+      return;
+    }
+
+    if (typeof window === "undefined" || !("geolocation" in navigator)) {
+      return;
+    }
+
+    if (
+      typeof localisation.lat === "number" &&
+      typeof localisation.lon === "number" &&
+      Number.isFinite(localisation.lat) &&
+      Number.isFinite(localisation.lon) &&
+      !lastCoordsRef.current
+    ) {
+      lastCoordsRef.current = { lat: localisation.lat, lon: localisation.lon };
+    }
+
+    const watchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        if (watchDebounceRef.current !== null) {
+          window.clearTimeout(watchDebounceRef.current);
+        }
+        watchDebounceRef.current = window.setTimeout(() => {
+          void syncCommuneFromCoords(latitude, longitude, false);
+        }, GEO_WATCH_DEBOUNCE_MS);
+      },
+      (err) => {
+        if (err.code === err.PERMISSION_DENIED) {
+          setGpsWatchActive(false);
+        }
+      },
+      {
+        enableHighAccuracy: false,
+        maximumAge: 15_000,
+        timeout: 12_000,
+      }
+    );
+
+    return () => {
+      navigator.geolocation.clearWatch(watchId);
+      if (watchDebounceRef.current !== null) {
+        window.clearTimeout(watchDebounceRef.current);
+        watchDebounceRef.current = null;
+      }
+      reverseAbortRef.current?.abort();
+    };
+  }, [isGpsLoc, gpsWatchActive, localisation.lat, localisation.lon, syncCommuneFromCoords]);
 
   useEffect(() => {
     try {
@@ -371,7 +529,7 @@ export default function AppHeader({
                           ? "Aucune commune sélectionnée (02 · 60 · 80)"
                           : `${localisation.commune}${
                               attacheTerritoriale ? ` — ${attacheTerritoriale}` : ""
-                            }`}
+                            }${isGpsLoc ? " · GPS actif" : ""}`}
                       </p>
                     </div>
                     <button
@@ -387,6 +545,8 @@ export default function AppHeader({
                   <button
                     type="button"
                     onClick={() => {
+                      lastCoordsRef.current = null;
+                      setGpsWatchActive(true);
                       demanderGeolocalisation();
                       setCommuneQuery("");
                       setCommuneResults([]);
@@ -431,7 +591,12 @@ export default function AppHeader({
                           <button
                             type="button"
                             onClick={() => {
-                              definirLocalisationManuelle(item);
+                              setGpsWatchActive(false);
+                              lastCoordsRef.current = null;
+                              definirLocalisationManuelle({
+                                ...item,
+                                source: "manuel",
+                              });
                               setCommuneQuery("");
                               setCommuneResults([]);
                               setLocOpen(false);
