@@ -526,7 +526,7 @@ export default function AppHeader({
                       </p>
                       <p className="text-[11px] text-ink-soft">
                         {isDefaultLoc
-                          ? "Aucune commune sélectionnée (02 · 60 · 80)"
+                          ? "Aucune commune sélectionnée (02 · 59 · 60 · 62 · 80)"
                           : `${localisation.commune}${
                               attacheTerritoriale ? ` — ${attacheTerritoriale}` : ""
                             }${isGpsLoc ? " · GPS actif" : ""}`}
@@ -575,7 +575,7 @@ export default function AppHeader({
                       type="search"
                       value={communeQuery}
                       onChange={(e) => setCommuneQuery(e.target.value)}
-                      placeholder="Ex. Beauvais, Amiens, Saint-Quentin..."
+                      placeholder="Ex. Beauvais, Amiens, Lille, Arras..."
                       className={`w-full min-h-10 px-3 py-1.5 rounded-control bg-sable text-ink placeholder:text-ink-soft text-xs border border-line ${focusClass}`}
                     />
                   </div>
