@@ -13,18 +13,23 @@ const websiteJsonLd = {
   name: "Tout près !",
   url: "https://toutpres.org",
   description:
-    "Portail local : sorties, météo, balades et services autour de vous.",
+    "Portail local des Hauts-de-France : sorties, météo, balades et services de proximité dans la Somme (80), l'Oise (60), l'Aisne (02), le Nord (59) et le Pas-de-Calais (62).",
+  areaServed: {
+    "@type": "AdministrativeArea",
+    name: "Hauts-de-France",
+  },
   inLanguage: "fr-FR",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://toutpres.org"),
   title: {
-    default: "Tout près ! — Sorties, météo, balades et services autour de vous",
+    default:
+      "Tout près ! — Sorties, météo, balades et services en Hauts-de-France",
     template: "%s | Tout près !",
   },
   description:
-    "Découvrez tout ce qui se passe autour de chez vous : agenda des sorties, idées de balades, météo locale et services utiles.",
+    "Découvrez tout ce qui se passe autour de chez vous en Hauts-de-France (80, 60, 02, 59, 62) : agenda des sorties, idées de balades, météo locale et services utiles.",
   alternates: {
     canonical: "/",
   },
@@ -33,17 +38,26 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: "https://toutpres.org",
     siteName: "Tout près !",
-    title: "Tout près ! — Sorties, météo, balades et services locaux",
+    title:
+      "Tout près ! — Sorties, météo, balades et services en Hauts-de-France",
     description:
-      "Agenda des sorties, idées de balades, météo et services de proximité autour de votre commune.",
+      "Agenda des sorties, idées de balades, météo et services de proximité dans la Somme, l'Oise, l'Aisne, le Nord et le Pas-de-Calais.",
     images: [
       {
         url: "/icon-512.png",
         width: 512,
         height: 512,
-        alt: "Tout près !",
+        alt: "Tout près ! — Hauts-de-France",
       },
     ],
+  },
+  twitter: {
+    card: "summary",
+    title:
+      "Tout près ! — Sorties, météo, balades et services en Hauts-de-France",
+    description:
+      "Agenda des sorties, idées de balades, météo et services de proximité en Hauts-de-France (80, 60, 02, 59, 62).",
+    images: ["/icon-512.png"],
   },
   manifest: "/manifest.json",
   icons: {
