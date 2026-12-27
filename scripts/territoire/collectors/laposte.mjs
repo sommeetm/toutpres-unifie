@@ -15,6 +15,7 @@ import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
 import { haversineKm } from "../lib/proximite.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
+const INSEE_CODE_RE = /^(?:\d{5}|2[AB]\d{3})$/i;
 
 const ALLOWED_TYPES = new Set([
   "bureau_de_poste",
@@ -105,21 +106,37 @@ function getLaPosteCacheCandidates(deptCode) {
 function extractPosteArrayFromParsed(parsed) {
   if (Array.isArray(parsed)) return parsed;
   if (!parsed || typeof parsed !== "object") return [];
-  for (const key of ["points_poste", "points", "records", "results", "items", "data"]) {
+  for (const key of [
+    "points_poste",
+    "points",
+    "records",
+    "results",
+    "items",
+    "data",
+  ]) {
     if (Array.isArray(parsed[key])) return parsed[key];
   }
   return [];
 }
 
 function belongsToDepartment(item, deptCode) {
-  const dept = cleanText(deptCode);
+  const dept = cleanText(deptCode).toUpperCase();
   if (!dept || !item || typeof item !== "object") return true;
-  const insee = cleanText(item.code_insee || item.codeInsee || item.insee || "");
-  const cp = cleanText(item.code_postal || item.codePostal || "");
-  if (insee && /^\d{5}$/.test(insee)) {
+  const insee = cleanText(
+    item.code_insee || item.codeInsee || item.insee || ""
+  ).toUpperCase();
+  const cp = cleanText(item.code_postal || item.codePostal || "").toUpperCase();
+
+  if (dept === "2A" || dept === "2B") {
+    if (insee && INSEE_CODE_RE.test(insee)) return insee.startsWith(dept);
+    if (cp && INSEE_CODE_RE.test(cp)) return cp.startsWith("20");
+    return true;
+  }
+
+  if (insee && INSEE_CODE_RE.test(insee)) {
     return insee.startsWith(dept);
   }
-  if (cp && /^\d{5}$/.test(cp)) {
+  if (cp && INSEE_CODE_RE.test(cp)) {
     return cp.startsWith(dept);
   }
   return true;
@@ -161,19 +178,20 @@ function resolveCommuneForPoste(
   communesBase,
   communesByCode
 ) {
-  const cleanInsee = cleanText(codeInsee || "");
+  const cleanInsee = cleanText(codeInsee || "").toUpperCase();
   if (cleanInsee && communesByCode.has(cleanInsee)) {
     return communesByCode.get(cleanInsee);
   }
 
-  const cleanCp = cleanText(codePostal || "");
+  const cleanCp = cleanText(codePostal || "").toUpperCase();
   const normCity = normalizeKeyPart(communeNom || "");
 
   if (cleanCp) {
     const cpMatches = communesBase.filter(
       (c) =>
-        c.codePostal === cleanCp ||
-        (Array.isArray(c.codesPostaux) && c.codesPostaux.includes(cleanCp))
+        String(c.codePostal || "").toUpperCase() === cleanCp ||
+        (Array.isArray(c.codesPostaux) &&
+          c.codesPostaux.some((cp) => String(cp || "").toUpperCase() === cleanCp))
     );
     if (cpMatches.length === 1) return cpMatches[0];
     if (cpMatches.length > 1) {
@@ -210,22 +228,25 @@ function resolveCommuneForPoste(
 }
 
 async function fetchLaPosteOpenData(deptCode) {
+  const deptUpper = cleanText(deptCode).toUpperCase();
+  const cpPrefix =
+    deptUpper === "2A" || deptUpper === "2B" ? "20" : deptUpper;
   const points = [];
   const limit = 100;
   let offset = 0;
   let total = Infinity;
   let pages = 0;
 
-  while (offset < total && pages < 50) {
+  while (offset < total && pages < 100) {
     pages += 1;
-    const where = encodeURIComponent(`startswith(code_postal, "${deptCode}")`);
+    const where = encodeURIComponent(`startswith(code_postal, "${cpPrefix}")`);
     const url = `https://datanova.laposte.fr/api/explore/v2.1/catalog/datasets/laposte-poincont2/records?where=${where}&limit=${limit}&offset=${offset}`;
 
     try {
       const res = await fetchWithRetry(url, {
         retries: 2,
         timeoutMs: 12000,
-        label: `La Poste poincont2 (${deptCode}, offset=${offset})`,
+        label: `La Poste poincont2 (${deptUpper}, offset=${offset})`,
         cacheNamespace: "laposte-poincont2-v1",
         cacheMaxAgeMs: 24 * 3600 * 1000,
       });
@@ -259,8 +280,8 @@ async function fetchLaPosteOpenData(deptCode) {
               : null;
 
         points.push({
-          code_insee: cleanText(r.code_insee || ""),
-          code_postal: cleanText(r.code_postal || ""),
+          code_insee: cleanText(r.code_insee || "").toUpperCase(),
+          code_postal: cleanText(r.code_postal || "").toUpperCase(),
           commune: cleanText(r.commune || r.localite || ""),
           type_point: pointType,
           nom,
@@ -284,7 +305,7 @@ async function fetchLaPosteOpenData(deptCode) {
       offset += limit;
     } catch (err) {
       console.warn(
-        `[La Poste] OpenData interrompu (${deptCode}) : ${formatErrorMessage(err)}`
+        `[La Poste] OpenData interrompu (${deptUpper}) : ${formatErrorMessage(err)}`
       );
       break;
     }
@@ -294,23 +315,24 @@ async function fetchLaPosteOpenData(deptCode) {
 }
 
 async function fetchServicePublicPoste(deptCode) {
+  const deptUpper = cleanText(deptCode).toUpperCase();
   const points = [];
   const limit = 100;
   let offset = 0;
   let total = Infinity;
   let pages = 0;
 
-  while (offset < total && pages < 120) {
+  while (offset < total && pages < 200) {
     pages += 1;
     const where = encodeURIComponent(
-      `startswith(code_insee_commune, "${deptCode}")`
+      `startswith(code_insee_commune, "${deptUpper}")`
     );
     const url = `https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?where=${where}&limit=${limit}&offset=${offset}`;
 
     const res = await fetchWithRetry(url, {
       retries: 2,
       timeoutMs: 12000,
-      label: `Service-Public La Poste (${deptCode}, offset=${offset})`,
+      label: `Service-Public La Poste (${deptUpper}, offset=${offset})`,
       cacheNamespace: "service-public-laposte-v1",
       cacheMaxAgeMs: 24 * 3600 * 1000,
     });
@@ -339,7 +361,9 @@ async function fetchServicePublicPoste(deptCode) {
         telephone = formatPhoneFr(r.telephone || "") || null;
       }
 
-      const inseeMatch = String(r.code_insee_commune || "").match(/\d{5}/);
+      const inseeMatch = String(r.code_insee_commune || "")
+        .toUpperCase()
+        .match(/(?:\d{5}|2[AB]\d{3})/);
       points.push({
         code_insee: inseeMatch ? inseeMatch[0] : "",
         code_postal: "",
@@ -461,8 +485,10 @@ function buildFichePoste(pt, commune, { isLocal, distKm }, usedIds) {
 }
 
 export async function collectLaPoste(deptCode, communesBase) {
-  const cleanDept = cleanText(deptCode);
-  const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
+  const cleanDept = cleanText(deptCode).toUpperCase();
+  const communesByCode = new Map(
+    communesBase.map((c) => [cleanText(c.code).toUpperCase(), c])
+  );
 
   const [odsRes, spRes, cachePoints] = await Promise.all([
     fetchLaPosteOpenData(cleanDept),
