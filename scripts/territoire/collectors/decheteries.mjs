@@ -208,11 +208,13 @@ async function readSinoeFallback(deptCode, communesBase) {
 
   if (rows.length === 0) return [];
 
-  const byInsee = new Map(communesBase.map((c) => [c.code, c]));
+  const byInsee = new Map(
+    communesBase.map((c) => [cleanText(c.code).toUpperCase(), c])
+  );
   const items = [];
 
   for (const r of rows) {
-    const insee = cleanText(r.code_insee || "");
+    const insee = cleanText(r.code_insee || "").toUpperCase();
     const commune = byInsee.get(insee);
     const lat = Number(r.latitude);
     const lon = Number(r.longitude);
@@ -293,11 +295,12 @@ async function readSinoeFallback(deptCode, communesBase) {
 }
 
 async function fetchOsmDecheteries(deptCode) {
-  const query = `[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"="recycling"]["recycling_type"="centre"](area.d);nwr["amenity"="waste_disposal"](area.d););out center tags;`;
+  const deptUpper = cleanText(deptCode).toUpperCase();
+  const query = `[out:json][timeout:60];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptUpper}"]->.d;(nwr["amenity"="recycling"]["recycling_type"="centre"](area.d);nwr["amenity"="waste_disposal"](area.d););out center tags;`;
 
   const json = await fetchOverpassWithFallback(
     query,
-    `Déchèteries OSM (${deptCode})`,
+    `Déchèteries OSM (${deptUpper})`,
     {
       retries: 1,
       timeoutMs: 70000,
@@ -307,11 +310,11 @@ async function fetchOsmDecheteries(deptCode) {
   );
 
   if (Array.isArray(json?.elements) && json.elements.length > 0) {
-    await writeDecheteriesCache(deptCode, json.elements);
+    await writeDecheteriesCache(deptUpper, json.elements);
     return json.elements;
   }
 
-  const cached = await readDecheteriesCache(deptCode);
+  const cached = await readDecheteriesCache(deptUpper);
   if (cached.length > 0) {
     console.warn(
       `[${CATEGORY_LABEL}] Overpass indisponible -> repli sur cache local (${cached.length} éléments).`
@@ -447,7 +450,7 @@ async function enrichMissingDecheteriesFromOverpass(directItems, deptCode) {
 }
 
 export async function collectDecheteries(deptCode, communesBase) {
-  const cleanDept = cleanText(deptCode);
+  const cleanDept = cleanText(deptCode).toUpperCase();
   const byInsee = new Map();
   const directItems = [];
   const coordCache = new Map();
