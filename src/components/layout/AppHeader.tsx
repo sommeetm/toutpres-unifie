@@ -131,6 +131,7 @@ export default function AppHeader({
     titreBandeau,
     attacheTerritoriale,
     definirLocalisationManuelle,
+    definirLocalisationGps,
     demanderGeolocalisation,
     rechercherCommunes,
   } = useLocalisation();
@@ -217,12 +218,12 @@ export default function AppHeader({
           source: "gps",
         };
 
-        definirLocalisationManuelle(updated);
+        definirLocalisationGps(updated);
       } catch {
         // Ignorer les annulations ou erreurs réseau ponctuelles
       }
     },
-    [definirLocalisationManuelle, localisation]
+    [definirLocalisationGps, localisation]
   );
 
   // Suivi continu uniquement quand la géolocalisation est activée
