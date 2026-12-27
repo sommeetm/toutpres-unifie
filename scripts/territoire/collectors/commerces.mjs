@@ -1,4 +1,4 @@
-// collectors/commerces.mjs : Commerces de proximité pilotés par src/config/commerces.config.json
+// collectors/commerces.mjs : Commerces de proximité pilotés par config/env
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -64,11 +64,13 @@ async function loadCommercesRuntimeConfig() {
   }
 
   const territoireCfg = await readJsonFile(
-    DEFAULT_TERRITOIRE_CONFIG_PATH,
+    cleanText(process.env.TERRITOIRE_CONFIG_PATH) || DEFAULT_TERRITOIRE_CONFIG_PATH,
     "territoire.config.json"
   );
   const commercesConfigPath =
-    cleanText(territoireCfg?.commercesConfigPath) || DEFAULT_COMMERCES_CONFIG_PATH;
+    cleanText(process.env.TERRITOIRE_COMMERCES_CONFIG) ||
+    cleanText(territoireCfg?.commercesConfigPath) ||
+    DEFAULT_COMMERCES_CONFIG_PATH;
 
   const cfg = await readJsonFile(commercesConfigPath, "commerces.config.json");
 
@@ -108,12 +110,13 @@ async function loadCommercesRuntimeConfig() {
       : null,
   }));
 
-  const endpoints = Array.isArray(territoireCfg?.endpoints?.overpassInterpreters) &&
+  const endpoints =
+    Array.isArray(territoireCfg?.endpoints?.overpassInterpreters) &&
     territoireCfg.endpoints.overpassInterpreters.length > 0
-    ? territoireCfg.endpoints.overpassInterpreters
-    : territoireCfg?.endpoints?.overpassInterpreter
-      ? [territoireCfg.endpoints.overpassInterpreter]
-      : [];
+      ? territoireCfg.endpoints.overpassInterpreters
+      : territoireCfg?.endpoints?.overpassInterpreter
+        ? [territoireCfg.endpoints.overpassInterpreter]
+        : [];
 
   if (endpoints.length === 0) {
     throw new Error(
@@ -121,8 +124,30 @@ async function loadCommercesRuntimeConfig() {
     );
   }
 
+  const sireneBaseUrl =
+    cleanText(process.env.SIRENE_SEARCH_URL) ||
+    cleanText(territoireCfg?.endpoints?.sireneSearch) ||
+    "https://recherche-entreprises.api.gouv.fr/search";
+
+  const cacheNs = cfg?.cacheNamespaces || {};
+  const lastGoodRoot =
+    cleanText(process.env.TERRITOIRE_COMMERCES_LASTGOOD_DIR) ||
+    cleanText(process.env.TERRITOIRE_LASTGOOD_DIR) ||
+    cleanText(cfg?.lastGoodDir) ||
+    path.join("data", "commerces-lastgood");
+
   cachedCommercesConfig = {
     ...cfg,
+    sireneBaseUrl,
+    sireneCacheNs: cleanText(cacheNs.sirene) || "sirene-commerces",
+    sireneEnseignesCacheNs:
+      cleanText(cacheNs.sireneEnseignes) || "sirene-commerces-enseignes",
+    osmAreaCacheNs: cleanText(cacheNs.osmArea) || "overpass-commerces",
+    osmBboxCacheNs: cleanText(cacheNs.osmBbox) || "overpass-commerces-bbox",
+    cacheMaxAgeMs: (Number(cfg?.cacheMaxAgeHours) || 24) * 3600 * 1000,
+    lastGoodRoot,
+    lastGoodMaxAgeDays: Number(cfg?.lastGood?.maxAgeDays) || 60,
+    lastGoodMinRatio: Number(cfg?.lastGood?.minRatio) || 0.7,
     allowedTypesSet: new Set(cfg.allowedTypes.map((t) => cleanText(t))),
     strictShopsSet: new Set(cfg.osm.shops.map((s) => normalizeKeyPart(s))),
     allowedAmenitiesSet: new Set(
@@ -376,6 +401,7 @@ async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode)
   const maxPages = Number(cfg.sirene.maxPagesPerNaf) || 40;
   const perPage = Number(cfg.sirene.perPage) || 25;
   const delayMs = Number(cfg.sirene.workerDelayMs) || 300;
+  const sep = cfg.sireneBaseUrl.includes("?") ? "&" : "?";
 
   const ingestResults = (results, fallbackNaf = "") => {
     for (const ent of results) {
@@ -470,14 +496,14 @@ async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode)
             type: "sirene",
             url: siret
               ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
-              : "https://recherche-entreprises.api.gouv.fr/",
+              : cfg.sireneBaseUrl,
           },
           sources: [
             {
               type: "sirene",
               url: siret
                 ? `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`
-                : "https://recherche-entreprises.api.gouv.fr/",
+                : cfg.sireneBaseUrl,
               dateCollecte: COLLECT_DATE,
             },
           ],
@@ -492,7 +518,7 @@ async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode)
       let succeeded = false;
       for (let attempt = 1; attempt <= 2; attempt++) {
         try {
-          const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=${encodeURIComponent(
+          const url = `${cfg.sireneBaseUrl}${sep}activite_principale=${encodeURIComponent(
             naf
           )}&departement=${encodeURIComponent(
             deptCode
@@ -501,8 +527,8 @@ async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode)
             retries: 3,
             timeoutMs: 12000,
             label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
-            cacheNamespace: "sirene-commerces-v8",
-            cacheMaxAgeMs: 24 * 3600 * 1000,
+            cacheNamespace: cfg.sireneCacheNs,
+            cacheMaxAgeMs: cfg.cacheMaxAgeMs,
           });
           const json = await res.json();
           const results = Array.isArray(json?.results) ? json.results : [];
@@ -536,15 +562,15 @@ async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode)
     : [];
   for (const q of enseigneQueries) {
     try {
-      const url = `https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(
+      const url = `${cfg.sireneBaseUrl}${sep}q=${encodeURIComponent(
         q
       )}&departement=${encodeURIComponent(deptCode)}&etat_administratif=A&per_page=${perPage}&page=1`;
       const res = await fetchWithRetry(url, {
         retries: 1,
         timeoutMs: 12000,
         label: `SIRENE Commerces enseigne (${deptCode}, q=${q})`,
-        cacheNamespace: "sirene-commerces-enseignes-v1",
-        cacheMaxAgeMs: 24 * 3600 * 1000,
+        cacheNamespace: cfg.sireneEnseignesCacheNs,
+        cacheMaxAgeMs: cfg.cacheMaxAgeMs,
       });
       const json = await res.json();
       const results = Array.isArray(json?.results) ? json.results : [];
@@ -561,13 +587,11 @@ async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode)
 }
 
 // Repli versionné : remplace une collecte dégradée par la dernière collecte saine.
-async function withLastGood(source, deptCode, fresh) {
-  const file = path.join(
-    process.cwd(),
-    "data",
-    "commerces-lastgood",
-    `${source}-${deptCode}.json`
-  );
+async function withLastGood(cfg, source, deptCode, fresh) {
+  const root = path.isAbsolute(cfg.lastGoodRoot)
+    ? cfg.lastGoodRoot
+    : path.join(process.cwd(), cfg.lastGoodRoot);
+  const file = path.join(root, `${source}-${deptCode}.json`);
   let prev = null;
   try {
     prev = JSON.parse(await fs.readFile(file, "utf8"));
@@ -575,9 +599,14 @@ async function withLastGood(source, deptCode, fresh) {
     // premier passage : pas encore de repli
   }
   const ageDays = prev ? (Date.now() - Date.parse(prev.savedAt)) / 86400000 : Infinity;
-  if (prev && ageDays <= 60 && fresh.length < prev.items.length * 0.7) {
+  if (
+    prev &&
+    Array.isArray(prev.items) &&
+    ageDays <= cfg.lastGoodMaxAgeDays &&
+    fresh.length < prev.items.length * cfg.lastGoodMinRatio
+  ) {
     console.warn(
-      `[Commerces repli] ${source} : ${fresh.length} frais, repli sur ${prev.items.length} du ${prev.savedAt.slice(0, 10)}`
+      `[Commerces repli] ${source} : ${fresh.length} frais, repli sur ${prev.items.length} du ${String(prev.savedAt || "").slice(0, 10)}`
     );
     return prev.items;
   }
@@ -593,7 +622,7 @@ async function withLastGood(source, deptCode, fresh) {
   return fresh;
 }
 
-async function runOverpassQuery(endpoints, query, label, cacheNamespace, timeoutSec) {
+async function runOverpassQuery(endpoints, query, label, cacheNamespace, cacheMaxAgeMs, timeoutSec) {
   for (const endpoint of endpoints) {
     if (overpassDeadEndpoints.has(endpoint)) continue;
     try {
@@ -609,7 +638,7 @@ async function runOverpassQuery(endpoints, query, label, cacheNamespace, timeout
           body: `data=${encodeURIComponent(query)}`,
         },
         cacheNamespace,
-        cacheMaxAgeMs: 24 * 3600 * 1000,
+        cacheMaxAgeMs,
       });
       const text = await res.text();
       const trimmed = text.trim();
@@ -637,7 +666,8 @@ async function fetchOsmCommerces(cfg, endpoints, deptCode, communesBase, commune
     endpoints,
     areaQuery,
     `Overpass Commerces (${deptCode})`,
-    "overpass-commerces-v7",
+    cfg.osmAreaCacheNs,
+    cfg.cacheMaxAgeMs,
     timeoutSec
   );
 
@@ -650,7 +680,8 @@ async function fetchOsmCommerces(cfg, endpoints, deptCode, communesBase, commune
         endpoints,
         bboxQuery,
         `Overpass Commerces bbox (${deptCode})`,
-        "overpass-commerces-bbox-v7",
+        cfg.osmBboxCacheNs,
+        cfg.cacheMaxAgeMs,
         timeoutSec
       );
     }
@@ -852,8 +883,8 @@ export async function collectCommerces(deptCode, communesBase) {
     fetchSireneCommerces(cfg, cleanDept, communesBase, communesByCode),
     fetchOsmCommerces(cfg, endpoints, cleanDept, communesBase, communesByCode),
   ]);
-  const sireneItems = await withLastGood("sirene", cleanDept, sireneFresh);
-  const osmItems = await withLastGood("osm", cleanDept, osmFresh);
+  const sireneItems = await withLastGood(cfg, "sirene", cleanDept, sireneFresh);
+  const osmItems = await withLastGood(cfg, "osm", cleanDept, osmFresh);
 
   const deduped = [];
   const indexByExactKey = new Map();
