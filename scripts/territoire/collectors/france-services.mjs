@@ -26,8 +26,9 @@ export async function collectFranceServices(deptCode, communesBase) {
           item?.type === "france_services_itinerant"
       );
       if (fsOnly.length > 0) {
+        const normalizedInsee = String(insee || "").trim().toUpperCase();
         filtered.set(
-          insee,
+          normalizedInsee,
           fsOnly.map((item) => ({ ...item, collecteur: "france-services" }))
         );
       }
