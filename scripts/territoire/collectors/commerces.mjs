@@ -31,30 +31,40 @@ async function readJsonFile(relOrAbsPath, label) {
   try {
     return JSON.parse(raw);
   } catch (err) {
-    throw new Error(`JSON invalide dans ${label} (${fullPath}) : ${err.message}`);
+    throw new Error(
+      `JSON invalide dans ${label} (${fullPath}) : ${err.message}`
+    );
   }
 }
 
 function assertNonEmptyArray(val, name) {
   if (!Array.isArray(val) || val.length === 0) {
-    throw new Error(`Configuration commerces invalide : "${name}" doit être un tableau non vide.`);
+    throw new Error(
+      `Configuration commerces invalide : "${name}" doit être un tableau non vide.`
+    );
   }
 }
 
 function assertPlainObject(val, name) {
   if (!val || typeof val !== "object" || Array.isArray(val)) {
-    throw new Error(`Configuration commerces invalide : "${name}" doit être un objet.`);
+    throw new Error(
+      `Configuration commerces invalide : "${name}" doit être un objet.`
+    );
   }
 }
 
 function compileRegex(pattern, name, flags = "i") {
   if (typeof pattern !== "string" || !pattern.trim()) {
-    throw new Error(`Configuration commerces invalide : regex "${name}" manquante.`);
+    throw new Error(
+      `Configuration commerces invalide : regex "${name}" manquante.`
+    );
   }
   try {
     return new RegExp(pattern, flags);
   } catch (err) {
-    throw new Error(`Configuration commerces invalide : regex "${name}" invalide (${err.message}).`);
+    throw new Error(
+      `Configuration commerces invalide : regex "${name}" invalide (${err.message}).`
+    );
   }
 }
 
@@ -64,7 +74,8 @@ async function loadCommercesRuntimeConfig() {
   }
 
   const territoireCfg = await readJsonFile(
-    cleanText(process.env.TERRITOIRE_CONFIG_PATH) || DEFAULT_TERRITOIRE_CONFIG_PATH,
+    cleanText(process.env.TERRITOIRE_CONFIG_PATH) ||
+      DEFAULT_TERRITOIRE_CONFIG_PATH,
     "territoire.config.json"
   );
   const commercesConfigPath =
@@ -100,13 +111,21 @@ async function loadCommercesRuntimeConfig() {
     type: cleanText(rule?.type),
     nafPrefixes: Array.isArray(rule?.nafPrefixes) ? rule.nafPrefixes : [],
     shops: new Set(
-      (Array.isArray(rule?.shops) ? rule.shops : []).map((s) => normalizeKeyPart(s))
+      (Array.isArray(rule?.shops) ? rule.shops : []).map((s) =>
+        normalizeKeyPart(s)
+      )
     ),
     amenities: new Set(
-      (Array.isArray(rule?.amenities) ? rule.amenities : []).map((a) => normalizeKeyPart(a))
+      (Array.isArray(rule?.amenities) ? rule.amenities : []).map((a) =>
+        normalizeKeyPart(a)
+      )
     ),
     nameRe: rule?.namePattern
-      ? compileRegex(rule.namePattern, `classificationRules[${idx}].namePattern`, "i")
+      ? compileRegex(
+          rule.namePattern,
+          `classificationRules[${idx}].namePattern`,
+          "i"
+        )
       : null,
   }));
 
@@ -151,14 +170,15 @@ async function loadCommercesRuntimeConfig() {
     allowedTypesSet: new Set(cfg.allowedTypes.map((t) => cleanText(t))),
     strictShopsSet: new Set(cfg.osm.shops.map((s) => normalizeKeyPart(s))),
     allowedAmenitiesSet: new Set(
-      (Array.isArray(cfg.osm.allowedAmenities) ? cfg.osm.allowedAmenities : []).map((a) =>
-        normalizeKeyPart(a)
+      (Array.isArray(cfg.osm.allowedAmenities) ? cfg.osm.allowedAmenities : []).map(
+        (a) => normalizeKeyPart(a)
       )
     ),
     stopWordsSet: new Set(
-      (Array.isArray(cfg.exclusions.nameStopWords) ? cfg.exclusions.nameStopWords : []).map(
-        (w) => normalizeKeyPart(w)
-      )
+      (Array.isArray(cfg.exclusions.nameStopWords)
+        ? cfg.exclusions.nameStopWords
+        : []
+      ).map((w) => normalizeKeyPart(w))
     ),
     collectExclusionRe,
     osmClosedTextRe,
@@ -180,7 +200,7 @@ function formatErrorMessage(err) {
 function getCommuneCode(c) {
   return cleanText(
     c?.code || c?.codeInsee || c?.code_commune || c?.insee || ""
-  );
+  ).toUpperCase();
 }
 
 function isUniteLegaleActive(ent) {
@@ -196,9 +216,7 @@ function isUniteLegaleActive(ent) {
 function isEtablissementActive(etab, ent) {
   if (!etab || typeof etab !== "object") return false;
   const etat = cleanText(
-    etab.etat_administratif ??
-      etab.etat_administratif_etablissement ??
-      ""
+    etab.etat_administratif ?? etab.etat_administratif_etablissement ?? ""
   ).toUpperCase();
   if (etat !== "A") return false;
   if (cleanText(etab.date_fermeture || "")) return false;
@@ -291,17 +309,18 @@ function resolveCommune(
   communesBase,
   communesByCode
 ) {
-  const cleanInsee = cleanText(codeInsee || "");
+  const cleanInsee = cleanText(codeInsee || "").toUpperCase();
   if (cleanInsee && communesByCode.has(cleanInsee)) {
     return communesByCode.get(cleanInsee);
   }
-  const cleanCp = cleanText(postcode || "");
+  const cleanCp = cleanText(postcode || "").toUpperCase();
   const normCity = normalizeKeyPart(city || "");
   if (cleanCp) {
     const matches = communesBase.filter(
       (c) =>
-        c.codePostal === cleanCp ||
-        (Array.isArray(c.codesPostaux) && c.codesPostaux.includes(cleanCp))
+        String(c.codePostal || "").toUpperCase() === cleanCp ||
+        (Array.isArray(c.codesPostaux) &&
+          c.codesPostaux.some((cp) => String(cp || "").toUpperCase() === cleanCp))
     );
     if (matches.length === 1) return matches[0];
     if (matches.length > 1) {
@@ -323,13 +342,10 @@ function resolveCommune(
   return findNearestCommune(lat, lon, communesBase, 4);
 }
 
-function isExcludedCommerce(cfg, {
-  nom = "",
-  amenity = "",
-  shop = "",
-  tourism = "",
-  office = "",
-}) {
+function isExcludedCommerce(
+  cfg,
+  { nom = "", amenity = "", shop = "", tourism = "", office = "" }
+) {
   const normAmenity = normalizeKeyPart(amenity);
   if (normAmenity || tourism || office) {
     if (!cfg.allowedAmenitiesSet.has(normAmenity)) return true;
@@ -339,14 +355,10 @@ function isExcludedCommerce(cfg, {
   return cfg.collectExclusionRe.test(normNom);
 }
 
-function classifyCommerceType(cfg, {
-  nom = "",
-  naf = "",
-  shop = "",
-  amenity = "",
-  tourism = "",
-  office = "",
-}) {
+function classifyCommerceType(
+  cfg,
+  { nom = "", naf = "", shop = "", amenity = "", tourism = "", office = "" }
+) {
   if (isExcludedCommerce(cfg, { nom, amenity, shop, tourism, office })) {
     return null;
   }
@@ -392,10 +404,18 @@ function isAllowedSireneCommerceNaf(cfg, etab, ent) {
     .toUpperCase()
     .replace(/\s+/g, "");
   if (!raw) return false;
-  return cfg.nafs.some((prefix) => raw.startsWith(cleanText(prefix).toUpperCase()));
+  return cfg.nafs.some((prefix) =>
+    raw.startsWith(cleanText(prefix).toUpperCase())
+  );
 }
 
-async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode) {
+async function fetchSireneCommerces(
+  cfg,
+  deptCode,
+  communesBase,
+  communesByCode
+) {
+  const deptUpper = cleanText(deptCode).toUpperCase();
   const items = [];
   const seenSiret = new Set();
   const maxPages = Number(cfg.sirene.maxPagesPerNaf) || 40;
@@ -521,12 +541,12 @@ async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode)
           const url = `${cfg.sireneBaseUrl}${sep}activite_principale=${encodeURIComponent(
             naf
           )}&departement=${encodeURIComponent(
-            deptCode
+            deptUpper
           )}&etat_administratif=A&per_page=${perPage}&page=${page}`;
           const res = await fetchWithRetry(url, {
             retries: 3,
             timeoutMs: 12000,
-            label: `SIRENE Commerces (${deptCode}, ${naf}, p=${page})`,
+            label: `SIRENE Commerces (${deptUpper}, ${naf}, p=${page})`,
             cacheNamespace: cfg.sireneCacheNs,
             cacheMaxAgeMs: cfg.cacheMaxAgeMs,
           });
@@ -564,11 +584,11 @@ async function fetchSireneCommerces(cfg, deptCode, communesBase, communesByCode)
     try {
       const url = `${cfg.sireneBaseUrl}${sep}q=${encodeURIComponent(
         q
-      )}&departement=${encodeURIComponent(deptCode)}&etat_administratif=A&per_page=${perPage}&page=1`;
+      )}&departement=${encodeURIComponent(deptUpper)}&etat_administratif=A&per_page=${perPage}&page=1`;
       const res = await fetchWithRetry(url, {
         retries: 1,
         timeoutMs: 12000,
-        label: `SIRENE Commerces enseigne (${deptCode}, q=${q})`,
+        label: `SIRENE Commerces enseigne (${deptUpper}, q=${q})`,
         cacheNamespace: cfg.sireneEnseignesCacheNs,
         cacheMaxAgeMs: cfg.cacheMaxAgeMs,
       });
@@ -598,7 +618,9 @@ async function withLastGood(cfg, source, deptCode, fresh) {
   } catch {
     // premier passage : pas encore de repli
   }
-  const ageDays = prev ? (Date.now() - Date.parse(prev.savedAt)) / 86400000 : Infinity;
+  const ageDays = prev
+    ? (Date.now() - Date.parse(prev.savedAt)) / 86400000
+    : Infinity;
   if (
     prev &&
     Array.isArray(prev.items) &&
@@ -622,7 +644,14 @@ async function withLastGood(cfg, source, deptCode, fresh) {
   return fresh;
 }
 
-async function runOverpassQuery(endpoints, query, label, cacheNamespace, cacheMaxAgeMs, timeoutSec) {
+async function runOverpassQuery(
+  endpoints,
+  query,
+  label,
+  cacheNamespace,
+  cacheMaxAgeMs,
+  timeoutSec
+) {
   for (const endpoint of endpoints) {
     if (overpassDeadEndpoints.has(endpoint)) continue;
     try {
@@ -657,29 +686,39 @@ async function runOverpassQuery(endpoints, query, label, cacheNamespace, cacheMa
   return null;
 }
 
-async function fetchOsmCommerces(cfg, endpoints, deptCode, communesBase, communesByCode) {
+async function fetchOsmCommerces(
+  cfg,
+  endpoints,
+  deptCode,
+  communesBase,
+  communesByCode
+) {
+  const deptUpper = cleanText(deptCode).toUpperCase();
   const shopRegex = Array.from(cfg.strictShopsSet).join("|");
   const timeoutSec = Number(cfg.osm.timeoutSec) || 45;
-  const areaQuery = `[out:json][timeout:${timeoutSec}];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["shop"~"^(${shopRegex})$"](area.d);nwr["amenity"="marketplace"](area.d););out center tags;`;
+  const areaQuery = `[out:json][timeout:${timeoutSec}];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptUpper}"]->.d;(nwr["shop"~"^(${shopRegex})$"](area.d);nwr["amenity"="marketplace"](area.d););out center tags;`;
 
   let json = await runOverpassQuery(
     endpoints,
     areaQuery,
-    `Overpass Commerces (${deptCode})`,
+    `Overpass Commerces (${deptUpper})`,
     cfg.osmAreaCacheNs,
     cfg.cacheMaxAgeMs,
     timeoutSec
   );
 
   if (!json || !Array.isArray(json.elements) || json.elements.length === 0) {
-    const bbox = computeDeptBbox(communesBase, Number(cfg.osm.bboxPaddingDeg) || 0.05);
+    const bbox = computeDeptBbox(
+      communesBase,
+      Number(cfg.osm.bboxPaddingDeg) || 0.05
+    );
     if (bbox) {
       const b = `${bbox.south},${bbox.west},${bbox.north},${bbox.east}`;
       const bboxQuery = `[out:json][timeout:${timeoutSec}];(nwr["shop"~"^(${shopRegex})$"](${b});nwr["amenity"="marketplace"](${b}););out center tags;`;
       json = await runOverpassQuery(
         endpoints,
         bboxQuery,
-        `Overpass Commerces bbox (${deptCode})`,
+        `Overpass Commerces bbox (${deptUpper})`,
         cfg.osmBboxCacheNs,
         cfg.cacheMaxAgeMs,
         timeoutSec
@@ -807,7 +846,9 @@ function areDistinctGeoAndNameCompatible(cfg, a, b) {
     ) {
       const distMeters =
         haversineKm(a.latitude, a.longitude, b.latitude, b.longitude) * 1000;
-      return distMeters <= (Number(cfg.dedupe.maxGeoDistanceMetersForMatch) || 60);
+      return (
+        distMeters <= (Number(cfg.dedupe.maxGeoDistanceMetersForMatch) || 60)
+      );
     }
     return true;
   }
@@ -829,7 +870,9 @@ function areDistinctGeoAndNameCompatible(cfg, a, b) {
     }
     const distMeters =
       haversineKm(a.latitude, a.longitude, b.latitude, b.longitude) * 1000;
-    return distMeters <= (Number(cfg.dedupe.maxGeoDistanceMetersForMatch) || 60);
+    return (
+      distMeters <= (Number(cfg.dedupe.maxGeoDistanceMetersForMatch) || 60)
+    );
   }
 
   return false;
@@ -844,9 +887,15 @@ function mergeCommerce(base, incoming) {
   }
   const secondaryPhones = Array.from(
     new Set([
-      ...(Array.isArray(base.telephonesSecondaires) ? base.telephonesSecondaires : []),
-      ...(Array.isArray(incoming.telephonesSecondaires) ? incoming.telephonesSecondaires : []),
-      ...(base.telephone && incoming.telephone && base.telephone !== incoming.telephone
+      ...(Array.isArray(base.telephonesSecondaires)
+        ? base.telephonesSecondaires
+        : []),
+      ...(Array.isArray(incoming.telephonesSecondaires)
+        ? incoming.telephonesSecondaires
+        : []),
+      ...(base.telephone &&
+      incoming.telephone &&
+      base.telephone !== incoming.telephone
         ? [incoming.telephone]
         : []),
     ])
@@ -858,7 +907,9 @@ function mergeCommerce(base, incoming) {
     nomCommercial: incoming.nomCommercial || base.nomCommercial || null,
     raisonSociale: base.raisonSociale || incoming.raisonSociale || null,
     telephone: base.telephone || incoming.telephone || null,
-    ...(secondaryPhones.length > 0 ? { telephonesSecondaires: secondaryPhones } : {}),
+    ...(secondaryPhones.length > 0
+      ? { telephonesSecondaires: secondaryPhones }
+      : {}),
     email: base.email || incoming.email || null,
     siteWeb: base.siteWeb || incoming.siteWeb || null,
     horaires:
@@ -872,7 +923,7 @@ function mergeCommerce(base, incoming) {
 
 export async function collectCommerces(deptCode, communesBase) {
   const { cfg, endpoints } = await loadCommercesRuntimeConfig();
-  const cleanDept = cleanText(deptCode);
+  const cleanDept = cleanText(deptCode).toUpperCase();
   const communesByCode = new Map(
     communesBase
       .map((c) => [getCommuneCode(c), c])
