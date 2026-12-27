@@ -16,6 +16,7 @@ import { resolveCommuneByCoords } from "../lib/commune-resolver.mjs";
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Mairie & démarches";
 const CONCURRENCY = 6;
+const INSEE_CODE_RE = /^(?:\d{5}|2[AB]\d{3})$/i;
 
 const SP_BASE =
   "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records";
@@ -108,7 +109,12 @@ function resolveAddress(rawAdresse, sourceType, commune) {
 
   if (typeof rawAdresse === "string") {
     const clean = cleanText(rawAdresse);
-    if (clean && !clean.startsWith("{") && !clean.startsWith("[") && !SCHEMA_LEAK_PATTERN.test(clean)) {
+    if (
+      clean &&
+      !clean.startsWith("{") &&
+      !clean.startsWith("[") &&
+      !SCHEMA_LEAK_PATTERN.test(clean)
+    ) {
       return clean;
     }
   }
@@ -335,7 +341,10 @@ async function fetchOsmMairiesRecords(deptCode) {
       const isAbort = err?.name === "AbortError";
       const msg = isAbort ? "timeout client" : formatErrorMessage(err);
       warn(`Overpass erreur (${endpoint}) : ${msg}`);
-      if (isAbort || /\b(fetch failed|429|502|503|504|timeout|aborted)\b/i.test(msg)) {
+      if (
+        isAbort ||
+        /\b(fetch failed|429|502|503|504|timeout|aborted)\b/i.test(msg)
+      ) {
         overpassDeadEndpoints.add(endpoint);
       }
       await sleep(500);
@@ -455,7 +464,9 @@ function sourceFor(sourceType, osmId) {
 
 export async function collectMairies(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode);
-  const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
+  const communesByCode = new Map(
+    communesBase.map((c) => [cleanText(c.code).toUpperCase(), c])
+  );
   const byInsee = new Map();
   const seenKeys = new Set();
   const usedIds = new Set();
@@ -488,8 +499,8 @@ export async function collectMairies(deptCode, communesBase) {
       ? r.code_insee_commune
       : String(r.code_insee_commune || "").split(/[,;|]+/);
     const codeInsee = rawCodes
-      .map((c) => cleanText(c))
-      .find((c) => /^\d{5}$/.test(c) && communesByCode.has(c));
+      .map((c) => cleanText(c).toUpperCase())
+      .find((c) => INSEE_CODE_RE.test(c) && communesByCode.has(c));
 
     let commune = codeInsee ? communesByCode.get(codeInsee) : null;
     const rawLat = firstFinite(
@@ -680,3 +691,4 @@ export async function collectMairies(deptCode, communesBase) {
   );
   return byInsee;
 }
+
