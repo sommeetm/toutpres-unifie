@@ -9,12 +9,12 @@ import type {
   LieuOuBalade,
 } from "@/types/balade";
 
-const DEFAULT_DEPARTEMENTS = ["80", "60", "02", "59", "62"];
+const DEFAULT_HDF_DEPARTEMENTS = ["80", "60", "02", "59", "62"];
 
 export const metadata: Metadata = {
-  title: "Balades & Patrimoine — France",
+  title: "Balades & Patrimoine — Hauts-de-France",
   description:
-    "Carte interactive des sentiers, boucles vélo, sites naturels et lieux de patrimoine, avec tracés GPX et suggestions locales.",
+    "Carte interactive des sentiers, boucles vélo, sites naturels et lieux de patrimoine en Somme (80), Oise (60), Aisne (02), Nord (59) et Pas-de-Calais (62), avec tracés GPX et suggestions locales.",
 };
 
 function normalizePmr(raw: unknown): AccessibilitePmr | undefined {
@@ -22,21 +22,11 @@ function normalizePmr(raw: unknown): AccessibilitePmr | undefined {
   return undefined;
 }
 
-function normalizeDepartements(raw: unknown): string[] {
-  if (!Array.isArray(raw)) return DEFAULT_DEPARTEMENTS;
-  const cleaned = Array.from(
-    new Set(
-      raw
-        .map((d) => String(d ?? "").trim().toUpperCase())
-        .filter(Boolean)
-    )
-  );
-  return cleaned.length > 0 ? cleaned : DEFAULT_DEPARTEMENTS;
-}
-
 async function loadBalades(): Promise<DonneesBalades> {
-  const dataRelPath = "public/data/balades-patrimoine-somme.json";
-  const filePath = path.join(process.cwd(), dataRelPath);
+  const filePath = path.join(
+    process.cwd(),
+    "public/data/balades-patrimoine-somme.json"
+  );
   try {
     const raw = await readFile(filePath, "utf8");
     const parsed = JSON.parse(raw) as DonneesBalades;
@@ -57,7 +47,10 @@ async function loadBalades(): Promise<DonneesBalades> {
 
     return {
       departement: parsed.departement || "",
-      departements: normalizeDepartements(parsed.departements),
+      departements:
+        Array.isArray(parsed.departements) && parsed.departements.length > 0
+          ? parsed.departements
+          : DEFAULT_HDF_DEPARTEMENTS,
       misAJourLe: parsed.misAJourLe || new Date().toISOString(),
       total: items.length,
       items,
@@ -65,7 +58,7 @@ async function loadBalades(): Promise<DonneesBalades> {
   } catch {
     return {
       departement: "",
-      departements: DEFAULT_DEPARTEMENTS,
+      departements: DEFAULT_HDF_DEPARTEMENTS,
       misAJourLe: new Date().toISOString(),
       total: 0,
       items: [],
@@ -92,8 +85,8 @@ export default async function BaladesPage() {
         </h1>
         <p className="max-w-3xl text-body text-ink-soft">
           Sentiers de randonnée, itinéraires vélo, sites naturels, lieux de
-          mémoire et monuments référencés sur le territoire, avec tracés GPX
-          et accès direct à la navigation.
+          mémoire et monuments référencés en Hauts-de-France (80, 60, 02, 59,
+          62), avec tracés GPX et accès direct à la navigation.
         </p>
       </header>
 
@@ -106,8 +99,6 @@ export default async function BaladesPage() {
       <BaladesExplorer
         initialItems={data.items}
         misAJourLe={data.misAJourLe}
-        departements={data.departements}
-        departementActif={data.departement}
       />
     </main>
   );
