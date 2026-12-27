@@ -1,4 +1,3 @@
-
 // collectors/mobilite.mjs : Mobilité (config/env pilotés + SIRENE/OSM + lastgood + fusion tél)
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -93,6 +92,12 @@ async function loadMobiliteRuntimeConfig() {
     cleanText(mobCfg?.lastGoodDir) ||
     path.join("data", "mobilite-lastgood");
 
+  const envMaxPages = Number(process.env.TERRITOIRE_MOBILITE_SIRENE_MAX_PAGES);
+  const sireneMaxPages =
+    Number.isFinite(envMaxPages) && envMaxPages > 0
+      ? envMaxPages
+      : Number(mobCfg?.sirene?.maxPagesPerNaf) || 100;
+
   cachedRuntimeConfig = {
     endpoints,
     sireneBaseUrl,
@@ -111,7 +116,7 @@ async function loadMobiliteRuntimeConfig() {
     osmAreaCacheNs: cleanText(cacheNs.osmArea) || "overpass-mobilite",
     osmBboxCacheNs: cleanText(cacheNs.osmBbox) || "overpass-mobilite-bbox",
     cacheMaxAgeMs: (Number(mobCfg?.cacheMaxAgeHours) || 24) * 3600 * 1000,
-    sireneMaxPages: Number(mobCfg?.sirene?.maxPagesPerNaf) || 25,
+    sireneMaxPages,
     sirenePerPage: Number(mobCfg?.sirene?.perPage) || 25,
     sireneDelayMs: Number(mobCfg?.sirene?.workerDelayMs) || 120,
     osmTimeoutSec: Number(mobCfg?.osm?.timeoutSec) || 45,
