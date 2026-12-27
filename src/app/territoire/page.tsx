@@ -1162,6 +1162,12 @@ function HorairesAccordion({
   );
 }
 
+type StatutActiviteProposition =
+  | "actif"
+  | "ferme_definitivement"
+  | "ferme_temporairement"
+  | "demenage";
+
 function ProposerModificationModal({
   srv,
   deptCode,
@@ -1173,6 +1179,8 @@ function ProposerModificationModal({
 }) {
   const lastUpdateDate =
     srv.dateDerniereVerification || srv.dateVerification || null;
+  const [statutActivite, setStatutActivite] =
+    useState<StatutActiviteProposition>("actif");
   const [sousType, setSousType] = useState(
     resolveSousType(srv) || srv.sousType || ""
   );
@@ -1188,6 +1196,8 @@ function ProposerModificationModal({
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const isClosed = statutActivite === "ferme_definitivement";
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -1206,11 +1216,15 @@ function ProposerModificationModal({
           id_service: srv.idService || srv._canonicalKey || srv.nom,
           nom_service: srv.nom,
           categorie: srv.categorie,
-          sous_type: sousType.trim() || null,
-          telephone: telephone.trim() || null,
-          telephones_secondaires: telephonesSecondaires.trim() || null,
-          email: email.trim() || null,
-          site_web: siteWeb.trim() || null,
+          statut_activite: statutActivite,
+          est_actif: !isClosed,
+          sous_type: isClosed ? null : sousType.trim() || null,
+          telephone: isClosed ? null : telephone.trim() || null,
+          telephones_secondaires: isClosed
+            ? null
+            : telephonesSecondaires.trim() || null,
+          email: isClosed ? null : email.trim() || null,
+          site_web: isClosed ? null : siteWeb.trim() || null,
           commentaire: commentaire.trim() || null,
           statut: "en_attente",
         });
@@ -1274,69 +1288,101 @@ function ProposerModificationModal({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3">
             <div>
-              <label className="block text-xs font-display font-bold text-ink mb-1">
-                Type de service
+              <label
+                htmlFor="srv-statut-activite"
+                className="block text-xs font-display font-bold text-ink mb-1"
+              >
+                État de l&apos;activité
               </label>
-              <input
-                type="text"
-                value={sousType}
-                onChange={(e) => setSousType(e.target.value)}
-                placeholder="Chambre d'hôtes, Gîte, Mairie..."
+              <select
+                id="srv-statut-activite"
+                value={statutActivite}
+                onChange={(e) =>
+                  setStatutActivite(e.target.value as StatutActiviteProposition)
+                }
                 className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
-              />
+              >
+                <option value="actif">
+                  Toujours en activité (mise à jour d&apos;infos)
+                </option>
+                <option value="ferme_definitivement">
+                  Ce service n&apos;est plus en activité
+                </option>
+                <option value="ferme_temporairement">
+                  Fermeture temporaire
+                </option>
+                <option value="demenage">Déménagé / remplacé</option>
+              </select>
             </div>
 
-            <div>
-              <label className="block text-xs font-display font-bold text-ink mb-1">
-                Téléphone principal
-              </label>
-              <input
-                type="tel"
-                value={telephone}
-                onChange={(e) => setTelephone(e.target.value)}
-                placeholder="06 73 93 75 93"
-                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
-              />
-            </div>
+            {!isClosed && (
+              <>
+                <div>
+                  <label className="block text-xs font-display font-bold text-ink mb-1">
+                    Type de service
+                  </label>
+                  <input
+                    type="text"
+                    value={sousType}
+                    onChange={(e) => setSousType(e.target.value)}
+                    placeholder="Chambre d'hôtes, Gîte, Mairie..."
+                    className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                  />
+                </div>
 
-            <div>
-              <label className="block text-xs font-display font-bold text-ink mb-1">
-                Autres téléphones (séparés par une virgule)
-              </label>
-              <input
-                type="text"
-                value={telephonesSecondaires}
-                onChange={(e) => setTelephonesSecondaires(e.target.value)}
-                placeholder="06 79 97 86 71, 03 22 72 76 47"
-                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
-              />
-            </div>
+                <div>
+                  <label className="block text-xs font-display font-bold text-ink mb-1">
+                    Téléphone principal
+                  </label>
+                  <input
+                    type="tel"
+                    value={telephone}
+                    onChange={(e) => setTelephone(e.target.value)}
+                    placeholder="06 73 93 75 93"
+                    className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                  />
+                </div>
 
-            <div>
-              <label className="block text-xs font-display font-bold text-ink mb-1">
-                Email
-              </label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="contact@exemple.fr"
-                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
-              />
-            </div>
+                <div>
+                  <label className="block text-xs font-display font-bold text-ink mb-1">
+                    Autres téléphones (séparés par une virgule)
+                  </label>
+                  <input
+                    type="text"
+                    value={telephonesSecondaires}
+                    onChange={(e) => setTelephonesSecondaires(e.target.value)}
+                    placeholder="06 79 97 86 71, 03 22 72 76 47"
+                    className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                  />
+                </div>
 
-            <div>
-              <label className="block text-xs font-display font-bold text-ink mb-1">
-                Site internet
-              </label>
-              <input
-                type="url"
-                value={siteWeb}
-                onChange={(e) => setSiteWeb(e.target.value)}
-                placeholder="https://exemple.fr"
-                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
-              />
-            </div>
+                <div>
+                  <label className="block text-xs font-display font-bold text-ink mb-1">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="contact@exemple.fr"
+                    className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-display font-bold text-ink mb-1">
+                    Site internet
+                  </label>
+                  <input
+                    type="url"
+                    value={siteWeb}
+                    onChange={(e) => setSiteWeb(e.target.value)}
+                    placeholder="https://exemple.fr"
+                    className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                  />
+                </div>
+              </>
+            )}
 
             <div>
               <label className="block text-xs font-display font-bold text-ink mb-1">
@@ -1346,7 +1392,11 @@ function ProposerModificationModal({
                 rows={2}
                 value={commentaire}
                 onChange={(e) => setCommentaire(e.target.value)}
-                placeholder="Numéro mis à jour, horaires, accueil..."
+                placeholder={
+                  isClosed
+                    ? "Fermeture définitive, reprise sous un autre nom..."
+                    : "Numéro mis à jour, horaires, accueil..."
+                }
                 className={`w-full rounded-control bg-sable border border-line p-3 text-small text-ink ${focusClass}`}
               />
             </div>
