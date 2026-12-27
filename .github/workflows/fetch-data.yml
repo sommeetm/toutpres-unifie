@@ -2,8 +2,28 @@ name: Fetch Balades & Patrimoine Data
 
 on:
   workflow_dispatch:
+    inputs:
+      depts:
+        description: "Départements séparés par virgule"
+        required: false
+        default: "80,60,02,59,62"
+        type: string
+      max_items:
+        description: "Nombre max d'éléments"
+        required: false
+        default: "2500"
+        type: string
+      max_routes:
+        description: "Nombre max d'itinéraires"
+        required: false
+        default: "750"
+        type: string
   schedule:
     - cron: "0 4 * * 1"
+
+concurrency:
+  group: balades-pipeline-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -11,7 +31,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,13 +41,27 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Restaurer le cache GPX et cartes
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/gpx
+            public/maps
+          key: balades-assets-${{ runner.os }}-${{ github.event.inputs.depts || '80,60,02,59,62' }}-${{ github.run_number }}
+          restore-keys: |
+            balades-assets-${{ runner.os }}-
+
       - name: Run unified fetch & GPX/SVG script
         env:
           DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
-          DEPTS: "80,60,02"
+          DEPTS: ${{ inputs.depts || '80,60,02,59,62' }}
+          MAX_ITEMS: ${{ inputs.max_items || '2500' }}
+          MAX_ROUTES: ${{ inputs.max_routes || '750' }}
         run: node scripts/fetch-balades-territoire.mjs
 
       - name: Commit updated JSON and generated assets if changed
+        env:
+          DEPTS: ${{ inputs.depts || '80,60,02,59,62' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -35,7 +69,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "Aucun changement détecté."
           else
-            git commit -m "chore: mise à jour des données balades & patrimoine"
-            git pull --rebase origin main
-            git push origin main
+            git commit -m "chore: mise à jour des données balades & patrimoine (${DEPTS})"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+            git push origin "HEAD:${GITHUB_REF_NAME:-main}"
           fi
