@@ -15,10 +15,14 @@ const MAPS = path.join(ROOT, 'public/maps');
 const GPX = path.join(ROOT, 'public/gpx');
 const CACHE = path.join(ROOT, 'scripts/.cache');
 
-const DEPT_CODES = (env.DEPTS || '80,60,02')
-  .split(',')
-  .map((s) => s.trim())
-  .filter(Boolean);
+const DEFAULT_DEPTS = '80,60,02,59,62';
+const DEPT_CODES = Array.from(new Set(
+  (env.DEPTS || DEFAULT_DEPTS)
+    .split(',')
+    .map((s) => s.trim())
+    .map((s) => (s.length === 1 ? `0${s}` : s))
+    .filter(Boolean)
+));
 
 const DEPT_LABELS = {
   '80': 'Somme (80)',
@@ -28,13 +32,18 @@ const DEPT_LABELS = {
   '62': 'Pas-de-Calais (62)',
 };
 
-let BBOX = { s: 48.8, w: 1.35, n: 50.45, e: 4.25 };
+// Emprise initiale large couvrant les 5 départements (affinée dynamiquement dans loadGeo)
+let BBOX = { s: 48.75, w: 1.3, n: 51.15, e: 4.35 };
+let geoLoadedDepts = 0;
+
 const MIN_ITEMS = Number(env.MIN_ITEMS || 40);
-const MAX_ITEMS = Number(env.MAX_ITEMS || 1500);
-const MAX_ROUTES = Number(env.MAX_ROUTES || 450);
+const MAX_ITEMS = Number(env.MAX_ITEMS || 2500);
+const MAX_ROUTES = Number(env.MAX_ROUTES || 750);
 const DT_MAX_PAGES = Number(env.DT_MAX_PAGES || 60);
+const DT_DETAIL_LIMIT = Number(env.DT_DETAIL_LIMIT || 300);
+const COMMONS_LIMIT = Number(env.COMMONS_LIMIT || 300);
 const TTL = Number(env.CACHE_TTL_H || 144) * 3600e3;
-const UA = `ToutPresTerritoire/3.1 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
+const UA = `ToutPresTerritoire/3.2 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
 
 const CAT = {
   unesco: 'Site UNESCO & patrimoine majeur',
@@ -258,10 +267,12 @@ function extractRings(geom) {
 async function loadGeo() {
   const loadedCommunes = [];
   let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+  let loadedDepts = 0;
 
   for (const code of DEPT_CODES) {
     const list = await attempt(`Communes ${code}`, () => cached(
       `https://geo.api.gouv.fr/departements/${encodeURIComponent(code)}/communes?fields=nom,code,codesPostaux,centre&format=json`), []);
+    if (Array.isArray(list) && list.length > 0) loadedDepts++;
     for (const c of arr(list)) {
       if (!c.centre?.coordinates) continue;
       const [lon, lat] = c.centre.coordinates;
@@ -286,10 +297,11 @@ async function loadGeo() {
     if (rings.length) polygonsByDept.push({ code, rings });
   }
 
+  geoLoadedDepts = loadedDepts;
   communes = loadedCommunes;
   communeByName = new Map(communes.map((c) => [norm(c.nom), c]));
 
-  if (Number.isFinite(minLat)) {
+  if (Number.isFinite(minLat) && loadedDepts === DEPT_CODES.length) {
     BBOX = {
       s: Number((minLat - 0.08).toFixed(4)),
       n: Number((maxLat + 0.08).toFixed(4)),
@@ -297,7 +309,7 @@ async function loadGeo() {
       e: Number((maxLon + 0.1).toFixed(4)),
     };
   }
-  console.log(`Départements : ${DEPT_CODES.join(', ')} · communes : ${communes.length} · bbox : ${JSON.stringify(BBOX)}`);
+  console.log(`Départements : ${DEPT_CODES.join(', ')} (${loadedDepts}/${DEPT_CODES.length} géo) · communes : ${communes.length} · bbox : ${JSON.stringify(BBOX)}`);
 }
 
 const nearestCommune = (lat, lon) => communes.reduce((best, c) => {
@@ -575,7 +587,7 @@ async function fromDatatourisme() {
     });
   }
 
-  const routeItems = items.filter((i) => i.route && i.uuid).slice(0, 180);
+  const routeItems = items.filter((i) => i.route && i.uuid).slice(0, DT_DETAIL_LIMIT);
   await runPool(routeItems, 6, async (item) => {
     const full = await attempt(`Détail ${item.titre}`, () => cached(`${DT}/catalog/${item.uuid}?lang=fr`, { ...opts, retries: 0, timeout: 15000 }), null);
     if (!full) return;
@@ -1051,6 +1063,31 @@ function dedupe(items) {
   return out;
 }
 
+function selectBalancedItems(items, limit) {
+  if (items.length <= limit) return items;
+  const byDept = new Map();
+  for (const item of items) {
+    const d = item.dept || 'OTHER';
+    if (!byDept.has(d)) byDept.set(d, []);
+    byDept.get(d).push(item);
+  }
+  const orderedDepts = [...DEPT_CODES, ...[...byDept.keys()].filter((d) => !DEPT_CODES.includes(d))];
+  const selected = [];
+  let added = true;
+  while (selected.length < limit && added) {
+    added = false;
+    for (const d of orderedDepts) {
+      const bucket = byDept.get(d);
+      if (bucket && bucket.length > 0) {
+        selected.push(bucket.shift());
+        added = true;
+        if (selected.length >= limit) break;
+      }
+    }
+  }
+  return selected;
+}
+
 async function main() {
   const t0 = Date.now();
   await Promise.all([path.dirname(OUT), MAPS, GPX, CACHE].map((d) => mkdir(d, { recursive: true })));
@@ -1086,13 +1123,20 @@ async function main() {
     return { ...c, commune: info.label, dept: info.dept };
   });
 
-  const items = [...resolvedRoutes.filter(Boolean), ...resolvedPlaces.filter(Boolean)].slice(0, MAX_ITEMS);
+  const allResolved = [...resolvedRoutes.filter(Boolean), ...resolvedPlaces.filter(Boolean)];
+  if (allResolved.length > MAX_ITEMS) {
+    console.warn(`⚠ Plafonnement MAX_ITEMS (${MAX_ITEMS}) sur ${allResolved.length} fiches : répartition équilibrée par département.`);
+  }
+  const items = selectBalancedItems(allResolved, MAX_ITEMS);
+
+  const deptCounts = Object.fromEntries(DEPT_CODES.map((d) => [d, items.filter((i) => i.dept === d).length]));
+  console.log('Répartition par département :', deptCounts);
 
   await wikipediaImages(items.filter((i) => !i.route));
   let searches = 0;
-  const needCommons = items.filter((i) => !i.route && !i.image).slice(0, 150);
+  const needCommons = items.filter((i) => !i.route && !i.image).slice(0, COMMONS_LIMIT);
   await runPool(needCommons, 6, async (item) => {
-    if (searches >= 150) return;
+    if (searches >= COMMONS_LIMIT) return;
     searches++;
     item.image = await commonsImage(item);
   });
@@ -1169,6 +1213,7 @@ async function main() {
   await writeAtomic(OUT, `${JSON.stringify({
     departement: DEPT_CODES.map((d) => DEPT_LABELS[d] || d).join(' • '),
     departements: DEPT_CODES,
+    geoLoadedDepts,
     misAJourLe: new Date().toISOString(),
     total: output.length,
     items: output,
