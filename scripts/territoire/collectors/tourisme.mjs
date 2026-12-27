@@ -196,7 +196,6 @@ function extractSireneNames(ent, etab) {
 function classifyTourismeType(raw = "", nom = "") {
   const n = normalizeKeyPart(`${raw} ${nom}`);
 
-  // A. Information touristique
   if (/\b(office de tourisme|offices de tourisme|tourist information|office)\b/.test(n)) {
     return { family: "information", type: "office_tourisme", sousType: "Office de tourisme" };
   }
@@ -211,7 +210,6 @@ function classifyTourismeType(raw = "", nom = "") {
     };
   }
 
-  // F. Tourisme de mémoire (avant patrimoine générique)
   if (/\b(cimetiere militaire|war cemetery|military cemetery)\b/.test(n)) {
     return { family: "memoire", type: "cimetiere_militaire", sousType: "Cimetière militaire" };
   }
@@ -225,7 +223,6 @@ function classifyTourismeType(raw = "", nom = "") {
     return { family: "memoire", type: "site_memoriel", sousType: "Site mémoriel" };
   }
 
-  // B. Hébergements
   if (/\b(aire de camping car|aire camping car)\b/.test(n)) {
     return { family: "hebergement", type: "aire_camping_car", sousType: "Aire camping-car" };
   }
@@ -251,7 +248,6 @@ function classifyTourismeType(raw = "", nom = "") {
     return { family: "hebergement", type: "gite", sousType: "Gîte / Hébergement" };
   }
 
-  // C. Patrimoine & lieux de visite
   if (/\b(musee|museum)\b/.test(n)) {
     return { family: "patrimoine", type: "musee", sousType: "Musée" };
   }
@@ -268,7 +264,6 @@ function classifyTourismeType(raw = "", nom = "") {
     return { family: "patrimoine", type: "monument_historique", sousType: "Site patrimonial" };
   }
 
-  // D. Nature & découverte
   if (/\b(point de vue|belvedere|panorama|viewpoint)\b/.test(n)) {
     return { family: "nature", type: "point_vue", sousType: "Point de vue" };
   }
@@ -285,7 +280,6 @@ function classifyTourismeType(raw = "", nom = "") {
     return { family: "nature", type: "site_naturel", sousType: "Site naturel" };
   }
 
-  // E. Activités touristiques
   if (/\b(visite guidee)\b/.test(n)) {
     return { family: "activite", type: "visite_guidee", sousType: "Visite guidée" };
   }
@@ -593,7 +587,7 @@ async function fetchSireneTourisme(deptCode, communesBase, communesByCode) {
   const seenSiret = new Set();
 
   for (const naf of SIRENE_TOURISME_NAF) {
-    for (let page = 1; page <= 8; page++) {
+    for (let page = 1; page <= 100; page++) {
       const url = `https://recherche-entreprises.api.gouv.fr/search?activite_principale=${encodeURIComponent(
         naf
       )}&departement=${encodeURIComponent(deptCode)}&etat_administratif=A&per_page=25&page=${page}`;
@@ -879,7 +873,6 @@ export async function collectTourisme(deptCode, communesBase) {
     fetchSireneTourisme(cleanDept, communesBase, communesByCode),
   ]);
 
-  // Priorité stricte : DATAtourisme > OpenStreetMap > SIRENE
   const orderedItems = [...dtItems, ...osmItems, ...sireneItems];
   const dedupeMap = new Map();
 
