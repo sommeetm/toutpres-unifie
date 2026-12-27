@@ -11,7 +11,17 @@ on:
       batch_size:
         description: "Nombre d'événements par lot"
         required: true
-        default: "20"
+        default: "50"
+        type: string
+      departments:
+        description: "Optionnel : codes départements séparés par virgule (ex: 59,62)"
+        required: false
+        default: ""
+        type: string
+      max_batches:
+        description: "Optionnel : nombre max de lots par exécution (0 = illimité)"
+        required: false
+        default: "0"
         type: string
   schedule:
     # Exécution automatique 2 fois par jour (05h30 et 17h30 UTC)
@@ -60,5 +70,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || (inputs.dry_run || 'true') }}
-          BATCH_SIZE: ${{ inputs.batch_size || '20' }}
+          BATCH_SIZE: ${{ inputs.batch_size || '50' }}
+          DEPARTMENTS: ${{ inputs.departments || '' }}
+          MAX_BATCHES: ${{ inputs.max_batches || '0' }}
         run: npx --no-install tsx scripts/backfill-images.ts || npx --yes tsx scripts/backfill-images.ts
