@@ -1,4 +1,4 @@
-// collectors/decheteries.mjs : Déchèteries (OpenStreetMap + cache local + repli ADEME SINOE + enrichissement ciblé)
+// collectors/decheteries.mjs : Déchèteries (OpenStreetMap + cache local + fusion ADEME SINOE + enrichissement ciblé)
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -11,10 +11,7 @@ import {
   slugify,
 } from "../lib/formatters.mjs";
 import { fetchWithRetry, sleep } from "../lib/io.mjs";
-import {
-  haversineKm,
-  resolveCommuneByCoords,
-} from "../lib/commune-resolver.mjs";
+import { haversineKm } from "../lib/commune-resolver.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Déchèterie";
@@ -41,6 +38,21 @@ function formatErrorMessage(err) {
 
 function roundDistanceKm(dist) {
   return Number.isFinite(dist) ? Math.round(dist * 10) / 10 : null;
+}
+
+function findNearestCommuneLocal(lat, lon, communesBase, maxKm = 6) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  let best = null;
+  let bestDist = Infinity;
+  for (const c of communesBase) {
+    if (typeof c.lat !== "number" || typeof c.lon !== "number") continue;
+    const dist = haversineKm(lat, lon, c.lat, c.lon);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = c;
+    }
+  }
+  return bestDist <= maxKm ? best : null;
 }
 
 function normalizePhoneSafe(raw) {
@@ -197,7 +209,7 @@ async function readSinoeFallback(deptCode, communesBase) {
       if (Array.isArray(parsed?.decheteries) && parsed.decheteries.length > 0) {
         rows = parsed.decheteries;
         console.log(
-          `[${CATEGORY_LABEL}] Repli ADEME SINOE chargé depuis ${path.basename(filePath)} (${rows.length} sites).`
+          `[${CATEGORY_LABEL}] ADEME SINOE chargé depuis ${path.basename(filePath)} (${rows.length} sites).`
         );
         break;
       }
@@ -453,7 +465,6 @@ export async function collectDecheteries(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode).toUpperCase();
   const byInsee = new Map();
   const directItems = [];
-  const coordCache = new Map();
 
   const elements = await fetchOsmDecheteries(cleanDept);
 
@@ -463,12 +474,7 @@ export async function collectDecheteries(deptCode, communesBase) {
     const lon = typeof el.lon === "number" ? el.lon : el.center?.lon;
     if (typeof lat !== "number" || typeof lon !== "number") return null;
 
-    const commune = await resolveCommuneByCoords(
-      lat,
-      lon,
-      communesBase,
-      coordCache
-    );
+    const commune = findNearestCommuneLocal(lat, lon, communesBase, 6);
     if (!commune) return null;
 
     return { el, tags, lat, lon, commune };
@@ -567,13 +573,33 @@ export async function collectDecheteries(deptCode, communesBase) {
     directItems.push(candidate);
   }
 
-  // Repli ADEME SINOE si OpenStreetMap + cache OSM n'ont rien remonté
-  if (directItems.length === 0) {
-    const sinoeItems = await readSinoeFallback(cleanDept, communesBase);
-    for (const item of sinoeItems) {
-      const existing = directItems.find((d) => isSameDecheterie(d, item));
-      if (!existing) directItems.push(item);
+  // Compléter / fusionner systématiquement avec ADEME SINOE (meilleurs téléphones)
+  const sinoeItems = await readSinoeFallback(cleanDept, communesBase);
+  for (const item of sinoeItems) {
+    const existing = directItems.find((d) => isSameDecheterie(d, item));
+    if (existing) {
+      existing.telephone ||= item.telephone;
+      existing.gestionnaire ||= item.gestionnaire;
+      if (
+        (!existing.adresse || existing.adresse.length < (item.adresse || "").length) &&
+        item.adresse
+      ) {
+        existing.adresse = item.adresse;
+      }
+      if (Array.isArray(item.sources)) {
+        for (const s of item.sources) {
+          if (!existing.sources.some((x) => x.type === s.type && x.url === s.url)) {
+            existing.sources.push(s);
+          }
+        }
+      }
+      existing.preuves = [
+        ...(existing.preuves || []),
+        ...(item.preuves || []),
+      ];
+      continue;
     }
+    directItems.push(item);
   }
 
   await enrichMissingDecheteriesFromOverpass(directItems, cleanDept);
