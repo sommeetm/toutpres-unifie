@@ -11,7 +11,6 @@ import {
 } from "../lib/formatters.mjs";
 import { fetchWithRetry } from "../lib/io.mjs";
 import { geocodeAndVerifyCommune } from "../lib/ban.mjs";
-import { resolveCommuneByCoords } from "../lib/commune-resolver.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Mairie & démarches";
@@ -64,6 +63,21 @@ function distanceKm(lat1, lon1, lat2, lon2) {
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function findNearestCommuneLocal(lat, lon, communesBase, maxKm = 6) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  let best = null;
+  let bestDist = Infinity;
+  for (const c of communesBase) {
+    if (typeof c.lat !== "number" || typeof c.lon !== "number") continue;
+    const dist = distanceKm(lat, lon, c.lat, c.lon);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = c;
+    }
+  }
+  return bestDist <= maxKm ? best : null;
 }
 
 function toCoord(value) {
@@ -471,7 +485,6 @@ export async function collectMairies(deptCode, communesBase) {
   const seenKeys = new Set();
   const usedIds = new Set();
   const banCache = new Map();
-  const coordCache = new Map();
 
   const [spRes, osmRes] = await Promise.allSettled([
     fetchMairiesRecords(cleanDept),
@@ -516,12 +529,7 @@ export async function collectMairies(deptCode, communesBase) {
     const ownCoords = Number.isFinite(rawLat) && Number.isFinite(rawLon);
 
     if (!commune && ownCoords) {
-      commune = await resolveCommuneByCoords(
-        rawLat,
-        rawLon,
-        communesBase,
-        coordCache
-      );
+      commune = findNearestCommuneLocal(rawLat, rawLon, communesBase, 6);
     }
     if (!commune) {
       droppedNoCommune += 1;
@@ -691,4 +699,3 @@ export async function collectMairies(deptCode, communesBase) {
   );
   return byInsee;
 }
-
