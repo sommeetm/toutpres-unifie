@@ -83,6 +83,7 @@ const MAX_RADIUS_KM = 50;
 const STEP_RADIUS_KM = 5;
 const RADIUS_TICKS = [5, 10, 20, 30, 50];
 const DEFAULT_FALLBACK_RADIUS_KM = 10;
+const SUPABASE_PAGE_SIZE = 1000;
 
 function normalizeCommuneName(name: string): string {
   return String(name || "")
@@ -332,18 +333,14 @@ export default function SortirAutourDeMoiPage() {
   }, []);
 
   useEffect(() => {
-    async function fetchData() {
-      if (!supabase) {
-        setLoading(false);
-        return;
-      }
+    async function fetchAllEvents(today: string, maxDate: string): Promise<RadarEvent[]> {
+      if (!supabase) return [];
+      const all: RadarEvent[] = [];
+      let from = 0;
 
-      setLoading(true);
-      const today = getLocalIsoDate();
-      const maxDate = addDaysIso(new Date(), 45);
-
-      const [evRes, comRes] = await Promise.all([
-        supabase
+      while (true) {
+        const to = from + SUPABASE_PAGE_SIZE - 1;
+        const { data, error } = await supabase
           .from("events")
           .select(`
             id,
@@ -370,7 +367,30 @@ export default function SortirAutourDeMoiPage() {
           .eq("status", "published")
           .lte("start_date", maxDate)
           .or(`end_date.gte.${today},and(end_date.is.null,start_date.gte.${today})`)
-          .order("start_date", { ascending: true }),
+          .order("start_date", { ascending: true })
+          .range(from, to);
+
+        if (error || !data || data.length === 0) break;
+        all.push(...(data as unknown as RadarEvent[]));
+        if (data.length < SUPABASE_PAGE_SIZE) break;
+        from += SUPABASE_PAGE_SIZE;
+      }
+
+      return all;
+    }
+
+    async function fetchData() {
+      if (!supabase) {
+        setLoading(false);
+        return;
+      }
+
+      setLoading(true);
+      const today = getLocalIsoDate();
+      const maxDate = addDaysIso(new Date(), 45);
+
+      const [loadedEvents, comRes] = await Promise.all([
+        fetchAllEvents(today, maxDate),
         supabase
           .from("communes")
           .select("name, latitude, longitude")
@@ -379,8 +399,6 @@ export default function SortirAutourDeMoiPage() {
           .limit(500),
       ]);
 
-      const loadedEvents =
-        !evRes.error && evRes.data ? (evRes.data as unknown as RadarEvent[]) : [];
       const loadedCommunes =
         !comRes.error && comRes.data ? (comRes.data as CommuneRow[]) : [];
 
@@ -750,8 +768,9 @@ export default function SortirAutourDeMoiPage() {
                 <strong className="font-display font-bold text-ink">
                   « Choisir ma commune »
                 </strong>{" "}
-                en haut à droite du bandeau pour enregistrer votre ville (02, 60
-                ou 80), ou lancez directement la géolocalisation ci-contre.
+                en haut à droite du bandeau pour enregistrer votre ville (02, 59,
+                60, 62 ou 80), ou lancez directement la géolocalisation
+                ci-contre.
               </p>
             </div>
 
@@ -974,6 +993,8 @@ export default function SortirAutourDeMoiPage() {
                         transform: `translateX(${translateX})`,
                       }}
                       className={`absolute top-0 px-2 py-0.5 rounded-full whitespace-nowrap transition cursor-pointer disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                        km === 10 ? "hidden sm:inline-flex" : "inline-flex"
+                      } ${
                         isCurrent
                           ? "bg-primary text-white"
                           : "hover:bg-surface hover:text-ink"
@@ -1115,7 +1136,7 @@ export default function SortirAutourDeMoiPage() {
                 } dans un rayon de ${radiusKm} km`
               : `${nearbyEvents.length} ${
                   nearbyEvents.length > 1 ? "sorties à venir" : "sortie à venir"
-                } sur la période (02 · 60 · 80)`}
+                } sur la période (02 · 59 · 60 · 62 · 80)`}
           </h2>
         </div>
 
