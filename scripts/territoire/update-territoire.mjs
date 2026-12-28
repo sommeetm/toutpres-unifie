@@ -5,6 +5,7 @@ import {
   loadPreviousByCollector,
   runCollectors,
 } from "./lib/runner.mjs";
+import { dedupeAndMergeServices } from "./lib/dedupe.mjs";
 import { collectMairies } from "./collectors/mairies.mjs";
 import { collectSante } from "./collectors/sante.mjs";
 import { collectDecheteries } from "./collectors/decheteries.mjs";
@@ -62,6 +63,20 @@ function slugify(str) {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function dedupeAndMergeByCategory(items) {
+  const groups = new Map();
+  for (const item of items) {
+    const key = normalizeMatch(item?.categorie || item?.collecteur || "autres");
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+  const merged = [];
+  for (const groupItems of groups.values()) {
+    merged.push(...dedupeAndMergeServices(groupItems));
+  }
+  return merged;
 }
 
 async function fetchJson(url, { retries = 4, timeoutMs = 20000 } = {}) {
@@ -401,7 +416,8 @@ async function processDepartment(deptCode) {
       }
     }
 
-    const services = dedupeAndSortServices(mergedRaw);
+    const dedupedRich = dedupeAndMergeByCategory(mergedRaw);
+    const services = dedupeAndSortServices(dedupedRich);
     totalServices += services.length;
 
     const communePayload = {
