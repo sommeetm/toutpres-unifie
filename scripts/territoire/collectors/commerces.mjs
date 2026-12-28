@@ -246,6 +246,28 @@ function normalizePhoneSafe(raw) {
   return null;
 }
 
+function phoneDigitsOnly(raw) {
+  const digits = String(raw || "").replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("33") && digits.length === 11) {
+    return `0${digits.slice(2)}`;
+  }
+  if (digits.startsWith("0033") && digits.length === 13) {
+    return `0${digits.slice(4)}`;
+  }
+  return digits.length === 10 ? digits : "";
+}
+
+function normalizeAddressStreetKey(rawAdresse) {
+  const norm = normalizeKeyPart(rawAdresse || "");
+  if (!norm) return "";
+  // Garde le numéro et les premiers mots de la rue (ignore code postal / ville en fin)
+  const stripped = norm.replace(/\b\d{5}\b.*$/, "").trim();
+  const parts = stripped.split(" ").filter(Boolean);
+  if (parts.length < 2) return "";
+  return parts.slice(0, 4).join(" ");
+}
+
 function pickRawPhone(record) {
   if (!record || typeof record !== "object") return "";
   const candidates = [
@@ -824,6 +846,19 @@ async function fetchOsmCommerces(
   return items;
 }
 
+function scoreCommerceRichness(item) {
+  let score = 0;
+  if (Array.isArray(item.horaires) && item.horaires.length > 0) score += 4;
+  else if (cleanText(item.horairesTexte || "")) score += 2;
+  if (cleanText(item.siteWeb || "")) score += 3;
+  if (cleanText(item.telephone || "")) score += 2;
+  if (cleanText(item.email || "")) score += 2;
+  if (cleanText(item.osmId || "")) score += 1;
+  if (cleanText(item.siret || "")) score += 1;
+  if (cleanText(item.adresse || "").length > 10) score += 1;
+  return score;
+}
+
 function significantNameTokens(cfg, nom) {
   return normalizeKeyPart(nom || "")
     .split(" ")
@@ -831,54 +866,67 @@ function significantNameTokens(cfg, nom) {
 }
 
 function areDistinctGeoAndNameCompatible(cfg, a, b) {
-  if (a.siret && b.siret) return a.siret === b.siret;
-  if (a.osmId && b.osmId) return a.osmId === b.osmId;
-  if (a.codeInsee !== b.codeInsee || a.type !== b.type) return false;
+  if (a.codeInsee !== b.codeInsee) return false;
 
-  const normA = normalizeKeyPart(a.nom || "");
-  const normB = normalizeKeyPart(b.nom || "");
-  if (normA && normA === normB) {
-    if (
-      typeof a.latitude === "number" &&
-      typeof a.longitude === "number" &&
-      typeof b.latitude === "number" &&
-      typeof b.longitude === "number"
-    ) {
-      const distMeters =
-        haversineKm(a.latitude, a.longitude, b.latitude, b.longitude) * 1000;
-      return (
-        distMeters <= (Number(cfg.dedupe.maxGeoDistanceMetersForMatch) || 60)
-      );
-    }
+  const hasCoordsA =
+    typeof a.latitude === "number" && typeof a.longitude === "number";
+  const hasCoordsB =
+    typeof b.latitude === "number" && typeof b.longitude === "number";
+  const distMeters =
+    hasCoordsA && hasCoordsB
+      ? haversineKm(a.latitude, a.longitude, b.latitude, b.longitude) * 1000
+      : null;
+
+  // 1. Même numéro de téléphone normalisé dans la même commune (et proche si GPS dispo)
+  const telA = phoneDigitsOnly(a.telephone);
+  const telB = phoneDigitsOnly(b.telephone);
+  if (telA && telB && telA === telB && (distMeters === null || distMeters <= 150)) {
     return true;
   }
 
-  if (cfg.dedupe.forbidMergeOnNameOnly) {
-    const tokensA = new Set(significantNameTokens(cfg, a.nom));
-    const tokensB = significantNameTokens(cfg, b.nom);
-    const shared = tokensB.filter((t) => tokensA.has(t));
-    const minTokens = Number(cfg.dedupe.minSharedNameTokens) || 2;
-    if (shared.length < minTokens) return false;
+  // 2. Même adresse (numéro + rue) dans la même commune et nom compatible
+  const streetA = normalizeAddressStreetKey(a.adresse);
+  const streetB = normalizeAddressStreetKey(b.adresse);
+  const tokensA = new Set(significantNameTokens(cfg, a.nom));
+  const tokensB = significantNameTokens(cfg, b.nom);
+  const sharedTokens = tokensB.filter((t) => tokensA.has(t));
 
-    if (
-      typeof a.latitude !== "number" ||
-      typeof a.longitude !== "number" ||
-      typeof b.latitude !== "number" ||
-      typeof b.longitude !== "number"
-    ) {
-      return false;
-    }
-    const distMeters =
-      haversineKm(a.latitude, a.longitude, b.latitude, b.longitude) * 1000;
-    return (
-      distMeters <= (Number(cfg.dedupe.maxGeoDistanceMetersForMatch) || 60)
-    );
+  if (streetA && streetB && streetA === streetB) {
+    if (sharedTokens.length >= 1) return true;
+  }
+
+  // 3. Même nom exact + proximité GPS
+  const normA = normalizeKeyPart(a.nom || "");
+  const normB = normalizeKeyPart(b.nom || "");
+  const maxGeo = Math.max(
+    Number(cfg.dedupe.maxGeoDistanceMetersForMatch) || 60,
+    80
+  );
+
+  if (normA && normA === normB) {
+    return distMeters === null || distMeters <= maxGeo;
+  }
+
+  // 4. Noms proches (tokens communs) + proximité GPS stricte
+  const minTokens = Number(cfg.dedupe.minSharedNameTokens) || 2;
+  if (
+    sharedTokens.length >= minTokens &&
+    distMeters !== null &&
+    distMeters <= maxGeo
+  ) {
+    return true;
   }
 
   return false;
 }
 
-function mergeCommerce(base, incoming) {
+function mergeCommerce(a, b) {
+  // La fiche la plus riche (horaires, site web, tél., email...) devient la base
+  const scoreA = scoreCommerceRichness(a);
+  const scoreB = scoreCommerceRichness(b);
+  const base = scoreB > scoreA ? b : a;
+  const incoming = scoreB > scoreA ? a : b;
+
   const mergedSources = [...(base.sources || [])];
   for (const s of incoming.sources || []) {
     if (!mergedSources.some((x) => x.type === s.type && x.url === s.url)) {
@@ -903,8 +951,8 @@ function mergeCommerce(base, incoming) {
 
   return {
     ...base,
-    nom: incoming.nomCommercial || base.nomCommercial || base.nom,
-    nomCommercial: incoming.nomCommercial || base.nomCommercial || null,
+    nom: base.nomCommercial || base.nom || incoming.nomCommercial || incoming.nom,
+    nomCommercial: base.nomCommercial || incoming.nomCommercial || null,
     raisonSociale: base.raisonSociale || incoming.raisonSociale || null,
     telephone: base.telephone || incoming.telephone || null,
     ...(secondaryPhones.length > 0
