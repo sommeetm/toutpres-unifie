@@ -27,6 +27,10 @@ on:
     # Tous les lundis à 03h00 UTC
     - cron: "0 3 * * 1"
 
+concurrency:
+  group: update-territoire
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -408,7 +412,7 @@ jobs:
             echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore(territoire): mise à jour données départements (${DEPT_LABEL})"
-            git pull --rebase --autostash origin main
+            git pull --rebase -X theirs --autostash origin main
             git push origin main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
