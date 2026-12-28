@@ -41,13 +41,19 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Normaliser la clé de cache
+        id: cache_key
+        env:
+          DEPTS: ${{ inputs.depts || '80,60,02,59,62' }}
+        run: echo "depts=$(echo "$DEPTS" | tr ',' '-')" >> "$GITHUB_OUTPUT"
+
       - name: Restaurer le cache GPX et cartes
         uses: actions/cache@v4
         with:
           path: |
             public/gpx
             public/maps
-          key: balades-assets-${{ runner.os }}-${{ github.event.inputs.depts || '80,60,02,59,62' }}-${{ github.run_number }}
+          key: balades-assets-${{ runner.os }}-${{ steps.cache_key.outputs.depts }}-${{ github.run_number }}
           restore-keys: |
             balades-assets-${{ runner.os }}-
 
