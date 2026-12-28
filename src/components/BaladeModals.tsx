@@ -189,8 +189,8 @@ export function FicheDetailModal({
   const cleanCommune = item.commune.replace(/\s*\(\d{5}\)\s*$/, "").trim();
   const agendaCommuneHref =
     cleanCommune && cleanCommune !== "Territoire"
-      ? `/agenda?q=${encodeURIComponent(cleanCommune)}`
-      : "/agenda";
+      ? `/sortir/?q=${encodeURIComponent(cleanCommune)}`
+      : "/sortir/";
 
   const deptText = item.departement
     ? DEPT_NAMES[item.departement] || `Département ${item.departement}`
