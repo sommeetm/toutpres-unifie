@@ -10,36 +10,6 @@
   "lon": 3.0588,
   "services": [
     {
-      "idService": "mairie-62497-hotel-de-ville-de-leforest",
-      "categorie": "Mairie & démarches",
-      "type": "mairie",
-      "sousType": "Hôtel de Ville",
-      "nom": "Hôtel de Ville de Leforest",
-      "adresse": "Place Roger Salengro, 62790 Leforest",
-      "implantationCommuneInsee": "62497",
-      "implantationCommuneNom": "Leforest",
-      "distanceKm": 0,
-      "telephone": "03 91 83 06 20",
-      "siteWeb": "https://www.villedeleforest.fr",
-      "horaires": [
-        "Mo-Fr 08:00-12:00,13:30-17:30"
-      ],
-      "gestionnaire": "Commune de Leforest",
-      "collecteur": "mairies",
-      "latitude": 50.437751,
-      "longitude": 3.06197,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/107767835"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/107767835"
-        }
-      ]
-    },
-    {
       "idService": "mairie-62497-mairie-leforest",
       "categorie": "Mairie & démarches",
       "type": "mairie",
@@ -756,9 +726,8 @@
       "telephone": "03 21 77 83 83",
       "phoneSources": [
         {
-          "telephone": "03 21 77 83 83",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T18:59:58.549607+00:00"
+          "source": "preserve-head",
+          "champ": "telephone"
         }
       ]
     },
@@ -1093,9 +1062,8 @@
       "telephone": "03 21 77 78 78",
       "phoneSources": [
         {
-          "telephone": "03 21 77 78 78",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T18:59:58.637959+00:00"
+          "source": "preserve-head",
+          "champ": "telephone"
         }
       ]
     },
@@ -1131,8 +1099,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 77 83 83",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T18:59:58.645643+00:00"
+          "source": "openstreetmap",
+          "enrichedAt": "2026-12-28T20:33:37.500562+00:00"
         }
       ]
     },
@@ -1214,6 +1182,32 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/5792383084"
+        }
+      ]
+    },
+    {
+      "idService": "siret:90926945800024",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "MECAPERFORMANCES",
+      "adresse": "9 RUE D'AURILLAC 62790 LEFOREST",
+      "siret": "90926945800024",
+      "implantationCommuneInsee": "62497",
+      "implantationCommuneNom": "Leforest",
+      "distanceKm": 0,
+      "gestionnaire": "JONATHAN GOBERT (MECAPERFORMANCES)",
+      "collecteur": "mobilite",
+      "latitude": 50.4391022711229,
+      "longitude": 3.07222036830882,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90926945800024"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90926945800024"
         }
       ]
     },
@@ -1403,31 +1397,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52334750800047"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62321-salle-augustin-dutilleul-way-107862700",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Salle Augustin Dutilleul",
-      "adresse": "62141, Évin-Malmaison",
-      "implantationCommuneInsee": "62321",
-      "implantationCommuneNom": "Évin-Malmaison",
-      "distanceKm": 2,
-      "gestionnaire": "Commune de Évin-Malmaison",
-      "collecteur": "culture",
-      "latitude": 50.438768,
-      "longitude": 3.0312265,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/107862700"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/107862700"
         }
       ]
     },
@@ -1926,27 +1895,28 @@
       ]
     },
     {
-      "idService": "culture-prox-62497-osm-culture-62249-mediatheque-de-courcelles-les-lens-way-105476272",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque de COURCELLES-LÈS-LENS",
-      "adresse": "4 Rue Louis Blanc, 62970, Courcelles-lès-Lens",
+      "idService": "sante-prox-62497-sirene-sante-40433289200011",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Soc de Fait Maison Medicale",
+      "adresse": "6 RUE FERRER 62970 COURCELLES LES LENS",
+      "siret": "40433289200011",
       "implantationCommuneInsee": "62249",
       "implantationCommuneNom": "Courcelles-lès-Lens",
       "distanceKm": 3.8,
-      "gestionnaire": "Commune de Courcelles-lès-Lens",
-      "collecteur": "culture",
-      "latitude": 50.4171015,
-      "longitude": 3.019729,
+      "gestionnaire": "SOC DE FAIT MAISON MEDICALE",
+      "collecteur": "sante",
+      "latitude": 50.418536662,
+      "longitude": 3.018380162,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/105476272"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40433289200011"
       },
       "sources": [
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/105476272"
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40433289200011"
         }
       ]
     },
@@ -2146,32 +2116,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62497-osm-sante-62624-maison-medicale-sante-gak-way-677034234",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Physiotherapist;general",
-      "nom": "Maison Médicale Santé Gak",
-      "adresse": "7 Rue Anne Frank, 62950, Noyelles-Godault",
-      "implantationCommuneInsee": "62624",
-      "implantationCommuneNom": "Noyelles-Godault",
-      "distanceKm": 4.4,
-      "telephone": "03 21 74 67 67",
-      "gestionnaire": "Commune de Noyelles-Godault",
-      "collecteur": "sante",
-      "latitude": 50.4317858,
-      "longitude": 2.9986906,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/677034234"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/677034234"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62497-sirene-commerce-52987946200024",
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
@@ -2362,31 +2306,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62497-osm-culture-62624-espace-bernard-giraudeau-way-949087875",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Espace Bernard Giraudeau",
-      "adresse": "62950, Noyelles-Godault",
-      "implantationCommuneInsee": "62624",
-      "implantationCommuneNom": "Noyelles-Godault",
-      "distanceKm": 5.1,
-      "gestionnaire": "Commune de Noyelles-Godault",
-      "collecteur": "culture",
-      "latitude": 50.4177236,
-      "longitude": 2.99603,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/949087875"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/949087875"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62497-sirene-commerce-81168440600010",
       "categorie": "Commerces de proximité",
       "type": "primeur",
@@ -2439,31 +2358,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62624-centre-culturel-henri-barbusse-way-108055552",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Équipement culturel",
-      "nom": "Centre Culturel Henri Barbusse",
-      "adresse": "62950, Noyelles-Godault",
-      "implantationCommuneInsee": "62624",
-      "implantationCommuneNom": "Noyelles-Godault",
-      "distanceKm": 5.2,
-      "gestionnaire": "Commune de Noyelles-Godault",
-      "collecteur": "culture",
-      "latitude": 50.4206025,
-      "longitude": 2.9929015,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/108055552"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/108055552"
         }
       ]
     },
@@ -2554,37 +2448,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62497-osm-culture-62624-mediatheque-michel-berger-way-108054861",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Michel Berger",
-      "adresse": "62950, Noyelles-Godault",
-      "implantationCommuneInsee": "62624",
-      "implantationCommuneNom": "Noyelles-Godault",
-      "distanceKm": 5.3,
-      "horaires": [
-        "Tu,Fr 14:00-18:00",
-        "We 09:00-12:00,14:00-18:00",
-        "Sa 10:00-12:00,14:00-17:30"
-      ],
-      "horairesTexte": "Tu,Fr 14:00-18:00; We 09:00-12:00,14:00-18:00; Sa 10:00-12:00,14:00-17:30",
-      "gestionnaire": "Commune de Noyelles-Godault",
-      "collecteur": "culture",
-      "latitude": 50.417627,
-      "longitude": 2.9927455,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/108054861"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/108054861"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-62497-police-municipale-oignies-62637",
       "categorie": "Gendarmerie & police",
       "type": "police",
@@ -2666,64 +2529,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13848364486"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62637-centre-de-la-mine-et-du-chemin-de-fer-node-11141484278",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Centre de la mine et du chemin de fer",
-      "adresse": "Rue Emile Zola, 62590, Oignies",
-      "implantationCommuneInsee": "62637",
-      "implantationCommuneNom": "Oignies",
-      "distanceKm": 5.5,
-      "siteWeb": "https://www.cmcf-oignies.com/",
-      "gestionnaire": "Commune de Oignies",
-      "collecteur": "culture",
-      "latitude": 50.4609681,
-      "longitude": 2.9872554,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11141484278"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/11141484278"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62637-mediatheme-municipale-node-13254874964",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Médiathème municipale",
-      "adresse": "62590, Oignies",
-      "implantationCommuneInsee": "62637",
-      "implantationCommuneNom": "Oignies",
-      "distanceKm": 5.5,
-      "telephone": "03 21 69 97 54",
-      "horaires": [
-        "Tu,We ,Fr 10:00-13:00,15:00-18:00",
-        "Sa 10:00-17:00",
-        "PH off"
-      ],
-      "horairesTexte": "Tu,We ,Fr 10:00-13:00,15:00-18:00; Sa 10:00-17:00; PH off",
-      "gestionnaire": "Commune de Oignies",
-      "collecteur": "culture",
-      "latitude": 50.472164,
-      "longitude": 2.9994046,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13254874964"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13254874964"
         }
       ]
     },
@@ -2948,38 +2753,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62497-osm-culture-62637-bibliotheque-municipale-raymond-vendeville-way-240783413",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale Raymond Vendeville",
-      "adresse": "10 Rue du 11 Novembre, 62590, Oignies",
-      "implantationCommuneInsee": "62637",
-      "implantationCommuneNom": "Oignies",
-      "distanceKm": 5.7,
-      "telephone": "03 21 69 97 54",
-      "horaires": [
-        "Tu,Fr 14:00-18:30",
-        "We 10:00-12:00,14:00-18:30",
-        "Sa 10:00-12:00,14:00-17:00"
-      ],
-      "horairesTexte": "Tu,Fr 14:00-18:30; We 10:00-12:00,14:00-18:30; Sa 10:00-12:00,14:00-17:00",
-      "gestionnaire": "Commune de Oignies",
-      "collecteur": "culture",
-      "latitude": 50.4699895,
-      "longitude": 2.9934185,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/240783413"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/240783413"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62497-dt-https-data-datatourisme-fr-14-70b4d3e0-b3d5-39c9-869b-f1fee1aebe19",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3121,18 +2894,8 @@
           "id": "98065782900019",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98065782900019",
           "dateConsultation": "2026-12-28"
-        },
-        {
-          "type": "openstreetmap",
-          "id": "way/108057206",
-          "url": "https://www.openstreetmap.org/way/108057206",
-          "champ": "telephone",
-          "confiance": "moyenne",
-          "methode": "nom+distance<=75m",
-          "dateConsultation": "2026-12-28"
         }
-      ],
-      "telephone": "03 21 13 85 85"
+      ]
     },
     {
       "idService": "tourisme-prox-62497-dt-https-data-datatourisme-fr-28-1cf88117-73a9-33fc-8d7a-6000c1e8dc25",
@@ -3207,31 +2970,6 @@
         }
       ],
       "telephone": "03 21 79 79 00"
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62907-bibliotheque-raymond-devos-node-8971407253",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Raymond Devos",
-      "adresse": "62820, Libercourt",
-      "implantationCommuneInsee": "62907",
-      "implantationCommuneNom": "Libercourt",
-      "distanceKm": 6.2,
-      "gestionnaire": "Commune de Libercourt",
-      "collecteur": "culture",
-      "latitude": 50.4846534,
-      "longitude": 3.0041701,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8971407253"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8971407253"
-        }
-      ]
     },
     {
       "idService": "sp-fs-prox-62497-france-services-libercourt-62907",
@@ -3423,58 +3161,6 @@
         }
       ],
       "telephone": "03 21 08 58 01"
-    },
-    {
-      "idService": "sante-prox-62497-osm-sante-62427-clinique-veterinaire-way-108612311",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Clinique vétérinaire",
-      "nom": "Clinique Vétérinaire",
-      "adresse": "355 Boulevard Albert Schweitzer, 62110, Hénin-Beaumont",
-      "implantationCommuneInsee": "62427",
-      "implantationCommuneNom": "Hénin-Beaumont",
-      "distanceKm": 7,
-      "gestionnaire": "Commune de Hénin-Beaumont",
-      "collecteur": "sante",
-      "latitude": 50.419418,
-      "longitude": 2.9654525,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/108612311"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/108612311"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62427-cineville-henin-beaumont-way-108559510",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Cinéville Hénin-Beaumont",
-      "adresse": "Avenue du Bord des Eaux, 62110, Hénin-Beaumont",
-      "implantationCommuneInsee": "62427",
-      "implantationCommuneNom": "Hénin-Beaumont",
-      "distanceKm": 7.2,
-      "telephone": "03 21 13 80 80",
-      "siteWeb": "https://henin.cineville.fr",
-      "gestionnaire": "Commune de Hénin-Beaumont",
-      "collecteur": "culture",
-      "latitude": 50.405473,
-      "longitude": 2.9726665,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/108559510"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/108559510"
-        }
-      ]
     },
     {
       "idService": "sante-prox-62497-maison-sante-62427-62427-23-abbe-dessenne",
@@ -3737,59 +3423,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62497-osm-culture-62250-mediatheque-way-240855439",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque",
-      "adresse": "7 Rue des Acacias, 62710, Courrières",
-      "implantationCommuneInsee": "62250",
-      "implantationCommuneNom": "Courrières",
-      "distanceKm": 7.7,
-      "telephone": "03 91 83 23 13",
-      "gestionnaire": "Commune de Courrières",
-      "collecteur": "culture",
-      "latitude": 50.4598025,
-      "longitude": 2.9542805,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/240855439"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/240855439"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62497-osm-sante-62427-polyclinique-d-henin-beaumont-way-108818324",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Polyclinique d'Hénin-Beaumont",
-      "adresse": "110 Route de Courrières, 62110, Hénin-Beaumont",
-      "implantationCommuneInsee": "62427",
-      "implantationCommuneNom": "Hénin-Beaumont",
-      "distanceKm": 7.8,
-      "telephone": "03 21 13 30 00",
-      "siteWeb": "https://polyclinique-henin-beaumont.ahnac.com/",
-      "gestionnaire": "Commune de Hénin-Beaumont",
-      "collecteur": "sante",
-      "latitude": 50.434642,
-      "longitude": 2.949204,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/108818324"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/108818324"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62497-sirene-commerce-80506609900013",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -3818,6 +3451,32 @@
       ]
     },
     {
+      "idService": "sante-prox-62497-sirene-sante-43222571200012",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Veterinaire C.beuvry N.thiry",
+      "adresse": "118 RUE CYPRIEN QUINET 62220 CARVIN",
+      "siret": "43222571200012",
+      "implantationCommuneInsee": "62215",
+      "implantationCommuneNom": "Carvin",
+      "distanceKm": 8,
+      "gestionnaire": "CLINIQUE VETERINAIRE C.BEUVRY N.THIRY",
+      "collecteur": "sante",
+      "latitude": 50.491811788,
+      "longitude": 2.9797360339,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43222571200012"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43222571200012"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-62497-sirene-sante-26620933700143",
       "categorie": "Santé",
       "type": "hopital",
@@ -3841,13 +3500,35 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620933700143"
         }
-      ],
-      "telephone": "03 21 76 47 00",
-      "phoneSources": [
+      ]
+    },
+    {
+      "idService": "sante-prox-62497-sirene-sante-26620933700010",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Hôpital / Établissement de soins",
+      "nom": "Centre Hospitalier d'Henin Beaumont",
+      "adresse": "585 AVENUE DES DEPORTES 62110 HENIN-BEAUMONT",
+      "siret": "26620933700010",
+      "implantationCommuneInsee": "62427",
+      "implantationCommuneNom": "Hénin-Beaumont",
+      "distanceKm": 8.1,
+      "gestionnaire": "CENTRE HOSPITALIER D'HENIN BEAUMONT",
+      "collecteur": "sante",
+      "latitude": 50.430016545,
+      "longitude": 2.9461110809,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620933700010"
+      },
+      "sources": [
         {
-          "telephone": "03 21 76 47 00",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T18:59:59.051543+00:00"
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620933700010"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620933700093"
         }
       ]
     },
@@ -3936,31 +3617,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62497-osm-culture-62427-l-escapade-way-108824815",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "L'Escapade",
-      "adresse": "263 Rue de l'Abbaye, 62110, Hénin-Beaumont",
-      "implantationCommuneInsee": "62427",
-      "implantationCommuneNom": "Hénin-Beaumont",
-      "distanceKm": 8.3,
-      "gestionnaire": "Commune de Hénin-Beaumont",
-      "collecteur": "culture",
-      "latitude": 50.4229805,
-      "longitude": 2.9449743,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/108824815"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/108824815"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62497-osm-commerce-62427-passion-fromage-way-108827438",
       "categorie": "Commerces de proximité",
       "type": "fromagerie",
@@ -3992,33 +3648,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/108827438"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62250-le-travelling-way-1501191862",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Le Travelling",
-      "adresse": "106 Rue Aristide Briand, 62710, Courrières",
-      "implantationCommuneInsee": "62250",
-      "implantationCommuneNom": "Courrières",
-      "distanceKm": 8.6,
-      "telephone": "03 21 20 23 76",
-      "siteWeb": "https://courrieres.fr",
-      "gestionnaire": "Commune de Courrières",
-      "collecteur": "culture",
-      "latitude": 50.4519126,
-      "longitude": 2.938677,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1501191862"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/1501191862"
         }
       ]
     },
@@ -4146,59 +3775,6 @@
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62587-compagnie-franche-connexion-node-12804543301",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Compagnie Franche Connexion",
-      "adresse": "19 Place Gambetta, 62640, Montigny-en-Gohelle",
-      "implantationCommuneInsee": "62587",
-      "implantationCommuneNom": "Montigny-en-Gohelle",
-      "distanceKm": 9.3,
-      "siteWeb": "https://www.francheconnexion.fr/lecole-buissonniere",
-      "gestionnaire": "Commune de Montigny-en-Gohelle",
-      "collecteur": "culture",
-      "latitude": 50.4277732,
-      "longitude": 2.9290005,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12804543301"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12804543301"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62413-musee-d-histoire-et-d-archeologie-node-9805968786",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée d'histoire et d'archéologie",
-      "adresse": "62440, Harnes",
-      "implantationCommuneInsee": "62413",
-      "implantationCommuneNom": "Harnes",
-      "distanceKm": 10.5,
-      "telephone": "03 21 49 02 29",
-      "siteWeb": "https://www.ville-harnes.fr/site/musees/",
-      "gestionnaire": "Commune de Harnes",
-      "collecteur": "culture",
-      "latitude": 50.447808,
-      "longitude": 2.9104311,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9805968786"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9805968786"
         }
       ]
     },
@@ -4520,57 +4096,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62497-osm-culture-62498-le-colisee-node-497368116",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Le Colisée",
-      "adresse": "62300, Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 16.2,
-      "gestionnaire": "Commune de Lens",
-      "collecteur": "culture",
-      "latitude": 50.4283228,
-      "longitude": 2.8305989,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/497368116"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/497368116"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62065-familia-node-8048184449",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Familia",
-      "adresse": "62210, Avion",
-      "implantationCommuneInsee": "62065",
-      "implantationCommuneNom": "Avion",
-      "distanceKm": 16.9,
-      "siteWeb": "https://www.ville-avion.fr/node/9",
-      "gestionnaire": "Commune de Avion",
-      "collecteur": "culture",
-      "latitude": 50.4085825,
-      "longitude": 2.8254296,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8048184449"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8048184449"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62497-dt-https-data-datatourisme-fr-14-e0244831-358c-330d-ad94-33fe38288789",
       "categorie": "Tourisme",
       "family": "activite",
@@ -4663,31 +4188,6 @@
         }
       ],
       "telephone": "03 21 77 73 31"
-    },
-    {
-      "idService": "culture-prox-62497-osm-culture-62498-musee-du-louvre-lens-way-194620910",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée du Louvre-Lens",
-      "adresse": "99 Rue Paul Bert, 62300, Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 18.1,
-      "gestionnaire": "Commune de Lens",
-      "collecteur": "culture",
-      "latitude": 50.43079,
-      "longitude": 2.804374,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/194620910"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/194620910"
-        }
-      ]
     },
     {
       "idService": "tourisme-prox-62497-dt-https-data-datatourisme-fr-14-23bc3663-62bb-3bf3-a5e7-c06b84e4f5b6",

@@ -45,41 +45,6 @@
       ]
     },
     {
-      "idService": "mairie-62338-mairie-de-fleurbaix",
-      "categorie": "Mairie & démarches",
-      "type": "mairie",
-      "sousType": "Mairie",
-      "nom": "Mairie de Fleurbaix",
-      "adresse": "19 Rue Louis Bouquet, 62840 Fleurbaix",
-      "implantationCommuneInsee": "62338",
-      "implantationCommuneNom": "Fleurbaix",
-      "distanceKm": 0,
-      "telephone": "03 21 65 62 40",
-      "siteWeb": "http://www.fleurbaix.fr",
-      "horaires": [
-        "Mo 08:30-12:00,13:30-17:00",
-        "Tu 08:30-12:00",
-        "We 08:30-12:00,13:30-17:00",
-        "Th 08:30-12:00",
-        "Fr 08:30-12:00,13:30-17:00",
-        "Sa 10:00-12:00"
-      ],
-      "gestionnaire": "Commune de Fleurbaix",
-      "collecteur": "mairies",
-      "latitude": 50.6491107,
-      "longitude": 2.8335574,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6014901764"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/6014901764"
-        }
-      ]
-    },
-    {
       "idService": "ameli-cabinet-62338-62338-29-malassise",
       "categorie": "Santé",
       "type": "medecin",
@@ -804,6 +769,32 @@
       ]
     },
     {
+      "idService": "siret:48830623400029",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "CAREMAT",
+      "adresse": "ZA DU BOIS RUE LOUIS BOUQUET 62840 FLEURBAIX",
+      "siret": "48830623400029",
+      "implantationCommuneInsee": "62338",
+      "implantationCommuneNom": "Fleurbaix",
+      "distanceKm": 0,
+      "gestionnaire": "CAREMAT",
+      "collecteur": "mobilite",
+      "latitude": 50.642491828,
+      "longitude": 2.8309970603,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48830623400029"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48830623400029"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-62338-osm-mobilite-62736-carrefour-node-7331494431",
       "categorie": "Mobilité",
       "type": "station_service",
@@ -839,8 +830,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 26 46 50",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T18:58:35.049539+00:00"
+          "source": "sirene",
+          "enrichedAt": "2026-12-28T20:33:35.962082+00:00"
         }
       ]
     },
@@ -898,9 +889,8 @@
       "telephone": "03 21 68 24 16",
       "phoneSources": [
         {
-          "telephone": "03 21 68 24 16",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T18:58:35.066268+00:00"
+          "source": "preserve-head",
+          "champ": "telephone"
         }
       ]
     },
@@ -983,10 +973,6 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/241669650"
         }
       ]
     },
@@ -1001,12 +987,6 @@
       "implantationCommuneNom": "Sailly-sur-la-Lys",
       "distanceKm": 2.8,
       "telephone": "03 21 26 98 26",
-      "horaires": [
-        "Mo-Fr 09:00-12:00,14:00-19:00",
-        "Sa 09:00-12:30",
-        "Su off"
-      ],
-      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:30; Su off",
       "gestionnaire": "Commune de Sailly-sur-la-Lys",
       "collecteur": "sante",
       "latitude": 50.6514,
@@ -1101,31 +1081,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62338-osm-culture-62736-centre-socioculturel-francoise-dolto-way-241669371",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Centre Socioculturel Françoise Dolto",
-      "adresse": "3370 Rue de la Lys, 62840, Sailly-sur-la-Lys",
-      "implantationCommuneInsee": "62736",
-      "implantationCommuneNom": "Sailly-sur-la-Lys",
-      "distanceKm": 3.2,
-      "gestionnaire": "Commune de Sailly-sur-la-Lys",
-      "collecteur": "culture",
-      "latitude": 50.661547,
-      "longitude": 2.799533,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/241669371"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/241669371"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62338-sirene-sante-87886635900010",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -1136,13 +1091,6 @@
       "implantationCommuneInsee": "62736",
       "implantationCommuneNom": "Sailly-sur-la-Lys",
       "distanceKm": 3.3,
-      "telephone": "03 21 27 61 50",
-      "horaires": [
-        "Mo-Fr 08:30-12:00,14:00-19:00",
-        "Sa 09:00-12:30",
-        "Su off"
-      ],
-      "horairesTexte": "Mo-Fr 08:30-12:00,14:00-19:00; Sa 09:00-12:30; Su off",
       "gestionnaire": "PHARMACIE ELODIE SCHAFFARCZYK (PHARMACIE DU BAC SAINT-MAUR)",
       "collecteur": "sante",
       "latitude": 50.661315059,
@@ -1474,6 +1422,32 @@
       ]
     },
     {
+      "idService": "sante-prox-62338-sirene-sante-98100061500014",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Cabinet d'Orthophonie dans une Maison Medicale",
+      "adresse": "22 RUE DU 11 NOVEMBRE 62840 LAVENTIE",
+      "siret": "98100061500014",
+      "implantationCommuneInsee": "62491",
+      "implantationCommuneNom": "Laventie",
+      "distanceKm": 4.3,
+      "gestionnaire": "MANON GARDILLON",
+      "collecteur": "sante",
+      "latitude": 50.630789486,
+      "longitude": 2.770879129,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98100061500014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98100061500014"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-62338-sirene-sante-32499757600016",
       "categorie": "Santé",
       "type": "dentiste",
@@ -1522,6 +1496,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84141937700020"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-62338-sirene-sante-43191617000043",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Sandrine Elhage (sebille)",
+      "adresse": "MAISON MEDICALE DE L ALLOEU 22 RUE DU 11 NOVEMBRE 62840 LAVENTIE",
+      "siret": "43191617000043",
+      "implantationCommuneInsee": "62491",
+      "implantationCommuneNom": "Laventie",
+      "distanceKm": 4.3,
+      "gestionnaire": "SANDRINE ELHAGE (SEBILLE)",
+      "collecteur": "sante",
+      "latitude": 50.630789486,
+      "longitude": 2.770879129,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43191617000043"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43191617000043"
         }
       ]
     },
@@ -1745,8 +1745,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 63 30 41",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T18:58:35.249339+00:00"
+          "source": "sirene",
+          "enrichedAt": "2026-12-28T20:33:35.962672+00:00"
         }
       ]
     },
@@ -2068,8 +2068,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 26 46 50",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T18:58:35.266005+00:00"
+          "source": "sirene",
+          "enrichedAt": "2026-12-28T20:33:35.962743+00:00"
         }
       ]
     },
@@ -2219,83 +2219,6 @@
         }
       ],
       "telephone": "03 21 65 68 42"
-    },
-    {
-      "idService": "sante-prox-62338-osm-sante-62706-maison-de-sante-du-bas-pays-node-14226565604",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Maison de Santé du Bas Pays",
-      "adresse": "3 Rue des Charbonniers, 62136, Richebourg",
-      "implantationCommuneInsee": "62706",
-      "implantationCommuneNom": "Richebourg",
-      "distanceKm": 8.2,
-      "telephone": "03 21 26 24 06",
-      "gestionnaire": "Commune de Richebourg",
-      "collecteur": "sante",
-      "latitude": 50.5922076,
-      "longitude": 2.7427038,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14226565604"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/14226565604"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62338-osm-culture-62529-bibliotheque-de-lorgies-node-4438222698",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque de Lorgies",
-      "adresse": "62840, Lorgies",
-      "implantationCommuneInsee": "62529",
-      "implantationCommuneNom": "Lorgies",
-      "distanceKm": 8.5,
-      "gestionnaire": "Commune de Lorgies",
-      "collecteur": "culture",
-      "latitude": 50.5687823,
-      "longitude": 2.7901941,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4438222698"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/4438222698"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62338-maison-sante-62706-62706-3-charbonniers",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "MAISON MEDICALE Cabinet du Dr Perrine Mayeux",
-      "adresse": "3 RUE DES CHARBONNIERS, 62136, Richebourg",
-      "implantationCommuneInsee": "62706",
-      "implantationCommuneNom": "Richebourg",
-      "distanceKm": 8.6,
-      "telephone": "03 21 26 24 06",
-      "gestionnaire": "Commune de Richebourg",
-      "collecteur": "sante",
-      "latitude": 50.5822,
-      "longitude": 2.7505,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
     },
     {
       "idService": "poste-prox-62338-11649A-62706",
@@ -2470,39 +2393,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62338-osm-culture-62502-au-pre-du-livre-node-14256393166",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Au Pré du Livre",
-      "adresse": "330 Route de Béthune, 62136, Lestrem",
-      "implantationCommuneInsee": "62502",
-      "implantationCommuneNom": "Lestrem",
-      "distanceKm": 10.5,
-      "telephone": "03 21 26 87 34",
-      "horaires": [
-        "Mo-Tu,Fr 15:30-17:00",
-        "We 09:00-12:00,13:30-17:00",
-        "Sa[4]",
-        "PH off"
-      ],
-      "horairesTexte": "Mo-Tu,Fr 15:30-17:00; We 09:00-12:00,13:30-17:00; Sa[4]; PH off",
-      "gestionnaire": "Commune de Lestrem",
-      "collecteur": "culture",
-      "latitude": 50.6182134,
-      "longitude": 2.6851427,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14256393166"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/14256393166"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-62338-11537A-62252",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -2533,31 +2423,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62338-osm-culture-62502-espace-culturel-jean-de-la-fontaine-way-939939745",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Espace Culturel Jean de la Fontaine",
-      "adresse": "62136, Lestrem",
-      "implantationCommuneInsee": "62502",
-      "implantationCommuneNom": "Lestrem",
-      "distanceKm": 10.7,
-      "gestionnaire": "Commune de Lestrem",
-      "collecteur": "culture",
-      "latitude": 50.6175498,
-      "longitude": 2.6834573,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/939939745"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/939939745"
         }
       ]
     },
@@ -2913,31 +2778,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62338-osm-culture-62132-centre-culturel-et-d-animation-f-dolto-garderie-way-140998976",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Équipement culturel",
-      "nom": "Centre Culturel et d'Animation F. Dolto (Garderie)",
-      "adresse": "62138, Billy-Berclau",
-      "implantationCommuneInsee": "62132",
-      "implantationCommuneNom": "Billy-Berclau",
-      "distanceKm": 13.7,
-      "gestionnaire": "Commune de Billy-Berclau",
-      "collecteur": "culture",
-      "latitude": 50.52001,
-      "longitude": 2.867308,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/140998976"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/140998976"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62338-dt-https-data-datatourisme-fr-28-b03aff36-b096-3921-bee7-4adbff997270",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3200,34 +3040,8 @@
       "telephone": "03 21 25 13 95",
       "phoneSources": [
         {
-          "telephone": "03 21 25 13 95",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T18:58:35.390470+00:00"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62338-osm-culture-62051-bibliotheque-municipale-louis-aragon-way-243389241",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale Louis Aragon",
-      "adresse": "62138, Auchy-les-Mines",
-      "implantationCommuneInsee": "62051",
-      "implantationCommuneNom": "Auchy-les-Mines",
-      "distanceKm": 14.6,
-      "gestionnaire": "Commune de Auchy-les-Mines",
-      "collecteur": "culture",
-      "latitude": 50.513053,
-      "longitude": 2.7839015,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/243389241"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/243389241"
+          "source": "preserve-head",
+          "champ": "telephone"
         }
       ]
     },
@@ -3277,56 +3091,6 @@
         }
       ],
       "telephone": "03 21 02 72 24"
-    },
-    {
-      "idService": "culture-prox-62338-osm-culture-62276-centre-multimedia-georges-brassens-way-141706428",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Centre multimédia Georges Brassens",
-      "adresse": "62138, Douvrin",
-      "implantationCommuneInsee": "62276",
-      "implantationCommuneNom": "Douvrin",
-      "distanceKm": 14.7,
-      "gestionnaire": "Commune de Douvrin",
-      "collecteur": "culture",
-      "latitude": 50.508185,
-      "longitude": 2.8280505,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/141706428"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/141706428"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62338-osm-culture-62401-bibliotheque-municipale-node-8711718419",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "62138, Haisnes",
-      "implantationCommuneInsee": "62401",
-      "implantationCommuneNom": "Haisnes",
-      "distanceKm": 14.8,
-      "gestionnaire": "Commune de Haisnes",
-      "collecteur": "culture",
-      "latitude": 50.5083984,
-      "longitude": 2.8033021,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8711718419"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8711718419"
-        }
-      ]
     },
     {
       "idService": "mobilite-prox-62338-osm-mobilite-62126-beuvry-les-bethune-node-2275685055",
@@ -3707,33 +3471,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62338-osm-culture-62119-musee-d-ethnologie-regionale-way-136674971",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée d'ethnologie régionale",
-      "adresse": "62400, Béthune",
-      "implantationCommuneInsee": "62119",
-      "implantationCommuneNom": "Béthune",
-      "distanceKm": 17.4,
-      "telephone": "03 21 68 40 74",
-      "siteWeb": "https://www.bethune.fr/bethune-brille/lieux-culturels/musee-d-ethnologie-regionale-931.html",
-      "gestionnaire": "Commune de Béthune",
-      "collecteur": "culture",
-      "latitude": 50.5361425,
-      "longitude": 2.647025,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/136674971"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/136674971"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62338-dt-https-data-datatourisme-fr-28-38517808-e188-3033-86a7-0c628aa2f6e2",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3840,7 +3577,6 @@
       "implantationCommuneInsee": "62119",
       "implantationCommuneNom": "Béthune",
       "distanceKm": 17.8,
-      "telephone": "03 21 57 20 34",
       "gestionnaire": "CLINIQUE VETERINAIRE DU BEAU MARAIS",
       "collecteur": "sante",
       "latitude": 50.5328001762443,
@@ -3853,62 +3589,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34977312700015"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62338-osm-culture-62119-comedie-de-bethune-cdn-hauts-de-france-way-136657781",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Comédie de Béthune - CDN Hauts-de-France",
-      "adresse": "138 Rue du 11 Novembre, 62400, Béthune",
-      "implantationCommuneInsee": "62119",
-      "implantationCommuneNom": "Béthune",
-      "distanceKm": 18.1,
-      "telephone": "03 21 63 29 19",
-      "siteWeb": "https://www.comediedebethune.org/",
-      "horaires": [
-        "Tu-Fr 09:30-12:30,13:30-18:00"
-      ],
-      "horairesTexte": "Tu-Fr 09:30-12:30,13:30-18:00",
-      "gestionnaire": "Commune de Béthune",
-      "collecteur": "culture",
-      "latitude": 50.5297211,
-      "longitude": 2.6431415,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/136657781"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/136657781"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62338-osm-culture-62119-theatre-de-bethune-way-136658333",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Théâtre de Béthune",
-      "adresse": "Boulevard Victor Hugo, 62400, Béthune",
-      "implantationCommuneInsee": "62119",
-      "implantationCommuneNom": "Béthune",
-      "distanceKm": 18.1,
-      "gestionnaire": "Commune de Béthune",
-      "collecteur": "culture",
-      "latitude": 50.5302115,
-      "longitude": 2.6422515,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/136658333"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/136658333"
         }
       ]
     },
@@ -3955,35 +3635,6 @@
           "id": "94436081700026",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94436081700026",
           "dateConsultation": "2026-12-28"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62338-osm-culture-62847-bibliotheque-universitaire-de-bethune-node-6840453886",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque universitaire de Béthune",
-      "adresse": "Rue de l'Université, 62113, Verquigneul",
-      "implantationCommuneInsee": "62847",
-      "implantationCommuneNom": "Verquigneul",
-      "distanceKm": 18.2,
-      "horaires": [
-        "Mo-Fr 08:00-19:00"
-      ],
-      "horairesTexte": "Mo-Fr 08:00-19:00",
-      "gestionnaire": "Commune de Verquigneul",
-      "collecteur": "culture",
-      "latitude": 50.5172529,
-      "longitude": 2.6602663,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6840453886"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/6840453886"
         }
       ]
     },
@@ -4043,31 +3694,6 @@
       "telephone": "03 21 52 50 00"
     },
     {
-      "idService": "culture-prox-62338-osm-culture-62119-mediatheque-elie-weisel-node-1178928039",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Elie Weisel",
-      "adresse": "62400, Béthune",
-      "implantationCommuneInsee": "62119",
-      "implantationCommuneNom": "Béthune",
-      "distanceKm": 18.3,
-      "gestionnaire": "Commune de Béthune",
-      "collecteur": "culture",
-      "latitude": 50.5292571,
-      "longitude": 2.6405061,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1178928039"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/1178928039"
-        }
-      ]
-    },
-    {
       "idService": "culture-prox-62338-sirene-cinema-79430146500025",
       "categorie": "Culture",
       "type": "cinema",
@@ -4090,33 +3716,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79430146500025"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62338-osm-culture-62119-etoile-cinemas-way-803663963",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Etoile Cinémas",
-      "adresse": "379, 62400, Béthune",
-      "implantationCommuneInsee": "62119",
-      "implantationCommuneNom": "Béthune",
-      "distanceKm": 18.8,
-      "telephone": "03 21 01 76 50",
-      "siteWeb": "https://www.etoilecinemas-bethune.fr",
-      "gestionnaire": "Commune de Béthune",
-      "collecteur": "culture",
-      "latitude": 50.5214345,
-      "longitude": 2.6416305,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/803663963"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/803663963"
         }
       ]
     },

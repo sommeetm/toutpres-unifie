@@ -40,36 +40,6 @@
       ]
     },
     {
-      "idService": "mairie-62742-mairie-de-saint-aubin",
-      "categorie": "Mairie & démarches",
-      "type": "mairie",
-      "sousType": "Mairie",
-      "nom": "Mairie de Saint-Aubin",
-      "adresse": "Place de la Mairie, 62170 Saint-Aubin",
-      "implantationCommuneInsee": "62742",
-      "implantationCommuneNom": "Saint-Aubin",
-      "distanceKm": 0,
-      "telephone": "03 21 94 21 13",
-      "horaires": [
-        "Tu 15:00-18:30",
-        "Fr 12:00-16:30"
-      ],
-      "gestionnaire": "Commune de Saint-Aubin",
-      "collecteur": "mairies",
-      "latitude": 50.4565751,
-      "longitude": 1.6672906,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/244348153"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/244348153"
-        }
-      ]
-    },
-    {
       "idService": "dt-https-data-datatourisme-fr-14-4192dbfc-92c4-34a8-9508-20281923f336",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -375,6 +345,13 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93902786800016"
+        }
+      ],
+      "telephone": "03 21 09 75 75",
+      "phoneSources": [
+        {
+          "source": "preserve-head",
+          "champ": "telephone"
         }
       ]
     },
@@ -1007,8 +984,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 94 58 41",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T19:02:13.495780+00:00"
+          "source": "sirene",
+          "enrichedAt": "2026-12-28T20:33:39.810988+00:00"
         }
       ]
     },
@@ -1370,10 +1347,6 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8792126317"
         }
       ]
     },
@@ -1477,36 +1450,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62261-bibliotheque-municipale-node-11834895242",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "62780, Cucq",
-      "implantationCommuneInsee": "62261",
-      "implantationCommuneNom": "Cucq",
-      "distanceKm": 4.2,
-      "siteWeb": "https://bibliothequecucq.opac-x.com/",
-      "gestionnaire": "Commune de Cucq",
-      "collecteur": "culture",
-      "latitude": 50.4790552,
-      "longitude": 1.6214318,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11834895242"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/11834895242"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12243692240"
         }
       ]
     },
@@ -1888,9 +1831,8 @@
       "telephone": "03 21 94 82 92",
       "phoneSources": [
         {
-          "telephone": "03 21 94 82 92",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T19:02:13.656921+00:00"
+          "source": "preserve-head",
+          "champ": "telephone"
         }
       ]
     },
@@ -1928,6 +1870,32 @@
       ]
     },
     {
+      "idService": "sante-prox-62742-sirene-sante-33395987200040",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Jean-Louis Hoquet",
+      "adresse": "STELLA 159 AVENUE DE MENTON 62780 CUCQ",
+      "siret": "33395987200040",
+      "implantationCommuneInsee": "62261",
+      "implantationCommuneNom": "Cucq",
+      "distanceKm": 5,
+      "gestionnaire": "JEAN-LOUIS HOQUET",
+      "collecteur": "sante",
+      "latitude": 50.475489421,
+      "longitude": 1.6045075453,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/33395987200040"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/33395987200040"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-62742-osm-mobilite-62261-intermarche-node-1914197777",
       "categorie": "Mobilité",
       "type": "station_service",
@@ -1959,8 +1927,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 94 69 10",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T19:02:13.665377+00:00"
+          "source": "openstreetmap",
+          "enrichedAt": "2026-12-28T20:33:39.812252+00:00"
         }
       ]
     },
@@ -2108,33 +2076,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62742-finess-620034280",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "MSP les Alizés",
-      "adresse": "62 AV FRANCOIS GODIN, 62780, Cucq",
-      "implantationCommuneInsee": "62261",
-      "implantationCommuneNom": "Cucq",
-      "distanceKm": 5.6,
-      "telephone": "03 21 94 63 77",
-      "gestionnaire": "Commune de Cucq",
-      "collecteur": "sante",
-      "latitude": 50.4907,
-      "longitude": 1.6116,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "620034280",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-62742-police-municipale-cucq-62261",
       "categorie": "Gendarmerie & police",
       "type": "police",
@@ -2181,31 +2122,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/674446396"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62108-le-cine-3d-relation-16826977",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Le Ciné 3D",
-      "adresse": "Route de Merlimont, 62600, Berck",
-      "implantationCommuneInsee": "62108",
-      "implantationCommuneNom": "Berck",
-      "distanceKm": 5.7,
-      "gestionnaire": "Commune de Berck",
-      "collecteur": "culture",
-      "latitude": 50.4292982,
-      "longitude": 1.6008094,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/relation/16826977"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/relation/16826977"
         }
       ]
     },
@@ -2347,28 +2263,28 @@
       ]
     },
     {
-      "idService": "sante-prox-62742-osm-sante-62318-goube-laurent-node-8309460636",
+      "idService": "sante-prox-62742-sirene-sante-51921728500021",
       "categorie": "Santé",
       "type": "veterinaire",
       "sousType": "Vétérinaire",
-      "nom": "Goube Laurent",
-      "adresse": "Avenue du Maréchal Ney, 62630, Étaples",
+      "nom": "Docteurs Veterinaires Goube",
+      "adresse": "ZAC DES PRES 19 AVENUE DU MARECHAL NEY 62630 ETAPLES",
+      "siret": "51921728500021",
       "implantationCommuneInsee": "62318",
       "implantationCommuneNom": "Étaples",
       "distanceKm": 6.3,
-      "telephone": "03 21 94 67 01",
-      "gestionnaire": "Commune de Étaples",
+      "gestionnaire": "DOCTEURS VETERINAIRES GOUBE",
       "collecteur": "sante",
-      "latitude": 50.5121005,
-      "longitude": 1.6541165,
+      "latitude": 50.512163074,
+      "longitude": 1.6541020533,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8309460636"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51921728500021"
       },
       "sources": [
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8309460636"
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51921728500021"
         }
       ]
     },
@@ -2486,31 +2402,6 @@
       "telephone": "03 21 09 04 32"
     },
     {
-      "idService": "culture-prox-62742-osm-culture-62870-bibliotheque-municipale-de-wailly-beaucamp-way-244346480",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale de Wailly-Beaucamp",
-      "adresse": "62170, Wailly-Beaucamp",
-      "implantationCommuneInsee": "62870",
-      "implantationCommuneNom": "Wailly-Beaucamp",
-      "distanceKm": 6.4,
-      "gestionnaire": "Commune de Wailly-Beaucamp",
-      "collecteur": "culture",
-      "latitude": 50.4115865,
-      "longitude": 1.7249985,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/244346480"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/244346480"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62742-sirene-commerce-94500880300013",
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
@@ -2625,58 +2516,6 @@
       "telephone": "03 21 94 32 90"
     },
     {
-      "idService": "culture-prox-62742-osm-culture-62535-cinema-de-montreuil-sur-mer-node-448636130",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Cinéma de Montreuil-sur-Mer",
-      "adresse": "62170, La Madelaine-sous-Montreuil",
-      "implantationCommuneInsee": "62535",
-      "implantationCommuneNom": "La Madelaine-sous-Montreuil",
-      "distanceKm": 6.6,
-      "gestionnaire": "Commune de La Madelaine-sous-Montreuil",
-      "collecteur": "culture",
-      "latitude": 50.461191,
-      "longitude": 1.7611693,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/448636130"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/448636130"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62318-ecole-de-peinture-communale-node-8305868409",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "École de Peinture Communale",
-      "adresse": "2 Rue Grand Pierre, 62630, Étaples",
-      "implantationCommuneInsee": "62318",
-      "implantationCommuneNom": "Étaples",
-      "distanceKm": 6.6,
-      "telephone": "03 21 89 62 55",
-      "siteWeb": "https://etaples-sur-mer.fr/culture/ecole-de-peinture/",
-      "gestionnaire": "Commune de Étaples",
-      "collecteur": "culture",
-      "latitude": 50.5132037,
-      "longitude": 1.6412586,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8305868409"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8305868409"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62742-osm-commerce-62535-gourmandise-node-454633920",
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
@@ -2737,33 +2576,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62742-osm-culture-62318-ecole-de-musique-et-de-danse-node-8305868408",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "École de Musique et de Danse",
-      "adresse": "Rue Grand Pierre, 62630, Étaples",
-      "implantationCommuneInsee": "62318",
-      "implantationCommuneNom": "Étaples",
-      "distanceKm": 6.7,
-      "telephone": "09 63 59 88 38",
-      "siteWeb": "https://etaples-sur-mer.fr/culture/ecole-de-musique/",
-      "gestionnaire": "Commune de Étaples",
-      "collecteur": "culture",
-      "latitude": 50.5134578,
-      "longitude": 1.6413873,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8305868408"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8305868408"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62742-dt-https-data-datatourisme-fr-28-2a51836a-c5e4-3ab5-844a-364720293763",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2817,108 +2629,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62742-osm-culture-62588-catherine-menuge-way-541740918",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Catherine Menuge",
-      "adresse": "62170, Montreuil-sur-Mer",
-      "implantationCommuneInsee": "62588",
-      "implantationCommuneNom": "Montreuil-sur-Mer",
-      "distanceKm": 6.8,
-      "gestionnaire": "Commune de Montreuil-sur-Mer",
-      "collecteur": "culture",
-      "latitude": 50.4621887,
-      "longitude": 1.7638882,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/541740918"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/541740918"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62588-dominique-gall-art-animalier-node-12670685556",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Dominique Gall art animalier",
-      "adresse": "62170, Montreuil-sur-Mer",
-      "implantationCommuneInsee": "62588",
-      "implantationCommuneNom": "Montreuil-sur-Mer",
-      "distanceKm": 6.8,
-      "gestionnaire": "Commune de Montreuil-sur-Mer",
-      "collecteur": "culture",
-      "latitude": 50.4622167,
-      "longitude": 1.7639245,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12670685556"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12670685556"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62588-dominique-gall-atelier-d-artiste-way-541740920",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Dominique Gall, Atelier d'artiste",
-      "adresse": "62170, Montreuil-sur-Mer",
-      "implantationCommuneInsee": "62588",
-      "implantationCommuneNom": "Montreuil-sur-Mer",
-      "distanceKm": 6.8,
-      "gestionnaire": "Commune de Montreuil-sur-Mer",
-      "collecteur": "culture",
-      "latitude": 50.4622142,
-      "longitude": 1.7639301,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/541740920"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/541740920"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62318-musee-quentovic-node-2960682988",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée Quentovic",
-      "adresse": "8 Place du Général de Gaulle, 62630, Étaples",
-      "implantationCommuneInsee": "62318",
-      "implantationCommuneNom": "Étaples",
-      "distanceKm": 6.8,
-      "telephone": "03 21 09 76 20",
-      "siteWeb": "http://www.musee-quentovic.fr/",
-      "gestionnaire": "Commune de Étaples",
-      "collecteur": "culture",
-      "latitude": 50.5139724,
-      "longitude": 1.6376703,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2960682988"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/2960682988"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62742-dt-https-data-datatourisme-fr-28-160d6676-25e8-320c-b8e3-c79b0ce48bad",
       "categorie": "Tourisme",
       "family": "nature",
@@ -2954,33 +2664,6 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2024-03-01"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62318-musee-de-la-marine-node-2959016188",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée de la Marine",
-      "adresse": "Boulevard de l'Impératrice, 62630, Étaples",
-      "implantationCommuneInsee": "62318",
-      "implantationCommuneNom": "Étaples",
-      "distanceKm": 7,
-      "telephone": "03 21 09 77 21",
-      "siteWeb": "https://www.tourisme-etaples.com/fr/musee-de-la-marine/",
-      "gestionnaire": "Commune de Étaples",
-      "collecteur": "culture",
-      "latitude": 50.515615,
-      "longitude": 1.6343363,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2959016188"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/2959016188"
         }
       ]
     },
@@ -3319,31 +3002,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62742-osm-culture-62826-musee-du-touquet-way-156284015",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée du Touquet",
-      "adresse": "62520, Le Touquet-Paris-Plage",
-      "implantationCommuneInsee": "62826",
-      "implantationCommuneNom": "Le Touquet-Paris-Plage",
-      "distanceKm": 7.8,
-      "gestionnaire": "Commune de Le Touquet-Paris-Plage",
-      "collecteur": "culture",
-      "latitude": 50.515136,
-      "longitude": 1.608104,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/156284015"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/156284015"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62742-dt-https-data-datatourisme-fr-14-34ba0665-8770-3411-acc5-6aaf592070f5",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3447,32 +3105,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62742-osm-culture-62108-theatre-le-familia-way-132168622",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Théâtre Le Familia",
-      "adresse": "62600, Berck",
-      "implantationCommuneInsee": "62108",
-      "implantationCommuneNom": "Berck",
-      "distanceKm": 8.1,
-      "siteWeb": "https://www.familia-theatre.com",
-      "gestionnaire": "Commune de Berck",
-      "collecteur": "culture",
-      "latitude": 50.406732,
-      "longitude": 1.584576,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/132168622"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/132168622"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62742-dt-https-data-datatourisme-fr-14-3ec85225-cd16-39ac-ad8b-55277ec95569",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -3569,8 +3201,6 @@
       "implantationCommuneInsee": "62108",
       "implantationCommuneNom": "Berck",
       "distanceKm": 8.9,
-      "telephone": "03 61 85 05 01",
-      "siteWeb": "https://cinos.fr/",
       "gestionnaire": "Commune de Berck",
       "collecteur": "culture",
       "latitude": 50.4086978444628,
@@ -3583,36 +3213,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/33069874700301"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/585502451"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62108-mediatheque-de-berck-way-132169551",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque de Berck",
-      "adresse": "62600, Berck",
-      "implantationCommuneInsee": "62108",
-      "implantationCommuneNom": "Berck",
-      "distanceKm": 9,
-      "telephone": "03 21 89 49 49",
-      "gestionnaire": "Commune de Berck",
-      "collecteur": "culture",
-      "latitude": 50.4073317,
-      "longitude": 1.5684048,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/132169551"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/132169551"
         }
       ]
     },
@@ -3690,37 +3290,6 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2022-01-31"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62108-musee-de-berck-sur-mer-way-132178089",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée de Berck-sur-Mer",
-      "adresse": "60 Rue de l'Impératrice, 62600, Berck",
-      "implantationCommuneInsee": "62108",
-      "implantationCommuneNom": "Berck",
-      "distanceKm": 9.2,
-      "telephone": "03 21 84 07 80",
-      "siteWeb": "https://musee.berck.fr/",
-      "horaires": [
-        "Mo off"
-      ],
-      "horairesTexte": "Mo off",
-      "gestionnaire": "Commune de Berck",
-      "collecteur": "culture",
-      "latitude": 50.4049785,
-      "longitude": 1.567718,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/132178089"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/132178089"
         }
       ]
     },
@@ -3988,56 +3557,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62742-osm-culture-62826-mediatheque-way-156283668",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathéque",
-      "adresse": "62520, Le Touquet-Paris-Plage",
-      "implantationCommuneInsee": "62826",
-      "implantationCommuneNom": "Le Touquet-Paris-Plage",
-      "distanceKm": 9.5,
-      "gestionnaire": "Commune de Le Touquet-Paris-Plage",
-      "collecteur": "culture",
-      "latitude": 50.521729,
-      "longitude": 1.5827665,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/156283668"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/156283668"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62826-les-3-as-node-2959870363",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Les 3 AS",
-      "adresse": "45 Rue de Londres, 62520, Le Touquet-Paris-Plage",
-      "implantationCommuneInsee": "62826",
-      "implantationCommuneNom": "Le Touquet-Paris-Plage",
-      "distanceKm": 9.6,
-      "gestionnaire": "Commune de Le Touquet-Paris-Plage",
-      "collecteur": "culture",
-      "latitude": 50.5243946,
-      "longitude": 1.5852017,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2959870363"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/2959870363"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62742-dt-https-data-datatourisme-fr-14-0e2e84a8-2d94-3c94-9574-9d44d4c6c73b",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -4083,31 +3602,6 @@
         }
       ],
       "telephone": "06 67 76 16 07"
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62108-la-maison-du-patrimoine-node-11835084869",
-      "categorie": "Culture",
-      "type": "patrimoine",
-      "sousType": "Monument & patrimoine",
-      "nom": "La maison du patrimoine",
-      "adresse": "62600, Berck",
-      "implantationCommuneInsee": "62108",
-      "implantationCommuneNom": "Berck",
-      "distanceKm": 10,
-      "gestionnaire": "Commune de Berck",
-      "collecteur": "culture",
-      "latitude": 50.3982143,
-      "longitude": 1.5605357,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11835084869"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/11835084869"
-        }
-      ]
     },
     {
       "idService": "tourisme-prox-62742-dt-https-data-datatourisme-fr-14-e6943eda-d528-3ecf-81ce-b876d04f8405",
@@ -4274,32 +3768,6 @@
         }
       ],
       "telephone": "07 45 23 68 72"
-    },
-    {
-      "idService": "culture-prox-62742-osm-culture-62100-theatre-saint-martin-way-243717128",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Théâtre Saint-Martin",
-      "adresse": "97 Rue de la Bassée, 62990, Beaurainville",
-      "implantationCommuneInsee": "62100",
-      "implantationCommuneNom": "Beaurainville",
-      "distanceKm": 16.8,
-      "telephone": "03 21 86 34 30",
-      "gestionnaire": "Commune de Beaurainville",
-      "collecteur": "culture",
-      "latitude": 50.425985,
-      "longitude": 1.901377,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/243717128"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/243717128"
-        }
-      ]
     }
   ]
 }

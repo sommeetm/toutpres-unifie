@@ -42,39 +42,6 @@
       ]
     },
     {
-      "idService": "mairie-62621-mairie-de-nortkerque",
-      "categorie": "Mairie & démarches",
-      "type": "mairie",
-      "sousType": "Mairie",
-      "nom": "Mairie de Nortkerque",
-      "adresse": "La Place, 62370 Nortkerque",
-      "implantationCommuneInsee": "62621",
-      "implantationCommuneNom": "Nortkerque",
-      "distanceKm": 0,
-      "telephone": "03 21 35 31 07",
-      "siteWeb": "http://www.nortkerque.fr",
-      "horaires": [
-        "Mo 08:30-12:00,16:00-18:00",
-        "Tu-We 08:30-12:00",
-        "Th 08:30-12:00,16:00-18:00",
-        "Fr 08:30-12:00"
-      ],
-      "gestionnaire": "Commune de Nortkerque",
-      "collecteur": "mairies",
-      "latitude": 50.8752195,
-      "longitude": 2.0248845,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/229976176"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/229976176"
-        }
-      ]
-    },
-    {
       "idService": "dt-https-data-datatourisme-fr-28-fcc36d28-89ac-319f-87f9-017659b96f32",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -109,18 +76,8 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2021-11-01"
-        },
-        {
-          "type": "datatourisme-api",
-          "id": "b9919e84-7197-3b5f-94c0-e011b361cc38",
-          "url": "https://data.datatourisme.fr/28/fcc36d28-89ac-319f-87f9-017659b96f32",
-          "champ": "telephone",
-          "confiance": "moyenne",
-          "methode": "nom+distance<=150m",
-          "dateConsultation": "2026-12-28"
         }
-      ],
-      "telephone": "03 21 85 72 11"
+      ]
     },
     {
       "idService": "siret:33171424600021",
@@ -671,12 +628,6 @@
       "implantationCommuneInsee": "62057",
       "implantationCommuneNom": "Audruicq",
       "distanceKm": 2.9,
-      "horaires": [
-        "Mo-Fr 09:00-12:30,14:00-19:30",
-        "Sa 09:00-13:00",
-        "Su off"
-      ],
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-13:00; Su off",
       "gestionnaire": "PHARMACIE DE LA GARE D'AUDRUICQ",
       "collecteur": "sante",
       "latitude": 50.87592661,
@@ -695,8 +646,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 85 77 57",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T19:01:10.678578+00:00"
+          "source": "ameli",
+          "enrichedAt": "2026-12-28T20:33:38.789457+00:00"
         }
       ]
     },
@@ -840,9 +791,8 @@
       "telephone": "03 21 85 77 57",
       "phoneSources": [
         {
-          "telephone": "03 21 85 77 57",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T19:01:10.710435+00:00"
+          "source": "preserve-head",
+          "champ": "telephone"
         }
       ]
     },
@@ -881,18 +831,34 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2024-05-28"
-        },
-        {
-          "type": "openstreetmap",
-          "id": "way/230967014",
-          "url": "https://www.openstreetmap.org/way/230967014",
-          "champ": "telephone",
-          "confiance": "moyenne",
-          "methode": "nom+distance<=75m",
-          "dateConsultation": "2026-12-28"
         }
-      ],
-      "telephone": "03 21 85 97 78"
+      ]
+    },
+    {
+      "idService": "sante-prox-62621-sirene-sante-43961219300144",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Archimed - Chirurgie",
+      "adresse": "CSL CARNOT 233 RUE CARNOT 62370 AUDRUICQ",
+      "siret": "43961219300144",
+      "implantationCommuneInsee": "62057",
+      "implantationCommuneNom": "Audruicq",
+      "distanceKm": 3.2,
+      "gestionnaire": "ARCHIMED - CHIRURGIE",
+      "collecteur": "sante",
+      "latitude": 50.8749383436364,
+      "longitude": 2.07881977273041,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43961219300144"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43961219300144"
+        }
+      ]
     },
     {
       "idService": "sante-prox-62621-sirene-sante-41147257400036",
@@ -973,37 +939,25 @@
       ]
     },
     {
-      "idService": "sante-prox-62621-osm-sante-62057-pharmacie-de-la-grand-place-node-3029843963",
+      "idService": "sante-prox-62621-sirene-sante-52199069700018",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Grand Place",
-      "adresse": "440 Place du Général de Gaulle, 62370, Audruicq",
+      "nom": "Pharmacie de la Grand'Place",
+      "adresse": "440 PLACE DU GENERAL DE GAULLE 62370 AUDRUICQ",
       "siret": "52199069700018",
       "implantationCommuneInsee": "62057",
       "implantationCommuneNom": "Audruicq",
       "distanceKm": 3.2,
-      "telephone": "03 21 35 32 17",
-      "siteWeb": "https://www.phie-audruicq.fr/",
-      "horaires": [
-        "Mo-Fr 09:00-12:30,14:00-19:30",
-        "Sa 09:00-13:00",
-        "Su off"
-      ],
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-13:00; Su off",
-      "gestionnaire": "Commune de Audruicq",
+      "gestionnaire": "PHARMACIE DE LA GRAND'PLACE",
       "collecteur": "sante",
-      "latitude": 50.878076,
-      "longitude": 2.0790465,
+      "latitude": 50.878016394,
+      "longitude": 2.0789160561,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3029843963"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52199069700018"
       },
       "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/3029843963"
-        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52199069700018"
@@ -1214,31 +1168,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10217923100026"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62057-mediatheque-albert-doublet-node-6338049469",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Albert Doublet",
-      "adresse": "62370, Audruicq",
-      "implantationCommuneInsee": "62057",
-      "implantationCommuneNom": "Audruicq",
-      "distanceKm": 3.3,
-      "gestionnaire": "Commune de Audruicq",
-      "collecteur": "culture",
-      "latitude": 50.8777785,
-      "longitude": 2.0802995,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6338049469"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/6338049469"
         }
       ]
     },
@@ -1462,9 +1391,42 @@
       "telephone": "03 21 35 37 80",
       "phoneSources": [
         {
-          "telephone": "03 21 35 37 80",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T19:01:10.821570+00:00"
+          "source": "preserve-head",
+          "champ": "telephone"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-62621-sirene-sante-49800885300026",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Obert",
+      "adresse": "188 PLACE DU GENERAL DE GAULLE 62370 AUDRUICQ",
+      "siret": "49800885300026",
+      "implantationCommuneInsee": "62057",
+      "implantationCommuneNom": "Audruicq",
+      "distanceKm": 3.4,
+      "gestionnaire": "PHARMACIE OBERT",
+      "collecteur": "sante",
+      "latitude": 50.878259057,
+      "longitude": 2.0815796631,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49800885300026"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49800885300026"
+        }
+      ],
+      "telephone": "03 21 35 32 05",
+      "phoneSources": [
+        {
+          "telephone": "03 21 35 32 05",
+          "source": "ameli",
+          "enrichedAt": "2026-12-28T20:33:38.792504+00:00"
         }
       ]
     },
@@ -2132,31 +2094,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62621-osm-culture-62059-bibliotheque-pour-tous-node-11377813457",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque pour tous",
-      "adresse": "62610, Autingues",
-      "implantationCommuneInsee": "62059",
-      "implantationCommuneNom": "Autingues",
-      "distanceKm": 4.7,
-      "gestionnaire": "Commune de Autingues",
-      "collecteur": "culture",
-      "latitude": 50.8543883,
-      "longitude": 1.9768489,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11377813457"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/11377813457"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62621-sirene-commerce-48177887600021",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -2180,6 +2117,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48177887600021"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-62621-sirene-sante-33010362300030",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Eric Deladriere",
+      "adresse": "MAISON MEDICALE MUNICIPALE 380 AV DE GAULLE 62610 ARDRES",
+      "siret": "33010362300030",
+      "implantationCommuneInsee": "62038",
+      "implantationCommuneNom": "Ardres",
+      "distanceKm": 5,
+      "gestionnaire": "ERIC DELADRIERE",
+      "collecteur": "sante",
+      "latitude": 50.852440168,
+      "longitude": 1.9746027478,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/33010362300030"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/33010362300030"
         }
       ]
     },
@@ -2463,91 +2426,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62621-osm-culture-62766-bibiotheque-communale-node-6341683669",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Bibiothèque communale",
-      "adresse": "62162, Saint-Omer-Capelle",
-      "implantationCommuneInsee": "62766",
-      "implantationCommuneNom": "Saint-Omer-Capelle",
-      "distanceKm": 8.5,
-      "gestionnaire": "Commune de Saint-Omer-Capelle",
-      "collecteur": "culture",
-      "latitude": 50.9396762,
-      "longitude": 2.1034961,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6341683669"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/6341683669"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62031-saint-joseph-village-node-3385123493",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Saint-Joseph Village",
-      "adresse": "62340, Andres",
-      "implantationCommuneInsee": "62031",
-      "implantationCommuneNom": "Andres",
-      "distanceKm": 8.5,
-      "gestionnaire": "Commune de Andres",
-      "collecteur": "culture",
-      "latitude": 50.8807392,
-      "longitude": 1.9119267,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3385123493"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/3385123493"
-        }
-      ],
-      "telephone": "03 21 35 64 05",
-      "phoneSources": [
-        {
-          "telephone": "03 21 35 64 05",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T19:01:10.918014+00:00"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62397-saint-joseph-village-au-marais-de-guines-way-460126456",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Saint-Joseph Village au Marais de Guines",
-      "adresse": "2450 Rue du Premier Banc, 62340, Guînes",
-      "implantationCommuneInsee": "62397",
-      "implantationCommuneNom": "Guînes",
-      "distanceKm": 8.5,
-      "telephone": "03 21 35 64 05",
-      "siteWeb": "https://www.st-joseph-village.com/",
-      "gestionnaire": "Commune de Guînes",
-      "collecteur": "culture",
-      "latitude": 50.8802972,
-      "longitude": 1.9121336,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/460126456"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/460126456"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-62621-11654A-62730",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -2687,32 +2565,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62621-maison-sante-62548-62548-460-verdun",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "MSP de Marck",
-      "adresse": "460 AVENUE DE VERDUN, 62730, Marck",
-      "implantationCommuneInsee": "62548",
-      "implantationCommuneNom": "Marck",
-      "distanceKm": 10,
-      "telephone": "03 21 97 92 86",
-      "gestionnaire": "Commune de Marck",
-      "collecteur": "sante",
-      "latitude": 50.9514,
-      "longitude": 1.9516,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62621-france-services-marck-62548",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -2742,32 +2594,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62621-finess-620032045",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Maison de Santé Pluriprofessionnelle d'Eperlecques",
-      "adresse": "18 R DE BLEUE MAISON, 62910, Bayenghem-lès-Éperlecques",
-      "implantationCommuneInsee": "62087",
-      "implantationCommuneNom": "Bayenghem-lès-Éperlecques",
-      "distanceKm": 10.1,
-      "gestionnaire": "Commune de Bayenghem-lès-Éperlecques",
-      "collecteur": "sante",
-      "latitude": 50.8037,
-      "longitude": 2.1181,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "620032045",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
     },
@@ -2862,60 +2688,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62621-osm-culture-62645-bibliotheque-municipale-way-698900436",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale",
-      "adresse": "62215, Oye-Plage",
-      "implantationCommuneInsee": "62645",
-      "implantationCommuneNom": "Oye-Plage",
-      "distanceKm": 11.1,
-      "gestionnaire": "Commune de Oye-Plage",
-      "collecteur": "culture",
-      "latitude": 50.9772571,
-      "longitude": 2.04271,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/698900436"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/698900436"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/231430755"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62645-salle-de-musique-node-2580610448",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Salle de musique",
-      "adresse": "62215, Oye-Plage",
-      "implantationCommuneInsee": "62645",
-      "implantationCommuneNom": "Oye-Plage",
-      "distanceKm": 11.1,
-      "gestionnaire": "Commune de Oye-Plage",
-      "collecteur": "culture",
-      "latitude": 50.9769403,
-      "longitude": 2.0427564,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2580610448"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/2580610448"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-62621-11642A-62645",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -2945,64 +2717,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62645-mediatheque-simone-veil-node-10049348222",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Simone Veil",
-      "adresse": "62215, Oye-Plage",
-      "implantationCommuneInsee": "62645",
-      "implantationCommuneNom": "Oye-Plage",
-      "distanceKm": 11.2,
-      "telephone": "03 21 19 86 45",
-      "horaires": [
-        "Tu,Sa 09:00-12:00",
-        "We,Fr 09:00-12:00,14:00-18:00"
-      ],
-      "horairesTexte": "Tu,Sa 09:00-12:00; We,Fr 09:00-12:00,14:00-18:00",
-      "gestionnaire": "Commune de Oye-Plage",
-      "collecteur": "culture",
-      "latitude": 50.9781754,
-      "longitude": 2.041603,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10049348222"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/10049348222"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62397-tour-de-l-horloge-way-203848891",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Tour de l'Horloge",
-      "adresse": "Rue du Château, 62340, Guînes",
-      "implantationCommuneInsee": "62397",
-      "implantationCommuneNom": "Guînes",
-      "distanceKm": 11.5,
-      "telephone": "03 21 19 59 00",
-      "siteWeb": "https://www.tour-horloge-guines.com/",
-      "gestionnaire": "Commune de Guînes",
-      "collecteur": "culture",
-      "latitude": 50.8688908,
-      "longitude": 1.8695224,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/203848891"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/203848891"
         }
       ]
     },
@@ -3316,14 +3030,6 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620941000197"
         }
-      ],
-      "telephone": "03 21 46 33 33",
-      "phoneSources": [
-        {
-          "telephone": "03 21 46 33 33",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T19:01:10.976204+00:00"
-        }
       ]
     },
     {
@@ -3581,113 +3287,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62621-osm-culture-62193-grand-theatre-de-calais-way-104563618",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Grand théâtre de Calais",
-      "adresse": "62100, Calais",
-      "implantationCommuneInsee": "62193",
-      "implantationCommuneNom": "Calais",
-      "distanceKm": 14.8,
-      "gestionnaire": "Commune de Calais",
-      "collecteur": "culture",
-      "latitude": 50.946996,
-      "longitude": 1.8533895,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/104563618"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/104563618"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62193-alhambra-node-631938216",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Alhambra",
-      "adresse": "62100, Calais",
-      "implantationCommuneInsee": "62193",
-      "implantationCommuneNom": "Calais",
-      "distanceKm": 15.1,
-      "gestionnaire": "Commune de Calais",
-      "collecteur": "culture",
-      "latitude": 50.951686,
-      "longitude": 1.8539249,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/631938216"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/631938216"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62193-musee-de-memoire-1939-1945-way-104563511",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée de mémoire 1939 - 1945",
-      "adresse": "62100, Calais",
-      "implantationCommuneInsee": "62193",
-      "implantationCommuneNom": "Calais",
-      "distanceKm": 15.3,
-      "siteWeb": "http://musee-3945.com",
-      "horaires": [
-        "Mo-Su 10:00-18:00"
-      ],
-      "horairesTexte": "Mo-Su 10:00-18:00",
-      "gestionnaire": "Commune de Calais",
-      "collecteur": "culture",
-      "latitude": 50.9520805,
-      "longitude": 1.8505835,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/104563511"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/104563511"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62193-musee-des-beaux-arts-way-104689495",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée des Beaux-Arts",
-      "adresse": "62100, Calais",
-      "implantationCommuneInsee": "62193",
-      "implantationCommuneNom": "Calais",
-      "distanceKm": 15.5,
-      "telephone": "03 21 46 48 40",
-      "siteWeb": "https://www.calais.fr/fr/Ville-de-Calais/envie-de-bouger/a-visiter-a-voir/musee-des-beaux-arts",
-      "gestionnaire": "Commune de Calais",
-      "collecteur": "culture",
-      "latitude": 50.956888,
-      "longitude": 1.851679,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/104689495"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/104689495"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62621-dt-https-data-datatourisme-fr-14-61d43ba8-7e44-39ad-818a-72f1abe4e28c",
       "categorie": "Tourisme",
       "family": "information",
@@ -3789,31 +3388,6 @@
         }
       ],
       "telephone": "03 21 32 32 54"
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62193-theatre-de-plein-air-way-511846512",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Théâtre de plein air",
-      "adresse": "62100, Calais",
-      "implantationCommuneInsee": "62193",
-      "implantationCommuneNom": "Calais",
-      "distanceKm": 16.2,
-      "gestionnaire": "Commune de Calais",
-      "collecteur": "culture",
-      "latitude": 50.9642611,
-      "longitude": 1.8471971,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/511846512"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/511846512"
-        }
-      ]
     },
     {
       "idService": "tourisme-prox-62621-dt-https-data-datatourisme-fr-14-38d23247-d87b-3cf6-8794-097048b2ca46",
@@ -3932,32 +3506,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44456712700212"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62621-osm-culture-62239-pathe-cite-europe-way-106761383",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Pathé Cité Europe",
-      "adresse": "62231, Coquelles",
-      "implantationCommuneInsee": "62239",
-      "implantationCommuneNom": "Coquelles",
-      "distanceKm": 17,
-      "siteWeb": "https://www.pathe.fr/cinemas/cinema-pathe-cite-europe",
-      "gestionnaire": "Commune de Coquelles",
-      "collecteur": "culture",
-      "latitude": 50.9361345,
-      "longitude": 1.80952,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/106761383"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/106761383"
         }
       ]
     },

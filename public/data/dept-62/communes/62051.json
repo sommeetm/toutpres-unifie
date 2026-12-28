@@ -41,37 +41,6 @@
       ]
     },
     {
-      "idService": "mairie-62051-mairie-d-auchy-les-mines",
-      "categorie": "Mairie & démarches",
-      "type": "mairie",
-      "sousType": "Mairie",
-      "nom": "Mairie d'Auchy-les-Mines",
-      "adresse": "Place Jean Jaurès, 62138 Auchy-les-Mines",
-      "implantationCommuneInsee": "62051",
-      "implantationCommuneNom": "Auchy-les-Mines",
-      "distanceKm": 0,
-      "telephone": "03 21 63 02 02",
-      "siteWeb": "https://auchylesmines.fr/",
-      "horaires": [
-        "Mo-Fr 08:30-12:00,13:30-17:00",
-        "Sa 09:30-12:00"
-      ],
-      "gestionnaire": "Commune de Auchy-les-Mines",
-      "collecteur": "mairies",
-      "latitude": 50.511551,
-      "longitude": 2.785472,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/243389826"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/243389826"
-        }
-      ]
-    },
-    {
       "idService": "siret:81341106300049",
       "categorie": "Santé",
       "type": "dentiste",
@@ -120,6 +89,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79199746300025"
+        }
+      ]
+    },
+    {
+      "idService": "siret:88765303800026",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Antoine Leplat",
+      "adresse": "MAISON MEDICALE HIPPOCRATE 18 PLACE JEAN JAURES 62138 AUCHY-LES-MINES",
+      "siret": "88765303800026",
+      "implantationCommuneInsee": "62051",
+      "implantationCommuneNom": "Auchy-les-Mines",
+      "distanceKm": 0,
+      "gestionnaire": "ANTOINE LEPLAT",
+      "collecteur": "sante",
+      "latitude": 50.5120015611005,
+      "longitude": 2.78618251860079,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88765303800026"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88765303800026"
         }
       ]
     },
@@ -372,29 +367,24 @@
       ]
     },
     {
-      "idService": "osm:node/3982757957",
+      "idService": "ameli-pharma-62051-pharmacie-porte-des-flandres-41-route-nationale-62138-auchy-les-mines",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
       "nom": "Pharmacie Porte des Flandres",
-      "adresse": "Avenue Nelson Mandela, 62138, Auchy-les-Mines",
+      "adresse": "41 ROUTE NATIONALE, 62138, Auchy-les-Mines",
       "siret": "39407663200014",
       "implantationCommuneInsee": "62051",
       "implantationCommuneNom": "Auchy-les-Mines",
       "distanceKm": 0,
       "telephone": "03 21 66 47 28",
-      "siteWeb": "https://pharmacieportedesflandres-62138.mesoigner.fr/",
-      "horaires": [
-        "Mo-Sa 09:00-20:00"
-      ],
-      "horairesTexte": "Mo-Sa 09:00-20:00",
       "gestionnaire": "Commune de Auchy-les-Mines",
       "collecteur": "sante",
-      "latitude": 50.5203723,
-      "longitude": 2.7961637,
+      "latitude": 50.5041,
+      "longitude": 2.7812,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3982757957"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
@@ -405,10 +395,6 @@
           "type": "finess",
           "id": "620006221",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/3982757957"
         },
         {
           "type": "sirene",
@@ -614,31 +600,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "osm:way/243389241",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale Louis Aragon",
-      "adresse": "62138, Auchy-les-Mines",
-      "implantationCommuneInsee": "62051",
-      "implantationCommuneNom": "Auchy-les-Mines",
-      "distanceKm": 0,
-      "gestionnaire": "Commune de Auchy-les-Mines",
-      "collecteur": "culture",
-      "latitude": 50.513053,
-      "longitude": 2.7839015,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/243389241"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/243389241"
         }
       ]
     },
@@ -1313,9 +1274,8 @@
       "telephone": "01 88 24 70 70",
       "phoneSources": [
         {
-          "telephone": "01 88 24 70 70",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T18:55:51.526643+00:00"
+          "source": "preserve-head",
+          "champ": "telephone"
         }
       ]
     },
@@ -1452,6 +1412,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41504648100107"
+        }
+      ]
+    },
+    {
+      "idService": "siret:82130042300018",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "ALEX AUTOS SERVICES",
+      "adresse": "2 ROUTE NATIONALE 62138 AUCHY-LES-MINES",
+      "siret": "82130042300018",
+      "implantationCommuneInsee": "62051",
+      "implantationCommuneNom": "Auchy-les-Mines",
+      "distanceKm": 0,
+      "gestionnaire": "ALEXIS DUCROCQ (ALEX AUTOS SERVICES)",
+      "collecteur": "mobilite",
+      "latitude": 50.517247584,
+      "longitude": 2.7753284541,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82130042300018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82130042300018"
         }
       ]
     },
@@ -1644,6 +1630,32 @@
       ]
     },
     {
+      "idService": "mobilite-prox-62051-sirene-mobilite-75092484700023",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "ALFA CARS",
+      "adresse": "4 RUE HONORE DE BALZAC 62138 HAISNES",
+      "siret": "75092484700023",
+      "implantationCommuneInsee": "62401",
+      "implantationCommuneNom": "Haisnes",
+      "distanceKm": 0.7,
+      "gestionnaire": "GREGORY CREUS (ALFA CARS)",
+      "collecteur": "mobilite",
+      "latitude": 50.506585956,
+      "longitude": 2.7907122967,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75092484700023"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75092484700023"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-62051-ameli-cabinet-62401-62401-13-roger-salengro",
       "categorie": "Santé",
       "type": "medecin",
@@ -1783,6 +1795,32 @@
       ]
     },
     {
+      "idService": "mobilite-prox-62051-sirene-mobilite-99928481300014",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "KDSP - DEBOSSELAGE SANS PEINTURE",
+      "adresse": "60 RUE VICTOR HUGO 62138 HAISNES",
+      "siret": "99928481300014",
+      "implantationCommuneInsee": "62401",
+      "implantationCommuneNom": "Haisnes",
+      "distanceKm": 1.2,
+      "gestionnaire": "KLEDIAN DAKAJ (KDSP - DEBOSSELAGE SANS PEINTURE)",
+      "collecteur": "mobilite",
+      "latitude": 50.506738071323,
+      "longitude": 2.7973874954999,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99928481300014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99928481300014"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-62051-sirene-sante-81150553600037",
       "categorie": "Santé",
       "type": "dentiste",
@@ -1857,14 +1895,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51517253400015"
-        }
-      ],
-      "telephone": "03 21 26 96 42",
-      "phoneSources": [
-        {
-          "telephone": "03 21 26 96 42",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-28T18:55:51.628134+00:00"
         }
       ]
     },
@@ -2131,32 +2161,6 @@
       ]
     },
     {
-      "idService": "mobilite-prox-62051-sirene-mobilite-84106756400028",
-      "categorie": "Mobilité",
-      "type": "garage",
-      "sousType": "Garage / Réparation auto",
-      "nom": "SEBASTIEN DUBOIS",
-      "adresse": "67 RUE EMILE BASLY 62149 CUINCHY",
-      "siret": "84106756400028",
-      "implantationCommuneInsee": "62262",
-      "implantationCommuneNom": "Cuinchy",
-      "distanceKm": 2.2,
-      "gestionnaire": "SEBASTIEN DUBOIS",
-      "collecteur": "mobilite",
-      "latitude": 50.515188198,
-      "longitude": 2.7546739536,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84106756400028"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84106756400028"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62051-dt-https-data-datatourisme-fr-14-8d77f1c5-fd59-3f3c-b8ed-6c137e674467",
       "categorie": "Tourisme",
       "family": "nature",
@@ -2334,32 +2338,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/4663733128"
-        }
-      ]
-    },
-    {
-      "idService": "mobilite-prox-62051-sirene-mobilite-81394078000048",
-      "categorie": "Mobilité",
-      "type": "garage",
-      "sousType": "Garage / Réparation auto",
-      "nom": "LAVAGE EXPRESS",
-      "adresse": "RN 41 126 BOULEVARD LOUIS LESAGE 62149 CAMBRIN",
-      "siret": "81394078000048",
-      "implantationCommuneInsee": "62200",
-      "implantationCommuneNom": "Cambrin",
-      "distanceKm": 2.6,
-      "gestionnaire": "BARI",
-      "collecteur": "mobilite",
-      "latitude": 50.512000887,
-      "longitude": 2.74613545,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81394078000048"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81394078000048"
         }
       ]
     },
@@ -2651,9 +2629,8 @@
       "telephone": "03 21 25 13 95",
       "phoneSources": [
         {
-          "telephone": "03 21 25 13 95",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T18:55:51.773972+00:00"
+          "source": "preserve-head",
+          "champ": "telephone"
         }
       ]
     },
@@ -2780,31 +2757,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62051-osm-sante-62846-maison-medicale-way-243399813",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "General",
-      "nom": "Maison Médicale",
-      "adresse": "29 Rue Florent Evrard, 62980, Vermelles",
-      "implantationCommuneInsee": "62846",
-      "implantationCommuneNom": "Vermelles",
-      "distanceKm": 3.3,
-      "gestionnaire": "Commune de Vermelles",
-      "collecteur": "sante",
-      "latitude": 50.487014,
-      "longitude": 2.7424635,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/243399813"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/243399813"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62051-maison-sante-62863-62863-44-retuy",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -2831,27 +2783,28 @@
       ]
     },
     {
-      "idService": "culture-prox-62051-osm-culture-62276-centre-multimedia-georges-brassens-way-141706428",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Centre multimédia Georges Brassens",
-      "adresse": "62138, Douvrin",
-      "implantationCommuneInsee": "62276",
-      "implantationCommuneNom": "Douvrin",
-      "distanceKm": 3.3,
-      "gestionnaire": "Commune de Douvrin",
-      "collecteur": "culture",
-      "latitude": 50.508185,
-      "longitude": 2.8280505,
+      "idService": "sante-prox-62051-sirene-sante-47995329100073",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Thomas Saintin",
+      "adresse": "18 B RUE FLORENT EVRARD 62980 VERMELLES",
+      "siret": "47995329100073",
+      "implantationCommuneInsee": "62846",
+      "implantationCommuneNom": "Vermelles",
+      "distanceKm": 3.4,
+      "gestionnaire": "THOMAS SAINTIN",
+      "collecteur": "sante",
+      "latitude": 50.4870682933032,
+      "longitude": 2.74147307642514,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/141706428"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47995329100073"
       },
       "sources": [
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/141706428"
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47995329100073"
         }
       ]
     },
@@ -3465,31 +3418,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62051-osm-culture-62895-maison-municipale-way-92155275",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Maison municipale",
-      "adresse": "24 Rue Jules Guesde, 62410, Wingles",
-      "implantationCommuneInsee": "62895",
-      "implantationCommuneNom": "Wingles",
-      "distanceKm": 5.2,
-      "gestionnaire": "Commune de Wingles",
-      "collecteur": "culture",
-      "latitude": 50.49487,
-      "longitude": 2.8532075,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/92155275"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/92155275"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62051-dt-https-data-datatourisme-fr-14-2baae29f-674e-34b4-ac68-051ac13b07ee",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3536,31 +3464,6 @@
         }
       ],
       "telephone": "06 14 40 78 31"
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62528-mediatheque-municipale-way-80268548",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Municipale",
-      "adresse": "Avenue de la Fosse 15, 62750, Loos-en-Gohelle",
-      "implantationCommuneInsee": "62528",
-      "implantationCommuneNom": "Loos-en-Gohelle",
-      "distanceKm": 5.3,
-      "gestionnaire": "Commune de Loos-en-Gohelle",
-      "collecteur": "culture",
-      "latitude": 50.4571833,
-      "longitude": 2.7945015,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/80268548"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/80268548"
-        }
-      ]
     },
     {
       "idService": "mobilite-prox-62051-sirene-mobilite-90778283300020",
@@ -3611,56 +3514,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38258595800020"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62563-espace-culturel-ferme-dupuich-node-6815901886",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Espace culturel ferme Dupuich",
-      "adresse": "Rue Alfred Lefebvre, 62670, Mazingarbe",
-      "implantationCommuneInsee": "62563",
-      "implantationCommuneNom": "Mazingarbe",
-      "distanceKm": 5.7,
-      "gestionnaire": "Commune de Mazingarbe",
-      "collecteur": "culture",
-      "latitude": 50.4717706,
-      "longitude": 2.7181513,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6815901886"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/6815901886"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62386-espace-public-numerique-louvre-lens-de-loos-en-gohelle-way-80273203",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Espace Public Numérique Louvre-Lens de Loos-en-Gohelle",
-      "adresse": "62160, Grenay",
-      "implantationCommuneInsee": "62386",
-      "implantationCommuneNom": "Grenay",
-      "distanceKm": 5.8,
-      "gestionnaire": "Commune de Grenay",
-      "collecteur": "culture",
-      "latitude": 50.4527789,
-      "longitude": 2.7642616,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/80273203"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/80273203"
         }
       ]
     },
@@ -3759,31 +3612,6 @@
         }
       ],
       "telephone": "03 21 79 36 36"
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62386-espace-ronny-coutteure-way-123637715",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Espace Ronny Coutteure",
-      "adresse": "62160, Grenay",
-      "implantationCommuneInsee": "62386",
-      "implantationCommuneNom": "Grenay",
-      "distanceKm": 6.1,
-      "gestionnaire": "Commune de Grenay",
-      "collecteur": "culture",
-      "latitude": 50.452452,
-      "longitude": 2.7539545,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/123637715"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/123637715"
-        }
-      ]
     },
     {
       "idService": "tourisme-prox-62051-dt-https-data-datatourisme-fr-14-db9d5170-9661-32a5-8a3f-8f56117b994d",
@@ -3936,56 +3764,6 @@
       "telephone": "03 21 72 66 88"
     },
     {
-      "idService": "culture-prox-62051-osm-culture-62386-mediatheque-estaminet-way-450661629",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Estaminet",
-      "adresse": "62160, Grenay",
-      "implantationCommuneInsee": "62386",
-      "implantationCommuneNom": "Grenay",
-      "distanceKm": 6.8,
-      "gestionnaire": "Commune de Grenay",
-      "collecteur": "culture",
-      "latitude": 50.4483976,
-      "longitude": 2.7417891,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/450661629"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/450661629"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62842-mediatheque-le-trait-d-union-way-1116345771",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Le Trait d'Union",
-      "adresse": "Chemin de Saint-Nazaire, 62880, Vendin-le-Vieil",
-      "implantationCommuneInsee": "62842",
-      "implantationCommuneNom": "Vendin-le-Vieil",
-      "distanceKm": 6.8,
-      "gestionnaire": "Commune de Vendin-le-Vieil",
-      "collecteur": "culture",
-      "latitude": 50.4608686,
-      "longitude": 2.8483071,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1116345771"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/1116345771"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62051-osm-commerce-62498-cash-boissons-flandre-artois-way-80271556",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -4008,37 +3786,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/80271556"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62842-bibliotheque-municipale-way-69674808",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "62880, Vendin-le-Vieil",
-      "implantationCommuneInsee": "62842",
-      "implantationCommuneNom": "Vendin-le-Vieil",
-      "distanceKm": 6.9,
-      "telephone": "03 21 69 39 27",
-      "siteWeb": "https://vendinlevieil.bibenligne.fr/",
-      "gestionnaire": "Commune de Vendin-le-Vieil",
-      "collecteur": "culture",
-      "latitude": 50.4752406,
-      "longitude": 2.8675512,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/69674808"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8711718419"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/69674808"
         }
       ]
     },
@@ -4297,82 +4044,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62051-osm-culture-62498-la-scene-way-194620916",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "La Scène",
-      "adresse": "62300, Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 8.2,
-      "siteWeb": "https://www.louvrelens.fr/le-louvre-lens/les-espaces/la-scene/",
-      "gestionnaire": "Commune de Lens",
-      "collecteur": "culture",
-      "latitude": 50.431273,
-      "longitude": 2.802442,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/194620916"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/194620916"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62498-musee-du-louvre-lens-way-194620910",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée du Louvre-Lens",
-      "adresse": "99 Rue Paul Bert, 62300, Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 8.3,
-      "gestionnaire": "Commune de Lens",
-      "collecteur": "culture",
-      "latitude": 50.43079,
-      "longitude": 2.804374,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/194620910"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/194620910"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62617-musee-de-la-mine-node-7526388373",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée de la mine",
-      "adresse": "62290, Nœux-les-Mines",
-      "implantationCommuneInsee": "62617",
-      "implantationCommuneNom": "Nœux-les-Mines",
-      "distanceKm": 8.6,
-      "gestionnaire": "Commune de Nœux-les-Mines",
-      "collecteur": "culture",
-      "latitude": 50.472605,
-      "longitude": 2.6699598,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7526388373"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/7526388373"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62051-agence-france-travail-noeux-les-mines-62617",
       "categorie": "Service public & France Services",
       "type": "emploi",
@@ -4484,32 +4155,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62051-osm-culture-62510-pathe-lievin-way-105099561",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Pathé Liévin",
-      "adresse": "Rue François Courtin, 62800, Liévin",
-      "implantationCommuneInsee": "62510",
-      "implantationCommuneNom": "Liévin",
-      "distanceKm": 8.9,
-      "siteWeb": "https://www.pathe.fr/cinemas/cinema-pathe-lievin",
-      "gestionnaire": "Commune de Liévin",
-      "collecteur": "culture",
-      "latitude": 50.4239675,
-      "longitude": 2.775122,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/105099561"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/105099561"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62051-osm-commerce-62498-philippe-olivier-node-8640190136",
       "categorie": "Commerces de proximité",
       "type": "fromagerie",
@@ -4543,31 +4188,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62051-osm-culture-62498-le-colisee-node-497368116",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Le Colisée",
-      "adresse": "62300, Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 9.1,
-      "gestionnaire": "Commune de Lens",
-      "collecteur": "culture",
-      "latitude": 50.4283228,
-      "longitude": 2.8305989,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/497368116"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/497368116"
-        }
-      ]
-    },
-    {
       "idService": "culture-prox-62051-sirene-cinema-79430146500025",
       "categorie": "Culture",
       "type": "cinema",
@@ -4590,60 +4210,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79430146500025"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62119-etoile-cinemas-way-803663963",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Etoile Cinémas",
-      "adresse": "379, 62400, Béthune",
-      "implantationCommuneInsee": "62119",
-      "implantationCommuneNom": "Béthune",
-      "distanceKm": 10.1,
-      "telephone": "03 21 01 76 50",
-      "siteWeb": "https://www.etoilecinemas-bethune.fr",
-      "gestionnaire": "Commune de Béthune",
-      "collecteur": "culture",
-      "latitude": 50.5214345,
-      "longitude": 2.6416305,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/803663963"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/803663963"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62119-musee-d-ethnologie-regionale-way-136674971",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée d'ethnologie régionale",
-      "adresse": "62400, Béthune",
-      "implantationCommuneInsee": "62119",
-      "implantationCommuneNom": "Béthune",
-      "distanceKm": 10.1,
-      "telephone": "03 21 68 40 74",
-      "siteWeb": "https://www.bethune.fr/bethune-brille/lieux-culturels/musee-d-ethnologie-regionale-931.html",
-      "gestionnaire": "Commune de Béthune",
-      "collecteur": "culture",
-      "latitude": 50.5361425,
-      "longitude": 2.647025,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/136674971"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/136674971"
         }
       ]
     },
@@ -4705,37 +4271,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-62051-osm-culture-62119-comedie-de-bethune-cdn-hauts-de-france-way-136657781",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Comédie de Béthune - CDN Hauts-de-France",
-      "adresse": "138 Rue du 11 Novembre, 62400, Béthune",
-      "implantationCommuneInsee": "62119",
-      "implantationCommuneNom": "Béthune",
-      "distanceKm": 10.2,
-      "telephone": "03 21 63 29 19",
-      "siteWeb": "https://www.comediedebethune.org/",
-      "horaires": [
-        "Tu-Fr 09:30-12:30,13:30-18:00"
-      ],
-      "horairesTexte": "Tu-Fr 09:30-12:30,13:30-18:00",
-      "gestionnaire": "Commune de Béthune",
-      "collecteur": "culture",
-      "latitude": 50.5297211,
-      "longitude": 2.6431415,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/136657781"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/136657781"
         }
       ]
     },
@@ -4948,33 +4483,6 @@
       ]
     },
     {
-      "idService": "culture-prox-62051-osm-culture-62413-musee-d-histoire-et-d-archeologie-node-9805968786",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée d'histoire et d'archéologie",
-      "adresse": "62440, Harnes",
-      "implantationCommuneInsee": "62413",
-      "implantationCommuneNom": "Harnes",
-      "distanceKm": 11.1,
-      "telephone": "03 21 49 02 29",
-      "siteWeb": "https://www.ville-harnes.fr/site/musees/",
-      "gestionnaire": "Commune de Harnes",
-      "collecteur": "culture",
-      "latitude": 50.447808,
-      "longitude": 2.9104311,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9805968786"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9805968786"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62051-dt-https-data-datatourisme-fr-28-01534412-539e-3b6d-abd2-bf23a48112af",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -5143,6 +4651,58 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/892737855"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-62051-sirene-cinema-42146853900026",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "CINEMA MEGA CGR",
+      "adresse": "PARC DE LA PORTE NORD RUE DES FRERES LUMIERE 62700 BRUAY-LA-BUISSIERE",
+      "siret": "42146853900026",
+      "implantationCommuneInsee": "62178",
+      "implantationCommuneNom": "Bruay-la-Buissière",
+      "distanceKm": 14.2,
+      "gestionnaire": "Commune de Bruay-la-Buissière",
+      "collecteur": "culture",
+      "latitude": 50.495933822,
+      "longitude": 2.580199277,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42146853900026"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42146853900026"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-62051-sirene-cinema-44131966200017",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "CINEMA LES ETOILES",
+      "adresse": "102 RUE DU PERIGORD 62700 BRUAY-LA-BUISSIERE",
+      "siret": "44131966200017",
+      "implantationCommuneInsee": "62178",
+      "implantationCommuneNom": "Bruay-la-Buissière",
+      "distanceKm": 16.8,
+      "gestionnaire": "Commune de Bruay-la-Buissière",
+      "collecteur": "culture",
+      "latitude": 50.479611136,
+      "longitude": 2.5462455915,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44131966200017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44131966200017"
         }
       ]
     },
