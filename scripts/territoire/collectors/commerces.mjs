@@ -261,7 +261,6 @@ function phoneDigitsOnly(raw) {
 function normalizeAddressStreetKey(rawAdresse) {
   const norm = normalizeKeyPart(rawAdresse || "");
   if (!norm) return "";
-  // Garde le numéro et les premiers mots de la rue (ignore code postal / ville en fin)
   const stripped = norm.replace(/\b\d{5}\b.*$/, "").trim();
   const parts = stripped.split(" ").filter(Boolean);
   if (parts.length < 2) return "";
@@ -894,7 +893,7 @@ function areDistinctGeoAndNameCompatible(cfg, a, b) {
   const streetA = normalizeAddressStreetKey(a.adresse);
   const streetB = normalizeAddressStreetKey(b.adresse);
   const tokensA = new Set(significantNameTokens(cfg, a.nom));
-  const tokensB = new Set(significantNameTokens(cfg, b.nom));
+  const tokensB = significantNameTokens(cfg, b.nom);
   const sharedTokens = tokensB.filter((t) => tokensA.has(t));
 
   if (streetA && streetB && streetA === streetB) {
