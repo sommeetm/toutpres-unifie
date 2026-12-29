@@ -31,6 +31,27 @@ def open_url(url: str, timeout: int = 180):
     return urllib.request.urlopen(req, timeout=timeout)
 
 
+def is_retained_ameli_profession(spec_code: str, spec_libelle: str) -> bool:
+    """Retient médecins généralistes, pharmaciens, chirurgiens-dentistes et pédicures-podologues."""
+    if spec_code in ("01", "19", "50"):
+        return True
+    lib = (spec_libelle or "").lower()
+    return any(
+        kw in lib
+        for kw in (
+            "podolog",
+            "pédicure",
+            "pedicure",
+            "chirurgien-dentiste",
+            "chirurgien dentiste",
+            "dentiste",
+            "médecin généraliste",
+            "medecin generaliste",
+            "pharmacien",
+        )
+    )
+
+
 def collect_ameli_dept(dept_code: str) -> list[dict]:
     ds = fetch_json("https://www.data.gouv.fr/api/1/datasets/annuaire-sante-ameli/")
     resources = ds.get("resources") or []
@@ -55,16 +76,18 @@ def collect_ameli_dept(dept_code: str) -> list[dict]:
             cp = (row.get("coordonnees_code_postal") or "").strip()
             if not cp.startswith(dept_code):
                 continue
+
             spec_code = (row.get("specialite_code") or "").strip()
-            # 01 = Médecin généraliste, 50 = Pharmacien
-            if spec_code not in ("01", "50"):
+            spec_libelle = (row.get("specialite_libelle") or "").strip()
+
+            if not is_retained_ameli_profession(spec_code, spec_libelle):
                 continue
 
             records.append(
                 {
                     "source_type": "ameli",
                     "specialite_code": spec_code,
-                    "specialite_libelle": (row.get("specialite_libelle") or "").strip(),
+                    "specialite_libelle": spec_libelle,
                     "nom": (row.get("ps_activite_nom") or "").strip(),
                     "prenom": (row.get("ps_activite_prenom") or "").strip(),
                     "civilite": (row.get("ps_activite_civilite") or "").strip(),
@@ -80,7 +103,7 @@ def collect_ameli_dept(dept_code: str) -> list[dict]:
 
     print(
         f"[Santé Python] Ameli ({dept_code}) : {len(records)} lignes retenues "
-        f"(médecins généralistes & pharmaciens)."
+        f"(médecins généralistes, dentistes, pédicures-podologues & pharmaciens)."
     )
     return records
 
