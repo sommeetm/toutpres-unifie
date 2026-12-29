@@ -50,30 +50,35 @@ import {
 } from "@/lib/admin-notifications";
 
 type AdminTab = "notifications" | "events" | "suggestions";
-type SuggestionStatus = "en_attente" | "validee" | "refusee";
+type SuggestionStatus = "to_verify" | "verified" | "rejected";
 type SuggestionActivityStatus =
   | "actif"
   | "ferme_definitivement"
   | "ferme_temporairement"
   | "demenage";
 
-interface TerritoireSuggestionRow {
+interface TerritoireServiceRow {
   id: string;
   created_at: string;
   updated_at: string;
-  dept: string;
-  commune_insee: string;
-  id_service: string;
-  nom_service: string;
-  categorie: string | null;
+  departement_code: string;
+  commune_insee: string | null;
+  commune_nom: string;
+  code_postal?: string | null;
+  id_service: string | null;
+  siret?: string | null;
+  nom: string;
+  categorie: string;
   sous_type?: string | null;
   statut_activite?: SuggestionActivityStatus | string | null;
+  adresse?: string | null;
   telephone: string | null;
   telephones_secondaires: string | null;
-  email: string | null;
+  email_contact: string | null;
   site_web: string | null;
+  horaires_texte?: string | null;
   commentaire: string | null;
-  statut: SuggestionStatus;
+  status: SuggestionStatus;
 }
 
 const btnPrimary =
@@ -84,7 +89,7 @@ const btnSuccess =
   "inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer";
 
 function resolveSuggestionActivityStatus(
-  row: TerritoireSuggestionRow
+  row: TerritoireServiceRow
 ): SuggestionActivityStatus {
   const raw = String(row.statut_activite || "").trim().toLowerCase();
   if (
@@ -147,7 +152,7 @@ function getActivityBadge(status: SuggestionActivityStatus): {
   }
 }
 
-function buildOverrideSnippet(row: TerritoireSuggestionRow): string {
+function buildOverrideSnippet(row: TerritoireServiceRow): string {
   const activity = resolveSuggestionActivityStatus(row);
   const isClosed = activity === "ferme_definitivement";
   const secondaryList = (row.telephones_secondaires || "")
@@ -155,6 +160,7 @@ function buildOverrideSnippet(row: TerritoireSuggestionRow): string {
     .map((s) => s.trim())
     .filter(Boolean);
   const today = getTodayIso();
+  const key = row.id_service || (row.siret ? `siret:${row.siret}` : row.id);
 
   const patch: Record<string, unknown> = isClosed
     ? {
@@ -164,22 +170,22 @@ function buildOverrideSnippet(row: TerritoireSuggestionRow): string {
         updatedAt: today,
         note:
           row.commentaire?.trim() ||
-          `Fermeture définitive validée (${row.nom_service})`,
+          `Fermeture définitive validée (${row.nom})`,
       }
     : {
         statutActivite: activity,
         sousType: row.sous_type?.trim() || null,
         telephone: row.telephone?.trim() || null,
         telephonesSecondaires: secondaryList,
-        email: row.email?.trim() || null,
+        email: row.email_contact?.trim() || null,
         siteWeb: row.site_web?.trim() || null,
+        horairesTexte: row.horaires_texte?.trim() || null,
         updatedAt: today,
         note:
-          row.commentaire?.trim() ||
-          `Validé via modération (${row.nom_service})`,
+          row.commentaire?.trim() || `Validé via modération (${row.nom})`,
       };
 
-  return JSON.stringify({ [row.id_service]: patch }, null, 2);
+  return JSON.stringify({ [key]: patch }, null, 2);
 }
 
 export default function AdminPage() {
@@ -231,10 +237,10 @@ export default function AdminPage() {
   );
   const [savingEdit, setSavingEdit] = useState(false);
 
-  // --- ÉTAT MODIFICATION SERVICES (MODÉRATION) ---
-  const [suggestions, setSuggestions] = useState<TerritoireSuggestionRow[]>([]);
+  // --- ÉTAT MODIFICATION SERVICES (TABLE UNIQUE territoire_services) ---
+  const [suggestions, setSuggestions] = useState<TerritoireServiceRow[]>([]);
   const [suggestionStatusFilter, setSuggestionStatusFilter] =
-    useState<string>("en_attente");
+    useState<string>("to_verify");
   const [suggestionDeptFilter, setSuggestionDeptFilter] =
     useState<string>("all");
   const [suggestionSearch, setSuggestionSearch] = useState<string>("");
@@ -288,7 +294,7 @@ export default function AdminPage() {
             .select("id", { count: "exact", head: true })
             .eq("status", "pending"),
           client
-            .from("territoire_suggestions")
+            .from("territoire_services")
             .select("*")
             .order("created_at", { ascending: false }),
         ]);
@@ -338,7 +344,7 @@ export default function AdminPage() {
       }
 
       if (!suggRes.error && Array.isArray(suggRes.data)) {
-        setSuggestions(suggRes.data as TerritoireSuggestionRow[]);
+        setSuggestions(suggRes.data as TerritoireServiceRow[]);
       }
     } catch (err) {
       setFeedback({ type: "err", text: (err as Error).message });
@@ -566,15 +572,15 @@ export default function AdminPage() {
 
   async function updateSuggestionStatus(
     id: string,
-    statut: SuggestionStatus
+    status: SuggestionStatus
   ) {
     setBusySuggestionId(id);
     setFeedback(null);
     try {
       const client = requireSupabase();
       const { data, error } = await client
-        .from("territoire_suggestions")
-        .update({ statut, updated_at: new Date().toISOString() })
+        .from("territoire_services")
+        .update({ status, updated_at: new Date().toISOString() })
         .eq("id", id)
         .select("id");
 
@@ -585,18 +591,18 @@ export default function AdminPage() {
       if (!data || data.length === 0) {
         setFeedback({
           type: "err",
-          text: "Mise à jour bloquée par RLS (politique UPDATE manquante sur territoire_suggestions).",
+          text: "Mise à jour bloquée par RLS (politique UPDATE manquante sur territoire_services).",
         });
         return;
       }
       setFeedback({
         type: "ok",
         text:
-          statut === "validee"
-            ? "Proposition validée. Pensez à l'intégrer dans overrides/dept-<d>.json."
-            : statut === "refusee"
-              ? "Proposition refusée."
-              : "Proposition remise en attente.",
+          status === "verified"
+            ? "Service validé et publié immédiatement sur le portail."
+            : status === "rejected"
+              ? "Service refusé."
+              : "Service remis en attente de vérification.",
       });
       await loadAllAdminData();
     } catch (err) {
@@ -612,7 +618,7 @@ export default function AdminPage() {
     try {
       const client = requireSupabase();
       const { data, error } = await client
-        .from("territoire_suggestions")
+        .from("territoire_services")
         .delete()
         .eq("id", id)
         .select("id");
@@ -624,11 +630,11 @@ export default function AdminPage() {
       if (!data || data.length === 0) {
         setFeedback({
           type: "err",
-          text: "Suppression bloquée par RLS (politique DELETE manquante sur territoire_suggestions).",
+          text: "Suppression bloquée par RLS (politique DELETE manquante sur territoire_services).",
         });
         return;
       }
-      setFeedback({ type: "ok", text: "Proposition supprimée." });
+      setFeedback({ type: "ok", text: "Service supprimé." });
       await loadAllAdminData();
     } catch (err) {
       setPendingSuggestionDeleteId(null);
@@ -638,13 +644,13 @@ export default function AdminPage() {
     }
   }
 
-  async function handleCopyOverride(row: TerritoireSuggestionRow) {
+  async function handleCopyOverride(row: TerritoireServiceRow) {
     const snippet = buildOverrideSnippet(row);
     try {
       await navigator.clipboard.writeText(snippet);
       setFeedback({
         type: "ok",
-        text: `JSON override copié pour ${row.nom_service} (dept-${row.dept.toLowerCase()}.json).`,
+        text: `JSON override copié pour ${row.nom} (dept-${row.departement_code.toLowerCase()}.json).`,
       });
     } catch {
       setFeedback({
@@ -897,9 +903,9 @@ export default function AdminPage() {
 
   const suggestionStats = useMemo(
     () => ({
-      en_attente: suggestions.filter((s) => s.statut === "en_attente").length,
-      validee: suggestions.filter((s) => s.statut === "validee").length,
-      refusee: suggestions.filter((s) => s.statut === "refusee").length,
+      to_verify: suggestions.filter((s) => s.status === "to_verify").length,
+      verified: suggestions.filter((s) => s.status === "verified").length,
+      rejected: suggestions.filter((s) => s.status === "rejected").length,
     }),
     [suggestions]
   );
@@ -907,7 +913,7 @@ export default function AdminPage() {
   const suggestionDepts = useMemo(() => {
     const set = new Set<string>();
     for (const s of suggestions) {
-      if (s.dept) set.add(s.dept.toUpperCase());
+      if (s.departement_code) set.add(s.departement_code.toUpperCase());
     }
     return Array.from(set).sort();
   }, [suggestions]);
@@ -916,19 +922,20 @@ export default function AdminPage() {
     const q = suggestionSearch.toLowerCase().trim();
     return suggestions.filter((s) => {
       const matchesStatus =
-        suggestionStatusFilter === "all" || s.statut === suggestionStatusFilter;
+        suggestionStatusFilter === "all" || s.status === suggestionStatusFilter;
       const matchesDept =
         suggestionDeptFilter === "all" ||
-        (s.dept || "").toUpperCase() === suggestionDeptFilter;
+        (s.departement_code || "").toUpperCase() === suggestionDeptFilter;
       const activity = resolveSuggestionActivityStatus(s);
       const matchesQuery =
         !q ||
-        s.nom_service?.toLowerCase().includes(q) ||
-        s.commune_insee?.toLowerCase().includes(q) ||
+        s.nom?.toLowerCase().includes(q) ||
+        (s.commune_insee || "").toLowerCase().includes(q) ||
+        (s.commune_nom || "").toLowerCase().includes(q) ||
         (s.categorie || "").toLowerCase().includes(q) ||
         activity.toLowerCase().includes(q) ||
         (s.telephone || "").toLowerCase().includes(q) ||
-        (s.email || "").toLowerCase().includes(q) ||
+        (s.email_contact || "").toLowerCase().includes(q) ||
         (s.commentaire || "").toLowerCase().includes(q);
       return matchesStatus && matchesDept && matchesQuery;
     });
@@ -1124,8 +1131,8 @@ export default function AdminPage() {
           <Wrench className="w-4 h-4" />
           <span>
             Modifications services
-            {suggestionStats.en_attente > 0
-              ? ` (${suggestionStats.en_attente})`
+            {suggestionStats.to_verify > 0
+              ? ` (${suggestionStats.to_verify})`
               : ""}
           </span>
         </button>
@@ -1149,19 +1156,19 @@ export default function AdminPage() {
             <div className="bg-white p-4 rounded-2xl border border-slate-200">
               <span className="text-xs text-slate-500">En attente</span>
               <p className="text-2xl font-extrabold text-amber-600 mt-1">
-                {suggestionStats.en_attente}
+                {suggestionStats.to_verify}
               </p>
             </div>
             <div className="bg-white p-4 rounded-2xl border border-slate-200">
               <span className="text-xs text-slate-500">Validées</span>
               <p className="text-2xl font-extrabold text-emerald-700 mt-1">
-                {suggestionStats.validee}
+                {suggestionStats.verified}
               </p>
             </div>
             <div className="bg-white p-4 rounded-2xl border border-slate-200">
               <span className="text-xs text-slate-500">Refusées</span>
               <p className="text-2xl font-extrabold text-slate-600 mt-1">
-                {suggestionStats.refusee}
+                {suggestionStats.rejected}
               </p>
             </div>
           </div>
@@ -1170,16 +1177,16 @@ export default function AdminPage() {
             <div className="flex flex-wrap items-center gap-2 text-xs">
               {[
                 {
-                  id: "en_attente",
-                  label: `En attente (${suggestionStats.en_attente})`,
+                  id: "to_verify",
+                  label: `En attente (${suggestionStats.to_verify})`,
                 },
                 {
-                  id: "validee",
-                  label: `Validées (${suggestionStats.validee})`,
+                  id: "verified",
+                  label: `Validées (${suggestionStats.verified})`,
                 },
                 {
-                  id: "refusee",
-                  label: `Refusées (${suggestionStats.refusee})`,
+                  id: "rejected",
+                  label: `Refusées (${suggestionStats.rejected})`,
                 },
                 { id: "all", label: `Toutes (${suggestions.length})` },
               ].map((st) => (
@@ -1229,7 +1236,7 @@ export default function AdminPage() {
           <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
             {displayedSuggestions.length === 0 ? (
               <p className="p-6 text-sm text-slate-500 text-center">
-                Aucune proposition de modification ne correspond à ces filtres.
+                Aucun service ou modification ne correspond à ces filtres.
               </p>
             ) : (
               <table className="w-full text-left text-sm">
@@ -1237,7 +1244,7 @@ export default function AdminPage() {
                   <tr>
                     <th className="p-4">Service &amp; ID</th>
                     <th className="p-4">Dept / INSEE</th>
-                    <th className="p-4">Coordonnées proposées</th>
+                    <th className="p-4">Coordonnées</th>
                     <th className="p-4">Statut</th>
                     <th className="p-4 text-right">Actions</th>
                   </tr>
@@ -1249,19 +1256,21 @@ export default function AdminPage() {
                       pendingSuggestionDeleteId === row.id;
                     const activityStatus = resolveSuggestionActivityStatus(row);
                     const activityBadge = getActivityBadge(activityStatus);
+                    const displayId =
+                      row.id_service || (row.siret ? `siret:${row.siret}` : row.id);
 
                     return (
                       <tr key={row.id} className="hover:bg-slate-50/70 align-top">
                         <td className="p-4 max-w-xs">
                           <p className="font-semibold text-slate-900">
-                            {row.nom_service}
+                            {row.nom}
                           </p>
                           <p className="text-xs text-slate-500">
                             {row.categorie || "Catégorie non précisée"}
                             {row.sous_type ? ` · ${row.sous_type}` : ""}
                           </p>
                           <p className="text-[11px] font-mono text-slate-400 break-all mt-1">
-                            {row.id_service}
+                            {displayId}
                           </p>
                           {row.commentaire && (
                             <p className="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 mt-2">
@@ -1270,7 +1279,7 @@ export default function AdminPage() {
                           )}
                         </td>
                         <td className="p-4 text-xs text-slate-700 whitespace-nowrap">
-                          <p className="font-bold">Dept {row.dept}</p>
+                          <p className="font-bold">Dept {row.departement_code}</p>
                           <p className="font-mono text-slate-500">
                             {row.commune_insee || "—"}
                           </p>
@@ -1291,10 +1300,10 @@ export default function AdminPage() {
                               {row.telephones_secondaires}
                             </p>
                           )}
-                          {row.email && (
+                          {row.email_contact && (
                             <p>
                               <span className="font-semibold">Email :</span>{" "}
-                              {row.email}
+                              {row.email_contact}
                             </p>
                           )}
                           {row.site_web && (
@@ -1305,7 +1314,7 @@ export default function AdminPage() {
                           )}
                           {!row.telephone &&
                             !row.telephones_secondaires &&
-                            !row.email &&
+                            !row.email_contact &&
                             !row.site_web && (
                               <span className="italic text-slate-400">
                                 Aucun champ renseigné
@@ -1315,14 +1324,14 @@ export default function AdminPage() {
                         <td className="p-4 whitespace-nowrap space-y-1.5">
                           <span
                             className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${
-                              row.statut === "validee"
+                              row.status === "verified"
                                 ? "bg-emerald-100 text-emerald-800"
-                                : row.statut === "en_attente"
+                                : row.status === "to_verify"
                                   ? "bg-amber-100 text-amber-800"
                                   : "bg-slate-100 text-slate-700"
                             }`}
                           >
-                            {row.statut}
+                            {row.status}
                           </span>
                           <div>
                             <span
@@ -1343,39 +1352,39 @@ export default function AdminPage() {
                             >
                               <Copy className="w-4 h-4" />
                             </button>
-                            {row.statut !== "validee" && (
+                            {row.status !== "verified" && (
                               <button
                                 type="button"
                                 disabled={isBusy}
                                 title="Valider"
                                 onClick={() =>
-                                  updateSuggestionStatus(row.id, "validee")
+                                  updateSuggestionStatus(row.id, "verified")
                                 }
                                 className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 cursor-pointer disabled:opacity-50"
                               >
                                 <CheckCircle2 className="w-4 h-4" />
                               </button>
                             )}
-                            {row.statut !== "refusee" && (
+                            {row.status !== "rejected" && (
                               <button
                                 type="button"
                                 disabled={isBusy}
                                 title="Refuser"
                                 onClick={() =>
-                                  updateSuggestionStatus(row.id, "refusee")
+                                  updateSuggestionStatus(row.id, "rejected")
                                 }
                                 className="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 cursor-pointer disabled:opacity-50"
                               >
                                 <XCircle className="w-4 h-4" />
                               </button>
                             )}
-                            {row.statut !== "en_attente" && (
+                            {row.status !== "to_verify" && (
                               <button
                                 type="button"
                                 disabled={isBusy}
                                 title="Remettre en attente"
                                 onClick={() =>
-                                  updateSuggestionStatus(row.id, "en_attente")
+                                  updateSuggestionStatus(row.id, "to_verify")
                                 }
                                 className="p-1.5 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 cursor-pointer disabled:opacity-50"
                               >
@@ -1665,7 +1674,7 @@ export default function AdminPage() {
                       <p className="text-sm font-bold text-slate-900">
                         {run.workflow_name}{" "}
                         <span className="text-sky-700">
-                          - {run.items_updated} occurrence
+- {run.items_updated} occurrence
                           {run.items_updated > 1 ? "s" : ""}
                         </span>
                       </p>
