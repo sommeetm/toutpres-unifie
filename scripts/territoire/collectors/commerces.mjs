@@ -602,26 +602,32 @@ async function fetchSireneCommerces(
   const enseigneQueries = Array.isArray(cfg.sirene.fallbackEnseigneQueries)
     ? cfg.sirene.fallbackEnseigneQueries
     : [];
+  const fallbackMaxPages = Number(cfg.sirene.fallbackMaxPages) || 4;
+
   for (const q of enseigneQueries) {
-    try {
-      const url = `${cfg.sireneBaseUrl}${sep}q=${encodeURIComponent(
-        q
-      )}&departement=${encodeURIComponent(deptUpper)}&etat_administratif=A&per_page=${perPage}&page=1`;
-      const res = await fetchWithRetry(url, {
-        retries: 1,
-        timeoutMs: 12000,
-        label: `SIRENE Commerces enseigne (${deptUpper}, q=${q})`,
-        cacheNamespace: cfg.sireneEnseignesCacheNs,
-        cacheMaxAgeMs: cfg.cacheMaxAgeMs,
-      });
-      const json = await res.json();
-      const results = Array.isArray(json?.results) ? json.results : [];
-      if (results.length > 0) ingestResults(results);
-      await sleep(delayMs);
-    } catch (err) {
-      console.warn(
-        `[Commerces SIRENE enseigne] q=${q} : ${formatErrorMessage(err)}`
-      );
+    for (let page = 1; page <= fallbackMaxPages; page++) {
+      try {
+        const url = `${cfg.sireneBaseUrl}${sep}q=${encodeURIComponent(
+          q
+        )}&departement=${encodeURIComponent(deptUpper)}&etat_administratif=A&per_page=${perPage}&page=${page}`;
+        const res = await fetchWithRetry(url, {
+          retries: 1,
+          timeoutMs: 12000,
+          label: `SIRENE Commerces enseigne (${deptUpper}, q=${q}, p=${page})`,
+          cacheNamespace: cfg.sireneEnseignesCacheNs,
+          cacheMaxAgeMs: cfg.cacheMaxAgeMs,
+        });
+        const json = await res.json();
+        const results = Array.isArray(json?.results) ? json.results : [];
+        if (results.length > 0) ingestResults(results);
+        if (results.length < perPage) break;
+        await sleep(delayMs);
+      } catch (err) {
+        console.warn(
+          `[Commerces SIRENE enseigne] q=${q} p.${page} : ${formatErrorMessage(err)}`
+        );
+        break;
+      }
     }
   }
 
@@ -888,7 +894,7 @@ function areDistinctGeoAndNameCompatible(cfg, a, b) {
   const streetA = normalizeAddressStreetKey(a.adresse);
   const streetB = normalizeAddressStreetKey(b.adresse);
   const tokensA = new Set(significantNameTokens(cfg, a.nom));
-  const tokensB = significantNameTokens(cfg, b.nom);
+  const tokensB = new Set(significantNameTokens(cfg, b.nom));
   const sharedTokens = tokensB.filter((t) => tokensA.has(t));
 
   if (streetA && streetB && streetA === streetB) {
