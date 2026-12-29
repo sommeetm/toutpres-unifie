@@ -1994,16 +1994,27 @@ export async function collectSante(deptCode, communesBase) {
     const itemStreet = normalizeStreetKey(item.adresse || "");
     const itemNom = normalizeKeyPart(item.nom || "");
 
+    const isCompatiblePhoneType = (srcType, targetType) => {
+      if (srcType === targetType) return true;
+      // Une maison de santé et un cabinet de médecins à la même adresse partagent souvent le même standard
+      if (
+        (targetType === "maison_sante" && srcType === "medecin") ||
+        (targetType === "medecin" && srcType === "maison_sante")
+      ) {
+        return true;
+      }
+      // On ne copie JAMAIS le numéro d'une pharmacie ou d'un vétérinaire sur un autre type
+      return false;
+    };
+
     const match = phonePool.find((src) => {
       if (src.codeInsee && item.codeInsee && src.codeInsee !== item.codeInsee) {
         return false;
       }
-      const dist = distanceKm(
-        item.latitude,
-        item.longitude,
-        src.latitude,
-        src.longitude
-      );
+      if (!isCompatiblePhoneType(src.type, item.type)) {
+        return false;
+      }
+
       const sameStreet =
         Boolean(itemStreet) &&
         normalizeStreetKey(src.adresse || "") === itemStreet;
@@ -2012,9 +2023,17 @@ export async function collectSante(deptCode, communesBase) {
         (normalizeKeyPart(src.nom || "").includes(itemNom) ||
           itemNom.includes(normalizeKeyPart(src.nom || "")));
 
-      return (
-        (sameStreet && (sameName || item.type === src.type)) || dist <= 0.08
+      if (sameStreet && (sameName || isCompatiblePhoneType(src.type, item.type))) {
+        return true;
+      }
+
+      const dist = distanceKm(
+        item.latitude,
+        item.longitude,
+        src.latitude,
+        src.longitude
       );
+      return sameName && dist <= 0.08;
     });
 
     if (match?.telephone) {
