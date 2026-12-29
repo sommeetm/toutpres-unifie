@@ -439,7 +439,7 @@ async function fetchSireneCommerces(
   const deptUpper = cleanText(deptCode).toUpperCase();
   const items = [];
   const seenSiret = new Set();
-  const maxPages = Number(cfg.sirene.maxPagesPerNaf) || 40;
+  const maxPages = Number(cfg.sirene.maxPagesPerNaf) || 80;
   const perPage = Number(cfg.sirene.perPage) || 25;
   const delayMs = Number(cfg.sirene.workerDelayMs) || 300;
   const sep = cfg.sireneBaseUrl.includes("?") ? "&" : "?";
@@ -630,6 +630,116 @@ async function fetchSireneCommerces(
     }
   }
 
+  return items;
+}
+
+// Charge une éventuelle source ouverte pré-collectée (ex: data.gouv.fr) depuis TERRITOIRE_CACHE_DIR.
+async function loadPreCollectedCommerces(
+  cfg,
+  deptCode,
+  communesBase,
+  communesByCode
+) {
+  const cacheDir = cleanText(process.env.TERRITOIRE_CACHE_DIR || "");
+  if (!cacheDir) return [];
+  const filePath = path.join(
+    cacheDir,
+    `commerces-${cleanText(deptCode).toLowerCase()}-raw.json`
+  );
+  let rawList = [];
+  try {
+    const raw = JSON.parse(await fs.readFile(filePath, "utf8"));
+    rawList = Array.isArray(raw) ? raw : Array.isArray(raw?.items) ? raw.items : [];
+  } catch {
+    return [];
+  }
+
+  const items = [];
+  for (const rec of rawList) {
+    if (!rec || typeof rec !== "object") continue;
+    const nom = cleanText(rec.nom || rec.nomCommercial || rec.name || "");
+    const type =
+      cleanText(rec.type || "") ||
+      classifyCommerceType(cfg, {
+        nom,
+        naf: rec.naf || rec.activite_principale || "",
+        shop: rec.shop || "",
+        amenity: rec.amenity || "",
+      });
+    if (!type || !cfg.allowedTypesSet.has(type)) continue;
+
+    const lat = Number(rec.latitude ?? rec.lat);
+    const lon = Number(rec.longitude ?? rec.lon);
+    const commune = resolveCommune(
+      {
+        codeInsee: rec.codeInsee || rec.insee,
+        postcode: rec.codePostal || rec.postcode,
+        city: rec.commune || rec.city,
+        lat: Number.isFinite(lat) ? lat : null,
+        lon: Number.isFinite(lon) ? lon : null,
+      },
+      communesBase,
+      communesByCode
+    );
+    if (!commune) continue;
+    const communeCode = getCommuneCode(commune);
+    const siret = cleanText(rec.siret || "") || null;
+    const cp = cleanText(rec.codePostal || "") || commune.codePostal;
+    const adresse =
+      cleanText(rec.adresse || "") || `${cp} ${commune.nom}`.trim();
+    const id = siret
+      ? `opendata-commerce-${siret}`
+      : `opendata-commerce-${communeCode}-${slugify(nom || type)}`;
+
+    items.push({
+      id,
+      idService: siret ? `siret:${siret}` : id,
+      categorie: cfg.category.label,
+      type,
+      sousType: cleanText(rec.sousType || "") || sousTypeLabel(cfg, type),
+      nom: nom || sousTypeLabel(cfg, type),
+      ...(nom ? { nomCommercial: nom } : {}),
+      commune: commune.nom,
+      codeInsee: communeCode,
+      codePostal: cp,
+      adresse,
+      implantationCommuneInsee: communeCode,
+      implantationCommuneNom: commune.nom,
+      epciCode: commune.epciCode || null,
+      communeStrict: true,
+      distanceKm: 0,
+      etatUniteLegale: "A",
+      etatAdministratif: "A",
+      dateFermeture: null,
+      gestionnaire: cleanText(rec.raisonSociale || "") || `Commune de ${commune.nom}`,
+      telephone: normalizePhoneSafe(pickRawPhone(rec)),
+      email: extractEmail(rec.email || "") || null,
+      siteWeb: extractSiteWeb(rec.siteWeb || rec.website || "") || null,
+      ...(Array.isArray(rec.horaires) && rec.horaires.length > 0
+        ? { horaires: rec.horaires }
+        : {}),
+      ...(cleanText(rec.horairesTexte || "")
+        ? { horairesTexte: cleanText(rec.horairesTexte) }
+        : {}),
+      latitude: Number.isFinite(lat) ? lat : commune.lat,
+      longitude: Number.isFinite(lon) ? lon : commune.lon,
+      siret,
+      source: {
+        type: "annuaire_public",
+        url: cleanText(rec.sourceUrl || "") || null,
+      },
+      sources: [
+        {
+          type: "annuaire_public",
+          url: cleanText(rec.sourceUrl || "") || null,
+          dateCollecte: COLLECT_DATE,
+        },
+      ],
+      dateCollecte: COLLECT_DATE,
+    });
+  }
+
+  console.log(`[Commerces] source pré-collectée : ${items.length} fiches`);
   return items;
 }
 
@@ -926,7 +1036,6 @@ function areDistinctGeoAndNameCompatible(cfg, a, b) {
 }
 
 function mergeCommerce(a, b) {
-  // La fiche la plus riche (horaires, site web, tél., email...) devient la base
   const scoreA = scoreCommerceRichness(a);
   const scoreB = scoreCommerceRichness(b);
   const base = scoreB > scoreA ? b : a;
@@ -983,9 +1092,10 @@ export async function collectCommerces(deptCode, communesBase) {
       .filter(([k]) => Boolean(k))
   );
 
-  const [sireneFresh, osmFresh] = await Promise.all([
+  const [sireneFresh, osmFresh, preCollected] = await Promise.all([
     fetchSireneCommerces(cfg, cleanDept, communesBase, communesByCode),
     fetchOsmCommerces(cfg, endpoints, cleanDept, communesBase, communesByCode),
+    loadPreCollectedCommerces(cfg, cleanDept, communesBase, communesByCode),
   ]);
   const sireneItems = await withLastGood(cfg, "sirene", cleanDept, sireneFresh);
   const osmItems = await withLastGood(cfg, "osm", cleanDept, osmFresh);
@@ -993,7 +1103,7 @@ export async function collectCommerces(deptCode, communesBase) {
   const deduped = [];
   const indexByExactKey = new Map();
 
-  for (const item of [...sireneItems, ...osmItems]) {
+  for (const item of [...sireneItems, ...osmItems, ...preCollected]) {
     const siret = cleanText(item.siret || "");
     const osmId = cleanText(item.osmId || "");
     const exactKey = siret
@@ -1091,7 +1201,7 @@ export async function collectCommerces(deptCode, communesBase) {
   }
 
   console.log(
-    `[Commerces] ${deduped.length} directs (SIRENE=${sireneItems.length}, OSM=${osmItems.length}), ${byInsee.size} communes couvertes.`
+    `[Commerces] ${deduped.length} directs (SIRENE=${sireneItems.length}, OSM=${osmItems.length}, preCollected=${preCollected.length}), ${byInsee.size} communes couvertes.`
   );
   return byInsee;
 }
