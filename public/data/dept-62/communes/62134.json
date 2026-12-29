@@ -10,29 +10,33 @@
   "lon": 1.909,
   "services": [
     {
-      "idService": "mairie-62134-mairie-bimont",
+      "idService": "mairie-62134-mairie-de-bimont",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Bimont",
-      "adresse": "9 rue de la Mairie 62650 Bimont",
+      "nom": "Mairie de Bimont",
+      "adresse": "9 Rue de la Mairie, 62650 Bimont",
       "implantationCommuneInsee": "62134",
       "implantationCommuneNom": "Bimont",
       "distanceKm": 0,
       "telephone": "03 21 81 95 38",
       "horaires": [
-        "Lundi : 17h00 - 19h00",
-        "Jeudi : 17h00 - 19h00"
+        "Mo 17:00-19:00",
+        "Th 17:00-19:00"
       ],
       "gestionnaire": "Commune de Bimont",
       "collecteur": "mairies",
-      "latitude": 50.5375,
-      "longitude": 1.909,
+      "latitude": 50.5419502,
+      "longitude": 1.8978984,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/245168067"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/245168067"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -349,6 +353,32 @@
       ]
     },
     {
+      "idService": "sante-prox-62134-sirene-sante-81122919400022",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Valerie Lefebvre",
+      "adresse": "15 GRAND PLACE 62650 HUCQUELIERS",
+      "siret": "81122919400022",
+      "implantationCommuneInsee": "62463",
+      "implantationCommuneNom": "Hucqueliers",
+      "distanceKm": 3.4,
+      "gestionnaire": "PHARMACIE VALERIE LEFEBVRE",
+      "collecteur": "sante",
+      "latitude": 50.568209213,
+      "longitude": 1.9061851556,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81122919400022"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81122919400022"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-62134-22255D-62463",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -455,14 +485,14 @@
       "telephone": "03 21 90 51 61"
     },
     {
-      "idService": "commerce-prox-62134-sirene-commerce-97785850500018",
+      "idService": "commerce-prox-62134-osm-commerce-62463-carrefour-contact-way-245799300",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "DELLANDIS",
-      "adresse": "18 B RUE DE LA LONGEVILLE 62650 HUCQUELIERS",
+      "adresse": "18 Rue de la Longeville, 62650, Hucqueliers",
       "siret": "97785850500018",
       "implantationCommuneInsee": "62463",
       "implantationCommuneNom": "Hucqueliers",
@@ -475,22 +505,22 @@
         "Su 08:00-13:00"
       ],
       "horairesTexte": "Mo 08:30-20:00; Tu-Sa 08:00-20:00; Su 08:00-13:00",
-      "gestionnaire": "DELLANDIS",
+      "gestionnaire": "Commune de Hucqueliers",
       "collecteur": "commerces",
-      "latitude": 50.567771669,
-      "longitude": 1.9109812238,
+      "latitude": 50.5676625,
+      "longitude": 1.9106951,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97785850500018"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/245799300"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97785850500018"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/245799300"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97785850500018"
         }
       ]
     },
@@ -577,8 +607,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 81 13 04",
-          "source": "sirene",
-          "enrichedAt": "2026-12-28T20:33:33.818772+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:31.427299+00:00"
         }
       ]
     },
@@ -876,37 +906,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62134-ameli-pharma-62463-pharmacie-valerie-lefebvre-15-grand-place-62650-hucqueliers",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Valerie Lefebvre",
-      "adresse": "15 GRAND PLACE, 62650, Hucqueliers",
-      "siret": "81122919400022",
-      "implantationCommuneInsee": "62463",
-      "implantationCommuneNom": "Hucqueliers",
-      "distanceKm": 3.9,
-      "telephone": "09 70 19 92 23",
-      "gestionnaire": "Commune de Hucqueliers",
-      "collecteur": "sante",
-      "latitude": 50.5724,
-      "longitude": 1.9161,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81122919400022"
-        },
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-62134-brigade-de-gendarmerie-hucqueliers-62463",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -1121,24 +1120,35 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62134-decheterie-d-ergny-62302",
+      "idService": "decheterie-prox-62134-dechetterie-d-ergny-62302",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Ergny",
+      "nom": "Déchetterie d’Ergny",
       "adresse": "Ham De quehen, 62650 Ergny",
       "implantationCommuneInsee": "62302",
       "implantationCommuneNom": "Ergny",
-      "distanceKm": 6,
+      "distanceKm": 6.1,
+      "siteWeb": "https://www.cchpm.fr/preserver-se-divertir-et-decouvrir/les-dechetteries/",
+      "horaires": [
+        "Mo,We,Fr,Sa 09:00-12:00,14:00-17:00",
+        "Tu,Th,Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Mo,We,Fr,Sa 09:00-12:00,14:00-17:00; Tu,Th,Su off; PH off",
       "gestionnaire": "Communauté de communes du Haut Pays du Montreuillois",
       "collecteur": "decheteries",
-      "latitude": 50.5681,
-      "longitude": 1.97899,
+      "latitude": 50.568394,
+      "longitude": 1.979616,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/296216329"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/296216329"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1662,7 +1672,7 @@
       "categorie": "Commerces de proximité",
       "type": "boucherie",
       "sousType": "Boucherie",
-      "nom": "Boucherie Dhalleine",
+      "nom": "BOUCHERIE DHALLEINE",
       "nomCommercial": "Boucherie Dhalleine",
       "raisonSociale": "BOUCHERIE DHALLEINE",
       "adresse": "72 RUE PRINCIPALE 62990 LOISON-SUR-CREQUOISE",
@@ -1955,35 +1965,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62134-caisse-primaire-d-assurance-maladie-cpam-de-la-cote-d-opale-accueil-de-montreuil-sur-mer-62588",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de la Côte d'Opale - accueil de Montreuil-sur-Mer",
-      "adresse": "88 rue Pierre Ledent 62170 Montreuil-sur-Mer",
-      "implantationCommuneInsee": "62588",
-      "implantationCommuneNom": "Montreuil-sur-Mer",
-      "distanceKm": 12.3,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi : 09h00 - 12h15 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4654,
-      "longitude": 1.777,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62134-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-montreuil-sur-mer-62588",
       "categorie": "Service public & France Services",
       "type": "emploi",
@@ -1996,35 +1977,6 @@
       "siteWeb": "http://missionlocale-mco.fr/",
       "horaires": [
         "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4654,
-      "longitude": 1.777,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62134-sous-prefecture-montreuil-sur-mer-62588",
-      "categorie": "Service public & France Services",
-      "type": "prefecture",
-      "nom": "Sous-préfecture - Montreuil-sur-Mer",
-      "adresse": "7-9-11 rue d'Hérambault 62170 Montreuil",
-      "implantationCommuneInsee": "62588",
-      "implantationCommuneNom": "Montreuil-sur-Mer",
-      "distanceKm": 12.3,
-      "telephone": "03 21 90 80 00",
-      "siteWeb": "https://www.pas-de-calais.gouv.fr/",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 16h00"
       ],
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
@@ -2493,25 +2445,37 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62134-decheterie-beaumerie-saint-martin-62094",
+      "idService": "decheterie-prox-62134-dechetterie-beaumerie-saint-martin-62094",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie Beaumerie-saint-martin",
+      "nom": "Déchetterie Beaumerie-Saint-Martin",
       "adresse": "Rd 138, 62170 Beaumerie-Saint-Martin",
       "implantationCommuneInsee": "62094",
       "implantationCommuneNom": "Beaumerie-Saint-Martin",
       "distanceKm": 13.4,
       "telephone": "03 21 05 26 94",
+      "siteWeb": "https://www.ca2bm.fr/service-au-public/collecte-et-la-valorisation-des-dechets/decheteries/site-de-beaumerie-saint-martin",
+      "horaires": [
+        "Oct-Mar Mo-Sa 09:00-12:00,13:30-17:30",
+        "Apr-Sep Mo-Sa 08:30-12:00,13:30-18:00",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Oct-Mar Mo-Sa 09:00-12:00,13:30-17:30; Apr-Sep Mo-Sa 08:30-12:00,13:30-18:00; Su off; PH off",
       "gestionnaire": "Communauté d'agglomération des Deux Baies en Montreuillois",
       "collecteur": "decheteries",
-      "latitude": 50.4497,
-      "longitude": 1.77836,
+      "latitude": 50.449998,
+      "longitude": 1.778244,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1188910451"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1188910451"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2716,29 +2680,7 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84091014500019"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62134-sirene-sante-41372421200050",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Stephanie Delpierre",
-      "adresse": "29 PLACE DU GENERAL DE GAULLE 62170 MONTREUIL-SUR-MER",
-      "siret": "41372421200050",
-      "implantationCommuneInsee": "62588",
-      "implantationCommuneNom": "Montreuil-sur-Mer",
-      "distanceKm": 13.5,
-      "gestionnaire": "STEPHANIE DELPIERRE",
-      "collecteur": "sante",
-      "latitude": 50.46150434,
-      "longitude": 1.7594659911,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41372421200050"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41372421200050"
@@ -2746,28 +2688,27 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62134-decheterie-de-beaurainville-62100",
+      "idService": "decheterie-prox-62134-decheterie-de-brexent-enocq-62176",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Beaurainville",
-      "adresse": "Rte Departementale 130, 62990 Beaurainville",
-      "implantationCommuneInsee": "62100",
-      "implantationCommuneNom": "Beaurainville",
-      "distanceKm": 13.6,
-      "telephone": "03 21 81 18 68",
-      "gestionnaire": "Communauté de communes des 7 Vallées",
+      "nom": "Déchèterie de Bréxent-Énocq",
+      "adresse": "62170 Bréxent-Énocq",
+      "implantationCommuneInsee": "62176",
+      "implantationCommuneNom": "Bréxent-Énocq",
+      "distanceKm": 13.5,
+      "gestionnaire": "CA2BM",
       "collecteur": "decheteries",
-      "latitude": 50.4159,
-      "longitude": 1.88908,
+      "latitude": 50.510801,
+      "longitude": 1.722734,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1441847146"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1441847146"
         }
       ]
     },
@@ -2810,14 +2751,14 @@
       ]
     },
     {
-      "idService": "commerce-prox-62134-sirene-commerce-94500880300013",
+      "idService": "commerce-prox-62134-osm-commerce-62588-boucherie-charcuterie-traiteur-des-remparts-node-5037224543",
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
       "sousType": "Charcuterie / Traiteur",
       "nom": "Boucherie-Charcuterie-Traiteur des Remparts",
       "nomCommercial": "Boucherie-Charcuterie-Traiteur des Remparts",
       "raisonSociale": "BOUCHERIE GL",
-      "adresse": "15 PLACE DU GENERAL DE GAULLE 62170 MONTREUIL-SUR-MER",
+      "adresse": "15 Place du Général de Gaulle, 62170, Montreuil-sur-Mer",
       "siret": "94500880300013",
       "implantationCommuneInsee": "62588",
       "implantationCommuneNom": "Montreuil-sur-Mer",
@@ -2830,22 +2771,22 @@
         "Su,Mo off"
       ],
       "horairesTexte": "Tu-Fr 08:00-13:00,14:30-19:00; Sa 08:00-19:00; Su,Mo off",
-      "gestionnaire": "BOUCHERIE GL",
+      "gestionnaire": "Commune de Montreuil-sur-Mer",
       "collecteur": "commerces",
-      "latitude": 50.46123697687,
-      "longitude": 1.75920549588153,
+      "latitude": 50.4611802,
+      "longitude": 1.7593501,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94500880300013"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5037224543"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94500880300013"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/5037224543"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94500880300013"
         }
       ]
     },
@@ -3125,17 +3066,21 @@
       "adresse": "Rue Du marais, 62310 Fruges",
       "implantationCommuneInsee": "62364",
       "implantationCommuneNom": "Fruges",
-      "distanceKm": 15.7,
+      "distanceKm": 15.8,
       "telephone": "03 21 03 65 77",
       "gestionnaire": "Communauté de communes du Haut Pays du Montreuillois",
       "collecteur": "decheteries",
-      "latitude": 50.5138,
-      "longitude": 2.12837,
+      "latitude": 50.513592,
+      "longitude": 2.12894,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11826574993"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11826574993"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -3271,33 +3216,6 @@
         {
           "type": "finess",
           "id": "620027540",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62134-finess-620100461",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Centre Hospitalier d'Hesdin",
-      "adresse": "3 R PREVOST, 62140, Aubin-Saint-Vaast",
-      "implantationCommuneInsee": "62046",
-      "implantationCommuneNom": "Aubin-Saint-Vaast",
-      "distanceKm": 17.3,
-      "telephone": "03 21 05 21 19",
-      "gestionnaire": "Commune de Aubin-Saint-Vaast",
-      "collecteur": "sante",
-      "latitude": 50.3864,
-      "longitude": 1.9662,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "620100461",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]

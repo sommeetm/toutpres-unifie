@@ -41,6 +41,37 @@
       ]
     },
     {
+      "idService": "mairie-59330-mairie-de-landas",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Landas",
+      "adresse": "59310 Landas",
+      "implantationCommuneInsee": "59330",
+      "implantationCommuneNom": "Landas",
+      "distanceKm": 0,
+      "telephone": "03 20 61 52 19",
+      "siteWeb": "https://www.mairie-landas.fr",
+      "horaires": [
+        "Mo-Fr 09:00-12:00,15:30-16:30",
+        "Sa 09:00-12:00"
+      ],
+      "gestionnaire": "Commune de Landas",
+      "collecteur": "mairies",
+      "latitude": 50.4736874,
+      "longitude": 3.300235,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/913831767"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/913831767"
+        }
+      ]
+    },
+    {
       "idService": "siret:91036884400015",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -119,29 +150,36 @@
       ]
     },
     {
-      "idService": "ameli-pharma-59330-selarl-pharmacie-francoise-detavernier-1-rue-albert-lagache-59310-landas",
+      "idService": "osm:node/1899478279",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
-      "nom": "SELARL Pharmacie Francoise Detavernier",
-      "adresse": "1 RUE ALBERT LAGACHE, 59310, Landas",
+      "nom": "Pharmacie Detavernier",
+      "adresse": "1 Rue Albert Lagache, 59310, Landas",
       "siret": "50214805900012",
       "implantationCommuneInsee": "59330",
       "implantationCommuneNom": "Landas",
       "distanceKm": 0,
       "telephone": "03 20 61 52 12",
+      "horaires": [
+        "Mo-Fr 09:00-12:00,14:00-19:00",
+        "Sa 09:00-12:00",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; Su off; PH off",
       "gestionnaire": "Commune de Landas",
       "collecteur": "sante",
-      "latitude": 50.4708,
-      "longitude": 3.2947,
+      "latitude": 50.4737979,
+      "longitude": 3.3014232,
       "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1899478279"
       },
       "sources": [
         {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1899478279"
         },
         {
           "type": "sirene",
@@ -187,7 +225,7 @@
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
-      "nom": "Amaryne",
+      "nom": "AMARYNE",
       "nomCommercial": "Amaryne",
       "raisonSociale": "AMARYNE",
       "adresse": "1 PLACE SADI CARNOT 59310 LANDAS",
@@ -245,8 +283,8 @@
       "phoneSources": [
         {
           "telephone": "03 20 61 59 21",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:28:42.955911+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:27:37.101899+00:00"
         }
       ]
     },
@@ -609,14 +647,48 @@
       ]
     },
     {
-      "idService": "commerce-prox-59330-sirene-commerce-79513521900017",
+      "idService": "sante-prox-59330-sirene-sante-75153902400016",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "SELARL Pharmacie Martin",
+      "adresse": "1268 RUE ALBERT RICQUIER 59310 BEUVRY-LA-FORET",
+      "siret": "75153902400016",
+      "implantationCommuneInsee": "59080",
+      "implantationCommuneNom": "Beuvry-la-Forêt",
+      "distanceKm": 1.4,
+      "gestionnaire": "SELARL PHARMACIE MARTIN",
+      "collecteur": "sante",
+      "latitude": 50.459296875,
+      "longitude": 3.2858358647,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75153902400016"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75153902400016"
+        }
+      ],
+      "telephone": "03 20 61 63 01",
+      "phoneSources": [
+        {
+          "telephone": "03 20 61 63 01",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:27:37.259256+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59330-osm-commerce-59080-boulangerie-patisserie-mazingarbe-node-2088461119",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
       "nom": "Boulangerie Pâtisserie Mazingarbe",
       "nomCommercial": "Boulangerie Pâtisserie Mazingarbe",
       "raisonSociale": "BOULANGERIE PATISSERIE MAZINGARBE",
-      "adresse": "1260 RUE ALBERT RICQUIER 59310 BEUVRY-LA-FORET",
+      "adresse": "1260 Rue Albert Riquier, 59310, Beuvry-la-Forêt",
       "siret": "79513521900017",
       "implantationCommuneInsee": "59080",
       "implantationCommuneNom": "Beuvry-la-Forêt",
@@ -628,22 +700,22 @@
         "Sa-Su 07:00-12:30"
       ],
       "horairesTexte": "Mo off; Tu-Fr 06:30-12:30,15:00-19:00; Sa-Su 07:00-12:30",
-      "gestionnaire": "BOULANGERIE PATISSERIE MAZINGARBE",
+      "gestionnaire": "Commune de Beuvry-la-Forêt",
       "collecteur": "commerces",
-      "latitude": 50.459137989,
-      "longitude": 3.2856030846,
+      "latitude": 50.4593518,
+      "longitude": 3.285759,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79513521900017"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2088461119"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79513521900017"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/2088461119"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79513521900017"
         }
       ]
     },
@@ -765,8 +837,33 @@
       "phoneSources": [
         {
           "telephone": "03 20 71 05 24",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:28:42.956202+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:27:37.306781+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59330-osm-culture-59080-bibliotheque-municipale-node-8002540188",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale",
+      "adresse": "59310, Beuvry-la-Forêt",
+      "implantationCommuneInsee": "59080",
+      "implantationCommuneNom": "Beuvry-la-Forêt",
+      "distanceKm": 1.5,
+      "gestionnaire": "Commune de Beuvry-la-Forêt",
+      "collecteur": "culture",
+      "latitude": 50.4593991,
+      "longitude": 3.2844317,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8002540188"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8002540188"
         }
       ]
     },
@@ -803,8 +900,8 @@
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
-      "nom": "Sapins de Noël Leclercq",
-      "nomCommercial": "Sapins de Noël Leclercq",
+      "nom": "SAPINS DE NOEL LECLERCQ",
+      "nomCommercial": "SAPINS DE NOEL LECLERCQ",
       "raisonSociale": "DIDIER LECLERCQ (SAPINS DE NOEL LECLERCQ)",
       "adresse": "1746 RUE ALBERT RICQUIER 59310 BEUVRY-LA-FORET",
       "siret": "84314859400024",
@@ -965,8 +1062,9 @@
       "telephone": "03 20 71 88 11",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 20 71 88 11",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:27:37.416915+00:00"
         }
       ]
     },
@@ -997,64 +1095,54 @@
       ]
     },
     {
-      "idService": "sante-prox-59330-ameli-cabinet-59080-59080-1267-albert-ricquier",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr SEBASTIEN BEYRAND (Médecin Généraliste)",
-      "adresse": "1267 RUE ALBERT RICQUIER, 59310, Beuvry-la-Forêt",
-      "implantationCommuneInsee": "59080",
-      "implantationCommuneNom": "Beuvry-la-Forêt",
-      "distanceKm": 2.4,
-      "telephone": "03 20 61 89 32",
-      "gestionnaire": "Commune de Beuvry-la-Forêt",
-      "collecteur": "sante",
-      "latitude": 50.4509,
-      "longitude": 3.2832,
+      "idService": "culture-prox-59330-osm-culture-59449-le-pacbo-way-290764378",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Le Pacbo",
+      "adresse": "Rue des Trois Bonniers Marins, 59310, Orchies",
+      "implantationCommuneInsee": "59449",
+      "implantationCommuneNom": "Orchies",
+      "distanceKm": 2.5,
+      "telephone": "03 20 71 79 10",
+      "siteWeb": "https://le-pacbo.fr/",
+      "gestionnaire": "Commune de Orchies",
+      "collecteur": "culture",
+      "latitude": 50.4645859,
+      "longitude": 3.2609796,
       "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/290764378"
       },
       "sources": [
         {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/290764378"
         }
       ]
     },
     {
-      "idService": "sante-prox-59330-ameli-pharma-59080-selarl-pharmacie-martin-1268-rue-albert-ricquier-59310-beuvry-la-foret",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "SELARL Pharmacie Martin",
-      "adresse": "1268 RUE ALBERT RICQUIER, 59310, Beuvry-la-Forêt",
-      "siret": "75153902400016",
-      "implantationCommuneInsee": "59080",
-      "implantationCommuneNom": "Beuvry-la-Forêt",
-      "distanceKm": 2.4,
-      "telephone": "03 20 61 63 01",
-      "gestionnaire": "Commune de Beuvry-la-Forêt",
-      "collecteur": "sante",
-      "latitude": 50.4509,
-      "longitude": 3.2832,
+      "idService": "culture-prox-59330-osm-culture-59004-mediath-aix-node-8213915428",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Médiath'Aix",
+      "adresse": "454 Rue Sadi Carnot, 59310, Aix-en-Pévèle",
+      "implantationCommuneInsee": "59004",
+      "implantationCommuneNom": "Aix-en-Pévèle",
+      "distanceKm": 2.6,
+      "gestionnaire": "Commune de Aix-en-Pévèle",
+      "collecteur": "culture",
+      "latitude": 50.4943823,
+      "longitude": 3.2965259,
       "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8213915428"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75153902400016"
-        },
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "finess",
-          "id": "590011425",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8213915428"
         }
       ]
     },
@@ -1134,6 +1222,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93428120500013"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59330-osm-culture-59551-mediatheque-ludotheque-node-9266832318",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque - ludothèque",
+      "adresse": "59310, Saméon",
+      "implantationCommuneInsee": "59551",
+      "implantationCommuneNom": "Saméon",
+      "distanceKm": 2.9,
+      "gestionnaire": "Commune de Saméon",
+      "collecteur": "culture",
+      "latitude": 50.477471,
+      "longitude": 3.3337754,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9266832318"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9266832318"
         }
       ]
     },
@@ -1221,8 +1334,9 @@
       "telephone": "03 20 61 82 82",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 20 61 82 82",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:27:37.527625+00:00"
         }
       ]
     },
@@ -1249,33 +1363,6 @@
         {
           "type": "finess",
           "id": "590058632",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59330-finess-590062691",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "MSP Orchies",
-      "adresse": "59 R LEON RUDENT, 59310, Aix-en-Pévèle",
-      "implantationCommuneInsee": "59004",
-      "implantationCommuneNom": "Aix-en-Pévèle",
-      "distanceKm": 3.1,
-      "telephone": "03 20 41 29 59",
-      "gestionnaire": "Commune de Aix-en-Pévèle",
-      "collecteur": "sante",
-      "latitude": 50.4977,
-      "longitude": 3.306,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "590062691",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
@@ -1700,6 +1787,36 @@
       ]
     },
     {
+      "idService": "culture-prox-59330-osm-culture-59449-la-malle-way-195734649",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "La Malle",
+      "adresse": "25 Rue Jules Roch, 59310, Orchies",
+      "implantationCommuneInsee": "59449",
+      "implantationCommuneNom": "Orchies",
+      "distanceKm": 3.6,
+      "telephone": "03 20 71 06 41",
+      "horaires": [
+        "Tu-Sa 10:00 - 18:00"
+      ],
+      "horairesTexte": "Tu-Sa 10:00 - 18:00",
+      "gestionnaire": "Commune de Orchies",
+      "collecteur": "culture",
+      "latitude": 50.4728059,
+      "longitude": 3.2436106,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/195734649"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/195734649"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59330-dt-https-data-datatourisme-fr-28-c58aa391-db29-3882-a96d-bfe091cc2d22",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -1760,7 +1877,7 @@
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
       "sousType": "Charcuterie / Traiteur",
-      "nom": "Poissonnerie traiteur Olivier",
+      "nom": "POISSONNERIE OLIVIER TRAITEUR",
       "nomCommercial": "Poissonnerie traiteur Olivier",
       "raisonSociale": "POISSONNERIE OLIVIER TRAITEUR",
       "adresse": "2 RUE JULES ROCH 59310 ORCHIES",
@@ -2019,32 +2136,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-59330-osm-commerce-59449-au-pre-des-fermiers-node-11355840770",
-      "categorie": "Commerces de proximité",
-      "type": "primeur",
-      "sousType": "Primeur",
-      "nom": "Au pré des Fermiers",
-      "nomCommercial": "Au pré des Fermiers",
-      "adresse": "59310, Orchies",
-      "implantationCommuneInsee": "59449",
-      "implantationCommuneNom": "Orchies",
-      "distanceKm": 4.2,
-      "gestionnaire": "Commune de Orchies",
-      "collecteur": "commerces",
-      "latitude": 50.4765198,
-      "longitude": 3.2355581,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11355840770"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/11355840770"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-59330-osm-mobilite-59511-rosult-node-2045775520",
       "categorie": "Mobilité",
       "type": "gare",
@@ -2070,25 +2161,37 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59330-decheterie-d-orchies-59449",
+      "idService": "decheterie-prox-59330-dechetterie-d-orchies-59449",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Orchies",
+      "nom": "Déchetterie d'Orchies",
       "adresse": "Zac De la carriere doree, 59310 Orchies",
       "implantationCommuneInsee": "59449",
       "implantationCommuneNom": "Orchies",
       "distanceKm": 4.3,
       "telephone": "03 20 71 80 24",
+      "siteWeb": "https://www.pevelecarembault.fr/mon-quotidien/gestion-des-dechets/dechetteries/se-rendre-en-dechetterie",
+      "horaires": [
+        "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45",
+        "Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45",
+        "Su 09:00-11:45",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45; Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45; Su 09:00-11:45; PH off",
       "gestionnaire": "Valdec",
       "collecteur": "decheteries",
-      "latitude": 50.4786,
-      "longitude": 3.23539,
+      "latitude": 50.478588,
+      "longitude": 3.235377,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/291819052"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/291819052"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2257,6 +2360,63 @@
       ]
     },
     {
+      "idService": "culture-prox-59330-osm-culture-59109-mediatheque-de-brillon-way-194707548",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque de Brillon",
+      "adresse": "59178, Brillon",
+      "implantationCommuneInsee": "59109",
+      "implantationCommuneNom": "Brillon",
+      "distanceKm": 4.6,
+      "telephone": "03 27 35 58 67",
+      "horaires": [
+        "Mo 16:00-18:30",
+        "We 10:00-12:00,15:00-17:30",
+        "Su 10:00-12:00"
+      ],
+      "horairesTexte": "Mo 16:00-18:30; We 10:00-12:00,15:00-17:30; Su 10:00-12:00",
+      "gestionnaire": "Commune de Brillon",
+      "collecteur": "culture",
+      "latitude": 50.435974,
+      "longitude": 3.3300365,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/194707548"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/194707548"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59330-osm-culture-59435-mediatheque-de-nomain-way-936495261",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque de Nomain",
+      "adresse": "59310, Nomain",
+      "implantationCommuneInsee": "59435",
+      "implantationCommuneNom": "Nomain",
+      "distanceKm": 4.6,
+      "gestionnaire": "Commune de Nomain",
+      "collecteur": "culture",
+      "latitude": 50.4990766,
+      "longitude": 3.2482072,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/936495261"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/936495261"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59330-dt-https-data-datatourisme-fr-28-29f154f0-d6f4-3d11-b6e5-7002147daf63",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2313,6 +2473,31 @@
       "telephone": "03 20 64 68 68"
     },
     {
+      "idService": "culture-prox-59330-osm-culture-59105-bibliotheque-way-110612480",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "59870, Bouvignies",
+      "implantationCommuneInsee": "59105",
+      "implantationCommuneNom": "Bouvignies",
+      "distanceKm": 5.3,
+      "gestionnaire": "Commune de Bouvignies",
+      "collecteur": "culture",
+      "latitude": 50.4349,
+      "longitude": 3.2450525,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110612480"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110612480"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59330-sirene-commerce-31219573800017",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -2336,6 +2521,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31219573800017"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59330-osm-culture-59105-maison-de-la-colombophilie-et-du-patrimoine-local-way-110612051",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison de la colombophilie et du patrimoine local",
+      "adresse": "59870, Bouvignies",
+      "implantationCommuneInsee": "59105",
+      "implantationCommuneNom": "Bouvignies",
+      "distanceKm": 5.4,
+      "gestionnaire": "Commune de Bouvignies",
+      "collecteur": "culture",
+      "latitude": 50.4343455,
+      "longitude": 3.2447865,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110612051"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110612051"
         }
       ]
     },
@@ -2394,6 +2604,32 @@
       ]
     },
     {
+      "idService": "commerce-prox-59330-osm-commerce-59158-ferme-de-l4houssoye-node-7978217900",
+      "categorie": "Commerces de proximité",
+      "type": "primeur",
+      "sousType": "Primeur",
+      "nom": "Ferme de l4Houssoye",
+      "nomCommercial": "Ferme de l4Houssoye",
+      "adresse": "59310, Coutiches",
+      "implantationCommuneInsee": "59158",
+      "implantationCommuneNom": "Coutiches",
+      "distanceKm": 6.6,
+      "gestionnaire": "Commune de Coutiches",
+      "collecteur": "commerces",
+      "latitude": 50.4560935,
+      "longitude": 3.2050587,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7978217900"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7978217900"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-59330-17206D-59158",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -2422,6 +2658,37 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59330-osm-culture-59375-musee-municipal-d-histoire-locale-node-4352193411",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée municipal d'histoire locale",
+      "adresse": "1 Rue Corbineau, 59870, Marchiennes",
+      "implantationCommuneInsee": "59375",
+      "implantationCommuneNom": "Marchiennes",
+      "distanceKm": 7,
+      "telephone": "03 27 99 21 95",
+      "siteWeb": "http://www.marchiennestourisme.fr/visiter.html",
+      "horaires": [
+        "We-Sa 14:00-17:00"
+      ],
+      "horairesTexte": "We-Sa 14:00-17:00",
+      "gestionnaire": "Commune de Marchiennes",
+      "collecteur": "culture",
+      "latitude": 50.4080159,
+      "longitude": 3.2812429,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4352193411"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4352193411"
         }
       ]
     },
@@ -2512,32 +2779,6 @@
       "telephone": "06 81 55 31 12"
     },
     {
-      "idService": "decheterie-prox-59330-decheterie-de-st-amand-59526",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de St Amand",
-      "adresse": "Za Du moulin blanc, 59230 Saint-Amand-les-Eaux",
-      "implantationCommuneInsee": "59526",
-      "implantationCommuneNom": "Saint-Amand-les-Eaux",
-      "distanceKm": 7.5,
-      "telephone": "03 27 21 42 84",
-      "gestionnaire": "Suez RV Malaquin",
-      "collecteur": "decheteries",
-      "latitude": 50.4406,
-      "longitude": 3.3892,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-59330-sirene-commerce-88792147600016",
       "categorie": "Commerces de proximité",
       "type": "fromagerie",
@@ -2561,6 +2802,39 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88792147600016"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59330-osm-culture-59258-cdi-lycee-charlotte-perriand-node-9063886855",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "CDI Lycée Charlotte Perriand",
+      "adresse": "59242, Genech",
+      "implantationCommuneInsee": "59258",
+      "implantationCommuneNom": "Genech",
+      "distanceKm": 7.9,
+      "horaires": [
+        "Sep-Jun: Mo,Tu 08:00-17:00",
+        "Sep-Jun: We,Fr 08:00-16:00",
+        "Sep-Jun: Th 08:00-11:00,12:00-17:00",
+        "Sep-Jun: Sa,Su,PH off",
+        "Jul,Aug: Mo-Su,PH off"
+      ],
+      "horairesTexte": "Sep-Jun: Mo,Tu 08:00-17:00; Sep-Jun: We,Fr 08:00-16:00; Sep-Jun: Th 08:00-11:00,12:00-17:00; Sep-Jun: Sa,Su,PH off; Jul,Aug: Mo-Su,PH off",
+      "gestionnaire": "Commune de Genech",
+      "collecteur": "culture",
+      "latitude": 50.523462,
+      "longitude": 3.2188921,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9063886855"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9063886855"
         }
       ]
     },
@@ -2767,28 +3041,67 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59330-decheterie-de-genech-59258",
+      "idService": "decheterie-prox-59330-dechetterie-de-genech-59258",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Genech",
-      "adresse": "Rte De genech, 59242 Genech",
+      "nom": "Déchetterie de Genech",
+      "adresse": "Rue Henri Connynck, 59242 Genech",
       "implantationCommuneInsee": "59258",
       "implantationCommuneNom": "Genech",
       "distanceKm": 9.6,
-      "telephone": "03 20 59 34 66",
-      "gestionnaire": "Suez Rv Nord Est",
+      "telephone": "09 67 80 34 66",
+      "siteWeb": "https://www.pevelecarembault.fr/mon-quotidien/gestion-des-dechets/dechetteries/se-rendre-en-dechetterie",
+      "horaires": [
+        "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45",
+        "Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45",
+        "Su 09:00-11:45",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45; Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45; Su 09:00-11:45; PH off",
+      "gestionnaire": "Pévèle Carembault",
       "collecteur": "decheteries",
-      "latitude": 50.5338,
-      "longitude": 3.2011,
+      "latitude": 50.533588,
+      "longitude": 3.201049,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/912689394"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/912689394"
+        },
+        {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59330-osm-culture-59129-salle-des-batailles-node-14468989264",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Salle des batailles",
+      "adresse": "59242, Cappelle-en-Pévèle",
+      "implantationCommuneInsee": "59129",
+      "implantationCommuneNom": "Cappelle-en-Pévèle",
+      "distanceKm": 9.6,
+      "telephone": "03 20 59 06 67",
+      "siteWeb": "https://www.mairie-monsenpevele.fr/salle-bataille.html",
+      "gestionnaire": "Commune de Cappelle-en-Pévèle",
+      "collecteur": "culture",
+      "latitude": 50.5068915,
+      "longitude": 3.1717525,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14468989264"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14468989264"
         }
       ]
     },
@@ -2849,6 +3162,41 @@
       ]
     },
     {
+      "idService": "culture-prox-59330-osm-culture-59526-musee-de-la-tour-abbatiale-node-2060779461",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Tour Abbatiale",
+      "adresse": "Grand'Place, 59230, Saint-Amand-les-Eaux",
+      "implantationCommuneInsee": "59526",
+      "implantationCommuneNom": "Saint-Amand-les-Eaux",
+      "distanceKm": 9.8,
+      "telephone": "03 74 58 01 70",
+      "siteWeb": "https://www.saint-amand-les-eaux.fr/musee-de-la-tour-abbatiale",
+      "horaires": [
+        "We,Fr 14:00-17:00",
+        "Sa,Su 14:00-18:00",
+        "PH off",
+        "Oct-Mar Fr off",
+        "Aug 15 14:00-17:00"
+      ],
+      "horairesTexte": "We,Fr 14:00-17:00; Sa,Su 14:00-18:00; PH off; Oct-Mar Fr off; Aug 15 14:00-17:00",
+      "gestionnaire": "Commune de Saint-Amand-les-Eaux",
+      "collecteur": "culture",
+      "latitude": 50.4489646,
+      "longitude": 3.4287208,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2060779461"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2060779461"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59330-dt-https-data-datatourisme-fr-28-38c4901f-c802-3bce-b62c-c0b4306fc159",
       "categorie": "Tourisme",
       "family": "information",
@@ -2905,6 +3253,31 @@
       "telephone": "03 27 48 39 65"
     },
     {
+      "idService": "culture-prox-59330-osm-culture-59526-theatre-des-sources-way-194882783",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre des Sources",
+      "adresse": "59230, Saint-Amand-les-Eaux",
+      "implantationCommuneInsee": "59526",
+      "implantationCommuneNom": "Saint-Amand-les-Eaux",
+      "distanceKm": 9.9,
+      "gestionnaire": "Commune de Saint-Amand-les-Eaux",
+      "collecteur": "culture",
+      "latitude": 50.448947,
+      "longitude": 3.430726,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/194882783"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/194882783"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-59330-sirene-sante-84792315800012",
       "categorie": "Santé",
       "type": "veterinaire",
@@ -2915,6 +3288,7 @@
       "implantationCommuneInsee": "59526",
       "implantationCommuneNom": "Saint-Amand-les-Eaux",
       "distanceKm": 10,
+      "telephone": "03 27 48 79 43",
       "gestionnaire": "SELARL VETERINAIRES DE LA TOUR",
       "collecteur": "sante",
       "latitude": 50.45518519,
@@ -3011,6 +3385,32 @@
       ]
     },
     {
+      "idService": "culture-prox-59330-osm-culture-59594-le-petit-theatre-de-nivelle-node-7829376993",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Le Petit Théâtre de Nivelle",
+      "adresse": "59158, Thun-Saint-Amand",
+      "implantationCommuneInsee": "59594",
+      "implantationCommuneNom": "Thun-Saint-Amand",
+      "distanceKm": 10.3,
+      "siteWeb": "https://www.le-petit-theatre-de-nivelle.fr",
+      "gestionnaire": "Commune de Thun-Saint-Amand",
+      "collecteur": "culture",
+      "latitude": 50.4708133,
+      "longitude": 3.4395901,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7829376993"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7829376993"
+        }
+      ]
+    },
+    {
       "idService": "culture-prox-59330-sirene-cinema-47844121500066",
       "categorie": "Culture",
       "type": "cinema",
@@ -3033,6 +3433,35 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47844121500066"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1509641460"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59330-osm-culture-59586-au-petit-theatre-node-6345068441",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Au Petit Théâtre",
+      "adresse": "59242, Templeuve-en-Pévèle",
+      "implantationCommuneInsee": "59586",
+      "implantationCommuneNom": "Templeuve-en-Pévèle",
+      "distanceKm": 10.7,
+      "gestionnaire": "Commune de Templeuve-en-Pévèle",
+      "collecteur": "culture",
+      "latitude": 50.5290412,
+      "longitude": 3.1734324,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6345068441"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6345068441"
         }
       ]
     },
@@ -3192,28 +3621,28 @@
       ]
     },
     {
-      "idService": "culture-prox-59330-sirene-cinema-53817905200013",
+      "idService": "culture-prox-59330-osm-culture-59526-cin-amand-way-435909428",
       "categorie": "Culture",
       "type": "cinema",
       "sousType": "Cinéma",
-      "nom": "CINE HAINAUT",
-      "adresse": "RUE MONT DES BRUYERES 59230 SAINT-AMAND-LES-EAUX",
-      "siret": "53817905200013",
+      "nom": "Cin'Amand",
+      "adresse": "59230, Saint-Amand-les-Eaux",
       "implantationCommuneInsee": "59526",
       "implantationCommuneNom": "Saint-Amand-les-Eaux",
       "distanceKm": 11.1,
+      "siteWeb": "https://cinamand.fr/",
       "gestionnaire": "Commune de Saint-Amand-les-Eaux",
       "collecteur": "culture",
-      "latitude": 50.437476958,
-      "longitude": 3.4419118578,
+      "latitude": 50.4343896,
+      "longitude": 3.4405816,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53817905200013"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/435909428"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53817905200013"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/435909428"
         }
       ]
     },
@@ -3240,6 +3669,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84088859800017"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53817905200013"
         }
       ]
     },
@@ -3258,63 +3691,6 @@
         "Lundi au Jeudi : 08h30 - 12h45",
         "Vendredi : 09h00 - 12h00"
       ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4382,
-      "longitude": 3.4447,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59330-caisse-primaire-d-assurance-maladie-cpam-du-hainaut-accueil-de-saint-amand-les-eaux-59526",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) du Hainaut - accueil de Saint-Amand-les-Eaux",
-      "adresse": "101 rue du Faubourg de Tournai 59230 Saint-Amand-les-Eaux",
-      "implantationCommuneInsee": "59526",
-      "implantationCommuneNom": "Saint-Amand-les-Eaux",
-      "distanceKm": 11.2,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Mardi : 13h30 - 17h00",
-        "Mercredi : 08h30 - 12h00 / 13h30 - 17h00",
-        "Vendredi : 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4382,
-      "longitude": 3.4447,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59330-point-justice-de-l-amandinois-saint-amand-les-eaux-59526",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Point-justice de l'Amandinois - Saint-Amand-les-Eaux",
-      "adresse": "59230 Saint-Amand-les-Eaux",
-      "implantationCommuneInsee": "59526",
-      "implantationCommuneNom": "Saint-Amand-les-Eaux",
-      "distanceKm": 11.2,
-      "telephone": "03 27 32 80 10",
-      "siteWeb": "https://www.cdad-nord.justice.fr",
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
       "latitude": 50.4382,
@@ -3470,6 +3846,33 @@
       "telephone": "03 27 08 45 06"
     },
     {
+      "idService": "culture-prox-59330-osm-culture-59238-musee-de-la-bataille-de-l-escaut-way-232774600",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la bataille de l'Escaut",
+      "adresse": "33 Rue Georges Fournier, 59158, Flines-lès-Mortagne",
+      "implantationCommuneInsee": "59238",
+      "implantationCommuneNom": "Flines-lès-Mortagne",
+      "distanceKm": 12.7,
+      "telephone": "03 27 46 79 58",
+      "siteWeb": "https://www.escaut1940.com/",
+      "gestionnaire": "Commune de Flines-lès-Mortagne",
+      "collecteur": "culture",
+      "latitude": 50.505553,
+      "longitude": 3.4654715,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/232774600"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/232774600"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59330-dt-https-data-datatourisme-fr-28-8617f25d-15dc-38f0-8939-09039f1b1d9f",
       "categorie": "Tourisme",
       "family": "nature",
@@ -3566,6 +3969,32 @@
       "telephone": "03 27 48 39 65"
     },
     {
+      "idService": "culture-prox-59330-osm-culture-59486-musee-archeologique-arkeos-way-338174179",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Archéologique Arkeos",
+      "adresse": "59194, Râches",
+      "implantationCommuneInsee": "59486",
+      "implantationCommuneNom": "Râches",
+      "distanceKm": 13.5,
+      "siteWeb": "https://www.arkeos.fr/",
+      "gestionnaire": "Commune de Râches",
+      "collecteur": "culture",
+      "latitude": 50.4092321,
+      "longitude": 3.1299086,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/338174179"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/338174179"
+        }
+      ]
+    },
+    {
       "idService": "sp-fs-prox-59330-france-services-pont-a-marcq-59466",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -3599,6 +4028,57 @@
       ]
     },
     {
+      "idService": "culture-prox-59330-osm-culture-59509-chateau-de-bernicourt-node-619219383",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Château de Bernicourt",
+      "adresse": "59286, Roost-Warendin",
+      "implantationCommuneInsee": "59509",
+      "implantationCommuneNom": "Roost-Warendin",
+      "distanceKm": 14.5,
+      "gestionnaire": "Commune de Roost-Warendin",
+      "collecteur": "culture",
+      "latitude": 50.4228823,
+      "longitude": 3.1035733,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/619219383"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/619219383"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59330-monomeris-chemicals-59034",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Monomeris Chemicals",
+      "adresse": "8 Rue des Marlières, 59710 Avelin",
+      "implantationCommuneInsee": "59034",
+      "implantationCommuneNom": "Avelin",
+      "distanceKm": 16.1,
+      "siteWeb": "https://monomeris-chemicals.com/",
+      "gestionnaire": "CC Pévèle-Carembault",
+      "collecteur": "decheteries",
+      "latitude": 50.544379,
+      "longitude": 3.098168,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/74415357"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/74415357"
+        }
+      ]
+    },
+    {
       "idService": "sp-fs-prox-59330-caisse-primaire-d-assurance-maladie-cpam-de-lille-douai-accueil-de-thumeries-59592",
       "categorie": "Service public & France Services",
       "type": "protection_sociale",
@@ -3628,54 +4108,40 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59330-decheterie-de-thumeries-59592",
+      "idService": "decheterie-prox-59330-dechetterie-de-thumeries-59592",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Thumeries",
+      "nom": "Déchetterie de Thumeries",
       "adresse": "Cd N° 8 Route du sucre, 59239 Thumeries",
       "implantationCommuneInsee": "59592",
       "implantationCommuneNom": "Thumeries",
       "distanceKm": 16.3,
       "telephone": "03 20 86 40 41",
-      "gestionnaire": "Sita Nord",
+      "siteWeb": "https://www.pevelecarembault.fr/mon-quotidien/gestion-des-dechets/dechetteries/se-rendre-en-dechetterie",
+      "horaires": [
+        "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45",
+        "Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45",
+        "Su 09:00-11:45",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45; Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45; Su 09:00-11:45; PH off",
+      "gestionnaire": "CC Pévèle-Carembault",
       "collecteur": "decheteries",
-      "latitude": 50.4684,
-      "longitude": 3.0649,
+      "latitude": 50.468475,
+      "longitude": 3.064758,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/933162245"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/933162245"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-59330-sirene-cinema-75150635300026",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "MEGARAMA",
-      "adresse": "RUE VILLARS 59220 DENAIN",
-      "siret": "75150635300026",
-      "implantationCommuneInsee": "59172",
-      "implantationCommuneNom": "Denain",
-      "distanceKm": 17.4,
-      "gestionnaire": "Commune de Denain",
-      "collecteur": "culture",
-      "latitude": 50.325537848,
-      "longitude": 3.3867068359,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75150635300026"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75150635300026"
         }
       ]
     },

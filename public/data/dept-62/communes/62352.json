@@ -257,31 +257,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62352-point-justice-herlin-le-sec-62436",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Point-justice Herlin-le-sec",
-      "adresse": "62130 Herlin-le-Sec",
-      "implantationCommuneInsee": "62436",
-      "implantationCommuneNom": "Herlin-le-Sec",
-      "distanceKm": 3.9,
-      "siteWeb": "https://www.ternoiscom.fr/index.php/point-justice/",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3544,
-      "longitude": 2.3318,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-62352-sirene-mobilite-97749124000015",
       "categorie": "Mobilité",
       "type": "garage",
@@ -669,6 +644,31 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62352-decheterie-de-ramecourt-62686",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Ramecourt",
+      "adresse": "62130 Ramecourt",
+      "implantationCommuneInsee": "62686",
+      "implantationCommuneNom": "Ramecourt",
+      "distanceKm": 5,
+      "gestionnaire": "CC du Ternois",
+      "collecteur": "decheteries",
+      "latitude": 50.368594,
+      "longitude": 2.312043,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8939339780"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8939339780"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-62352-sirene-commerce-81973158900027",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
@@ -1007,8 +1007,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Le Cyrano",
-      "nomCommercial": "Le Cyrano",
+      "nom": "LE CYRANO",
+      "nomCommercial": "LE CYRANO",
       "raisonSociale": "CLOTHILDE PETIT (PETIT) (LE CYRANO)",
       "adresse": "LE CYRANO 35 RUE HOUBART 62270 FREVENT",
       "siret": "97969224100016",
@@ -1057,6 +1057,44 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/12765806135"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12278716314"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-62352-sirene-sante-81294193800027",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "La Pharmacie de Frevent",
+      "adresse": "38-40 38 RUE DE DOULLENS 62270 FREVENT",
+      "siret": "81294193800027",
+      "implantationCommuneInsee": "62361",
+      "implantationCommuneNom": "Frévent",
+      "distanceKm": 5.4,
+      "gestionnaire": "LA PHARMACIE DE FREVENT",
+      "collecteur": "sante",
+      "latitude": 50.2764633219099,
+      "longitude": 2.29027843924529,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81294193800027"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81294193800027"
+        }
+      ],
+      "telephone": "03 21 03 65 08",
+      "phoneSources": [
+        {
+          "telephone": "03 21 03 65 08",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:22.184229+00:00"
         }
       ]
     },
@@ -1453,64 +1491,28 @@
       ]
     },
     {
-      "idService": "sante-prox-62352-ameli-cabinet-62361-62361-105a",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr JEROME NICOLLE (Médecin Généraliste)",
-      "adresse": "105A RUE DE, 62270, Frévent",
-      "implantationCommuneInsee": "62361",
-      "implantationCommuneNom": "Frévent",
-      "distanceKm": 6.1,
-      "telephone": "03 21 03 65 08",
-      "gestionnaire": "Commune de Frévent",
-      "collecteur": "sante",
-      "latitude": 50.27,
-      "longitude": 2.2905,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62352-ameli-pharma-62361-la-pharmacie-de-frevent-38-rue-de-doullens-62270-frevent",
+      "idService": "sante-prox-62352-finess-620011320",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
       "nom": "La Pharmacie de Frevent",
-      "adresse": "38 RUE DE DOULLENS, 62270, Frévent",
-      "siret": "81294193800027",
-      "implantationCommuneInsee": "62361",
-      "implantationCommuneNom": "Frévent",
+      "adresse": "38 Rue de Doullens, 62270, Blangerval-Blangermont",
+      "implantationCommuneInsee": "62137",
+      "implantationCommuneNom": "Blangerval-Blangermont",
       "distanceKm": 6.1,
-      "telephone": "03 21 03 65 08",
-      "gestionnaire": "Commune de Frévent",
+      "gestionnaire": "Commune de Blangerval-Blangermont",
       "collecteur": "sante",
-      "latitude": 50.27,
-      "longitude": 2.2905,
+      "latitude": 50.3258,
+      "longitude": 2.2198,
       "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
       },
       "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81294193800027"
-        },
         {
           "type": "finess",
           "id": "620011320",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1707,34 +1709,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-62352-sirene-commerce-53388209800023",
-      "categorie": "Commerces de proximité",
-      "type": "tabac_presse",
-      "sousType": "Tabac / Presse",
-      "nom": "LA CHALANDISE",
-      "nomCommercial": "LA CHALANDISE",
-      "raisonSociale": "SANDRINE FAUQUEMBERGUES (REGNIER) (EI FAUQUEMBERGUE SANDRINE)",
-      "adresse": "45 RUE DE CANTERAINE 62130 SAINT-POL-SUR-TERNOISE",
-      "siret": "53388209800023",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 6.2,
-      "gestionnaire": "SANDRINE FAUQUEMBERGUES (REGNIER) (EI FAUQUEMBERGUE SANDRINE)",
-      "collecteur": "commerces",
-      "latitude": 50.3761013210386,
-      "longitude": 2.33370330696087,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53388209800023"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53388209800023"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62352-osm-commerce-62767-au-traditionnel-node-12590037818",
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
@@ -1783,6 +1757,39 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/6468513099"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62352-dechetterie-de-frevent-62361",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Frévent",
+      "adresse": "62270 Frévent",
+      "implantationCommuneInsee": "62361",
+      "implantationCommuneNom": "Frévent",
+      "distanceKm": 6.7,
+      "telephone": "03 21 47 14 95",
+      "siteWeb": "https://www.ternoiscom.fr/index.php/decheterie/",
+      "horaires": [
+        "Apr-Sep Tu-Sa 09:00-12:00,14:00-18:00",
+        "Oct-Mar Tu-Sa 08:30-12:00,13:30-17:00",
+        "Mo,Su off"
+      ],
+      "horairesTexte": "Apr-Sep Tu-Sa 09:00-12:00,14:00-18:00; Oct-Mar Tu-Sa 08:30-12:00,13:30-17:00; Mo,Su off",
+      "gestionnaire": "Communauté de Communes du Ternois",
+      "collecteur": "decheteries",
+      "latitude": 50.264362,
+      "longitude": 2.288646,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/453019682"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/453019682"
         }
       ]
     },
@@ -1865,6 +1872,38 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99184136200023"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62352-atre62-ressourcerie-magasin-fruges-62367",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Atre62 - Ressourcerie - Magasin Fruges",
+      "adresse": "62130 Gauchin-Verloingt",
+      "implantationCommuneInsee": "62367",
+      "implantationCommuneNom": "Gauchin-Verloingt",
+      "distanceKm": 6.8,
+      "telephone": "03 21 03 40 76",
+      "siteWeb": "https://www.atre62.fr/content/13-nos-magasins",
+      "horaires": [
+        "Mo-Sa 09:00-12:00,14:00-17:00",
+        "Tu,Th,Fr off"
+      ],
+      "horairesTexte": "Mo-Sa 09:00-12:00,14:00-17:00; Tu,Th,Fr off",
+      "gestionnaire": "CC du Ternois",
+      "collecteur": "decheteries",
+      "latitude": 50.382958,
+      "longitude": 2.330399,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12187967248"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12187967248"
         }
       ]
     },
@@ -1954,7 +1993,9 @@
       "sousType": "Fromagerie / Crémerie",
       "nom": "Pré Carré",
       "nomCommercial": "Pré Carré",
+      "raisonSociale": "QUENTIN OTRZONSEK (LE PRE CARRE)",
       "adresse": "62130, Saint-Pol-sur-Ternoise",
+      "siret": "99335297000020",
       "implantationCommuneInsee": "62767",
       "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
       "distanceKm": 6.9,
@@ -1975,6 +2016,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13691910310"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99335297000020"
         }
       ]
     },
@@ -2121,57 +2166,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62352-decheterie-de-gouy-en-ternois-62381",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Gouy-en-ternois",
-      "adresse": "Route de Maizières, 62127 Gouy-en-Ternois",
-      "implantationCommuneInsee": "62381",
-      "implantationCommuneNom": "Gouy-en-Ternois",
-      "distanceKm": 7.6,
-      "gestionnaire": "Syndicat Mixte de la Région d'Avesnes le Comte",
-      "collecteur": "decheteries",
-      "latitude": 50.324,
-      "longitude": 2.41257,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62352-decheterie-de-st-pol-sur-ternoise-62767",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de St Pol sur Ternoise",
-      "adresse": "Rte D ostreville, 62130 Saint-Pol-sur-Ternoise",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 7.6,
-      "telephone": "03 21 41 61 85",
-      "gestionnaire": "Communauté de communes du Ternois",
-      "collecteur": "decheteries",
-      "latitude": 50.3857,
-      "longitude": 2.34975,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-62352-brigade-de-gendarmerie-saint-pol-sur-ternoise-62767",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -2184,59 +2178,6 @@
       "telephone": "03 21 03 12 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
       "collecteur": "gendarmerie",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-62352-police-municipale-saint-pol-sur-ternoise-62767",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Saint-Pol-sur-Ternoise",
-      "adresse": "Rue Oscar-Ricque 62130 Saint-Pol-sur-Ternoise",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 7.8,
-      "collecteur": "gendarmerie",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62352-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-saint-pol-sur-ternoise-62767",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Saint-Pol-sur-Ternoise",
-      "adresse": "12 rue du 8 mai 1945 62130 Saint-Pol-sur-Ternoise",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 7.8,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi : 09h00 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.3876,
       "longitude": 2.3517,
       "source": {
@@ -2267,95 +2208,6 @@
       ],
       "gestionnaire": "Commune de Saint-Pol-sur-Ternoise",
       "collecteur": "france-services",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62352-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-saint-pol-sur-ternoise-62767",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Saint-Pol-sur-Ternoise",
-      "adresse": "1 rue des Procureurs ADEFI 62130 Saint-Pol-sur-Ternoise",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 7.8,
-      "telephone": "03 21 03 26 10",
-      "siteWeb": "https://www.adefi-ml.com/",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62352-service-de-gestion-comptable-sgc-saint-pol-sur-ternoise-62767",
-      "categorie": "Service public & France Services",
-      "type": "finances_publiques",
-      "nom": "Service de gestion comptable (SGC) - Saint-Pol-sur-Ternoise",
-      "adresse": "9 place François Mitterand 62166 Saint-Pol-sur-Ternoise Cedex",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 7.8,
-      "telephone": "03 21 03 00 21",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mercredi : 08h30 - 12h30",
-        "Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62352-service-des-impots-des-particuliers-sip-antenne-saint-pol-sur-ternoise-62767",
-      "categorie": "Service public & France Services",
-      "type": "finances_publiques",
-      "nom": "Service des impôts des particuliers (SIP) - Antenne - Saint-Pol-sur-Ternoise",
-      "adresse": "Place François-Mitterrand 62130 Saint-Pol-sur-Ternoise",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 7.8,
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mardi : 08h30 - 12h15 / 13h30 - 15h30",
-        "Jeudi au Vendredi : 08h30 - 12h15 / 13h30 - 15h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.3876,
       "longitude": 2.3517,
       "source": {
@@ -2611,32 +2463,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80970372100021"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62352-decheterie-d-auxi-le-chateau-62060",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Auxi-le-chateau",
-      "adresse": "Rue Du pont rouge, 62390 Auxi-le-Château",
-      "implantationCommuneInsee": "62060",
-      "implantationCommuneNom": "Auxi-le-Château",
-      "distanceKm": 16.7,
-      "telephone": "03 21 03 63 07",
-      "gestionnaire": "Communauté de communes du Ternois",
-      "collecteur": "decheteries",
-      "latitude": 50.2266,
-      "longitude": 2.12594,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },

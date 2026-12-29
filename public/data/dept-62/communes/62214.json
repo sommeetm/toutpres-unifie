@@ -40,6 +40,36 @@
       ]
     },
     {
+      "idService": "mairie-62214-mairie-de-carly",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Carly",
+      "adresse": "62830 Carly",
+      "implantationCommuneInsee": "62214",
+      "implantationCommuneNom": "Carly",
+      "distanceKm": 0,
+      "telephone": "03 21 33 58 45",
+      "horaires": [
+        "Mo-We 13:30-16:30",
+        "Th 13:30-18:30"
+      ],
+      "gestionnaire": "Commune de Carly",
+      "collecteur": "mairies",
+      "latitude": 50.6523925,
+      "longitude": 1.702315,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/243792905"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/243792905"
+        }
+      ]
+    },
+    {
       "idService": "finess:620035485",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -433,6 +463,12 @@
       "implantationCommuneNom": "Hesdin-l'Abbé",
       "distanceKm": 2.2,
       "telephone": "03 21 83 22 69",
+      "horaires": [
+        "Mo-Fr 09:00-12:00,14:00-19:00",
+        "Sa 09:00-12:30",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:30; Su off",
       "gestionnaire": "PHARMACIE D'HESDIN L'ABBE",
       "collecteur": "sante",
       "latitude": 50.6688,
@@ -443,12 +479,16 @@
       },
       "sources": [
         {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93821812000013"
+        },
+        {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93821812000013"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7756604393"
         }
       ]
     },
@@ -921,40 +961,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62214-sirene-sante-90154597000013",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Nouvelle de Samer",
-      "adresse": "150 GRAND PLACE DU MARECHAL FOCH 62830 SAMER",
-      "siret": "90154597000013",
-      "implantationCommuneInsee": "62773",
-      "implantationCommuneNom": "Samer",
-      "distanceKm": 3.1,
-      "gestionnaire": "PHARMACIE NOUVELLE DE SAMER",
-      "collecteur": "sante",
-      "latitude": 50.639213997,
-      "longitude": 1.7448520514,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90154597000013"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90154597000013"
-        }
-      ],
-      "telephone": "03 21 33 50 43",
-      "phoneSources": [
-        {
-          "telephone": "03 21 33 50 43",
-          "source": "ameli",
-          "enrichedAt": "2026-12-28T20:33:34.797283+00:00"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-62214-11670A-62773",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -1253,7 +1259,7 @@
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
-      "nom": "Déco Fleurs",
+      "nom": "DECO'FLEURS SAMER",
       "nomCommercial": "Déco Fleurs",
       "raisonSociale": "DECO'FLEURS SAMER",
       "adresse": "49 PL DU MARECHAL FOCH 62830 SAMER",
@@ -1285,8 +1291,8 @@
       "categorie": "Commerces de proximité",
       "type": "boucherie",
       "sousType": "Boucherie",
-      "nom": "Maison Boucher",
-      "nomCommercial": "Maison Boucher",
+      "nom": "MAISON BOUCHER",
+      "nomCommercial": "MAISON BOUCHER",
       "raisonSociale": "SARL LOUCHEZ",
       "adresse": "89 PL MARECHAL FOCH 62830 SAMER",
       "siret": "50863127200012",
@@ -1453,8 +1459,18 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2021-11-01"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/837917612",
+          "url": "https://www.openstreetmap.org/way/837917612",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "06 66 41 68 02"
     },
     {
       "idService": "tourisme-prox-62214-dt-https-data-datatourisme-fr-14-c8720c9e-82b8-3879-8e7b-391fd62adf33",
@@ -1629,32 +1645,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62214-ameli-cabinet-62773-62773-108-simone-veil",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (4 Praticiens : Dr GUILLAUME CHEVAILLIER, Dr THOMAS REMY, Dr NATHALIE BLANQUART-POYER…)",
-      "adresse": "108 RUE SIMONE VEIL, 62830, Samer",
-      "implantationCommuneInsee": "62773",
-      "implantationCommuneNom": "Samer",
-      "distanceKm": 4.1,
-      "telephone": "06 78 57 61 45",
-      "gestionnaire": "Commune de Samer",
-      "collecteur": "sante",
-      "latitude": 50.6328,
-      "longitude": 1.7541,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62214-maison-sante-62773-62773-108-simone-veil",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -1728,6 +1718,31 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62214-decheterie-de-isques-62474",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Isques",
+      "adresse": "62360 Isques",
+      "implantationCommuneInsee": "62474",
+      "implantationCommuneNom": "Isques",
+      "distanceKm": 4.1,
+      "gestionnaire": "CA du Boulonnais",
+      "collecteur": "decheteries",
+      "latitude": 50.673148,
+      "longitude": 1.658976,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12903544678"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12903544678"
         }
       ]
     },
@@ -2133,29 +2148,7 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84791753100018"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-62214-osm-commerce-62235-boucherie-charcuterie-veniel-way-243746195",
-      "categorie": "Commerces de proximité",
-      "type": "charcuterie",
-      "sousType": "Charcuterie / Traiteur",
-      "nom": "Boucherie charcuterie Véniel",
-      "nomCommercial": "Boucherie charcuterie Véniel",
-      "adresse": "62360, Condette",
-      "implantationCommuneInsee": "62235",
-      "implantationCommuneNom": "Condette",
-      "distanceKm": 6.2,
-      "gestionnaire": "Commune de Condette",
-      "collecteur": "commerces",
-      "latitude": 50.6511355,
-      "longitude": 1.6240895,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/243746195"
-      },
-      "sources": [
+        },
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/243746195"
@@ -2548,6 +2541,39 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62214-dechetterie-intercommunale-de-desvres-62268",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie Intercommunale de Desvres",
+      "adresse": "11 Rue du Rossignol, 62240 Desvres",
+      "implantationCommuneInsee": "62268",
+      "implantationCommuneNom": "Desvres",
+      "distanceKm": 7.3,
+      "telephone": "03 21 33 39 86",
+      "siteWeb": "https://www.cc-desvressamer.fr/structures/dechetterie/",
+      "horaires": [
+        "Mo-Sa 09:00-12:00,14:00-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "Communauté de Communes de Desvres-Samer",
+      "collecteur": "decheteries",
+      "latitude": 50.668696,
+      "longitude": 1.81299,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1060881349"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1060881349"
+        }
+      ]
+    },
+    {
       "idService": "decheterie-prox-62214-decheterie-de-longfosse-62524",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -2764,32 +2790,6 @@
       "telephone": "07 50 28 78 26"
     },
     {
-      "idService": "decheterie-prox-62214-decheterie-de-saint-leonard-62755",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Saint-leonard",
-      "adresse": "Zi de la Liane Rue Bleriot, 62360 Saint-Léonard",
-      "implantationCommuneInsee": "62755",
-      "implantationCommuneNom": "Saint-Léonard",
-      "distanceKm": 8.1,
-      "telephone": "03 21 92 31 31",
-      "gestionnaire": "Communauté d'agglomération du Boulonnais",
-      "collecteur": "decheteries",
-      "latitude": 50.6953,
-      "longitude": 1.61371,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62214-sirene-commerce-50238061100025",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -2814,6 +2814,38 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50238061100025"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62214-dechetterie-de-saint-martin-boulogne-62908",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Saint-Martin-Boulogne",
+      "adresse": "Rue de l'Hippodrome, 62360 La Capelle-lès-Boulogne",
+      "implantationCommuneInsee": "62908",
+      "implantationCommuneNom": "La Capelle-lès-Boulogne",
+      "distanceKm": 8.2,
+      "telephone": "03 21 80 26 27",
+      "siteWeb": "https://www.agglo-boulonnais.fr/a-votre-service/dechets/les-dechetteries",
+      "horaires": [
+        "Mo-Sa 07:45-18:45",
+        "Su 08:00-11:45"
+      ],
+      "horairesTexte": "Mo-Sa 07:45-18:45; Su 08:00-11:45",
+      "gestionnaire": "CA du Boulonnais",
+      "collecteur": "decheteries",
+      "latitude": 50.728976,
+      "longitude": 1.682442,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/667722505"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/667722505"
         }
       ]
     },
@@ -2848,32 +2880,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62214-decheterie-de-saint-martin-boulogne-62758",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Saint-martin-boulogne",
-      "adresse": "Zi Inquetrie Rue Louis Lumiere, 62280 Saint-Martin-Boulogne",
-      "implantationCommuneInsee": "62758",
-      "implantationCommuneNom": "Saint-Martin-Boulogne",
-      "distanceKm": 8.4,
-      "telephone": "03 21 80 26 27",
-      "gestionnaire": "Communauté d'agglomération du Boulonnais",
-      "collecteur": "decheteries",
-      "latitude": 50.7294,
-      "longitude": 1.6726,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -3363,6 +3369,14 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/07575173500087"
         }
+      ],
+      "telephone": "03 21 31 05 19",
+      "phoneSources": [
+        {
+          "telephone": "03 21 31 05 19",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:15.047188+00:00"
+        }
       ]
     },
     {
@@ -3393,32 +3407,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-62214-osm-commerce-62160-philippe-olivier-node-5378277124",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "Philippe Olivier",
-      "nomCommercial": "Philippe Olivier",
-      "adresse": "12 Rue Adolphe Thiers, 62200, Boulogne-sur-Mer",
-      "implantationCommuneInsee": "62160",
-      "implantationCommuneNom": "Boulogne-sur-Mer",
-      "distanceKm": 10.4,
-      "gestionnaire": "Commune de Boulogne-sur-Mer",
-      "collecteur": "commerces",
-      "latitude": 50.7235265,
-      "longitude": 1.6060714,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5378277124"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5378277124"
-        }
-      ]
-    },
-    {
       "idService": "culture-prox-62214-sirene-cinema-32112778900089",
       "categorie": "Culture",
       "type": "cinema",
@@ -3441,35 +3429,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32112778900089"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62214-conseil-de-prud-hommes-de-boulogne-sur-mer-62160",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Conseil de prud'hommes de Boulogne-sur-Mer",
-      "adresse": "62200 Boulogne-sur-Mer",
-      "implantationCommuneInsee": "62160",
-      "implantationCommuneNom": "Boulogne-sur-Mer",
-      "distanceKm": 11,
-      "telephone": "03 21 30 86 46",
-      "siteWeb": "https://www.justice.fr/fiche/saisir-conseil-prud-hommes-cph",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.7303,
-      "longitude": 1.6062,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
         }
       ]
     },
@@ -3500,31 +3459,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62214-decheterie-de-camiers-62201",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Decheterie de Camiers",
-      "adresse": "Rue de l'église, 62176 Camiers",
-      "implantationCommuneInsee": "62201",
-      "implantationCommuneNom": "Camiers",
-      "distanceKm": 12.6,
-      "gestionnaire": "Communauté de Communes Mer et Terre d'Opale",
-      "collecteur": "decheteries",
-      "latitude": 50.5621,
-      "longitude": 1.6157,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -3605,45 +3539,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-62214-dt-https-data-datatourisme-fr-28-250bda78-7814-3a76-a06d-396e46f9b488",
-      "categorie": "Tourisme",
-      "family": "activite",
-      "type": "visite_guidee",
-      "sousType": "Visite guidée",
-      "nom": "Visite guidée - crimes & faits divers au touquet-paris-plage (à pied)",
-      "nomCommercial": "Visite guidée - crimes & faits divers au touquet-paris-plage (à pied)",
-      "nomVerifie": true,
-      "description": "Mardi 2 mars 2027 à 18h15 Quelques années après la guerre, on aperçoit un espion en haut du phare… Qui était-il ? Sur les traces des énigmes et intrigues qui ont défrayé la chronique au Touquet-Paris-Plage, stupeur et angoisse vous guettent. Tremblant d'effroi avec notre lampe-torche, partons sur les pas des sombres personnages et des faits non élucidés qui ont fait frémir les bonnes gens. Inscription obligatoire (à l'Office de Tourisme ou en ligne) À partir de 7 € - Environ 1h30 à pied (Prévoir une lampe torche) Jauge limitée Rendez-vous : Maison des Phares, square Paul François Rivet Sur réservation au 03 21 06 72 00 Animé par le Pôle Patrimoine & Nature du Touquet&Co NOUVEAU La station est heureuse de vous proposer un programme de fidélité, 100% gratuit, ouvert à tous et pour toute la famille ! Que voussoyez « Résident(e)s » ou « Amis du Touquet », ce programme de fidélité est fait pour vous ! En savoir plus",
-      "adresse": "Avenue des phares",
-      "implantationCommuneInsee": "62826",
-      "implantationCommuneNom": "Le Touquet-Paris-Plage",
-      "distanceKm": 17.1,
-      "telephone": "03 21 06 72 00",
-      "siteWeb": null,
-      "statutActivite": "ouvert",
-      "niveauConfiance": "elevee",
-      "dateDerniereVerification": "2026-12-28",
-      "collecteur": "tourisme",
-      "latitude": 50.524047,
-      "longitude": 1.591086,
-      "source": {
-        "type": "datatourisme",
-        "id": "https://data.datatourisme.fr/28/250bda78-7814-3a76-a06d-396e46f9b488",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
-        "dateConsultation": "2026-12-28",
-        "dateMiseAJour": "2022-01-24"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "id": "https://data.datatourisme.fr/28/250bda78-7814-3a76-a06d-396e46f9b488",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
-          "dateConsultation": "2026-12-28",
-          "dateMiseAJour": "2022-01-24"
         }
       ]
     },

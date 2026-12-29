@@ -35,6 +35,10 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/246908532"
         }
       ]
     },
@@ -143,6 +147,45 @@
       ]
     },
     {
+      "idService": "commerce-prox-62129-osm-commerce-62080-carrefour-market-way-226305416",
+      "categorie": "Commerces de proximité",
+      "type": "epicerie",
+      "sousType": "Épicerie / Supérette",
+      "nom": "Carrefour Market",
+      "nomCommercial": "Carrefour Market",
+      "raisonSociale": "JFG DISTRIB",
+      "adresse": "62450, Bapaume",
+      "siret": "88795121800023",
+      "implantationCommuneInsee": "62080",
+      "implantationCommuneNom": "Bapaume",
+      "distanceKm": 2,
+      "telephone": "03 21 24 11 81",
+      "siteWeb": "https://www.carrefour.fr/magasin/market-bapaume",
+      "horaires": [
+        "Mo-Sa 08:30-19:30",
+        "Su 09:00-12:30"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-19:30; Su 09:00-12:30",
+      "gestionnaire": "Commune de Bapaume",
+      "collecteur": "commerces",
+      "latitude": 50.107582,
+      "longitude": 2.8454785,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/226305416"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/226305416"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88795121800023"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-62129-osm-commerce-62080-aldi-node-12554056707",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
@@ -171,45 +214,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/12554056707"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-62129-sirene-commerce-88795121800023",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "Carrefour Market",
-      "nomCommercial": "Carrefour Market",
-      "raisonSociale": "JFG DISTRIB",
-      "adresse": "RUE DES FRERES DAVION 62450 BAPAUME",
-      "siret": "88795121800023",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 2.1,
-      "telephone": "03 21 24 11 81",
-      "siteWeb": "https://www.carrefour.fr/magasin/market-bapaume",
-      "horaires": [
-        "Mo-Sa 08:30-19:30",
-        "Su 09:00-12:30"
-      ],
-      "horairesTexte": "Mo-Sa 08:30-19:30; Su 09:00-12:30",
-      "gestionnaire": "JFG DISTRIB",
-      "collecteur": "commerces",
-      "latitude": 50.107322695,
-      "longitude": 2.8458974817,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88795121800023"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88795121800023"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/226305416"
         }
       ]
     },
@@ -244,8 +248,9 @@
       "telephone": "03 21 24 11 81",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 24 11 81",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:28.504782+00:00"
         }
       ]
     },
@@ -592,29 +597,7 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89329274800025"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62129-sirene-sante-92970721400011",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "SELARL du Docteur Metier Nicolas",
-      "adresse": "16 RUE DU FAUBOURG D'ARRAS 62450 BAPAUME",
-      "siret": "92970721400011",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 2.5,
-      "gestionnaire": "SELARL DU DOCTEUR METIER NICOLAS",
-      "collecteur": "sante",
-      "latitude": 50.1041505346756,
-      "longitude": 2.84898314460286,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92970721400011"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92970721400011"
@@ -961,24 +944,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62129-decheterie-de-bapaume-62080",
+      "idService": "decheterie-prox-62129-dechetterie-de-bapaume-62080",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bapaume",
-      "adresse": "Rte De douai, 62450 Bapaume",
+      "nom": "Déchetterie de Bapaume",
+      "adresse": "Rue de Douai, 62450 Bapaume",
       "implantationCommuneInsee": "62080",
       "implantationCommuneNom": "Bapaume",
       "distanceKm": 2.7,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/bapaume/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.1094,
-      "longitude": 2.85794,
+      "latitude": 50.109367,
+      "longitude": 2.857916,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/674295676"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/674295676"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1095,32 +1090,6 @@
       "implantationCommuneNom": "Bapaume",
       "distanceKm": 3,
       "telephone": "03 21 58 93 33",
-      "gestionnaire": "Commune de Bapaume",
-      "collecteur": "sante",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62129-ameli-cabinet-62080-62080-18-marcellin-gaudefroy",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr KING-FRANK TSOBGNY SIWE (Médecin Généraliste)",
-      "adresse": "18 RUE MARCELLIN GAUDEFROY, 62450, Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 3,
-      "telephone": "03 91 20 21 98",
       "gestionnaire": "Commune de Bapaume",
       "collecteur": "sante",
       "latitude": 50.1018,
@@ -1274,67 +1243,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 07 04 28",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:33.774608+00:00"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62129-agence-france-travail-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail BAPAUME",
-      "adresse": "6 Rue de Douai 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 3,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62129-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Bapaume",
-      "adresse": "36 place Faidherbe 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 3,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:28.729903+00:00"
         }
       ]
     },
@@ -1626,6 +1536,31 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62129-la-ressourcerie-air-62306",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "La Ressourcerie AIR",
+      "adresse": "21 Route Nationale, 62121 Ervillers",
+      "implantationCommuneInsee": "62306",
+      "implantationCommuneNom": "Ervillers",
+      "distanceKm": 4.6,
+      "gestionnaire": "CC du Sud Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.161535,
+      "longitude": 2.822659,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/307775741"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/307775741"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-62129-osm-mobilite-62248-courcelles-le-comte-node-8308352643",
       "categorie": "Mobilité",
       "type": "gare",
@@ -1756,49 +1691,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62129-decheterie-de-bucquoy-62181",
+      "idService": "decheterie-prox-62129-dechetterie-de-bucquoy-62181",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bucquoy",
+      "nom": "Déchetterie de Bucquoy",
       "adresse": "Departementale n°12, 62116 Bucquoy",
       "implantationCommuneInsee": "62181",
       "implantationCommuneNom": "Bucquoy",
       "distanceKm": 8.1,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/bucquoy/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.1495,
-      "longitude": 2.72024,
+      "latitude": 50.149626,
+      "longitude": 2.720039,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1047728196"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62129-decheterie-d-ecoust-saint-mein-62285",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Ecoust-saint-mein",
-      "adresse": "Rue de Bullecourt, 62128 Écoust-Saint-Mein",
-      "implantationCommuneInsee": "62285",
-      "implantationCommuneNom": "Écoust-Saint-Mein",
-      "distanceKm": 8.4,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.1767,
-      "longitude": 2.90248,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1047728196"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1939,6 +1861,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44035037900044"
+        }
+      ],
+      "telephone": "03 21 50 74 40",
+      "phoneSources": [
+        {
+          "telephone": "03 21 50 74 40",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T00:36:28.827477+00:00"
         }
       ]
     },
@@ -2542,8 +2472,9 @@
       "telephone": "03 21 23 30 00",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 23 30 00",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:28.845083+00:00"
         }
       ]
     },

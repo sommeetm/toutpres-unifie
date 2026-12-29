@@ -37,6 +37,10 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/247577480"
         }
       ]
     },
@@ -324,15 +328,25 @@
           "id": "93098409100023",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93098409100023",
           "dateConsultation": "2026-12-28"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/259444843",
+          "url": "https://www.openstreetmap.org/way/259444843",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "09 52 00 97 00"
     },
     {
       "idService": "commerce-prox-62253-sirene-commerce-31748164600014",
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
-      "nom": "Au Panier Fleuri",
+      "nom": "AU PANIER FLEURI",
       "nomCommercial": "Au Panier Fleuri",
       "raisonSociale": "AU PANIER FLEURI",
       "adresse": "HAMEAU DE L ARBRET 17 ROUTE NATIONALE 62158 BAVINCOURT",
@@ -418,6 +432,47 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62253-dechetterie-de-pas-en-artois-62649",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Pas-en-artois",
+      "adresse": "Rue De verdun, 62760 Pas-en-Artois",
+      "implantationCommuneInsee": "62649",
+      "implantationCommuneNom": "Pas-en-Artois",
+      "distanceKm": 5.2,
+      "telephone": "07 71 92 17 52",
+      "siteWeb": "https://smirtom-ppn.fr/1-infos-pratiques/18-les-decheteries.html",
+      "horaires": [
+        "Tu,Th,Fr 09:00-12:00",
+        "Apr-Sep Mo,Tu,Th,Fr 14:00-18:00",
+        "Apr-Sep Sa 09:00-18:00",
+        "Oct-Mar Mo,Tu,Th,Fr 14:00-17:00",
+        "Oct-Mar Sa 10:00-17:00",
+        "We,Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Tu,Th,Fr 09:00-12:00; Apr-Sep Mo,Tu,Th,Fr 14:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Mo,Tu,Th,Fr 14:00-17:00; Oct-Mar Sa 10:00-17:00; We,Su off; PH off",
+      "gestionnaire": "Smirtom du Plateau Picard Nord",
+      "collecteur": "decheteries",
+      "latitude": 50.160961,
+      "longitude": 2.485388,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4809853986"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4809853986"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-62253-dt-https-data-datatourisme-fr-14-3d2ac029-8c44-37c1-906a-b5c9cdbf643a",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -486,8 +541,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 22 49 23",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:35.141327+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:34.517791+00:00"
         }
       ]
     },
@@ -549,32 +604,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/245665610"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62253-decheterie-pas-en-artois-62649",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie Pas-en-artois",
-      "adresse": "Rue De verdun, 62760 Pas-en-Artois",
-      "implantationCommuneInsee": "62649",
-      "implantationCommuneNom": "Pas-en-Artois",
-      "distanceKm": 5.6,
-      "telephone": "07 71 92 17 52",
-      "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
-      "collecteur": "decheteries",
-      "latitude": 50.1578,
-      "longitude": 2.4835,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -747,8 +776,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Tabac Loto Presse",
-      "nomCommercial": "Tabac Loto Presse",
+      "nom": "TABAC LOTO PRESSE",
+      "nomCommercial": "TABAC LOTO PRESSE",
       "raisonSociale": "ROMAIN BOUTHORS",
       "adresse": "12 GRAND PLACE 62760 PAS-EN-ARTOIS",
       "siret": "50433658700010",
@@ -894,13 +923,17 @@
       "distanceKm": 7.1,
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.2673,
-      "longitude": 2.53254,
+      "latitude": 50.267409,
+      "longitude": 2.532697,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11815803362"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11815803362"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -914,32 +947,6 @@
       "sousType": "Médecin Généraliste",
       "nom": "Cabinet Médical — Dr DOROTHEE GRAS (Médecin Généraliste)",
       "adresse": "340 AVENUE FRANCOIS MITTERRAND, 62810, Avesnes-le-Comte",
-      "implantationCommuneInsee": "62063",
-      "implantationCommuneNom": "Avesnes-le-Comte",
-      "distanceKm": 7.3,
-      "telephone": "03 21 48 99 72",
-      "gestionnaire": "Commune de Avesnes-le-Comte",
-      "collecteur": "sante",
-      "latitude": 50.2688,
-      "longitude": 2.533,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62253-ameli-cabinet-62063-62063-340-francois-mitterand",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr FLORENCE DELGATTE (Médecin Généraliste)",
-      "adresse": "340 AVENUE FRANCOIS MITTERAND, 62810, Avesnes-le-Comte",
       "implantationCommuneInsee": "62063",
       "implantationCommuneNom": "Avesnes-le-Comte",
       "distanceKm": 7.3,
@@ -1004,35 +1011,6 @@
       ],
       "gestionnaire": "Commune de Avesnes-le-Comte",
       "collecteur": "france-services",
-      "latitude": 50.2688,
-      "longitude": 2.533,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62253-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-avesnes-le-comte-62063",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Avesnes-le-Comte",
-      "adresse": "1050 Avenue François-Mitterand 62810 Avesnes-le-Comte",
-      "implantationCommuneInsee": "62063",
-      "implantationCommuneNom": "Avesnes-le-Comte",
-      "distanceKm": 7.3,
-      "telephone": "03 21 41 40 00",
-      "siteWeb": "https://www.mem-artois.fr/",
-      "horaires": [
-        "Jeudi : 14h00 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.2688,
       "longitude": 2.533,
       "source": {
@@ -2075,7 +2053,9 @@
       "sousType": "Charcuterie / Traiteur",
       "nom": "Boucherie-Charcuterie-Traiteur Chez Gaëtan",
       "nomCommercial": "Boucherie-Charcuterie-Traiteur Chez Gaëtan",
+      "raisonSociale": "GAETAN MARQUANT (CHEZ GAETAN)",
       "adresse": "62123, Beaumetz-lès-Loges",
+      "siret": "80538319700029",
       "implantationCommuneInsee": "62097",
       "implantationCommuneNom": "Beaumetz-lès-Loges",
       "distanceKm": 11.9,
@@ -2097,6 +2077,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13006097402"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80538319700029"
         }
       ]
     },
@@ -2663,31 +2647,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62253-point-justice-herlin-le-sec-62436",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Point-justice Herlin-le-sec",
-      "adresse": "62130 Herlin-le-Sec",
-      "implantationCommuneInsee": "62436",
-      "implantationCommuneNom": "Herlin-le-Sec",
-      "distanceKm": 20.3,
-      "siteWeb": "https://www.ternoiscom.fr/index.php/point-justice/",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3544,
-      "longitude": 2.3318,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62253-sirene-sante-26620925300043",
       "categorie": "Santé",
       "type": "hopital",
@@ -2760,36 +2719,6 @@
         }
       ],
       "telephone": "07 88 55 49 63"
-    },
-    {
-      "idService": "sp-fs-prox-62253-agence-france-travail-arras-62041",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail ARRAS",
-      "adresse": "2 Rue de la Symphorine 62000 Arras",
-      "implantationCommuneInsee": "62041",
-      "implantationCommuneNom": "Arras",
-      "distanceKm": 21.1,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.2893,
-      "longitude": 2.7679,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
     },
     {
       "idService": "sp-fs-prox-62253-france-services-arras-62041",

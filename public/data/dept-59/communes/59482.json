@@ -10,31 +10,35 @@
   "lon": 3.0063,
   "services": [
     {
-      "idService": "mairie-59482-mairie-quesnoy-sur-deule",
+      "idService": "mairie-59482-mairie-de-quesnoy-sur-deule",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Quesnoy-sur-Deûle",
-      "adresse": "Place du Général-de-Gaulle 59890 Quesnoy-sur-Deûle",
+      "nom": "Mairie de Quesnoy-sur-Deûle",
+      "adresse": "Place du Général De Gaulle, 59890 Quesnoy-sur-Deûle",
       "implantationCommuneInsee": "59482",
       "implantationCommuneNom": "Quesnoy-sur-Deûle",
       "distanceKm": 0,
       "telephone": "03 20 63 11 88",
       "siteWeb": "https://quesnoysurdeule.fr/fr/",
       "horaires": [
-        "Lundi : 13h30 - 17h30",
-        "Mardi au Vendredi : 08h00 - 12h00 / 13h30 - 17h30",
-        "Samedi : 08h00 - 12h00"
+        "Mo 13:30-17:30",
+        "Tu-Fr 08:00-12:00,13:30-17:30",
+        "Sa 08:00-12:00"
       ],
       "gestionnaire": "Commune de Quesnoy-sur-Deûle",
       "collecteur": "mairies",
-      "latitude": 50.713,
-      "longitude": 3.0063,
+      "latitude": 50.7125575,
+      "longitude": 3.001175,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/123035421"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/123035421"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -78,32 +82,6 @@
       "implantationCommuneNom": "Quesnoy-sur-Deûle",
       "distanceKm": 0,
       "telephone": "03 20 78 91 03",
-      "gestionnaire": "Commune de Quesnoy-sur-Deûle",
-      "collecteur": "sante",
-      "latitude": 50.713,
-      "longitude": 3.0063,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "ameli-cabinet-59482-59482-1-ange-gardien",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (3 Praticiens : Dr JULIEN ANDRIES, Dr YOAN ROSE, Dr SEBASTIEN BOUDART)",
-      "adresse": "1 RUE DE L ANGE GARDIEN, 59890, Quesnoy-sur-Deûle",
-      "implantationCommuneInsee": "59482",
-      "implantationCommuneNom": "Quesnoy-sur-Deûle",
-      "distanceKm": 0,
-      "telephone": "03 20 78 95 56",
       "gestionnaire": "Commune de Quesnoy-sur-Deûle",
       "collecteur": "sante",
       "latitude": 50.713,
@@ -168,6 +146,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38770304400033"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44778179000012"
         }
       ]
     },
@@ -209,6 +191,13 @@
       "implantationCommuneNom": "Quesnoy-sur-Deûle",
       "distanceKm": 0,
       "telephone": "03 20 78 90 70",
+      "siteWeb": "https://www.pharmacie-belle-croix-quesnoy.fr/",
+      "horaires": [
+        "Mo-Fr 08:30-12:30,14:00-20:00",
+        "Sa 08:30-12:30,14:00-17:30",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-20:00; Sa 08:30-12:30,14:00-17:30; Su off",
       "gestionnaire": "Commune de Quesnoy-sur-Deûle",
       "collecteur": "sante",
       "latitude": 50.713,
@@ -223,9 +212,8 @@
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
         {
-          "type": "finess",
-          "id": "590026324",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4349495073"
         },
         {
           "type": "sirene",
@@ -245,6 +233,12 @@
       "implantationCommuneNom": "Quesnoy-sur-Deûle",
       "distanceKm": 0,
       "telephone": "03 20 78 91 52",
+      "horaires": [
+        "Mo-Fr 08:30-12:15,14:00-19:15",
+        "Sa 09:00-12:30",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Fr 08:30-12:15,14:00-19:15; Sa 09:00-12:30; Su off",
       "gestionnaire": "Commune de Quesnoy-sur-Deûle",
       "collecteur": "sante",
       "latitude": 50.713,
@@ -259,39 +253,12 @@
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
         {
-          "type": "finess",
-          "id": "590026290",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4349495071"
         },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90871272200028"
-        }
-      ]
-    },
-    {
-      "idService": "siret:44778179000012",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "SELARL Chir.dentistes Dct Loosen Franck",
-      "adresse": "34 RUE DU GENERAL KOENIG 59890 QUESNOY-SUR-DEULE",
-      "siret": "44778179000012",
-      "implantationCommuneInsee": "59482",
-      "implantationCommuneNom": "Quesnoy-sur-Deûle",
-      "distanceKm": 0,
-      "gestionnaire": "SELARL CHIR.DENTISTES DCT LOOSEN FRANCK",
-      "collecteur": "sante",
-      "latitude": 50.710985389,
-      "longitude": 2.9991375038,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44778179000012"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44778179000012"
         }
       ]
     },
@@ -348,31 +315,6 @@
       ]
     },
     {
-      "idService": "secu-59482-police-municipale-quesnoy-sur-deule",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Quesnoy-sur-Deûle",
-      "adresse": "Place du Général-de-Gaulle 59890 Quesnoy-sur-Deûle",
-      "implantationCommuneInsee": "59482",
-      "implantationCommuneNom": "Quesnoy-sur-Deûle",
-      "distanceKm": 0,
-      "telephone": "03 20 63 11 89",
-      "collecteur": "gendarmerie",
-      "latitude": 50.713,
-      "longitude": 3.0063,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "poste:10937A",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -406,25 +348,39 @@
       ]
     },
     {
-      "idService": "decheterie-sinoe-59482-4228",
+      "idService": "decheterie-59482-dechetterie-de-quesnoy-sur-deule-413725633",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Quesnoy sur Deule",
-      "adresse": "Rue De lille, 59890 Quesnoy-sur-Deûle",
+      "nom": "Déchetterie de Quesnoy-sur-Deûle",
+      "adresse": "Rue de Lille, 59890 Quesnoy-sur-Deûle",
       "implantationCommuneInsee": "59482",
       "implantationCommuneNom": "Quesnoy-sur-Deûle",
       "distanceKm": 0,
       "telephone": "03 20 78 96 39",
-      "gestionnaire": "Nicollin Marquettes lez Lille",
+      "siteWeb": "https://www.lillemetropole.fr/votre-quotidien/vivre-la-mel/gestion-des-dechets/les-decheteries",
+      "horaires": [
+        "Apr-Oct Mo-Sa 07:30-19:00",
+        "Nov-Mar Mo-Sa 07:30-18:00",
+        "Su 08:00-13:00",
+        "Jan 01 off",
+        "May 01 off",
+        "Dec 25 off"
+      ],
+      "horairesTexte": "Apr-Oct Mo-Sa 07:30-19:00; Nov-Mar Mo-Sa 07:30-18:00; Su 08:00-13:00; Jan 01 off; May 01 off; Dec 25 off",
+      "gestionnaire": "Métropole Européenne de Lille",
       "collecteur": "decheteries",
-      "latitude": 50.7049,
-      "longitude": 3.00413,
+      "latitude": 50.704814,
+      "longitude": 3.003949,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/413725633"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/413725633"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -497,8 +453,8 @@
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
-      "nom": "Au Muguet",
-      "nomCommercial": "Au Muguet",
+      "nom": "AU MUGUET",
+      "nomCommercial": "AU MUGUET",
       "raisonSociale": "ARNAUD DELTOUR",
       "adresse": "45 RUE DU MARECHAL FOCH 59890 QUESNOY-SUR-DEULE",
       "siret": "50291618200012",
@@ -845,8 +801,9 @@
       "telephone": "09 62 12 78 72",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "09 62 12 78 72",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:31:00.473381+00:00"
         }
       ]
     },
@@ -904,32 +861,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13421450109"
-        }
-      ]
-    },
-    {
-      "idService": "siret:90768306400014",
-      "categorie": "Mobilité",
-      "type": "garage",
-      "sousType": "Garage / Réparation auto",
-      "nom": "AUTO MECA",
-      "adresse": "33 RUE DU DOCTEUR CALMETTE 59890 QUESNOY-SUR-DEULE",
-      "siret": "90768306400014",
-      "implantationCommuneInsee": "59482",
-      "implantationCommuneNom": "Quesnoy-sur-Deûle",
-      "distanceKm": 0,
-      "gestionnaire": "AUTO MECA",
-      "collecteur": "mobilite",
-      "latitude": 50.709499652,
-      "longitude": 2.9968477356,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90768306400014"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90768306400014"
         }
       ]
     },
@@ -1063,6 +994,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98155794500012"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90768306400014"
         }
       ]
     },
@@ -1176,6 +1111,7 @@
       "sousType": "Garage / Réparation auto",
       "nom": "Point S - Trehout",
       "adresse": "821 Rue de la Prévôté, 59890, Quesnoy-sur-Deûle",
+      "siret": "81521381400016",
       "implantationCommuneInsee": "59482",
       "implantationCommuneNom": "Quesnoy-sur-Deûle",
       "distanceKm": 0,
@@ -1199,6 +1135,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/12412944430"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81521381400016"
         }
       ]
     },
@@ -1232,40 +1172,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/7350889497"
-        }
-      ]
-    },
-    {
-      "idService": "siret:81521381400016",
-      "categorie": "Mobilité",
-      "type": "garage",
-      "sousType": "Garage / Réparation auto",
-      "nom": "TREHOUT",
-      "adresse": "821 RUE DE LA PREVOTE 59890 QUESNOY-SUR-DEULE",
-      "siret": "81521381400016",
-      "implantationCommuneInsee": "59482",
-      "implantationCommuneNom": "Quesnoy-sur-Deûle",
-      "distanceKm": 0,
-      "gestionnaire": "TREHOUT",
-      "collecteur": "mobilite",
-      "latitude": 50.703782588,
-      "longitude": 2.9854936912,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81521381400016"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81521381400016"
-        }
-      ],
-      "telephone": "03 20 21 10 00",
-      "phoneSources": [
-        {
-          "telephone": "03 20 21 10 00",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:28:45.030961+00:00"
         }
       ]
     },
@@ -1404,38 +1310,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-59482-sirene-commerce-33791953400020",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "Au panier vert",
-      "nomCommercial": "Au panier vert",
-      "raisonSociale": "SOCIETE COOPERATIVE AGRICOLE AU PANIER VERT",
-      "adresse": "3862 HAMEAU DE LA CROIX AU BOIS RUE DE MESSINES 59236 FRELINGHIEN",
-      "siret": "33791953400020",
-      "implantationCommuneInsee": "59252",
-      "implantationCommuneNom": "Frelinghien",
-      "distanceKm": 2.8,
-      "gestionnaire": "SOCIETE COOPERATIVE AGRICOLE AU PANIER VERT",
-      "collecteur": "commerces",
-      "latitude": 50.69664234,
-      "longitude": 2.9769217211,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/33791953400020"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/33791953400020"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/2751632934"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-59482-sirene-commerce-33444527700018",
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
@@ -1459,6 +1333,38 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/33444527700018"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59482-sirene-commerce-33791953400020",
+      "categorie": "Commerces de proximité",
+      "type": "epicerie",
+      "sousType": "Épicerie / Supérette",
+      "nom": "SOCIETE COOPERATIVE AGRICOLE AU PANIER VERT",
+      "nomCommercial": "Au panier vert",
+      "raisonSociale": "SOCIETE COOPERATIVE AGRICOLE AU PANIER VERT",
+      "adresse": "3862 HAMEAU DE LA CROIX AU BOIS RUE DE MESSINES 59236 FRELINGHIEN",
+      "siret": "33791953400020",
+      "implantationCommuneInsee": "59252",
+      "implantationCommuneNom": "Frelinghien",
+      "distanceKm": 2.8,
+      "gestionnaire": "SOCIETE COOPERATIVE AGRICOLE AU PANIER VERT",
+      "collecteur": "commerces",
+      "latitude": 50.69664234,
+      "longitude": 2.9769217211,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/33791953400020"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/33791953400020"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2751632934"
         }
       ]
     },
@@ -1511,6 +1417,11 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "id": "590026324",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
     },
@@ -1544,8 +1455,8 @@
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
-      "nom": "Chez Baptiste",
-      "nomCommercial": "Chez Baptiste",
+      "nom": "CHEZ BAPTISTE",
+      "nomCommercial": "CHEZ BAPTISTE",
       "raisonSociale": "CHEZ BAPTISTE",
       "adresse": "63 RUE DE LILLE 59560 COMINES",
       "siret": "10336292700024",
@@ -1634,6 +1545,12 @@
       "implantationCommuneNom": "Wambrechies",
       "distanceKm": 3.2,
       "telephone": "03 20 78 83 21",
+      "horaires": [
+        "Mo-Fr 08:45-12:30,14:00-19:30",
+        "Sa 08:45-13:00",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Fr 08:45-12:30,14:00-19:30; Sa 08:45-13:00; Su off",
       "gestionnaire": "Commune de Wambrechies",
       "collecteur": "sante",
       "latitude": 50.6983,
@@ -1698,6 +1615,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50074731600015"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59611-bibliotheque-ludotheque-way-126666250",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque-Ludothèque",
+      "adresse": "59237, Verlinghem",
+      "implantationCommuneInsee": "59611",
+      "implantationCommuneNom": "Verlinghem",
+      "distanceKm": 3.6,
+      "gestionnaire": "Commune de Verlinghem",
+      "collecteur": "culture",
+      "latitude": 50.6809805,
+      "longitude": 2.995239,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/126666250"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/126666250"
         }
       ]
     },
@@ -1914,14 +1856,14 @@
       ]
     },
     {
-      "idService": "commerce-prox-59482-sirene-commerce-82443787500027",
+      "idService": "commerce-prox-59482-osm-commerce-59636-boulangerie-louise-node-5859181188",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
       "nom": "Boulangerie Louise",
       "nomCommercial": "Boulangerie Louise",
       "raisonSociale": "BOULANGERIE WAMBRECHIES",
-      "adresse": "55 RUE SERE DE RIVIERES 59118 WAMBRECHIES",
+      "adresse": "Avenue de Bondues, 59118, Wambrechies",
       "siret": "82443787500027",
       "implantationCommuneInsee": "59636",
       "implantationCommuneNom": "Wambrechies",
@@ -1933,22 +1875,22 @@
         "Su off"
       ],
       "horairesTexte": "Mo-Sa 06:30-19:30; Su off",
-      "gestionnaire": "BOULANGERIE WAMBRECHIES",
+      "gestionnaire": "Commune de Wambrechies",
       "collecteur": "commerces",
-      "latitude": 50.693572963,
-      "longitude": 3.0538489452,
+      "latitude": 50.6936341,
+      "longitude": 3.0538405,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82443787500027"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5859181188"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82443787500027"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/5859181188"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82443787500027"
         }
       ]
     },
@@ -1957,8 +1899,8 @@
       "categorie": "Commerces de proximité",
       "type": "boucherie",
       "sousType": "Boucherie",
-      "nom": "Henri Boucher",
-      "nomCommercial": "Henri Boucher",
+      "nom": "HENRI BOUCHER",
+      "nomCommercial": "HENRI BOUCHER",
       "raisonSociale": "FRAMEAT",
       "adresse": "85 RUE SERE DE RIVIERES 59118 WAMBRECHIES",
       "siret": "81217027200031",
@@ -1981,32 +1923,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/7193272512"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-59482-osm-commerce-59636-l-epicerie-de-dany-node-13483389995",
-      "categorie": "Commerces de proximité",
-      "type": "charcuterie",
-      "sousType": "Charcuterie / Traiteur",
-      "nom": "L'épicerie de Dany",
-      "nomCommercial": "L'épicerie de Dany",
-      "adresse": "59118, Wambrechies",
-      "implantationCommuneInsee": "59636",
-      "implantationCommuneNom": "Wambrechies",
-      "distanceKm": 4,
-      "gestionnaire": "Commune de Wambrechies",
-      "collecteur": "commerces",
-      "latitude": 50.6936796,
-      "longitude": 3.0539302,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13483389995"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13483389995"
         }
       ]
     },
@@ -2150,31 +2066,6 @@
       ]
     },
     {
-      "idService": "secu-prox-59482-police-municipale-comines-59152",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Comines",
-      "adresse": "66-68 rue d'Hurlupin 59560 Comines",
-      "implantationCommuneInsee": "59152",
-      "implantationCommuneNom": "Comines",
-      "distanceKm": 4.1,
-      "telephone": "03 20 14 58 55",
-      "collecteur": "gendarmerie",
-      "latitude": 50.7496,
-      "longitude": 3.0136,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-59482-caisse-primaire-d-assurance-maladie-cpam-de-lille-douai-accueil-de-comines-59152",
       "categorie": "Service public & France Services",
       "type": "protection_sociale",
@@ -2232,8 +2123,59 @@
       "telephone": "03 20 78 89 00",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 20 78 89 00",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:31:01.046991+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59636-ancienne-malterie-de-la-distillerie-claeyssens-way-193058303",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Ancienne malterie de la distillerie Claeyssens",
+      "adresse": "59118, Wambrechies",
+      "implantationCommuneInsee": "59636",
+      "implantationCommuneNom": "Wambrechies",
+      "distanceKm": 4.3,
+      "gestionnaire": "Commune de Wambrechies",
+      "collecteur": "culture",
+      "latitude": 50.6877327,
+      "longitude": 3.0528401,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/193058303"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/193058303"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59636-espace-gutenberg-node-2622590190",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Gutenberg",
+      "adresse": "59118, Wambrechies",
+      "implantationCommuneInsee": "59636",
+      "implantationCommuneNom": "Wambrechies",
+      "distanceKm": 4.3,
+      "gestionnaire": "Commune de Wambrechies",
+      "collecteur": "culture",
+      "latitude": 50.6880044,
+      "longitude": 3.0530171,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2622590190"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2622590190"
         }
       ]
     },
@@ -2266,41 +2208,15 @@
       ]
     },
     {
-      "idService": "commerce-prox-59482-sirene-commerce-99304277900013",
-      "categorie": "Commerces de proximité",
-      "type": "boucherie",
-      "sousType": "Boucherie",
-      "nom": "BOUCHERIE ORIGINE ET QUALITE",
-      "nomCommercial": "BOUCHERIE ORIGINE ET QUALITE",
-      "raisonSociale": "ORIGINE ET QUALITE",
-      "adresse": "8 RUE DU 11 NOVEMBRE 1918 59118 WAMBRECHIES",
-      "siret": "99304277900013",
-      "implantationCommuneInsee": "59636",
-      "implantationCommuneNom": "Wambrechies",
-      "distanceKm": 4.3,
-      "gestionnaire": "ORIGINE ET QUALITE",
-      "collecteur": "commerces",
-      "latitude": 50.6872224538407,
-      "longitude": 3.05183868840776,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99304277900013"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99304277900013"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-59482-osm-commerce-59636-fromage-madame-way-193058388",
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
       "sousType": "Charcuterie / Traiteur",
       "nom": "Fromage Madame",
       "nomCommercial": "Fromage Madame",
+      "raisonSociale": "FROMAGE MADAME",
       "adresse": "59118, Wambrechies",
+      "siret": "79396945200010",
       "implantationCommuneInsee": "59636",
       "implantationCommuneNom": "Wambrechies",
       "distanceKm": 4.3,
@@ -2317,6 +2233,43 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/193058388"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79396945200010"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59482-osm-commerce-59636-rigaud-et-filles-way-193058424",
+      "categorie": "Commerces de proximité",
+      "type": "boucherie",
+      "sousType": "Boucherie",
+      "nom": "Rigaud et filles",
+      "nomCommercial": "Rigaud et filles",
+      "raisonSociale": "ORIGINE ET QUALITE",
+      "adresse": "8 Rue du 11 Novembre 1918, 59118, Wambrechies",
+      "siret": "99304277900013",
+      "implantationCommuneInsee": "59636",
+      "implantationCommuneNom": "Wambrechies",
+      "distanceKm": 4.3,
+      "siteWeb": "https://www.boucherie-rigaud.fr/",
+      "gestionnaire": "Commune de Wambrechies",
+      "collecteur": "commerces",
+      "latitude": 50.6871618,
+      "longitude": 3.051958,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/193058424"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/193058424"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99304277900013"
         }
       ]
     },
@@ -2440,6 +2393,96 @@
       ]
     },
     {
+      "idService": "culture-prox-59482-osm-culture-59386-bibliotheque-associative-de-wambrechies-node-2659819683",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque associative de Wambrechies",
+      "adresse": "59520, Marquette-lez-Lille",
+      "implantationCommuneInsee": "59386",
+      "implantationCommuneNom": "Marquette-lez-Lille",
+      "distanceKm": 4.5,
+      "horaires": [
+        "We 15:00-17:00",
+        "Fr 17:30-19:00",
+        "Sa-Su 10:00-12:00"
+      ],
+      "horairesTexte": "We 15:00-17:00; Fr 17:30-19:00; Sa-Su 10:00-12:00",
+      "gestionnaire": "Commune de Marquette-lez-Lille",
+      "collecteur": "culture",
+      "latitude": 50.6863939,
+      "longitude": 3.0550441,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2659819683"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2659819683"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59386-ecole-municipale-de-musique-node-2659819813",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "École Municipale de Musique",
+      "adresse": "59520, Marquette-lez-Lille",
+      "implantationCommuneInsee": "59386",
+      "implantationCommuneNom": "Marquette-lez-Lille",
+      "distanceKm": 4.5,
+      "telephone": "03 20 78 81 62",
+      "gestionnaire": "Commune de Marquette-lez-Lille",
+      "collecteur": "culture",
+      "latitude": 50.686459,
+      "longitude": 3.0551924,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2659819813"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2659819813"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59636-musee-de-la-poupee-et-du-jouet-ancien-de-wambrechies-node-2622590194",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Poupée et du Jouet Ancien de Wambrechies",
+      "adresse": "Avenue de Robersart, 59118, Wambrechies",
+      "implantationCommuneInsee": "59636",
+      "implantationCommuneNom": "Wambrechies",
+      "distanceKm": 4.5,
+      "telephone": "03 20 39 69 28",
+      "siteWeb": "http://www.musee-du-jouet-ancien.com/",
+      "horaires": [
+        "We,Su 14:00-18:00",
+        "PH,SH 14:00-18:00",
+        "Dec 25,Jan 01 off"
+      ],
+      "horairesTexte": "We,Su 14:00-18:00; PH,SH 14:00-18:00; Dec 25,Jan 01 off",
+      "gestionnaire": "Commune de Wambrechies",
+      "collecteur": "culture",
+      "latitude": 50.6862474,
+      "longitude": 3.0547615,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2622590194"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2622590194"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-59482-sirene-mobilite-46850115000048",
       "categorie": "Mobilité",
       "type": "station_bus",
@@ -2490,6 +2533,56 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/10312712841"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59482-decheterie-de-wambrechies-59636",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Wambrechies",
+      "adresse": "59118 Wambrechies",
+      "implantationCommuneInsee": "59636",
+      "implantationCommuneNom": "Wambrechies",
+      "distanceKm": 4.8,
+      "gestionnaire": "Métropole Européenne de Lille",
+      "collecteur": "decheteries",
+      "latitude": 50.689129,
+      "longitude": 3.063528,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1293477630"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1293477630"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59356-bibliotheque-de-lompret-node-11740950565",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque de Lompret",
+      "adresse": "59840, Lompret",
+      "implantationCommuneInsee": "59356",
+      "implantationCommuneNom": "Lompret",
+      "distanceKm": 4.8,
+      "gestionnaire": "Commune de Lompret",
+      "collecteur": "culture",
+      "latitude": 50.6708637,
+      "longitude": 2.9895611,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11740950565"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11740950565"
         }
       ]
     },
@@ -2568,6 +2661,32 @@
       "telephone": "03 20 39 28 95"
     },
     {
+      "idService": "commerce-prox-59482-osm-commerce-59457-boucherie-charcuterie-deprez-node-13447732744",
+      "categorie": "Commerces de proximité",
+      "type": "charcuterie",
+      "sousType": "Charcuterie / Traiteur",
+      "nom": "Boucherie charcuterie Deprez",
+      "nomCommercial": "Boucherie charcuterie Deprez",
+      "adresse": "59840, Pérenchies",
+      "implantationCommuneInsee": "59457",
+      "implantationCommuneNom": "Pérenchies",
+      "distanceKm": 4.9,
+      "gestionnaire": "Commune de Pérenchies",
+      "collecteur": "commerces",
+      "latitude": 50.6787182,
+      "longitude": 2.9634209,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13447732744"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13447732744"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59482-sirene-commerce-84919260400015",
       "categorie": "Commerces de proximité",
       "type": "poissonnerie",
@@ -2626,6 +2745,31 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59252-meidatheque-node-925620523",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Méidathèque",
+      "adresse": "59236, Frelinghien",
+      "implantationCommuneInsee": "59252",
+      "implantationCommuneNom": "Frelinghien",
+      "distanceKm": 5.2,
+      "gestionnaire": "Commune de Frelinghien",
+      "collecteur": "culture",
+      "latitude": 50.7123995,
+      "longitude": 2.9327879,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/925620523"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/925620523"
         }
       ]
     },
@@ -2800,6 +2944,14 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26590706300233"
         }
+      ],
+      "telephone": "03 20 39 40 99",
+      "phoneSources": [
+        {
+          "telephone": "03 20 39 40 99",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:31:01.335409+00:00"
+        }
       ]
     },
     {
@@ -2858,6 +3010,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34889442900011"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59152-lys-arena-node-12415300454",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Lys Arena",
+      "adresse": "59560, Comines",
+      "implantationCommuneInsee": "59152",
+      "implantationCommuneNom": "Comines",
+      "distanceKm": 5.7,
+      "gestionnaire": "Commune de Comines",
+      "collecteur": "culture",
+      "latitude": 50.7639866,
+      "longitude": 3.0110105,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12415300454"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12415300454"
         }
       ]
     },
@@ -2943,6 +3120,64 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59152-le-nautilys-node-5525293586",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Le Nautilys",
+      "adresse": "21 Rue Kléber Loquet, 59560, Comines",
+      "implantationCommuneInsee": "59152",
+      "implantationCommuneNom": "Comines",
+      "distanceKm": 5.8,
+      "telephone": "03 20 74 37 40",
+      "siteWeb": "https://www.ville-comines.fr/les-services/le-nautilys",
+      "horaires": [
+        "Mo-Fr 10:00-22:00",
+        "We 10:00-20:00",
+        "Sa 13:00-19:00"
+      ],
+      "horairesTexte": "Mo-Fr 10:00-22:00; We 10:00-20:00; Sa 13:00-19:00",
+      "gestionnaire": "Commune de Comines",
+      "collecteur": "culture",
+      "latitude": 50.764818,
+      "longitude": 3.017028,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5525293586"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5525293586"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59378-theatre-de-verdure-node-2739612885",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre de Verdure",
+      "adresse": "59700, Marcq-en-Barœul",
+      "implantationCommuneInsee": "59378",
+      "implantationCommuneNom": "Marcq-en-Barœul",
+      "distanceKm": 5.8,
+      "gestionnaire": "Commune de Marcq-en-Barœul",
+      "collecteur": "culture",
+      "latitude": 50.6925475,
+      "longitude": 3.0827589,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2739612885"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2739612885"
         }
       ]
     },
@@ -3035,7 +3270,9 @@
       "sousType": "Fromagerie / Crémerie",
       "nom": "L'ami Fromager",
       "nomCommercial": "L'ami Fromager",
+      "raisonSociale": "L'AMI FROMAGER",
       "adresse": "59910, Bondues",
+      "siret": "98189869500011",
       "implantationCommuneInsee": "59090",
       "implantationCommuneNom": "Bondues",
       "distanceKm": 6.1,
@@ -3053,6 +3290,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/9432027111"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98189869500011"
         }
       ]
     },
@@ -3118,6 +3359,121 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59090-bibliotheque-pour-tous-bondues-node-7211681757",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Pour Tous Bondues",
+      "adresse": "59910, Bondues",
+      "implantationCommuneInsee": "59090",
+      "implantationCommuneNom": "Bondues",
+      "distanceKm": 6.2,
+      "telephone": "03 20 23 15 20",
+      "siteWeb": "https://bondues.c3rb.org",
+      "gestionnaire": "Commune de Bondues",
+      "collecteur": "culture",
+      "latitude": 50.7033853,
+      "longitude": 3.0926573,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7211681757"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7211681757"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59090-musee-de-la-resistance-de-bondues-node-5525557120",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la résistance de Bondues",
+      "adresse": "Fort de Bondues, Avenue du Général de Gaulle, 59910, Bondues",
+      "implantationCommuneInsee": "59090",
+      "implantationCommuneNom": "Bondues",
+      "distanceKm": 6.2,
+      "telephone": "03 20 25 94 95",
+      "siteWeb": "https://www.ville-bondues.fr/musee/",
+      "horaires": [
+        "Sep-Jun: 14:00-16:30",
+        "Sep-Jun: Sa[1,3] 14:30-18:00",
+        "Sep-Jun: Su[1,3] 14:30-18:00",
+        "Jul-Aug: 14:00-18:00",
+        "Jul-Aug: Sa-Su off",
+        "Tu off",
+        "PH off"
+      ],
+      "horairesTexte": "Sep-Jun: 14:00-16:30; Sep-Jun: Sa[1,3] 14:30-18:00; Sep-Jun: Su[1,3] 14:30-18:00; Jul-Aug: 14:00-18:00; Jul-Aug: Sa-Su off; Tu off; PH off",
+      "gestionnaire": "Commune de Bondues",
+      "collecteur": "culture",
+      "latitude": 50.6925858,
+      "longitude": 3.0876665,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5525557120"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5525557120"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59482-remed-59386",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Remed",
+      "adresse": "59520 Marquette-lez-Lille",
+      "implantationCommuneInsee": "59386",
+      "implantationCommuneNom": "Marquette-lez-Lille",
+      "distanceKm": 6.3,
+      "gestionnaire": "Métropole Européenne de Lille",
+      "collecteur": "decheteries",
+      "latitude": 50.666748,
+      "longitude": 3.057319,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10238113847"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10238113847"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59656-musee-des-petits-metiers-de-la-ferme-node-12471008670",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée des petits métiers de la ferme",
+      "adresse": "59117, Wervicq-Sud",
+      "implantationCommuneInsee": "59656",
+      "implantationCommuneNom": "Wervicq-Sud",
+      "distanceKm": 6.3,
+      "siteWeb": "https://www.wervicq-sud.com/tourisme/le-musee-des-petits-metiers-de-la-ferme/",
+      "gestionnaire": "Commune de Wervicq-Sud",
+      "collecteur": "culture",
+      "latitude": 50.7645611,
+      "longitude": 3.0447289,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12471008670"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12471008670"
         }
       ]
     },
@@ -3252,6 +3608,32 @@
       ]
     },
     {
+      "idService": "culture-prox-59482-osm-culture-59386-le-musee-de-la-fete-foraine-node-10238113846",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Le Musée de la Fête Foraine",
+      "adresse": "136 Rue Félix Faure, 59520, Marquette-lez-Lille",
+      "implantationCommuneInsee": "59386",
+      "implantationCommuneNom": "Marquette-lez-Lille",
+      "distanceKm": 6.4,
+      "siteWeb": "https://www.museedelafeteforaine.com/",
+      "gestionnaire": "Commune de Marquette-lez-Lille",
+      "collecteur": "culture",
+      "latitude": 50.6661039,
+      "longitude": 3.0585122,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10238113846"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10238113846"
+        }
+      ]
+    },
+    {
       "idService": "sp-fs-prox-59482-france-services-saint-andre-lez-lille-59527",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -3264,39 +3646,6 @@
       "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
         "Lundi au Vendredi : 09h00 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Commune de Saint-André-lez-Lille",
-      "collecteur": "france-services",
-      "latitude": 50.6599,
-      "longitude": 3.0415,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59482-point-justice-en-france-services-de-saint-andre-lez-lille-59527",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "Point-justice en France services de Saint-André-lez-Lille",
-      "adresse": "59350 Saint-André-lez-Lille",
-      "implantationCommuneInsee": "59527",
-      "implantationCommuneNom": "Saint-André-lez-Lille",
-      "distanceKm": 6.4,
-      "telephone": "03 20 21 81 30",
-      "siteWeb": "https://www.cdad-nord.justice.fr",
-      "horaires": [
-        "Lundi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Mardi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Mercredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
       ],
       "gestionnaire": "Commune de Saint-André-lez-Lille",
       "collecteur": "france-services",
@@ -3441,6 +3790,35 @@
       ]
     },
     {
+      "idService": "culture-prox-59482-osm-culture-59328-mediatheque-jules-verne-node-11025741902",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Jules Verne",
+      "adresse": "59130, Lambersart",
+      "implantationCommuneInsee": "59328",
+      "implantationCommuneNom": "Lambersart",
+      "distanceKm": 6.7,
+      "horaires": [
+        "Mo 16:00-18:30, Tu 16:00-18:30, We 10:00-12:00, We 15:00-18:30, Fr 16:00-18:30, Sa 10:30-12:30, Sa 15:00-18:00"
+      ],
+      "horairesTexte": "Mo 16:00-18:30, Tu 16:00-18:30, We 10:00-12:00, We 15:00-18:30, Fr 16:00-18:30, Sa 10:30-12:30, Sa 15:00-18:00",
+      "gestionnaire": "Commune de Lambersart",
+      "collecteur": "culture",
+      "latitude": 50.6537795,
+      "longitude": 3.0265357,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11025741902"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11025741902"
+        }
+      ]
+    },
+    {
       "idService": "sp-fs-prox-59482-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-lambersat-59328",
       "categorie": "Service public & France Services",
       "type": "emploi",
@@ -3467,6 +3845,57 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59482-decheterie-de-linselles-59352",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Linselles",
+      "adresse": "59126 Linselles",
+      "implantationCommuneInsee": "59352",
+      "implantationCommuneNom": "Linselles",
+      "distanceKm": 6.8,
+      "gestionnaire": "Métropole Européenne de Lille",
+      "collecteur": "decheteries",
+      "latitude": 50.746821,
+      "longitude": 3.086241,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14008655791"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14008655791"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59368-le-kiosk-node-8628748883",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Le Kiosk",
+      "adresse": "59110, La Madeleine",
+      "implantationCommuneInsee": "59368",
+      "implantationCommuneNom": "La Madeleine",
+      "distanceKm": 6.8,
+      "siteWeb": "https://www.marquettelezlille.fr/point-d-interet/le-kiosk/",
+      "gestionnaire": "Commune de La Madeleine",
+      "collecteur": "culture",
+      "latitude": 50.6636462,
+      "longitude": 3.0634059,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8628748883"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8628748883"
         }
       ]
     },
@@ -3546,6 +3975,46 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13013682601"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59482-dechetterie-de-la-madeleine-59368",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de la Madeleine",
+      "adresse": "299 Rue Georges Pompidou, 59110 La Madeleine",
+      "implantationCommuneInsee": "59368",
+      "implantationCommuneNom": "La Madeleine",
+      "distanceKm": 6.9,
+      "telephone": "03 20 55 97 08",
+      "siteWeb": "https://www.lillemetropole.fr/votre-quotidien/vivre-la-mel/gestion-des-dechets/les-decheteries",
+      "horaires": [
+        "Apr-Oct Mo-Sa 07:30-19:00",
+        "Nov-Mar Mo-Sa 07:30-18:00",
+        "Su 08:00-13:00",
+        "Jan 01 off",
+        "May 01 off",
+        "Dec 25 off"
+      ],
+      "horairesTexte": "Apr-Oct Mo-Sa 07:30-19:00; Nov-Mar Mo-Sa 07:30-18:00; Su 08:00-13:00; Jan 01 off; May 01 off; Dec 25 off",
+      "gestionnaire": "Esterra",
+      "collecteur": "decheteries",
+      "latitude": 50.661455,
+      "longitude": 3.061836,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/160534896"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/160534896"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -3632,32 +4101,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59482-decheterie-de-la-madeleine-59368",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de la Madeleine",
-      "adresse": "Rue George pompidou, 59110 La Madeleine",
-      "implantationCommuneInsee": "59368",
-      "implantationCommuneNom": "La Madeleine",
-      "distanceKm": 7,
-      "telephone": "03 20 55 97 08",
-      "gestionnaire": "Nicollin Marquettes lez Lille",
-      "collecteur": "decheteries",
-      "latitude": 50.6614,
-      "longitude": 3.0622,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "culture-prox-59482-sirene-cinema-34048322100032",
       "categorie": "Culture",
       "type": "cinema",
@@ -3684,28 +4127,35 @@
       ]
     },
     {
-      "idService": "culture-prox-59482-sirene-cinema-38767448400028",
+      "idService": "culture-prox-59482-osm-culture-59128-kinepolis-lomme-way-52027235",
       "categorie": "Culture",
       "type": "cinema",
       "sousType": "Cinéma",
-      "nom": "KINEPOLIS LE CHATEAU DU CINEMA",
-      "adresse": "1 RUE DU CHATEAU D'ISENGHIEN 59160 LILLE",
-      "siret": "38767448400028",
-      "implantationCommuneInsee": "59350",
-      "implantationCommuneNom": "Lille",
+      "nom": "Kinepolis Lomme",
+      "adresse": "1 Rue du Château d'Isenghien, 59160, Capinghem",
+      "implantationCommuneInsee": "59128",
+      "implantationCommuneNom": "Capinghem",
       "distanceKm": 7,
-      "gestionnaire": "Commune de Lille",
+      "telephone": "09 64 41 88 20",
+      "siteWeb": "https://kinepolis.fr/cinemas/kinepolis-lomme",
+      "horaires": [
+        "Mo-Sa 12:30-23:00",
+        "Su 09:30-23:00",
+        "SH 09:30-23:00"
+      ],
+      "horairesTexte": "Mo-Sa 12:30-23:00; Su 09:30-23:00; SH 09:30-23:00",
+      "gestionnaire": "Commune de Capinghem",
       "collecteur": "culture",
-      "latitude": 50.651750036,
-      "longitude": 2.9820094566,
+      "latitude": 50.6521903,
+      "longitude": 2.9818421,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38767448400028"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/52027235"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38767448400028"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/52027235"
         }
       ]
     },
@@ -3749,32 +4199,6 @@
       "horaires": [
         "Mardi : 08h30 - 12h00"
       ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.6793,
-      "longitude": 3.1006,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59482-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-marcq-en-bar-ul-59378",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Marcq-en-Barœul",
-      "adresse": "111 avenue Foch 59700 Marcq-en-Barœul",
-      "implantationCommuneInsee": "59378",
-      "implantationCommuneNom": "Marcq-en-Barœul",
-      "distanceKm": 7.6,
-      "telephone": "03 20 72 30 82",
-      "siteWeb": "https://emploi-mno.fr/",
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
       "latitude": 50.6793,
@@ -4013,32 +4437,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59482-decheterie-d-halluin-59279",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Halluin",
-      "adresse": "Rue De la lys, 59250 Halluin",
-      "implantationCommuneInsee": "59279",
-      "implantationCommuneNom": "Halluin",
-      "distanceKm": 9.3,
-      "telephone": "03 20 03 29 44",
-      "gestionnaire": "Nicollin Marquettes lez Lille",
-      "collecteur": "decheteries",
-      "latitude": 50.775,
-      "longitude": 3.09591,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-59482-dt-https-data-datatourisme-fr-28-9c989416-4ce7-343b-800b-92ce56952ef6",
       "categorie": "Tourisme",
       "family": "information",
@@ -4183,32 +4581,6 @@
       "telephone": "03 59 57 94 00"
     },
     {
-      "idService": "decheterie-prox-59482-decheterie-de-la-chapelle-d-armentieres-59143",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de la Chapelle d'Armentieres",
-      "adresse": "Zi La houssoye, 59930 CHAPELLE-D'ARMENTIERES",
-      "implantationCommuneInsee": "59143",
-      "implantationCommuneNom": "La Chapelle-d'Armentières",
-      "distanceKm": 9.8,
-      "telephone": "03 20 35 20 45",
-      "gestionnaire": "Urbaser Seclin",
-      "collecteur": "decheteries",
-      "latitude": 50.6569,
-      "longitude": 2.89846,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-59482-dt-https-data-datatourisme-fr-28-4014e72d-324c-3bb4-95f7-85fc89e18765",
       "categorie": "Tourisme",
       "family": "information",
@@ -4256,32 +4628,6 @@
       "telephone": "03 20 65 73 40"
     },
     {
-      "idService": "decheterie-prox-59482-decheterie-de-mons-en-baroeul-59410",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Mons-en-baroeul",
-      "adresse": "Rue Du chemin de la mare, 59370 Mons-en-Barœul",
-      "implantationCommuneInsee": "59410",
-      "implantationCommuneNom": "Mons-en-Barœul",
-      "distanceKm": 11,
-      "telephone": "03 20 59 20 25",
-      "gestionnaire": "Nicollin Marquettes lez Lille",
-      "collecteur": "decheteries",
-      "latitude": 50.6476,
-      "longitude": 3.12405,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-59482-dt-https-data-datatourisme-fr-28-6e4325be-1b40-3be9-af6f-5592f9e15d26",
       "categorie": "Tourisme",
       "family": "activite",
@@ -4317,6 +4663,31 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59482-osm-culture-59299-maison-du-patrimoine-et-d-histoire-locale-node-14183687256",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison du Patrimoine et d’Histoire Locale",
+      "adresse": "59510, Hem",
+      "implantationCommuneInsee": "59299",
+      "implantationCommuneNom": "Hem",
+      "distanceKm": 14.3,
+      "gestionnaire": "Commune de Hem",
+      "collecteur": "culture",
+      "latitude": 50.6525556,
+      "longitude": 3.1859344,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14183687256"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14183687256"
         }
       ]
     },

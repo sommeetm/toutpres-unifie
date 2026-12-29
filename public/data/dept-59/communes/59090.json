@@ -10,31 +10,35 @@
   "lon": 3.1002,
   "services": [
     {
-      "idService": "mairie-59090-mairie-bondues",
+      "idService": "mairie-59090-mairie-de-bondues",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Bondues",
-      "adresse": "16 place de l'Abbé-Bonpain 59910 Bondues",
+      "nom": "Mairie de Bondues",
+      "adresse": "16 Place de l'Abbé Bonpain, 59910 Bondues",
       "implantationCommuneInsee": "59090",
       "implantationCommuneNom": "Bondues",
       "distanceKm": 0,
       "telephone": "03 20 25 94 94",
       "siteWeb": "https://www.ville-bondues.fr",
       "horaires": [
-        "Lundi : 08h30 - 12h00",
-        "Mardi au Vendredi : 08h30 - 12h00 / 13h30 - 17h30",
-        "Samedi : 08h30 - 12h00"
+        "Mo 08:30-12:00",
+        "Tu-Fr 08:30-12:00,13:30-17:30",
+        "Sa 08:30-12:00"
       ],
       "gestionnaire": "Commune de Bondues",
       "collecteur": "mairies",
-      "latitude": 50.7062,
-      "longitude": 3.1002,
+      "latitude": 50.703148,
+      "longitude": 3.092397,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/relation/1795687"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/relation/1795687"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -220,29 +224,7 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "finess:590011565",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Boschetti-Perdu",
-      "adresse": "6 Place de l'Abbé Bonpain, 59910, Bondues",
-      "implantationCommuneInsee": "59090",
-      "implantationCommuneNom": "Bondues",
-      "distanceKm": 0,
-      "telephone": "03 20 23 17 43",
-      "gestionnaire": "Commune de Bondues",
-      "collecteur": "sante",
-      "latitude": 50.7062,
-      "longitude": 3.1002,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
+        },
         {
           "type": "finess",
           "id": "590011565",
@@ -273,6 +255,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84493330900016"
+        }
+      ],
+      "telephone": "03 20 46 34 11",
+      "phoneSources": [
+        {
+          "telephone": "03 20 46 34 11",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:22:42.914642+00:00"
         }
       ]
     },
@@ -305,73 +295,44 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81275258200013"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
     {
-      "idService": "ameli-pharma-59090-pharmacie-haquette-23-rue-rene-d-hespel-59910-bondues",
+      "idService": "siret:52311246400012",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
       "nom": "Pharmacie Haquette",
-      "adresse": "23 RUE RENE D'HESPEL, 59910, Bondues",
+      "adresse": "23 RUE RENE D'HESPEL 59910 BONDUES",
       "siret": "52311246400012",
       "implantationCommuneInsee": "59090",
       "implantationCommuneNom": "Bondues",
       "distanceKm": 0,
-      "telephone": "03 20 23 17 43",
-      "gestionnaire": "Commune de Bondues",
+      "gestionnaire": "PHARMACIE HAQUETTE",
       "collecteur": "sante",
-      "latitude": 50.7062,
-      "longitude": 3.1002,
+      "latitude": 50.7058196003135,
+      "longitude": 3.09156102814729,
       "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52311246400012"
       },
       "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "finess",
-          "id": "590011615",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52311246400012"
         }
-      ]
-    },
-    {
-      "idService": "finess:590011540",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Lepers - Maurice",
-      "adresse": "1515 Avenue du Général De Gaulle, 59910, Bondues",
-      "implantationCommuneInsee": "59090",
-      "implantationCommuneNom": "Bondues",
-      "distanceKm": 0,
+      ],
       "telephone": "03 20 23 17 43",
-      "gestionnaire": "Commune de Bondues",
-      "collecteur": "sante",
-      "latitude": 50.7062,
-      "longitude": 3.1002,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
+      "phoneSources": [
         {
-          "type": "finess",
-          "id": "590011540",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+          "telephone": "03 20 23 17 43",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:22:42.930707+00:00"
         }
       ]
     },
@@ -398,6 +359,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79738267800036"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-pharma-59090-selarl-pharmacie-lepers-maurice-1515-avenue-du-general-de-gaulle-59910-bondues",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "SELARL Pharmacie Lepers Maurice",
+      "adresse": "1515 AVENUE DU GENERAL DE GAULLE, 59910, Bondues",
+      "implantationCommuneInsee": "59090",
+      "implantationCommuneNom": "Bondues",
+      "distanceKm": 0,
+      "telephone": "03 20 46 34 11",
+      "gestionnaire": "Commune de Bondues",
+      "collecteur": "sante",
+      "latitude": 50.7062,
+      "longitude": 3.1002,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -509,6 +496,146 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "osm:node/7211681757",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Pour Tous Bondues",
+      "adresse": "59910, Bondues",
+      "implantationCommuneInsee": "59090",
+      "implantationCommuneNom": "Bondues",
+      "distanceKm": 0,
+      "telephone": "03 20 23 15 20",
+      "siteWeb": "https://bondues.c3rb.org",
+      "gestionnaire": "Commune de Bondues",
+      "collecteur": "culture",
+      "latitude": 50.7033853,
+      "longitude": 3.0926573,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7211681757"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7211681757"
+        }
+      ]
+    },
+    {
+      "idService": "osm:node/6768998405",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "École de musique Paul Roussel",
+      "adresse": "59910, Bondues",
+      "implantationCommuneInsee": "59090",
+      "implantationCommuneNom": "Bondues",
+      "distanceKm": 0,
+      "gestionnaire": "Commune de Bondues",
+      "collecteur": "culture",
+      "latitude": 50.7045586,
+      "longitude": 3.0924837,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6768998405"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6768998405"
+        }
+      ]
+    },
+    {
+      "idService": "osm:node/2739158255",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Epace Schumann",
+      "adresse": "59910, Bondues",
+      "implantationCommuneInsee": "59090",
+      "implantationCommuneNom": "Bondues",
+      "distanceKm": 0,
+      "siteWeb": "https://www.ville-bondues.fr/musee",
+      "gestionnaire": "Commune de Bondues",
+      "collecteur": "culture",
+      "latitude": 50.6929967,
+      "longitude": 3.0881519,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2739158255"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2739158255"
+        }
+      ]
+    },
+    {
+      "idService": "osm:way/122972604",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Culturel",
+      "adresse": "59910, Bondues",
+      "implantationCommuneInsee": "59090",
+      "implantationCommuneNom": "Bondues",
+      "distanceKm": 0,
+      "gestionnaire": "Commune de Bondues",
+      "collecteur": "culture",
+      "latitude": 50.704516,
+      "longitude": 3.092749,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/122972604"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/122972604"
+        }
+      ]
+    },
+    {
+      "idService": "osm:node/5525557120",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la résistance de Bondues",
+      "adresse": "Fort de Bondues, Avenue du Général de Gaulle, 59910, Bondues",
+      "implantationCommuneInsee": "59090",
+      "implantationCommuneNom": "Bondues",
+      "distanceKm": 0,
+      "telephone": "03 20 25 94 95",
+      "siteWeb": "https://www.ville-bondues.fr/musee/",
+      "horaires": [
+        "Sep-Jun: 14:00-16:30",
+        "Sep-Jun: Sa[1,3] 14:30-18:00",
+        "Sep-Jun: Su[1,3] 14:30-18:00",
+        "Jul-Aug: 14:00-18:00",
+        "Jul-Aug: Sa-Su off",
+        "Tu off",
+        "PH off"
+      ],
+      "horairesTexte": "Sep-Jun: 14:00-16:30; Sep-Jun: Sa[1,3] 14:30-18:00; Sep-Jun: Su[1,3] 14:30-18:00; Jul-Aug: 14:00-18:00; Jul-Aug: Sa-Su off; Tu off; PH off",
+      "gestionnaire": "Commune de Bondues",
+      "collecteur": "culture",
+      "latitude": 50.6925858,
+      "longitude": 3.0876665,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5525557120"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5525557120"
         }
       ]
     },
@@ -852,32 +979,6 @@
       ]
     },
     {
-      "idService": "osm:node/13452826048",
-      "categorie": "Commerces de proximité",
-      "type": "boucherie",
-      "sousType": "Boucherie",
-      "nom": "Boucherie Lesage",
-      "nomCommercial": "Boucherie Lesage",
-      "adresse": "59910, Bondues",
-      "implantationCommuneInsee": "59090",
-      "implantationCommuneNom": "Bondues",
-      "distanceKm": 0,
-      "gestionnaire": "Commune de Bondues",
-      "collecteur": "commerces",
-      "latitude": 50.6967954,
-      "longitude": 3.0920136,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13452826048"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13452826048"
-        }
-      ]
-    },
-    {
       "idService": "siret:49754517800061",
       "categorie": "Commerces de proximité",
       "type": "boucherie",
@@ -902,6 +1003,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49754517800061"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13452826048"
         }
       ]
     },
@@ -1013,14 +1118,14 @@
       ]
     },
     {
-      "idService": "siret:49141557600017",
+      "idService": "osm:node/8671041429",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
-      "sousType": "Supérette",
+      "sousType": "Épicerie / Supérette",
       "nom": "Carrefour City Bondues",
       "nomCommercial": "Carrefour City Bondues",
       "raisonSociale": "VLC DISTRIBUTION",
-      "adresse": "4 PLACE DE L'ABBE BONPAIN 59910 BONDUES",
+      "adresse": "59910, Bondues",
       "siret": "49141557600017",
       "implantationCommuneInsee": "59090",
       "implantationCommuneNom": "Bondues",
@@ -1032,22 +1137,22 @@
         "Su 07:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 07:00-22:00; Su 07:00-13:00",
-      "gestionnaire": "VLC DISTRIBUTION",
+      "gestionnaire": "Commune de Bondues",
       "collecteur": "commerces",
-      "latitude": 50.703445052,
-      "longitude": 3.0924459069,
+      "latitude": 50.7034823,
+      "longitude": 3.0923646,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49141557600017"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8671041429"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49141557600017"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/8671041429"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49141557600017"
         }
       ]
     },
@@ -1114,8 +1219,8 @@
       "phoneSources": [
         {
           "telephone": "03 20 35 56 61",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:28:40.758545+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:22:43.250713+00:00"
         }
       ]
     },
@@ -1147,37 +1252,12 @@
       ]
     },
     {
-      "idService": "osm:node/14409341286",
-      "categorie": "Commerces de proximité",
-      "type": "fleuriste",
-      "sousType": "Fleuriste",
-      "nom": "Houbline",
-      "nomCommercial": "Houbline",
-      "adresse": "59910, Bondues",
-      "implantationCommuneInsee": "59090",
-      "implantationCommuneNom": "Bondues",
-      "distanceKm": 0,
-      "gestionnaire": "Commune de Bondues",
-      "collecteur": "commerces",
-      "latitude": 50.7169627,
-      "longitude": 3.1133358,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14409341286"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/14409341286"
-        }
-      ]
-    },
-    {
       "idService": "siret:88342983900029",
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
       "nom": "HOUBLINE",
+      "nomCommercial": "Houbline",
       "raisonSociale": "HOUBLINE",
       "adresse": "30 RUE JEAN-BAPTISTE LEBAS 59910 BONDUES",
       "siret": "88342983900029",
@@ -1196,6 +1276,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88342983900029"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14409341286"
         }
       ]
     },
@@ -1232,7 +1316,9 @@
       "sousType": "Fromagerie / Crémerie",
       "nom": "L'ami Fromager",
       "nomCommercial": "L'ami Fromager",
+      "raisonSociale": "L'AMI FROMAGER",
       "adresse": "59910, Bondues",
+      "siret": "98189869500011",
       "implantationCommuneInsee": "59090",
       "implantationCommuneNom": "Bondues",
       "distanceKm": 0,
@@ -1250,42 +1336,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/9432027111"
-        }
-      ]
-    },
-    {
-      "idService": "siret:98189869500011",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "L'AMI FROMAGER",
-      "nomCommercial": "L'AMI FROMAGER",
-      "raisonSociale": "L'AMI FROMAGER",
-      "adresse": "18 PLACE DE L'ABBE BONPAIN 59910 BONDUES",
-      "siret": "98189869500011",
-      "implantationCommuneInsee": "59090",
-      "implantationCommuneNom": "Bondues",
-      "distanceKm": 0,
-      "gestionnaire": "L'AMI FROMAGER",
-      "collecteur": "commerces",
-      "latitude": 50.703155801,
-      "longitude": 3.0918941571,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98189869500011"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98189869500011"
-        }
-      ],
-      "telephone": "03 20 88 16 89",
-      "phoneSources": [
-        {
-          "telephone": "03 20 88 16 89",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:28:40.758798+00:00"
         }
       ]
     },
@@ -1322,7 +1376,9 @@
       "sousType": "Charcuterie / Traiteur",
       "nom": "La Prairie",
       "nomCommercial": "La Prairie",
+      "raisonSociale": "FROMAGERIE BONDUOISE",
       "adresse": "59910, Bondues",
+      "siret": "94995113100018",
       "implantationCommuneInsee": "59090",
       "implantationCommuneNom": "Bondues",
       "distanceKm": 0,
@@ -1340,54 +1396,22 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13175127324"
-        }
-      ]
-    },
-    {
-      "idService": "siret:94995113100018",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "LA PRAIRIE",
-      "nomCommercial": "LA PRAIRIE",
-      "raisonSociale": "FROMAGERIE BONDUOISE",
-      "adresse": "644 AVENUE DU GENERAL DE GAULLE 59910 BONDUES",
-      "siret": "94995113100018",
-      "implantationCommuneInsee": "59090",
-      "implantationCommuneNom": "Bondues",
-      "distanceKm": 0,
-      "gestionnaire": "FROMAGERIE BONDUOISE",
-      "collecteur": "commerces",
-      "latitude": 50.6967022113883,
-      "longitude": 3.09215984747523,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94995113100018"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94995113100018"
         }
-      ],
-      "telephone": "03 74 09 96 89",
-      "phoneSources": [
-        {
-          "telephone": "03 74 09 96 89",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:28:40.758910+00:00"
-        }
       ]
     },
     {
-      "idService": "siret:39776397000019",
+      "idService": "osm:node/7371609751",
       "categorie": "Commerces de proximité",
       "type": "caviste",
       "sousType": "Caviste",
       "nom": "Les Caves de Bondues",
       "nomCommercial": "Les Caves de Bondues",
       "raisonSociale": "LES CAVES DE BONDUES",
-      "adresse": "897 AVENUE DU GENERAL DE GAULLE 59910 BONDUES",
+      "adresse": "897 Avenue du Général de Gaulle, 59910, Bondues",
       "siret": "39776397000019",
       "implantationCommuneInsee": "59090",
       "implantationCommuneNom": "Bondues",
@@ -1398,22 +1422,22 @@
         "Mo-Sa 09:00-12:30,14:00-19:30"
       ],
       "horairesTexte": "Mo-Sa 09:00-12:30,14:00-19:30",
-      "gestionnaire": "LES CAVES DE BONDUES",
+      "gestionnaire": "Commune de Bondues",
       "collecteur": "commerces",
-      "latitude": 50.7019715869671,
-      "longitude": 3.09546795702507,
+      "latitude": 50.7019559,
+      "longitude": 3.0951203,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39776397000019"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7371609751"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39776397000019"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/7371609751"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39776397000019"
         }
       ]
     },
@@ -1500,6 +1524,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13400010800016"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13393191500010"
         }
       ]
     },
@@ -1594,8 +1622,8 @@
       "phoneSources": [
         {
           "telephone": "03 20 03 82 47",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:28:40.759091+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:22:43.362862+00:00"
         }
       ]
     },
@@ -1624,33 +1652,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97906902800012"
-        }
-      ]
-    },
-    {
-      "idService": "siret:13393191500010",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "NSL PROXI",
-      "raisonSociale": "NSL PROXI",
-      "adresse": "4 ALLEE DES DRAPIERS 530 AVENUE DU GENERAL DE GAULLE 59910 BONDUES",
-      "siret": "13393191500010",
-      "implantationCommuneInsee": "59090",
-      "implantationCommuneNom": "Bondues",
-      "distanceKm": 0,
-      "gestionnaire": "NSL PROXI",
-      "collecteur": "commerces",
-      "latitude": 50.6947409655603,
-      "longitude": 3.0902150535983886,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13393191500010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13393191500010"
         }
       ]
     },
@@ -1712,8 +1713,8 @@
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
-      "nom": "Porte des Lilas",
-      "nomCommercial": "Porte des Lilas",
+      "nom": "PORTE DES LILAS",
+      "nomCommercial": "PORTE DES LILAS",
       "raisonSociale": "A LA PORTE DES LILAS",
       "adresse": "810 AVENUE DU GENERAL DE GAULLE 59910 BONDUES",
       "siret": "97852108600014",
@@ -2226,6 +2227,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59090-osm-culture-59378-theatre-de-verdure-node-2739612885",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre de Verdure",
+      "adresse": "59700, Marcq-en-Barœul",
+      "implantationCommuneInsee": "59378",
+      "implantationCommuneNom": "Marcq-en-Barœul",
+      "distanceKm": 2,
+      "gestionnaire": "Commune de Marcq-en-Barœul",
+      "collecteur": "culture",
+      "latitude": 50.6925475,
+      "longitude": 3.0827589,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2739612885"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2739612885"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59090-sirene-commerce-97884434800018",
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
@@ -2283,8 +2309,9 @@
       "telephone": "03 56 55 03 09",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 56 55 03 09",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:22:43.746134+00:00"
         }
       ]
     },
@@ -2351,6 +2378,12 @@
       "implantationCommuneInsee": "59378",
       "implantationCommuneNom": "Marcq-en-Barœul",
       "distanceKm": 2.4,
+      "telephone": "03 20 72 16 40",
+      "horaires": [
+        "Mo-Fr 08:00-19:00",
+        "Sa 08:00-16:00"
+      ],
+      "horairesTexte": "Mo-Fr 08:00-19:00; Sa 08:00-16:00",
       "gestionnaire": "LES CERISIERS",
       "collecteur": "sante",
       "latitude": 50.686099928,
@@ -2363,6 +2396,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986500430"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89463815400027"
         }
       ]
     },
@@ -2419,32 +2456,6 @@
       ]
     },
     {
-      "idService": "sante-prox-59090-sirene-sante-89463815400027",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Julien Vreven",
-      "adresse": "CLINIQUE VETERINAIRE 89 RUE DU MOLINEL 59700 MARCQ-EN-BARŒUL",
-      "siret": "89463815400027",
-      "implantationCommuneInsee": "59378",
-      "implantationCommuneNom": "Marcq-en-Barœul",
-      "distanceKm": 2.4,
-      "gestionnaire": "JULIEN VREVEN",
-      "collecteur": "sante",
-      "latitude": 50.686099928,
-      "longitude": 3.1142080581,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89463815400027"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89463815400027"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-59090-sirene-sante-98799282300011",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -2468,40 +2479,54 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98799282300011"
         }
+      ],
+      "telephone": "03 20 36 99 74",
+      "phoneSources": [
+        {
+          "telephone": "03 20 36 99 74",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:22:43.825817+00:00"
+        }
       ]
     },
     {
-      "idService": "commerce-prox-59090-sirene-commerce-39350095400044",
+      "idService": "commerce-prox-59090-osm-commerce-59421-maison-lesage-node-12430931619",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
-      "nom": "MAISON LESAGE",
+      "nom": "Maison Lesage",
+      "nomCommercial": "Maison Lesage",
       "raisonSociale": "MAISON LESAGE",
-      "adresse": "142 RUE DE LILLE 59420 MOUVAUX",
-      "siret": "39350095400044",
+      "adresse": "59420, Mouvaux",
+      "siret": "39350095400028",
       "implantationCommuneInsee": "59421",
       "implantationCommuneNom": "Mouvaux",
       "distanceKm": 2.4,
-      "gestionnaire": "MAISON LESAGE",
+      "telephone": "03 20 26 06 44",
+      "horaires": [
+        "Th-Su 07:30-13:30,15:00-19:00"
+      ],
+      "horairesTexte": "Th-Su 07:30-13:30,15:00-19:00",
+      "gestionnaire": "Commune de Mouvaux",
       "collecteur": "commerces",
-      "latitude": 50.69998849,
-      "longitude": 3.1334605538,
+      "latitude": 50.6997871,
+      "longitude": 3.1333246,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39350095400044"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12430931619"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12430931619"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39350095400028"
+        },
+        {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39350095400044"
-        }
-      ],
-      "telephone": "03 20 26 06 44",
-      "phoneSources": [
-        {
-          "telephone": "03 20 26 06 44",
-          "source": "sirene",
-          "enrichedAt": "2026-12-28T20:28:40.760666+00:00"
         }
       ]
     },
@@ -2604,6 +2629,45 @@
       ]
     },
     {
+      "idService": "commerce-prox-59090-osm-commerce-59421-carrefour-city-node-8296237689",
+      "categorie": "Commerces de proximité",
+      "type": "epicerie",
+      "sousType": "Épicerie / Supérette",
+      "nom": "Carrefour City",
+      "nomCommercial": "Carrefour City",
+      "raisonSociale": "EMMADISTRI",
+      "adresse": "Rue Régis Corselle, 59420, Mouvaux",
+      "siret": "80278181500021",
+      "implantationCommuneInsee": "59421",
+      "implantationCommuneNom": "Mouvaux",
+      "distanceKm": 2.5,
+      "telephone": "03 20 70 89 22",
+      "siteWeb": "https://www.carrefour.fr/magasin/city-mouvaux",
+      "horaires": [
+        "Mo-Sa 07:00-22:00",
+        "Su 09:00-20:00"
+      ],
+      "horairesTexte": "Mo-Sa 07:00-22:00; Su 09:00-20:00",
+      "gestionnaire": "Commune de Mouvaux",
+      "collecteur": "commerces",
+      "latitude": 50.7018017,
+      "longitude": 3.1355245,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8296237689"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8296237689"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80278181500021"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59090-sirene-commerce-39849288400018",
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
@@ -2641,32 +2705,6 @@
       "implantationCommuneNom": "Mouvaux",
       "distanceKm": 2.6,
       "telephone": "03 20 26 01 33",
-      "gestionnaire": "Commune de Mouvaux",
-      "collecteur": "sante",
-      "latitude": 50.7044,
-      "longitude": 3.1368,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59090-ameli-cabinet-59421-59421-138-roubaix",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr JEAN MICHEL BEGHIN (Médecin Généraliste)",
-      "adresse": "138 RUE DE ROUBAIX, 59420, Mouvaux",
-      "implantationCommuneInsee": "59421",
-      "implantationCommuneNom": "Mouvaux",
-      "distanceKm": 2.6,
-      "telephone": "03 20 36 60 70",
       "gestionnaire": "Commune de Mouvaux",
       "collecteur": "sante",
       "latitude": 50.7044,
@@ -2740,32 +2778,6 @@
       ]
     },
     {
-      "idService": "sante-prox-59090-ameli-pharma-59421-selarl-pharmacie-coeur-de-ville-52-rue-franklin-roosevelt-59420-mouvaux",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "SELARL Pharmacie Coeur de Ville",
-      "adresse": "52 RUE FRANKLIN ROOSEVELT, 59420, Mouvaux",
-      "implantationCommuneInsee": "59421",
-      "implantationCommuneNom": "Mouvaux",
-      "distanceKm": 2.6,
-      "telephone": "03 20 26 01 33",
-      "gestionnaire": "Commune de Mouvaux",
-      "collecteur": "sante",
-      "latitude": 50.7044,
-      "longitude": 3.1368,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-59090-commissariat-de-police-de-mouvaux-59421",
       "categorie": "Gendarmerie & police",
       "type": "police",
@@ -2796,28 +2808,27 @@
       ]
     },
     {
-      "idService": "secu-prox-59090-police-municipale-mouvaux-59421",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Mouvaux",
-      "adresse": "27 ter rue Gallieni 59420 Mouvaux",
+      "idService": "culture-prox-59090-osm-culture-59421-etoile-scene-de-mouvaux-way-634252119",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Étoile scène de Mouvaux",
+      "adresse": "59420, Mouvaux",
       "implantationCommuneInsee": "59421",
       "implantationCommuneNom": "Mouvaux",
       "distanceKm": 2.6,
-      "telephone": "03 20 76 15 53",
-      "siteWeb": "https://www.mouvaux.fr/ville-citoyenne/#securite",
-      "collecteur": "gendarmerie",
-      "latitude": 50.7044,
-      "longitude": 3.1368,
+      "gestionnaire": "Commune de Mouvaux",
+      "collecteur": "culture",
+      "latitude": 50.7015107,
+      "longitude": 3.1360871,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/634252119"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/634252119"
         }
       ]
     },
@@ -2868,45 +2879,6 @@
         }
       ],
       "telephone": "03 74 09 96 67"
-    },
-    {
-      "idService": "commerce-prox-59090-sirene-commerce-80278181500021",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "Carrefour City",
-      "nomCommercial": "Carrefour City",
-      "raisonSociale": "EMMADISTRI",
-      "adresse": "ZAC DU CENTRE VILLE RUE REGIS CORSELLE 59420 MOUVAUX",
-      "siret": "80278181500021",
-      "implantationCommuneInsee": "59421",
-      "implantationCommuneNom": "Mouvaux",
-      "distanceKm": 2.6,
-      "telephone": "03 20 70 89 22",
-      "siteWeb": "https://www.carrefour.fr/magasin/city-mouvaux",
-      "horaires": [
-        "Mo-Sa 07:00-22:00",
-        "Su 09:00-20:00"
-      ],
-      "horairesTexte": "Mo-Sa 07:00-22:00; Su 09:00-20:00",
-      "gestionnaire": "EMMADISTRI",
-      "collecteur": "commerces",
-      "latitude": 50.702226382,
-      "longitude": 3.1359262399,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80278181500021"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80278181500021"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8296237689"
-        }
-      ]
     },
     {
       "idService": "commerce-prox-59090-osm-commerce-59421-chronodrive-tourcoing-way-264629653",
@@ -3015,11 +2987,36 @@
       ]
     },
     {
+      "idService": "culture-prox-59090-osm-culture-59421-bibliotheque-ludotheque-node-5105024942",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Ludothèque",
+      "adresse": "59420, Mouvaux",
+      "implantationCommuneInsee": "59421",
+      "implantationCommuneNom": "Mouvaux",
+      "distanceKm": 2.7,
+      "gestionnaire": "Commune de Mouvaux",
+      "collecteur": "culture",
+      "latitude": 50.7017395,
+      "longitude": 3.1371787,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5105024942"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5105024942"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59090-sirene-commerce-98141057400017",
       "categorie": "Commerces de proximité",
       "type": "primeur",
       "sousType": "Primeur",
-      "nom": "Hautefeuille Primeurs",
+      "nom": "HAUTEFEUILLE PRIMEURS",
       "nomCommercial": "Hautefeuille Primeurs",
       "raisonSociale": "HAUTEFEUILLE PRIMEURS",
       "adresse": "78 RUE FRANKLIN ROOSEVELT 59420 MOUVAUX",
@@ -3239,33 +3236,6 @@
       ]
     },
     {
-      "idService": "sante-prox-59090-finess-590818522",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "MSP de l Egalite",
-      "adresse": "16 Rue de l'Égalite, 59700, Marcq-en-Barœul",
-      "implantationCommuneInsee": "59378",
-      "implantationCommuneNom": "Marcq-en-Barœul",
-      "distanceKm": 3,
-      "telephone": "03 20 72 20 60",
-      "gestionnaire": "Commune de Marcq-en-Barœul",
-      "collecteur": "sante",
-      "latitude": 50.6793,
-      "longitude": 3.1006,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "590818522",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-59090-finess-590056222",
       "categorie": "Santé",
       "type": "hopital",
@@ -3307,31 +3277,6 @@
       "horaires": [
         "Lundi au Vendredi : 08h00 - 12h00 / 14h00 - 18h00"
       ],
-      "collecteur": "gendarmerie",
-      "latitude": 50.6793,
-      "longitude": 3.1006,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-59090-police-municipale-marcq-en-bar-ul-59378",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Marcq-en-Barœul",
-      "adresse": "111 avenue Foch 59700 Marcq-en-Barœul",
-      "implantationCommuneInsee": "59378",
-      "implantationCommuneNom": "Marcq-en-Barœul",
-      "distanceKm": 3,
-      "telephone": "03 20 45 43 36",
       "collecteur": "gendarmerie",
       "latitude": 50.6793,
       "longitude": 3.1006,
@@ -3492,32 +3437,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-59090-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-marcq-en-bar-ul-59378",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Marcq-en-Barœul",
-      "adresse": "111 avenue Foch 59700 Marcq-en-Barœul",
-      "implantationCommuneInsee": "59378",
-      "implantationCommuneNom": "Marcq-en-Barœul",
-      "distanceKm": 3,
-      "telephone": "03 20 72 30 82",
-      "siteWeb": "https://emploi-mno.fr/",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.6793,
-      "longitude": 3.1006,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-59090-sirene-sante-49221017400032",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -3540,6 +3459,40 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49221017400032"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59378-mediatheque-la-corderie-node-3750851299",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque la Corderie",
+      "adresse": "56 Rue Albert Bailly, 59700, Marcq-en-Barœul",
+      "implantationCommuneInsee": "59378",
+      "implantationCommuneNom": "Marcq-en-Barœul",
+      "distanceKm": 3.1,
+      "telephone": "03 20 81 87 45",
+      "horaires": [
+        "Tu 14:00-18:00",
+        "We 10:00-18:00",
+        "Fr 14:00-20:00",
+        "Sa 10:00-18:00",
+        "Th 14:00-18:00"
+      ],
+      "horairesTexte": "Tu 14:00-18:00; We 10:00-18:00; Fr 14:00-20:00; Sa 10:00-18:00; Th 14:00-18:00",
+      "gestionnaire": "Commune de Marcq-en-Barœul",
+      "collecteur": "culture",
+      "latitude": 50.6784058,
+      "longitude": 3.0933355,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3750851299"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3750851299"
         }
       ]
     },
@@ -3598,6 +3551,31 @@
         }
       ],
       "telephone": "03 28 33 12 12"
+    },
+    {
+      "idService": "decheterie-prox-59090-decheterie-de-wambrechies-59636",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Wambrechies",
+      "adresse": "59118 Wambrechies",
+      "implantationCommuneInsee": "59636",
+      "implantationCommuneNom": "Wambrechies",
+      "distanceKm": 3.2,
+      "gestionnaire": "Métropole Européenne de Lille",
+      "collecteur": "decheteries",
+      "latitude": 50.689129,
+      "longitude": 3.063528,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1293477630"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1293477630"
+        }
+      ]
     },
     {
       "idService": "commerce-prox-59090-osm-commerce-59636-la-ligne-node-11990595301",
@@ -3684,7 +3662,9 @@
       "sousType": "Charcuterie / Traiteur",
       "nom": "Mangeoire",
       "nomCommercial": "Mangeoire",
+      "raisonSociale": "MANGEOIRE",
       "adresse": "133 Avenue du Maréchal Foch, 59700, Marcq-en-Barœul",
+      "siret": "99087533800016",
       "implantationCommuneInsee": "59378",
       "implantationCommuneNom": "Marcq-en-Barœul",
       "distanceKm": 3.4,
@@ -3702,6 +3682,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/11816442870"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99087533800016"
         }
       ]
     },
@@ -3729,6 +3713,35 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49934287100013"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59378-le-minorelle-node-14464604359",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Le Minorelle",
+      "adresse": "25 Rue Raymond Derain, 59700, Marcq-en-Barœul",
+      "implantationCommuneInsee": "59378",
+      "implantationCommuneNom": "Marcq-en-Barœul",
+      "distanceKm": 3.5,
+      "horaires": [
+        "Tu-Fr 11:00-18:00, Sa-Su 10:00-18:00"
+      ],
+      "horairesTexte": "Tu-Fr 11:00-18:00, Sa-Su 10:00-18:00",
+      "gestionnaire": "Commune de Marcq-en-Barœul",
+      "collecteur": "culture",
+      "latitude": 50.6753562,
+      "longitude": 3.0914055,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14464604359"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14464604359"
         }
       ]
     },
@@ -3924,28 +3937,59 @@
       ]
     },
     {
-      "idService": "poste-prox-59090-25076D-59646",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Wasquehal",
-      "adresse": "22 RUE LOUIS LEJEUNE, 59290 Wasquehal",
-      "implantationCommuneInsee": "59646",
-      "implantationCommuneNom": "Wasquehal",
-      "distanceKm": 3.8,
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "gestionnaire": "Commune de Wasquehal",
-      "collecteur": "laposte",
-      "latitude": 50.68623042947,
-      "longitude": 3.1446098374705,
+      "idService": "culture-prox-59090-osm-culture-59599-l-ideal-node-5503014013",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "L'Idéal",
+      "adresse": "19 Rue des Champs, 59200, Tourcoing",
+      "implantationCommuneInsee": "59599",
+      "implantationCommuneNom": "Tourcoing",
+      "distanceKm": 3.7,
+      "siteWeb": "https://www.theatredunord.fr/theatre-du-nord/les-lieux/",
+      "gestionnaire": "Commune de Tourcoing",
+      "collecteur": "culture",
+      "latitude": 50.7268259,
+      "longitude": 3.1419841,
       "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5503014013"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5503014013"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59378-musee-des-telecommunications-et-de-la-radio-node-5525505224",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée des télécommunications et de la radio",
+      "adresse": "30 Rue de Hurtevent, 59700, Marcq-en-Barœul",
+      "implantationCommuneInsee": "59378",
+      "implantationCommuneNom": "Marcq-en-Barœul",
+      "distanceKm": 3.7,
+      "telephone": "03 20 72 30 28",
+      "siteWeb": "http://www.museetelecom5962.fr/museetelecom5962/accueil.html",
+      "horaires": [
+        "Th,Su 15:00-17:00"
+      ],
+      "horairesTexte": "Th,Su 15:00-17:00",
+      "gestionnaire": "Commune de Marcq-en-Barœul",
+      "collecteur": "culture",
+      "latitude": 50.6729999,
+      "longitude": 3.1000162,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5525505224"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5525505224"
         }
       ]
     },
@@ -3983,6 +4027,107 @@
       ]
     },
     {
+      "idService": "culture-prox-59090-osm-culture-59646-espace-culturel-gerard-philipe-way-82269351",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Culturel Gérard Philipe",
+      "adresse": "20 Rue Louis Lejeune, 59290, Wasquehal",
+      "implantationCommuneInsee": "59646",
+      "implantationCommuneNom": "Wasquehal",
+      "distanceKm": 3.8,
+      "gestionnaire": "Commune de Wasquehal",
+      "collecteur": "culture",
+      "latitude": 50.6861502,
+      "longitude": 3.1439822,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/82269351"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/82269351"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59421-mediatheque-aime-cesaire-node-11581867884",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Aimé Césaire",
+      "adresse": "59420, Mouvaux",
+      "implantationCommuneInsee": "59421",
+      "implantationCommuneNom": "Mouvaux",
+      "distanceKm": 3.8,
+      "telephone": "03 20 25 61 19",
+      "gestionnaire": "Commune de Mouvaux",
+      "collecteur": "culture",
+      "latitude": 50.6955078,
+      "longitude": 3.1516202,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11581867884"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11581867884"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59163-multi-accueil-les-p-tites-canailles-way-82269327",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Multi-accueil \"Les p’tites canailles\"",
+      "adresse": "59170, Croix",
+      "implantationCommuneInsee": "59163",
+      "implantationCommuneNom": "Croix",
+      "distanceKm": 3.8,
+      "gestionnaire": "Commune de Croix",
+      "collecteur": "culture",
+      "latitude": 50.6855809,
+      "longitude": 3.1435461,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/82269327"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/82269327"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59163-salle-marie-christine-barrault-node-1938819134",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Salle Marie-Christine Barrault",
+      "adresse": "59170, Croix",
+      "implantationCommuneInsee": "59163",
+      "implantationCommuneNom": "Croix",
+      "distanceKm": 3.8,
+      "gestionnaire": "Commune de Croix",
+      "collecteur": "culture",
+      "latitude": 50.6863142,
+      "longitude": 3.1442948,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1938819134"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1938819134"
+        }
+      ]
+    },
+    {
       "idService": "culture-prox-59090-sirene-cinema-42134388000017",
       "categorie": "Culture",
       "type": "cinema",
@@ -4005,6 +4150,185 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42134388000017"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59386-bibliotheque-associative-de-wambrechies-node-2659819683",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque associative de Wambrechies",
+      "adresse": "59520, Marquette-lez-Lille",
+      "implantationCommuneInsee": "59386",
+      "implantationCommuneNom": "Marquette-lez-Lille",
+      "distanceKm": 3.9,
+      "horaires": [
+        "We 15:00-17:00",
+        "Fr 17:30-19:00",
+        "Sa-Su 10:00-12:00"
+      ],
+      "horairesTexte": "We 15:00-17:00; Fr 17:30-19:00; Sa-Su 10:00-12:00",
+      "gestionnaire": "Commune de Marquette-lez-Lille",
+      "collecteur": "culture",
+      "latitude": 50.6863939,
+      "longitude": 3.0550441,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2659819683"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2659819683"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59386-ecole-municipale-de-musique-node-2659819813",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "École Municipale de Musique",
+      "adresse": "59520, Marquette-lez-Lille",
+      "implantationCommuneInsee": "59386",
+      "implantationCommuneNom": "Marquette-lez-Lille",
+      "distanceKm": 3.9,
+      "telephone": "03 20 78 81 62",
+      "gestionnaire": "Commune de Marquette-lez-Lille",
+      "collecteur": "culture",
+      "latitude": 50.686459,
+      "longitude": 3.0551924,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2659819813"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2659819813"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59636-espace-gutenberg-node-2622590190",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Gutenberg",
+      "adresse": "59118, Wambrechies",
+      "implantationCommuneInsee": "59636",
+      "implantationCommuneNom": "Wambrechies",
+      "distanceKm": 3.9,
+      "gestionnaire": "Commune de Wambrechies",
+      "collecteur": "culture",
+      "latitude": 50.6880044,
+      "longitude": 3.0530171,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2622590190"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2622590190"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59421-le-fresnoy-node-665965895",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Le Fresnoy",
+      "adresse": "59420, Mouvaux",
+      "implantationCommuneInsee": "59421",
+      "implantationCommuneNom": "Mouvaux",
+      "distanceKm": 3.9,
+      "gestionnaire": "Commune de Mouvaux",
+      "collecteur": "culture",
+      "latitude": 50.6999324,
+      "longitude": 3.1553016,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/665965895"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/665965895"
+        }
+      ],
+      "telephone": "03 20 28 38 04",
+      "phoneSources": [
+        {
+          "telephone": "03 20 28 38 04",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:22:44.364578+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59636-musee-de-la-poupee-et-du-jouet-ancien-de-wambrechies-node-2622590194",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Poupée et du Jouet Ancien de Wambrechies",
+      "adresse": "Avenue de Robersart, 59118, Wambrechies",
+      "implantationCommuneInsee": "59636",
+      "implantationCommuneNom": "Wambrechies",
+      "distanceKm": 3.9,
+      "telephone": "03 20 39 69 28",
+      "siteWeb": "http://www.musee-du-jouet-ancien.com/",
+      "horaires": [
+        "We,Su 14:00-18:00",
+        "PH,SH 14:00-18:00",
+        "Dec 25,Jan 01 off"
+      ],
+      "horairesTexte": "We,Su 14:00-18:00; PH,SH 14:00-18:00; Dec 25,Jan 01 off",
+      "gestionnaire": "Commune de Wambrechies",
+      "collecteur": "culture",
+      "latitude": 50.6862474,
+      "longitude": 3.0547615,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2622590194"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2622590194"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59599-musee-du-5-juin-1944-message-verlaine-node-2268074792",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée du 5 juin 1944 - Message Verlaine",
+      "adresse": "4 bis Avenue de la Marne, 59200, Tourcoing",
+      "implantationCommuneInsee": "59599",
+      "implantationCommuneNom": "Tourcoing",
+      "distanceKm": 3.9,
+      "telephone": "03 20 24 25 00",
+      "siteWeb": "https://www.museedu5juin1944.asso.fr/",
+      "horaires": [
+        "Su[1,3] 09:00-18:00"
+      ],
+      "horairesTexte": "Su[1,3] 09:00-18:00",
+      "gestionnaire": "Commune de Tourcoing",
+      "collecteur": "culture",
+      "latitude": 50.7119447,
+      "longitude": 3.1550369,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2268074792"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2268074792"
         }
       ]
     },
@@ -4109,6 +4433,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59090-osm-culture-59599-mediatheque-andree-chedid-way-78512642",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Andrée Chedid",
+      "adresse": "156 Avenue de la Fin de la Guerre, 59200, Tourcoing",
+      "implantationCommuneInsee": "59599",
+      "implantationCommuneNom": "Tourcoing",
+      "distanceKm": 4.1,
+      "gestionnaire": "Commune de Tourcoing",
+      "collecteur": "culture",
+      "latitude": 50.7297286,
+      "longitude": 3.1441805,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/78512642"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/78512642"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-59090-osm-mobilite-59646-croix-wasquehal-node-11373747135",
       "categorie": "Mobilité",
       "type": "gare",
@@ -4130,6 +4479,31 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/11373747135"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59090-decheterie-de-mouvaux-59421",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Mouvaux",
+      "adresse": "59420 Mouvaux",
+      "implantationCommuneInsee": "59421",
+      "implantationCommuneNom": "Mouvaux",
+      "distanceKm": 4.2,
+      "gestionnaire": "Métropole Européenne de Lille",
+      "collecteur": "decheteries",
+      "latitude": 50.700217,
+      "longitude": 3.158956,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13995138655"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13995138655"
         }
       ]
     },
@@ -4184,6 +4558,32 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59599-musee-d-histoire-locale-node-3517691578",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée d'histoire locale",
+      "adresse": "59200, Tourcoing",
+      "implantationCommuneInsee": "59599",
+      "implantationCommuneNom": "Tourcoing",
+      "distanceKm": 4.4,
+      "siteWeb": "https://www.chl-tourcoing.fr/",
+      "gestionnaire": "Commune de Tourcoing",
+      "collecteur": "culture",
+      "latitude": 50.7210916,
+      "longitude": 3.1575974,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3517691578"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3517691578"
         }
       ]
     },
@@ -4313,35 +4713,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-59090-caisse-primaire-d-assurance-maladie-cpam-de-roubaix-tourcoing-siege-de-tourcoing-59599",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de Roubaix-Tourcoing - siège de Tourcoing",
-      "adresse": "2 place Sébastopol 59208 Tourcoing Cedex",
-      "implantationCommuneInsee": "59599",
-      "implantationCommuneNom": "Tourcoing",
-      "distanceKm": 4.4,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h00 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.721,
-      "longitude": 3.1577,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-59090-france-services-tourcoing-59599",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -4429,7 +4800,9 @@
       "sousType": "Fromagerie / Crémerie",
       "nom": "Bruno Toulemonde",
       "nomCommercial": "Bruno Toulemonde",
+      "raisonSociale": "BRUNO TOULEMONDE",
       "adresse": "Grand place, 59200, Tourcoing",
+      "siret": "90207161200011",
       "implantationCommuneInsee": "59599",
       "implantationCommuneNom": "Tourcoing",
       "distanceKm": 4.5,
@@ -4451,6 +4824,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/12254828152"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90207161200011"
         }
       ]
     },
@@ -4477,6 +4854,57 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/14364445183"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59090-decheterie-de-croix-59163",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Croix",
+      "adresse": "59170 Croix",
+      "implantationCommuneInsee": "59163",
+      "implantationCommuneNom": "Croix",
+      "distanceKm": 4.6,
+      "siteWeb": "https://form.publidata.io/162026?value%5BfacilityId%5D=136101&step=1",
+      "gestionnaire": "Métropole Européenne de Lille",
+      "collecteur": "decheteries",
+      "latitude": 50.680817,
+      "longitude": 3.151433,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12639742118"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12639742118"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59090-decheterie-de-linselles-59352",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Linselles",
+      "adresse": "59126 Linselles",
+      "implantationCommuneInsee": "59352",
+      "implantationCommuneNom": "Linselles",
+      "distanceKm": 4.6,
+      "gestionnaire": "Métropole Européenne de Lille",
+      "collecteur": "decheteries",
+      "latitude": 50.746821,
+      "longitude": 3.086241,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14008655791"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14008655791"
         }
       ]
     },
@@ -4605,32 +5033,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79391358300019"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-59090-sirene-cinema-89893757800018",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "M'CINE",
-      "adresse": "7 PLACE PAUL DOUMER 59700 MARCQ-EN-BARŒUL",
-      "siret": "89893757800018",
-      "implantationCommuneInsee": "59378",
-      "implantationCommuneNom": "Marcq-en-Barœul",
-      "distanceKm": 4.7,
-      "gestionnaire": "Commune de Marcq-en-Barœul",
-      "collecteur": "culture",
-      "latitude": 50.666759415,
-      "longitude": 3.075573827,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89893757800018"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89893757800018"
         }
       ]
     },
@@ -4874,32 +5276,6 @@
       ]
     },
     {
-      "idService": "culture-prox-59090-sirene-cinema-41977815400015",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "LUMIERE DANS LA VILLE",
-      "adresse": "55 RUE MONTGOLFIER 59700 MARCQ-EN-BARŒUL",
-      "siret": "41977815400015",
-      "implantationCommuneInsee": "59378",
-      "implantationCommuneNom": "Marcq-en-Barœul",
-      "distanceKm": 5.1,
-      "gestionnaire": "Commune de Marcq-en-Barœul",
-      "collecteur": "culture",
-      "latitude": 50.664344678,
-      "longitude": 3.0723481886,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41977815400015"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41977815400015"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-59090-dt-https-data-datatourisme-fr-28-e741f91a-3367-3ace-a954-6d8bfb5601c3",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -4954,110 +5330,6 @@
         }
       ],
       "telephone": "03 28 52 13 98"
-    },
-    {
-      "idService": "decheterie-prox-59090-decheterie-de-la-madeleine-59368",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de la Madeleine",
-      "adresse": "Rue George pompidou, 59110 La Madeleine",
-      "implantationCommuneInsee": "59368",
-      "implantationCommuneNom": "La Madeleine",
-      "distanceKm": 5.7,
-      "telephone": "03 20 55 97 08",
-      "gestionnaire": "Nicollin Marquettes lez Lille",
-      "collecteur": "decheteries",
-      "latitude": 50.6614,
-      "longitude": 3.0622,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-59090-decheterie-de-mons-en-baroeul-59410",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Mons-en-baroeul",
-      "adresse": "Rue Du chemin de la mare, 59370 Mons-en-Barœul",
-      "implantationCommuneInsee": "59410",
-      "implantationCommuneNom": "Mons-en-Barœul",
-      "distanceKm": 6.7,
-      "telephone": "03 20 59 20 25",
-      "gestionnaire": "Nicollin Marquettes lez Lille",
-      "collecteur": "decheteries",
-      "latitude": 50.6476,
-      "longitude": 3.12405,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-59090-decheterie-de-quesnoy-sur-deule-59482",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Quesnoy sur Deule",
-      "adresse": "Rue De lille, 59890 Quesnoy-sur-Deûle",
-      "implantationCommuneInsee": "59482",
-      "implantationCommuneNom": "Quesnoy-sur-Deûle",
-      "distanceKm": 6.8,
-      "telephone": "03 20 78 96 39",
-      "gestionnaire": "Nicollin Marquettes lez Lille",
-      "collecteur": "decheteries",
-      "latitude": 50.7049,
-      "longitude": 3.00413,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-59090-decheterie-de-tourcoing-59599",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Tourcoing",
-      "adresse": "Rue Armand carrel z i est Rue Armand Carrel Z.I Est, 59200 TOURCOING",
-      "implantationCommuneInsee": "59599",
-      "implantationCommuneNom": "Tourcoing",
-      "distanceKm": 6.9,
-      "telephone": "03 20 25 31 71",
-      "gestionnaire": "Nicollin Marquettes lez Lille",
-      "collecteur": "decheteries",
-      "latitude": 50.7306,
-      "longitude": 3.19015,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
     },
     {
       "idService": "tourisme-prox-59090-dt-https-data-datatourisme-fr-28-e8d0fd80-da15-3c5a-9bae-3414912f770d",
@@ -5144,6 +5416,31 @@
         }
       ],
       "telephone": "03 59 57 94 00"
+    },
+    {
+      "idService": "culture-prox-59090-osm-culture-59299-maison-du-patrimoine-et-d-histoire-locale-node-14183687256",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison du Patrimoine et d’Histoire Locale",
+      "adresse": "59510, Hem",
+      "implantationCommuneInsee": "59299",
+      "implantationCommuneNom": "Hem",
+      "distanceKm": 8.5,
+      "gestionnaire": "Commune de Hem",
+      "collecteur": "culture",
+      "latitude": 50.6525556,
+      "longitude": 3.1859344,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14183687256"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14183687256"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-59090-dt-https-data-datatourisme-fr-28-c81506dd-9618-3fb5-9e9c-407894839630",

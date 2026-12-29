@@ -10,34 +10,97 @@
   "lon": 3.532,
   "services": [
     {
-      "idService": "mairie-59412-mairie-montay",
+      "idService": "mairie-59412-mairie-de-montay",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Montay",
-      "adresse": "1 rue de la Mairie 59360 Montay",
+      "nom": "Mairie de Montay",
+      "adresse": "1 Rue de la Mairie, 59360 Montay",
       "implantationCommuneInsee": "59412",
       "implantationCommuneNom": "Montay",
       "distanceKm": 0,
       "telephone": "03 27 84 01 14",
       "siteWeb": "https://montay.fr",
       "horaires": [
-        "Lundi : 13h45 - 16h45",
-        "Mardi : 09h00 - 12h00",
-        "Jeudi : 09h00 - 12h00"
+        "Mo 13:45-16:45",
+        "Tu 09:00-12:00",
+        "Th 09:00-12:00"
       ],
       "gestionnaire": "Commune de Montay",
       "collecteur": "mairies",
-      "latitude": 50.1238,
-      "longitude": 3.532,
+      "latitude": 50.119107,
+      "longitude": 3.541144,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/237774209"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/237774209"
+        },
+        {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "osm:way/81178589",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Henri Matisse",
+      "adresse": "59360, Montay",
+      "implantationCommuneInsee": "59412",
+      "implantationCommuneNom": "Montay",
+      "distanceKm": 0,
+      "telephone": "03 59 73 38 00",
+      "siteWeb": "https://museematisse.fr/",
+      "horaires": [
+        "Mo-Fr 10:00-12:30,14:00-18:00",
+        "Tu off",
+        "Sa,Su 10:00-18:00",
+        "Jan 01,May 01,Nov 01,Dec 25 off"
+      ],
+      "horairesTexte": "Mo-Fr 10:00-12:30,14:00-18:00; Tu off; Sa,Su 10:00-18:00; Jan 01,May 01,Nov 01,Dec 25 off",
+      "gestionnaire": "Commune de Montay",
+      "collecteur": "culture",
+      "latitude": 50.1062615,
+      "longitude": 3.5410293,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/81178589"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/81178589"
+        }
+      ]
+    },
+    {
+      "idService": "osm:way/75881200",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre René Ledieu",
+      "adresse": "59360, Montay",
+      "implantationCommuneInsee": "59412",
+      "implantationCommuneNom": "Montay",
+      "distanceKm": 0,
+      "gestionnaire": "Commune de Montay",
+      "collecteur": "culture",
+      "latitude": 50.1068116,
+      "longitude": 3.5439207,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/75881200"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/75881200"
         }
       ]
     },
@@ -416,6 +479,13 @@
       "implantationCommuneInsee": "59136",
       "implantationCommuneNom": "Le Cateau-Cambrésis",
       "distanceKm": 2,
+      "horaires": [
+        "Mo 14:00-19:00",
+        "Tu-Fr 09:00-12:15,14:00-19:00",
+        "Sa 09:00-12:15",
+        "Su off"
+      ],
+      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 09:00-12:15,14:00-19:00; Sa 09:00-12:15; Su off",
       "gestionnaire": "PHARMACIE DEVALLEZ",
       "collecteur": "sante",
       "latitude": 50.106356078,
@@ -435,7 +505,7 @@
         {
           "telephone": "03 27 84 22 41",
           "source": "ameli",
-          "enrichedAt": "2026-12-28T20:28:44.484729+00:00"
+          "enrichedAt": "2026-12-29T00:29:40.568953+00:00"
         }
       ]
     },
@@ -524,8 +594,9 @@
       "telephone": "03 27 07 24 07",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 27 07 24 07",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:29:40.615742+00:00"
         }
       ]
     },
@@ -578,6 +649,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83038314700022"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59136-galerie-henri-matisse-node-12765919069",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Équipement culturel",
+      "nom": "galerie Henri Matisse",
+      "adresse": "5 Rue Gambetta, 59360, Le Cateau-Cambrésis",
+      "implantationCommuneInsee": "59136",
+      "implantationCommuneNom": "Le Cateau-Cambrésis",
+      "distanceKm": 2.1,
+      "gestionnaire": "Commune de Le Cateau-Cambrésis",
+      "collecteur": "culture",
+      "latitude": 50.105601,
+      "longitude": 3.5415271,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12765919069"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12765919069"
         }
       ]
     },
@@ -657,7 +753,7 @@
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
-      "nom": "Pâtisserie Jacquin",
+      "nom": "PATISSERIE JACQUIN",
       "nomCommercial": "Pâtisserie Jacquin",
       "raisonSociale": "PATISSERIE JACQUIN",
       "adresse": "7 RUE CHARLES SEYDOUX 59360 LE CATEAU-CAMBRESIS",
@@ -695,6 +791,13 @@
       "implantationCommuneInsee": "59136",
       "implantationCommuneNom": "Le Cateau-Cambrésis",
       "distanceKm": 2.2,
+      "horaires": [
+        "Mo 14:00-19:00",
+        "Tu-Fr 09:00-12:15,14:00-19:00",
+        "Sa 09:00-12:15",
+        "Su off"
+      ],
+      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 09:00-12:15,14:00-19:00; Sa 09:00-12:15; Su off",
       "gestionnaire": "PHARMACIE COKELAER",
       "collecteur": "sante",
       "latitude": 50.105477109,
@@ -713,8 +816,8 @@
       "phoneSources": [
         {
           "telephone": "03 27 84 08 79",
-          "source": "ameli",
-          "enrichedAt": "2026-12-28T20:28:44.486140+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:29:40.709715+00:00"
         }
       ]
     },
@@ -729,6 +832,13 @@
       "implantationCommuneInsee": "59136",
       "implantationCommuneNom": "Le Cateau-Cambrésis",
       "distanceKm": 2.2,
+      "horaires": [
+        "Mo 14:00-19:00",
+        "Tu-Fr 09:00-12:15,14:00-19:00",
+        "Sa 09:00-12:15",
+        "Su off"
+      ],
+      "horairesTexte": "Mo 14:00-19:00; Tu-Fr 09:00-12:15,14:00-19:00; Sa 09:00-12:15; Su off",
       "gestionnaire": "SELARL PHARMACIE TOUCHARD MATHIEU",
       "collecteur": "sante",
       "latitude": 50.10554589,
@@ -741,6 +851,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80065664700016"
+        }
+      ],
+      "telephone": "03 27 84 02 03",
+      "phoneSources": [
+        {
+          "telephone": "03 27 84 02 03",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:29:40.709729+00:00"
         }
       ]
     },
@@ -780,7 +898,7 @@
       "categorie": "Commerces de proximité",
       "type": "boucherie",
       "sousType": "Boucherie",
-      "nom": "A la renommée",
+      "nom": "A LA RENOMMEE",
       "nomCommercial": "A la renommée",
       "raisonSociale": "A LA RENOMMEE",
       "adresse": "25 PLACE DU GENERAL DE GAULLE 59360 LE CATEAU-CAMBRESIS",
@@ -837,8 +955,9 @@
       "telephone": "03 27 84 06 18",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 27 84 06 18",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:29:40.741452+00:00"
         }
       ]
     },
@@ -927,6 +1046,33 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59136-mediatheque-municipale-du-cateau-cambresis-way-75876805",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque municipale du Cateau-Cambrésis",
+      "adresse": "59360, Le Cateau-Cambrésis",
+      "implantationCommuneInsee": "59136",
+      "implantationCommuneNom": "Le Cateau-Cambrésis",
+      "distanceKm": 2.4,
+      "telephone": "03 27 84 54 22",
+      "siteWeb": "http://mediatheque-lecateau.fr",
+      "gestionnaire": "Commune de Le Cateau-Cambrésis",
+      "collecteur": "culture",
+      "latitude": 50.103608,
+      "longitude": 3.5456701,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/75876805"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/75876805"
         }
       ]
     },
@@ -1025,58 +1171,95 @@
       ]
     },
     {
-      "idService": "commerce-prox-59412-sirene-commerce-44299710200011",
+      "idService": "commerce-prox-59412-osm-commerce-59136-boucherie-malaquin-olivier-way-75880050",
       "categorie": "Commerces de proximité",
       "type": "boucherie",
       "sousType": "Boucherie",
       "nom": "Boucherie Malaquin Olivier",
       "nomCommercial": "Boucherie Malaquin Olivier",
       "raisonSociale": "OLIVIER MALAQUIN",
-      "adresse": "80 RUE DE LA REPUBLIQUE 59360 LE CATEAU-CAMBRESIS",
+      "adresse": "80 Rue de la République, 59360, Le Cateau-Cambrésis",
       "siret": "44299710200011",
       "implantationCommuneInsee": "59136",
       "implantationCommuneNom": "Le Cateau-Cambrésis",
       "distanceKm": 2.5,
       "telephone": "03 27 84 15 09",
-      "gestionnaire": "OLIVIER MALAQUIN",
+      "gestionnaire": "Commune de Le Cateau-Cambrésis",
       "collecteur": "commerces",
-      "latitude": 50.102101668,
-      "longitude": 3.5409363008,
+      "latitude": 50.1021272,
+      "longitude": 3.5410797,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44299710200011"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/75880050"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44299710200011"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/75880050"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44299710200011"
         }
       ]
     },
     {
-      "idService": "decheterie-prox-59412-decheterie-de-cateau-cambresis-59136",
+      "idService": "sante-prox-59412-osm-sante-59136-clinique-marie-savoie-way-1046494874",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Psychiatry",
+      "nom": "Clinique Marie Savoie",
+      "adresse": "26 Avenue du Maréchal de Lattre de Tassigny, 59360, Le Cateau-Cambrésis",
+      "implantationCommuneInsee": "59136",
+      "implantationCommuneNom": "Le Cateau-Cambrésis",
+      "distanceKm": 3,
+      "telephone": "03 27 07 13 00",
+      "siteWeb": "https://www.clinea.fr/clinique-psychiatrique-marie-savoie-le-cateau-cambresis-59",
+      "gestionnaire": "Commune de Le Cateau-Cambrésis",
+      "collecteur": "sante",
+      "latitude": 50.0967974,
+      "longitude": 3.5389707,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1046494874"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1046494874"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59412-dechetterie-du-cateau-59136",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Cateau-cambresis",
+      "nom": "Déchetterie du Cateau",
       "adresse": "Rue De fesmy, 59360 Le Cateau-Cambrésis",
       "implantationCommuneInsee": "59136",
       "implantationCommuneNom": "Le Cateau-Cambrésis",
       "distanceKm": 3,
       "telephone": "03 27 77 81 00",
+      "horaires": [
+        "Apr-Oct Mo-Sa 09:00-12:15,13:30-18:30",
+        "Nov-Mar Mo-Sa 09:30-12:15,13:30-17:00",
+        "Su 09:00-12:00"
+      ],
+      "horairesTexte": "Apr-Oct Mo-Sa 09:00-12:15,13:30-18:30; Nov-Mar Mo-Sa 09:30-12:15,13:30-17:00; Su 09:00-12:00",
       "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
       "collecteur": "decheteries",
-      "latitude": 50.099,
-      "longitude": 3.55013,
+      "latitude": 50.098981,
+      "longitude": 3.550086,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/129119084"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/129119084"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1246,8 +1429,9 @@
       "telephone": "03 27 84 19 92",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 27 84 19 92",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:29:40.883681+00:00"
         }
       ]
     },
@@ -1287,32 +1471,6 @@
       "implantationCommuneNom": "Le Cateau-Cambrésis",
       "distanceKm": 4.1,
       "telephone": "03 27 77 41 25",
-      "gestionnaire": "Commune de Le Cateau-Cambrésis",
-      "collecteur": "sante",
-      "latitude": 50.0873,
-      "longitude": 3.5354,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59412-ameli-cabinet-59136-59136-44-marechal-mortier",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr JACQUES LEFEBVRE (Médecin Généraliste)",
-      "adresse": "44 RUE DU MARECHAL MORTIER, 59360, Le Cateau-Cambrésis",
-      "implantationCommuneInsee": "59136",
-      "implantationCommuneNom": "Le Cateau-Cambrésis",
-      "distanceKm": 4.1,
-      "telephone": "03 27 84 01 31",
       "gestionnaire": "Commune de Le Cateau-Cambrésis",
       "collecteur": "sante",
       "latitude": 50.0873,
@@ -1381,61 +1539,6 @@
       ]
     },
     {
-      "idService": "secu-prox-59412-police-municipale-le-cateau-cambresis-59136",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Le Cateau-Cambrésis",
-      "adresse": "29 bis rue de la République 59360 Le Cateau-Cambrésis",
-      "implantationCommuneInsee": "59136",
-      "implantationCommuneNom": "Le Cateau-Cambrésis",
-      "distanceKm": 4.1,
-      "telephone": "03 27 84 30 30",
-      "collecteur": "gendarmerie",
-      "latitude": 50.0873,
-      "longitude": 3.5354,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59412-agence-france-travail-le-cateau-cambresis-59136",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail LE CATEAU-CAMBRESIS",
-      "adresse": "64 Rue de Landrecies 59360 Le Cateau-Cambrésis",
-      "implantationCommuneInsee": "59136",
-      "implantationCommuneNom": "Le Cateau-Cambrésis",
-      "distanceKm": 4.1,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.0873,
-      "longitude": 3.5354,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-59412-france-services-le-cateau-cambresis-59136",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -1452,64 +1555,6 @@
       ],
       "gestionnaire": "Commune de Le Cateau-Cambrésis",
       "collecteur": "france-services",
-      "latitude": 50.0873,
-      "longitude": 3.5354,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59412-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-le-cateau-cambresis-59136",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Le Cateau-Cambrésis",
-      "adresse": "8 rue Charles-Seydoux 59360 Le Cateau-Cambrésis",
-      "implantationCommuneInsee": "59136",
-      "implantationCommuneNom": "Le Cateau-Cambrésis",
-      "distanceKm": 4.1,
-      "telephone": "03 27 77 51 20",
-      "horaires": [
-        "Lundi : 13h30 - 17h00",
-        "Mardi au Vendredi : 09h00 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.0873,
-      "longitude": 3.5354,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59412-tresorerie-hospitaliere-du-cateau-cambresis-59136",
-      "categorie": "Service public & France Services",
-      "type": "finances_publiques",
-      "nom": "Trésorerie hospitalière du Cateau-Cambresis",
-      "adresse": "7-9-11 rue Gambetta 59136 Le Cateau-Cambresis",
-      "implantationCommuneInsee": "59136",
-      "implantationCommuneNom": "Le Cateau-Cambrésis",
-      "distanceKm": 4.1,
-      "telephone": "03 27 84 04 85",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Mardi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.0873,
       "longitude": 3.5354,
       "source": {
@@ -1581,6 +1626,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59412-osm-culture-59465-mini-musee-de-la-grande-guerre-et-de-la-seconde-guerre-mondiale-way-237791048",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Mini musée de la Grande Guerre et de la Seconde Guerre mondiale",
+      "adresse": "59360, Pommereuil",
+      "implantationCommuneInsee": "59465",
+      "implantationCommuneNom": "Pommereuil",
+      "distanceKm": 4.8,
+      "gestionnaire": "Commune de Pommereuil",
+      "collecteur": "culture",
+      "latitude": 50.1129455,
+      "longitude": 3.596493,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/237791048"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/237791048"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-59412-10842A-59321",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -1638,28 +1708,29 @@
       ]
     },
     {
-      "idService": "sante-prox-59412-finess-590005278",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Centre Hospitalier de le Cateau-Cambresis",
-      "adresse": "28 BD PATURLE, 59360, Bazuel",
-      "implantationCommuneInsee": "59055",
-      "implantationCommuneNom": "Bazuel",
-      "distanceKm": 6.6,
-      "gestionnaire": "Commune de Bazuel",
-      "collecteur": "sante",
-      "latitude": 50.0819,
-      "longitude": 3.597,
+      "idService": "culture-prox-59412-osm-culture-59450-maison-forestiere-wilfred-owen-way-298851273",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Maison Forestière Wilfred Owen",
+      "adresse": "59360, Ors",
+      "implantationCommuneInsee": "59450",
+      "implantationCommuneNom": "Ors",
+      "distanceKm": 6.5,
+      "telephone": "03 27 84 10 94",
+      "siteWeb": "https://www.tourisme-cambresis.fr/",
+      "gestionnaire": "Commune de Ors",
+      "collecteur": "culture",
+      "latitude": 50.1149621,
+      "longitude": 3.6225478,
       "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/298851273"
       },
       "sources": [
         {
-          "type": "finess",
-          "id": "590005278",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/298851273"
         }
       ]
     },
@@ -1691,32 +1762,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-59412-osm-commerce-59099-le-regal-node-12888951924",
-      "categorie": "Commerces de proximité",
-      "type": "primeur",
-      "sousType": "Primeur",
-      "nom": "Le Régal",
-      "nomCommercial": "Le Régal",
-      "adresse": "59222, Bousies",
-      "implantationCommuneInsee": "59099",
-      "implantationCommuneNom": "Bousies",
-      "distanceKm": 6.7,
-      "gestionnaire": "Commune de Bousies",
-      "collecteur": "commerces",
-      "latitude": 50.1516157,
-      "longitude": 3.6157025,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12888951924"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12888951924"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-59412-sirene-commerce-68572105200015",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -1744,6 +1789,63 @@
       ]
     },
     {
+      "idService": "culture-prox-59412-osm-culture-59099-musee-des-evolutions-node-459982347",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée des Évolutions",
+      "adresse": "59222, Bousies",
+      "implantationCommuneInsee": "59099",
+      "implantationCommuneNom": "Bousies",
+      "distanceKm": 6.9,
+      "gestionnaire": "Commune de Bousies",
+      "collecteur": "culture",
+      "latitude": 50.1519188,
+      "longitude": 3.6179436,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/459982347"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/459982347"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59412-sirene-commerce-83204885400026",
+      "categorie": "Commerces de proximité",
+      "type": "primeur",
+      "sousType": "Primeur",
+      "nom": "SR RIFRUITS",
+      "nomCommercial": "SR RIFRUITS",
+      "raisonSociale": "SARL SR RIFRUITS",
+      "adresse": "10 RUE CHARLES SEYDOUX 59222 BOUSIES",
+      "siret": "83204885400026",
+      "implantationCommuneInsee": "59099",
+      "implantationCommuneNom": "Bousies",
+      "distanceKm": 6.9,
+      "gestionnaire": "SARL SR RIFRUITS",
+      "collecteur": "commerces",
+      "latitude": 50.1496722010441,
+      "longitude": 3.61963423916712,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83204885400026"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83204885400026"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14419303790"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-59412-osm-mobilite-59074-bertry-node-2960651287",
       "categorie": "Mobilité",
       "type": "gare",
@@ -1765,6 +1867,31 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/2960651287"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59571-saint-michel-theatre-node-5973966465",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Saint-Michel Theatre",
+      "adresse": "59730, Solesmes",
+      "implantationCommuneInsee": "59571",
+      "implantationCommuneNom": "Solesmes",
+      "distanceKm": 7,
+      "gestionnaire": "Commune de Solesmes",
+      "collecteur": "culture",
+      "latitude": 50.1842579,
+      "longitude": 3.5032477,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5973966465"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5973966465"
         }
       ]
     },
@@ -1800,8 +1927,8 @@
       "phoneSources": [
         {
           "telephone": "03 27 77 43 17",
-          "source": "sirene",
-          "enrichedAt": "2026-12-28T20:28:44.488911+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:29:41.039425+00:00"
         }
       ]
     },
@@ -1944,6 +2071,31 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59075-l-etoile-way-1576910842",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "L'Étoile",
+      "adresse": "59540, Béthencourt",
+      "implantationCommuneInsee": "59075",
+      "implantationCommuneNom": "Béthencourt",
+      "distanceKm": 7.4,
+      "gestionnaire": "Commune de Béthencourt",
+      "collecteur": "culture",
+      "latitude": 50.1320168,
+      "longitude": 3.4283325,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1576910842"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1576910842"
         }
       ]
     },
@@ -2232,35 +2384,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-59412-caisse-primaire-d-assurance-maladie-cpam-du-hainaut-accueil-de-caudry-59139",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) du Hainaut - accueil de Caudry",
-      "adresse": "6 rue Léon-Gambetta 59540 Caudry",
-      "implantationCommuneInsee": "59139",
-      "implantationCommuneNom": "Caudry",
-      "distanceKm": 8.2,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Mardi : 08h30 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1191,
-      "longitude": 3.4175,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-59412-point-justice-de-caudry-59139",
       "categorie": "Service public & France Services",
       "type": "justice",
@@ -2323,24 +2446,37 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59412-decheterie-de-caudry-59139",
+      "idService": "decheterie-prox-59412-dechetterie-de-caudry-59139",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Caudry",
-      "adresse": "Rue De la sucrerie, 59540 Caudry",
+      "nom": "Déchetterie de Caudry",
+      "adresse": "Rue de la Sucrerie, 59540 Caudry",
       "implantationCommuneInsee": "59139",
       "implantationCommuneNom": "Caudry",
       "distanceKm": 8.3,
+      "siteWeb": "https://www.siaved.fr/caudry-0",
+      "horaires": [
+        "Apr-Oct Mo-Tu,Th-Sa 09:00-12:15,13:30-18:30",
+        "Nov-Mar Mo-Tu,Th-Sa 09:00-12:15,13:30-17:00",
+        "Su 09:00-12:00",
+        "We off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Oct Mo-Tu,Th-Sa 09:00-12:15,13:30-18:30; Nov-Mar Mo-Tu,Th-Sa 09:00-12:15,13:30-17:00; Su 09:00-12:00; We off; PH off",
       "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
       "collecteur": "decheteries",
-      "latitude": 50.1087,
-      "longitude": 3.41758,
+      "latitude": 50.108727,
+      "longitude": 3.417689,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/763241480"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/763241480"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2352,7 +2488,7 @@
       "categorie": "Commerces de proximité",
       "type": "fromagerie",
       "sousType": "Alimentation générale",
-      "nom": "Fromagerie Henri Haesaert",
+      "nom": "FROMAGERIE HAESAERT CAMBRAI",
       "nomCommercial": "Fromagerie Henri Haesaert",
       "raisonSociale": "FROMAGERIE HAESAERT CAMBRAI",
       "adresse": "21 RUE ARISTIDE BRIAND 59540 CAUDRY",
@@ -2380,14 +2516,91 @@
       ]
     },
     {
-      "idService": "commerce-prox-59412-sirene-commerce-13157327100023",
+      "idService": "culture-prox-59412-osm-culture-59139-le-millenium-node-2272596540",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Le Millenium",
+      "adresse": "59540, Caudry",
+      "implantationCommuneInsee": "59139",
+      "implantationCommuneNom": "Caudry",
+      "distanceKm": 8.6,
+      "gestionnaire": "Commune de Caudry",
+      "collecteur": "culture",
+      "latitude": 50.1246531,
+      "longitude": 3.4110323,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2272596540"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2272596540"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59139-musee-des-dentelles-et-broderies-de-caudry-way-1116384318",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée des dentelles et broderies de Caudry",
+      "adresse": "59540, Caudry",
+      "implantationCommuneInsee": "59139",
+      "implantationCommuneNom": "Caudry",
+      "distanceKm": 8.6,
+      "siteWeb": "https://musee-dentelle.caudry.fr/",
+      "gestionnaire": "Commune de Caudry",
+      "collecteur": "culture",
+      "latitude": 50.1251905,
+      "longitude": 3.4115851,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1116384318"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1116384318"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59139-bibliotheque-municipale-victor-hugo-way-218305963",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale Victor Hugo",
+      "adresse": "59540, Caudry",
+      "implantationCommuneInsee": "59139",
+      "implantationCommuneNom": "Caudry",
+      "distanceKm": 8.7,
+      "siteWeb": "https://bibliotheque.caudry.fr/",
+      "gestionnaire": "Commune de Caudry",
+      "collecteur": "culture",
+      "latitude": 50.1220534,
+      "longitude": 3.4097416,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/218305963"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/218305963"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59412-osm-commerce-59139-la-cabane-de-theo-node-10968739956",
       "categorie": "Commerces de proximité",
       "type": "poissonnerie",
       "sousType": "Poissonnerie",
       "nom": "La cabane de Théo",
       "nomCommercial": "La cabane de Théo",
       "raisonSociale": "LA CABANE DE THEO",
-      "adresse": "6 RUE AUGUSTE MARLIOT 59540 CAUDRY",
+      "adresse": "59540, Caudry",
       "siret": "13157327100023",
       "implantationCommuneInsee": "59139",
       "implantationCommuneNom": "Caudry",
@@ -2398,22 +2611,22 @@
         "Su 09:00-12:00"
       ],
       "horairesTexte": "We-Sa 08:30-12:30,15:30-19:00; Su 09:00-12:00",
-      "gestionnaire": "LA CABANE DE THEO",
+      "gestionnaire": "Commune de Caudry",
       "collecteur": "commerces",
-      "latitude": 50.1247762914472,
-      "longitude": 3.40994692707593,
+      "latitude": 50.1248089,
+      "longitude": 3.4099661,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13157327100023"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10968739956"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13157327100023"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/10968739956"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13157327100023"
         }
       ]
     },
@@ -2440,6 +2653,31 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/10956823918"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59139-centre-de-documentation-et-d-information-node-2275481261",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Centre de Documentation et d'Information",
+      "adresse": "59540, Caudry",
+      "implantationCommuneInsee": "59139",
+      "implantationCommuneNom": "Caudry",
+      "distanceKm": 9.2,
+      "gestionnaire": "Commune de Caudry",
+      "collecteur": "culture",
+      "latitude": 50.1264364,
+      "longitude": 3.4032209,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2275481261"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2275481261"
         }
       ]
     },
@@ -2569,6 +2807,56 @@
       "telephone": "03 27 77 34 61"
     },
     {
+      "idService": "culture-prox-59412-osm-culture-59289-mediatheque-bernard-deloge-way-175337702",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Bernard Deloge",
+      "adresse": "59294, Haussy",
+      "implantationCommuneInsee": "59289",
+      "implantationCommuneNom": "Haussy",
+      "distanceKm": 11.2,
+      "gestionnaire": "Commune de Haussy",
+      "collecteur": "culture",
+      "latitude": 50.2185055,
+      "longitude": 3.480175,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/175337702"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/175337702"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59331-mediatheque-a-lamour-way-120050516",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque A. Lamour",
+      "adresse": "59550, Landrecies",
+      "implantationCommuneInsee": "59331",
+      "implantationCommuneNom": "Landrecies",
+      "distanceKm": 11.4,
+      "gestionnaire": "Commune de Landrecies",
+      "collecteur": "culture",
+      "latitude": 50.1238746,
+      "longitude": 3.6919594,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/120050516"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/120050516"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59412-dt-https-data-datatourisme-fr-13-d18944f9-3ed7-3272-8f92-56dbe0f4b129",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2655,6 +2943,31 @@
       "telephone": "07 71 28 38 17"
     },
     {
+      "idService": "culture-prox-59412-osm-culture-59528-mediatheque-de-saint-aubert-node-5609614400",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque de Saint-Aubert",
+      "adresse": "59188, Saint-Aubert",
+      "implantationCommuneInsee": "59528",
+      "implantationCommuneNom": "Saint-Aubert",
+      "distanceKm": 12.3,
+      "gestionnaire": "Commune de Saint-Aubert",
+      "collecteur": "culture",
+      "latitude": 50.2058707,
+      "longitude": 3.4161455,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5609614400"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5609614400"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-59412-sirene-sante-98859425500024",
       "categorie": "Santé",
       "type": "veterinaire",
@@ -2677,6 +2990,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98859425500024"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59037-maison-du-mulquinier-node-13964007418",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Maison du Mulquinier",
+      "adresse": "59129, Avesnes-les-Aubert",
+      "implantationCommuneInsee": "59037",
+      "implantationCommuneNom": "Avesnes-les-Aubert",
+      "distanceKm": 13.4,
+      "horairesTexte": "\"sur rendez-vous\"",
+      "gestionnaire": "Commune de Avesnes-les-Aubert",
+      "collecteur": "culture",
+      "latitude": 50.1951717,
+      "longitude": 3.3800419,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13964007418"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13964007418"
         }
       ]
     },
@@ -2823,6 +3162,31 @@
       "telephone": "03 27 49 55 28"
     },
     {
+      "idService": "culture-prox-59412-osm-culture-59481-theatre-des-trois-chenes-way-85271862",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théatre des Trois Chênes",
+      "adresse": "59530, Le Quesnoy",
+      "implantationCommuneInsee": "59481",
+      "implantationCommuneNom": "Le Quesnoy",
+      "distanceKm": 15.5,
+      "gestionnaire": "Commune de Le Quesnoy",
+      "collecteur": "culture",
+      "latitude": 50.2467654,
+      "longitude": 3.634447,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/85271862"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/85271862"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59412-dt-https-data-datatourisme-fr-13-62119412-a967-3ea1-89d5-f8eb04ec38c4",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2869,6 +3233,58 @@
         }
       ],
       "telephone": "06 66 54 47 88"
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59631-moulin-brunet-way-226674919",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Moulin Brunet",
+      "adresse": "59127, Walincourt-Selvigny",
+      "implantationCommuneInsee": "59631",
+      "implantationCommuneNom": "Walincourt-Selvigny",
+      "distanceKm": 15.6,
+      "telephone": "03 27 37 70 97",
+      "siteWeb": "http://www.moulinbrunet.com/",
+      "gestionnaire": "Commune de Walincourt-Selvigny",
+      "collecteur": "culture",
+      "latitude": 50.0569451,
+      "longitude": 3.339259,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/226674919"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/226674919"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59412-osm-culture-59384-musee-des-anciens-sapeurs-pompiers-node-8738592206",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée des anciens sapeurs pompiers",
+      "adresse": "59550, Maroilles",
+      "implantationCommuneInsee": "59384",
+      "implantationCommuneNom": "Maroilles",
+      "distanceKm": 16.3,
+      "gestionnaire": "Commune de Maroilles",
+      "collecteur": "culture",
+      "latitude": 50.1343347,
+      "longitude": 3.7598453,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8738592206"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8738592206"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-59412-sirene-tourisme-78855913600080",

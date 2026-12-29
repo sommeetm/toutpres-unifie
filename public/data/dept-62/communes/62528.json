@@ -10,31 +10,35 @@
   "lon": 2.7865,
   "services": [
     {
-      "idService": "mairie-62528-mairie-loos-en-gohelle",
+      "idService": "mairie-62528-mairie-de-loos-en-gohelle",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Loos-en-Gohelle",
-      "adresse": "1 Place de la République 62750 Loos-en-Gohelle",
+      "nom": "Mairie de Loos-en-Gohelle",
+      "adresse": "1 Place de la République, 62750 Loos-en-Gohelle",
       "implantationCommuneInsee": "62528",
       "implantationCommuneNom": "Loos-en-Gohelle",
       "distanceKm": 0,
       "telephone": "03 21 69 88 77",
       "siteWeb": "https://www.loos-en-gohelle.fr",
       "horaires": [
-        "Lundi au Mardi : 08h30 - 12h00 / 14h00 - 17h30",
-        "Mercredi : 09h00 - 12h00 / 14h00 - 18h00",
-        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h30"
+        "Mo-Tu 08:30-12:00,14:00-17:30",
+        "We 09:00-12:00,14:00-18:00",
+        "Th-Fr 09:00-12:00,14:00-17:30"
       ],
       "gestionnaire": "Commune de Loos-en-Gohelle",
       "collecteur": "mairies",
-      "latitude": 50.4584,
-      "longitude": 2.7865,
+      "latitude": 50.4579231,
+      "longitude": 2.7922727,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/80272589"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/80272589"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -52,58 +56,6 @@
       "implantationCommuneNom": "Loos-en-Gohelle",
       "distanceKm": 0,
       "telephone": "06 11 94 44 90",
-      "gestionnaire": "Commune de Loos-en-Gohelle",
-      "collecteur": "sante",
-      "latitude": 50.4584,
-      "longitude": 2.7865,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "ameli-cabinet-62528-62528-86-conde",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr FRANCOISE DEFRANCE (Médecin Généraliste)",
-      "adresse": "86 RUE DE CONDE, 62750, Loos-en-Gohelle",
-      "implantationCommuneInsee": "62528",
-      "implantationCommuneNom": "Loos-en-Gohelle",
-      "distanceKm": 0,
-      "telephone": "03 21 78 60 30",
-      "gestionnaire": "Commune de Loos-en-Gohelle",
-      "collecteur": "sante",
-      "latitude": 50.4584,
-      "longitude": 2.7865,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "ameli-cabinet-62528-62528-18-jean-baptiste-roussel",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr TOMISLAV BELIN (Médecin Généraliste)",
-      "adresse": "18 RUE JEAN BAPTISTE ROUSSEL, 62750, Loos-en-Gohelle",
-      "implantationCommuneInsee": "62528",
-      "implantationCommuneNom": "Loos-en-Gohelle",
-      "distanceKm": 0,
-      "telephone": "03 21 76 76 76",
       "gestionnaire": "Commune de Loos-en-Gohelle",
       "collecteur": "sante",
       "latitude": 50.4584,
@@ -142,6 +94,10 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/80269327"
         }
       ]
     },
@@ -198,12 +154,12 @@
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         },
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53267118700013"
-        },
-        {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53267118700013"
         }
       ]
     },
@@ -353,8 +309,9 @@
       "telephone": "09 77 40 40 44",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "09 77 40 40 44",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:50.351807+00:00"
         }
       ]
     },
@@ -423,7 +380,9 @@
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour",
       "nomCommercial": "Carrefour",
+      "raisonSociale": "VDLG DISTRIBUTION",
       "adresse": "2 Place de la République, 62750, Loos-en-Gohelle",
+      "siret": "51427256600027",
       "implantationCommuneInsee": "62528",
       "implantationCommuneNom": "Loos-en-Gohelle",
       "distanceKm": 0,
@@ -446,42 +405,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/7335517089"
-        }
-      ]
-    },
-    {
-      "idService": "siret:51427256600027",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "CARREFOUR EXPRESS",
-      "nomCommercial": "CARREFOUR EXPRESS",
-      "raisonSociale": "VDLG DISTRIBUTION",
-      "adresse": "2 PLACE DE LA REPUBLIQUE 62750 LOOS-EN-GOHELLE",
-      "siret": "51427256600027",
-      "implantationCommuneInsee": "62528",
-      "implantationCommuneNom": "Loos-en-Gohelle",
-      "distanceKm": 0,
-      "gestionnaire": "VDLG DISTRIBUTION",
-      "collecteur": "commerces",
-      "latitude": 50.457140962,
-      "longitude": 2.7928030555,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51427256600027"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51427256600027"
-        }
-      ],
-      "telephone": "03 21 78 61 54",
-      "phoneSources": [
-        {
-          "telephone": "03 21 78 61 54",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:37.896285+00:00"
         }
       ]
     },
@@ -623,8 +550,9 @@
       "telephone": "03 21 70 36 37",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 70 36 37",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:50.413868+00:00"
         }
       ]
     },
@@ -1338,8 +1266,8 @@
       "phoneSources": [
         {
           "telephone": "01 88 24 70 70",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:37.896908+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:50.638596+00:00"
         }
       ]
     },
@@ -1663,6 +1591,14 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53243662300021"
         }
+      ],
+      "telephone": "03 21 40 58 80",
+      "phoneSources": [
+        {
+          "telephone": "03 21 40 58 80",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:50.693389+00:00"
+        }
       ]
     },
     {
@@ -1766,6 +1702,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52977372300018"
+        }
+      ],
+      "telephone": "03 21 70 65 10",
+      "phoneSources": [
+        {
+          "telephone": "03 21 70 65 10",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:50.721203+00:00"
         }
       ]
     },
@@ -2256,7 +2200,7 @@
         {
           "telephone": "03 21 70 24 14",
           "source": "ameli",
-          "enrichedAt": "2026-12-28T20:33:37.901655+00:00"
+          "enrichedAt": "2026-12-29T00:39:50.859587+00:00"
         }
       ]
     },
@@ -2465,6 +2409,39 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62528-dechetterie-de-lievin-62386",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Liévin",
+      "adresse": "Rue Rudolf Diesel, 62160 Grenay",
+      "implantationCommuneInsee": "62386",
+      "implantationCommuneNom": "Grenay",
+      "distanceKm": 3,
+      "siteWeb": "https://mesdechets.agglo-lenslievin.fr/decheteries-communautaires/",
+      "horaires": [
+        "Apr-Sep Mo-Sa 09:00-19:00",
+        "Oct-Mar Mo-Sa 09:00-18:00",
+        "Su 08:30-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Sep Mo-Sa 09:00-19:00; Oct-Mar Mo-Sa 09:00-18:00; Su 08:30-12:00; PH off",
+      "gestionnaire": "CA de Lens - Liévin",
+      "collecteur": "decheteries",
+      "latitude": 50.440211,
+      "longitude": 2.755683,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194671791"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194671791"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-62528-ameli-cabinet-62498-62498-172-alfred-maes",
       "categorie": "Santé",
       "type": "medecin",
@@ -2475,32 +2452,6 @@
       "implantationCommuneNom": "Lens",
       "distanceKm": 3.1,
       "telephone": "03 21 42 10 55",
-      "gestionnaire": "Commune de Lens",
-      "collecteur": "sante",
-      "latitude": 50.4395,
-      "longitude": 2.8191,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62528-ameli-cabinet-62498-62498-95-jean-letienne",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr VIORICA CRISAN (Médecin Généraliste)",
-      "adresse": "95 RUE JEAN LETIENNE, 62300, Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 3.1,
-      "telephone": "03 21 28 06 83",
       "gestionnaire": "Commune de Lens",
       "collecteur": "sante",
       "latitude": 50.4395,
@@ -2543,6 +2494,33 @@
       ]
     },
     {
+      "idService": "sante-prox-62528-osm-sante-62498-centre-hospitalier-de-lens-way-87454300",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Intensive",
+      "nom": "Centre Hospitalier de Lens",
+      "adresse": "99 Route de La Bassée, 62300, Lens",
+      "implantationCommuneInsee": "62498",
+      "implantationCommuneNom": "Lens",
+      "distanceKm": 3.1,
+      "telephone": "03 21 69 12 34",
+      "siteWeb": "https://www.ch-lens.fr/",
+      "gestionnaire": "Commune de Lens",
+      "collecteur": "sante",
+      "latitude": 50.4392633,
+      "longitude": 2.8175503,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/87454300"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/87454300"
+        }
+      ]
+    },
+    {
       "idService": "secu-prox-62528-commissariat-de-police-de-lens-62498",
       "categorie": "Gendarmerie & police",
       "type": "police",
@@ -2556,34 +2534,6 @@
       "siteWeb": "https://www.masecurite.interieur.gouv.fr/fr",
       "horaires": [
         "Lundi au Dimanche : 00h00 - 23h59"
-      ],
-      "collecteur": "gendarmerie",
-      "latitude": 50.4395,
-      "longitude": 2.8191,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-62528-police-municipale-lens-62498",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Lens",
-      "adresse": "17 bis place Jean-Jaurès 62300 Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 3.1,
-      "telephone": "03 21 69 86 86",
-      "horaires": [
-        "Mardi au Vendredi : 09h00 - 12h30 / 13h30 - 18h00"
       ],
       "collecteur": "gendarmerie",
       "latitude": 50.4395,
@@ -2733,65 +2683,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62528-agence-france-travail-lens-laloux-62498",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail LENS LALOUX",
-      "adresse": "40 Rue Hector Laloux 62300 Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 3.1,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4395,
-      "longitude": 2.8191,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62528-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-lens-62498",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Lens",
-      "adresse": "158 avenue Van-Pelt 62309 Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 3.1,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h15 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4395,
-      "longitude": 2.8191,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62528-chambre-de-commerce-et-d-industrie-cci-62-artois-agence-de-lens-62498",
       "categorie": "Service public & France Services",
       "type": "administration_publique",
@@ -2907,36 +2798,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62528-service-des-impots-des-particuliers-sip-lens-62498",
-      "categorie": "Service public & France Services",
-      "type": "finances_publiques",
-      "nom": "Service des impôts des particuliers (SIP) - Lens",
-      "adresse": "7 rue Louis Armand 62300 Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 3.1,
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mercredi : 08h30 - 12h30",
-        "Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4395,
-      "longitude": 2.8191,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62528-sous-prefecture-lens-62498",
       "categorie": "Service public & France Services",
       "type": "prefecture",
@@ -2962,48 +2823,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62528-sirene-sante-26620932900017",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Centre Hospitalier Docteur Schaffner de Lens",
-      "adresse": "99 ROUTE DE LA BASSEE 62300 LENS",
-      "siret": "26620932900017",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 3.2,
-      "gestionnaire": "CENTRE HOSPITALIER DOCTEUR SCHAFFNER DE LENS",
-      "collecteur": "sante",
-      "latitude": 50.438254689,
-      "longitude": 2.8182643967,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620932900017"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620932900017"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620932900074"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620932900082"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620932900199"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620932900207"
         }
       ]
     },
@@ -3765,31 +3584,6 @@
       ]
     },
     {
-      "idService": "secu-prox-62528-police-municipale-lievin-62510",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Liévin",
-      "adresse": "Rue Antoine-Dilly 62800 Liévin",
-      "implantationCommuneInsee": "62510",
-      "implantationCommuneNom": "Liévin",
-      "distanceKm": 4.1,
-      "telephone": "03 21 44 71 71",
-      "collecteur": "gendarmerie",
-      "latitude": 50.4231,
-      "longitude": 2.7702,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62528-dt-https-data-datatourisme-fr-14-8d77f1c5-fd59-3f3c-b8ed-6c137e674467",
       "categorie": "Tourisme",
       "family": "nature",
@@ -3844,7 +3638,9 @@
       "sousType": "Fromagerie / Crémerie",
       "nom": "Philippe Olivier",
       "nomCommercial": "Philippe Olivier",
+      "raisonSociale": "FROMAGERIES PHILIPPE OLIVIER",
       "adresse": "62300, Lens",
+      "siret": "53363846600011",
       "implantationCommuneInsee": "62498",
       "implantationCommuneNom": "Lens",
       "distanceKm": 4.5,
@@ -3867,6 +3663,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/8640190136"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53363846600011"
         }
       ]
     },
@@ -3991,66 +3791,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/5340811622"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62528-decheterie-de-sallaumines-62771",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Sallaumines",
-      "adresse": "Rue De guines, 62430 Sallaumines",
-      "implantationCommuneInsee": "62771",
-      "implantationCommuneNom": "Sallaumines",
-      "distanceKm": 6.3,
-      "telephone": "03 21 28 22 05",
-      "gestionnaire": "Nicollin Sas",
-      "collecteur": "decheteries",
-      "latitude": 50.4243,
-      "longitude": 2.85837,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-62528-osm-commerce-62051-fromagerie-ducoulombier-node-10716077906",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "Fromagerie Ducoulombier",
-      "nomCommercial": "Fromagerie Ducoulombier",
-      "adresse": "94 Route Nationale, 62138, Auchy-les-Mines",
-      "implantationCommuneInsee": "62051",
-      "implantationCommuneNom": "Auchy-les-Mines",
-      "distanceKm": 7,
-      "telephone": "03 21 66 10 15",
-      "siteWeb": "https://auxenfants.fr/fromagerie-ducoulombier/",
-      "horaires": [
-        "Mo-Th 09:00-13:00, 14:30-19:00",
-        "Fr 09:00-19:30",
-        "Sa 08:30-19:00"
-      ],
-      "horairesTexte": "Mo-Th 09:00-13:00, 14:30-19:00; Fr 09:00-19:30; Sa 08:30-19:00",
-      "gestionnaire": "Commune de Auchy-les-Mines",
-      "collecteur": "commerces",
-      "latitude": 50.5210566,
-      "longitude": 2.7927205,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10716077906"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/10716077906"
         }
       ]
     },
@@ -4343,6 +4083,41 @@
       ]
     },
     {
+      "idService": "commerce-prox-62528-osm-commerce-62427-passion-fromage-way-108827438",
+      "categorie": "Commerces de proximité",
+      "type": "fromagerie",
+      "sousType": "Fromagerie / Crémerie",
+      "nom": "Passion Fromage",
+      "nomCommercial": "Passion Fromage",
+      "adresse": "76 Rue Pasteur, 62110, Hénin-Beaumont",
+      "implantationCommuneInsee": "62427",
+      "implantationCommuneNom": "Hénin-Beaumont",
+      "distanceKm": 12.2,
+      "telephone": "09 83 95 73 18",
+      "siteWeb": "https://passion-fromage.business.site/",
+      "horaires": [
+        "Tu 09:30-18:30",
+        "We 10:00-18:00",
+        "Th-Fr 09:30-18:30",
+        "Sa 10:00-18:00"
+      ],
+      "horairesTexte": "Tu 09:30-18:30; We 10:00-18:00; Th-Fr 09:30-18:30; Sa 10:00-18:00",
+      "gestionnaire": "Commune de Hénin-Beaumont",
+      "collecteur": "commerces",
+      "latitude": 50.41843,
+      "longitude": 2.946837,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/108827438"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/108827438"
+        }
+      ]
+    },
+    {
       "idService": "culture-prox-62528-sirene-cinema-79430146500025",
       "categorie": "Culture",
       "type": "cinema",
@@ -4553,6 +4328,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42146853900026"
+        }
+      ],
+      "telephone": "08 92 68 85 88",
+      "phoneSources": [
+        {
+          "telephone": "08 92 68 85 88",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:51.094443+00:00"
         }
       ]
     },

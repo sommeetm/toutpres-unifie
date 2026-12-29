@@ -10,29 +10,33 @@
   "lon": 2.6533,
   "services": [
     {
-      "idService": "mairie-62375-mairie-gommecourt",
+      "idService": "mairie-62375-mairie-de-gommecourt",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Gommecourt",
-      "adresse": "7 rue de la Chapelle 62111 Gommecourt",
+      "nom": "Mairie de Gommecourt",
+      "adresse": "7 Rue de la Chapelle, 62111 Gommecourt",
       "implantationCommuneInsee": "62375",
       "implantationCommuneNom": "Gommecourt",
       "distanceKm": 0,
       "telephone": "03 21 59 16 69",
       "horaires": [
-        "Lundi : 17h30 - 19h30",
-        "Jeudi : 10h00 - 12h00"
+        "Mo 17:30-19:30",
+        "Th 10:00-12:00"
       ],
       "gestionnaire": "Commune de Gommecourt",
       "collecteur": "mairies",
-      "latitude": 50.1377,
-      "longitude": 2.6533,
+      "latitude": 50.1400555,
+      "longitude": 2.644066,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/246582726"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/246582726"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -426,6 +430,14 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83992676300013"
         }
+      ],
+      "telephone": "03 21 59 37 12",
+      "phoneSources": [
+        {
+          "telephone": "03 21 59 37 12",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:33.397900+00:00"
+        }
       ]
     },
     {
@@ -594,32 +606,6 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62375-ameli-pharma-62130-selarl-pharmacie-delporte-5-rue-de-monchy-62111-bienvillers-au-bois",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "SELARL Pharmacie Delporte",
-      "adresse": "5 RUE DE MONCHY, 62111, Bienvillers-au-Bois",
-      "implantationCommuneInsee": "62130",
-      "implantationCommuneNom": "Bienvillers-au-Bois",
-      "distanceKm": 4.6,
-      "telephone": "03 21 07 62 88",
-      "gestionnaire": "Commune de Bienvillers-au-Bois",
-      "collecteur": "sante",
-      "latitude": 50.1667,
-      "longitude": 2.6081,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
         {
           "type": "finess",
@@ -703,24 +689,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62375-decheterie-de-bucquoy-62181",
+      "idService": "decheterie-prox-62375-dechetterie-de-bucquoy-62181",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bucquoy",
+      "nom": "Déchetterie de Bucquoy",
       "adresse": "Departementale n°12, 62116 Bucquoy",
       "implantationCommuneInsee": "62181",
       "implantationCommuneNom": "Bucquoy",
       "distanceKm": 4.9,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/bucquoy/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.1495,
-      "longitude": 2.72024,
+      "latitude": 50.149626,
+      "longitude": 2.720039,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1047728196"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1047728196"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1460,8 +1458,18 @@
           "id": "93098409100023",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93098409100023",
           "dateConsultation": "2026-12-28"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/259444843",
+          "url": "https://www.openstreetmap.org/way/259444843",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "09 52 00 97 00"
     },
     {
       "idService": "sante-prox-62375-sirene-sante-91953665600011",
@@ -1512,29 +1520,7 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75208124000034"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62375-sirene-sante-84771752700018",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Gigaux",
-      "adresse": "6 B RUE DE LA GARE 62123 BEAUMETZ-LES-LOGES",
-      "siret": "84771752700018",
-      "implantationCommuneInsee": "62097",
-      "implantationCommuneNom": "Beaumetz-lès-Loges",
-      "distanceKm": 11.4,
-      "gestionnaire": "GIGAUX",
-      "collecteur": "sante",
-      "latitude": 50.240459324,
-      "longitude": 2.6594535513,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84771752700018"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84771752700018"
@@ -1595,7 +1581,9 @@
       "sousType": "Charcuterie / Traiteur",
       "nom": "Boucherie-Charcuterie-Traiteur Chez Gaëtan",
       "nomCommercial": "Boucherie-Charcuterie-Traiteur Chez Gaëtan",
+      "raisonSociale": "GAETAN MARQUANT (CHEZ GAETAN)",
       "adresse": "62123, Beaumetz-lès-Loges",
+      "siret": "80538319700029",
       "implantationCommuneInsee": "62097",
       "implantationCommuneNom": "Beaumetz-lès-Loges",
       "distanceKm": 11.5,
@@ -1617,6 +1605,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13006097402"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80538319700029"
         }
       ]
     },
@@ -1657,8 +1649,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 24 09 99",
-          "source": "sirene",
-          "enrichedAt": "2026-12-28T20:33:36.361522+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:33.610153+00:00"
         }
       ]
     },
@@ -1667,8 +1659,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Tabac Loto Presse",
-      "nomCommercial": "Tabac Loto Presse",
+      "nom": "TABAC LOTO PRESSE",
+      "nomCommercial": "TABAC LOTO PRESSE",
       "raisonSociale": "ROMAIN BOUTHORS",
       "adresse": "12 GRAND PLACE 62760 PAS-EN-ARTOIS",
       "siret": "50433658700010",
@@ -1787,6 +1779,31 @@
         }
       ],
       "telephone": "03 21 48 24 76"
+    },
+    {
+      "idService": "decheterie-prox-62375-la-ressourcerie-air-62306",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "La Ressourcerie AIR",
+      "adresse": "21 Route Nationale, 62121 Ervillers",
+      "implantationCommuneInsee": "62306",
+      "implantationCommuneNom": "Ervillers",
+      "distanceKm": 12.4,
+      "gestionnaire": "CC du Sud Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.161535,
+      "longitude": 2.822659,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/307775741"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/307775741"
+        }
+      ]
     },
     {
       "idService": "commerce-prox-62375-sirene-commerce-83853620900037",
@@ -2123,31 +2140,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62375-decheterie-de-bapaume-62080",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bapaume",
-      "adresse": "Rte De douai, 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 14.9,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.1094,
-      "longitude": 2.85794,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62375-sirene-sante-26620926100012",
       "categorie": "Santé",
       "type": "hopital",
@@ -2215,65 +2207,6 @@
       "distanceKm": 15,
       "telephone": "03 21 50 58 80",
       "collecteur": "gendarmerie",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62375-agence-france-travail-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail BAPAUME",
-      "adresse": "6 Rue de Douai 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 15,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62375-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Bapaume",
-      "adresse": "36 place Faidherbe 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 15,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.1018,
       "longitude": 2.8559,
       "source": {
@@ -2553,8 +2486,9 @@
       "telephone": "03 21 23 30 00",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 23 30 00",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:33.703416+00:00"
         }
       ]
     },

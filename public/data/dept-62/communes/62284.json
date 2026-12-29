@@ -151,14 +151,14 @@
       "telephone": "03 21 73 50 00"
     },
     {
-      "idService": "siret:49499201900047",
+      "idService": "osm:way/246713411",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "MEDITILE MG",
-      "adresse": "RUE HENRI BARBUSSE 62860 ECOURT-SAINT-QUENTIN",
+      "adresse": "62860, Écourt-Saint-Quentin",
       "siret": "49499201900047",
       "implantationCommuneInsee": "62284",
       "implantationCommuneNom": "Écourt-Saint-Quentin",
@@ -170,22 +170,22 @@
         "Su 09:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 08:00-20:00; Su 09:00-13:00",
-      "gestionnaire": "MEDITILE MG",
+      "gestionnaire": "Commune de Écourt-Saint-Quentin",
       "collecteur": "commerces",
-      "latitude": 50.249489627,
-      "longitude": 3.068436957,
+      "latitude": 50.2495495,
+      "longitude": 3.0684355,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49499201900047"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/246713411"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49499201900047"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/246713411"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49499201900047"
         }
       ]
     },
@@ -455,37 +455,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62284-ameli-pharma-62638-pharmacie-du-verger-8-place-du-general-desailly-62860-oisy-le-verger",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Verger",
-      "adresse": "8 PLACE DU GENERAL DESAILLY, 62860, Oisy-le-Verger",
-      "siret": "49489127800017",
-      "implantationCommuneInsee": "62638",
-      "implantationCommuneNom": "Oisy-le-Verger",
-      "distanceKm": 3.8,
-      "telephone": "03 21 59 58 87",
-      "gestionnaire": "Commune de Oisy-le-Verger",
-      "collecteur": "sante",
-      "latitude": 50.2494,
-      "longitude": 3.1147,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49489127800017"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-62284-osm-mobilite-62728-ionity-node-11109175894",
       "categorie": "Mobilité",
       "type": "borne_recharge",
@@ -512,6 +481,40 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/11109175894"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-62284-sirene-sante-49489127800017",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie du Verger",
+      "adresse": "8 PLACE DU GENERAL DESAILLY 62860 OISY-LE-VERGER",
+      "siret": "49489127800017",
+      "implantationCommuneInsee": "62638",
+      "implantationCommuneNom": "Oisy-le-Verger",
+      "distanceKm": 4.1,
+      "gestionnaire": "PHARMACIE DU VERGER",
+      "collecteur": "sante",
+      "latitude": 50.251423257,
+      "longitude": 3.1210962313,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49489127800017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49489127800017"
+        }
+      ],
+      "telephone": "03 21 59 58 87",
+      "phoneSources": [
+        {
+          "telephone": "03 21 59 58 87",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T00:37:50.372439+00:00"
         }
       ]
     },
@@ -916,25 +919,38 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62284-decheterie-de-baralle-62081",
+      "idService": "decheterie-prox-62284-dechetterie-de-baralle-62081",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Baralle",
+      "nom": "Déchetterie de Baralle",
       "adresse": "Rd 14, 62860 Baralle",
       "implantationCommuneInsee": "62081",
       "implantationCommuneNom": "Baralle",
       "distanceKm": 4.9,
       "telephone": "03 21 15 73 12",
-      "gestionnaire": "Communauté de communes Osartis Marquion",
+      "siteWeb": "https://www.symevad.org/annuaires/decheteries",
+      "horaires": [
+        "Apr-Oct Mo,Th 09:00-12:00,13:30-17:00",
+        "Apr-Oct Fr,Sa 09:00-12:00,13:30-18:45",
+        "Nov-Mar Mo,Sa 09:00-12:00,13:30-16:30",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Oct Mo,Th 09:00-12:00,13:30-17:00; Apr-Oct Fr,Sa 09:00-12:00,13:30-18:45; Nov-Mar Mo,Sa 09:00-12:00,13:30-16:30; Su 09:00-12:00; PH off",
+      "gestionnaire": "CC Osartis Marquion",
       "collecteur": "decheteries",
-      "latitude": 50.2163,
-      "longitude": 3.06868,
+      "latitude": 50.216256,
+      "longitude": 3.068705,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/334420460"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/334420460"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1057,8 +1073,9 @@
       "telephone": "03 21 15 55 60",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 15 55 60",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:50.469398+00:00"
         }
       ]
     },
@@ -1105,8 +1122,18 @@
           "id": "35172193100035",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35172193100035",
           "dateConsultation": "2026-12-28"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/242881980",
+          "url": "https://www.openstreetmap.org/way/242881980",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "09 87 88 16 28"
     },
     {
       "idService": "tourisme-prox-62284-dt-https-data-datatourisme-fr-14-511daa97-87e4-324f-ab64-c3c84b4a4bd1",
@@ -1181,54 +1208,6 @@
           "url": "https://www.openstreetmap.org/node/8741532023"
         }
       ]
-    },
-    {
-      "idService": "tourisme-prox-62284-dt-https-data-datatourisme-fr-14-d58d76fc-06a4-3ec2-8789-18bbfad257ea",
-      "categorie": "Tourisme",
-      "family": "hebergement",
-      "type": "camping",
-      "sousType": "Camping",
-      "nom": "Camping au Roubaisien",
-      "nomCommercial": "Camping au Roubaisien",
-      "nomVerifie": true,
-      "description": "Installé à Oisy-le-Verger, aux portes du Val de Sensée, le Camping Au Roubaisien accueille les vacanciers sur un domaine arboré de trois hectares bordé par la rivière. Cet établissement mise sur un cadre verdoyant et paisible, parfait pour faire une pause au fil de l'eau entre Douai et Cambrai.",
-      "adresse": "Rue de L'Abbaye",
-      "implantationCommuneInsee": "62638",
-      "implantationCommuneNom": "Oisy-le-Verger",
-      "distanceKm": 5.3,
-      "siteWeb": "https://au-camping-roubaisien.fr/",
-      "statutActivite": "ouvert",
-      "niveauConfiance": "elevee",
-      "dateDerniereVerification": "2026-12-28",
-      "collecteur": "tourisme",
-      "latitude": 50.266567,
-      "longitude": 3.138446,
-      "source": {
-        "type": "datatourisme",
-        "id": "https://data.datatourisme.fr/14/d58d76fc-06a4-3ec2-8789-18bbfad257ea",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
-        "dateConsultation": "2026-12-28",
-        "dateMiseAJour": "2026-10-05"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "id": "https://data.datatourisme.fr/14/d58d76fc-06a4-3ec2-8789-18bbfad257ea",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
-          "dateConsultation": "2026-12-28",
-          "dateMiseAJour": "2026-10-05"
-        },
-        {
-          "type": "datatourisme-api",
-          "id": "2b1f35b1-c3a0-3f60-943a-a7c65cd55032",
-          "url": "https://data.datatourisme.fr/14/d58d76fc-06a4-3ec2-8789-18bbfad257ea",
-          "champ": "telephone",
-          "confiance": "moyenne",
-          "methode": "nom+distance<=150m",
-          "dateConsultation": "2026-12-28"
-        }
-      ],
-      "telephone": "03 27 80 50 55"
     },
     {
       "idService": "tourisme-prox-62284-dt-https-data-datatourisme-fr-14-c79b0926-1c89-3f55-87ac-7bdf8e993f2b",
@@ -1416,8 +1395,8 @@
       "categorie": "Commerces de proximité",
       "type": "boucherie",
       "sousType": "Boucherie",
-      "nom": "Les Bonnettes",
-      "nomCommercial": "Les Bonnettes",
+      "nom": "LES BONNETTES",
+      "nomCommercial": "LES BONNETTES",
       "raisonSociale": "LES BONNETTES",
       "adresse": "34 RUE DU CHAUFOUR 62490 SAILLY-EN-OSTREVENT",
       "siret": "81378949200010",
@@ -2006,25 +1985,60 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62284-decheterie-de-vis-en-artois-62864",
+      "idService": "decheterie-prox-62284-recyclage-nord-62298",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Vis-en-artois",
-      "adresse": "Rue De boiry, 62156 VIS-EN-ARTOIS",
+      "nom": "Recyclage Nord",
+      "adresse": "62860 Épinoy",
+      "implantationCommuneInsee": "62298",
+      "implantationCommuneNom": "Épinoy",
+      "distanceKm": 8.9,
+      "gestionnaire": "CC Osartis Marquion",
+      "collecteur": "decheteries",
+      "latitude": 50.225832,
+      "longitude": 3.17733,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/366350755"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/366350755"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62284-dechetterie-de-vis-en-artois-62864",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Vis-en-Artois",
+      "adresse": "Rue de Boiry, 62156 Vis-en-Artois",
       "implantationCommuneInsee": "62864",
       "implantationCommuneNom": "Vis-en-Artois",
       "distanceKm": 9,
       "telephone": "03 21 07 37 70",
-      "gestionnaire": "Communauté de communes Osartis Marquion",
+      "siteWeb": "https://www.symevad.org/annuaires/decheteries",
+      "horaires": [
+        "Mo-Th 09:00-12:00",
+        "Fr,Sa 09:00-12:00,13:30-16:30"
+      ],
+      "horairesTexte": "Mo-Th 09:00-12:00; Fr,Sa 09:00-12:00,13:30-16:30",
+      "gestionnaire": "CC Osartis Marquion",
       "collecteur": "decheteries",
-      "latitude": 50.2531,
-      "longitude": 2.93878,
+      "latitude": 50.253146,
+      "longitude": 2.938677,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/791843022"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/791843022"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2080,32 +2094,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44089286700027"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-62284-24911D-62864",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Vis-en-Artois",
-      "adresse": "4 PLACE JULES VISEUR, 62156 Vis-en-Artois",
-      "implantationCommuneInsee": "62864",
-      "implantationCommuneNom": "Vis-en-Artois",
-      "distanceKm": 9.1,
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "gestionnaire": "Commune de Vis-en-Artois",
-      "collecteur": "laposte",
-      "latitude": 50.248189410205,
-      "longitude": 2.9384688993518,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
         }
       ]
     },
@@ -2268,44 +2256,14 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62284-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-vitry-en-artois-62865",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Vitry-en-Artois",
-      "adresse": "140 rue des Cheminots 62490 Vitry-en-Artois",
-      "implantationCommuneInsee": "62865",
-      "implantationCommuneNom": "Vitry-en-Artois",
-      "distanceKm": 9.3,
-      "telephone": "03 91 19 15 00",
-      "siteWeb": "https://www.mem-artois.fr/",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Vendredi : 09h00 - 12h00 / 14h00 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3251,
-      "longitude": 2.9813,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-62284-sirene-commerce-92909173400012",
+      "idService": "commerce-prox-62284-osm-commerce-62865-cavavin-node-11038773124",
       "categorie": "Commerces de proximité",
       "type": "caviste",
       "sousType": "Caviste",
       "nom": "Cavavin",
       "nomCommercial": "Cavavin",
       "raisonSociale": "LA CAVE DE VIN'S",
-      "adresse": "2 B RUE DE LA MAIRIE 62490 VITRY-EN-ARTOIS",
+      "adresse": "62490, Vitry-en-Artois",
       "siret": "92909173400012",
       "implantationCommuneInsee": "62865",
       "implantationCommuneNom": "Vitry-en-Artois",
@@ -2324,22 +2282,22 @@
         "2027 Jan 02-03 off"
       ],
       "horairesTexte": "Tu-Th 10:00-12:30,14:30-19:00; Fr 10:00-12:30,14:30-19:30; Sa 09:30-19:00; Su 10:00-12:30; 2026 Dec 27-28 off; 2026 Dec 29 00:30-12:30; 2026 Dec 29-30 14:30-01:00; 2026 Dec 30 10:00-12:30,14:30-19:00; 2027 Jan 02-03 off",
-      "gestionnaire": "LA CAVE DE VIN'S",
+      "gestionnaire": "Commune de Vitry-en-Artois",
       "collecteur": "commerces",
-      "latitude": 50.32582552,
-      "longitude": 2.9807409683,
+      "latitude": 50.3258571,
+      "longitude": 2.9807682,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92909173400012"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11038773124"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92909173400012"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/11038773124"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92909173400012"
         }
       ]
     },
@@ -2393,32 +2351,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90459520400010"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62284-decheterie-de-biache-saint-vaast-62128",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Biache-saint-vaast",
-      "adresse": "Rue Marechal joffre, 62118 BIACHE-SAINT-VAAST",
-      "implantationCommuneInsee": "62128",
-      "implantationCommuneNom": "Biache-Saint-Vaast",
-      "distanceKm": 9.7,
-      "telephone": "03 21 22 67 84",
-      "gestionnaire": "Communauté de communes Osartis Marquion",
-      "collecteur": "decheteries",
-      "latitude": 50.3102,
-      "longitude": 2.95257,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -2509,32 +2441,6 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2023-12-07"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-62284-osm-commerce-62865-les-produits-du-soleil-node-11038626387",
-      "categorie": "Commerces de proximité",
-      "type": "charcuterie",
-      "sousType": "Charcuterie / Traiteur",
-      "nom": "Les Produits du soleil",
-      "nomCommercial": "Les Produits du soleil",
-      "adresse": "62490, Vitry-en-Artois",
-      "implantationCommuneInsee": "62865",
-      "implantationCommuneNom": "Vitry-en-Artois",
-      "distanceKm": 10.3,
-      "gestionnaire": "Commune de Vitry-en-Artois",
-      "collecteur": "commerces",
-      "latitude": 50.3325747,
-      "longitude": 2.9742395,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11038626387"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/11038626387"
         }
       ]
     },
@@ -2883,65 +2789,6 @@
       "collecteur": "service-public",
       "latitude": 50.3098,
       "longitude": 2.8079,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62284-chambre-d-agriculture-nord-et-pas-de-calais-62753",
-      "categorie": "Service public & France Services",
-      "type": "administration_publique",
-      "nom": "Chambre d'agriculture - Nord et Pas-de-Calais",
-      "adresse": "56 avenue Roger-Salengro 62050 Saint-Laurent-Blangy",
-      "implantationCommuneInsee": "62753",
-      "implantationCommuneNom": "Saint-Laurent-Blangy",
-      "distanceKm": 19.1,
-      "telephone": "03 21 60 57 57",
-      "siteWeb": "https://www.hautsdefrance.chambres-agriculture.fr/",
-      "horaires": [
-        "Lundi au Jeudi : 08h00 - 12h00 / 13h30 - 17h30",
-        "Vendredi : 08h00 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3098,
-      "longitude": 2.8079,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62284-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-henin-beaumont-62427",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Hénin-Beaumont",
-      "adresse": "42 rue Jacques-Bingen 62110 Hénin-Beaumont",
-      "implantationCommuneInsee": "62427",
-      "implantationCommuneNom": "Hénin-Beaumont",
-      "distanceKm": 19.2,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h15 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4189,
-      "longitude": 2.9584,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"

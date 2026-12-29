@@ -10,30 +10,34 @@
   "lon": 2.8403,
   "services": [
     {
-      "idService": "mairie-59202-mairie-erquinghem-lys",
+      "idService": "mairie-59202-mairie-d-erquinghem-lys",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Erquinghem-Lys",
-      "adresse": "Place du Général-de-Gaulle 59193 Erquinghem-Lys",
+      "nom": "Mairie d'Erquinghem-Lys",
+      "adresse": "Place du Général de Gaulle, 59193 Erquinghem-Lys",
       "implantationCommuneInsee": "59202",
       "implantationCommuneNom": "Erquinghem-Lys",
       "distanceKm": 0,
       "telephone": "03 20 77 15 27",
       "siteWeb": "https://www.ville-erquinghem-lys.fr",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
+        "Mo-Fr 08:30-12:00,14:00-17:00",
+        "Sa 09:00-12:00"
       ],
       "gestionnaire": "Commune de Erquinghem-Lys",
       "collecteur": "mairies",
-      "latitude": 50.6691,
-      "longitude": 2.8403,
+      "latitude": 50.678296,
+      "longitude": 2.8457705,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110924504"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110924504"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -220,6 +224,10 @@
           "type": "finess",
           "id": "590062907",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -250,38 +258,36 @@
       ]
     },
     {
-      "idService": "ameli-pharma-59202-pharmacie-du-bac-31-rue-du-bac-59193-erquinghem-lys",
+      "idService": "siret:91921681200017",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
       "nom": "Pharmacie du Bac",
-      "adresse": "31 RUE DU BAC, 59193, Erquinghem-Lys",
+      "adresse": "31 RUE DU BAC 59193 ERQUINGHEM-LYS",
       "siret": "91921681200017",
       "implantationCommuneInsee": "59202",
       "implantationCommuneNom": "Erquinghem-Lys",
       "distanceKm": 0,
-      "telephone": "03 20 35 68 19",
-      "gestionnaire": "Commune de Erquinghem-Lys",
+      "gestionnaire": "PHARMACIE DU BAC",
       "collecteur": "sante",
-      "latitude": 50.6691,
-      "longitude": 2.8403,
+      "latitude": 50.677455796,
+      "longitude": 2.8450207075,
       "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91921681200017"
       },
       "sources": [
         {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "finess",
-          "id": "590015830",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
-        {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91921681200017"
+        }
+      ],
+      "telephone": "03 20 35 68 19",
+      "phoneSources": [
+        {
+          "telephone": "03 20 35 68 19",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T00:25:06.209611+00:00"
         }
       ]
     },
@@ -396,6 +402,61 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "osm:way/110926428",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Agoralys",
+      "adresse": "59193, Erquinghem-Lys",
+      "implantationCommuneInsee": "59202",
+      "implantationCommuneNom": "Erquinghem-Lys",
+      "distanceKm": 0,
+      "gestionnaire": "Commune de Erquinghem-Lys",
+      "collecteur": "culture",
+      "latitude": 50.676334,
+      "longitude": 2.8446526,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110926428"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110926428"
+        }
+      ]
+    },
+    {
+      "idService": "osm:node/5525557115",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la cité d'Ercan",
+      "adresse": "Rue de l'issue, 59193, Erquinghem-Lys",
+      "implantationCommuneInsee": "59202",
+      "implantationCommuneNom": "Erquinghem-Lys",
+      "distanceKm": 0,
+      "siteWeb": "https://www.ville-erquinghem-lys.fr/tourisme-et-patrimoine",
+      "horaires": [
+        "Mar-Oct Su 15:00-18:30"
+      ],
+      "horairesTexte": "Mar-Oct Su 15:00-18:30",
+      "gestionnaire": "Commune de Erquinghem-Lys",
+      "collecteur": "culture",
+      "latitude": 50.6788776,
+      "longitude": 2.8465079,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5525557115"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5525557115"
         }
       ]
     },
@@ -524,8 +585,9 @@
       "telephone": "03 20 18 05 38",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 20 18 05 38",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:25:06.319068+00:00"
         }
       ]
     },
@@ -557,35 +619,35 @@
       ]
     },
     {
-      "idService": "siret:93917581600015",
+      "idService": "osm:node/7465010304",
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
       "nom": "La Colline Aux Lucioles",
       "nomCommercial": "La Colline Aux Lucioles",
       "raisonSociale": "EURL LCAL",
-      "adresse": "131 PLACE DU GENERAL DE GAULLE 59193 ERQUINGHEM-LYS",
+      "adresse": "131 Place du Général de Gaulle, 59193, Erquinghem-Lys",
       "siret": "93917581600015",
       "implantationCommuneInsee": "59202",
       "implantationCommuneNom": "Erquinghem-Lys",
       "distanceKm": 0,
       "telephone": "03 20 77 59 78",
-      "gestionnaire": "EURL LCAL",
+      "gestionnaire": "Commune de Erquinghem-Lys",
       "collecteur": "commerces",
-      "latitude": 50.6784363416572,
-      "longitude": 2.84660385400773,
+      "latitude": 50.6784161,
+      "longitude": 2.8466241,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93917581600015"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7465010304"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93917581600015"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/7465010304"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93917581600015"
         }
       ]
     },
@@ -759,8 +821,9 @@
       "telephone": "03 20 77 15 27",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 20 77 15 27",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:25:06.412899+00:00"
         }
       ]
     },
@@ -792,8 +855,9 @@
       "telephone": "03 20 35 30 93",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 20 35 30 93",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:25:06.412930+00:00"
         }
       ]
     },
@@ -1154,8 +1218,9 @@
       "telephone": "03 20 48 53 15",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 20 48 53 15",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:25:06.538267+00:00"
         }
       ]
     },
@@ -1695,7 +1760,7 @@
         {
           "telephone": "03 20 77 24 15",
           "source": "ameli",
-          "enrichedAt": "2026-12-28T20:28:41.944368+00:00"
+          "enrichedAt": "2026-12-29T00:25:06.802319+00:00"
         }
       ]
     },
@@ -1969,8 +2034,66 @@
       "phoneSources": [
         {
           "telephone": "03 20 77 00 93",
-          "source": "ameli",
-          "enrichedAt": "2026-12-28T20:28:41.945151+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:25:06.929402+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59017-cine-lumieres-node-6514852085",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Ciné Lumières",
+      "adresse": "59280, Armentières",
+      "implantationCommuneInsee": "59017",
+      "implantationCommuneNom": "Armentières",
+      "distanceKm": 3,
+      "telephone": "03 20 53 22 02",
+      "siteWeb": "https://cine-armentieres.fr/",
+      "horaires": [
+        "Mo-Su 10:45-23:45"
+      ],
+      "horairesTexte": "Mo-Su 10:45-23:45",
+      "gestionnaire": "Commune de Armentières",
+      "collecteur": "culture",
+      "latitude": 50.6819429,
+      "longitude": 2.8783525,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6514852085"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6514852085"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59017-mediatheque-l-albatros-node-3200653502",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque l'Albatros",
+      "adresse": "Rue Paul Pouchain, 59280, Armentières",
+      "implantationCommuneInsee": "59017",
+      "implantationCommuneNom": "Armentières",
+      "distanceKm": 3.1,
+      "telephone": "03 61 76 04 63",
+      "siteWeb": "http://www.armentieres.fr/mediatheque/",
+      "gestionnaire": "Commune de Armentières",
+      "collecteur": "culture",
+      "latitude": 50.6822738,
+      "longitude": 2.8794345,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3200653502"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3200653502"
         }
       ]
     },
@@ -2075,58 +2198,6 @@
       ]
     },
     {
-      "idService": "sante-prox-59202-ameli-cabinet-59431-59431-311-jean-lefebvre",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (2 Praticiens : Dr PAULINE COURCHELLE - MARY, Dr PATRICE CARISSIMO)",
-      "adresse": "311 RUE JEAN LEFEBVRE, 59850, Nieppe",
-      "implantationCommuneInsee": "59431",
-      "implantationCommuneNom": "Nieppe",
-      "distanceKm": 3.2,
-      "telephone": "03 20 48 68 52",
-      "gestionnaire": "Commune de Nieppe",
-      "collecteur": "sante",
-      "latitude": 50.697,
-      "longitude": 2.8325,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59202-ameli-pharma-59431-pharmacie-du-centre-562-rue-d-armentieres-59850-nieppe",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Centre",
-      "adresse": "562 RUE D ARMENTIERES, 59850, Nieppe",
-      "implantationCommuneInsee": "59431",
-      "implantationCommuneNom": "Nieppe",
-      "distanceKm": 3.2,
-      "telephone": "03 20 48 68 52",
-      "gestionnaire": "Commune de Nieppe",
-      "collecteur": "sante",
-      "latitude": 50.697,
-      "longitude": 2.8325,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-59202-23780D-59017",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -2168,7 +2239,9 @@
       "sousType": "Fromagerie / Crémerie",
       "nom": "Le coin des fromages",
       "nomCommercial": "Le coin des fromages",
+      "raisonSociale": "LE COIN DES FROMAGES",
       "adresse": "2 Rue d'Armentières, 59280, Bois-Grenier",
+      "siret": "90261290200012",
       "implantationCommuneInsee": "59088",
       "implantationCommuneNom": "Bois-Grenier",
       "distanceKm": 3.2,
@@ -2185,6 +2258,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/14111799824"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90261290200012"
         }
       ]
     },
@@ -2465,6 +2542,40 @@
       ]
     },
     {
+      "idService": "culture-prox-59202-osm-culture-59017-le-vivat-node-5525505223",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Le Vivat",
+      "adresse": "4 Place Saint-Vaast, 59280, Armentières",
+      "implantationCommuneInsee": "59017",
+      "implantationCommuneNom": "Armentières",
+      "distanceKm": 3.6,
+      "telephone": "03 20 77 18 77",
+      "siteWeb": "https://www.levivat.net/",
+      "horaires": [
+        "Tu-Fr 13:00-18:00",
+        "Sa 14:00-18:00",
+        "SH Tu-Fr 13:00-18:00",
+        "SH Sa off"
+      ],
+      "horairesTexte": "Tu-Fr 13:00-18:00; Sa 14:00-18:00; SH Tu-Fr 13:00-18:00; SH Sa off",
+      "gestionnaire": "Commune de Armentières",
+      "collecteur": "culture",
+      "latitude": 50.6874715,
+      "longitude": 2.8825915,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5525505223"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5525505223"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59202-osm-commerce-59017-cafe-tabac-loto-presse-node-8823715618",
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
@@ -2553,26 +2664,27 @@
       ]
     },
     {
-      "idService": "secu-prox-59202-police-municipale-armentieres-59017",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Armentières",
-      "adresse": "Place du Général-de-Gaulle 59280 Armentières",
-      "implantationCommuneInsee": "59017",
-      "implantationCommuneNom": "Armentières",
+      "idService": "decheterie-prox-59202-decheterie-de-bois-grenier-59088",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Bois-Grenier",
+      "adresse": "59280 Bois-Grenier",
+      "implantationCommuneInsee": "59088",
+      "implantationCommuneNom": "Bois-Grenier",
       "distanceKm": 3.8,
-      "collecteur": "gendarmerie",
-      "latitude": 50.6925,
-      "longitude": 2.8787,
+      "gestionnaire": "Métropole Européenne de Lille",
+      "collecteur": "decheteries",
+      "latitude": 50.644596,
+      "longitude": 2.878827,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1551029471"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1551029471"
         }
       ]
     },
@@ -2620,35 +2732,6 @@
       "horaires": [
         "Lundi au Mercredi : 13h00 - 16h30",
         "Vendredi : 13h00 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.6925,
-      "longitude": 2.8787,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59202-caisse-primaire-d-assurance-maladie-cpam-de-flandres-dunkerque-armentieres-accueil-d-armentieres-59017",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de Flandres-Dunkerque-Armentières - accueil d'Armentières",
-      "adresse": "6 rue des Nieulles 59280 Armentières",
-      "implantationCommuneInsee": "59017",
-      "implantationCommuneNom": "Armentières",
-      "distanceKm": 3.8,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h15 - 12h15 / 13h15 - 16h30"
       ],
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
@@ -2731,32 +2814,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-59202-point-justice-en-etablissement-public-de-sante-mentale-epsm-armentieres-59017",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "point-justice en établissement public de santé mentale (EPSM) Armentières",
-      "adresse": "59280 Armentières",
-      "implantationCommuneInsee": "59017",
-      "implantationCommuneNom": "Armentières",
-      "distanceKm": 3.8,
-      "telephone": "03 20 10 21 81",
-      "siteWeb": "https://www.cdad-nord.justice.fr",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.6925,
-      "longitude": 2.8787,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-59202-service-de-gestion-comptable-sgc-armentieres-59017",
       "categorie": "Service public & France Services",
       "type": "finances_publiques",
@@ -2766,35 +2823,6 @@
       "implantationCommuneNom": "Armentières",
       "distanceKm": 3.8,
       "telephone": "03 66 19 52 99",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Mardi au Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.6925,
-      "longitude": 2.8787,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59202-service-des-impots-des-particuliers-sip-armentieres-59017",
-      "categorie": "Service public & France Services",
-      "type": "finances_publiques",
-      "nom": "Service des impôts des particuliers (SIP) - Armentières",
-      "adresse": "68 rue de Lille 59280 Armentières",
-      "implantationCommuneInsee": "59017",
-      "implantationCommuneNom": "Armentières",
-      "distanceKm": 3.8,
-      "telephone": "08 09 40 14 01",
       "siteWeb": "https://www.impots.gouv.fr/accueil",
       "horaires": [
         "Mardi au Vendredi : 08h30 - 12h30"
@@ -2850,6 +2878,62 @@
       ]
     },
     {
+      "idService": "decheterie-prox-59202-decheterie-de-armentieres-59017",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Armentières",
+      "adresse": "59280 Armentières",
+      "implantationCommuneInsee": "59017",
+      "implantationCommuneNom": "Armentières",
+      "distanceKm": 3.9,
+      "horaires": [
+        "Mo-Su,PH 07:00-22:00"
+      ],
+      "horairesTexte": "Mo-Su,PH 07:00-22:00",
+      "gestionnaire": "Métropole Européenne de Lille",
+      "collecteur": "decheteries",
+      "latitude": 50.693064,
+      "longitude": 2.880409,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13609757572"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13609757572"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59431-ferme-des-orgues-musee-de-la-musique-mecanique-node-13334386670",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Ferme des Orgues - Musée de la musique mécanique",
+      "adresse": "59850, Nieppe",
+      "implantationCommuneInsee": "59431",
+      "implantationCommuneNom": "Nieppe",
+      "distanceKm": 3.9,
+      "telephone": "03 28 49 13 13",
+      "siteWeb": "https://www.lafermedesorgues.com/",
+      "gestionnaire": "Commune de Nieppe",
+      "collecteur": "culture",
+      "latitude": 50.6970425,
+      "longitude": 2.8058983,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13334386670"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13334386670"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59202-dt-https-data-datatourisme-fr-28-25a40eb7-0c0c-350e-af94-919efc75d37d",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2896,6 +2980,33 @@
       ]
     },
     {
+      "idService": "culture-prox-59202-osm-culture-59431-musee-d-histoire-locale-node-13355141547",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée d'histoire locale",
+      "adresse": "59850, Nieppe",
+      "implantationCommuneInsee": "59431",
+      "implantationCommuneNom": "Nieppe",
+      "distanceKm": 4,
+      "telephone": "03 20 38 80 00",
+      "siteWeb": "http://www.nieppe.fr/cadre-de-vie/decouvrir-ma-ville/musee-dhistoire-locale/",
+      "gestionnaire": "Commune de Nieppe",
+      "collecteur": "culture",
+      "latitude": 50.70527,
+      "longitude": 2.8392761,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13355141547"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13355141547"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59202-osm-commerce-59017-au-brin-de-zinc-node-12255924959",
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
@@ -2922,28 +3033,67 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59202-decheterie-de-la-chapelle-d-armentieres-59143",
+      "idService": "decheterie-prox-59202-dechetterie-de-la-chapelle-d-armentieres-59143",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de la Chapelle d'Armentieres",
-      "adresse": "Zi La houssoye, 59930 CHAPELLE-D'ARMENTIERES",
+      "nom": "Déchetterie de La Chapelle-d'Armentières",
+      "adresse": "Rue Jean Perrin, 59930 La Chapelle-d'Armentières",
       "implantationCommuneInsee": "59143",
       "implantationCommuneNom": "La Chapelle-d'Armentières",
       "distanceKm": 4.3,
       "telephone": "03 20 35 20 45",
-      "gestionnaire": "Urbaser Seclin",
+      "siteWeb": "https://www.lillemetropole.fr/votre-quotidien/vivre-la-mel/gestion-des-dechets/les-decheteries",
+      "horaires": [
+        "Apr-Oct: Mo-Sa 07:30-19:00",
+        "Nov-Mar: Mo-Sa 07:30-18:00",
+        "Su 08:00-13:00",
+        "Jan 01 off",
+        "May 01 off",
+        "Dec 25 off"
+      ],
+      "horairesTexte": "Apr-Oct: Mo-Sa 07:30-19:00; Nov-Mar: Mo-Sa 07:30-18:00; Su 08:00-13:00; Jan 01 off; May 01 off; Dec 25 off",
+      "gestionnaire": "Esterra",
       "collecteur": "decheteries",
-      "latitude": 50.6569,
-      "longitude": 2.89846,
+      "latitude": 50.656841,
+      "longitude": 2.898461,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1381206514"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1381206514"
+        },
+        {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59143-espace-nelson-mandela-way-549712978",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Nelson Mandela",
+      "adresse": "59930, La Chapelle-d'Armentières",
+      "implantationCommuneInsee": "59143",
+      "implantationCommuneNom": "La Chapelle-d'Armentières",
+      "distanceKm": 4.3,
+      "gestionnaire": "Commune de La Chapelle-d'Armentières",
+      "collecteur": "culture",
+      "latitude": 50.6713884,
+      "longitude": 2.901485,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/549712978"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/549712978"
         }
       ]
     },
@@ -3015,6 +3165,81 @@
       ]
     },
     {
+      "idService": "culture-prox-59202-osm-culture-59581-mediatheque-municipale-node-8112438317",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Municipale",
+      "adresse": "59181, Steenwerck",
+      "implantationCommuneInsee": "59581",
+      "implantationCommuneNom": "Steenwerck",
+      "distanceKm": 5.6,
+      "gestionnaire": "Commune de Steenwerck",
+      "collecteur": "culture",
+      "latitude": 50.6997089,
+      "longitude": 2.7774171,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8112438317"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8112438317"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59317-centre-culturel-jean-charles-bringuez-way-127113939",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Équipement culturel",
+      "nom": "Centre culturel Jean-Charles Bringuez",
+      "adresse": "59116, Houplines",
+      "implantationCommuneInsee": "59317",
+      "implantationCommuneNom": "Houplines",
+      "distanceKm": 5.7,
+      "gestionnaire": "Commune de Houplines",
+      "collecteur": "culture",
+      "latitude": 50.690539,
+      "longitude": 2.913478,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/127113939"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/127113939"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59581-pavillon-des-iris-way-84064341",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Pavillon des Iris",
+      "adresse": "59181, Steenwerck",
+      "implantationCommuneInsee": "59581",
+      "implantationCommuneNom": "Steenwerck",
+      "distanceKm": 5.7,
+      "gestionnaire": "Commune de Steenwerck",
+      "collecteur": "culture",
+      "latitude": 50.7003613,
+      "longitude": 2.77623,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/84064341"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/84064341"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59202-dt-https-data-datatourisme-fr-28-d9560087-8f32-32fa-82e0-7a4d630b8d63",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3071,6 +3296,31 @@
       "telephone": "03 20 35 05 79"
     },
     {
+      "idService": "culture-prox-59202-osm-culture-59581-musee-de-la-vie-rurale-node-12057303176",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Vie Rurale",
+      "adresse": "59181, Steenwerck",
+      "implantationCommuneInsee": "59581",
+      "implantationCommuneNom": "Steenwerck",
+      "distanceKm": 6,
+      "gestionnaire": "Commune de Steenwerck",
+      "collecteur": "culture",
+      "latitude": 50.6998449,
+      "longitude": 2.7707592,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12057303176"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12057303176"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59202-dt-https-data-datatourisme-fr-28-0419ee28-da29-3783-ac60-374d3becc5d3",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3119,25 +3369,40 @@
       "telephone": "03 28 49 98 43"
     },
     {
-      "idService": "decheterie-prox-59202-decheterie-de-fromelles-59257",
+      "idService": "decheterie-prox-59202-dechetterie-de-fromelles-59257",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Fromelles",
+      "nom": "Déchetterie de Fromelles",
       "adresse": "Rue De la biette, 59249 Fromelles",
       "implantationCommuneInsee": "59257",
       "implantationCommuneNom": "Fromelles",
       "distanceKm": 6.7,
       "telephone": "03 20 50 32 90",
-      "gestionnaire": "Urbaser Seclin",
+      "siteWeb": "https://www.lillemetropole.fr/votre-quotidien/vivre-la-mel/gestion-des-dechets/les-decheteries",
+      "horaires": [
+        "Apr-Oct Mo-Sa 07:30-19:00",
+        "Nov-Mar Mo-Sa 07:30-18:00",
+        "Su 08:00-13:00",
+        "PH open",
+        "Jan 01 off",
+        "May 01 off",
+        "Dec 25 off"
+      ],
+      "horairesTexte": "Apr-Oct Mo-Sa 07:30-19:00; Nov-Mar Mo-Sa 07:30-18:00; Su 08:00-13:00; PH open; Jan 01 off; May 01 off; Dec 25 off",
+      "gestionnaire": "Valdec",
       "collecteur": "decheteries",
-      "latitude": 50.6088,
-      "longitude": 2.84554,
+      "latitude": 50.608903,
+      "longitude": 2.845455,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/35557373"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/35557373"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -3191,6 +3456,43 @@
         }
       ],
       "telephone": "03 59 61 15 14"
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59257-musee-de-la-bataille-de-fromelles-way-220344161",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la bataille de Fromelles",
+      "adresse": "Rue de la Basse Ville, 59249, Fromelles",
+      "implantationCommuneInsee": "59257",
+      "implantationCommuneNom": "Fromelles",
+      "distanceKm": 6.8,
+      "telephone": "03 59 61 15 14",
+      "siteWeb": "https://www.musee-bataille-fromelles.fr/",
+      "horaires": [
+        "09:30-17:30",
+        "Tu off",
+        "Jan 01,May 01,Dec 25 off",
+        "easter off",
+        "easter +1 day off",
+        "Sep Sa[1] off",
+        "Sep Su[1] off"
+      ],
+      "horairesTexte": "09:30-17:30; Tu off; Jan 01,May 01,Dec 25 off; easter off; easter +1 day off; Sep Sa[1] off; Sep Su[1] off",
+      "gestionnaire": "Commune de Fromelles",
+      "collecteur": "culture",
+      "latitude": 50.6081336,
+      "longitude": 2.8517884,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/220344161"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/220344161"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-59202-dt-https-data-datatourisme-fr-28-3b9e0815-ce60-3075-a44e-3a79291b89a5",
@@ -3247,6 +3549,31 @@
         }
       ],
       "telephone": "03 20 35 69 42"
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59257-mediatheque-le-temps-de-lire-node-13081907722",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Le Temps de Lire",
+      "adresse": "7 Rue de l'Église, 59249, Fromelles",
+      "implantationCommuneInsee": "59257",
+      "implantationCommuneNom": "Fromelles",
+      "distanceKm": 7,
+      "gestionnaire": "Commune de Fromelles",
+      "collecteur": "culture",
+      "latitude": 50.6067526,
+      "longitude": 2.8539705,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13081907722"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13081907722"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-59202-dt-https-data-datatourisme-fr-28-7f02e5b1-a855-34ac-a613-0883534ea94f",
@@ -3417,6 +3744,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59202-osm-culture-59252-meidatheque-node-925620523",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Méidathèque",
+      "adresse": "59236, Frelinghien",
+      "implantationCommuneInsee": "59252",
+      "implantationCommuneNom": "Frelinghien",
+      "distanceKm": 8.1,
+      "gestionnaire": "Commune de Frelinghien",
+      "collecteur": "culture",
+      "latitude": 50.7123995,
+      "longitude": 2.9327879,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/925620523"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/925620523"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-59202-10693A-59025",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -3473,6 +3825,31 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13357325737"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59212-ecole-de-musique-way-40922316",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "École de Musique",
+      "adresse": "59940, Estaires",
+      "implantationCommuneInsee": "59212",
+      "implantationCommuneNom": "Estaires",
+      "distanceKm": 8.8,
+      "gestionnaire": "Commune de Estaires",
+      "collecteur": "culture",
+      "latitude": 50.6426884,
+      "longitude": 2.7223922,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/40922316"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/40922316"
         }
       ]
     },
@@ -3642,6 +4019,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59202-osm-culture-59303-bibliotheque-marie-claude-bironneau-way-104974302",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Marie-Claude Bironneau",
+      "adresse": "59134, Herlies",
+      "implantationCommuneInsee": "59303",
+      "implantationCommuneNom": "Herlies",
+      "distanceKm": 10.2,
+      "gestionnaire": "Commune de Herlies",
+      "collecteur": "culture",
+      "latitude": 50.5775178,
+      "longitude": 2.8549941,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/104974302"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/104974302"
+        }
+      ]
+    },
+    {
       "idService": "culture-prox-59202-sirene-cinema-34048322100032",
       "categorie": "Culture",
       "type": "cinema",
@@ -3690,6 +4092,66 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38767448400028"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59128-kinepolis-lomme-way-52027235",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Kinepolis Lomme",
+      "adresse": "1 Rue du Château d'Isenghien, 59160, Capinghem",
+      "implantationCommuneInsee": "59128",
+      "implantationCommuneNom": "Capinghem",
+      "distanceKm": 10.2,
+      "telephone": "09 64 41 88 20",
+      "siteWeb": "https://kinepolis.fr/cinemas/kinepolis-lomme",
+      "horaires": [
+        "Mo-Sa 12:30-23:00",
+        "Su 09:30-23:00",
+        "SH 09:30-23:00"
+      ],
+      "horairesTexte": "Mo-Sa 12:30-23:00; Su 09:30-23:00; SH 09:30-23:00",
+      "gestionnaire": "Commune de Capinghem",
+      "collecteur": "culture",
+      "latitude": 50.6521903,
+      "longitude": 2.9818421,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/52027235"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/52027235"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59202-osm-culture-59268-mediatheque-de-la-gorgue-way-44951421",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque de La Gorgue",
+      "adresse": "1 Rue de Béthune, 59253, La Gorgue",
+      "implantationCommuneInsee": "59268",
+      "implantationCommuneNom": "La Gorgue",
+      "distanceKm": 10.2,
+      "telephone": "03 28 48 27 25",
+      "siteWeb": "http://www.bib-lagorgue.net/bib-lagorgue.net",
+      "gestionnaire": "Commune de La Gorgue",
+      "collecteur": "culture",
+      "latitude": 50.6360442,
+      "longitude": 2.705815,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/44951421"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/44951421"
         }
       ]
     },
@@ -3759,58 +4221,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59202-decheterie-de-marquillies-59388",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Marquillies",
-      "adresse": "601 Rue Faulx, 59274 MARQUILLIES",
-      "implantationCommuneInsee": "59388",
-      "implantationCommuneNom": "Marquillies",
-      "distanceKm": 12,
-      "telephone": "03 20 49 91 12",
-      "gestionnaire": "Urbaser Seclin",
-      "collecteur": "decheteries",
-      "latitude": 50.5626,
-      "longitude": 2.86478,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-59202-decheterie-de-quesnoy-sur-deule-59482",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Quesnoy sur Deule",
-      "adresse": "Rue De lille, 59890 Quesnoy-sur-Deûle",
-      "implantationCommuneInsee": "59482",
-      "implantationCommuneNom": "Quesnoy-sur-Deûle",
-      "distanceKm": 12.2,
-      "telephone": "03 20 78 96 39",
-      "gestionnaire": "Nicollin Marquettes lez Lille",
-      "collecteur": "decheteries",
-      "latitude": 50.7049,
-      "longitude": 3.00413,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-59202-osm-mobilite-59328-pont-superieur-node-14362931855",
       "categorie": "Mobilité",
       "type": "covoiturage",
@@ -3837,54 +4247,54 @@
       ]
     },
     {
-      "idService": "culture-prox-59202-sirene-cinema-34889442900011",
+      "idService": "culture-prox-59202-osm-culture-59524-la-scene-node-13368194819",
       "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "ASSOCIATION PROMO CINE CULTUREL",
-      "adresse": "29 RUE GABRIEL FAURE 59130 LAMBERSART",
-      "siret": "34889442900011",
-      "implantationCommuneInsee": "59328",
-      "implantationCommuneNom": "Lambersart",
-      "distanceKm": 13.3,
-      "gestionnaire": "Commune de Lambersart",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "La Scène",
+      "adresse": "6 Rue de l'Égalité, 59184, Sainghin-en-Weppes",
+      "implantationCommuneInsee": "59524",
+      "implantationCommuneNom": "Sainghin-en-Weppes",
+      "distanceKm": 12.6,
+      "gestionnaire": "Commune de Sainghin-en-Weppes",
       "collecteur": "culture",
-      "latitude": 50.663398745,
-      "longitude": 3.0282180963,
+      "latitude": 50.5627396,
+      "longitude": 2.9030183,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34889442900011"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13368194819"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34889442900011"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13368194819"
         }
       ]
     },
     {
-      "idService": "culture-prox-59202-sirene-cinema-34889442900037",
+      "idService": "culture-prox-59202-osm-culture-59350-kaleidospot-node-9083735045",
       "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "CINE LAMBERSART",
-      "adresse": "SALLE ANDRE MALRAUX PL FELIX CLOUET 59130 LAMBERSART",
-      "siret": "34889442900037",
-      "implantationCommuneInsee": "59328",
-      "implantationCommuneNom": "Lambersart",
-      "distanceKm": 13.5,
-      "gestionnaire": "Commune de Lambersart",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Kaléidospot",
+      "adresse": "20bis Avenue de Mont à Camp, 59160, Lille",
+      "implantationCommuneInsee": "59350",
+      "implantationCommuneNom": "Lille",
+      "distanceKm": 12.7,
+      "telephone": "06 81 15 73 97",
+      "siteWeb": "http://kaleidospot.fr/",
+      "gestionnaire": "Commune de Lille",
       "collecteur": "culture",
-      "latitude": 50.650868243,
-      "longitude": 3.0289365848,
+      "latitude": 50.6421742,
+      "longitude": 3.0152579,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34889442900037"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9083735045"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34889442900037"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9083735045"
         }
       ]
     },

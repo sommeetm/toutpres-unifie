@@ -10,32 +10,63 @@
   "lon": 2.7692,
   "services": [
     {
-      "idService": "mairie-62597-mairie-moyenneville",
+      "idService": "mairie-62597-mairie-de-moyenneville",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Moyenneville",
-      "adresse": "8 rue du 11-Novembre 62121 Moyenneville",
+      "nom": "Mairie de Moyenneville",
+      "adresse": "8 Rue du 11 Novembre, 62121 Moyenneville",
       "implantationCommuneInsee": "62597",
       "implantationCommuneNom": "Moyenneville",
       "distanceKm": 0,
       "telephone": "03 21 73 58 85",
       "horaires": [
-        "Lundi : 18h00 - 19h30",
-        "Mercredi : 15h00 - 18h30"
+        "Mo 18:00-19:30",
+        "We 16:00-18:30",
+        "Th 18:00-19:30"
       ],
       "gestionnaire": "Commune de Moyenneville",
       "collecteur": "mairies",
-      "latitude": 50.1813,
-      "longitude": 2.7692,
+      "latitude": 50.182021,
+      "longitude": 2.780805,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/246684042"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/246684042"
+        },
+        {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-62597-finess-620007732",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Broucqsault",
+      "adresse": "22 Rue de la Gare, 62175, Boiry-Saint-Martin",
+      "implantationCommuneInsee": "62146",
+      "implantationCommuneNom": "Boiry-Saint-Martin",
+      "distanceKm": 1.5,
+      "gestionnaire": "Commune de Boiry-Saint-Martin",
+      "collecteur": "sante",
+      "latitude": 50.1925,
+      "longitude": 2.7587,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "620007732",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
     },
@@ -143,32 +174,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62597-sirene-sante-52144972800018",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Etienne-Broucqsault",
-      "adresse": "22 RUE DE LA GARE 62175 BOISLEUX-AU-MONT",
-      "siret": "52144972800018",
-      "implantationCommuneInsee": "62151",
-      "implantationCommuneNom": "Boisleux-au-Mont",
-      "distanceKm": 3.3,
-      "gestionnaire": "PHARMACIE ETIENNE-BROUCQSAULT",
-      "collecteur": "sante",
-      "latitude": 50.210423691,
-      "longitude": 2.7768867001,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52144972800018"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52144972800018"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-62597-osm-mobilite-62151-boisleux-node-6551378558",
       "categorie": "Mobilité",
       "type": "gare",
@@ -200,6 +205,7 @@
       "sousType": "Pharmacie",
       "nom": "Pharmacie Broucqsault",
       "adresse": "22 RUE DE LA GARE, 62175, Boisleux-au-Mont",
+      "siret": "52144972800018",
       "implantationCommuneInsee": "62151",
       "implantationCommuneNom": "Boisleux-au-Mont",
       "distanceKm": 3.4,
@@ -214,13 +220,12 @@
       },
       "sources": [
         {
-          "type": "finess",
-          "id": "620007732",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
-        {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52144972800018"
         }
       ]
     },
@@ -247,6 +252,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93310855700010"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62597-la-ressourcerie-air-62306",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "La Ressourcerie AIR",
+      "adresse": "21 Route Nationale, 62121 Ervillers",
+      "implantationCommuneInsee": "62306",
+      "implantationCommuneNom": "Ervillers",
+      "distanceKm": 4.4,
+      "gestionnaire": "CC du Sud Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.161535,
+      "longitude": 2.822659,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/307775741"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/307775741"
         }
       ]
     },
@@ -333,8 +363,9 @@
       "telephone": "03 21 48 31 55",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 48 31 55",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:40:24.420107+00:00"
         }
       ]
     },
@@ -395,24 +426,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62597-decheterie-de-bucquoy-62181",
+      "idService": "decheterie-prox-62597-dechetterie-de-bucquoy-62181",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bucquoy",
+      "nom": "Déchetterie de Bucquoy",
       "adresse": "Departementale n°12, 62116 Bucquoy",
       "implantationCommuneInsee": "62181",
       "implantationCommuneNom": "Bucquoy",
       "distanceKm": 5,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/bucquoy/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.1495,
-      "longitude": 2.72024,
+      "latitude": 50.149626,
+      "longitude": 2.720039,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1047728196"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1047728196"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -677,8 +720,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 73 01 10",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:38.560840+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:40:24.491109+00:00"
         }
       ]
     },
@@ -1511,24 +1554,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62597-decheterie-de-croisilles-62259",
+      "idService": "decheterie-prox-62597-dechetterie-de-croisilles-62259",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Croisilles",
+      "nom": "Déchetterie de Croisilles",
       "adresse": "Rte De fontaine les croisilles Route de Fontaine les Croisilles, 62128 Croisilles",
       "implantationCommuneInsee": "62259",
       "implantationCommuneNom": "Croisilles",
       "distanceKm": 8.9,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
+      "siteWeb": "https://www.smav62.fr/les-decheteries/croisilles/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
+      "gestionnaire": "CC du Sud Artois",
       "collecteur": "decheteries",
-      "latitude": 50.2055,
-      "longitude": 2.88836,
+      "latitude": 50.205394,
+      "longitude": 2.88838,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194723678"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194723678"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1583,14 +1638,14 @@
       "telephone": "03 21 23 13 08"
     },
     {
-      "idService": "commerce-prox-62597-sirene-commerce-84090855200010",
+      "idService": "commerce-prox-62597-osm-commerce-62099-le-gallia-node-7351156271",
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
       "nom": "Le Gallia",
       "nomCommercial": "Le Gallia",
       "raisonSociale": "GAELLE BOULOGNE (LE GALLIA)",
-      "adresse": "106 PLACE VARLET 62217 BEAURAINS",
+      "adresse": "Voie du Tourmalet, 62217, Beaurains",
       "siret": "84090855200010",
       "implantationCommuneInsee": "62099",
       "implantationCommuneNom": "Beaurains",
@@ -1599,22 +1654,22 @@
         "Mo-Su 07:00-18:00"
       ],
       "horairesTexte": "Mo-Su 07:00-18:00",
-      "gestionnaire": "GAELLE BOULOGNE (LE GALLIA)",
+      "gestionnaire": "Commune de Beaurains",
       "collecteur": "commerces",
-      "latitude": 50.264759629,
-      "longitude": 2.7792827524,
+      "latitude": 50.2647457,
+      "longitude": 2.7793349,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84090855200010"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7351156271"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84090855200010"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/7351156271"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84090855200010"
         }
       ]
     },
@@ -1641,31 +1696,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41195009000018"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62597-decheterie-d-ecoust-saint-mein-62285",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Ecoust-saint-mein",
-      "adresse": "Rue de Bullecourt, 62128 Écoust-Saint-Mein",
-      "implantationCommuneInsee": "62285",
-      "implantationCommuneNom": "Écoust-Saint-Mein",
-      "distanceKm": 9.5,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.1767,
-      "longitude": 2.90248,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -1753,8 +1783,9 @@
       "telephone": "03 21 23 30 00",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 23 30 00",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:40:24.651673+00:00"
         }
       ]
     },
@@ -2051,7 +2082,9 @@
       "sousType": "Charcuterie / Traiteur",
       "nom": "Boucherie-Charcuterie-Traiteur Chez Gaëtan",
       "nomCommercial": "Boucherie-Charcuterie-Traiteur Chez Gaëtan",
+      "raisonSociale": "GAETAN MARQUANT (CHEZ GAETAN)",
       "adresse": "62123, Beaumetz-lès-Loges",
+      "siret": "80538319700029",
       "implantationCommuneInsee": "62097",
       "implantationCommuneNom": "Beaumetz-lès-Loges",
       "distanceKm": 10.3,
@@ -2073,6 +2106,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13006097402"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80538319700029"
         }
       ]
     },
@@ -2270,65 +2307,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53209801900013"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62597-agence-france-travail-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail BAPAUME",
-      "adresse": "6 Rue de Douai 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 10.8,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62597-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Bapaume",
-      "adresse": "36 place Faidherbe 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 10.8,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
         }
       ]
     },
@@ -2907,8 +2885,9 @@
       "telephone": "03 21 50 05 95",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 50 05 95",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:40:24.819314+00:00"
         }
       ]
     },
@@ -2917,7 +2896,7 @@
       "categorie": "Commerces de proximité",
       "type": "poissonnerie",
       "sousType": "Poissonnerie",
-      "nom": "Poissonnerie Le Saint-Pierre",
+      "nom": "POISSONNERIE LE SAINT PIERRE",
       "nomCommercial": "Poissonnerie Le Saint-Pierre",
       "raisonSociale": "POISSONNERIE LE SAINT PIERRE",
       "adresse": "122 RUE SAINT AUBERT 62000 ARRAS",

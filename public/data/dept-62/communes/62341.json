@@ -41,6 +41,37 @@
       ]
     },
     {
+      "idService": "mairie-62341-mairie-de-foncquevillers",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Foncquevillers",
+      "adresse": "13 Rue Haute, 62111 Foncquevillers",
+      "implantationCommuneInsee": "62341",
+      "implantationCommuneNom": "Foncquevillers",
+      "distanceKm": 0,
+      "telephone": "03 21 50 85 26",
+      "siteWeb": "https://www.foncquevillers.fr/",
+      "horaires": [
+        "Mo-Tu 17:00-19:00",
+        "Th-Fr 17:00-19:00"
+      ],
+      "gestionnaire": "Commune de Foncquevillers",
+      "collecteur": "mairies",
+      "latitude": 50.1486992,
+      "longitude": 2.6317976,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8124887733"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8124887733"
+        }
+      ]
+    },
+    {
       "idService": "secu-62341-brigade-de-gendarmerie-foncquevillers",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -238,32 +269,6 @@
       "sousType": "Médecin Généraliste",
       "nom": "Cabinet Médical (2 Praticiens : Dr ALICE FOURNIER, Dr VALENTIN RACQUELET)",
       "adresse": "41 RUE DE POMMIER, 62111, Bienvillers-au-Bois",
-      "implantationCommuneInsee": "62130",
-      "implantationCommuneNom": "Bienvillers-au-Bois",
-      "distanceKm": 2.6,
-      "telephone": "03 21 07 62 88",
-      "gestionnaire": "Commune de Bienvillers-au-Bois",
-      "collecteur": "sante",
-      "latitude": 50.1667,
-      "longitude": 2.6081,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62341-ameli-pharma-62130-selarl-pharmacie-delporte-5-rue-de-monchy-62111-bienvillers-au-bois",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "SELARL Pharmacie Delporte",
-      "adresse": "5 RUE DE MONCHY, 62111, Bienvillers-au-Bois",
       "implantationCommuneInsee": "62130",
       "implantationCommuneNom": "Bienvillers-au-Bois",
       "distanceKm": 2.6,
@@ -918,8 +923,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 73 01 10",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:35.984673+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:16.592693+00:00"
         }
       ]
     },
@@ -988,24 +993,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62341-decheterie-de-bucquoy-62181",
+      "idService": "decheterie-prox-62341-dechetterie-de-bucquoy-62181",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bucquoy",
+      "nom": "Déchetterie de Bucquoy",
       "adresse": "Departementale n°12, 62116 Bucquoy",
       "implantationCommuneInsee": "62181",
       "implantationCommuneNom": "Bucquoy",
       "distanceKm": 7,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/bucquoy/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.1495,
-      "longitude": 2.72024,
+      "latitude": 50.149626,
+      "longitude": 2.720039,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1047728196"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1047728196"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1120,8 +1137,18 @@
           "id": "93098409100023",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93098409100023",
           "dateConsultation": "2026-12-28"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/259444843",
+          "url": "https://www.openstreetmap.org/way/259444843",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "09 52 00 97 00"
     },
     {
       "idService": "commerce-prox-62341-sirene-commerce-48125591700017",
@@ -1155,8 +1182,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Tabac Loto Presse",
-      "nomCommercial": "Tabac Loto Presse",
+      "nom": "TABAC LOTO PRESSE",
+      "nomCommercial": "TABAC LOTO PRESSE",
       "raisonSociale": "ROMAIN BOUTHORS",
       "adresse": "12 GRAND PLACE 62760 PAS-EN-ARTOIS",
       "siret": "50433658700010",
@@ -1392,8 +1419,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 22 49 23",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:35.985373+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:16.688009+00:00"
         }
       ]
     },
@@ -1646,29 +1673,7 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75208124000034"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62341-sirene-sante-84771752700018",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Gigaux",
-      "adresse": "6 B RUE DE LA GARE 62123 BEAUMETZ-LES-LOGES",
-      "siret": "84771752700018",
-      "implantationCommuneInsee": "62097",
-      "implantationCommuneNom": "Beaumetz-lès-Loges",
-      "distanceKm": 11,
-      "gestionnaire": "GIGAUX",
-      "collecteur": "sante",
-      "latitude": 50.240459324,
-      "longitude": 2.6594535513,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84771752700018"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84771752700018"
@@ -1729,7 +1734,9 @@
       "sousType": "Charcuterie / Traiteur",
       "nom": "Boucherie-Charcuterie-Traiteur Chez Gaëtan",
       "nomCommercial": "Boucherie-Charcuterie-Traiteur Chez Gaëtan",
+      "raisonSociale": "GAETAN MARQUANT (CHEZ GAETAN)",
       "adresse": "62123, Beaumetz-lès-Loges",
+      "siret": "80538319700029",
       "implantationCommuneInsee": "62097",
       "implantationCommuneNom": "Beaumetz-lès-Loges",
       "distanceKm": 11.1,
@@ -1751,6 +1758,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13006097402"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80538319700029"
         }
       ]
     },
@@ -2005,6 +2016,56 @@
       "telephone": "06 80 16 28 31"
     },
     {
+      "idService": "decheterie-prox-62341-la-ressourcerie-air-62306",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "La Ressourcerie AIR",
+      "adresse": "21 Route Nationale, 62121 Ervillers",
+      "implantationCommuneInsee": "62306",
+      "implantationCommuneNom": "Ervillers",
+      "distanceKm": 14.4,
+      "gestionnaire": "CC du Sud Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.161535,
+      "longitude": 2.822659,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/307775741"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/307775741"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62341-decheterie-de-martinpuich-62561",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Martinpuich",
+      "adresse": "62450 Martinpuich",
+      "implantationCommuneInsee": "62561",
+      "implantationCommuneNom": "Martinpuich",
+      "distanceKm": 14.7,
+      "gestionnaire": "CC du Sud Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.051912,
+      "longitude": 2.767772,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8324841113"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8324841113"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-62341-dt-https-data-datatourisme-fr-14-299b5563-8fcb-30a9-a800-6aaafc8d57f0",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2096,35 +2157,6 @@
       ],
       "gestionnaire": "Commune de Avesnes-le-Comte",
       "collecteur": "france-services",
-      "latitude": 50.2688,
-      "longitude": 2.533,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62341-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-avesnes-le-comte-62063",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Avesnes-le-Comte",
-      "adresse": "1050 Avenue François-Mitterand 62810 Avesnes-le-Comte",
-      "implantationCommuneInsee": "62063",
-      "implantationCommuneNom": "Avesnes-le-Comte",
-      "distanceKm": 15.2,
-      "telephone": "03 21 41 40 00",
-      "siteWeb": "https://www.mem-artois.fr/",
-      "horaires": [
-        "Jeudi : 14h00 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.2688,
       "longitude": 2.533,
       "source": {
@@ -2329,31 +2361,6 @@
       "telephone": "03 21 59 89 84"
     },
     {
-      "idService": "decheterie-prox-62341-decheterie-de-bapaume-62080",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bapaume",
-      "adresse": "Rte De douai, 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 17.3,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.1094,
-      "longitude": 2.85794,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62341-sirene-sante-26620926100012",
       "categorie": "Santé",
       "type": "hopital",
@@ -2421,65 +2428,6 @@
       "distanceKm": 17.4,
       "telephone": "03 21 50 58 80",
       "collecteur": "gendarmerie",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62341-agence-france-travail-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail BAPAUME",
-      "adresse": "6 Rue de Douai 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 17.4,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62341-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Bapaume",
-      "adresse": "36 place Faidherbe 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 17.4,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.1018,
       "longitude": 2.8559,
       "source": {
@@ -2985,31 +2933,6 @@
         }
       ],
       "telephone": "03 21 51 26 95"
-    },
-    {
-      "idService": "decheterie-prox-62341-decheterie-de-croisilles-62259",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Croisilles",
-      "adresse": "Rte De fontaine les croisilles Route de Fontaine les Croisilles, 62128 Croisilles",
-      "implantationCommuneInsee": "62259",
-      "implantationCommuneNom": "Croisilles",
-      "distanceKm": 20.1,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.2055,
-      "longitude": 2.88836,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
     },
     {
       "idService": "poste-prox-62341-11680A-62839",

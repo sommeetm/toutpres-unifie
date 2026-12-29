@@ -41,6 +41,37 @@
       ]
     },
     {
+      "idService": "mairie-59256-mairie-de-fretin",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Fretin",
+      "adresse": "3 Rue Alfred Cousin, 59273 Fretin",
+      "implantationCommuneInsee": "59256",
+      "implantationCommuneNom": "Fretin",
+      "distanceKm": 0,
+      "telephone": "03 20 64 67 40",
+      "siteWeb": "https://www.ville-fretin.fr",
+      "horaires": [
+        "Mo-Fr 08:30-12:30,14:00-17:00",
+        "Sa 10:00-12:00"
+      ],
+      "gestionnaire": "Commune de Fretin",
+      "collecteur": "mairies",
+      "latitude": 50.5594847,
+      "longitude": 3.1350917,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/231319681"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/231319681"
+        }
+      ]
+    },
+    {
       "idService": "ameli-cabinet-59256-59256-13-8-mai-45",
       "categorie": "Santé",
       "type": "medecin",
@@ -167,38 +198,45 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "finess:590017075",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Delobelle Jean-Paul",
-      "adresse": "48 Rue Alfred Cousin, 59273, Fretin",
-      "siret": "44089709800024",
-      "implantationCommuneInsee": "59256",
-      "implantationCommuneNom": "Fretin",
-      "distanceKm": 0,
-      "telephone": "03 20 59 80 46",
-      "gestionnaire": "Commune de Fretin",
-      "collecteur": "sante",
-      "latitude": 50.5676,
-      "longitude": 3.1306,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
+        },
         {
           "type": "finess",
           "id": "590017075",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
+        }
+      ]
+    },
+    {
+      "idService": "siret:44089709800024",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Delobelle Jean-Paul",
+      "adresse": "48 RUE ALFRED COUSIN 59273 FRETIN",
+      "siret": "44089709800024",
+      "implantationCommuneInsee": "59256",
+      "implantationCommuneNom": "Fretin",
+      "distanceKm": 0,
+      "gestionnaire": "PHARMACIE DELOBELLE JEAN-PAUL",
+      "collecteur": "sante",
+      "latitude": 50.560964643,
+      "longitude": 3.1338246014,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44089709800024"
+      },
+      "sources": [
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44089709800024"
+        }
+      ],
+      "telephone": "03 20 59 80 46",
+      "phoneSources": [
+        {
+          "telephone": "03 20 59 80 46",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:26:06.204893+00:00"
         }
       ]
     },
@@ -255,6 +293,57 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "osm:node/11473175481",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Culture Loisirs",
+      "adresse": "59273, Fretin",
+      "implantationCommuneInsee": "59256",
+      "implantationCommuneNom": "Fretin",
+      "distanceKm": 0,
+      "siteWeb": "https://www.ville-fretin.fr/mediatheque",
+      "gestionnaire": "Commune de Fretin",
+      "collecteur": "culture",
+      "latitude": 50.5586692,
+      "longitude": 3.135515,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11473175481"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11473175481"
+        }
+      ]
+    },
+    {
+      "idService": "osm:way/37126000",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Vie Rurale",
+      "adresse": "59273, Fretin",
+      "implantationCommuneInsee": "59256",
+      "implantationCommuneNom": "Fretin",
+      "distanceKm": 0,
+      "gestionnaire": "Commune de Fretin",
+      "collecteur": "culture",
+      "latitude": 50.5572295,
+      "longitude": 3.1334452,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/37126000"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/37126000"
         }
       ]
     },
@@ -322,14 +411,14 @@
       ]
     },
     {
-      "idService": "siret:10846149200010",
+      "idService": "osm:node/13630893396",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Express",
       "nomCommercial": "Carrefour Express",
       "raisonSociale": "CAJETAN DISTRIB",
-      "adresse": "33 B RUE PASTEUR 59273 FRETIN",
+      "adresse": "33 bis Rue Pasteur, 59273, Fretin",
       "siret": "10846149200010",
       "implantationCommuneInsee": "59256",
       "implantationCommuneNom": "Fretin",
@@ -341,22 +430,22 @@
         "Su 09:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 08:00-20:00; Su 09:00-13:00",
-      "gestionnaire": "CAJETAN DISTRIB",
+      "gestionnaire": "Commune de Fretin",
       "collecteur": "commerces",
-      "latitude": 50.5575583106989,
-      "longitude": 3.13277864128865,
+      "latitude": 50.5573344,
+      "longitude": 3.1321064,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10846149200010"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13630893396"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10846149200010"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13630893396"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10846149200010"
         }
       ]
     },
@@ -1013,6 +1102,31 @@
       ]
     },
     {
+      "idService": "decheterie-prox-59256-envie-2e-59343",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Envie 2E",
+      "adresse": "2 Boulevard Thomson, 59810 Lesquin",
+      "implantationCommuneInsee": "59343",
+      "implantationCommuneNom": "Lesquin",
+      "distanceKm": 2.2,
+      "gestionnaire": "Groupe Vitamine T",
+      "collecteur": "decheteries",
+      "latitude": 50.5863,
+      "longitude": 3.122733,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12346856577"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12346856577"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59256-sirene-commerce-33143165000182",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
@@ -1068,6 +1182,41 @@
       ]
     },
     {
+      "idService": "sante-prox-59256-osm-sante-59343-veterinaires-2-toute-urgence-node-13459984001",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Vétérinaire",
+      "nom": "Vétérinaires 2 Toute Urgence",
+      "adresse": "11 Rue Paul Dubrule, 59810, Lesquin",
+      "implantationCommuneInsee": "59343",
+      "implantationCommuneNom": "Lesquin",
+      "distanceKm": 2.6,
+      "telephone": "03 67 34 08 34",
+      "siteWeb": "https://veterinaires2touteurgence.com/urgence-veterinaire-lille/",
+      "horaires": [
+        "Mo 00:00-08:00,19:00-08:00",
+        "Tu-Fr 19:00-08:00",
+        "Sa 12:00-24:00",
+        "Su 00:00-24:00",
+        "2027 Jan 01 00:00-24:00"
+      ],
+      "horairesTexte": "Mo 00:00-08:00,19:00-08:00; Tu-Fr 19:00-08:00; Sa 12:00-24:00; Su 00:00-24:00; 2027 Jan 01 00:00-24:00",
+      "gestionnaire": "Commune de Lesquin",
+      "collecteur": "sante",
+      "latitude": 50.5819915,
+      "longitude": 3.1012169,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13459984001"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13459984001"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-59256-10860A-59343",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -1097,6 +1246,31 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59458-bibliotheque-node-2583737912",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "59273, Péronne-en-Mélantois",
+      "implantationCommuneInsee": "59458",
+      "implantationCommuneNom": "Péronne-en-Mélantois",
+      "distanceKm": 2.6,
+      "gestionnaire": "Commune de Péronne-en-Mélantois",
+      "collecteur": "culture",
+      "latitude": 50.5678352,
+      "longitude": 3.167673,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2583737912"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2583737912"
         }
       ]
     },
@@ -1156,6 +1330,39 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/123467348"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-59256-osm-sante-59343-clinique-veterinaire-saint-pierre-way-123467039",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Vétérinaire Saint-Pierre",
+      "adresse": "60 Rue Jean Jaurès, 59810, Lesquin",
+      "implantationCommuneInsee": "59343",
+      "implantationCommuneNom": "Lesquin",
+      "distanceKm": 2.7,
+      "telephone": "03 20 57 19 47",
+      "siteWeb": "https://www.veterinaire-monveto.com/cliniques/clinique-veterinaire-lesquin/",
+      "horaires": [
+        "Mo-Fr 09:00-12:00,14:00-19:00",
+        "Sa 09:00-12:00",
+        "2026 Dec 31 09:00-12:00,14:00-17:00"
+      ],
+      "horairesTexte": "Mo-Fr 09:00-12:00,14:00-19:00; Sa 09:00-12:00; 2026 Dec 31 09:00-12:00,14:00-17:00",
+      "gestionnaire": "Commune de Lesquin",
+      "collecteur": "sante",
+      "latitude": 50.5859565,
+      "longitude": 3.1053396,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/123467039"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/123467039"
         }
       ]
     },
@@ -1249,58 +1456,6 @@
       "implantationCommuneNom": "Lesquin",
       "distanceKm": 2.8,
       "telephone": "06 73 22 09 27",
-      "gestionnaire": "Commune de Lesquin",
-      "collecteur": "sante",
-      "latitude": 50.5904,
-      "longitude": 3.1132,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59256-ameli-cabinet-59343-59343-21-meuniers",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (3 Praticiens : Dr REMY VIGIN, Dr LOUIS NOISETTE, Dr DOMITILLE URBAN)",
-      "adresse": "21 RUE DES MEUNIERS, 59810, Lesquin",
-      "implantationCommuneInsee": "59343",
-      "implantationCommuneNom": "Lesquin",
-      "distanceKm": 2.8,
-      "telephone": "03 59 89 71 08",
-      "gestionnaire": "Commune de Lesquin",
-      "collecteur": "sante",
-      "latitude": 50.5904,
-      "longitude": 3.1132,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59256-ameli-cabinet-59343-59343-96-gustave-delory",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (4 Praticiens : Dr PATRICE CANDAS, Dr LEONARD KIMBALOULA, Dr HACENE MOUSSOUNI…)",
-      "adresse": "96 RUE GUSTAVE DELORY, 59813, Lesquin",
-      "implantationCommuneInsee": "59343",
-      "implantationCommuneNom": "Lesquin",
-      "distanceKm": 2.8,
-      "telephone": "03 20 95 75 00",
       "gestionnaire": "Commune de Lesquin",
       "collecteur": "sante",
       "latitude": 50.5904,
@@ -1513,28 +1668,41 @@
       ]
     },
     {
-      "idService": "commerce-prox-59256-osm-commerce-59343-henri-boucher-node-11108806490",
+      "idService": "commerce-prox-59256-osm-commerce-59343-les-domaines-qui-montent-lille-node-9931675659",
       "categorie": "Commerces de proximité",
-      "type": "boucherie",
-      "sousType": "Boucherie",
-      "nom": "Henri Boucher",
-      "nomCommercial": "Henri Boucher",
+      "type": "caviste",
+      "sousType": "Caviste",
+      "nom": "Les Domaines qui montent Lille",
+      "nomCommercial": "Les Domaines qui montent Lille",
+      "raisonSociale": "AU COMPTOIR DES FLANDRES",
       "adresse": "59810, Lesquin",
+      "siret": "81150693000015",
       "implantationCommuneInsee": "59343",
       "implantationCommuneNom": "Lesquin",
       "distanceKm": 2.8,
+      "telephone": "03 20 08 84 18",
+      "siteWeb": "https://www.lesdomainesquimontent.com/lesquin-59810-caviste-epicerie-fine",
+      "horaires": [
+        "Mo-Fr 10:00-19:30",
+        "Sa 10:30-19:30"
+      ],
+      "horairesTexte": "Mo-Fr 10:00-19:30; Sa 10:30-19:30",
       "gestionnaire": "Commune de Lesquin",
       "collecteur": "commerces",
-      "latitude": 50.5817973,
-      "longitude": 3.0978747,
+      "latitude": 50.5819722,
+      "longitude": 3.0975549,
       "source": {
         "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11108806490"
+        "url": "https://www.openstreetmap.org/node/9931675659"
       },
       "sources": [
         {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/11108806490"
+          "url": "https://www.openstreetmap.org/node/9931675659"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81150693000015"
         }
       ]
     },
@@ -1641,6 +1809,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81140487000040"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11108806490"
         }
       ]
     },
@@ -1671,41 +1843,27 @@
       ]
     },
     {
-      "idService": "commerce-prox-59256-sirene-commerce-81150693000015",
-      "categorie": "Commerces de proximité",
-      "type": "caviste",
-      "sousType": "Caviste",
-      "nom": "Les Domaines qui montent Lille",
-      "nomCommercial": "Les Domaines qui montent Lille",
-      "raisonSociale": "AU COMPTOIR DES FLANDRES",
-      "adresse": "BATIMENT 1 27 RUE PAUL DUBRULE 59810 LESQUIN",
-      "siret": "81150693000015",
+      "idService": "culture-prox-59256-osm-culture-59343-centre-culturel-dany-boon-de-lesquin-way-478834486",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Équipement culturel",
+      "nom": "Centre culturel Dany Boon de Lesquin",
+      "adresse": "1 Rue Camille Claudel, 59810, Lesquin",
       "implantationCommuneInsee": "59343",
       "implantationCommuneNom": "Lesquin",
-      "distanceKm": 2.9,
-      "telephone": "03 20 08 84 18",
-      "siteWeb": "https://www.lesdomainesquimontent.com/lesquin-59810-caviste-epicerie-fine",
-      "horaires": [
-        "Mo-Fr 10:00-19:30",
-        "Sa 10:30-19:30"
-      ],
-      "horairesTexte": "Mo-Fr 10:00-19:30; Sa 10:30-19:30",
-      "gestionnaire": "AU COMPTOIR DES FLANDRES",
-      "collecteur": "commerces",
-      "latitude": 50.5820889441513,
-      "longitude": 3.09713357397642,
+      "distanceKm": 3,
+      "gestionnaire": "Commune de Lesquin",
+      "collecteur": "culture",
+      "latitude": 50.5939524,
+      "longitude": 3.1224533,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81150693000015"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/478834486"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81150693000015"
-        },
-        {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9931675659"
+          "url": "https://www.openstreetmap.org/way/478834486"
         }
       ]
     },
@@ -1761,6 +1919,31 @@
           "type": "finess",
           "id": "590069340",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59197-mediatheque-la-marque-page-node-8688845177",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque La Marque Page",
+      "adresse": "59710, Ennevelin",
+      "implantationCommuneInsee": "59197",
+      "implantationCommuneNom": "Ennevelin",
+      "distanceKm": 3.1,
+      "gestionnaire": "Commune de Ennevelin",
+      "collecteur": "culture",
+      "latitude": 50.5396062,
+      "longitude": 3.1276603,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8688845177"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8688845177"
         }
       ]
     },
@@ -1861,6 +2044,38 @@
       "telephone": "03 20 79 75 20"
     },
     {
+      "idService": "commerce-prox-59256-sirene-commerce-51972738200011",
+      "categorie": "Commerces de proximité",
+      "type": "boucherie",
+      "sousType": "Boucherie",
+      "nom": "FREDERIC ARCHAS",
+      "nomCommercial": "Archas Frédéric",
+      "raisonSociale": "FREDERIC ARCHAS",
+      "adresse": "302 RUE ARMEL MARSY 59262 SAINGHIN-EN-MELANTOIS",
+      "siret": "51972738200011",
+      "implantationCommuneInsee": "59523",
+      "implantationCommuneNom": "Sainghin-en-Mélantois",
+      "distanceKm": 3.2,
+      "gestionnaire": "FREDERIC ARCHAS",
+      "collecteur": "commerces",
+      "latitude": 50.588111716,
+      "longitude": 3.1631833773,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51972738200011"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51972738200011"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8644665911"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-59256-sirene-mobilite-51070103000049",
       "categorie": "Mobilité",
       "type": "station_bus",
@@ -1911,6 +2126,45 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83248108900015"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59256-osm-commerce-59523-carrefour-express-node-767088662",
+      "categorie": "Commerces de proximité",
+      "type": "epicerie",
+      "sousType": "Épicerie / Supérette",
+      "nom": "Carrefour Express",
+      "nomCommercial": "Carrefour Express",
+      "raisonSociale": "RVLA",
+      "adresse": "59262, Sainghin-en-Mélantois",
+      "siret": "10173423400012",
+      "implantationCommuneInsee": "59523",
+      "implantationCommuneNom": "Sainghin-en-Mélantois",
+      "distanceKm": 3.4,
+      "telephone": "03 20 84 03 42",
+      "siteWeb": "https://www.carrefour.fr/magasin/express-sainghin-en-melantois",
+      "horaires": [
+        "Mo-Sa 08:00-21:00",
+        "Su 09:00-13:00"
+      ],
+      "horairesTexte": "Mo-Sa 08:00-21:00; Su 09:00-13:00",
+      "gestionnaire": "Commune de Sainghin-en-Mélantois",
+      "collecteur": "commerces",
+      "latitude": 50.5880024,
+      "longitude": 3.1673364,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/767088662"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/767088662"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10173423400012"
         }
       ]
     },
@@ -1995,45 +2249,6 @@
         }
       ],
       "telephone": "03 20 62 53 53"
-    },
-    {
-      "idService": "commerce-prox-59256-sirene-commerce-10173423400012",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "Carrefour Express",
-      "nomCommercial": "Carrefour Express",
-      "raisonSociale": "RVLA",
-      "adresse": "272 RUE DU MARECHAL LECLERC 59262 SAINGHIN-EN-MELANTOIS",
-      "siret": "10173423400012",
-      "implantationCommuneInsee": "59523",
-      "implantationCommuneNom": "Sainghin-en-Mélantois",
-      "distanceKm": 3.5,
-      "telephone": "03 20 84 03 42",
-      "siteWeb": "https://www.carrefour.fr/magasin/express-sainghin-en-melantois",
-      "horaires": [
-        "Mo-Sa 08:00-21:00",
-        "Su 09:00-13:00"
-      ],
-      "horairesTexte": "Mo-Sa 08:00-21:00; Su 09:00-13:00",
-      "gestionnaire": "RVLA",
-      "collecteur": "commerces",
-      "latitude": 50.5880137361338,
-      "longitude": 3.16740658016289,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10173423400012"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10173423400012"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/767088662"
-        }
-      ]
     },
     {
       "idService": "commerce-prox-59256-sirene-commerce-52467053600068",
@@ -2206,6 +2421,63 @@
       ]
     },
     {
+      "idService": "culture-prox-59256-osm-culture-59507-theatre-de-marionnettes-node-7840475568",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre de Marionnettes",
+      "adresse": "59790, Ronchin",
+      "implantationCommuneInsee": "59507",
+      "implantationCommuneNom": "Ronchin",
+      "distanceKm": 4.1,
+      "siteWeb": "https://www.theatremarionnettes.com/",
+      "gestionnaire": "Commune de Ronchin",
+      "collecteur": "culture",
+      "latitude": 50.5954558,
+      "longitude": 3.0922103,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7840475568"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7840475568"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-59256-osm-sante-59009-clinique-fsef-des-4-cantons-way-79508092",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Hôpital / Établissement de soins",
+      "nom": "Clinique FSEF des 4 Cantons",
+      "adresse": "Avenue Paul Langevin, 59664, Villeneuve-d'Ascq",
+      "implantationCommuneInsee": "59009",
+      "implantationCommuneNom": "Villeneuve-d'Ascq",
+      "distanceKm": 4.2,
+      "telephone": "03 20 43 88 10",
+      "siteWeb": "https://www.fsef.net/index.php/etablissements/clinique-des-quatre-cantons/presentation-clinique-des-quatre-cantons",
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "Commune de Villeneuve-d'Ascq",
+      "collecteur": "sante",
+      "latitude": 50.604658,
+      "longitude": 3.1409734,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/79508092"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/79508092"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59256-dt-https-data-datatourisme-fr-28-7a0abd3e-bc6d-34b1-9dce-69be3f8c0d9d",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2254,28 +2526,28 @@
       "telephone": "03 20 34 37 44"
     },
     {
-      "idService": "sante-prox-59256-sirene-sante-45182986500034",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Oncovet",
-      "adresse": "AVENUE PAUL LANGEVIN 59650 VILLENEUVE-D'ASCQ",
-      "siret": "45182986500034",
-      "implantationCommuneInsee": "59009",
-      "implantationCommuneNom": "Villeneuve-d'Ascq",
+      "idService": "culture-prox-59256-osm-culture-59346-centre-de-documentation-et-de-revision-sciences-de-la-terre-node-5607272463",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Centre de documentation et de révision sciences de la terre",
+      "adresse": "59260, Lezennes",
+      "implantationCommuneInsee": "59346",
+      "implantationCommuneNom": "Lezennes",
       "distanceKm": 4.6,
-      "gestionnaire": "LES CERISIERS",
-      "collecteur": "sante",
-      "latitude": 50.6091365629327,
-      "longitude": 3.13464045262656,
+      "siteWeb": "http://sciences-de-la-terre.univ-lille1.fr/Documentation/CDR/",
+      "gestionnaire": "Commune de Lezennes",
+      "collecteur": "culture",
+      "latitude": 50.6081462,
+      "longitude": 3.1459576,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986500034"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5607272463"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986500034"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5607272463"
         }
       ]
     },
@@ -2302,6 +2574,97 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35299876900017"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59220-les-arcades-node-5525557114",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Les Arcades",
+      "adresse": "16 Rue Kléber, 59155, Faches-Thumesnil",
+      "implantationCommuneInsee": "59220",
+      "implantationCommuneNom": "Faches-Thumesnil",
+      "distanceKm": 4.6,
+      "telephone": "03 20 62 96 96",
+      "siteWeb": "https://www.ville-fachesthumesnil.fr/Temps-libre/Centre-Musical-Les-Arcades",
+      "horaires": [
+        "Mo,Tu,Th,Fr 14:00-18:00",
+        "We 09:00-12:00,14:00-18:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo,Tu,Th,Fr 14:00-18:00; We 09:00-12:00,14:00-18:00; PH off",
+      "gestionnaire": "Commune de Faches-Thumesnil",
+      "collecteur": "culture",
+      "latitude": 50.5893738,
+      "longitude": 3.0759425,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5525557114"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5525557114"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59346-bibliotheque-regionale-de-recherche-mathematique-b2rm-node-5607306818",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque régionale de recherche mathématique (B2RM)",
+      "adresse": "59260, Lezennes",
+      "implantationCommuneInsee": "59346",
+      "implantationCommuneNom": "Lezennes",
+      "distanceKm": 4.7,
+      "siteWeb": "https://b2rm.univ-lille1.fr/",
+      "gestionnaire": "Commune de Lezennes",
+      "collecteur": "culture",
+      "latitude": 50.6093568,
+      "longitude": 3.1375777,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5607306818"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5607306818"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59009-lilliad-learning-center-innovation-relation-14980177",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "LILLIAD Learning Center Innovation",
+      "adresse": "Avenue Henri Poincaré, 59650, Villeneuve-d'Ascq",
+      "implantationCommuneInsee": "59009",
+      "implantationCommuneNom": "Villeneuve-d'Ascq",
+      "distanceKm": 4.7,
+      "telephone": "03 20 43 44 20",
+      "siteWeb": "https://lilliad.univ-lille.fr/",
+      "horaires": [
+        "Mo-Fr 08:00-20:00",
+        "Sa 08:00-13:00"
+      ],
+      "horairesTexte": "Mo-Fr 08:00-20:00; Sa 08:00-13:00",
+      "gestionnaire": "Commune de Villeneuve-d'Ascq",
+      "collecteur": "culture",
+      "latitude": 50.6093742,
+      "longitude": 3.1417616,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/relation/14980177"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/relation/14980177"
         }
       ]
     },
@@ -2432,6 +2795,33 @@
       ]
     },
     {
+      "idService": "culture-prox-59256-osm-culture-59346-suaio-universite-de-lille-campus-cite-scientifique-node-5607317042",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "SUAIO Université de Lille Campus Cité Scientifique",
+      "adresse": "59260, Lezennes",
+      "implantationCommuneInsee": "59346",
+      "implantationCommuneNom": "Lezennes",
+      "distanceKm": 4.8,
+      "telephone": "03 62 26 86 93",
+      "siteWeb": "https://www.univ-lille.fr/formation/sinformer-sorienter",
+      "gestionnaire": "Commune de Lezennes",
+      "collecteur": "culture",
+      "latitude": 50.6104775,
+      "longitude": 3.1380614,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5607317042"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5607317042"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59256-dt-https-data-datatourisme-fr-28-e3ebbb21-644f-3d04-adbf-5c122cd6c2d4",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2517,6 +2907,31 @@
       ]
     },
     {
+      "idService": "decheterie-prox-59256-decheterie-de-lezennes-59346",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Lezennes",
+      "adresse": "59260 Lezennes",
+      "implantationCommuneInsee": "59346",
+      "implantationCommuneNom": "Lezennes",
+      "distanceKm": 4.9,
+      "gestionnaire": "Métropole Européenne de Lille",
+      "collecteur": "decheteries",
+      "latitude": 50.610069,
+      "longitude": 3.147609,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6103036275"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6103036275"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59256-osm-commerce-59034-l-affine-bouche-node-14303475295",
       "categorie": "Commerces de proximité",
       "type": "fromagerie",
@@ -2547,7 +2962,7 @@
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
       "sousType": "Charcuterie / Traiteur",
-      "nom": "LM Traiteur",
+      "nom": "LM TRAITEUR",
       "nomCommercial": "LM Traiteur",
       "raisonSociale": "LM TRAITEUR",
       "adresse": "380 AVENUE JEAN JAURES 59790 RONCHIN",
@@ -2571,45 +2986,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/8940907598"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-59256-sirene-commerce-92526617300028",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "Fromagerie BOSC",
-      "nomCommercial": "Fromagerie BOSC",
-      "raisonSociale": "FROMAGERIE BOSC",
-      "adresse": "79 ROUTE DE SAINGHIN 59493 VILLENEUVE-D'ASCQ",
-      "siret": "92526617300028",
-      "implantationCommuneInsee": "59009",
-      "implantationCommuneNom": "Villeneuve-d'Ascq",
-      "distanceKm": 5,
-      "telephone": "03 20 41 35 61",
-      "horaires": [
-        "Mo 15:00-19:30",
-        "Tu-Fr 10:00-19:30",
-        "Sa 10:00-18:00"
-      ],
-      "horairesTexte": "Mo 15:00-19:30; Tu-Fr 10:00-19:30; Sa 10:00-18:00",
-      "gestionnaire": "FROMAGERIE BOSC",
-      "collecteur": "commerces",
-      "latitude": 50.6074590445483,
-      "longitude": 3.16475497304359,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92526617300028"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92526617300028"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13360281801"
         }
       ]
     },
@@ -2662,28 +3038,41 @@
       "telephone": "03 20 64 40 00"
     },
     {
-      "idService": "sante-prox-59256-sirene-sante-53347218900026",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Marion Bertrand",
-      "adresse": "CLINIQUE VETERINAIRE 292 RUE DES FUSILLES 59493 VILLENEUVE-D'ASCQ",
-      "siret": "53347218900026",
+      "idService": "commerce-prox-59256-osm-commerce-59009-fromagerie-bosc-node-13360281801",
+      "categorie": "Commerces de proximité",
+      "type": "fromagerie",
+      "sousType": "Fromagerie / Crémerie",
+      "nom": "Fromagerie BOSC",
+      "nomCommercial": "Fromagerie BOSC",
+      "raisonSociale": "FROMAGERIE BOSC",
+      "adresse": "79 Route de Sainghin, 59650, Villeneuve-d'Ascq",
+      "siret": "92526617300028",
       "implantationCommuneInsee": "59009",
       "implantationCommuneNom": "Villeneuve-d'Ascq",
-      "distanceKm": 5.2,
-      "gestionnaire": "MARION BERTRAND",
-      "collecteur": "sante",
-      "latitude": 50.6084373688841,
-      "longitude": 3.16623527755852,
+      "distanceKm": 5.1,
+      "telephone": "03 20 41 35 61",
+      "horaires": [
+        "Mo 15:00-19:30",
+        "Tu-Fr 10:00-19:30",
+        "Sa 10:00-18:00"
+      ],
+      "horairesTexte": "Mo 15:00-19:30; Tu-Fr 10:00-19:30; Sa 10:00-18:00",
+      "gestionnaire": "Commune de Villeneuve-d'Ascq",
+      "collecteur": "commerces",
+      "latitude": 50.6075589,
+      "longitude": 3.1649095,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53347218900026"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13360281801"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13360281801"
+        },
+        {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53347218900026"
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92526617300028"
         }
       ]
     },
@@ -2714,6 +3103,81 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59256-decheterie-de-anstaing-59013",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Anstaing",
+      "adresse": "59152 Anstaing",
+      "implantationCommuneInsee": "59013",
+      "implantationCommuneNom": "Anstaing",
+      "distanceKm": 5.2,
+      "gestionnaire": "Local Operator",
+      "collecteur": "decheteries",
+      "latitude": 50.607863,
+      "longitude": 3.166679,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1573797698"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1573797698"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59586-au-petit-theatre-node-6345068441",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Au Petit Théâtre",
+      "adresse": "59242, Templeuve-en-Pévèle",
+      "implantationCommuneInsee": "59586",
+      "implantationCommuneNom": "Templeuve-en-Pévèle",
+      "distanceKm": 5.2,
+      "gestionnaire": "Commune de Templeuve-en-Pévèle",
+      "collecteur": "culture",
+      "latitude": 50.5290412,
+      "longitude": 3.1734324,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6345068441"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6345068441"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59466-mediatheque-louis-baudry-node-11936593411",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Louis Baudry",
+      "adresse": "59710, Pont-à-Marcq",
+      "implantationCommuneInsee": "59466",
+      "implantationCommuneNom": "Pont-à-Marcq",
+      "distanceKm": 5.2,
+      "gestionnaire": "Commune de Pont-à-Marcq",
+      "collecteur": "culture",
+      "latitude": 50.5215237,
+      "longitude": 3.115093,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11936593411"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11936593411"
         }
       ]
     },
@@ -2840,28 +3304,28 @@
       ]
     },
     {
-      "idService": "commerce-prox-59256-osm-commerce-59586-nonno-luigi-node-2390561794",
-      "categorie": "Commerces de proximité",
-      "type": "charcuterie",
-      "sousType": "Charcuterie / Traiteur",
-      "nom": "Nonno Luigi",
-      "nomCommercial": "Nonno Luigi",
-      "adresse": "59242, Templeuve-en-Pévèle",
-      "implantationCommuneInsee": "59586",
-      "implantationCommuneNom": "Templeuve-en-Pévèle",
+      "idService": "culture-prox-59256-osm-culture-59346-mediatheque-way-79711988",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "20, 59260, Lezennes",
+      "implantationCommuneInsee": "59346",
+      "implantationCommuneNom": "Lezennes",
       "distanceKm": 5.3,
-      "gestionnaire": "Commune de Templeuve-en-Pévèle",
-      "collecteur": "commerces",
-      "latitude": 50.5266892,
-      "longitude": 3.168565,
+      "telephone": "03 20 05 14 46",
+      "gestionnaire": "Commune de Lezennes",
+      "collecteur": "culture",
+      "latitude": 50.6145094,
+      "longitude": 3.115907,
       "source": {
         "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2390561794"
+        "url": "https://www.openstreetmap.org/way/79711988"
       },
       "sources": [
         {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/2390561794"
+          "url": "https://www.openstreetmap.org/way/79711988"
         }
       ]
     },
@@ -2899,28 +3363,38 @@
       ]
     },
     {
-      "idService": "poste-prox-59256-22064D-59585",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "TEMPLEMARS CARREFOUR CITY LPP",
-      "adresse": "PLACE GUSTAVE DELECROIX, 59175 Templemars",
-      "implantationCommuneInsee": "59585",
-      "implantationCommuneNom": "Templemars",
+      "idService": "culture-prox-59256-osm-culture-59009-ugc-node-766483366",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "UGC",
+      "adresse": "21 Avenue de l'Avenir, 59650, Villeneuve-d'Ascq",
+      "implantationCommuneInsee": "59009",
+      "implantationCommuneNom": "Villeneuve-d'Ascq",
       "distanceKm": 5.4,
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 50.571068608409,
-      "longitude": 3.0543708218448,
+      "telephone": "01 46 40 44 26",
+      "siteWeb": "https://www.ugc.fr/cinema.html?id=24",
+      "horaires": [
+        "Mo-Tu 13:15-24:00",
+        "We 10:15-24:00",
+        "Th-Fr 13:15-24:00",
+        "Sa-Su 10:15-24:00",
+        "2026 Dec 26-30 10:15-24:00",
+        "2026 Dec 31 10:15-23:30"
+      ],
+      "horairesTexte": "Mo-Tu 13:15-24:00; We 10:15-24:00; Th-Fr 13:15-24:00; Sa-Su 10:15-24:00; 2026 Dec 26-30 10:15-24:00; 2026 Dec 31 10:15-23:30",
+      "gestionnaire": "Commune de Villeneuve-d'Ascq",
+      "collecteur": "culture",
+      "latitude": 50.6159019,
+      "longitude": 3.1255409,
       "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/766483366"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/766483366"
         }
       ]
     },
@@ -2947,6 +3421,66 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34780600200528"
+        }
+      ],
+      "telephone": "01 46 40 44 26",
+      "phoneSources": [
+        {
+          "telephone": "01 46 40 44 26",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:26:07.268228+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59009-cinema-le-melies-node-444664446",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Cinema le Méliès",
+      "adresse": "11 Rue Traversière, 59650, Villeneuve-d'Ascq",
+      "implantationCommuneInsee": "59009",
+      "implantationCommuneNom": "Villeneuve-d'Ascq",
+      "distanceKm": 5.5,
+      "telephone": "03 20 43 80 74",
+      "siteWeb": "https://www.lemelies.fr/",
+      "gestionnaire": "Commune de Villeneuve-d'Ascq",
+      "collecteur": "culture",
+      "latitude": 50.6168257,
+      "longitude": 3.1411661,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/444664446"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/444664446"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59346-ecole-de-musique-way-290485065",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "École de Musique",
+      "adresse": "59260, Lezennes",
+      "implantationCommuneInsee": "59346",
+      "implantationCommuneNom": "Lezennes",
+      "distanceKm": 5.5,
+      "gestionnaire": "Commune de Lezennes",
+      "collecteur": "culture",
+      "latitude": 50.6156448,
+      "longitude": 3.1113333,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/290485065"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/290485065"
         }
       ]
     },
@@ -3033,28 +3567,27 @@
       ]
     },
     {
-      "idService": "culture-prox-59256-sirene-cinema-47844121500066",
+      "idService": "culture-prox-59256-osm-culture-59585-musee-grande-guerre-et-artillerie-relation-21420425",
       "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "CINE PEVELE",
-      "adresse": "3 PLACE DE L'ETOILE 59242 TEMPLEUVE-EN-PEVELE",
-      "siret": "47844121500066",
-      "implantationCommuneInsee": "59586",
-      "implantationCommuneNom": "Templeuve-en-Pévèle",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Grande Guerre et Artillerie",
+      "adresse": "59175, Templemars",
+      "implantationCommuneInsee": "59585",
+      "implantationCommuneNom": "Templemars",
       "distanceKm": 5.6,
-      "gestionnaire": "Commune de Templeuve-en-Pévèle",
+      "gestionnaire": "Commune de Templemars",
       "collecteur": "culture",
-      "latitude": 50.52434302695699,
-      "longitude": 3.1716539773750854,
+      "latitude": 50.5560394,
+      "longitude": 3.0531958,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47844121500066"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/relation/21420425"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47844121500066"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/relation/21420425"
         }
       ]
     },
@@ -3081,32 +3614,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/765837112"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59256-sirene-sante-41851211700130",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Selas Imalliance Hdf",
-      "adresse": "CABINET DE RADIOLOGIE MAISON MEDIVIE 11 RUE DU MARESQUEL 59242 TEMPLEUVE-EN-PEVELE",
-      "siret": "41851211700130",
-      "implantationCommuneInsee": "59586",
-      "implantationCommuneNom": "Templeuve-en-Pévèle",
-      "distanceKm": 5.7,
-      "gestionnaire": "SELAS IMALLIANCE HDF (IMAD)",
-      "collecteur": "sante",
-      "latitude": 50.524348605163,
-      "longitude": 3.17306354108274,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41851211700130"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41851211700130"
         }
       ]
     },
@@ -3219,28 +3726,34 @@
       "telephone": "03 20 96 74 63"
     },
     {
-      "idService": "culture-prox-59256-sirene-cinema-78378360800012",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "ASSOCIATION NOTRE DAME CINEMA",
-      "adresse": "3 RUE NOTRE DAME 59790 RONCHIN",
-      "siret": "78378360800012",
-      "implantationCommuneInsee": "59507",
-      "implantationCommuneNom": "Ronchin",
-      "distanceKm": 5.8,
-      "gestionnaire": "Commune de Ronchin",
-      "collecteur": "culture",
-      "latitude": 50.607956324,
-      "longitude": 3.0775155598,
+      "idService": "commerce-prox-59256-osm-commerce-59346-le-comptoir-de-mathilde-node-9344991569",
+      "categorie": "Commerces de proximité",
+      "type": "charcuterie",
+      "sousType": "Charcuterie / Traiteur",
+      "nom": "Le Comptoir de Mathilde",
+      "nomCommercial": "Le Comptoir de Mathilde",
+      "adresse": "59260, Lezennes",
+      "implantationCommuneInsee": "59346",
+      "implantationCommuneNom": "Lezennes",
+      "distanceKm": 5.7,
+      "telephone": "03 20 39 27 67",
+      "siteWeb": "https://www.lecomptoirdemathilde.com",
+      "horaires": [
+        "Mo-Sa 09:30-20:30"
+      ],
+      "horairesTexte": "Mo-Sa 09:30-20:30",
+      "gestionnaire": "Commune de Lezennes",
+      "collecteur": "commerces",
+      "latitude": 50.6187579,
+      "longitude": 3.1302688,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78378360800012"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9344991569"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78378360800012"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9344991569"
         }
       ]
     },
@@ -3267,6 +3780,31 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/14364445178"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59256-la-ferme-chuffart-59602",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "La ferme Chuffart",
+      "adresse": "59152 Tressin",
+      "implantationCommuneInsee": "59602",
+      "implantationCommuneNom": "Tressin",
+      "distanceKm": 5.9,
+      "gestionnaire": "Villeneuve d'Ascq",
+      "collecteur": "decheteries",
+      "latitude": 50.615234,
+      "longitude": 3.168729,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10055989998"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10055989998"
         }
       ]
     },
@@ -3301,113 +3839,86 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59256-decheterie-de-seclin-59560",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Seclin",
-      "adresse": "Rue De lorival, 59113 Seclin",
-      "implantationCommuneInsee": "59560",
-      "implantationCommuneNom": "Seclin",
-      "distanceKm": 7.1,
-      "telephone": "03 20 16 56 22",
-      "gestionnaire": "Urbaser Seclin",
-      "collecteur": "decheteries",
-      "latitude": 50.5598,
-      "longitude": 3.03154,
+      "idService": "culture-prox-59256-osm-culture-59009-musee-de-plein-air-way-1387781282",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de Plein Air",
+      "adresse": "143 Rue Colbert, 59650, Villeneuve-d'Ascq",
+      "implantationCommuneInsee": "59009",
+      "implantationCommuneNom": "Villeneuve-d'Ascq",
+      "distanceKm": 7.2,
+      "telephone": "03 20 63 11 25",
+      "siteWeb": "https://www.enlm.fr/home/musee-de-plein-air.html",
+      "gestionnaire": "Commune de Villeneuve-d'Ascq",
+      "collecteur": "culture",
+      "latitude": 50.6241395,
+      "longitude": 3.1811768,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1387781282"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1387781282"
         }
       ]
     },
     {
-      "idService": "decheterie-prox-59256-decheterie-de-lille-alsace-59350",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Lille Alsace",
-      "adresse": "Bd D alsace, 59000 Lille",
+      "idService": "culture-prox-59256-osm-culture-59410-musee-du-chateau-de-flers-node-12584592797",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée du Château de Flers",
+      "adresse": "59370, Mons-en-Barœul",
+      "implantationCommuneInsee": "59410",
+      "implantationCommuneNom": "Mons-en-Barœul",
+      "distanceKm": 7.6,
+      "telephone": "03 20 43 55 71",
+      "siteWeb": "https://www.villeneuvedascq.fr/musee-du-chateau-de-flers-0",
+      "gestionnaire": "Commune de Mons-en-Barœul",
+      "collecteur": "culture",
+      "latitude": 50.6358945,
+      "longitude": 3.1329559,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12584592797"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12584592797"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59350-musee-numerique-node-13810973374",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée numérique",
+      "adresse": "59000, Lille",
       "implantationCommuneInsee": "59350",
       "implantationCommuneNom": "Lille",
-      "distanceKm": 7.2,
-      "telephone": "03 20 52 09 64",
-      "gestionnaire": "Urbaser Seclin",
-      "collecteur": "decheteries",
-      "latitude": 50.6171,
-      "longitude": 3.06438,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59256-agence-france-travail-seclin-59560",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail SECLIN",
-      "adresse": "Avenue de la Republique 59113 Seclin",
-      "implantationCommuneInsee": "59560",
-      "implantationCommuneNom": "Seclin",
-      "distanceKm": 7.7,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "distanceKm": 7.6,
+      "siteWeb": "https://maisonsfolie.lille.fr/le-musee-numerique",
       "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
+        "We-Su 14:00-19:00"
       ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.5453,
-      "longitude": 3.0268,
+      "horairesTexte": "We-Su 14:00-19:00",
+      "gestionnaire": "Commune de Lille",
+      "collecteur": "culture",
+      "latitude": 50.6229259,
+      "longitude": 3.0682693,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13810973374"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59256-caisse-primaire-d-assurance-maladie-cpam-de-lille-douai-accueil-de-seclin-59560",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de Lille-Douai - accueil de Seclin",
-      "adresse": "9 rue Jean Jaurès CCAS 59113 Seclin",
-      "implantationCommuneInsee": "59560",
-      "implantationCommuneNom": "Seclin",
-      "distanceKm": 7.7,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Vendredi : 08h30 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.5453,
-      "longitude": 3.0268,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13810973374"
         }
       ]
     },
@@ -3628,58 +4139,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59256-decheterie-de-lille-borda-59350",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Lille Borda",
-      "adresse": "Rue Charles borda, 59000 Lille",
-      "implantationCommuneInsee": "59350",
-      "implantationCommuneNom": "Lille",
-      "distanceKm": 8.4,
-      "telephone": "03 20 52 48 27",
-      "gestionnaire": "Urbaser Seclin",
-      "collecteur": "decheteries",
-      "latitude": 50.6154,
-      "longitude": 3.03755,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-59256-decheterie-de-mons-en-baroeul-59410",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Mons-en-baroeul",
-      "adresse": "Rue Du chemin de la mare, 59370 Mons-en-Barœul",
-      "implantationCommuneInsee": "59410",
-      "implantationCommuneNom": "Mons-en-Barœul",
-      "distanceKm": 8.9,
-      "telephone": "03 20 59 20 25",
-      "gestionnaire": "Nicollin Marquettes lez Lille",
-      "collecteur": "decheteries",
-      "latitude": 50.6476,
-      "longitude": 3.12405,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-59256-dt-https-data-datatourisme-fr-28-9c989416-4ce7-343b-800b-92ce56952ef6",
       "categorie": "Tourisme",
       "family": "information",
@@ -3814,6 +4273,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59256-osm-culture-59299-maison-du-patrimoine-et-d-histoire-locale-node-14183687256",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison du Patrimoine et d’Histoire Locale",
+      "adresse": "59510, Hem",
+      "implantationCommuneInsee": "59299",
+      "implantationCommuneNom": "Hem",
+      "distanceKm": 10.2,
+      "gestionnaire": "Commune de Hem",
+      "collecteur": "culture",
+      "latitude": 50.6525556,
+      "longitude": 3.1859344,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14183687256"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14183687256"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59256-dt-https-data-datatourisme-fr-28-c81506dd-9618-3fb5-9e9c-407894839630",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3888,6 +4372,56 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59509-chateau-de-bernicourt-node-619219383",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Château de Bernicourt",
+      "adresse": "59286, Roost-Warendin",
+      "implantationCommuneInsee": "59509",
+      "implantationCommuneNom": "Roost-Warendin",
+      "distanceKm": 16.2,
+      "gestionnaire": "Commune de Roost-Warendin",
+      "collecteur": "culture",
+      "latitude": 50.4228823,
+      "longitude": 3.1035733,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/619219383"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/619219383"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59256-osm-culture-59105-maison-de-la-colombophilie-et-du-patrimoine-local-way-110612051",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison de la colombophilie et du patrimoine local",
+      "adresse": "59870, Bouvignies",
+      "implantationCommuneInsee": "59105",
+      "implantationCommuneNom": "Bouvignies",
+      "distanceKm": 16.9,
+      "gestionnaire": "Commune de Bouvignies",
+      "collecteur": "culture",
+      "latitude": 50.4343455,
+      "longitude": 3.2447865,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110612051"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110612051"
         }
       ]
     },

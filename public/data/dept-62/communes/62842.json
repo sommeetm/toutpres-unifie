@@ -40,6 +40,36 @@
       ]
     },
     {
+      "idService": "mairie-62842-mairie-de-vendin-le-vieil",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Vendin-le-Vieil",
+      "adresse": "25 Place Jean Jaurès, 62880 Vendin-le-Vieil",
+      "implantationCommuneInsee": "62842",
+      "implantationCommuneNom": "Vendin-le-Vieil",
+      "distanceKm": 0,
+      "telephone": "03 21 77 37 00",
+      "siteWeb": "https://www.vendin-le-vieil.fr/",
+      "horaires": [
+        "Mo-Fr 08:15-12:00,13:30-17:30"
+      ],
+      "gestionnaire": "Commune de Vendin-le-Vieil",
+      "collecteur": "mairies",
+      "latitude": 50.4758145,
+      "longitude": 2.8671227,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/69676432"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/69676432"
+        }
+      ]
+    },
+    {
       "idService": "siret:93991484200017",
       "categorie": "Santé",
       "type": "dentiste",
@@ -63,6 +93,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93991484200017"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -220,31 +254,13 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49754341300015"
         }
-      ]
-    },
-    {
-      "idService": "ameli-pharma-62842-pharmacie-fontaine-michalczak-71-rue-pasteur-62880-vendin-le-vieil",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Fontaine-Michalczak",
-      "adresse": "71 RUE PASTEUR, 62880, Vendin-le-Vieil",
-      "implantationCommuneInsee": "62842",
-      "implantationCommuneNom": "Vendin-le-Vieil",
-      "distanceKm": 0,
+      ],
       "telephone": "03 21 69 60 53",
-      "gestionnaire": "Commune de Vendin-le-Vieil",
-      "collecteur": "sante",
-      "latitude": 50.4723,
-      "longitude": 2.8492,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
+      "phoneSources": [
         {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+          "telephone": "03 21 69 60 53",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:42:23.855673+00:00"
         }
       ]
     },
@@ -583,34 +599,6 @@
       ]
     },
     {
-      "idService": "siret:87905051600019",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "BIOCOOP LENS 2",
-      "nomCommercial": "BIOCOOP LENS 2",
-      "raisonSociale": "BIODELER",
-      "adresse": "CENTRE COMMERCIAL LENS 2 LE BOIS RIGAULT OUEST 62880 VENDIN LE VIEIL",
-      "siret": "87905051600019",
-      "implantationCommuneInsee": "62842",
-      "implantationCommuneNom": "Vendin-le-Vieil",
-      "distanceKm": 0,
-      "gestionnaire": "BIODELER",
-      "collecteur": "commerces",
-      "latitude": 50.461354373,
-      "longitude": 2.8184467494,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87905051600019"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87905051600019"
-        }
-      ]
-    },
-    {
       "idService": "osm:node/5340811622",
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
@@ -666,8 +654,9 @@
       "telephone": "03 21 20 28 87",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 20 28 87",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:42:23.909874+00:00"
         }
       ]
     },
@@ -729,8 +718,9 @@
       "telephone": "03 21 08 76 76",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 08 76 76",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:42:23.927918+00:00"
         }
       ]
     },
@@ -873,35 +863,35 @@
       ]
     },
     {
-      "idService": "siret:88177981300016",
+      "idService": "osm:way/69674856",
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
       "nom": "Le Repère du Centre",
       "nomCommercial": "Le Repère du Centre",
       "raisonSociale": "LE REPERE DU CENTRE",
-      "adresse": "36 RUE JEAN JAURES 62880 VENDIN-LE-VIEIL",
+      "adresse": "36 Place Jean Jaurès, 62880, Vendin-le-Vieil",
       "siret": "88177981300016",
       "implantationCommuneInsee": "62842",
       "implantationCommuneNom": "Vendin-le-Vieil",
       "distanceKm": 0,
       "telephone": "03 21 29 67 32",
-      "gestionnaire": "LE REPERE DU CENTRE",
+      "gestionnaire": "Commune de Vendin-le-Vieil",
       "collecteur": "commerces",
-      "latitude": 50.475214569,
-      "longitude": 2.8683271237,
+      "latitude": 50.4752685,
+      "longitude": 2.8683131,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88177981300016"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/69674856"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88177981300016"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/69674856"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88177981300016"
         }
       ]
     },
@@ -992,6 +982,7 @@
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
       "nom": "RBS LENS 2",
+      "nomCommercial": "BIOCOOP LENS 2",
       "raisonSociale": "RBS LENS 2",
       "adresse": "CENTRE COMMERCIAL LENS 2 347 ROUTE DE LA BASSEE 62880 VENDIN-LE-VIEIL",
       "siret": "98965745700010",
@@ -1010,6 +1001,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98965745700010"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87905051600019"
         }
       ]
     },
@@ -1096,38 +1091,13 @@
       ]
     },
     {
-      "idService": "siret:92220478900015",
-      "categorie": "Mobilité",
-      "type": "garage",
-      "sousType": "Garage / Réparation auto",
-      "nom": "1 2 3 PARE BRISE",
-      "adresse": "1 RUE LOUIS BLERIOT 62880 VENDIN-LE-VIEIL",
-      "siret": "92220478900015",
-      "implantationCommuneInsee": "62842",
-      "implantationCommuneNom": "Vendin-le-Vieil",
-      "distanceKm": 0,
-      "gestionnaire": "AMS-VENDIN LENS 2 (1 2 3 PARE BRISE)",
-      "collecteur": "mobilite",
-      "latitude": 50.462885699,
-      "longitude": 2.8224818954,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92220478900015"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92220478900015"
-        }
-      ]
-    },
-    {
       "idService": "osm:way/1121191422",
       "categorie": "Mobilité",
       "type": "garage",
       "sousType": "Garage / Réparation auto",
       "nom": "123 Pare-Brise",
       "adresse": "1 Rue Louis Blériot, 62880, Vendin-le-Vieil",
+      "siret": "92220478900015",
       "implantationCommuneInsee": "62842",
       "implantationCommuneNom": "Vendin-le-Vieil",
       "distanceKm": 0,
@@ -1152,6 +1122,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/1121191422"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92220478900015"
         }
       ]
     },
@@ -1663,8 +1637,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 18 95 05",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:40.941437+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:42:24.201940+00:00"
         }
       ]
     },
@@ -2325,29 +2299,7 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83257049300011"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-62842-osm-commerce-62033-tabac-la-civette-way-241223402",
-      "categorie": "Commerces de proximité",
-      "type": "tabac_presse",
-      "sousType": "Tabac / Presse",
-      "nom": "Tabac La Civette",
-      "nomCommercial": "Tabac La Civette",
-      "adresse": "19 Rue du Général de Gaulle, 62880, Annay",
-      "implantationCommuneInsee": "62033",
-      "implantationCommuneNom": "Annay",
-      "distanceKm": 2.3,
-      "gestionnaire": "Commune de Annay",
-      "collecteur": "commerces",
-      "latitude": 50.4635045,
-      "longitude": 2.878524,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/241223402"
-      },
-      "sources": [
+        },
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/241223402"
@@ -2434,58 +2386,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62842-ameli-cabinet-62895-62895-17-florent-evrard",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr YVES de SAINT MELEUC (Médecin Généraliste)",
-      "adresse": "17 RUE FLORENT EVRARD, 62410, Wingles",
-      "implantationCommuneInsee": "62895",
-      "implantationCommuneNom": "Wingles",
-      "distanceKm": 2.5,
-      "telephone": "03 21 74 35 51",
-      "gestionnaire": "Commune de Wingles",
-      "collecteur": "sante",
-      "latitude": 50.4946,
-      "longitude": 2.8575,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62842-ameli-cabinet-62895-62895-111-mirabeau",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (4 Praticiens : Dr GERALDINE HUBERT, Dr GREGORY RUDANT, Dr HERVE DEMARET…)",
-      "adresse": "111 RUE DES MIRABEAU, 62410, Wingles",
-      "implantationCommuneInsee": "62895",
-      "implantationCommuneNom": "Wingles",
-      "distanceKm": 2.5,
-      "telephone": "03 21 69 51 18",
-      "gestionnaire": "Commune de Wingles",
-      "collecteur": "sante",
-      "latitude": 50.4946,
-      "longitude": 2.8575,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62842-maison-sante-62895-62895-111-mirabeau",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -2533,32 +2433,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-62842-11646A-62666",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "PONT A VENDIN BP",
-      "adresse": "6 RUE GEORGES GUYNEMER, 62880 Pont-à-Vendin",
-      "implantationCommuneInsee": "62666",
-      "implantationCommuneNom": "Pont-à-Vendin",
-      "distanceKm": 2.5,
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 50.473373,
-      "longitude": 2.884971,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
         }
       ]
     },
@@ -2793,6 +2667,42 @@
       ]
     },
     {
+      "idService": "commerce-prox-62842-sirene-commerce-41881332500036",
+      "categorie": "Commerces de proximité",
+      "type": "tabac_presse",
+      "sousType": "Tabac / Presse",
+      "nom": "LA CIVETTE",
+      "nomCommercial": "LA CIVETTE",
+      "raisonSociale": "JOSEPH NOCERA (LA CIVETTE)",
+      "adresse": "12 RUE ANATOLE FRANCE 62410 WINGLES",
+      "siret": "41881332500036",
+      "implantationCommuneInsee": "62895",
+      "implantationCommuneNom": "Wingles",
+      "distanceKm": 2.6,
+      "gestionnaire": "JOSEPH NOCERA (LA CIVETTE)",
+      "collecteur": "commerces",
+      "latitude": 50.495046554,
+      "longitude": 2.8561676599,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41881332500036"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41881332500036"
+        }
+      ],
+      "telephone": "03 21 40 92 47",
+      "phoneSources": [
+        {
+          "telephone": "03 21 40 92 47",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:42:24.436031+00:00"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-62842-osm-commerce-62895-primeur-fruits-et-legumes-way-92147976",
       "categorie": "Commerces de proximité",
       "type": "primeur",
@@ -2927,24 +2837,61 @@
       "telephone": "03 21 28 82 82"
     },
     {
-      "idService": "decheterie-prox-62842-decheterie-pont-a-vendin-62666",
+      "idService": "decheterie-prox-62842-dechetterie-itinerante-62573",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie Pont-à-vendin",
+      "nom": "Déchetterie itinérante",
+      "adresse": "62410 Meurchin",
+      "implantationCommuneInsee": "62573",
+      "implantationCommuneNom": "Meurchin",
+      "distanceKm": 3.2,
+      "gestionnaire": "CA de Lens - Liévin",
+      "collecteur": "decheteries",
+      "latitude": 50.490602,
+      "longitude": 2.884233,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4084962332"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4084962332"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62842-dechetterie-de-pont-a-vendin-62666",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Pont-à-Vendin",
       "adresse": "Zac De la canarderie rue arthur thomas, 62880 Pont-à-Vendin",
       "implantationCommuneInsee": "62666",
       "implantationCommuneNom": "Pont-à-Vendin",
       "distanceKm": 3.4,
+      "siteWeb": "https://mesdechets.agglo-lenslievin.fr/decheteries-communautaires/",
+      "horaires": [
+        "Apr-Sep Mo-Sa 09:00-19:00",
+        "Oct-Mar Mo-Sa 09:00-18:00",
+        "Su 08:30-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Sep Mo-Sa 09:00-19:00; Oct-Mar Mo-Sa 09:00-18:00; Su 08:30-12:00; PH off",
       "gestionnaire": "Nicollin Sas",
       "collecteur": "decheteries",
-      "latitude": 50.471,
-      "longitude": 2.89771,
+      "latitude": 50.471075,
+      "longitude": 2.89734,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1120614383"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1120614383"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -3236,34 +3183,6 @@
       ]
     },
     {
-      "idService": "secu-prox-62842-police-municipale-lens-62498",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Lens",
-      "adresse": "17 bis place Jean-Jaurès 62300 Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 4.2,
-      "telephone": "03 21 69 86 86",
-      "horaires": [
-        "Mardi au Vendredi : 09h00 - 12h30 / 13h30 - 18h00"
-      ],
-      "collecteur": "gendarmerie",
-      "latitude": 50.4395,
-      "longitude": 2.8191,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-62842-police-municipale-meurchin-62573",
       "categorie": "Gendarmerie & police",
       "type": "police",
@@ -3288,61 +3207,27 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62842-agence-france-travail-lens-laloux-62498",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail LENS LALOUX",
-      "adresse": "40 Rue Hector Laloux 62300 Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
+      "idService": "decheterie-prox-62842-decheterie-de-meurchin-62573",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Meurchin",
+      "adresse": "62410 Meurchin",
+      "implantationCommuneInsee": "62573",
+      "implantationCommuneNom": "Meurchin",
       "distanceKm": 4.2,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4395,
-      "longitude": 2.8191,
+      "gestionnaire": "CA de Lens - Liévin",
+      "collecteur": "decheteries",
+      "latitude": 50.498302,
+      "longitude": 2.892841,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1434652827"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62842-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-lens-62498",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Lens",
-      "adresse": "158 avenue Van-Pelt 62309 Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 4.2,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h15 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4395,
-      "longitude": 2.8191,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1434652827"
         }
       ]
     },
@@ -3462,36 +3347,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62842-service-des-impots-des-particuliers-sip-lens-62498",
-      "categorie": "Service public & France Services",
-      "type": "finances_publiques",
-      "nom": "Service des impôts des particuliers (SIP) - Lens",
-      "adresse": "7 rue Louis Armand 62300 Lens",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 4.2,
-      "telephone": "08 09 40 14 01",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mercredi : 08h30 - 12h30",
-        "Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4395,
-      "longitude": 2.8191,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62842-sous-prefecture-lens-62498",
       "categorie": "Service public & France Services",
       "type": "prefecture",
@@ -3517,6 +3372,33 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-62842-osm-sante-62498-centre-hospitalier-de-lens-way-87454300",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Intensive",
+      "nom": "Centre Hospitalier de Lens",
+      "adresse": "99 Route de La Bassée, 62300, Lens",
+      "implantationCommuneInsee": "62498",
+      "implantationCommuneNom": "Lens",
+      "distanceKm": 4.3,
+      "telephone": "03 21 69 12 34",
+      "siteWeb": "https://www.ch-lens.fr/",
+      "gestionnaire": "Commune de Lens",
+      "collecteur": "sante",
+      "latitude": 50.4392633,
+      "longitude": 2.8175503,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/87454300"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/87454300"
         }
       ]
     },
@@ -3595,32 +3477,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80154570800035"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62842-sirene-sante-42882285200623",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Efs Nord de France Site de Lens Zola",
-      "adresse": "110 RUE EMILE ZOLA 62300 LENS",
-      "siret": "42882285200623",
-      "implantationCommuneInsee": "62498",
-      "implantationCommuneNom": "Lens",
-      "distanceKm": 4.4,
-      "gestionnaire": "ETABLISSEMENT FRANCAIS DU SANG (EFS)",
-      "collecteur": "sante",
-      "latitude": 50.4343592518283,
-      "longitude": 2.83381436719052,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42882285200623"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42882285200623"
         }
       ]
     },
@@ -3824,7 +3680,9 @@
       "sousType": "Fromagerie / Crémerie",
       "nom": "Philippe Olivier",
       "nomCommercial": "Philippe Olivier",
+      "raisonSociale": "FROMAGERIES PHILIPPE OLIVIER",
       "adresse": "62300, Lens",
+      "siret": "53363846600011",
       "implantationCommuneInsee": "62498",
       "implantationCommuneNom": "Lens",
       "distanceKm": 4.7,
@@ -3847,6 +3705,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/8640190136"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53363846600011"
         }
       ]
     },
@@ -4107,91 +3969,6 @@
       "telephone": "06 09 16 72 79"
     },
     {
-      "idService": "decheterie-prox-62842-decheterie-de-sallaumines-62771",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Sallaumines",
-      "adresse": "Rue De guines, 62430 Sallaumines",
-      "implantationCommuneInsee": "62771",
-      "implantationCommuneNom": "Sallaumines",
-      "distanceKm": 5.4,
-      "telephone": "03 21 28 22 05",
-      "gestionnaire": "Nicollin Sas",
-      "collecteur": "decheteries",
-      "latitude": 50.4243,
-      "longitude": 2.85837,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62842-decheterie-lievin-62510",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie Liévin",
-      "adresse": "21 Rue Marcel Sembat Bp 65, 62800 Liévin",
-      "implantationCommuneInsee": "62510",
-      "implantationCommuneNom": "Liévin",
-      "distanceKm": 6.2,
-      "gestionnaire": "Valnor Veolia Proprete Sin-Le-Noble",
-      "collecteur": "decheteries",
-      "latitude": 50.4351,
-      "longitude": 2.78456,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-62842-osm-commerce-62051-fromagerie-ducoulombier-node-10716077906",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "Fromagerie Ducoulombier",
-      "nomCommercial": "Fromagerie Ducoulombier",
-      "adresse": "94 Route Nationale, 62138, Auchy-les-Mines",
-      "implantationCommuneInsee": "62051",
-      "implantationCommuneNom": "Auchy-les-Mines",
-      "distanceKm": 6.7,
-      "telephone": "03 21 66 10 15",
-      "siteWeb": "https://auxenfants.fr/fromagerie-ducoulombier/",
-      "horaires": [
-        "Mo-Th 09:00-13:00, 14:30-19:00",
-        "Fr 09:00-19:30",
-        "Sa 08:30-19:00"
-      ],
-      "horairesTexte": "Mo-Th 09:00-13:00, 14:30-19:00; Fr 09:00-19:30; Sa 08:30-19:00",
-      "gestionnaire": "Commune de Auchy-les-Mines",
-      "collecteur": "commerces",
-      "latitude": 50.5210566,
-      "longitude": 2.7927205,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10716077906"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/10716077906"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62842-dt-https-data-datatourisme-fr-14-8d77f1c5-fd59-3f3c-b8ed-6c137e674467",
       "categorie": "Tourisme",
       "family": "nature",
@@ -4344,6 +4121,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79533538900016"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-62842-osm-commerce-62215-fromagerie-liz-node-12051959906",
+      "categorie": "Commerces de proximité",
+      "type": "fromagerie",
+      "sousType": "Fromagerie / Crémerie",
+      "nom": "Fromagerie Liz",
+      "nomCommercial": "Fromagerie Liz",
+      "adresse": "62220, Carvin",
+      "implantationCommuneInsee": "62215",
+      "implantationCommuneNom": "Carvin",
+      "distanceKm": 7.9,
+      "gestionnaire": "Commune de Carvin",
+      "collecteur": "commerces",
+      "latitude": 50.4916174,
+      "longitude": 2.9564039,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12051959906"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12051959906"
         }
       ]
     },
@@ -4596,6 +4399,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42146853900026"
+        }
+      ],
+      "telephone": "08 92 68 85 88",
+      "phoneSources": [
+        {
+          "telephone": "08 92 68 85 88",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:42:24.627006+00:00"
         }
       ]
     },

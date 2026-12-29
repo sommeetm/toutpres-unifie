@@ -10,32 +10,36 @@
   "lon": 1.815,
   "services": [
     {
-      "idService": "mairie-62524-mairie-longfosse",
+      "idService": "mairie-62524-mairie-de-longfosse",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Longfossé",
-      "adresse": "28 rue de l'Église 62240 Longfossé",
+      "nom": "Mairie de Longfossé",
+      "adresse": "28 Rue de l'Église, 62240 Longfossé",
       "implantationCommuneInsee": "62524",
       "implantationCommuneNom": "Longfossé",
       "distanceKm": 0,
       "telephone": "03 21 91 66 98",
       "siteWeb": "http://www.longfosse.fr",
       "horaires": [
-        "Lundi : 08h00 - 12h00",
-        "Mardi : 08h00 - 12h00 / 13h30 - 17h30",
-        "Mercredi au Jeudi : 08h00 - 12h00",
-        "Vendredi : 08h00 - 12h00 / 13h30 - 16h30"
+        "Mo 08:00-12:00",
+        "Tu 08:00-12:00,13:30-17:30",
+        "We-Th 08:00-12:00",
+        "Fr 08:00-12:00,13:30-16:30"
       ],
       "gestionnaire": "Commune de Longfossé",
       "collecteur": "mairies",
-      "latitude": 50.6541,
-      "longitude": 1.815,
+      "latitude": 50.6520212,
+      "longitude": 1.8053976,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2519564341"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2519564341"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -53,6 +57,7 @@
       "implantationCommuneInsee": "62524",
       "implantationCommuneNom": "Longfossé",
       "distanceKm": 0,
+      "telephone": "03 21 83 79 30",
       "gestionnaire": "CLINIQUE VETERINAIRE DU PAYS DESVROIS",
       "collecteur": "sante",
       "latitude": 50.669671962,
@@ -65,6 +70,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78398731600040"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6284148393"
         }
       ]
     },
@@ -381,8 +390,9 @@
       "telephone": "03 21 10 95 00",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 10 95 00",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:47.870158+00:00"
         }
       ]
     },
@@ -538,6 +548,39 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80758656500028"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62524-dechetterie-intercommunale-de-desvres-62268",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie Intercommunale de Desvres",
+      "adresse": "11 Rue du Rossignol, 62240 Desvres",
+      "implantationCommuneInsee": "62268",
+      "implantationCommuneNom": "Desvres",
+      "distanceKm": 1.6,
+      "telephone": "03 21 33 39 86",
+      "siteWeb": "https://www.cc-desvressamer.fr/structures/dechetterie/",
+      "horaires": [
+        "Mo-Sa 09:00-12:00,14:00-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "Communauté de Communes de Desvres-Samer",
+      "collecteur": "decheteries",
+      "latitude": 50.668696,
+      "longitude": 1.81299,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1060881349"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1060881349"
         }
       ]
     },
@@ -827,6 +870,13 @@
       "implantationCommuneInsee": "62268",
       "implantationCommuneNom": "Desvres",
       "distanceKm": 2,
+      "horaires": [
+        "Mo 14:00-19:15",
+        "Tu-Fr 08:45-12:15,14:00-19:15",
+        "Sa 08:45-12:15",
+        "Su off"
+      ],
+      "horairesTexte": "Mo 14:00-19:15; Tu-Fr 08:45-12:15,14:00-19:15; Sa 08:45-12:15; Su off",
       "gestionnaire": "PHARMACIE BAYARD BULTEL",
       "collecteur": "sante",
       "latitude": 50.667282062,
@@ -845,31 +895,43 @@
       "phoneSources": [
         {
           "telephone": "03 21 91 64 48",
-          "source": "ameli",
-          "enrichedAt": "2026-12-28T20:33:37.841077+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:47.952895+00:00"
         }
       ]
     },
     {
-      "idService": "sante-prox-62524-sirene-sante-49954146400016",
+      "idService": "sante-prox-62524-osm-sante-62268-pharmacie-poyer-node-5949204488",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
-      "nom": "Pharmacie Poyer Christophe",
-      "adresse": "3 ET 5 3 PLACE LEON BLUM 62240 DESVRES",
+      "nom": "Pharmacie Poyer",
+      "adresse": "5 Place Léon Blum, 62240, Desvres",
       "siret": "49954146400016",
       "implantationCommuneInsee": "62268",
       "implantationCommuneNom": "Desvres",
       "distanceKm": 2,
-      "gestionnaire": "PHARMACIE POYER CHRISTOPHE",
+      "telephone": "03 21 91 67 05",
+      "horaires": [
+        "Mo 14:00-19:15",
+        "Tu-Fr 08:45-12:15,14:00-19:15",
+        "Sa 08:45-12:15",
+        "Su off"
+      ],
+      "horairesTexte": "Mo 14:00-19:15; Tu-Fr 08:45-12:15,14:00-19:15; Sa 08:45-12:15; Su off",
+      "gestionnaire": "Commune de Desvres",
       "collecteur": "sante",
-      "latitude": 50.667730832,
-      "longitude": 1.8336700605,
+      "latitude": 50.6678956,
+      "longitude": 1.8337467,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49954146400016"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5949204488"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5949204488"
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49954146400016"
@@ -975,8 +1037,8 @@
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
-      "nom": "Au Panier Fleuri",
-      "nomCommercial": "Au Panier Fleuri",
+      "nom": "AU PANIER FLEURI",
+      "nomCommercial": "AU PANIER FLEURI",
       "raisonSociale": "SARL ETS DURIEZ PERARD",
       "adresse": "19 PLACE LEON BLUM 62240 DESVRES",
       "siret": "42051463000029",
@@ -1223,8 +1285,8 @@
       "categorie": "Commerces de proximité",
       "type": "caviste",
       "sousType": "Caviste",
-      "nom": "La Cave de Christophe",
-      "nomCommercial": "La Cave de Christophe",
+      "nom": "LA CAVE DE CHRISTOPHE",
+      "nomCommercial": "LA CAVE DE CHRISTOPHE",
       "raisonSociale": "LA CAVE DE CHRISTOPHE",
       "adresse": "16 RUE DES POTIERS 62240 DESVRES",
       "siret": "91530097400010",
@@ -1274,32 +1336,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10217968600013"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62524-sirene-sante-49242937800010",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Douay-Frantz",
-      "adresse": "56 RUE DES POTIERS 62240 DESVRES",
-      "siret": "49242937800010",
-      "implantationCommuneInsee": "62268",
-      "implantationCommuneNom": "Desvres",
-      "distanceKm": 2.2,
-      "gestionnaire": "PHARMACIE DOUAY-FRANTZ",
-      "collecteur": "sante",
-      "latitude": 50.66740179,
-      "longitude": 1.8385818546,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49242937800010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49242937800010"
         }
       ]
     },
@@ -1530,8 +1566,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 32 77 57",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:37.847903+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:48.096537+00:00"
         }
       ]
     },
@@ -1650,7 +1686,7 @@
         {
           "telephone": "03 21 83 16 77",
           "source": "ameli",
-          "enrichedAt": "2026-12-28T20:33:37.848730+00:00"
+          "enrichedAt": "2026-12-29T00:39:48.115792+00:00"
         }
       ]
     },
@@ -1965,32 +2001,6 @@
       "implantationCommuneNom": "Desvres",
       "distanceKm": 2.8,
       "telephone": "03 21 91 67 00",
-      "gestionnaire": "Commune de Desvres",
-      "collecteur": "sante",
-      "latitude": 50.6765,
-      "longitude": 1.8323,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62524-ameli-cabinet-62268-62268-6-anciens",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (5 Praticiens : Dr BENJAMIN VIEILLARD, Dr FRANCOIS GOURNAY, Dr JEAN-JACQUES LEBAS…)",
-      "adresse": "6 RUE DES ANCIENS, 62240, Desvres",
-      "implantationCommuneInsee": "62268",
-      "implantationCommuneNom": "Desvres",
-      "distanceKm": 2.8,
-      "telephone": "03 21 83 16 77",
       "gestionnaire": "Commune de Desvres",
       "collecteur": "sante",
       "latitude": 50.6765,
@@ -3138,6 +3148,31 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62524-decheterie-de-isques-62474",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Isques",
+      "adresse": "62360 Isques",
+      "implantationCommuneInsee": "62474",
+      "implantationCommuneNom": "Isques",
+      "distanceKm": 11.2,
+      "gestionnaire": "CA du Boulonnais",
+      "collecteur": "decheteries",
+      "latitude": 50.673148,
+      "longitude": 1.658976,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12903544678"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12903544678"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-62524-osm-mobilite-62908-la-capelle-les-boulogne-caudevelle-node-4997522545",
       "categorie": "Mobilité",
       "type": "borne_recharge",
@@ -3308,6 +3343,38 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98289341400010"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62524-dechetterie-de-saint-martin-boulogne-62908",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Saint-Martin-Boulogne",
+      "adresse": "Rue de l'Hippodrome, 62360 La Capelle-lès-Boulogne",
+      "implantationCommuneInsee": "62908",
+      "implantationCommuneNom": "La Capelle-lès-Boulogne",
+      "distanceKm": 12.5,
+      "telephone": "03 21 80 26 27",
+      "siteWeb": "https://www.agglo-boulonnais.fr/a-votre-service/dechets/les-dechetteries",
+      "horaires": [
+        "Mo-Sa 07:45-18:45",
+        "Su 08:00-11:45"
+      ],
+      "horairesTexte": "Mo-Sa 07:45-18:45; Su 08:00-11:45",
+      "gestionnaire": "CA du Boulonnais",
+      "collecteur": "decheteries",
+      "latitude": 50.728976,
+      "longitude": 1.682442,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/667722505"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/667722505"
         }
       ]
     },
@@ -3647,32 +3714,6 @@
       "telephone": "06 26 53 19 00"
     },
     {
-      "idService": "decheterie-prox-62524-decheterie-de-saint-leonard-62755",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Saint-leonard",
-      "adresse": "Zi de la Liane Rue Bleriot, 62360 Saint-Léonard",
-      "implantationCommuneInsee": "62755",
-      "implantationCommuneNom": "Saint-Léonard",
-      "distanceKm": 14.9,
-      "telephone": "03 21 92 31 31",
-      "gestionnaire": "Communauté d'agglomération du Boulonnais",
-      "collecteur": "decheteries",
-      "latitude": 50.6953,
-      "longitude": 1.61371,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62524-dt-https-data-datatourisme-fr-14-89df0661-2f04-3873-a6ba-7355a7f7219b",
       "categorie": "Tourisme",
       "family": "activite",
@@ -3717,31 +3758,6 @@
         }
       ],
       "telephone": "03 21 86 78 99"
-    },
-    {
-      "idService": "decheterie-prox-62524-decheterie-d-ergny-62302",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Ergny",
-      "adresse": "Ham De quehen, 62650 Ergny",
-      "implantationCommuneInsee": "62302",
-      "implantationCommuneNom": "Ergny",
-      "distanceKm": 15,
-      "gestionnaire": "Communauté de communes du Haut Pays du Montreuillois",
-      "collecteur": "decheteries",
-      "latitude": 50.5681,
-      "longitude": 1.97899,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
     },
     {
       "idService": "tourisme-prox-62524-dt-https-data-datatourisme-fr-14-6585343a-5f5f-3cd7-b2dd-40d4b8cd50fd",
@@ -3813,6 +3829,14 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/07575173500087"
         }
+      ],
+      "telephone": "03 21 31 05 19",
+      "phoneSources": [
+        {
+          "telephone": "03 21 31 05 19",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:48.323630+00:00"
+        }
       ]
     },
     {
@@ -3864,32 +3888,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32112778900089"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62524-decheterie-de-licques-62506",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Licques",
-      "adresse": "7 Voie Communale, 62850 Licques",
-      "implantationCommuneInsee": "62506",
-      "implantationCommuneNom": "Licques",
-      "distanceKm": 17,
-      "telephone": "03 21 00 24 16",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
-      "collecteur": "decheteries",
-      "latitude": 50.7883,
-      "longitude": 1.93003,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },

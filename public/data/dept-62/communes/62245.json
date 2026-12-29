@@ -42,6 +42,38 @@
       ]
     },
     {
+      "idService": "mairie-62245-mairie-de-coulomby",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Coulomby",
+      "adresse": "128 Rue Principale, Coulomby",
+      "implantationCommuneInsee": "62245",
+      "implantationCommuneNom": "Coulomby",
+      "distanceKm": 0,
+      "telephone": "03 21 39 65 88",
+      "siteWeb": "http://www.communedecoulomby.fr",
+      "horaires": [
+        "Tu 09:30-11:30",
+        "Th 14:30-16:30",
+        "Sa 09:30-11:30"
+      ],
+      "gestionnaire": "Commune de Coulomby",
+      "collecteur": "mairies",
+      "latitude": 50.7063815,
+      "longitude": 2.010188,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/239709716"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/239709716"
+        }
+      ]
+    },
+    {
       "idService": "siret:94364067200011",
       "categorie": "Commerces de proximité",
       "type": "boucherie",
@@ -329,8 +361,9 @@
       "telephone": "03 21 39 70 61",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 39 70 61",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:30.323249+00:00"
         }
       ]
     },
@@ -555,37 +588,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62245-ameli-pharma-62613-selas-pharmacie-merlin-4-avenue-jean-fauviau-62380-nielles-les-blequin",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Selas Pharmacie Merlin",
-      "adresse": "4 AVENUE JEAN FAUVIAU, 62380, Nielles-lès-Bléquin",
-      "siret": "99262316500014",
-      "implantationCommuneInsee": "62613",
-      "implantationCommuneNom": "Nielles-lès-Bléquin",
-      "distanceKm": 4.4,
-      "telephone": "03 21 11 39 62",
-      "gestionnaire": "Commune de Nielles-lès-Bléquin",
-      "collecteur": "sante",
-      "latitude": 50.6753,
-      "longitude": 2.0246,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99262316500014"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62245-sirene-commerce-40941873800020",
       "categorie": "Commerces de proximité",
       "type": "poissonnerie",
@@ -669,6 +671,32 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/9732145807"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-62245-sirene-sante-99262316500014",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Selas Pharmacie Merlin",
+      "adresse": "4 AVENUE JEAN FAUVIAU 62380 NIELLES-LES-BLEQUIN",
+      "siret": "99262316500014",
+      "implantationCommuneInsee": "62613",
+      "implantationCommuneNom": "Nielles-lès-Bléquin",
+      "distanceKm": 5,
+      "gestionnaire": "SELAS PHARMACIE MERLIN",
+      "collecteur": "sante",
+      "latitude": 50.6726025911754,
+      "longitude": 2.03416260119587,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99262316500014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99262316500014"
         }
       ]
     },
@@ -895,32 +923,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62245-ameli-cabinet-62008-62008-9-tilleul",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr PIERRE-ANTOINE ROLIN (Médecin Généraliste)",
-      "adresse": "9 RUE DU TILLEUL, 62380, Acquin-Westbécourt",
-      "implantationCommuneInsee": "62008",
-      "implantationCommuneNom": "Acquin-Westbécourt",
-      "distanceKm": 6.1,
-      "telephone": "03 61 51 21 93",
-      "gestionnaire": "Commune de Acquin-Westbécourt",
-      "collecteur": "sante",
-      "latitude": 50.7333,
-      "longitude": 2.0763,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62245-finess-620035741",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -944,33 +946,10 @@
           "type": "finess",
           "id": "620035741",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62245-finess-620013755",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Pays de Lumbres",
-      "adresse": "13 Avenue Bernard Chochoy, 62380, Acquin-Westbécourt",
-      "implantationCommuneInsee": "62008",
-      "implantationCommuneNom": "Acquin-Westbécourt",
-      "distanceKm": 6.1,
-      "telephone": "03 61 51 21 93",
-      "gestionnaire": "Commune de Acquin-Westbécourt",
-      "collecteur": "sante",
-      "latitude": 50.7333,
-      "longitude": 2.0763,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
+        },
         {
-          "type": "finess",
-          "id": "620013755",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1173,25 +1152,38 @@
       "telephone": "01 53 20 90 27"
     },
     {
-      "idService": "decheterie-prox-62245-decheterie-de-lumbres-62534",
+      "idService": "decheterie-prox-62245-dechetterie-de-lumbres-62534",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Lumbres",
+      "nom": "Déchetterie de Lumbres",
       "adresse": "Ld Derriere la grange Lieu-dit \"Derrière la Grange\", 62380 Lumbres",
       "implantationCommuneInsee": "62534",
       "implantationCommuneNom": "Lumbres",
       "distanceKm": 7.7,
       "telephone": "03 21 12 84 05",
-      "gestionnaire": "SMLA Syndicat Mixte Lys Audomarois",
+      "siteWeb": "https://www.ca-pso.fr/services/dechets/decheteries/",
+      "horaires": [
+        "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30",
+        "Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30",
+        "Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30; Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30; Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30; Su off; PH off",
+      "gestionnaire": "CC du Pays de Lumbres",
       "collecteur": "decheteries",
-      "latitude": 50.7041,
-      "longitude": 2.10537,
+      "latitude": 50.704049,
+      "longitude": 2.10524,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3207443557"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3207443557"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1335,33 +1327,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62245-finess-620038158",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Maison de Sante Pluriprofessionnelle Pasteur",
-      "adresse": "47 R LOUIS PASTEUR, 62500, Boisdinghem",
-      "implantationCommuneInsee": "62149",
-      "implantationCommuneNom": "Boisdinghem",
-      "distanceKm": 8.1,
-      "telephone": "03 21 38 04 98",
-      "gestionnaire": "Commune de Boisdinghem",
-      "collecteur": "sante",
-      "latitude": 50.7493,
-      "longitude": 2.0941,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "620038158",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62245-finess-620000331",
       "categorie": "Santé",
       "type": "hopital",
@@ -1444,8 +1409,9 @@
       "telephone": "03 21 93 70 00",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 93 70 00",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:30.437094+00:00"
         }
       ]
     },
@@ -1726,7 +1692,7 @@
         {
           "telephone": "03 21 93 45 46",
           "source": "datatourisme",
-          "enrichedAt": "2026-12-28T20:33:35.068585+00:00"
+          "enrichedAt": "2026-12-29T00:37:30.482453+00:00"
         }
       ]
     },
@@ -2087,25 +2053,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62245-decheterie-de-licques-62506",
+      "idService": "decheterie-prox-62245-dechetterie-de-licques-62506",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Licques",
+      "nom": "Déchetterie de Licques",
       "adresse": "7 Voie Communale, 62850 Licques",
       "implantationCommuneInsee": "62506",
       "implantationCommuneNom": "Licques",
       "distanceKm": 9.8,
       "telephone": "03 21 00 24 16",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
+      "siteWeb": "https://www.sevadec.fr/infos-pratique-et-reglement/",
+      "horaires": [
+        "Mo-Sa 08:30-12:15,13:30-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:15,13:30-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "CC Pays d'Opale",
       "collecteur": "decheteries",
-      "latitude": 50.7883,
-      "longitude": 1.93003,
+      "latitude": 50.788248,
+      "longitude": 1.929841,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194666539"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194666539"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2338,8 +2315,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 32 77 57",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:35.070383+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:30.563506+00:00"
         }
       ]
     },
@@ -2686,77 +2663,62 @@
       ]
     },
     {
-      "idService": "sante-prox-62245-sirene-sante-78398731600040",
+      "idService": "sante-prox-62245-osm-sante-62524-clinique-veterinaire-du-pays-desvrois-node-6284148393",
       "categorie": "Santé",
       "type": "veterinaire",
       "sousType": "Clinique vétérinaire",
-      "nom": "Clinique Veterinaire du Pays Desvrois",
-      "adresse": "1 IMPASSE CRAC LOT 62240 LONGFOSSE",
-      "siret": "78398731600040",
+      "nom": "Clinique Vétérinaire du Pays Desvrois",
+      "adresse": "1 Impasse du Crac-Lot, 62240, Longfossé",
       "implantationCommuneInsee": "62524",
       "implantationCommuneNom": "Longfossé",
       "distanceKm": 13.3,
-      "gestionnaire": "CLINIQUE VETERINAIRE DU PAYS DESVROIS",
+      "telephone": "03 21 83 79 30",
+      "gestionnaire": "Commune de Longfossé",
       "collecteur": "sante",
-      "latitude": 50.669671962,
-      "longitude": 1.8195651057,
+      "latitude": 50.6699553,
+      "longitude": 1.8194153,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78398731600040"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6284148393"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78398731600040"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6284148393"
         }
       ]
     },
     {
-      "idService": "decheterie-prox-62245-decheterie-de-louches-62531",
+      "idService": "decheterie-prox-62245-dechetterie-de-louches-62531",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Louches",
+      "nom": "Déchetterie de Louches",
       "adresse": "Rd 225, 62610 LOUCHES",
       "implantationCommuneInsee": "62531",
       "implantationCommuneNom": "Louches",
       "distanceKm": 13.4,
       "telephone": "03 21 97 57 31",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
+      "siteWeb": "https://www.sevadec.fr/infos-pratique-et-reglement/",
+      "horaires": [
+        "Mo-Sa 08:30-12:15,13:30-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:15,13:30-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "CC Pays d'Opale",
       "collecteur": "decheteries",
-      "latitude": 50.8315,
-      "longitude": 1.99403,
+      "latitude": 50.831479,
+      "longitude": 1.993842,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194666826"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62245-decheterie-de-longfosse-62524",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Longfosse",
-      "adresse": "11 Rue Du rossignol, 62240 Longfossé",
-      "implantationCommuneInsee": "62524",
-      "implantationCommuneNom": "Longfossé",
-      "distanceKm": 13.6,
-      "telephone": "03 21 33 39 86",
-      "gestionnaire": "Communauté de communes de Desvres-Samer",
-      "collecteur": "decheteries",
-      "latitude": 50.6694,
-      "longitude": 1.81552,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194666826"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2811,6 +2773,31 @@
       "telephone": "03 21 38 38 51"
     },
     {
+      "idService": "decheterie-prox-62245-astradec-environnement-62898",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Astradec Environnement",
+      "adresse": "62219 Wisques",
+      "implantationCommuneInsee": "62898",
+      "implantationCommuneNom": "Wisques",
+      "distanceKm": 14.9,
+      "gestionnaire": "CC du Pays de Lumbres",
+      "collecteur": "decheteries",
+      "latitude": 50.7206,
+      "longitude": 2.20786,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/926336001"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/926336001"
+        }
+      ]
+    },
+    {
       "idService": "secu-prox-62245-brigade-de-gendarmerie-fauquembergues-62325",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -2853,32 +2840,6 @@
         "Jeudi : 08h45 - 12h15 / 13h45 - 16h00",
         "Vendredi : 08h45 - 12h30 / 13h45 - 17h30"
       ],
-      "gestionnaire": "Commune de Fauquembergues",
-      "collecteur": "france-services",
-      "latitude": 50.5902,
-      "longitude": 2.0935,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62245-point-justice-en-france-services-fauquembergues-62325",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "Point-justice en France services - Fauquembergues",
-      "adresse": "62560 Fauquembergues",
-      "implantationCommuneInsee": "62325",
-      "implantationCommuneNom": "Fauquembergues",
-      "distanceKm": 15.1,
-      "telephone": "03 74 18 20 03",
-      "siteWeb": "https://www.cdad-pasdecalais.justice.fr/c/175/2/les-point-justice-et-maisons-justice-et-du-droit.html",
       "gestionnaire": "Commune de Fauquembergues",
       "collecteur": "france-services",
       "latitude": 50.5902,
@@ -3008,32 +2969,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62245-point-justice-en-france-services-eperlecques-62297",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "Point-justice en France services - Eperlecques",
-      "adresse": "62910 Éperlecques",
-      "implantationCommuneInsee": "62297",
-      "implantationCommuneNom": "Éperlecques",
-      "distanceKm": 15.9,
-      "telephone": "03 74 18 23 51",
-      "siteWeb": "https://www.cdad-pasdecalais.justice.fr/c/175/2/les-point-justice-et-maisons-justice-et-du-droit.html",
-      "gestionnaire": "Commune de Éperlecques",
-      "collecteur": "france-services",
-      "latitude": 50.8109,
-      "longitude": 2.1583,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62245-france-services-hucqueliers-62463",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -3145,8 +3080,18 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2024-05-28"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/230967014",
+          "url": "https://www.openstreetmap.org/way/230967014",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "03 21 85 97 78"
     },
     {
       "idService": "sante-prox-62245-sirene-sante-51865761400021",
@@ -3312,8 +3257,9 @@
       "telephone": "03 21 85 77 57",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 85 77 57",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:30.636289+00:00"
         }
       ]
     },

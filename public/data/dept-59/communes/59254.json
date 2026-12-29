@@ -10,30 +10,34 @@
   "lon": 3.1907,
   "services": [
     {
-      "idService": "mairie-59254-mairie-fressain",
+      "idService": "mairie-59254-mairie-de-fressain",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Fressain",
-      "adresse": "2 place du Général-de-Gaulle 59234 Fressain",
+      "nom": "Mairie de Fressain",
+      "adresse": "2 Place du Général de Gaulle, 59234 Fressain",
       "implantationCommuneInsee": "59254",
       "implantationCommuneNom": "Fressain",
       "distanceKm": 0,
       "telephone": "03 27 80 90 42",
       "horaires": [
-        "Lundi : 08h30 - 12h00",
-        "Mardi : 08h30 - 12h00 / 16h00 - 19h00",
-        "Jeudi au Vendredi : 08h30 - 12h00"
+        "Mo 08:30-12:00",
+        "Tu 08:30-12:00,16:00-19:30",
+        "Th-Fr 08:30-12:00"
       ],
       "gestionnaire": "Commune de Fressain",
       "collecteur": "mairies",
-      "latitude": 50.2835,
-      "longitude": 3.1907,
+      "latitude": 50.287514,
+      "longitude": 3.1937285,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110969591"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110969591"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -95,8 +99,9 @@
       "telephone": "03 27 80 59 84",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 27 80 59 84",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:26:04.349064+00:00"
         }
       ]
     },
@@ -127,32 +132,6 @@
       ]
     },
     {
-      "idService": "sante-prox-59254-ameli-cabinet-59224-59224-5-volckrick",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (3 Praticiens : Dr SAMIA KARAR, Dr JEAN PHILIPPE ANDRE, Dr EMILIE MONFORT)",
-      "adresse": "5 RUE VOLCKRICK, 59247, Féchain",
-      "implantationCommuneInsee": "59224",
-      "implantationCommuneNom": "Féchain",
-      "distanceKm": 2.3,
-      "telephone": "03 27 80 92 55",
-      "gestionnaire": "Commune de Féchain",
-      "collecteur": "sante",
-      "latitude": 50.2692,
-      "longitude": 3.2134,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-59254-finess-590016341",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -163,6 +142,12 @@
       "implantationCommuneNom": "Féchain",
       "distanceKm": 2.3,
       "telephone": "03 27 80 90 55",
+      "horaires": [
+        "Mo-Fr 08:30-12:30,14:00-19:00",
+        "Sa 08:30-12:30",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:00; Sa 08:30-12:30; Su off",
       "gestionnaire": "Commune de Féchain",
       "collecteur": "sante",
       "latitude": 50.2692,
@@ -176,37 +161,14 @@
           "type": "finess",
           "id": "590016341",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59254-ameli-pharma-59224-pharmacie-helene-lienard-18-rue-louis-chantreau-59247-fechain",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Helene Lienard",
-      "adresse": "18 RUE LOUIS CHANTREAU, 59247, Féchain",
-      "siret": "81163125800019",
-      "implantationCommuneInsee": "59224",
-      "implantationCommuneNom": "Féchain",
-      "distanceKm": 2.3,
-      "telephone": "03 27 80 90 55",
-      "gestionnaire": "Commune de Féchain",
-      "collecteur": "sante",
-      "latitude": 50.2692,
-      "longitude": 3.2134,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
+        },
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81163125800019"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10777796661"
         }
       ]
     },
@@ -439,6 +401,46 @@
       ]
     },
     {
+      "idService": "sante-prox-59254-sirene-sante-81163125800019",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Helene Lienard",
+      "adresse": "18 RUE LOUIS CHANTREAU 59247 FECHAIN",
+      "siret": "81163125800019",
+      "implantationCommuneInsee": "59224",
+      "implantationCommuneNom": "Féchain",
+      "distanceKm": 2.5,
+      "horaires": [
+        "Mo-Fr 08:30-12:30,14:00-19:00",
+        "Sa 08:30-12:30",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Fr 08:30-12:30,14:00-19:00; Sa 08:30-12:30; Su off",
+      "gestionnaire": "PHARMACIE HELENE LIENARD",
+      "collecteur": "sante",
+      "latitude": 50.265496164,
+      "longitude": 3.2124505817,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81163125800019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81163125800019"
+        }
+      ],
+      "telephone": "03 27 80 90 55",
+      "phoneSources": [
+        {
+          "telephone": "03 27 80 90 55",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:26:04.442591+00:00"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-59254-10788A-59224",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -611,8 +613,9 @@
       "telephone": "03 27 97 41 20",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 27 97 41 20",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:26:04.458390+00:00"
         }
       ]
     },
@@ -697,14 +700,14 @@
       ]
     },
     {
-      "idService": "commerce-prox-59254-sirene-commerce-10106150500018",
+      "idService": "commerce-prox-59254-osm-commerce-59224-carrefour-contact-node-459164544",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "AC DISTRIBUTION",
-      "adresse": "34-36 RUE ALFRED MERLIOT 59247 FECHAIN",
+      "adresse": "59247, Féchain",
       "siret": "10106150500018",
       "implantationCommuneInsee": "59224",
       "implantationCommuneNom": "Féchain",
@@ -716,58 +719,26 @@
         "Su 09:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 08:00-20:00; Su 09:00-13:00",
-      "gestionnaire": "AC DISTRIBUTION",
+      "gestionnaire": "Commune de Féchain",
       "collecteur": "commerces",
-      "latitude": 50.266434304956,
-      "longitude": 3.21794017208947,
+      "latitude": 50.2663961,
+      "longitude": 3.2181873,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10106150500018"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/459164544"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/459164544"
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10106150500018"
         },
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/459164544"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-59254-sirene-commerce-94322855100017",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "CARREFOUR CONTACT",
-      "nomCommercial": "CARREFOUR CONTACT",
-      "raisonSociale": "EOL PROXIMITE",
-      "adresse": "34-36 34 RUE ALFRED MERLIOT 59247 FECHAIN",
-      "siret": "94322855100017",
-      "implantationCommuneInsee": "59224",
-      "implantationCommuneNom": "Féchain",
-      "distanceKm": 2.7,
-      "gestionnaire": "EOL PROXIMITE",
-      "collecteur": "commerces",
-      "latitude": 50.266434304956,
-      "longitude": 3.21794017208947,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94322855100017"
-      },
-      "sources": [
-        {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94322855100017"
-        }
-      ],
-      "telephone": "03 27 89 22 84",
-      "phoneSources": [
-        {
-          "telephone": "03 27 89 22 84",
-          "source": "sirene",
-          "enrichedAt": "2026-12-28T20:28:42.344032+00:00"
         }
       ]
     },
@@ -881,7 +852,7 @@
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
-      "nom": "Champs et jardins",
+      "nom": "CHAMPS ET JARDINS",
       "nomCommercial": "Champs et jardins",
       "raisonSociale": "CHAMPS ET JARDINS",
       "adresse": "5 B ROUTE NATIONALE 43 59265 AUBIGNY-AU-BAC",
@@ -940,8 +911,8 @@
       "phoneSources": [
         {
           "telephone": "03 27 08 86 65",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:28:42.344339+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:26:04.585375+00:00"
         }
       ]
     },
@@ -1003,14 +974,14 @@
       ]
     },
     {
-      "idService": "commerce-prox-59254-sirene-commerce-92060030100013",
+      "idService": "commerce-prox-59254-osm-commerce-59026-carrefour-market-way-110898330",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Market",
       "nomCommercial": "Carrefour Market",
       "raisonSociale": "HMI DISTRIBUTION",
-      "adresse": "ROUTE NATIONALE 43 59265 AUBIGNY-AU-BAC",
+      "adresse": "59265, Aubigny-au-Bac",
       "siret": "92060030100013",
       "implantationCommuneInsee": "59026",
       "implantationCommuneNom": "Aubigny-au-Bac",
@@ -1022,22 +993,55 @@
         "Su 08:30-12:30"
       ],
       "horairesTexte": "Mo-Sa 08:30-19:30; Su 08:30-12:30",
-      "gestionnaire": "HMI DISTRIBUTION",
+      "gestionnaire": "Commune de Aubigny-au-Bac",
       "collecteur": "commerces",
-      "latitude": 50.2661789512031,
-      "longitude": 3.1588737763392,
+      "latitude": 50.2662192,
+      "longitude": 3.1587579,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92060030100013"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110898330"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92060030100013"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/110898330"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92060030100013"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59254-osm-commerce-59117-e-leclerc-way-856480057",
+      "categorie": "Commerces de proximité",
+      "type": "epicerie",
+      "sousType": "Épicerie / Supérette",
+      "nom": "E.Leclerc",
+      "nomCommercial": "E.Leclerc",
+      "adresse": "Z.A.C de La Tuilerie, 59151, Bugnicourt",
+      "implantationCommuneInsee": "59117",
+      "implantationCommuneNom": "Bugnicourt",
+      "distanceKm": 3,
+      "telephone": "03 27 08 86 65",
+      "siteWeb": "https://www.e.leclerc/mag/e-leclerc-bugnicourt",
+      "horaires": [
+        "Mo-Sa 08:30-19:30",
+        "Su 09:00-13:00"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-19:30; Su 09:00-13:00",
+      "gestionnaire": "Commune de Bugnicourt",
+      "collecteur": "commerces",
+      "latitude": 50.2896049,
+      "longitude": 3.1497838,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/856480057"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/856480057"
         }
       ]
     },
@@ -1388,28 +1392,72 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59254-decheterie-d-arleux-59015",
+      "idService": "decheterie-prox-59254-dechetterie-d-arleux-59015",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Arleux",
-      "adresse": "Av De la gare, 59151 Arleux",
+      "nom": "Déchetterie d'Arleux",
+      "adresse": "Avenue de la Gare, 59151 Arleux",
       "implantationCommuneInsee": "59015",
       "implantationCommuneNom": "Arleux",
       "distanceKm": 5.1,
-      "telephone": "03 27 92 19 56",
-      "gestionnaire": "Douaisis Agglo",
+      "telephone": "03 21 74 35 99",
+      "siteWeb": "https://www.symevad.org/annuaires/decheteries",
+      "horaires": [
+        "Apr-Sep: Mo-Sa 08:30-11:45,13:30-17:45",
+        "Apr-Sep Su 09:00-12:45",
+        "Apr-Sep PH 09:00-12:45",
+        "Oct-Mar Mo-Sa 08:30-11:45,13:30-16:45",
+        "Oct-Mar Su 09:00-11:45",
+        "Oct-Mar PH 09:00-11:45",
+        "Jan 01 off",
+        "May 01 off",
+        "Dec 25 off"
+      ],
+      "horairesTexte": "Apr-Sep: Mo-Sa 08:30-11:45,13:30-17:45; Apr-Sep Su 09:00-12:45; Apr-Sep PH 09:00-12:45; Oct-Mar Mo-Sa 08:30-11:45,13:30-16:45; Oct-Mar Su 09:00-11:45; Oct-Mar PH 09:00-11:45; Jan 01 off; May 01 off; Dec 25 off",
+      "gestionnaire": "Communauté d'Agglomération du Douaisis",
       "collecteur": "decheteries",
-      "latitude": 50.2882,
-      "longitude": 3.11917,
+      "latitude": 50.288608,
+      "longitude": 3.118962,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/743747622"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/743747622"
+        },
+        {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59345-centre-historique-minier-de-lewarde-way-314567878",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Centre Historique Minier de Lewarde",
+      "adresse": "59287, Lewarde",
+      "implantationCommuneInsee": "59345",
+      "implantationCommuneNom": "Lewarde",
+      "distanceKm": 5.5,
+      "telephone": "03 27 95 82 82",
+      "siteWeb": "https://www.chm-lewarde.com/",
+      "gestionnaire": "Commune de Lewarde",
+      "collecteur": "culture",
+      "latitude": 50.331789,
+      "longitude": 3.172197,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/314567878"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/314567878"
         }
       ]
     },
@@ -1591,8 +1639,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Cigatronique",
-      "nomCommercial": "Cigatronique",
+      "nom": "CIGATRONIQUE",
+      "nomCommercial": "CIGATRONIQUE",
       "raisonSociale": "JEAN-FRANCOIS DE-BUE (CIGATRONIQUE)",
       "adresse": "50 RUE DE BERNONVILLE 59165 AUBERCHICOURT",
       "siret": "79098756400024",
@@ -1615,32 +1663,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/14309545197"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-59254-osm-commerce-59015-la-passion-du-gout-node-13919924600",
-      "categorie": "Commerces de proximité",
-      "type": "primeur",
-      "sousType": "Primeur",
-      "nom": "La passion du goût",
-      "nomCommercial": "La passion du goût",
-      "adresse": "59151, Arleux",
-      "implantationCommuneInsee": "59015",
-      "implantationCommuneNom": "Arleux",
-      "distanceKm": 6.1,
-      "gestionnaire": "Commune de Arleux",
-      "collecteur": "commerces",
-      "latitude": 50.2808759,
-      "longitude": 3.1052202,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13919924600"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13919924600"
         }
       ]
     },
@@ -1833,7 +1855,7 @@
       "categorie": "Commerces de proximité",
       "type": "boucherie",
       "sousType": "Boucherie",
-      "nom": "Christian Denoyelle",
+      "nom": "CHRISTIAN DENOYELLE",
       "nomCommercial": "Christian Denoyelle",
       "raisonSociale": "CHRISTIAN DENOYELLE",
       "adresse": "116 BD PAUL VAILLANT COUTURIER 59580 ANICHE",
@@ -1884,6 +1906,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44523599700019"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59192-centre-de-memoire-de-la-verrerie-d-en-haut-node-14209023994",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Centre de Mémoire de la Verrerie d'en Haut",
+      "adresse": "59580, Émerchicourt",
+      "implantationCommuneInsee": "59192",
+      "implantationCommuneNom": "Émerchicourt",
+      "distanceKm": 6.6,
+      "telephone": "06 64 06 57 01",
+      "gestionnaire": "Commune de Émerchicourt",
+      "collecteur": "culture",
+      "latitude": 50.3200789,
+      "longitude": 3.2637955,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14209023994"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14209023994"
         }
       ]
     },
@@ -1942,6 +1990,88 @@
       ]
     },
     {
+      "idService": "culture-prox-59254-osm-culture-59008-mediatheque-norbert-segard-node-5668640218",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Norbert Ségard",
+      "adresse": "59580, Aniche",
+      "implantationCommuneInsee": "59008",
+      "implantationCommuneNom": "Aniche",
+      "distanceKm": 6.7,
+      "telephone": "03 27 92 06 64",
+      "gestionnaire": "Commune de Aniche",
+      "collecteur": "culture",
+      "latitude": 50.331497,
+      "longitude": 3.248222,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5668640218"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5668640218"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14210147689"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59008-complexe-culturel-communal-claude-berri-way-96472611",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Complexe culturel communal Claude Berri",
+      "adresse": "59580, Aniche",
+      "implantationCommuneInsee": "59008",
+      "implantationCommuneNom": "Aniche",
+      "distanceKm": 6.8,
+      "gestionnaire": "Commune de Aniche",
+      "collecteur": "culture",
+      "latitude": 50.3305329,
+      "longitude": 3.2521559,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/96472611"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/96472611"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59008-l-ideal-cinema-jacques-tati-node-7658403063",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "L'Idéal Cinéma Jacques-Tati",
+      "adresse": "Rue Émile Wambrouck, 59580, Aniche",
+      "implantationCommuneInsee": "59008",
+      "implantationCommuneNom": "Aniche",
+      "distanceKm": 6.8,
+      "telephone": "03 27 91 15 97",
+      "siteWeb": "https://www.aniche.fr/loisirs/culture/ideal-cinema-jacques-tati/",
+      "gestionnaire": "Commune de Aniche",
+      "collecteur": "culture",
+      "latitude": 50.330677,
+      "longitude": 3.2520711,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7658403063"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7658403063"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-59254-sirene-sante-49145731300014",
       "categorie": "Santé",
       "type": "veterinaire",
@@ -1964,6 +2094,33 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49145731300014"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59254-sirene-commerce-98962912600016",
+      "categorie": "Commerces de proximité",
+      "type": "primeur",
+      "sousType": "Primeur",
+      "nom": "HABIB SAID-PILLIEZ",
+      "raisonSociale": "HABIB SAID-PILLIEZ",
+      "adresse": "103 RUE DE DOUAI 59169 CANTIN",
+      "siret": "98962912600016",
+      "implantationCommuneInsee": "59126",
+      "implantationCommuneNom": "Cantin",
+      "distanceKm": 6.9,
+      "gestionnaire": "HABIB SAID-PILLIEZ",
+      "collecteur": "commerces",
+      "latitude": 50.321915029576,
+      "longitude": 3.11450165910111,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98962912600016"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98962912600016"
         }
       ]
     },
@@ -2005,8 +2162,8 @@
       "categorie": "Commerces de proximité",
       "type": "caviste",
       "sousType": "Caviste",
-      "nom": "Les Caves Michel Mathieux",
-      "nomCommercial": "Les Caves Michel Mathieux",
+      "nom": "LES CAVES MICHEL MATHIEUX",
+      "nomCommercial": "LES CAVES MICHEL MATHIEUX",
       "raisonSociale": "ETABLISSEMENTS MATHIEUX",
       "adresse": "730 RUE D'OISY 59169 GŒULZIN",
       "siret": "51303048600015",
@@ -2059,6 +2216,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59254-osm-culture-59170-mediatheque-andre-stil-way-113819562",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque André Stil",
+      "adresse": "2 Place Roger Salengro, 59187, Dechy",
+      "implantationCommuneInsee": "59170",
+      "implantationCommuneNom": "Dechy",
+      "distanceKm": 8.3,
+      "gestionnaire": "Commune de Dechy",
+      "collecteur": "culture",
+      "latitude": 50.3517595,
+      "longitude": 3.144262,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/113819562"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/113819562"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59254-sirene-commerce-88204045400010",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -2088,8 +2270,9 @@
       "telephone": "03 27 95 63 67",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 27 95 63 67",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:26:04.904397+00:00"
         }
       ]
     },
@@ -2132,8 +2315,8 @@
       "categorie": "Commerces de proximité",
       "type": "fromagerie",
       "sousType": "Fromagerie / Crémerie",
-      "nom": "Fromagerie du Bastion",
-      "nomCommercial": "Fromagerie du Bastion",
+      "nom": "FROMAGERIE DU BASTION",
+      "nomCommercial": "FROMAGERIE DU BASTION",
       "raisonSociale": "ALIMENTATION TRADITIONNELLE PION",
       "adresse": "45 PLACE TIMOTHEE TRIMM 59111 BOUCHAIN",
       "siret": "10780389200028",
@@ -2154,35 +2337,12 @@
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10780389200028"
         },
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/14411867144"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-59254-sirene-commerce-95070708300016",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "FROMAGERIE DU BASTION",
-      "raisonSociale": "FROMAGERIE DU BASTION",
-      "adresse": "45 PLACE TIMOTHEE TRIMM 59111 BOUCHAIN",
-      "siret": "95070708300016",
-      "implantationCommuneInsee": "59092",
-      "implantationCommuneNom": "Bouchain",
-      "distanceKm": 9,
-      "gestionnaire": "FROMAGERIE DU BASTION",
-      "collecteur": "commerces",
-      "latitude": 50.2847281913695,
-      "longitude": 3.31740049947335,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95070708300016"
-      },
-      "sources": [
-        {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95070708300016"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14411867144"
         }
       ]
     },
@@ -2239,6 +2399,33 @@
       ]
     },
     {
+      "idService": "culture-prox-59254-osm-culture-59092-musee-d-ostrevant-node-9838326995",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée d'Ostrevant",
+      "adresse": "Rue d'Ostrevant, 59111, Bouchain",
+      "implantationCommuneInsee": "59092",
+      "implantationCommuneNom": "Bouchain",
+      "distanceKm": 9.1,
+      "telephone": "03 27 35 73 97",
+      "siteWeb": "http://bouchain.fr/culture-tourisme/#more-5954",
+      "gestionnaire": "Commune de Bouchain",
+      "collecteur": "culture",
+      "latitude": 50.2844241,
+      "longitude": 3.3185711,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9838326995"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9838326995"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59254-osm-commerce-59092-boucherie-charcuterie-traiteur-lefebvre-node-13805655493",
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
@@ -2290,6 +2477,56 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59414-bibliotheque-achille-dupuis-way-105792627",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Achille Dupuis",
+      "adresse": "59182, Montigny-en-Ostrevent",
+      "implantationCommuneInsee": "59414",
+      "implantationCommuneNom": "Montigny-en-Ostrevent",
+      "distanceKm": 9.3,
+      "gestionnaire": "Commune de Montigny-en-Ostrevent",
+      "collecteur": "culture",
+      "latitude": 50.3673385,
+      "longitude": 3.189979,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/105792627"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/105792627"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59002-espace-socioculturel-des-acacias-way-1521184495",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace socioculturel des Acacias",
+      "adresse": "59215, Abscon",
+      "implantationCommuneInsee": "59002",
+      "implantationCommuneNom": "Abscon",
+      "distanceKm": 9.6,
+      "gestionnaire": "Commune de Abscon",
+      "collecteur": "culture",
+      "latitude": 50.3336812,
+      "longitude": 3.3000923,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1521184495"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1521184495"
         }
       ]
     },
@@ -2387,30 +2624,6 @@
       ]
     },
     {
-      "idService": "secu-prox-59254-police-municipale-sin-le-noble-59569",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Sin-le-Noble",
-      "adresse": "164 rue Jules-Guesde 59450 Sin-le-Noble",
-      "implantationCommuneInsee": "59569",
-      "implantationCommuneNom": "Sin-le-Noble",
-      "distanceKm": 10.5,
-      "collecteur": "gendarmerie",
-      "latitude": 50.3672,
-      "longitude": 3.1213,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-59254-10979A-59569",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -2445,32 +2658,52 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-59254-agence-france-travail-sin-le-noble-59569",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail SIN LE NOBLE",
-      "adresse": "309 Avenue du Marechal Leclerc 59450 Sin-le-Noble",
-      "implantationCommuneInsee": "59569",
-      "implantationCommuneNom": "Sin-le-Noble",
+      "idService": "culture-prox-59254-osm-culture-59504-bibliotheque-gustave-ansart-way-200327134",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Gustave Ansart",
+      "adresse": "59172, Rœulx",
+      "implantationCommuneInsee": "59504",
+      "implantationCommuneNom": "Rœulx",
       "distanceKm": 10.5,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3672,
-      "longitude": 3.1213,
+      "gestionnaire": "Commune de Rœulx",
+      "collecteur": "culture",
+      "latitude": 50.307435,
+      "longitude": 3.3337805,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/200327134"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/200327134"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59574-theatre-gerard-philipe-way-116197281",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre Gérard Philipe",
+      "adresse": "59490, Somain",
+      "implantationCommuneInsee": "59574",
+      "implantationCommuneNom": "Somain",
+      "distanceKm": 10.5,
+      "gestionnaire": "Commune de Somain",
+      "collecteur": "culture",
+      "latitude": 50.3578905,
+      "longitude": 3.28189,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/116197281"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/116197281"
         }
       ]
     },
@@ -2505,31 +2738,77 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-59254-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-sin-le-noble-59569",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Sin-le-Noble",
-      "adresse": "380 rue Gambetta 59450 Sin-le-Noble",
+      "idService": "culture-prox-59254-osm-culture-59569-bibliotheque-raymond-devos-way-102941124",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Raymond Devos",
+      "adresse": "101 Avenue Roger Salengro, 59450, Sin-le-Noble",
       "implantationCommuneInsee": "59569",
       "implantationCommuneNom": "Sin-le-Noble",
-      "distanceKm": 10.5,
-      "telephone": "03 27 96 15 14",
-      "siteWeb": "https://www.c2rp.fr",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3672,
-      "longitude": 3.1213,
+      "distanceKm": 10.6,
+      "gestionnaire": "Commune de Sin-le-Noble",
+      "collecteur": "culture",
+      "latitude": 50.3612055,
+      "longitude": 3.1040225,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/102941124"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/102941124"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59574-la-p-tite-recre-node-7756600997",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "La P'tite Récré",
+      "adresse": "59490, Somain",
+      "implantationCommuneInsee": "59574",
+      "implantationCommuneNom": "Somain",
+      "distanceKm": 10.6,
+      "gestionnaire": "Commune de Somain",
+      "collecteur": "culture",
+      "latitude": 50.3587475,
+      "longitude": 3.2817703,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7756600997"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7756600997"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59428-theatre-de-neuville-saint-remy-node-12748762873",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre de Neuville-Saint-Rémy",
+      "adresse": "59554, Neuville-Saint-Rémy",
+      "implantationCommuneInsee": "59428",
+      "implantationCommuneNom": "Neuville-Saint-Rémy",
+      "distanceKm": 10.8,
+      "gestionnaire": "Commune de Neuville-Saint-Rémy",
+      "collecteur": "culture",
+      "latitude": 50.1882678,
+      "longitude": 3.2232361,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12748762873"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12748762873"
         }
       ]
     },
@@ -2559,28 +2838,66 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59254-decheterie-de-sin-le-noble-59569",
+      "idService": "decheterie-prox-59254-dechetterie-de-sin-le-noble-59569",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Sin-le-noble",
+      "nom": "Déchetterie de Sin-le-Noble",
       "adresse": "Rue Du bois des retz, 59450 SIN-LE-NOBLE",
       "implantationCommuneInsee": "59569",
       "implantationCommuneNom": "Sin-le-Noble",
       "distanceKm": 11.1,
-      "telephone": "03 27 98 87 99",
-      "gestionnaire": "Douaisis Agglo",
+      "telephone": "03 21 74 35 99",
+      "siteWeb": "https://www.symevad.org/annuaires/decheteries",
+      "horaires": [
+        "Mo-Sa 08:30-11:45,13:30-16:45",
+        "PH,Su 08:30-12:45",
+        "Apr-Sep 08:30-11:45,13:30-17:45",
+        "Apr-Sep PH,Su 08:30-11:45",
+        "Jan 1,May 1,Dec 25 off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-11:45,13:30-16:45; PH,Su 08:30-12:45; Apr-Sep 08:30-11:45,13:30-17:45; Apr-Sep PH,Su 08:30-11:45; Jan 1,May 1,Dec 25 off",
+      "gestionnaire": "Communauté d'Agglomération du Douaisis",
       "collecteur": "decheteries",
-      "latitude": 50.3756,
-      "longitude": 3.12958,
+      "latitude": 50.375563,
+      "longitude": 3.129414,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/113711670"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/113711670"
+        },
+        {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59428-eco-musee-de-neuville-saint-remy-way-1359089714",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Éco-Musée de Neuville-Saint-Rémy",
+      "adresse": "59554, Neuville-Saint-Rémy",
+      "implantationCommuneInsee": "59428",
+      "implantationCommuneNom": "Neuville-Saint-Rémy",
+      "distanceKm": 11.1,
+      "gestionnaire": "Commune de Neuville-Saint-Rémy",
+      "collecteur": "culture",
+      "latitude": 50.1844842,
+      "longitude": 3.2137069,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1359089714"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1359089714"
         }
       ]
     },
@@ -2653,6 +2970,147 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59178-cinema-paul-desmarets-way-232320702",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Cinéma Paul Desmarets",
+      "adresse": "59500, Douai",
+      "implantationCommuneInsee": "59178",
+      "implantationCommuneNom": "Douai",
+      "distanceKm": 11.8,
+      "gestionnaire": "Commune de Douai",
+      "collecteur": "culture",
+      "latitude": 50.3643244,
+      "longitude": 3.083701,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/232320702"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/232320702"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59178-hippodrome-way-155781089",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Hippodrome",
+      "adresse": "59500, Douai",
+      "implantationCommuneInsee": "59178",
+      "implantationCommuneNom": "Douai",
+      "distanceKm": 11.8,
+      "gestionnaire": "Commune de Douai",
+      "collecteur": "culture",
+      "latitude": 50.364126,
+      "longitude": 3.083419,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/155781089"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/155781089"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59122-musee-militaire-de-cambrai-way-199294701",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée militaire de Cambrai",
+      "adresse": "59400, Cambrai",
+      "implantationCommuneInsee": "59122",
+      "implantationCommuneNom": "Cambrai",
+      "distanceKm": 12.1,
+      "siteWeb": "http://1ri.lafleurus.free.fr/",
+      "horaires": [
+        "Su[1,3] 15:00-18:00"
+      ],
+      "horairesTexte": "Su[1,3] 15:00-18:00",
+      "gestionnaire": "Commune de Cambrai",
+      "collecteur": "culture",
+      "latitude": 50.17816,
+      "longitude": 3.230814,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/199294701"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/199294701"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59254-osm-commerce-59178-deliciosa-la-cremerie-du-beffroi-node-7357097334",
+      "categorie": "Commerces de proximité",
+      "type": "fromagerie",
+      "sousType": "Fromagerie / Crémerie",
+      "nom": "Deliciosa \"la Crèmerie du Beffroi\"",
+      "nomCommercial": "Deliciosa \"la Crèmerie du Beffroi\"",
+      "raisonSociale": "DELICIOSA LA CREMERIE DU BEFFROI",
+      "adresse": "112 Rue de Paris, 59500, Douai",
+      "siret": "53383460200013",
+      "implantationCommuneInsee": "59178",
+      "implantationCommuneNom": "Douai",
+      "distanceKm": 12.1,
+      "telephone": "03 27 95 52 21",
+      "siteWeb": "https://www.fromagerie-cremerie-douai.fr/",
+      "gestionnaire": "Commune de Douai",
+      "collecteur": "commerces",
+      "latitude": 50.3667764,
+      "longitude": 3.081137,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7357097334"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7357097334"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53383460200013"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59205-musee-de-la-mine-et-des-traditions-populaires-node-1719221067",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la mine et des traditions populaires",
+      "adresse": "59124, Escaudain",
+      "implantationCommuneInsee": "59205",
+      "implantationCommuneNom": "Escaudain",
+      "distanceKm": 12.2,
+      "telephone": "03 27 32 12 40",
+      "siteWeb": "https://escaudain.fr/index.php/culture-et-loisirs/associations-culturelles/85-musee",
+      "gestionnaire": "Commune de Escaudain",
+      "collecteur": "culture",
+      "latitude": 50.3330601,
+      "longitude": 3.3443559,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1719221067"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1719221067"
         }
       ]
     },
@@ -2890,31 +3348,76 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42384225100013"
         }
+      ],
+      "telephone": "03 27 81 31 39",
+      "phoneSources": [
+        {
+          "telephone": "03 27 81 31 39",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:26:05.224232+00:00"
+        }
       ]
     },
     {
-      "idService": "culture-prox-59254-sirene-cinema-41922243500036",
+      "idService": "culture-prox-59254-osm-culture-59122-megarama-le-palace-node-13332434713",
       "categorie": "Culture",
       "type": "cinema",
       "sousType": "Cinéma",
-      "nom": "MAJESTIC",
-      "adresse": "600 BOULEVARD DE LA REPUBLIQUE 59500 DOUAI",
-      "siret": "41922243500036",
-      "implantationCommuneInsee": "59178",
-      "implantationCommuneNom": "Douai",
-      "distanceKm": 13.1,
-      "gestionnaire": "Commune de Douai",
+      "nom": "Megarama Le Palace",
+      "adresse": "59400, Cambrai",
+      "implantationCommuneInsee": "59122",
+      "implantationCommuneNom": "Cambrai",
+      "distanceKm": 12.5,
+      "telephone": "03 27 81 31 39",
+      "siteWeb": "https://lepalacecambrai.com/",
+      "horaires": [
+        "Mo,Tu,Th,Fr 13:45-21:45",
+        "We,Sa,Su 10:45-21:45",
+        "PH 10:45-21:45"
+      ],
+      "horairesTexte": "Mo,Tu,Th,Fr 13:45-21:45; We,Sa,Su 10:45-21:45; PH 10:45-21:45",
+      "gestionnaire": "Commune de Cambrai",
       "collecteur": "culture",
-      "latitude": 50.376079976,
-      "longitude": 3.0760870038,
+      "latitude": 50.1748701,
+      "longitude": 3.2367247,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41922243500036"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13332434713"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41922243500036"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13332434713"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59476-maison-du-patrimoine-de-proville-node-11514724887",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison du Patrimoine de Proville",
+      "adresse": "10 Sentier de l'Église, 59267, Proville",
+      "implantationCommuneInsee": "59476",
+      "implantationCommuneNom": "Proville",
+      "distanceKm": 13.4,
+      "siteWeb": "https://www.tourisme-cambresis.fr/maison-patrimoine-proville",
+      "horaires": [
+        "We 10:00-12:00,14:00-18:00"
+      ],
+      "horairesTexte": "We 10:00-12:00,14:00-18:00",
+      "gestionnaire": "Commune de Proville",
+      "collecteur": "culture",
+      "latitude": 50.1630937,
+      "longitude": 3.2052919,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11514724887"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11514724887"
         }
       ]
     },
@@ -2958,25 +3461,40 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59254-decheterie-de-cuincy-59165",
+      "idService": "decheterie-prox-59254-dechetterie-de-cuincy-59165",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Cuincy",
+      "nom": "Déchetterie de Cuincy",
       "adresse": "Rue Du champs de tir Rue du Champs de Tir, 59553 Cuincy",
       "implantationCommuneInsee": "59165",
       "implantationCommuneNom": "Cuincy",
       "distanceKm": 14.1,
-      "telephone": "03 27 96 21 52",
-      "gestionnaire": "Douaisis Agglo",
+      "telephone": "03 21 74 35 99",
+      "siteWeb": "https://www.symevad.org/annuaires/decheteries/decheterie-cuincy",
+      "horaires": [
+        "Apr-Sep Mo-Sa 08:30-11:45,13:30-18:45",
+        "Apr-Sep Su 09:00-12:45",
+        "Apr-Sep PH 09:00-12:45",
+        "Oct-Mar Mo-Sa 08:30-11:45,13:30-16:45",
+        "Oct-Mar Su 08:30-11:45",
+        "Oct-Mar PH 09:00-11:45",
+        "Jan 1,May 1,Dec 25 off"
+      ],
+      "horairesTexte": "Apr-Sep Mo-Sa 08:30-11:45,13:30-18:45; Apr-Sep Su 09:00-12:45; Apr-Sep PH 09:00-12:45; Oct-Mar Mo-Sa 08:30-11:45,13:30-16:45; Oct-Mar Su 08:30-11:45; Oct-Mar PH 09:00-11:45; Jan 1,May 1,Dec 25 off",
+      "gestionnaire": "Communauté d'Agglomération du Douaisis",
       "collecteur": "decheteries",
-      "latitude": 50.368,
-      "longitude": 3.04216,
+      "latitude": 50.367989,
+      "longitude": 3.042068,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/743691136"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/743691136"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -3022,54 +3540,95 @@
       ]
     },
     {
-      "idService": "culture-prox-59254-sirene-cinema-75150635300026",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "MEGARAMA",
-      "adresse": "RUE VILLARS 59220 DENAIN",
-      "siret": "75150635300026",
-      "implantationCommuneInsee": "59172",
-      "implantationCommuneNom": "Denain",
-      "distanceKm": 14.7,
-      "gestionnaire": "Commune de Denain",
-      "collecteur": "culture",
-      "latitude": 50.325537848,
-      "longitude": 3.3867068359,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75150635300026"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75150635300026"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-59254-decheterie-de-roost-warendin-59509",
+      "idService": "decheterie-prox-59254-dechetterie-de-roost-warendin-59509",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Roost-warendin",
+      "nom": "Déchetterie de Roost-Warendin",
       "adresse": "Fos 9 Avenue emile zola, 59286 Roost-Warendin",
       "implantationCommuneInsee": "59509",
       "implantationCommuneNom": "Roost-Warendin",
       "distanceKm": 15.7,
-      "telephone": "03 27 96 61 55",
-      "gestionnaire": "Douaisis Agglo",
+      "telephone": "03 21 74 35 99",
+      "siteWeb": "https://www.symevad.org/annuaires/decheteries",
+      "horaires": [
+        "Apr-Sep: Mo-Sa 08:30-11:45,13:30-17:45",
+        "Apr-Sep Su 09:00-12:45",
+        "Apr-Sep PH 09:00-12:45",
+        "Oct-Mar Mo-Sa 08:30-11:45,13:30-16:45",
+        "Oct-Mar Su 09:00-11:45",
+        "Oct-Mar PH 09:00-11:45",
+        "Jan 01 off",
+        "May 01 off",
+        "Dec 25 off"
+      ],
+      "horairesTexte": "Apr-Sep: Mo-Sa 08:30-11:45,13:30-17:45; Apr-Sep Su 09:00-12:45; Apr-Sep PH 09:00-12:45; Oct-Mar Mo-Sa 08:30-11:45,13:30-16:45; Oct-Mar Su 09:00-11:45; Oct-Mar PH 09:00-11:45; Jan 01 off; May 01 off; Dec 25 off",
+      "gestionnaire": "CA Douaisis Agglo",
       "collecteur": "decheteries",
-      "latitude": 50.4117,
-      "longitude": 3.0996,
+      "latitude": 50.411695,
+      "longitude": 3.099436,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/559705942"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/559705942"
+        },
+        {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59509-chateau-de-bernicourt-node-619219383",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Château de Bernicourt",
+      "adresse": "59286, Roost-Warendin",
+      "implantationCommuneInsee": "59509",
+      "implantationCommuneNom": "Roost-Warendin",
+      "distanceKm": 16.7,
+      "gestionnaire": "Commune de Roost-Warendin",
+      "collecteur": "culture",
+      "latitude": 50.4228823,
+      "longitude": 3.1035733,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/619219383"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/619219383"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59254-osm-culture-59105-maison-de-la-colombophilie-et-du-patrimoine-local-way-110612051",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison de la colombophilie et du patrimoine local",
+      "adresse": "59870, Bouvignies",
+      "implantationCommuneInsee": "59105",
+      "implantationCommuneNom": "Bouvignies",
+      "distanceKm": 17.2,
+      "gestionnaire": "Commune de Bouvignies",
+      "collecteur": "culture",
+      "latitude": 50.4343455,
+      "longitude": 3.2447865,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110612051"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110612051"
         }
       ]
     },

@@ -10,29 +10,33 @@
   "lon": 2.4082,
   "services": [
     {
-      "idService": "mairie-62091-mairie-beaudricourt",
+      "idService": "mairie-62091-mairie-de-beaudricourt",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Beaudricourt",
-      "adresse": "1 rue Sus-Saint-Léger 62810 Beaudricourt",
+      "nom": "Mairie de Beaudricourt",
+      "adresse": "1 Rue de Sus-Saint-Léger",
       "implantationCommuneInsee": "62091",
       "implantationCommuneNom": "Beaudricourt",
       "distanceKm": 0,
       "telephone": "03 21 22 21 29",
       "horaires": [
-        "Mardi : 16h30 - 18h30",
-        "Jeudi : 09h30 - 12h30"
+        "Tu 16:30-18:30",
+        "Th 09:30-12:30"
       ],
       "gestionnaire": "Commune de Beaudricourt",
       "collecteur": "mairies",
-      "latitude": 50.2496,
-      "longitude": 2.4082,
+      "latitude": 50.2487375,
+      "longitude": 2.4081835,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/248369171"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/248369171"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -696,63 +700,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62091-ameli-cabinet-62361-62361-105a",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr JEROME NICOLLE (Médecin Généraliste)",
-      "adresse": "105A RUE DE, 62270, Frévent",
-      "implantationCommuneInsee": "62361",
-      "implantationCommuneNom": "Frévent",
-      "distanceKm": 8.7,
-      "telephone": "03 21 03 65 08",
-      "gestionnaire": "Commune de Frévent",
-      "collecteur": "sante",
-      "latitude": 50.27,
-      "longitude": 2.2905,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62091-ameli-pharma-62361-la-pharmacie-de-frevent-38-rue-de-doullens-62270-frevent",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "La Pharmacie de Frevent",
-      "adresse": "38 RUE DE DOULLENS, 62270, Frévent",
-      "siret": "81294193800027",
-      "implantationCommuneInsee": "62361",
-      "implantationCommuneNom": "Frévent",
-      "distanceKm": 8.7,
-      "telephone": "03 21 03 65 08",
-      "gestionnaire": "Commune de Frévent",
-      "collecteur": "sante",
-      "latitude": 50.27,
-      "longitude": 2.2905,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81294193800027"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-62091-brigade-de-gendarmerie-frevent-62361",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -1199,6 +1146,40 @@
       ]
     },
     {
+      "idService": "sante-prox-62091-sirene-sante-81294193800027",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "La Pharmacie de Frevent",
+      "adresse": "38-40 38 RUE DE DOULLENS 62270 FREVENT",
+      "siret": "81294193800027",
+      "implantationCommuneInsee": "62361",
+      "implantationCommuneNom": "Frévent",
+      "distanceKm": 8.9,
+      "gestionnaire": "LA PHARMACIE DE FREVENT",
+      "collecteur": "sante",
+      "latitude": 50.2764633219099,
+      "longitude": 2.29027843924529,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81294193800027"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81294193800027"
+        }
+      ],
+      "telephone": "03 21 03 65 08",
+      "phoneSources": [
+        {
+          "telephone": "03 21 03 65 08",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:08.118474+00:00"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-62091-dt-https-data-datatourisme-fr-14-674c6be1-b80a-3d89-a213-5cf15509caf3",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -1295,8 +1276,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Le Cyrano",
-      "nomCommercial": "Le Cyrano",
+      "nom": "LE CYRANO",
+      "nomCommercial": "LE CYRANO",
       "raisonSociale": "CLOTHILDE PETIT (PETIT) (LE CYRANO)",
       "adresse": "LE CYRANO 35 RUE HOUBART 62270 FREVENT",
       "siret": "97969224100016",
@@ -1543,13 +1524,17 @@
       "distanceKm": 9.1,
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.2673,
-      "longitude": 2.53254,
+      "latitude": 50.267409,
+      "longitude": 2.532697,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11815803362"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11815803362"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1600,35 +1585,6 @@
       ],
       "gestionnaire": "Commune de Avesnes-le-Comte",
       "collecteur": "france-services",
-      "latitude": 50.2688,
-      "longitude": 2.533,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62091-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-avesnes-le-comte-62063",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Avesnes-le-Comte",
-      "adresse": "1050 Avenue François-Mitterand 62810 Avesnes-le-Comte",
-      "implantationCommuneInsee": "62063",
-      "implantationCommuneNom": "Avesnes-le-Comte",
-      "distanceKm": 9.1,
-      "telephone": "03 21 41 40 00",
-      "siteWeb": "https://www.mem-artois.fr/",
-      "horaires": [
-        "Jeudi : 14h00 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.2688,
       "longitude": 2.533,
       "source": {
@@ -1879,6 +1835,39 @@
       "telephone": "03 21 48 24 76"
     },
     {
+      "idService": "decheterie-prox-62091-dechetterie-de-avesnes-le-comte-62630",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Avesnes-le-Comte",
+      "adresse": "62810 Noyelle-Vion",
+      "implantationCommuneInsee": "62630",
+      "implantationCommuneNom": "Noyelle-Vion",
+      "distanceKm": 10.6,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/avesnes-le-comte/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
+      "gestionnaire": "CC des Campagnes de l'Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.28392,
+      "longitude": 2.54737,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194690024"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194690024"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-62091-dt-https-data-datatourisme-fr-14-80322513-78b1-3fed-8b17-a5b8ebfc0f21",
       "categorie": "Tourisme",
       "family": "information",
@@ -1948,32 +1937,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82197678400032"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62091-decheterie-pas-en-artois-62649",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie Pas-en-artois",
-      "adresse": "Rue De verdun, 62760 Pas-en-Artois",
-      "implantationCommuneInsee": "62649",
-      "implantationCommuneNom": "Pas-en-Artois",
-      "distanceKm": 11.5,
-      "telephone": "07 71 92 17 52",
-      "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
-      "collecteur": "decheteries",
-      "latitude": 50.1578,
-      "longitude": 2.4835,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -2131,31 +2094,6 @@
         "Lundi au Jeudi : 08h30 - 12h45",
         "Vendredi : 09h00 - 12h00"
       ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3544,
-      "longitude": 2.3318,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62091-point-justice-herlin-le-sec-62436",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Point-justice Herlin-le-sec",
-      "adresse": "62130 Herlin-le-Sec",
-      "implantationCommuneInsee": "62436",
-      "implantationCommuneNom": "Herlin-le-Sec",
-      "distanceKm": 12.9,
-      "siteWeb": "https://www.ternoiscom.fr/index.php/point-justice/",
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
       "latitude": 50.3544,
@@ -2662,35 +2600,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62091-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-saint-pol-sur-ternoise-62767",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Saint-Pol-sur-Ternoise",
-      "adresse": "12 rue du 8 mai 1945 62130 Saint-Pol-sur-Ternoise",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 15.9,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi : 09h00 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62091-france-services-saint-pol-sur-ternoise-62767",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -2707,36 +2616,6 @@
       ],
       "gestionnaire": "Commune de Saint-Pol-sur-Ternoise",
       "collecteur": "france-services",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62091-service-de-gestion-comptable-sgc-saint-pol-sur-ternoise-62767",
-      "categorie": "Service public & France Services",
-      "type": "finances_publiques",
-      "nom": "Service de gestion comptable (SGC) - Saint-Pol-sur-Ternoise",
-      "adresse": "9 place François Mitterand 62166 Saint-Pol-sur-Ternoise Cedex",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 15.9,
-      "telephone": "03 21 03 00 21",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mercredi : 08h30 - 12h30",
-        "Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.3876,
       "longitude": 2.3517,
       "source": {

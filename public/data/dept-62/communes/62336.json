@@ -10,30 +10,35 @@
   "lon": 2.2842,
   "services": [
     {
-      "idService": "mairie-62336-mairie-flechin",
+      "idService": "mairie-62336-mairie-de-flechin",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Fléchin",
-      "adresse": "4 place du Général-de-Gaulle 62960 Fléchin",
+      "nom": "Mairie de Fléchin",
+      "adresse": "4 Place du Général de Gaulle, 62960 Fléchin",
       "implantationCommuneInsee": "62336",
       "implantationCommuneNom": "Fléchin",
       "distanceKm": 0,
       "telephone": "03 21 39 46 89",
+      "siteWeb": "http://www.flechin.fr",
       "horaires": [
-        "Lundi : 14h00 - 18h00",
-        "Mercredi : 10h00 - 12h00",
-        "Vendredi : 14h00 - 18h00"
+        "Mo 14:00-18:00",
+        "We 10:00-12:00",
+        "Fr 14:00-18:00"
       ],
       "gestionnaire": "Commune de Fléchin",
       "collecteur": "mairies",
-      "latitude": 50.5576,
-      "longitude": 2.2842,
+      "latitude": 50.559093,
+      "longitude": 2.2936115,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/240654823"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/240654823"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -518,29 +523,7 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62336-finess-620010801",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Lys",
-      "adresse": "105 Place Alexandre Gregoire, 62145, Enquin-lez-Guinegatte",
-      "implantationCommuneInsee": "62295",
-      "implantationCommuneNom": "Enquin-lez-Guinegatte",
-      "distanceKm": 4.2,
-      "telephone": "03 91 92 64 91",
-      "gestionnaire": "Commune de Enquin-lez-Guinegatte",
-      "collecteur": "sante",
-      "latitude": 50.5949,
-      "longitude": 2.2801,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
+        },
         {
           "type": "finess",
           "id": "620010801",
@@ -576,8 +559,9 @@
       "telephone": "03 21 39 32 92",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 39 32 92",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:14.197028+00:00"
         }
       ]
     },
@@ -745,6 +729,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44499149100028"
+        }
+      ],
+      "telephone": "03 21 39 33 44",
+      "phoneSources": [
+        {
+          "telephone": "03 21 39 33 44",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:14.214408+00:00"
         }
       ]
     },
@@ -1237,8 +1229,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 02 19 03",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:35.945115+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:14.257899+00:00"
         }
       ]
     },
@@ -1825,51 +1817,38 @@
       ]
     },
     {
-      "idService": "commerce-prox-62336-osm-commerce-62620-au-rendez-vous-fermier-node-5760712505",
-      "categorie": "Commerces de proximité",
-      "type": "primeur",
-      "sousType": "Primeur",
-      "nom": "Au Rendez-Vous Fermier",
-      "nomCommercial": "Au Rendez-Vous Fermier",
-      "adresse": "62120, Norrent-Fontes",
-      "implantationCommuneInsee": "62620",
-      "implantationCommuneNom": "Norrent-Fontes",
-      "distanceKm": 9.3,
-      "gestionnaire": "Commune de Norrent-Fontes",
-      "collecteur": "commerces",
-      "latitude": 50.5796729,
-      "longitude": 2.4105386,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5760712505"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5760712505"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62336-decheterie-de-dennebroeucq-62267",
+      "idService": "decheterie-prox-62336-dechetterie-de-dennebroeucq-62267",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Dennebroeucq",
+      "nom": "Déchetterie de Dennebroeucq",
       "adresse": "Ld Le moulin a vent Rd 92 e, 62560 Dennebroeucq",
       "implantationCommuneInsee": "62267",
       "implantationCommuneNom": "Dennebrœucq",
       "distanceKm": 9.7,
       "telephone": "06 74 89 85 11",
-      "gestionnaire": "SMLA Syndicat Mixte Lys Audomarois",
+      "siteWeb": "https://www.ca-pso.fr/services/dechets/decheteries/",
+      "horaires": [
+        "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30",
+        "Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30",
+        "Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30; Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30; Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30; Su off; PH off",
+      "gestionnaire": "CAPSO",
       "collecteur": "decheteries",
-      "latitude": 50.5858,
-      "longitude": 2.15402,
+      "latitude": 50.585769,
+      "longitude": 2.153809,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194741035"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194741035"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1941,8 +1920,9 @@
       "telephone": "03 21 02 78 45",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 02 78 45",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:14.379571+00:00"
         }
       ]
     },
@@ -2085,32 +2065,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-62336-osm-commerce-62014-comptoir-laitier-fovet-way-194157361",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "Comptoir laitier Fovet",
-      "nomCommercial": "Comptoir laitier Fovet",
-      "adresse": "62120, Aire-sur-la-Lys",
-      "implantationCommuneInsee": "62014",
-      "implantationCommuneNom": "Aire-sur-la-Lys",
-      "distanceKm": 11.5,
-      "gestionnaire": "Commune de Aire-sur-la-Lys",
-      "collecteur": "commerces",
-      "latitude": 50.639261,
-      "longitude": 2.3842705,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/194157361"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/194157361"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62336-dt-https-data-datatourisme-fr-14-afcd6347-eb93-33d9-a5ae-37810d9efa66",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -2186,31 +2140,6 @@
       ]
     },
     {
-      "idService": "mobilite-prox-62336-osm-mobilite-62014-aire-de-covoiturage-d-aire-sur-la-lys-way-896949299",
-      "categorie": "Mobilité",
-      "type": "covoiturage",
-      "sousType": "Aire de covoiturage",
-      "nom": "Aire de covoiturage d’Aire-Sur-La-Lys",
-      "adresse": "62120, Aire-sur-la-Lys",
-      "implantationCommuneInsee": "62014",
-      "implantationCommuneNom": "Aire-sur-la-Lys",
-      "distanceKm": 11.6,
-      "gestionnaire": "Commune de Aire-sur-la-Lys",
-      "collecteur": "mobilite",
-      "latitude": 50.6369266,
-      "longitude": 2.3898969,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/896949299"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/896949299"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-62336-osm-mobilite-62014-mouvauto-aire-sur-la-lys-node-14494792745",
       "categorie": "Mobilité",
       "type": "covoiturage",
@@ -2233,6 +2162,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/14494792745"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/896949299"
         }
       ]
     },
@@ -2259,6 +2192,33 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/194151344"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-62336-sirene-commerce-84049091600011",
+      "categorie": "Commerces de proximité",
+      "type": "primeur",
+      "sousType": "Primeur",
+      "nom": "AUGUSTIN JOSSIEN",
+      "raisonSociale": "AUGUSTIN JOSSIEN",
+      "adresse": "19 AV KENNEDY 62550 PERNES",
+      "siret": "84049091600011",
+      "implantationCommuneInsee": "62652",
+      "implantationCommuneNom": "Pernes",
+      "distanceKm": 11.9,
+      "gestionnaire": "AUGUSTIN JOSSIEN",
+      "collecteur": "commerces",
+      "latitude": 50.483070873,
+      "longitude": 2.4053154044,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84049091600011"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84049091600011"
         }
       ]
     },
@@ -2494,31 +2454,6 @@
       ]
     },
     {
-      "idService": "secu-prox-62336-police-municipale-aire-sur-la-lys-62014",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Aire-sur-la-Lys",
-      "adresse": "rue des Alliès C 7 pavillon de l'Arbalète 62120 Aire-sur-la-Lys",
-      "implantationCommuneInsee": "62014",
-      "implantationCommuneNom": "Aire-sur-la-Lys",
-      "distanceKm": 12.6,
-      "telephone": "03 21 11 13 75",
-      "collecteur": "gendarmerie",
-      "latitude": 50.6457,
-      "longitude": 2.3962,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-62336-sirene-mobilite-81239548100029",
       "categorie": "Mobilité",
       "type": "station_bus",
@@ -2545,36 +2480,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62336-caisse-primaire-d-assurance-maladie-cpam-de-la-cote-d-opale-accueil-d-aire-sur-la-lys-62014",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de la Côte d'Opale - accueil d'Aire-sur-la-Lys",
-      "adresse": "33 rue de Saint-Omer 62120 Aire-sur-la-Lys",
-      "implantationCommuneInsee": "62014",
-      "implantationCommuneNom": "Aire-sur-la-Lys",
-      "distanceKm": 12.6,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h15 / 13h15 - 16h00",
-        "Jeudi : 09h00 - 12h15 / 13h15 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.6457,
-      "longitude": 2.3962,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62336-france-services-aire-sur-la-lys-62014",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -2591,58 +2496,6 @@
         "Jeudi au Vendredi : 09h00 - 12h00 / 13h30 - 17h30",
         "Samedi : 09h00 - 12h00"
       ],
-      "gestionnaire": "Commune de Aire-sur-la-Lys",
-      "collecteur": "france-services",
-      "latitude": 50.6457,
-      "longitude": 2.3962,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62336-point-justice-d-aire-sur-la-lys-62014",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Point-justice d'Aire-sur-la-Lys",
-      "adresse": "62120 Aire-sur-la-Lys",
-      "implantationCommuneInsee": "62014",
-      "implantationCommuneNom": "Aire-sur-la-Lys",
-      "distanceKm": 12.6,
-      "telephone": "03 21 39 18 97",
-      "siteWeb": "https://www.cdad-pasdecalais.justice.fr/c/175/2/les-point-justice-et-maisons-justice-et-du-droit.html",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.6457,
-      "longitude": 2.3962,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62336-point-justice-en-france-services-aire-sur-la-lys-62014",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "Point-justice en France services - Aire-sur-la-Lys",
-      "adresse": "62120 Aire-sur-la-Lys",
-      "implantationCommuneInsee": "62014",
-      "implantationCommuneNom": "Aire-sur-la-Lys",
-      "distanceKm": 12.6,
-      "telephone": "03 21 39 18 97",
-      "siteWeb": "https://www.cdad-pasdecalais.justice.fr/c/175/2/les-point-justice-et-maisons-justice-et-du-droit.html",
       "gestionnaire": "Commune de Aire-sur-la-Lys",
       "collecteur": "france-services",
       "latitude": 50.6457,
@@ -2814,6 +2667,41 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62336-dechetterie-d-aire-sur-la-lys-62901",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie d'Aire-sur-la-Lys",
+      "adresse": "62120 Wittes",
+      "implantationCommuneInsee": "62901",
+      "implantationCommuneNom": "Wittes",
+      "distanceKm": 13.9,
+      "telephone": "03 21 93 32 10",
+      "siteWeb": "https://www.ca-pso.fr/services/dechets/decheteries/",
+      "horaires": [
+        "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30",
+        "Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30",
+        "Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30; Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30; Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30; Su off; PH off",
+      "gestionnaire": "CAPSO",
+      "collecteur": "decheteries",
+      "latitude": 50.662916,
+      "longitude": 2.39136,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194740365"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194740365"
+        }
+      ]
+    },
+    {
       "idService": "sp-fs-prox-62336-france-services-fauquembergues-62325",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -2830,32 +2718,6 @@
         "Jeudi : 08h45 - 12h15 / 13h45 - 16h00",
         "Vendredi : 08h45 - 12h30 / 13h45 - 17h30"
       ],
-      "gestionnaire": "Commune de Fauquembergues",
-      "collecteur": "france-services",
-      "latitude": 50.5902,
-      "longitude": 2.0935,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62336-point-justice-en-france-services-fauquembergues-62325",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "Point-justice en France services - Fauquembergues",
-      "adresse": "62560 Fauquembergues",
-      "implantationCommuneInsee": "62325",
-      "implantationCommuneNom": "Fauquembergues",
-      "distanceKm": 13.9,
-      "telephone": "03 74 18 20 03",
-      "siteWeb": "https://www.cdad-pasdecalais.justice.fr/c/175/2/les-point-justice-et-maisons-justice-et-du-droit.html",
       "gestionnaire": "Commune de Fauquembergues",
       "collecteur": "france-services",
       "latitude": 50.5902,
@@ -3025,6 +2887,31 @@
       "telephone": "03 21 53 49 86"
     },
     {
+      "idService": "decheterie-prox-62336-decheterie-baudelet-d-aire-sur-la-lys-62901",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie Baudelet d'Aire-sur-la-lys",
+      "adresse": "62120 Wittes",
+      "implantationCommuneInsee": "62901",
+      "implantationCommuneNom": "Wittes",
+      "distanceKm": 14.6,
+      "gestionnaire": "Baudelet Sas",
+      "collecteur": "decheteries",
+      "latitude": 50.663185,
+      "longitude": 2.407872,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11826574994"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11826574994"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-62336-11696A-62902",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -3079,58 +2966,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62336-decheterie-d-arques-62040",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Arques",
-      "adresse": "Zone Du lobel, 62510 ARQUES",
-      "implantationCommuneInsee": "62040",
-      "implantationCommuneNom": "Arques",
-      "distanceKm": 18.5,
-      "telephone": "03 21 12 90 21",
-      "gestionnaire": "SMLA Syndicat Mixte Lys Audomarois",
-      "collecteur": "decheteries",
-      "latitude": 50.722,
-      "longitude": 2.32684,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62336-decheterie-de-longuenesse-62525",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Longuenesse",
-      "adresse": "Rte Des bruyeres, 62219 Longuenesse",
-      "implantationCommuneInsee": "62525",
-      "implantationCommuneNom": "Longuenesse",
-      "distanceKm": 18.9,
-      "telephone": "03 21 93 55 13",
-      "gestionnaire": "SMLA Syndicat Mixte Lys Audomarois",
-      "collecteur": "decheteries",
-      "latitude": 50.726,
-      "longitude": 2.24422,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },

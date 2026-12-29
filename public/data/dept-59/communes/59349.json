@@ -36,6 +36,10 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/231615366"
         }
       ]
     },
@@ -87,17 +91,12 @@
       },
       "sources": [
         {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "finess",
-          "id": "590020293",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
-        {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91242338100017"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -477,6 +476,32 @@
       ]
     },
     {
+      "idService": "sante-prox-59349-finess-590020293",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie de Ligny",
+      "adresse": "1 Rue Jules Guesde, 59191, Caullery",
+      "implantationCommuneInsee": "59140",
+      "implantationCommuneNom": "Caullery",
+      "distanceKm": 2.2,
+      "gestionnaire": "Commune de Caullery",
+      "collecteur": "sante",
+      "latitude": 50.0817,
+      "longitude": 3.3737,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "590020293",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-59349-sirene-mobilite-95132158700010",
       "categorie": "Mobilité",
       "type": "garage",
@@ -499,38 +524,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95132158700010"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-59349-sirene-commerce-81342518800014",
-      "categorie": "Commerces de proximité",
-      "type": "primeur",
-      "sousType": "Primeur",
-      "nom": "Le Primeur Du Clos",
-      "nomCommercial": "Le Primeur Du Clos",
-      "raisonSociale": "PRIMEUR DU CLOS",
-      "adresse": "LE CLOS DES ARTISANS CELLULE 2 6 ROUTE DE CLARY 59540 CAUDRY",
-      "siret": "81342518800014",
-      "implantationCommuneInsee": "59139",
-      "implantationCommuneNom": "Caudry",
-      "distanceKm": 2.3,
-      "gestionnaire": "PRIMEUR DU CLOS",
-      "collecteur": "commerces",
-      "latitude": 50.109958808,
-      "longitude": 3.4065705539,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81342518800014"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81342518800014"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8432202640"
         }
       ]
     },
@@ -563,8 +556,41 @@
       "telephone": "03 27 85 27 88",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 27 85 27 88",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:28:00.534353+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59349-sirene-commerce-81342518800014",
+      "categorie": "Commerces de proximité",
+      "type": "primeur",
+      "sousType": "Primeur",
+      "nom": "PRIMEUR DU CLOS",
+      "nomCommercial": "PRIMEUR DU CLOS",
+      "raisonSociale": "PRIMEUR DU CLOS",
+      "adresse": "LE CLOS DES ARTISANS CELLULE 2 6 ROUTE DE CLARY 59540 CAUDRY",
+      "siret": "81342518800014",
+      "implantationCommuneInsee": "59139",
+      "implantationCommuneNom": "Caudry",
+      "distanceKm": 2.3,
+      "gestionnaire": "PRIMEUR DU CLOS",
+      "collecteur": "commerces",
+      "latitude": 50.109958808,
+      "longitude": 3.4065705539,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81342518800014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81342518800014"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8432202640"
         }
       ]
     },
@@ -681,31 +707,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59349-decheterie-de-clary-59149",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Clary",
-      "adresse": "Rue De la gare, 59225 Clary",
-      "implantationCommuneInsee": "59149",
-      "implantationCommuneNom": "Clary",
-      "distanceKm": 2.6,
-      "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
-      "collecteur": "decheteries",
-      "latitude": 50.0793,
-      "longitude": 3.39148,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-59349-sirene-commerce-47900045700016",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
@@ -783,6 +784,44 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/25214129"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59349-dechetterie-de-clary-59149",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Clary",
+      "adresse": "Rue De la gare, 59225 Clary",
+      "implantationCommuneInsee": "59149",
+      "implantationCommuneNom": "Clary",
+      "distanceKm": 2.7,
+      "siteWeb": "https://www.siaved.fr/clary-0",
+      "horaires": [
+        "Apr-Oct Tu,Th,Sa 13:30-18:30",
+        "Nov-Mar Tu,Th,Sa 03:30-17:00",
+        "Su 09:00-12:00",
+        "Mo,We,Fr off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Oct Tu,Th,Sa 13:30-18:30; Nov-Mar Tu,Th,Sa 03:30-17:00; Su 09:00-12:00; Mo,We,Fr off; PH off",
+      "gestionnaire": "Siaved",
+      "collecteur": "decheteries",
+      "latitude": 50.078113,
+      "longitude": 3.390138,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6960482893"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6960482893"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -1027,6 +1066,14 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79368531400015"
         }
+      ],
+      "telephone": "03 27 85 03 38",
+      "phoneSources": [
+        {
+          "telephone": "03 27 85 03 38",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:28:00.770994+00:00"
+        }
       ]
     },
     {
@@ -1111,24 +1158,37 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59349-decheterie-de-caudry-59139",
+      "idService": "decheterie-prox-59349-dechetterie-de-caudry-59139",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Caudry",
-      "adresse": "Rue De la sucrerie, 59540 Caudry",
+      "nom": "Déchetterie de Caudry",
+      "adresse": "Rue de la Sucrerie, 59540 Caudry",
       "implantationCommuneInsee": "59139",
       "implantationCommuneNom": "Caudry",
       "distanceKm": 3,
+      "siteWeb": "https://www.siaved.fr/caudry-0",
+      "horaires": [
+        "Apr-Oct Mo-Tu,Th-Sa 09:00-12:15,13:30-18:30",
+        "Nov-Mar Mo-Tu,Th-Sa 09:00-12:15,13:30-17:00",
+        "Su 09:00-12:00",
+        "We off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Oct Mo-Tu,Th-Sa 09:00-12:15,13:30-18:30; Nov-Mar Mo-Tu,Th-Sa 09:00-12:15,13:30-17:00; Su 09:00-12:00; We off; PH off",
       "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
       "collecteur": "decheteries",
-      "latitude": 50.1087,
-      "longitude": 3.41758,
+      "latitude": 50.108727,
+      "longitude": 3.417689,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/763241480"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/763241480"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1140,7 +1200,7 @@
       "categorie": "Commerces de proximité",
       "type": "boucherie",
       "sousType": "Boucherie",
-      "nom": "Chez Lea",
+      "nom": "CHEZ LEA",
       "nomCommercial": "Chez Lea",
       "raisonSociale": "CHEZ LEA",
       "adresse": "2 RUE DE L'EGLISE 59225 CLARY",
@@ -1271,6 +1331,14 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79744606900024"
         }
+      ],
+      "telephone": "03 27 85 06 54",
+      "phoneSources": [
+        {
+          "telephone": "03 27 85 06 54",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:28:00.882136+00:00"
+        }
       ]
     },
     {
@@ -1397,6 +1465,32 @@
       ]
     },
     {
+      "idService": "culture-prox-59349-osm-culture-59139-bibliotheque-municipale-victor-hugo-way-218305963",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale Victor Hugo",
+      "adresse": "59540, Caudry",
+      "implantationCommuneInsee": "59139",
+      "implantationCommuneNom": "Caudry",
+      "distanceKm": 3.3,
+      "siteWeb": "https://bibliotheque.caudry.fr/",
+      "gestionnaire": "Commune de Caudry",
+      "collecteur": "culture",
+      "latitude": 50.1220534,
+      "longitude": 3.4097416,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/218305963"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/218305963"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-59349-10751A-59139",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -1422,6 +1516,31 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59139-centre-de-documentation-et-d-information-node-2275481261",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Centre de Documentation et d'Information",
+      "adresse": "59540, Caudry",
+      "implantationCommuneInsee": "59139",
+      "implantationCommuneNom": "Caudry",
+      "distanceKm": 3.4,
+      "gestionnaire": "Commune de Caudry",
+      "collecteur": "culture",
+      "latitude": 50.1264364,
+      "longitude": 3.4032209,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2275481261"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2275481261"
         }
       ]
     },
@@ -1505,58 +1624,6 @@
       ]
     },
     {
-      "idService": "sante-prox-59349-ameli-cabinet-59139-59139-67b-saint-quentin",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr GERY CROMBEZ (Médecin Généraliste)",
-      "adresse": "67B RUE DE SAINT QUENTIN, 59540, Caudry",
-      "implantationCommuneInsee": "59139",
-      "implantationCommuneNom": "Caudry",
-      "distanceKm": 3.5,
-      "telephone": "03 27 85 01 01",
-      "gestionnaire": "Commune de Caudry",
-      "collecteur": "sante",
-      "latitude": 50.1191,
-      "longitude": 3.4175,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59349-ameli-cabinet-59139-59139-23-gambetta",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr REGIS LEQUEUX (Médecin Généraliste)",
-      "adresse": "23 RUE GAMBETTA, 59540, Caudry",
-      "implantationCommuneInsee": "59139",
-      "implantationCommuneNom": "Caudry",
-      "distanceKm": 3.5,
-      "telephone": "09 82 55 90 20",
-      "gestionnaire": "Commune de Caudry",
-      "collecteur": "sante",
-      "latitude": 50.1191,
-      "longitude": 3.4175,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-59349-brigade-de-gendarmerie-caudry-59139",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -1608,14 +1675,14 @@
       ]
     },
     {
-      "idService": "commerce-prox-59349-sirene-commerce-13157327100023",
+      "idService": "commerce-prox-59349-osm-commerce-59139-la-cabane-de-theo-node-10968739956",
       "categorie": "Commerces de proximité",
       "type": "poissonnerie",
       "sousType": "Poissonnerie",
       "nom": "La cabane de Théo",
       "nomCommercial": "La cabane de Théo",
       "raisonSociale": "LA CABANE DE THEO",
-      "adresse": "6 RUE AUGUSTE MARLIOT 59540 CAUDRY",
+      "adresse": "59540, Caudry",
       "siret": "13157327100023",
       "implantationCommuneInsee": "59139",
       "implantationCommuneNom": "Caudry",
@@ -1626,22 +1693,22 @@
         "Su 09:00-12:00"
       ],
       "horairesTexte": "We-Sa 08:30-12:30,15:30-19:00; Su 09:00-12:00",
-      "gestionnaire": "LA CABANE DE THEO",
+      "gestionnaire": "Commune de Caudry",
       "collecteur": "commerces",
-      "latitude": 50.1247762914472,
-      "longitude": 3.40994692707593,
+      "latitude": 50.1248089,
+      "longitude": 3.4099661,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13157327100023"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10968739956"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13157327100023"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/10968739956"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13157327100023"
         }
       ]
     },
@@ -1689,35 +1756,6 @@
       "horaires": [
         "Mardi : 08h30 - 12h00",
         "Mercredi : 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1191,
-      "longitude": 3.4175,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59349-caisse-primaire-d-assurance-maladie-cpam-du-hainaut-accueil-de-caudry-59139",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) du Hainaut - accueil de Caudry",
-      "adresse": "6 rue Léon-Gambetta 59540 Caudry",
-      "implantationCommuneInsee": "59139",
-      "implantationCommuneNom": "Caudry",
-      "distanceKm": 3.5,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Mardi : 08h30 - 12h00 / 13h30 - 17h00"
       ],
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
@@ -1822,11 +1860,62 @@
       ]
     },
     {
+      "idService": "culture-prox-59349-osm-culture-59139-le-millenium-node-2272596540",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Le Millenium",
+      "adresse": "59540, Caudry",
+      "implantationCommuneInsee": "59139",
+      "implantationCommuneNom": "Caudry",
+      "distanceKm": 3.6,
+      "gestionnaire": "Commune de Caudry",
+      "collecteur": "culture",
+      "latitude": 50.1246531,
+      "longitude": 3.4110323,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2272596540"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2272596540"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59139-musee-des-dentelles-et-broderies-de-caudry-way-1116384318",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée des dentelles et broderies de Caudry",
+      "adresse": "59540, Caudry",
+      "implantationCommuneInsee": "59139",
+      "implantationCommuneNom": "Caudry",
+      "distanceKm": 3.6,
+      "siteWeb": "https://musee-dentelle.caudry.fr/",
+      "gestionnaire": "Commune de Caudry",
+      "collecteur": "culture",
+      "latitude": 50.1251905,
+      "longitude": 3.4115851,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1116384318"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1116384318"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59349-sirene-commerce-88764633900028",
       "categorie": "Commerces de proximité",
       "type": "fromagerie",
       "sousType": "Alimentation générale",
-      "nom": "Fromagerie Henri Haesaert",
+      "nom": "FROMAGERIE HAESAERT CAMBRAI",
       "nomCommercial": "Fromagerie Henri Haesaert",
       "raisonSociale": "FROMAGERIE HAESAERT CAMBRAI",
       "adresse": "21 RUE ARISTIDE BRIAND 59540 CAUDRY",
@@ -1902,6 +1991,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26590678400094"
+        }
+      ],
+      "telephone": "03 27 85 02 97",
+      "phoneSources": [
+        {
+          "telephone": "03 27 85 02 97",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:28:01.058223+00:00"
         }
       ]
     },
@@ -2040,6 +2137,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59349-osm-culture-59631-mediatheque-municipale-node-2536382632",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Municipale",
+      "adresse": "59127, Walincourt-Selvigny",
+      "implantationCommuneInsee": "59631",
+      "implantationCommuneNom": "Walincourt-Selvigny",
+      "distanceKm": 4.5,
+      "gestionnaire": "Commune de Walincourt-Selvigny",
+      "collecteur": "culture",
+      "latitude": 50.0697181,
+      "longitude": 3.3372188,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2536382632"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2536382632"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-59349-11009A-59631",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -2060,32 +2182,6 @@
       "collecteur": "laposte",
       "latitude": 50.069548,
       "longitude": 3.335621,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-59349-22103D-59631",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "WALINCOURT SELVIGNY CARREFOUR EXPR LPP",
-      "adresse": "1 RUE FAIDHERBE, 59127 Walincourt-Selvigny",
-      "implantationCommuneInsee": "59631",
-      "implantationCommuneNom": "Walincourt-Selvigny",
-      "distanceKm": 4.6,
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 50.069062403206,
-      "longitude": 3.335367005381,
       "source": {
         "type": "service_public",
         "url": "https://www.laposte.fr/"
@@ -2238,6 +2334,31 @@
       "telephone": "03 27 82 91 41"
     },
     {
+      "idService": "culture-prox-59349-osm-culture-59075-l-etoile-way-1576910842",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "L'Étoile",
+      "adresse": "59540, Béthencourt",
+      "implantationCommuneInsee": "59075",
+      "implantationCommuneNom": "Béthencourt",
+      "distanceKm": 5,
+      "gestionnaire": "Commune de Béthencourt",
+      "collecteur": "culture",
+      "latitude": 50.1320168,
+      "longitude": 3.4283325,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1576910842"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1576910842"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-59349-finess-590058392",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -2322,6 +2443,33 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59631-moulin-brunet-way-226674919",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Moulin Brunet",
+      "adresse": "59127, Walincourt-Selvigny",
+      "implantationCommuneInsee": "59631",
+      "implantationCommuneNom": "Walincourt-Selvigny",
+      "distanceKm": 5.6,
+      "telephone": "03 27 37 70 97",
+      "siteWeb": "http://www.moulinbrunet.com/",
+      "gestionnaire": "Commune de Walincourt-Selvigny",
+      "collecteur": "culture",
+      "latitude": 50.0569451,
+      "longitude": 3.339259,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/226674919"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/226674919"
         }
       ]
     },
@@ -2458,6 +2606,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59349-osm-culture-59624-maison-de-la-broderie-way-224676380",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Maison de la Broderie",
+      "adresse": "59142, Villers-Outréaux",
+      "implantationCommuneInsee": "59624",
+      "implantationCommuneNom": "Villers-Outréaux",
+      "distanceKm": 9.1,
+      "gestionnaire": "Commune de Villers-Outréaux",
+      "collecteur": "culture",
+      "latitude": 50.0350035,
+      "longitude": 3.3012525,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/224676380"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/224676380"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59349-osm-commerce-59161-chevrerie-de-bonne-enfance-node-11800513649",
       "categorie": "Commerces de proximité",
       "type": "fromagerie",
@@ -2480,6 +2653,31 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/11800513649"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59624-mediatheque-node-11271209516",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "59142, Villers-Outréaux",
+      "implantationCommuneInsee": "59624",
+      "implantationCommuneNom": "Villers-Outréaux",
+      "distanceKm": 9.5,
+      "gestionnaire": "Commune de Villers-Outréaux",
+      "collecteur": "culture",
+      "latitude": 50.0320525,
+      "longitude": 3.2985136,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11271209516"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11271209516"
         }
       ]
     },
@@ -2589,6 +2787,94 @@
       ]
     },
     {
+      "idService": "culture-prox-59349-osm-culture-59039-maison-de-la-nature-way-1393637298",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Maison de la Nature",
+      "adresse": "59400, Awoingt",
+      "implantationCommuneInsee": "59039",
+      "implantationCommuneNom": "Awoingt",
+      "distanceKm": 10.4,
+      "telephone": "03 27 82 69 88",
+      "siteWeb": "https://www.villedecambrai.com/culture/la-maison-de-la-nature",
+      "horaires": [
+        "Mar 16-Nov 30 Tu-Fr 14:00-18:00",
+        "Mar 16-Nov 30 Sa 09:00-12:00,14:00-18:00"
+      ],
+      "horairesTexte": "Mar 16-Nov 30 Tu-Fr 14:00-18:00; Mar 16-Nov 30 Sa 09:00-12:00,14:00-18:00",
+      "gestionnaire": "Commune de Awoingt",
+      "collecteur": "culture",
+      "latitude": 50.1657715,
+      "longitude": 3.2719514,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1393637298"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1393637298"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59037-maison-du-mulquinier-node-13964007418",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Maison du Mulquinier",
+      "adresse": "59129, Avesnes-les-Aubert",
+      "implantationCommuneInsee": "59037",
+      "implantationCommuneNom": "Avesnes-les-Aubert",
+      "distanceKm": 10.5,
+      "horairesTexte": "\"sur rendez-vous\"",
+      "gestionnaire": "Commune de Avesnes-les-Aubert",
+      "collecteur": "culture",
+      "latitude": 50.1951717,
+      "longitude": 3.3800419,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13964007418"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13964007418"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59037-bibliotheque-municipale-d-avesnes-les-aubert-node-12202838141",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale d'Avesnes les Aubert",
+      "adresse": "59129, Avesnes-les-Aubert",
+      "implantationCommuneInsee": "59037",
+      "implantationCommuneNom": "Avesnes-les-Aubert",
+      "distanceKm": 10.8,
+      "horaires": [
+        "We 14:00-18:00",
+        "Sa 14:00-17:00"
+      ],
+      "horairesTexte": "We 14:00-18:00; Sa 14:00-17:00",
+      "gestionnaire": "Commune de Avesnes-les-Aubert",
+      "collecteur": "culture",
+      "latitude": 50.1980173,
+      "longitude": 3.3773806,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12202838141"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12202838141"
+        }
+      ]
+    },
+    {
       "idService": "sp-fs-prox-59349-france-services-le-cateau-cambresis-59136",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -2615,6 +2901,95 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59412-musee-henri-matisse-way-81178589",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Henri Matisse",
+      "adresse": "59360, Montay",
+      "implantationCommuneInsee": "59412",
+      "implantationCommuneNom": "Montay",
+      "distanceKm": 11.7,
+      "telephone": "03 59 73 38 00",
+      "siteWeb": "https://museematisse.fr/",
+      "horaires": [
+        "Mo-Fr 10:00-12:30,14:00-18:00",
+        "Tu off",
+        "Sa,Su 10:00-18:00",
+        "Jan 01,May 01,Nov 01,Dec 25 off"
+      ],
+      "horairesTexte": "Mo-Fr 10:00-12:30,14:00-18:00; Tu off; Sa,Su 10:00-18:00; Jan 01,May 01,Nov 01,Dec 25 off",
+      "gestionnaire": "Commune de Montay",
+      "collecteur": "culture",
+      "latitude": 50.1062615,
+      "longitude": 3.5410293,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/81178589"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/81178589"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59389-bibliotheque-municipale-node-10870993611",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale",
+      "adresse": "Rue des Dimeurs, 59241, Masnières",
+      "implantationCommuneInsee": "59389",
+      "implantationCommuneNom": "Masnières",
+      "distanceKm": 11.8,
+      "horaires": [
+        "We 14:00-16:00",
+        "SH Mo,Tu,Th,Fr 14:00-16:00"
+      ],
+      "horairesTexte": "We 14:00-16:00; SH Mo,Tu,Th,Fr 14:00-16:00",
+      "gestionnaire": "Commune de Masnières",
+      "collecteur": "culture",
+      "latitude": 50.1133727,
+      "longitude": 3.2126521,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10870993611"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10870993611"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59412-theatre-rene-ledieu-way-75881200",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre René Ledieu",
+      "adresse": "59360, Montay",
+      "implantationCommuneInsee": "59412",
+      "implantationCommuneNom": "Montay",
+      "distanceKm": 11.9,
+      "gestionnaire": "Commune de Montay",
+      "collecteur": "culture",
+      "latitude": 50.1068116,
+      "longitude": 3.5439207,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/75881200"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/75881200"
         }
       ]
     },
@@ -2791,6 +3166,31 @@
       "telephone": "03 27 78 36 67"
     },
     {
+      "idService": "culture-prox-59349-osm-culture-59122-theatre-de-verdure-way-653645484",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre de Verdure",
+      "adresse": "59400, Cambrai",
+      "implantationCommuneInsee": "59122",
+      "implantationCommuneNom": "Cambrai",
+      "distanceKm": 12.7,
+      "gestionnaire": "Commune de Cambrai",
+      "collecteur": "culture",
+      "latitude": 50.1710911,
+      "longitude": 3.2358673,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/653645484"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/653645484"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59349-dt-https-data-datatourisme-fr-28-4297f2da-283e-38ea-b95a-247d1233c9e4",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2902,6 +3302,39 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42384225100013"
         }
+      ],
+      "telephone": "03 27 81 31 39",
+      "phoneSources": [
+        {
+          "telephone": "03 27 81 31 39",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:28:01.378132+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59571-saint-michel-theatre-node-5973966465",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Saint-Michel Theatre",
+      "adresse": "59730, Solesmes",
+      "implantationCommuneInsee": "59571",
+      "implantationCommuneNom": "Solesmes",
+      "distanceKm": 12.9,
+      "gestionnaire": "Commune de Solesmes",
+      "collecteur": "culture",
+      "latitude": 50.1842579,
+      "longitude": 3.5032477,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5973966465"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5973966465"
+        }
       ]
     },
     {
@@ -2978,6 +3411,69 @@
       ]
     },
     {
+      "idService": "culture-prox-59349-osm-culture-59122-musee-diocesain-d-art-sacre-node-9841363403",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Diocésain d'Art Sacré",
+      "adresse": "11 Rue du Grand Séminaire, 59403, Cambrai",
+      "implantationCommuneInsee": "59122",
+      "implantationCommuneNom": "Cambrai",
+      "distanceKm": 13.1,
+      "telephone": "03 27 81 34 96",
+      "siteWeb": "https://archives.cathocambrai.com/musee-art-sacre.html",
+      "horaires": [
+        "closed"
+      ],
+      "horairesTexte": "closed",
+      "gestionnaire": "Commune de Cambrai",
+      "collecteur": "culture",
+      "latitude": 50.1730081,
+      "longitude": 3.2313806,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9841363403"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9841363403"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59122-musee-de-cambrai-way-198796109",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de Cambrai",
+      "adresse": "59400, Cambrai",
+      "implantationCommuneInsee": "59122",
+      "implantationCommuneNom": "Cambrai",
+      "distanceKm": 13.2,
+      "telephone": "03 27 82 27 90",
+      "siteWeb": "https://www.villedecambrai.com/culture/les-structures-culturelles/le-musee-des-beaux-arts",
+      "horaires": [
+        "We-Su 10:00-12:00,14:00-18:00",
+        "Jan 01,May 01,08,Jul 14,Aug 15,Nov 01,11,Dec 25 off"
+      ],
+      "horairesTexte": "We-Su 10:00-12:00,14:00-18:00; Jan 01,May 01,08,Jul 14,Aug 15,Nov 01,11,Dec 25 off",
+      "gestionnaire": "Commune de Cambrai",
+      "collecteur": "culture",
+      "latitude": 50.173243,
+      "longitude": 3.2298875,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/198796109"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/198796109"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59349-dt-https-data-datatourisme-fr-28-3926d3ee-1886-33a0-8ea0-13403f5c30f7",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3024,6 +3520,36 @@
         }
       ],
       "telephone": "03 27 83 61 38"
+    },
+    {
+      "idService": "culture-prox-59349-osm-culture-59476-maison-du-patrimoine-de-proville-node-11514724887",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison du Patrimoine de Proville",
+      "adresse": "10 Sentier de l'Église, 59267, Proville",
+      "implantationCommuneInsee": "59476",
+      "implantationCommuneNom": "Proville",
+      "distanceKm": 14,
+      "siteWeb": "https://www.tourisme-cambresis.fr/maison-patrimoine-proville",
+      "horaires": [
+        "We 10:00-12:00,14:00-18:00"
+      ],
+      "horairesTexte": "We 10:00-12:00,14:00-18:00",
+      "gestionnaire": "Commune de Proville",
+      "collecteur": "culture",
+      "latitude": 50.1630937,
+      "longitude": 3.2052919,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11514724887"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11514724887"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-59349-dt-https-data-datatourisme-fr-28-73c71d59-ff6d-3fc7-9994-c60b3599d440",

@@ -10,29 +10,33 @@
   "lon": 2.0305,
   "services": [
     {
-      "idService": "mairie-62219-mairie-caumont",
+      "idService": "mairie-62219-mairie-de-caumont",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Caumont",
-      "adresse": "2 rue de l'Église 62140 Caumont",
+      "nom": "Mairie de Caumont",
+      "adresse": "2 Rue de l'Église, 62140 Caumont",
       "implantationCommuneInsee": "62219",
       "implantationCommuneNom": "Caumont",
       "distanceKm": 0,
       "telephone": "03 21 81 69 31",
       "horaires": [
-        "Mardi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 10h00 - 12h00"
+        "Tu 09:00-12:00,14:00-17:00",
+        "Sa 10:00-12:00"
       ],
       "gestionnaire": "Commune de Caumont",
       "collecteur": "mairies",
-      "latitude": 50.2939,
-      "longitude": 2.0305,
+      "latitude": 50.28907,
+      "longitude": 2.0308585,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/242991446"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/242991446"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -727,8 +731,39 @@
       "phoneSources": [
         {
           "telephone": "01 88 24 70 70",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:34.840124+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:17.886045+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-62219-osm-sante-62447-centre-hospitalier-d-hesdin-node-10250271064",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Hôpital / Établissement de soins",
+      "nom": "Centre Hospitalier d'Hesdin",
+      "adresse": "3 Rue Prévost, 62140, Hesdin-la-Forêt",
+      "siret": "26620938600017",
+      "implantationCommuneInsee": "62447",
+      "implantationCommuneNom": "Hesdin-la-Forêt",
+      "distanceKm": 8.1,
+      "telephone": "03 21 90 16 00",
+      "gestionnaire": "Commune de Hesdin-la-Forêt",
+      "collecteur": "sante",
+      "latitude": 50.3663986,
+      "longitude": 2.027249,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10250271064"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10250271064"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620938600017"
         }
       ]
     },
@@ -1049,8 +1084,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 86 93 78",
-          "source": "ameli",
-          "enrichedAt": "2026-12-28T20:33:34.841464+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:17.943026+00:00"
         }
       ]
     },
@@ -1077,6 +1112,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82313203000011"
+        }
+      ],
+      "telephone": "03 21 86 84 97",
+      "phoneSources": [
+        {
+          "telephone": "03 21 86 84 97",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:17.943044+00:00"
         }
       ]
     },
@@ -1291,58 +1334,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62219-ameli-cabinet-62060-62060-75-general-leclerc",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (2 Praticiens : Dr VIVIEN BRAY, Dr ADRIEN LENEVEU)",
-      "adresse": "75 RUE DU GENERAL LECLERC, 62390, Auxi-le-Château",
-      "implantationCommuneInsee": "62060",
-      "implantationCommuneNom": "Auxi-le-Château",
-      "distanceKm": 8.9,
-      "telephone": "03 21 04 00 09",
-      "gestionnaire": "Commune de Auxi-le-Château",
-      "collecteur": "sante",
-      "latitude": 50.2366,
-      "longitude": 2.1174,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62219-sirene-sante-26620938600017",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Centre Hospitalier d'Hesdin",
-      "adresse": "3 RUE PREVOST 62140 HESDIN",
-      "siret": "26620938600017",
-      "implantationCommuneInsee": "62447",
-      "implantationCommuneNom": "Hesdin-la-Forêt",
-      "distanceKm": 8.9,
-      "gestionnaire": "CENTRE HOSPITALIER D'HESDIN",
-      "collecteur": "sante",
-      "latitude": 50.37385205,
-      "longitude": 2.0354106817,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620938600017"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/26620938600017"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62219-dt-https-data-datatourisme-fr-14-2229fa82-4aed-3045-b3a3-7e33276862e1",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -1437,8 +1428,8 @@
       "categorie": "Commerces de proximité",
       "type": "boucherie",
       "sousType": "Boucherie",
-      "nom": "L'Artois Gourmand",
-      "nomCommercial": "L'Artois Gourmand",
+      "nom": "L'ARTOIS GOURMAND",
+      "nomCommercial": "L'ARTOIS GOURMAND",
       "raisonSociale": "SD THEVENET",
       "adresse": "13 PLACE D'ARMES 62140 HESDIN",
       "siret": "91959364000015",
@@ -1744,29 +1735,7 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34092244200025"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62219-sirene-sante-49082741700018",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "SELARL des Docteurs Lesur et Carpentier",
-      "adresse": "2 SQUARE BOUCHET CADART 62140 HESDIN",
-      "siret": "49082741700018",
-      "implantationCommuneInsee": "62447",
-      "implantationCommuneNom": "Hesdin-la-Forêt",
-      "distanceKm": 9.3,
-      "gestionnaire": "SELARL DES DOCTEURS LESUR ET CARPENTIER",
-      "collecteur": "sante",
-      "latitude": 50.377372384,
-      "longitude": 2.0355548724,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49082741700018"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49082741700018"
@@ -1785,30 +1754,6 @@
       "distanceKm": 9.4,
       "telephone": "03 21 90 09 50",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "collecteur": "gendarmerie",
-      "latitude": 50.3784,
-      "longitude": 2.0247,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-62219-police-municipale-hesdin-la-foret-62447",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Hesdin-la-Forêt",
-      "adresse": "10 place d'Armes 62140 Hesdin-la-Forêt",
-      "implantationCommuneInsee": "62447",
-      "implantationCommuneNom": "Hesdin-la-Forêt",
-      "distanceKm": 9.4,
       "collecteur": "gendarmerie",
       "latitude": 50.3784,
       "longitude": 2.0247,
@@ -2046,6 +1991,38 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62219-dechetterie-de-marconnelle-62447",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Marconnelle",
+      "adresse": "62140 Hesdin-la-Forêt",
+      "implantationCommuneInsee": "62447",
+      "implantationCommuneNom": "Hesdin-la-Forêt",
+      "distanceKm": 9.7,
+      "telephone": "03 21 86 85 56",
+      "siteWeb": "https://7vallees.fr/services/les-dechetteries/",
+      "horaires": [
+        "Apr-Oct Mo-Sa 09:30-12:00,13:30-18:00",
+        "Nov-Mar Mo-Sa 09:30-12:00,13:30-17:00"
+      ],
+      "horairesTexte": "Apr-Oct Mo-Sa 09:30-12:00,13:30-18:00; Nov-Mar Mo-Sa 09:30-12:00,13:30-17:00",
+      "gestionnaire": "CC des 7 Vallées",
+      "collecteur": "decheteries",
+      "latitude": 50.380288,
+      "longitude": 2.013405,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1195016291"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1195016291"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-62219-ameli-cabinet-62335-62335-12-d-hesdin",
       "categorie": "Santé",
       "type": "medecin",
@@ -2068,6 +2045,32 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62219-recyclerie-boutique-solidaire-62447",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Recyclerie - Boutique Solidaire",
+      "adresse": "62140 Hesdin-la-Forêt",
+      "implantationCommuneInsee": "62447",
+      "implantationCommuneNom": "Hesdin-la-Forêt",
+      "distanceKm": 9.8,
+      "siteWeb": "https://www.la-mas.fr/",
+      "gestionnaire": "maison accueil solidarite",
+      "collecteur": "decheteries",
+      "latitude": 50.381395,
+      "longitude": 2.039647,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10956966772"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10956966772"
         }
       ]
     },
@@ -2120,32 +2123,6 @@
       "telephone": "03 21 06 71 00"
     },
     {
-      "idService": "decheterie-prox-62219-decheterie-d-auxi-le-chateau-62060",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Auxi-le-chateau",
-      "adresse": "Rue Du pont rouge, 62390 Auxi-le-Château",
-      "implantationCommuneInsee": "62060",
-      "implantationCommuneNom": "Auxi-le-Château",
-      "distanceKm": 10.1,
-      "telephone": "03 21 03 63 07",
-      "gestionnaire": "Communauté de communes du Ternois",
-      "collecteur": "decheteries",
-      "latitude": 50.2266,
-      "longitude": 2.12594,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-62219-11643A-62647",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -2175,33 +2152,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62219-finess-620027540",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Blocs Operatoires Clinique Hesdin",
-      "adresse": "D 136 LE GRAND TOUR, 62140, Aubin-Saint-Vaast",
-      "implantationCommuneInsee": "62046",
-      "implantationCommuneNom": "Aubin-Saint-Vaast",
-      "distanceKm": 11.3,
-      "telephone": "03 21 05 21 19",
-      "gestionnaire": "Commune de Aubin-Saint-Vaast",
-      "collecteur": "sante",
-      "latitude": 50.3864,
-      "longitude": 1.9662,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "620027540",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
     },
@@ -2638,32 +2588,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62219-decheterie-de-beaurainville-62100",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Beaurainville",
-      "adresse": "Rte Departementale 130, 62990 Beaurainville",
-      "implantationCommuneInsee": "62100",
-      "implantationCommuneNom": "Beaurainville",
-      "distanceKm": 16.9,
-      "telephone": "03 21 81 18 68",
-      "gestionnaire": "Communauté de communes des 7 Vallées",
-      "collecteur": "decheteries",
-      "latitude": 50.4159,
-      "longitude": 1.88908,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },

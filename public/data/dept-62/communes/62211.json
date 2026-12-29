@@ -560,32 +560,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62211-ameli-cabinet-62045-62045-190-leona-occre",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (3 Praticiens : Dr JEAN-BENOÎT HEBBINCKUYS, Dr THOMAS de l HAMAIDE, Dr BERANGERE LUKOWIAK)",
-      "adresse": "190 RUE LEONA OCCRE, 62690, Aubigny-en-Artois",
-      "implantationCommuneInsee": "62045",
-      "implantationCommuneNom": "Aubigny-en-Artois",
-      "distanceKm": 2.5,
-      "telephone": "03 21 59 45 82",
-      "gestionnaire": "Commune de Aubigny-en-Artois",
-      "collecteur": "sante",
-      "latitude": 50.3501,
-      "longitude": 2.5833,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62211-maison-sante-62045-62045-190-leona-occre",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -690,24 +664,36 @@
       "telephone": "06 12 23 38 72"
     },
     {
-      "idService": "decheterie-prox-62211-decheterie-d-aubigny-en-artois-62045",
+      "idService": "decheterie-prox-62211-dechetterie-d-aubigny-en-artois-62045",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Aubigny-en-artois",
+      "nom": "Déchetterie d'Aubigny-en-artois",
       "adresse": "Rue De mingoval, 62690 Aubigny-en-Artois",
       "implantationCommuneInsee": "62045",
       "implantationCommuneNom": "Aubigny-en-Artois",
       "distanceKm": 2.6,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
+      "siteWeb": "https://www.smav62.fr/les-decheteries/aubigny-en-artois/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
+      "gestionnaire": "Synd Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.3545,
-      "longitude": 2.58437,
+      "latitude": 50.354467,
+      "longitude": 2.584405,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/226044471"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/226044471"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -780,8 +766,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 48 36 36",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:34.762678+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:13.374747+00:00"
         }
       ]
     },
@@ -837,6 +823,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48812929700021"
+        }
+      ],
+      "telephone": "03 21 59 09 75",
+      "phoneSources": [
+        {
+          "telephone": "03 21 59 09 75",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:13.392402+00:00"
         }
       ]
     },
@@ -1480,32 +1474,6 @@
       ]
     },
     {
-      "idService": "mobilite-prox-62211-sirene-mobilite-97919520300018",
-      "categorie": "Mobilité",
-      "type": "station_bus",
-      "sousType": "Gare routière / Arrêt car",
-      "nom": "SB TAXI",
-      "adresse": "5 RUE AIME MABILAIS 62161 ETRUN",
-      "siret": "97919520300018",
-      "implantationCommuneInsee": "62320",
-      "implantationCommuneNom": "Étrun",
-      "distanceKm": 6.8,
-      "gestionnaire": "SB TAXI",
-      "collecteur": "mobilite",
-      "latitude": 50.314691776,
-      "longitude": 2.7009628789,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97919520300018"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97919520300018"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-62211-sirene-mobilite-90005311700025",
       "categorie": "Mobilité",
       "type": "station_bus",
@@ -1528,6 +1496,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90005311700025"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97919520300018"
         }
       ]
     },
@@ -1672,6 +1644,39 @@
         }
       ],
       "telephone": "06 71 30 70 28"
+    },
+    {
+      "idService": "decheterie-prox-62211-dechetterie-de-avesnes-le-comte-62630",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Avesnes-le-Comte",
+      "adresse": "62810 Noyelle-Vion",
+      "implantationCommuneInsee": "62630",
+      "implantationCommuneNom": "Noyelle-Vion",
+      "distanceKm": 8.5,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/avesnes-le-comte/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
+      "gestionnaire": "CC des Campagnes de l'Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.28392,
+      "longitude": 2.54737,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194690024"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194690024"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-62211-dt-https-data-datatourisme-fr-14-80322513-78b1-3fed-8b17-a5b8ebfc0f21",
@@ -2125,6 +2130,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79894110000017"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9161007637"
         }
       ]
     },
@@ -2184,8 +2193,9 @@
       "telephone": "03 21 71 00 23",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 71 00 23",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:13.582822+00:00"
         }
       ]
     },
@@ -2222,35 +2232,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62211-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-avesnes-le-comte-62063",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Avesnes-le-Comte",
-      "adresse": "1050 Avenue François-Mitterand 62810 Avesnes-le-Comte",
-      "implantationCommuneInsee": "62063",
-      "implantationCommuneNom": "Avesnes-le-Comte",
-      "distanceKm": 10.5,
-      "telephone": "03 21 41 40 00",
-      "siteWeb": "https://www.mem-artois.fr/",
-      "horaires": [
-        "Jeudi : 14h00 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.2688,
-      "longitude": 2.533,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "decheterie-prox-62211-decheterie-d-avesnes-le-comte-62063",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -2262,13 +2243,17 @@
       "distanceKm": 10.6,
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.2673,
-      "longitude": 2.53254,
+      "latitude": 50.267409,
+      "longitude": 2.532697,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11815803362"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11815803362"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2537,7 +2522,7 @@
       "categorie": "Commerces de proximité",
       "type": "poissonnerie",
       "sousType": "Poissonnerie",
-      "nom": "Poissonnerie Le Saint-Pierre",
+      "nom": "POISSONNERIE LE SAINT PIERRE",
       "nomCommercial": "Poissonnerie Le Saint-Pierre",
       "raisonSociale": "POISSONNERIE LE SAINT PIERRE",
       "adresse": "122 RUE SAINT AUBERT 62000 ARRAS",
@@ -2583,36 +2568,6 @@
       "collecteur": "service-public",
       "latitude": 50.4551,
       "longitude": 2.6148,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62211-agence-france-travail-arras-62041",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail ARRAS",
-      "adresse": "2 Rue de la Symphorine 62000 Arras",
-      "implantationCommuneInsee": "62041",
-      "implantationCommuneNom": "Arras",
-      "distanceKm": 12.3,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.2893,
-      "longitude": 2.7679,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
@@ -2972,8 +2927,9 @@
       "telephone": "03 21 50 05 95",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 50 05 95",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:13.668734+00:00"
         }
       ]
     },
@@ -3246,31 +3202,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62211-decheterie-de-saulty-62784",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Saulty",
-      "adresse": "Route de Doullens (rn 25) Voie Communale, 62158 Saulty",
-      "implantationCommuneInsee": "62784",
-      "implantationCommuneNom": "Saulty",
-      "distanceKm": 16.3,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.2125,
-      "longitude": 2.52294,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "culture-prox-62211-sirene-cinema-42146853900026",
       "categorie": "Culture",
       "type": "cinema",
@@ -3293,6 +3224,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42146853900026"
+        }
+      ],
+      "telephone": "08 92 68 85 88",
+      "phoneSources": [
+        {
+          "telephone": "08 92 68 85 88",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:37:13.722996+00:00"
         }
       ]
     },

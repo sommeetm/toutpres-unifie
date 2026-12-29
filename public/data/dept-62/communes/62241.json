@@ -10,29 +10,34 @@
   "lon": 1.7433,
   "services": [
     {
-      "idService": "mairie-62241-mairie-cormont",
+      "idService": "mairie-62241-mairie-de-cormont",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Cormont",
-      "adresse": "1 rue de la Mairie 62630 Cormont",
+      "nom": "Mairie de Cormont",
+      "adresse": "1 Rue de la Mairie, 62630 Cormont",
       "implantationCommuneInsee": "62241",
       "implantationCommuneNom": "Cormont",
       "distanceKm": 0,
       "telephone": "03 21 90 70 16",
+      "siteWeb": "http://www.cormont.fr",
       "horaires": [
-        "Mardi : 14h30 - 18h00",
-        "Vendredi : 14h30 - 18h00"
+        "Tu 14:30-18:00",
+        "Fr 14:30-18:00"
       ],
       "gestionnaire": "Commune de Cormont",
       "collecteur": "mairies",
-      "latitude": 50.5632,
-      "longitude": 1.7433,
+      "latitude": 50.5602205,
+      "longitude": 1.7358125,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/244948627"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/244948627"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -373,25 +378,36 @@
       "telephone": "03 21 81 55 80"
     },
     {
-      "idService": "sante-prox-62241-sirene-sante-88292538100015",
+      "idService": "sante-prox-62241-osm-sante-62354-pharmacie-de-frencq-node-5949204492",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
       "nom": "Pharmacie de Frencq",
-      "adresse": "1 RUE DU MOULIN 62630 FRENCQ",
+      "adresse": "1 Chemin du Moulin, 62630, Frencq",
       "siret": "88292538100015",
       "implantationCommuneInsee": "62354",
       "implantationCommuneNom": "Frencq",
       "distanceKm": 3.1,
-      "gestionnaire": "ANNE VIVIER (PHARMACIE DE FRENCQ)",
+      "telephone": "03 21 86 65 20",
+      "horaires": [
+        "Mo-Fr 08:30-12:00,12:30-19:00",
+        "Sa 08:30-12:00",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Fr 08:30-12:00,12:30-19:00; Sa 08:30-12:00; Su off",
+      "gestionnaire": "Commune de Frencq",
       "collecteur": "sante",
-      "latitude": 50.562093719,
-      "longitude": 1.6995913478,
+      "latitude": 50.5620385,
+      "longitude": 1.699836,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88292538100015"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5949204492"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5949204492"
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88292538100015"
@@ -711,53 +727,6 @@
       "telephone": "06 79 87 57 26"
     },
     {
-      "idService": "tourisme-prox-62241-dt-https-data-datatourisme-fr-14-0eef447c-9158-33cb-8cbf-ee35074300b7",
-      "categorie": "Tourisme",
-      "family": "hebergement",
-      "type": "gite",
-      "sousType": "Gîte / Hébergement",
-      "nom": "Le Domaine de Beauvois - Les Coquelicots",
-      "nomCommercial": "Le Domaine de Beauvois - L'Epi de Blé",
-      "nomVerifie": true,
-      "adresse": "198 Beauvois",
-      "implantationCommuneInsee": "62483",
-      "implantationCommuneNom": "Lacres",
-      "distanceKm": 4.5,
-      "siteWeb": "https://www.domaine-de-beauvois.fr/",
-      "statutActivite": "ouvert",
-      "niveauConfiance": "elevee",
-      "dateDerniereVerification": "2026-12-28",
-      "collecteur": "tourisme",
-      "latitude": 50.603628,
-      "longitude": 1.742548,
-      "source": {
-        "type": "datatourisme",
-        "id": "https://data.datatourisme.fr/14/0eef447c-9158-33cb-8cbf-ee35074300b7",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
-        "dateConsultation": "2026-12-28",
-        "dateMiseAJour": "2026-09-17"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "id": "https://data.datatourisme.fr/14/0eef447c-9158-33cb-8cbf-ee35074300b7",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
-          "dateConsultation": "2026-12-28",
-          "dateMiseAJour": "2026-09-17"
-        },
-        {
-          "type": "datatourisme-api",
-          "id": "50d922fd-65a1-3236-bff0-284de5eaf1a4",
-          "url": "https://data.datatourisme.fr/14/0eef447c-9158-33cb-8cbf-ee35074300b7",
-          "champ": "telephone",
-          "confiance": "moyenne",
-          "methode": "nom+distance<=150m",
-          "dateConsultation": "2026-12-28"
-        }
-      ],
-      "telephone": "06 50 88 43 67"
-    },
-    {
       "idService": "tourisme-prox-62241-dt-https-data-datatourisme-fr-14-f3df38be-a057-3d15-a376-bda9c1245e59",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -803,6 +772,32 @@
         }
       ],
       "telephone": "06 33 25 45 54"
+    },
+    {
+      "idService": "decheterie-prox-62241-plateforme-d-apport-des-dechets-verts-62832",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "PLATEFORME D’APPORT DES DÉCHETS VERTS",
+      "adresse": "Rue de courteville, 62630 Tubersent",
+      "implantationCommuneInsee": "62832",
+      "implantationCommuneNom": "Tubersent",
+      "distanceKm": 5,
+      "siteWeb": "https://tubersent.fr/2021/10/18/collecte-des-dechets-2/",
+      "gestionnaire": "CA2BM",
+      "collecteur": "decheteries",
+      "latitude": 50.527456,
+      "longitude": 1.700604,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1319626419"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1319626419"
+        }
+      ]
     },
     {
       "idService": "commerce-prox-62241-sirene-commerce-10716521900018",
@@ -954,6 +949,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85403590400051"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62241-decheterie-de-brexent-enocq-62176",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Bréxent-Énocq",
+      "adresse": "62170 Bréxent-Énocq",
+      "implantationCommuneInsee": "62176",
+      "implantationCommuneNom": "Bréxent-Énocq",
+      "distanceKm": 6,
+      "gestionnaire": "CA2BM",
+      "collecteur": "decheteries",
+      "latitude": 50.510801,
+      "longitude": 1.722734,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1441847146"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1441847146"
         }
       ]
     },
@@ -1175,6 +1195,39 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62241-dechetterie-d-etaples-sur-mer-62318",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie d'Étaples-sur-Mer",
+      "adresse": "Rue Verte, 62630 Étaples",
+      "implantationCommuneInsee": "62318",
+      "implantationCommuneNom": "Étaples",
+      "distanceKm": 7.7,
+      "siteWeb": "https://www.ca2bm.fr/service-au-public/collecte-et-la-valorisation-des-dechets/decheteries/site-detaples-sur-mer-2",
+      "horaires": [
+        "Oct-Mar Mo-Sa 09:00-12:00,13:30-17:30",
+        "Apr-Sep Mo-Sa 08:30-12:00,13:30-18:00",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Oct-Mar Mo-Sa 09:00-12:00,13:30-17:30; Apr-Sep Mo-Sa 08:30-12:00,13:30-18:00; Su off; PH off",
+      "gestionnaire": "CA2BM",
+      "collecteur": "decheteries",
+      "latitude": 50.518615,
+      "longitude": 1.65985,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1012141459"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1012141459"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-62241-ameli-cabinet-62773-62773-70-jean-moulin",
       "categorie": "Santé",
       "type": "medecin",
@@ -1185,32 +1238,6 @@
       "implantationCommuneNom": "Samer",
       "distanceKm": 7.8,
       "telephone": "03 21 33 51 29",
-      "gestionnaire": "Commune de Samer",
-      "collecteur": "sante",
-      "latitude": 50.6328,
-      "longitude": 1.7541,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62241-ameli-cabinet-62773-62773-108-simone-veil",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (4 Praticiens : Dr GUILLAUME CHEVAILLIER, Dr THOMAS REMY, Dr NATHALIE BLANQUART-POYER…)",
-      "adresse": "108 RUE SIMONE VEIL, 62830, Samer",
-      "implantationCommuneInsee": "62773",
-      "implantationCommuneNom": "Samer",
-      "distanceKm": 7.8,
-      "telephone": "06 78 57 61 45",
       "gestionnaire": "Commune de Samer",
       "collecteur": "sante",
       "latitude": 50.6328,
@@ -1264,32 +1291,6 @@
       "implantationCommuneNom": "Samer",
       "distanceKm": 7.8,
       "telephone": "06 78 57 61 45",
-      "gestionnaire": "Commune de Samer",
-      "collecteur": "sante",
-      "latitude": 50.6328,
-      "longitude": 1.7541,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62241-ameli-pharma-62773-selas-pharmacie-poyer-gregoire-42-rue-simone-veil-62830-samer",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "SELAS Pharmacie POYER GREGOIRE",
-      "adresse": "42 RUE SIMONE VEIL, 62830, Samer",
-      "implantationCommuneInsee": "62773",
-      "implantationCommuneNom": "Samer",
-      "distanceKm": 7.8,
-      "telephone": "03 21 33 50 43",
       "gestionnaire": "Commune de Samer",
       "collecteur": "sante",
       "latitude": 50.6328,
@@ -1409,6 +1410,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80372292500028"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62241-decheterie-de-tubersent-62832",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Tubersent",
+      "adresse": "62630 Tubersent",
+      "implantationCommuneInsee": "62832",
+      "implantationCommuneNom": "Tubersent",
+      "distanceKm": 8,
+      "gestionnaire": "CA des Deux Baies en Montreuillois",
+      "collecteur": "decheteries",
+      "latitude": 50.503934,
+      "longitude": 1.678944,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9547888116"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9547888116"
         }
       ]
     },
@@ -1824,8 +1850,8 @@
       "categorie": "Commerces de proximité",
       "type": "boucherie",
       "sousType": "Boucherie",
-      "nom": "Maison Boucher",
-      "nomCommercial": "Maison Boucher",
+      "nom": "MAISON BOUCHER",
+      "nomCommercial": "MAISON BOUCHER",
       "raisonSociale": "SARL LOUCHEZ",
       "adresse": "89 PL MARECHAL FOCH 62830 SAMER",
       "siret": "50863127200012",
@@ -1916,6 +1942,7 @@
       "implantationCommuneInsee": "62318",
       "implantationCommuneNom": "Étaples",
       "distanceKm": 8.5,
+      "telephone": "03 21 94 67 01",
       "gestionnaire": "DOCTEURS VETERINAIRES GOUBE",
       "collecteur": "sante",
       "latitude": 50.512163074,
@@ -2067,31 +2094,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62241-decheterie-de-camiers-62201",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Decheterie de Camiers",
-      "adresse": "Rue de l'église, 62176 Camiers",
-      "implantationCommuneInsee": "62201",
-      "implantationCommuneNom": "Camiers",
-      "distanceKm": 9,
-      "gestionnaire": "Communauté de Communes Mer et Terre d'Opale",
-      "collecteur": "decheteries",
-      "latitude": 50.5621,
-      "longitude": 1.6157,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-62241-11558A-62318",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -2122,6 +2124,39 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-62241-osm-commerce-62318-au-primeur-de-la-baie-de-canche-node-5683467354",
+      "categorie": "Commerces de proximité",
+      "type": "primeur",
+      "sousType": "Primeur",
+      "nom": "Au primeur de la Baie de Canche",
+      "nomCommercial": "Au primeur de la Baie de Canche",
+      "raisonSociale": "AU PRIMEUR DE LA BAIE DE CANCHE",
+      "adresse": "5 Place du Général de Gaulle, 62630, Étaples",
+      "siret": "92028941000010",
+      "implantationCommuneInsee": "62318",
+      "implantationCommuneNom": "Étaples",
+      "distanceKm": 9.1,
+      "telephone": "06 18 31 52 73",
+      "gestionnaire": "Commune de Étaples",
+      "collecteur": "commerces",
+      "latitude": 50.5137968,
+      "longitude": 1.639798,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5683467354"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5683467354"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92028941000010"
         }
       ]
     },
@@ -2212,39 +2247,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-62241-sirene-commerce-92028941000010",
-      "categorie": "Commerces de proximité",
-      "type": "primeur",
-      "sousType": "Primeur",
-      "nom": "Au primeur de la Baie de Canche",
-      "nomCommercial": "Au primeur de la Baie de Canche",
-      "raisonSociale": "AU PRIMEUR DE LA BAIE DE CANCHE",
-      "adresse": "27 PLACE DU GENERAL DE GAULLE 62630 ETAPLES",
-      "siret": "92028941000010",
-      "implantationCommuneInsee": "62318",
-      "implantationCommuneNom": "Étaples",
-      "distanceKm": 9.2,
-      "telephone": "06 18 31 52 73",
-      "gestionnaire": "AU PRIMEUR DE LA BAIE DE CANCHE",
-      "collecteur": "commerces",
-      "latitude": 50.5137671223928,
-      "longitude": 1.63967722651041,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92028941000010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92028941000010"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5683467354"
         }
       ]
     },
@@ -2357,8 +2359,8 @@
       "categorie": "Commerces de proximité",
       "type": "fromagerie",
       "sousType": "Fromagerie / Crémerie",
-      "nom": "La Crèmerie du Pont Rose",
-      "nomCommercial": "La Crèmerie du Pont Rose",
+      "nom": "LA CREMERIE DU PONT ROSE",
+      "nomCommercial": "LA CREMERIE DU PONT ROSE",
       "raisonSociale": "LA CREMERIE DU PONT ROSE",
       "adresse": "7 B RUE DU PORT 62630 ETAPLES",
       "siret": "92072620500015",
@@ -2651,6 +2653,32 @@
       ]
     },
     {
+      "idService": "sante-prox-62241-osm-sante-62261-clinique-des-acacias-way-936626440",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Hôpital / Établissement de soins",
+      "nom": "Clinique des Acacias",
+      "adresse": "Chemin Monthor, 62780, Cucq",
+      "implantationCommuneInsee": "62261",
+      "implantationCommuneNom": "Cucq",
+      "distanceKm": 10.7,
+      "telephone": "03 21 94 26 66",
+      "gestionnaire": "Commune de Cucq",
+      "collecteur": "sante",
+      "latitude": 50.5061066,
+      "longitude": 1.621917,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/936626440"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/936626440"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-62241-dt-https-data-datatourisme-fr-14-e1c6e896-4483-382e-b0ee-09b92191c544",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -2787,35 +2815,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62241-caisse-primaire-d-assurance-maladie-cpam-de-la-cote-d-opale-accueil-de-montreuil-sur-mer-62588",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de la Côte d'Opale - accueil de Montreuil-sur-Mer",
-      "adresse": "88 rue Pierre Ledent 62170 Montreuil-sur-Mer",
-      "implantationCommuneInsee": "62588",
-      "implantationCommuneNom": "Montreuil-sur-Mer",
-      "distanceKm": 11.1,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi : 09h00 - 12h15 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4654,
-      "longitude": 1.777,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62241-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-montreuil-sur-mer-62588",
       "categorie": "Service public & France Services",
       "type": "emploi",
@@ -2828,64 +2827,6 @@
       "siteWeb": "http://missionlocale-mco.fr/",
       "horaires": [
         "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4654,
-      "longitude": 1.777,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62241-point-d-accueil-numerique-montreuil-sur-mer-sous-prefecture-62588",
-      "categorie": "Service public & France Services",
-      "type": "prefecture",
-      "nom": "Point d'accueil numérique - Montreuil-sur-Mer (Sous-préfecture)",
-      "adresse": "7-9-11 rue d'Hérambault Sous-préfecture 62170 Montreuil",
-      "implantationCommuneInsee": "62588",
-      "implantationCommuneNom": "Montreuil-sur-Mer",
-      "distanceKm": 11.1,
-      "telephone": "03 21 90 80 00",
-      "siteWeb": "https://www.pas-de-calais.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.4654,
-      "longitude": 1.777,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62241-sous-prefecture-montreuil-sur-mer-62588",
-      "categorie": "Service public & France Services",
-      "type": "prefecture",
-      "nom": "Sous-préfecture - Montreuil-sur-Mer",
-      "adresse": "7-9-11 rue d'Hérambault 62170 Montreuil",
-      "implantationCommuneInsee": "62588",
-      "implantationCommuneNom": "Montreuil-sur-Mer",
-      "distanceKm": 11.1,
-      "telephone": "03 21 90 80 00",
-      "siteWeb": "https://www.pas-de-calais.gouv.fr/",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h30 / 13h30 - 16h00"
       ],
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
@@ -2963,33 +2904,6 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2024-03-01"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62241-finess-620000133",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Clinique de Soins de Suite et de Réadaptation les Drags",
-      "adresse": "1000 AV DU GOLF, 62520, Le Touquet-Paris-Plage",
-      "implantationCommuneInsee": "62826",
-      "implantationCommuneNom": "Le Touquet-Paris-Plage",
-      "distanceKm": 11.3,
-      "telephone": "03 21 05 04 66",
-      "gestionnaire": "Commune de Le Touquet-Paris-Plage",
-      "collecteur": "sante",
-      "latitude": 50.512,
-      "longitude": 1.6055,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "620000133",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
     },
@@ -3078,45 +2992,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79445856200020"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-62241-dt-https-data-datatourisme-fr-28-250bda78-7814-3a76-a06d-396e46f9b488",
-      "categorie": "Tourisme",
-      "family": "activite",
-      "type": "visite_guidee",
-      "sousType": "Visite guidée",
-      "nom": "Visite guidée - crimes & faits divers au touquet-paris-plage (à pied)",
-      "nomCommercial": "Visite guidée - crimes & faits divers au touquet-paris-plage (à pied)",
-      "nomVerifie": true,
-      "description": "Mardi 2 mars 2027 à 18h15 Quelques années après la guerre, on aperçoit un espion en haut du phare… Qui était-il ? Sur les traces des énigmes et intrigues qui ont défrayé la chronique au Touquet-Paris-Plage, stupeur et angoisse vous guettent. Tremblant d'effroi avec notre lampe-torche, partons sur les pas des sombres personnages et des faits non élucidés qui ont fait frémir les bonnes gens. Inscription obligatoire (à l'Office de Tourisme ou en ligne) À partir de 7 € - Environ 1h30 à pied (Prévoir une lampe torche) Jauge limitée Rendez-vous : Maison des Phares, square Paul François Rivet Sur réservation au 03 21 06 72 00 Animé par le Pôle Patrimoine & Nature du Touquet&Co NOUVEAU La station est heureuse de vous proposer un programme de fidélité, 100% gratuit, ouvert à tous et pour toute la famille ! Que voussoyez « Résident(e)s » ou « Amis du Touquet », ce programme de fidélité est fait pour vous ! En savoir plus",
-      "adresse": "Avenue des phares",
-      "implantationCommuneInsee": "62826",
-      "implantationCommuneNom": "Le Touquet-Paris-Plage",
-      "distanceKm": 11.6,
-      "telephone": "03 21 06 72 00",
-      "siteWeb": null,
-      "statutActivite": "ouvert",
-      "niveauConfiance": "elevee",
-      "dateDerniereVerification": "2026-12-28",
-      "collecteur": "tourisme",
-      "latitude": 50.524047,
-      "longitude": 1.591086,
-      "source": {
-        "type": "datatourisme",
-        "id": "https://data.datatourisme.fr/28/250bda78-7814-3a76-a06d-396e46f9b488",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
-        "dateConsultation": "2026-12-28",
-        "dateMiseAJour": "2022-01-24"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "id": "https://data.datatourisme.fr/28/250bda78-7814-3a76-a06d-396e46f9b488",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
-          "dateConsultation": "2026-12-28",
-          "dateMiseAJour": "2022-01-24"
         }
       ]
     },
@@ -3464,32 +3339,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62241-decheterie-beaumerie-saint-martin-62094",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie Beaumerie-saint-martin",
-      "adresse": "Rd 138, 62170 Beaumerie-Saint-Martin",
-      "implantationCommuneInsee": "62094",
-      "implantationCommuneNom": "Beaumerie-Saint-Martin",
-      "distanceKm": 12.9,
-      "telephone": "03 21 05 26 94",
-      "gestionnaire": "Communauté d'agglomération des Deux Baies en Montreuillois",
-      "collecteur": "decheteries",
-      "latitude": 50.4497,
-      "longitude": 1.77836,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-62241-osm-mobilite-62268-parking-des-potiers-node-14364401361",
       "categorie": "Mobilité",
       "type": "covoiturage",
@@ -3602,57 +3451,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39154960700060"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62241-mini-decheterie-de-verton-62849",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Mini-déchèterie de Verton",
-      "adresse": "Rte De waben, 62180 Verton",
-      "implantationCommuneInsee": "62849",
-      "implantationCommuneNom": "Verton",
-      "distanceKm": 20,
-      "gestionnaire": "Communauté d'agglomération des Deux Baies en Montreuillois",
-      "collecteur": "decheteries",
-      "latitude": 50.393,
-      "longitude": 1.65333,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62241-decheterie-de-berck-sur-mer-62108",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Berck-sur-mer",
-      "adresse": "Zi La vigogne, 62600 Berck",
-      "implantationCommuneInsee": "62108",
-      "implantationCommuneNom": "Berck",
-      "distanceKm": 20.5,
-      "telephone": "03 21 89 90 60",
-      "gestionnaire": "Communauté d'agglomération des Deux Baies en Montreuillois",
-      "collecteur": "decheteries",
-      "latitude": 50.4022,
-      "longitude": 1.60129,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     }

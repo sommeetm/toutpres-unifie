@@ -10,29 +10,33 @@
   "lon": 2.3404,
   "services": [
     {
-      "idService": "mairie-62694-mairie-rebreuve-sur-canche",
+      "idService": "mairie-62694-mairie-de-rebreuve-sur-canche",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Rebreuve-sur-Canche",
-      "adresse": "40 rue de l'Église 62270 Rebreuve-sur-Canche",
+      "nom": "Mairie de Rebreuve-sur-Canche",
+      "adresse": "40 Rue de l'Église, 62270 Rebreuve-sur-Canche",
       "implantationCommuneInsee": "62694",
       "implantationCommuneNom": "Rebreuve-sur-Canche",
       "distanceKm": 0,
       "telephone": "03 21 47 20 43",
       "horaires": [
-        "Mardi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 10h30 - 12h00"
+        "Tu 09:00-12:00,14:00-17:00",
+        "Sa 10:30-12:00"
       ],
       "gestionnaire": "Commune de Rebreuve-sur-Canche",
       "collecteur": "mairies",
-      "latitude": 50.2655,
-      "longitude": 2.3404,
+      "latitude": 50.2683053,
+      "longitude": 2.3415238,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/248194670"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/248194670"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -191,63 +195,6 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62694-ameli-cabinet-62361-62361-105a",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr JEROME NICOLLE (Médecin Généraliste)",
-      "adresse": "105A RUE DE, 62270, Frévent",
-      "implantationCommuneInsee": "62361",
-      "implantationCommuneNom": "Frévent",
-      "distanceKm": 3.6,
-      "telephone": "03 21 03 65 08",
-      "gestionnaire": "Commune de Frévent",
-      "collecteur": "sante",
-      "latitude": 50.27,
-      "longitude": 2.2905,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62694-ameli-pharma-62361-la-pharmacie-de-frevent-38-rue-de-doullens-62270-frevent",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "La Pharmacie de Frevent",
-      "adresse": "38 RUE DE DOULLENS, 62270, Frévent",
-      "siret": "81294193800027",
-      "implantationCommuneInsee": "62361",
-      "implantationCommuneNom": "Frévent",
-      "distanceKm": 3.6,
-      "telephone": "03 21 03 65 08",
-      "gestionnaire": "Commune de Frévent",
-      "collecteur": "sante",
-      "latitude": 50.27,
-      "longitude": 2.2905,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81294193800027"
         }
       ]
     },
@@ -688,6 +635,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/12765806135"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12278716314"
         }
       ]
     },
@@ -772,6 +723,40 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13842629460"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-62694-sirene-sante-81294193800027",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "La Pharmacie de Frevent",
+      "adresse": "38-40 38 RUE DE DOULLENS 62270 FREVENT",
+      "siret": "81294193800027",
+      "implantationCommuneInsee": "62361",
+      "implantationCommuneNom": "Frévent",
+      "distanceKm": 3.8,
+      "gestionnaire": "LA PHARMACIE DE FREVENT",
+      "collecteur": "sante",
+      "latitude": 50.2764633219099,
+      "longitude": 2.29027843924529,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81294193800027"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81294193800027"
+        }
+      ],
+      "telephone": "03 21 03 65 08",
+      "phoneSources": [
+        {
+          "telephone": "03 21 03 65 08",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:41:11.725464+00:00"
         }
       ]
     },
@@ -872,8 +857,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Le Cyrano",
-      "nomCommercial": "Le Cyrano",
+      "nom": "LE CYRANO",
+      "nomCommercial": "LE CYRANO",
       "raisonSociale": "CLOTHILDE PETIT (PETIT) (LE CYRANO)",
       "adresse": "LE CYRANO 35 RUE HOUBART 62270 FREVENT",
       "siret": "97969224100016",
@@ -1592,31 +1577,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62694-point-justice-herlin-le-sec-62436",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Point-justice Herlin-le-sec",
-      "adresse": "62130 Herlin-le-Sec",
-      "implantationCommuneInsee": "62436",
-      "implantationCommuneNom": "Herlin-le-Sec",
-      "distanceKm": 9.9,
-      "siteWeb": "https://www.ternoiscom.fr/index.php/point-justice/",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3544,
-      "longitude": 2.3318,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62694-dt-https-data-datatourisme-fr-14-3d2ac029-8c44-37c1-906a-b5c9cdbf643a",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -1779,34 +1739,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78408035000027"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-62694-sirene-commerce-53388209800023",
-      "categorie": "Commerces de proximité",
-      "type": "tabac_presse",
-      "sousType": "Tabac / Presse",
-      "nom": "LA CHALANDISE",
-      "nomCommercial": "LA CHALANDISE",
-      "raisonSociale": "SANDRINE FAUQUEMBERGUES (REGNIER) (EI FAUQUEMBERGUE SANDRINE)",
-      "adresse": "45 RUE DE CANTERAINE 62130 SAINT-POL-SUR-TERNOISE",
-      "siret": "53388209800023",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 12.3,
-      "gestionnaire": "SANDRINE FAUQUEMBERGUES (REGNIER) (EI FAUQUEMBERGUE SANDRINE)",
-      "collecteur": "commerces",
-      "latitude": 50.3761013210386,
-      "longitude": 2.33370330696087,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53388209800023"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53388209800023"
         }
       ]
     },
@@ -2168,7 +2100,9 @@
       "sousType": "Fromagerie / Crémerie",
       "nom": "Pré Carré",
       "nomCommercial": "Pré Carré",
+      "raisonSociale": "QUENTIN OTRZONSEK (LE PRE CARRE)",
       "adresse": "62130, Saint-Pol-sur-Ternoise",
+      "siret": "99335297000020",
       "implantationCommuneInsee": "62767",
       "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
       "distanceKm": 12.9,
@@ -2189,6 +2123,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13691910310"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99335297000020"
         }
       ]
     },
@@ -2287,35 +2225,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62694-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-saint-pol-sur-ternoise-62767",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Saint-Pol-sur-Ternoise",
-      "adresse": "12 rue du 8 mai 1945 62130 Saint-Pol-sur-Ternoise",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 13.6,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi : 09h00 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62694-france-services-saint-pol-sur-ternoise-62767",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -2346,36 +2255,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62694-service-de-gestion-comptable-sgc-saint-pol-sur-ternoise-62767",
-      "categorie": "Service public & France Services",
-      "type": "finances_publiques",
-      "nom": "Service de gestion comptable (SGC) - Saint-Pol-sur-Ternoise",
-      "adresse": "9 place François Mitterand 62166 Saint-Pol-sur-Ternoise Cedex",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 13.6,
-      "telephone": "03 21 03 00 21",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mercredi : 08h30 - 12h30",
-        "Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "decheterie-prox-62694-decheterie-d-avesnes-le-comte-62063",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -2387,13 +2266,17 @@
       "distanceKm": 13.7,
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.2673,
-      "longitude": 2.53254,
+      "latitude": 50.267409,
+      "longitude": 2.532697,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11815803362"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11815803362"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2419,35 +2302,6 @@
       ],
       "gestionnaire": "Commune de Avesnes-le-Comte",
       "collecteur": "france-services",
-      "latitude": 50.2688,
-      "longitude": 2.533,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62694-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-avesnes-le-comte-62063",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Avesnes-le-Comte",
-      "adresse": "1050 Avenue François-Mitterand 62810 Avesnes-le-Comte",
-      "implantationCommuneInsee": "62063",
-      "implantationCommuneNom": "Avesnes-le-Comte",
-      "distanceKm": 13.7,
-      "telephone": "03 21 41 40 00",
-      "siteWeb": "https://www.mem-artois.fr/",
-      "horaires": [
-        "Jeudi : 14h00 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.2688,
       "longitude": 2.533,
       "source": {

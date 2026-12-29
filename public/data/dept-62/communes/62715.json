@@ -10,33 +10,62 @@
   "lon": 2.9242,
   "services": [
     {
-      "idService": "mairie-62715-mairie-rocquigny",
+      "idService": "mairie-62715-mairie-de-rocquigny",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Rocquigny",
-      "adresse": "20 rue de l'Abbaye 62450 Rocquigny",
+      "nom": "Mairie de Rocquigny",
+      "adresse": "20 Rue de l'Abbaye, 62450 Rocquigny",
       "implantationCommuneInsee": "62715",
       "implantationCommuneNom": "Rocquigny",
       "distanceKm": 0,
       "telephone": "03 21 07 09 31",
       "horaires": [
-        "Lundi : 17h00 - 18h30",
-        "Jeudi : 17h00 - 18h30",
-        "Vendredi : 17h00 - 18h30"
+        "Mo 17:00-18:30",
+        "Th 17:00-18:30",
+        "Fr 17:00-18:30"
       ],
       "gestionnaire": "Commune de Rocquigny",
       "collecteur": "mairies",
-      "latitude": 50.0557,
-      "longitude": 2.9242,
+      "latitude": 50.059347,
+      "longitude": 2.9267505,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/246493965"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/246493965"
+        },
+        {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-62715-decheterie-de-rocquigny-9848240301",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Rocquigny",
+      "adresse": "62450 Rocquigny",
+      "implantationCommuneInsee": "62715",
+      "implantationCommuneNom": "Rocquigny",
+      "distanceKm": 0,
+      "gestionnaire": "CC du Sud Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.047962,
+      "longitude": 2.933565,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9848240301"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9848240301"
         }
       ]
     },
@@ -382,24 +411,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62715-decheterie-de-bertincourt-62117",
+      "idService": "decheterie-prox-62715-dechetterie-de-bertincourt-62117",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bertincourt",
+      "nom": "Déchetterie de Bertincourt",
       "adresse": "Rue De ytres, 62124 Bertincourt",
       "implantationCommuneInsee": "62117",
       "implantationCommuneNom": "Bertincourt",
       "distanceKm": 5.5,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/bertincourt/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.0907,
-      "longitude": 2.97816,
+      "latitude": 50.090823,
+      "longitude": 2.9782,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194721079"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194721079"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -673,8 +714,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 07 04 28",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:39.596330+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:41:21.258507+00:00"
         }
       ]
     },
@@ -778,32 +819,6 @@
       "implantationCommuneNom": "Bapaume",
       "distanceKm": 7.1,
       "telephone": "03 21 58 93 33",
-      "gestionnaire": "Commune de Bapaume",
-      "collecteur": "sante",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62715-ameli-cabinet-62080-62080-18-marcellin-gaudefroy",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr KING-FRANK TSOBGNY SIWE (Médecin Généraliste)",
-      "adresse": "18 RUE MARCELLIN GAUDEFROY, 62450, Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 7.1,
-      "telephone": "03 91 20 21 98",
       "gestionnaire": "Commune de Bapaume",
       "collecteur": "sante",
       "latitude": 50.1018,
@@ -1029,65 +1044,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/6192376004"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62715-agence-france-travail-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail BAPAUME",
-      "adresse": "6 Rue de Douai 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 7.1,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62715-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Bapaume",
-      "adresse": "36 place Faidherbe 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 7.1,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
         }
       ]
     },
@@ -1557,24 +1513,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62715-decheterie-de-bapaume-62080",
+      "idService": "decheterie-prox-62715-dechetterie-de-bapaume-62080",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bapaume",
-      "adresse": "Rte De douai, 62450 Bapaume",
+      "nom": "Déchetterie de Bapaume",
+      "adresse": "Rue de Douai, 62450 Bapaume",
       "implantationCommuneInsee": "62080",
       "implantationCommuneNom": "Bapaume",
       "distanceKm": 7.6,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/bapaume/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.1094,
-      "longitude": 2.85794,
+      "latitude": 50.109367,
+      "longitude": 2.857916,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/674295676"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/674295676"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1994,6 +1962,31 @@
       "telephone": "06 80 16 28 31"
     },
     {
+      "idService": "decheterie-prox-62715-decheterie-de-martinpuich-62561",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Martinpuich",
+      "adresse": "62450 Martinpuich",
+      "implantationCommuneInsee": "62561",
+      "implantationCommuneNom": "Martinpuich",
+      "distanceKm": 11.2,
+      "gestionnaire": "CC du Sud Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.051912,
+      "longitude": 2.767772,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8324841113"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8324841113"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-62715-11449A-62005",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -2122,31 +2115,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/5747289897"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62715-decheterie-d-ecoust-saint-mein-62285",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Ecoust-saint-mein",
-      "adresse": "Rue de Bullecourt, 62128 Écoust-Saint-Mein",
-      "implantationCommuneInsee": "62285",
-      "implantationCommuneNom": "Écoust-Saint-Mein",
-      "distanceKm": 13.5,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.1767,
-      "longitude": 2.90248,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },

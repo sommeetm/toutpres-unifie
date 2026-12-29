@@ -120,36 +120,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62432-finess-620013102",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Licques",
-      "adresse": "308 R DU BOURG, 62850, Alembon",
-      "implantationCommuneInsee": "62020",
-      "implantationCommuneNom": "Alembon",
-      "distanceKm": 2.6,
-      "gestionnaire": "Commune de Alembon",
-      "collecteur": "sante",
-      "latitude": 50.7805,
-      "longitude": 1.8719,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "620013102",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-62432-dt-https-data-datatourisme-fr-14-b8262a23-0526-32c5-a595-a230615f2250",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -392,25 +362,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62432-decheterie-de-licques-62506",
+      "idService": "decheterie-prox-62432-dechetterie-de-licques-62506",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Licques",
+      "nom": "Déchetterie de Licques",
       "adresse": "7 Voie Communale, 62850 Licques",
       "implantationCommuneInsee": "62506",
       "implantationCommuneNom": "Licques",
       "distanceKm": 3.6,
       "telephone": "03 21 00 24 16",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
+      "siteWeb": "https://www.sevadec.fr/infos-pratique-et-reglement/",
+      "horaires": [
+        "Mo-Sa 08:30-12:15,13:30-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:15,13:30-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "CC Pays d'Opale",
       "collecteur": "decheteries",
-      "latitude": 50.7883,
-      "longitude": 1.93003,
+      "latitude": 50.788248,
+      "longitude": 1.929841,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194666539"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194666539"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -503,6 +484,42 @@
       ]
     },
     {
+      "idService": "sante-prox-62432-osm-sante-62017-pharmacie-de-licques-node-5949312017",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie de Licques",
+      "adresse": "308 Rue du Bourg, 62650, Aix-en-Ergny",
+      "implantationCommuneInsee": "62017",
+      "implantationCommuneNom": "Aix-en-Ergny",
+      "distanceKm": 3.7,
+      "telephone": "03 21 35 02 54",
+      "horaires": [
+        "Mo-Sa 08:30-12:00,14:00-19:00",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:00,14:00-19:00; Su off",
+      "gestionnaire": "Commune de Aix-en-Ergny",
+      "collecteur": "sante",
+      "latitude": 50.7853977,
+      "longitude": 1.936546,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5949312017"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "620013102",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5949312017"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-62432-sirene-sante-99148831300016",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -513,6 +530,11 @@
       "implantationCommuneInsee": "62506",
       "implantationCommuneNom": "Licques",
       "distanceKm": 3.7,
+      "horaires": [
+        "Mo-Sa 08:30-12:00,14:00-19:00",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:00,14:00-19:00; Su off",
       "gestionnaire": "PHARMACIE DE LICQUES",
       "collecteur": "sante",
       "latitude": 50.7853243746204,
@@ -525,6 +547,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99148831300016"
+        }
+      ],
+      "telephone": "03 21 35 02 54",
+      "phoneSources": [
+        {
+          "telephone": "03 21 35 02 54",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:00.229419+00:00"
         }
       ]
     },
@@ -926,14 +956,14 @@
       "telephone": "03 21 82 63 41"
     },
     {
-      "idService": "commerce-prox-62432-sirene-commerce-49182842200015",
+      "idService": "commerce-prox-62432-osm-commerce-62506-carrefour-contact-node-2925918613",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "LICQUES DIS",
-      "adresse": "630 RUE DE COURTEBOURNE 62850 LICQUES",
+      "adresse": "62850, Licques",
       "siret": "49182842200015",
       "implantationCommuneInsee": "62506",
       "implantationCommuneNom": "Licques",
@@ -945,22 +975,22 @@
         "Su 09:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 08:00-20:00; Su 09:00-13:00",
-      "gestionnaire": "LICQUES DIS",
+      "gestionnaire": "Commune de Licques",
       "collecteur": "commerces",
-      "latitude": 50.790252738,
-      "longitude": 1.9446472056,
+      "latitude": 50.790103,
+      "longitude": 1.9446663,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49182842200015"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2925918613"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49182842200015"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/2925918613"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49182842200015"
         }
       ]
     },
@@ -995,9 +1025,8 @@
       "telephone": "03 21 36 08 04",
       "phoneSources": [
         {
-          "telephone": "03 21 36 08 04",
-          "source": "sirene",
-          "enrichedAt": "2026-12-28T20:33:36.904738+00:00"
+          "source": "preserve-head",
+          "champ": "telephone"
         }
       ]
     },
@@ -1571,8 +1600,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 32 19 74",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:36.904979+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:00.396748+00:00"
         }
       ]
     },
@@ -1606,8 +1635,9 @@
       "telephone": "03 21 32 19 74",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 32 19 74",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:00.405578+00:00"
         }
       ]
     },
@@ -1854,25 +1884,36 @@
       "telephone": "06 24 30 44 64"
     },
     {
-      "idService": "decheterie-prox-62432-decheterie-de-louches-62531",
+      "idService": "decheterie-prox-62432-dechetterie-de-louches-62531",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Louches",
+      "nom": "Déchetterie de Louches",
       "adresse": "Rd 225, 62610 LOUCHES",
       "implantationCommuneInsee": "62531",
       "implantationCommuneNom": "Louches",
       "distanceKm": 10.2,
       "telephone": "03 21 97 57 31",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
+      "siteWeb": "https://www.sevadec.fr/infos-pratique-et-reglement/",
+      "horaires": [
+        "Mo-Sa 08:30-12:15,13:30-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:15,13:30-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "CC Pays d'Opale",
       "collecteur": "decheteries",
-      "latitude": 50.8315,
-      "longitude": 1.99403,
+      "latitude": 50.831479,
+      "longitude": 1.993842,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194666826"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194666826"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2095,32 +2136,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62432-decheterie-de-guines-62397",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Guines",
-      "adresse": "Za Du moulin a huile Rd 231, 62340 GUINES",
-      "implantationCommuneInsee": "62397",
-      "implantationCommuneNom": "Guînes",
-      "distanceKm": 11.1,
-      "telephone": "03 21 82 57 14",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
-      "collecteur": "decheteries",
-      "latitude": 50.862,
-      "longitude": 1.88475,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62432-sirene-commerce-91313703000031",
       "categorie": "Commerces de proximité",
       "type": "primeur",
@@ -2206,6 +2221,43 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62432-dechetterie-de-guines-62397",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Guînes",
+      "adresse": "Za Du moulin a huile Rd 231, 62340 GUINES",
+      "implantationCommuneInsee": "62397",
+      "implantationCommuneNom": "Guînes",
+      "distanceKm": 11.2,
+      "telephone": "03 21 82 57 14",
+      "siteWeb": "https://www.sevadec.fr/infos-pratique-et-reglement/",
+      "horaires": [
+        "Mo-Sa 08:30-12:15,13:30-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:15,13:30-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "CC Pays d'Opale",
+      "collecteur": "decheteries",
+      "latitude": 50.863183,
+      "longitude": 1.887125,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194665776"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194665776"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -2311,8 +2363,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 32 77 57",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:36.906967+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:39:00.513457+00:00"
         }
       ]
     },
@@ -2896,8 +2948,18 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2024-05-28"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/230967014",
+          "url": "https://www.openstreetmap.org/way/230967014",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "03 21 85 97 78"
     },
     {
       "idService": "sante-prox-62432-finess-620000331",

@@ -36,6 +36,10 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2516002160"
         }
       ]
     },
@@ -1228,8 +1232,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 32 77 57",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:40.367266+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:41:59.129315+00:00"
         }
       ]
     },
@@ -1392,8 +1396,8 @@
       "categorie": "Commerces de proximité",
       "type": "caviste",
       "sousType": "Caviste",
-      "nom": "La Cave de Christophe",
-      "nomCommercial": "La Cave de Christophe",
+      "nom": "LA CAVE DE CHRISTOPHE",
+      "nomCommercial": "LA CAVE DE CHRISTOPHE",
       "raisonSociale": "LA CAVE DE CHRISTOPHE",
       "adresse": "16 RUE DES POTIERS 62240 DESVRES",
       "siret": "91530097400010",
@@ -1990,8 +1994,9 @@
       "telephone": "03 21 10 95 00",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 10 95 00",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:41:59.270317+00:00"
         }
       ]
     },
@@ -2068,6 +2073,7 @@
       "implantationCommuneInsee": "62524",
       "implantationCommuneNom": "Longfossé",
       "distanceKm": 8.6,
+      "telephone": "03 21 83 79 30",
       "gestionnaire": "CLINIQUE VETERINAIRE DU PAYS DESVROIS",
       "collecteur": "sante",
       "latitude": 50.669671962,
@@ -2080,6 +2086,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78398731600040"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6284148393"
         }
       ]
     },
@@ -2174,6 +2184,39 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2026-09-21"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62789-dechetterie-intercommunale-de-desvres-62268",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie Intercommunale de Desvres",
+      "adresse": "11 Rue du Rossignol, 62240 Desvres",
+      "implantationCommuneInsee": "62268",
+      "implantationCommuneNom": "Desvres",
+      "distanceKm": 9,
+      "telephone": "03 21 33 39 86",
+      "siteWeb": "https://www.cc-desvressamer.fr/structures/dechetterie/",
+      "horaires": [
+        "Mo-Sa 09:00-12:00,14:00-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "Communauté de Communes de Desvres-Samer",
+      "collecteur": "decheteries",
+      "latitude": 50.668696,
+      "longitude": 1.81299,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1060881349"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1060881349"
         }
       ]
     },
@@ -2367,50 +2410,35 @@
       ]
     },
     {
-      "idService": "sante-prox-62789-sirene-sante-42347437800035",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "SCP de Veterinaires Van Dam et Willems",
-      "adresse": "4 RUE GATOUX 62650 HUCQUELIERS",
-      "siret": "42347437800035",
-      "implantationCommuneInsee": "62463",
-      "implantationCommuneNom": "Hucqueliers",
-      "distanceKm": 9.4,
-      "gestionnaire": "SCP DE VETERINAIRES VAN DAM ET WILLEMS",
-      "collecteur": "sante",
-      "latitude": 50.567023437,
-      "longitude": 1.9089709638,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42347437800035"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42347437800035"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62789-decheterie-d-ergny-62302",
+      "idService": "decheterie-prox-62789-dechetterie-d-ergny-62302",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Ergny",
+      "nom": "Déchetterie d’Ergny",
       "adresse": "Ham De quehen, 62650 Ergny",
       "implantationCommuneInsee": "62302",
       "implantationCommuneNom": "Ergny",
-      "distanceKm": 9.6,
+      "distanceKm": 9.5,
+      "siteWeb": "https://www.cchpm.fr/preserver-se-divertir-et-decouvrir/les-dechetteries/",
+      "horaires": [
+        "Mo,We,Fr,Sa 09:00-12:00,14:00-17:00",
+        "Tu,Th,Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Mo,We,Fr,Sa 09:00-12:00,14:00-17:00; Tu,Th,Su off; PH off",
       "gestionnaire": "Communauté de communes du Haut Pays du Montreuillois",
       "collecteur": "decheteries",
-      "latitude": 50.5681,
-      "longitude": 1.97899,
+      "latitude": 50.568394,
+      "longitude": 1.979616,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/296216329"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/296216329"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2710,32 +2738,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62789-point-justice-en-france-services-fauquembergues-62325",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "Point-justice en France services - Fauquembergues",
-      "adresse": "62560 Fauquembergues",
-      "implantationCommuneInsee": "62325",
-      "implantationCommuneNom": "Fauquembergues",
-      "distanceKm": 12.9,
-      "telephone": "03 74 18 20 03",
-      "siteWeb": "https://www.cdad-pasdecalais.justice.fr/c/175/2/les-point-justice-et-maisons-justice-et-du-droit.html",
-      "gestionnaire": "Commune de Fauquembergues",
-      "collecteur": "france-services",
-      "latitude": 50.5902,
-      "longitude": 2.0935,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-62789-sirene-sante-79903402000039",
       "categorie": "Santé",
       "type": "dentiste",
@@ -2883,25 +2885,38 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62789-decheterie-de-lumbres-62534",
+      "idService": "decheterie-prox-62789-dechetterie-de-lumbres-62534",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Lumbres",
+      "nom": "Déchetterie de Lumbres",
       "adresse": "Ld Derriere la grange Lieu-dit \"Derrière la Grange\", 62380 Lumbres",
       "implantationCommuneInsee": "62534",
       "implantationCommuneNom": "Lumbres",
       "distanceKm": 13.3,
       "telephone": "03 21 12 84 05",
-      "gestionnaire": "SMLA Syndicat Mixte Lys Audomarois",
+      "siteWeb": "https://www.ca-pso.fr/services/dechets/decheteries/",
+      "horaires": [
+        "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30",
+        "Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30",
+        "Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30; Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30; Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30; Su off; PH off",
+      "gestionnaire": "CC du Pays de Lumbres",
       "collecteur": "decheteries",
-      "latitude": 50.7041,
-      "longitude": 2.10537,
+      "latitude": 50.704049,
+      "longitude": 2.10524,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3207443557"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3207443557"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -3044,7 +3059,7 @@
         {
           "telephone": "03 21 93 45 46",
           "source": "datatourisme",
-          "enrichedAt": "2026-12-28T20:33:40.374498+00:00"
+          "enrichedAt": "2026-12-29T00:41:59.344206+00:00"
         }
       ]
     },
@@ -3076,32 +3091,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62789-decheterie-de-licques-62506",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Licques",
-      "adresse": "7 Voie Communale, 62850 Licques",
-      "implantationCommuneInsee": "62506",
-      "implantationCommuneNom": "Licques",
-      "distanceKm": 15.4,
-      "telephone": "03 21 00 24 16",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
-      "collecteur": "decheteries",
-      "latitude": 50.7883,
-      "longitude": 1.93003,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },

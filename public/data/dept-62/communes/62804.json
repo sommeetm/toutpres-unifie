@@ -40,6 +40,36 @@
       ]
     },
     {
+      "idService": "mairie-62804-mairie-de-sus-saint-leger",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Sus-Saint-Léger",
+      "adresse": "Place de la Mairie, 62810 Sus-Saint-Léger",
+      "implantationCommuneInsee": "62804",
+      "implantationCommuneNom": "Sus-Saint-Léger",
+      "distanceKm": 0,
+      "telephone": "03 21 22 60 86",
+      "horaires": [
+        "Tu 16:00-18:00",
+        "Fr 17:00-19:00"
+      ],
+      "gestionnaire": "Commune de Sus-Saint-Léger",
+      "collecteur": "mairies",
+      "latitude": 50.2390835,
+      "longitude": 2.4329245,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/248427791"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/248427791"
+        }
+      ]
+    },
+    {
       "idService": "decheterie-sinoe-62804-2564",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -584,13 +614,17 @@
       "distanceKm": 7.5,
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.2673,
-      "longitude": 2.53254,
+      "latitude": 50.267409,
+      "longitude": 2.532697,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11815803362"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11815803362"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -602,7 +636,7 @@
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
       "sousType": "Fleuriste",
-      "nom": "Rose & Lys",
+      "nom": "ROSE ET LYS",
       "nomCommercial": "Rose & Lys",
       "raisonSociale": "ROSE ET LYS",
       "adresse": "34 GRAND RUE 62810 AVESNES-LE-COMTE",
@@ -663,32 +697,6 @@
       "sousType": "Médecin Généraliste",
       "nom": "Cabinet Médical — Dr DOROTHEE GRAS (Médecin Généraliste)",
       "adresse": "340 AVENUE FRANCOIS MITTERRAND, 62810, Avesnes-le-Comte",
-      "implantationCommuneInsee": "62063",
-      "implantationCommuneNom": "Avesnes-le-Comte",
-      "distanceKm": 7.6,
-      "telephone": "03 21 48 99 72",
-      "gestionnaire": "Commune de Avesnes-le-Comte",
-      "collecteur": "sante",
-      "latitude": 50.2688,
-      "longitude": 2.533,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62804-ameli-cabinet-62063-62063-340-francois-mitterand",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr FLORENCE DELGATTE (Médecin Généraliste)",
-      "adresse": "340 AVENUE FRANCOIS MITTERAND, 62810, Avesnes-le-Comte",
       "implantationCommuneInsee": "62063",
       "implantationCommuneNom": "Avesnes-le-Comte",
       "distanceKm": 7.6,
@@ -901,35 +909,6 @@
       ],
       "gestionnaire": "Commune de Avesnes-le-Comte",
       "collecteur": "france-services",
-      "latitude": 50.2688,
-      "longitude": 2.533,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62804-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-avesnes-le-comte-62063",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Avesnes-le-Comte",
-      "adresse": "1050 Avenue François-Mitterand 62810 Avesnes-le-Comte",
-      "implantationCommuneInsee": "62063",
-      "implantationCommuneNom": "Avesnes-le-Comte",
-      "distanceKm": 7.6,
-      "telephone": "03 21 41 40 00",
-      "siteWeb": "https://www.mem-artois.fr/",
-      "horaires": [
-        "Jeudi : 14h00 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.2688,
       "longitude": 2.533,
       "source": {
@@ -1428,8 +1407,9 @@
       "telephone": "03 21 58 24 41",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 58 24 41",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:42:06.269385+00:00"
         }
       ]
     },
@@ -1463,6 +1443,39 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/784239321"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62804-dechetterie-de-avesnes-le-comte-62630",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Avesnes-le-Comte",
+      "adresse": "62810 Noyelle-Vion",
+      "implantationCommuneInsee": "62630",
+      "implantationCommuneNom": "Noyelle-Vion",
+      "distanceKm": 9.3,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/avesnes-le-comte/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
+      "gestionnaire": "CC des Campagnes de l'Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.28392,
+      "longitude": 2.54737,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194690024"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194690024"
         }
       ]
     },
@@ -1515,8 +1528,18 @@
           "id": "93098409100023",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93098409100023",
           "dateConsultation": "2026-12-28"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/259444843",
+          "url": "https://www.openstreetmap.org/way/259444843",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "09 52 00 97 00"
     },
     {
       "idService": "tourisme-prox-62804-dt-https-data-datatourisme-fr-14-80322513-78b1-3fed-8b17-a5b8ebfc0f21",
@@ -1621,6 +1644,47 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62804-dechetterie-de-pas-en-artois-62649",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Pas-en-artois",
+      "adresse": "Rue De verdun, 62760 Pas-en-Artois",
+      "implantationCommuneInsee": "62649",
+      "implantationCommuneNom": "Pas-en-Artois",
+      "distanceKm": 9.7,
+      "telephone": "07 71 92 17 52",
+      "siteWeb": "https://smirtom-ppn.fr/1-infos-pratiques/18-les-decheteries.html",
+      "horaires": [
+        "Tu,Th,Fr 09:00-12:00",
+        "Apr-Sep Mo,Tu,Th,Fr 14:00-18:00",
+        "Apr-Sep Sa 09:00-18:00",
+        "Oct-Mar Mo,Tu,Th,Fr 14:00-17:00",
+        "Oct-Mar Sa 10:00-17:00",
+        "We,Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Tu,Th,Fr 09:00-12:00; Apr-Sep Mo,Tu,Th,Fr 14:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Mo,Tu,Th,Fr 14:00-17:00; Oct-Mar Sa 10:00-17:00; We,Su off; PH off",
+      "gestionnaire": "Smirtom du Plateau Picard Nord",
+      "collecteur": "decheteries",
+      "latitude": 50.160961,
+      "longitude": 2.485388,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4809853986"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4809853986"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-62804-dt-https-data-datatourisme-fr-14-5cd0022f-4c96-3e54-ba3b-a872000d1dd1",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -1667,32 +1731,6 @@
         }
       ],
       "telephone": "07 86 47 65 38"
-    },
-    {
-      "idService": "decheterie-prox-62804-decheterie-pas-en-artois-62649",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie Pas-en-artois",
-      "adresse": "Rue De verdun, 62760 Pas-en-Artois",
-      "implantationCommuneInsee": "62649",
-      "implantationCommuneNom": "Pas-en-Artois",
-      "distanceKm": 10,
-      "telephone": "07 71 92 17 52",
-      "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
-      "collecteur": "decheteries",
-      "latitude": 50.1578,
-      "longitude": 2.4835,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
     },
     {
       "idService": "tourisme-prox-62804-dt-https-data-datatourisme-fr-14-2177971a-1093-3864-8067-38f2dd759a16",
@@ -1827,8 +1865,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Tabac Loto Presse",
-      "nomCommercial": "Tabac Loto Presse",
+      "nom": "TABAC LOTO PRESSE",
+      "nomCommercial": "TABAC LOTO PRESSE",
       "raisonSociale": "ROMAIN BOUTHORS",
       "adresse": "12 GRAND PLACE 62760 PAS-EN-ARTOIS",
       "siret": "50433658700010",
@@ -2360,56 +2398,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62804-point-justice-herlin-le-sec-62436",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Point-justice Herlin-le-sec",
-      "adresse": "62130 Herlin-le-Sec",
-      "implantationCommuneInsee": "62436",
-      "implantationCommuneNom": "Herlin-le-Sec",
-      "distanceKm": 14.5,
-      "siteWeb": "https://www.ternoiscom.fr/index.php/point-justice/",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3544,
-      "longitude": 2.3318,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62804-decheterie-de-bailleul-aux-cornailles-62070",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bailleul-aux-cornailles",
-      "adresse": "Rue de la Mairie, 62127 Bailleul-aux-Cornailles",
-      "implantationCommuneInsee": "62070",
-      "implantationCommuneNom": "Bailleul-aux-Cornailles",
-      "distanceKm": 14.6,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.3726,
-      "longitude": 2.44862,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-62804-brigade-de-gendarmerie-savy-berlette-62785",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -2819,35 +2807,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62804-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-saint-pol-sur-ternoise-62767",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Saint-Pol-sur-Ternoise",
-      "adresse": "12 rue du 8 mai 1945 62130 Saint-Pol-sur-Ternoise",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 17.3,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Lundi : 09h00 - 12h00 / 13h30 - 16h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62804-france-services-saint-pol-sur-ternoise-62767",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -2864,36 +2823,6 @@
       ],
       "gestionnaire": "Commune de Saint-Pol-sur-Ternoise",
       "collecteur": "france-services",
-      "latitude": 50.3876,
-      "longitude": 2.3517,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62804-service-de-gestion-comptable-sgc-saint-pol-sur-ternoise-62767",
-      "categorie": "Service public & France Services",
-      "type": "finances_publiques",
-      "nom": "Service de gestion comptable (SGC) - Saint-Pol-sur-Ternoise",
-      "adresse": "9 place François Mitterand 62166 Saint-Pol-sur-Ternoise Cedex",
-      "implantationCommuneInsee": "62767",
-      "implantationCommuneNom": "Saint-Pol-sur-Ternoise",
-      "distanceKm": 17.3,
-      "telephone": "03 21 03 00 21",
-      "siteWeb": "https://www.impots.gouv.fr/accueil",
-      "horaires": [
-        "Lundi au Mercredi : 08h30 - 12h30",
-        "Vendredi : 08h30 - 12h30"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.3876,
       "longitude": 2.3517,
       "source": {

@@ -40,6 +40,36 @@
       ]
     },
     {
+      "idService": "mairie-62814-mairie-de-thievres",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Thièvres",
+      "adresse": "62760 Thièvres",
+      "implantationCommuneInsee": "62814",
+      "implantationCommuneNom": "Thièvres",
+      "distanceKm": 0,
+      "telephone": "03 21 58 55 56",
+      "horaires": [
+        "Tu 13:30-16:30",
+        "Th 13:30-16:30"
+      ],
+      "gestionnaire": "Commune de Thièvres",
+      "collecteur": "mairies",
+      "latitude": 50.127995,
+      "longitude": 2.454312,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/230738531"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/230738531"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-62814-11640A-62640",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -288,32 +318,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62814-decheterie-pas-en-artois-62649",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie Pas-en-artois",
-      "adresse": "Rue De verdun, 62760 Pas-en-Artois",
-      "implantationCommuneInsee": "62649",
-      "implantationCommuneNom": "Pas-en-Artois",
-      "distanceKm": 3.7,
-      "telephone": "07 71 92 17 52",
-      "gestionnaire": "SMIRTOM Syndicat Mixte de Ramassage et de Traitement des Ordures Ménagères du Plateau Picard Nord",
-      "collecteur": "decheteries",
-      "latitude": 50.1578,
-      "longitude": 2.4835,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62814-osm-commerce-62649-maison-sene-node-13277064392",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
@@ -351,6 +355,7 @@
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
       "nom": "SENE FILLE",
+      "nomCommercial": "SENE PERE ET FILS",
       "raisonSociale": "SENE FILLE",
       "adresse": "11 RUE DE NOTRE DAME 62760 PAS-EN-ARTOIS",
       "siret": "49278073900032",
@@ -369,31 +374,7 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49278073900032"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-62814-sirene-commerce-52021565800011",
-      "categorie": "Commerces de proximité",
-      "type": "boulangerie",
-      "sousType": "Boulangerie / Pâtisserie",
-      "nom": "SENE PERE ET FILS",
-      "nomCommercial": "SENE PERE ET FILS",
-      "raisonSociale": "RAPHAEL DEBERLES",
-      "adresse": "11 RUE DE NOTRE DAME 62760 PAS-EN-ARTOIS",
-      "siret": "52021565800011",
-      "implantationCommuneInsee": "62649",
-      "implantationCommuneNom": "Pas-en-Artois",
-      "distanceKm": 3.7,
-      "gestionnaire": "RAPHAEL DEBERLES",
-      "collecteur": "commerces",
-      "latitude": 50.154817055,
-      "longitude": 2.487928924,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52021565800011"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52021565800011"
@@ -466,8 +447,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Tabac Loto Presse",
-      "nomCommercial": "Tabac Loto Presse",
+      "nom": "TABAC LOTO PRESSE",
+      "nomCommercial": "TABAC LOTO PRESSE",
       "raisonSociale": "ROMAIN BOUTHORS",
       "adresse": "12 GRAND PLACE 62760 PAS-EN-ARTOIS",
       "siret": "50433658700010",
@@ -558,8 +539,49 @@
       "phoneSources": [
         {
           "telephone": "03 21 22 49 23",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:40.598844+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:42:10.370463+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62814-dechetterie-de-pas-en-artois-62649",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Pas-en-artois",
+      "adresse": "Rue De verdun, 62760 Pas-en-Artois",
+      "implantationCommuneInsee": "62649",
+      "implantationCommuneNom": "Pas-en-Artois",
+      "distanceKm": 4.1,
+      "telephone": "07 71 92 17 52",
+      "siteWeb": "https://smirtom-ppn.fr/1-infos-pratiques/18-les-decheteries.html",
+      "horaires": [
+        "Tu,Th,Fr 09:00-12:00",
+        "Apr-Sep Mo,Tu,Th,Fr 14:00-18:00",
+        "Apr-Sep Sa 09:00-18:00",
+        "Oct-Mar Mo,Tu,Th,Fr 14:00-17:00",
+        "Oct-Mar Sa 10:00-17:00",
+        "We,Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Tu,Th,Fr 09:00-12:00; Apr-Sep Mo,Tu,Th,Fr 14:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Mo,Tu,Th,Fr 14:00-17:00; Oct-Mar Sa 10:00-17:00; We,Su off; PH off",
+      "gestionnaire": "Smirtom du Plateau Picard Nord",
+      "collecteur": "decheteries",
+      "latitude": 50.160961,
+      "longitude": 2.485388,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4809853986"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4809853986"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -754,8 +776,18 @@
           "id": "93098409100023",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93098409100023",
           "dateConsultation": "2026-12-28"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/259444843",
+          "url": "https://www.openstreetmap.org/way/259444843",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "09 52 00 97 00"
     },
     {
       "idService": "commerce-prox-62814-sirene-commerce-38271807000032",
@@ -866,6 +898,34 @@
         }
       ],
       "telephone": "06 86 31 57 73"
+    },
+    {
+      "idService": "commerce-prox-62814-sirene-commerce-90368601200019",
+      "categorie": "Commerces de proximité",
+      "type": "boulangerie",
+      "sousType": "Boulangerie / Pâtisserie",
+      "nom": "BAZEQUE LES PAINS",
+      "nomCommercial": "BAZEQUE LES PAINS",
+      "raisonSociale": "CATHERINE STANISZEWSKI (BAZEQUE LES PAINS)",
+      "adresse": "MAISON DU GARDE 62158 LA HERLIERE",
+      "siret": "90368601200019",
+      "implantationCommuneInsee": "62434",
+      "implantationCommuneNom": "La Herlière",
+      "distanceKm": 9.8,
+      "gestionnaire": "CATHERINE STANISZEWSKI (BAZEQUE LES PAINS)",
+      "collecteur": "commerces",
+      "latitude": 50.191330609,
+      "longitude": 2.5517011083,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90368601200019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90368601200019"
+        }
+      ]
     },
     {
       "idService": "decheterie-prox-62814-decheterie-de-saulty-62784",
@@ -1489,13 +1549,17 @@
       "distanceKm": 16.1,
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.2673,
-      "longitude": 2.53254,
+      "latitude": 50.267409,
+      "longitude": 2.532697,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11815803362"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11815803362"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1521,35 +1585,6 @@
       ],
       "gestionnaire": "Commune de Avesnes-le-Comte",
       "collecteur": "france-services",
-      "latitude": 50.2688,
-      "longitude": 2.533,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62814-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-avesnes-le-comte-62063",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Avesnes-le-Comte",
-      "adresse": "1050 Avenue François-Mitterand 62810 Avesnes-le-Comte",
-      "implantationCommuneInsee": "62063",
-      "implantationCommuneNom": "Avesnes-le-Comte",
-      "distanceKm": 16.2,
-      "telephone": "03 21 41 40 00",
-      "siteWeb": "https://www.mem-artois.fr/",
-      "horaires": [
-        "Jeudi : 14h00 - 17h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.2688,
       "longitude": 2.533,
       "source": {
@@ -2298,31 +2333,6 @@
         "Lundi au Jeudi : 08h30 - 12h45",
         "Vendredi : 09h00 - 12h00"
       ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3544,
-      "longitude": 2.3318,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62814-point-justice-herlin-le-sec-62436",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Point-justice Herlin-le-sec",
-      "adresse": "62130 Herlin-le-Sec",
-      "implantationCommuneInsee": "62436",
-      "implantationCommuneNom": "Herlin-le-Sec",
-      "distanceKm": 25.9,
-      "siteWeb": "https://www.ternoiscom.fr/index.php/point-justice/",
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
       "latitude": 50.3544,

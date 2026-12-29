@@ -38,6 +38,10 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/246611707"
         }
       ]
     },
@@ -184,8 +188,8 @@
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
-      "nom": "L'agatine",
-      "nomCommercial": "L'agatine",
+      "nom": "L'AGATINE",
+      "nomCommercial": "L'AGATINE",
       "raisonSociale": "L'AGATINE",
       "adresse": "4 RUE DIERVILLE 62116 BUCQUOY",
       "siret": "91482978300010",
@@ -328,6 +332,14 @@
           "id": "620008623",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
+      ],
+      "telephone": "03 21 59 37 12",
+      "phoneSources": [
+        {
+          "telephone": "03 21 59 37 12",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:41:02.118311+00:00"
+        }
       ]
     },
     {
@@ -427,8 +439,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 73 01 10",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:39.221501+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:41:02.136304+00:00"
         }
       ]
     },
@@ -512,24 +524,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62672-decheterie-de-bucquoy-62181",
+      "idService": "decheterie-prox-62672-dechetterie-de-bucquoy-62181",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bucquoy",
+      "nom": "Déchetterie de Bucquoy",
       "adresse": "Departementale n°12, 62116 Bucquoy",
       "implantationCommuneInsee": "62181",
       "implantationCommuneNom": "Bucquoy",
-      "distanceKm": 5.5,
+      "distanceKm": 5.6,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/bucquoy/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.1495,
-      "longitude": 2.72024,
+      "latitude": 50.149626,
+      "longitude": 2.720039,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1047728196"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1047728196"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -941,6 +965,31 @@
       "telephone": "06 80 16 28 31"
     },
     {
+      "idService": "decheterie-prox-62672-decheterie-de-martinpuich-62561",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Martinpuich",
+      "adresse": "62450 Martinpuich",
+      "implantationCommuneInsee": "62561",
+      "implantationCommuneNom": "Martinpuich",
+      "distanceKm": 8.2,
+      "gestionnaire": "CC du Sud Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.051912,
+      "longitude": 2.767772,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8324841113"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8324841113"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-62672-dt-https-data-datatourisme-fr-14-679422b0-f20d-3457-aedb-a81cb5870a04",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -1273,29 +1322,7 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89329274800025"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62672-sirene-sante-92970721400011",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "SELARL du Docteur Metier Nicolas",
-      "adresse": "16 RUE DU FAUBOURG D'ARRAS 62450 BAPAUME",
-      "siret": "92970721400011",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 11.5,
-      "gestionnaire": "SELARL DU DOCTEUR METIER NICOLAS",
-      "collecteur": "sante",
-      "latitude": 50.1041505346756,
-      "longitude": 2.84898314460286,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92970721400011"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92970721400011"
@@ -1813,65 +1840,6 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-62672-agence-france-travail-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail BAPAUME",
-      "adresse": "6 Rue de Douai 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 12,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62672-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Bapaume",
-      "adresse": "36 place Faidherbe 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 12,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-62672-france-services-bapaume-62080",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -1982,31 +1950,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62672-decheterie-de-bapaume-62080",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bapaume",
-      "adresse": "Rte De douai, 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 12.2,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.1094,
-      "longitude": 2.85794,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -2263,8 +2206,18 @@
           "id": "93098409100023",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93098409100023",
           "dateConsultation": "2026-12-28"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/259444843",
+          "url": "https://www.openstreetmap.org/way/259444843",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "09 52 00 97 00"
     },
     {
       "idService": "poste-prox-62672-11680A-62839",
@@ -2497,8 +2450,9 @@
       "telephone": "03 21 23 30 00",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 23 30 00",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:41:02.438517+00:00"
         }
       ]
     },

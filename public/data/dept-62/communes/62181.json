@@ -43,6 +43,37 @@
       ]
     },
     {
+      "idService": "mairie-62181-mairie-de-bucquoy",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Mairie de Bucquoy",
+      "adresse": "21 Rue Dierville, 62116 Bucquoy",
+      "implantationCommuneInsee": "62181",
+      "implantationCommuneNom": "Bucquoy",
+      "distanceKm": 0,
+      "telephone": "03 21 59 31 51",
+      "siteWeb": "https://www.bucquoy.fr/",
+      "horaires": [
+        "Mo-Fr 08:30-12:30",
+        "Sa 09:00-12:00"
+      ],
+      "gestionnaire": "Commune de Bucquoy",
+      "collecteur": "mairies",
+      "latitude": 50.1404255,
+      "longitude": 2.708894,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/246590050"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/246590050"
+        }
+      ]
+    },
+    {
       "idService": "siret:83992676300013",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -74,6 +105,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83992676300013"
+        }
+      ],
+      "telephone": "03 21 59 37 12",
+      "phoneSources": [
+        {
+          "telephone": "03 21 59 37 12",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:55.640056+00:00"
         }
       ]
     },
@@ -111,24 +150,36 @@
       ]
     },
     {
-      "idService": "decheterie-sinoe-62181-109482",
+      "idService": "decheterie-62181-dechetterie-de-bucquoy-1047728196",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bucquoy",
+      "nom": "Déchetterie de Bucquoy",
       "adresse": "Departementale n°12, 62116 Bucquoy",
       "implantationCommuneInsee": "62181",
       "implantationCommuneNom": "Bucquoy",
       "distanceKm": 0,
+      "siteWeb": "https://www.smav62.fr/les-decheteries/bucquoy/",
+      "horaires": [
+        "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30",
+        "Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30",
+        "Su 09:00-13:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mar Su[-1]-Oct Sa[-1] Mo-Sa 09:00-12:30,13:30-18:30; Oct Su[-1]-Mar Sa[-1] 09:00-12:30,13:30-17:30; Su 09:00-13:00; PH off",
       "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
       "collecteur": "decheteries",
-      "latitude": 50.1495,
-      "longitude": 2.72024,
+      "latitude": 50.149626,
+      "longitude": 2.720039,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1047728196"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1047728196"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -227,8 +278,8 @@
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
-      "nom": "L'agatine",
-      "nomCommercial": "L'agatine",
+      "nom": "L'AGATINE",
+      "nomCommercial": "L'AGATINE",
       "raisonSociale": "L'AGATINE",
       "adresse": "4 RUE DIERVILLE 62116 BUCQUOY",
       "siret": "91482978300010",
@@ -378,8 +429,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 24 09 99",
-          "source": "sirene",
-          "enrichedAt": "2026-12-28T20:33:34.373190+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:55.710711+00:00"
         }
       ]
     },
@@ -827,29 +878,7 @@
           "type": "finess",
           "id": "620004952",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62181-ameli-pharma-62005-eurl-pharmacie-benedicte-rebout-defoort-7-rue-de-bapaume-62121-achiet-le-grand",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Eurl Pharmacie Benedicte Rebout-Defoort",
-      "adresse": "7 RUE DE BAPAUME, 62121, Achiet-le-Grand",
-      "implantationCommuneInsee": "62005",
-      "implantationCommuneNom": "Achiet-le-Grand",
-      "distanceKm": 6,
-      "telephone": "03 21 07 15 08",
-      "gestionnaire": "Commune de Achiet-le-Grand",
-      "collecteur": "sante",
-      "latitude": 50.1306,
-      "longitude": 2.7785,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
+        },
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
@@ -1249,6 +1278,31 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2025-05-06"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-62181-la-ressourcerie-air-62306",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "La Ressourcerie AIR",
+      "adresse": "21 Route Nationale, 62121 Ervillers",
+      "implantationCommuneInsee": "62306",
+      "implantationCommuneNom": "Ervillers",
+      "distanceKm": 8.8,
+      "gestionnaire": "CC du Sud Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.161535,
+      "longitude": 2.822659,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/307775741"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/307775741"
         }
       ]
     },
@@ -1712,29 +1766,7 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75208124000034"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62181-sirene-sante-84771752700018",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Gigaux",
-      "adresse": "6 B RUE DE LA GARE 62123 BEAUMETZ-LES-LOGES",
-      "siret": "84771752700018",
-      "implantationCommuneInsee": "62097",
-      "implantationCommuneNom": "Beaumetz-lès-Loges",
-      "distanceKm": 10.5,
-      "gestionnaire": "GIGAUX",
-      "collecteur": "sante",
-      "latitude": 50.240459324,
-      "longitude": 2.6594535513,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84771752700018"
-      },
-      "sources": [
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84771752700018"
@@ -1795,7 +1827,9 @@
       "sousType": "Charcuterie / Traiteur",
       "nom": "Boucherie-Charcuterie-Traiteur Chez Gaëtan",
       "nomCommercial": "Boucherie-Charcuterie-Traiteur Chez Gaëtan",
+      "raisonSociale": "GAETAN MARQUANT (CHEZ GAETAN)",
       "adresse": "62123, Beaumetz-lès-Loges",
+      "siret": "80538319700029",
       "implantationCommuneInsee": "62097",
       "implantationCommuneNom": "Beaumetz-lès-Loges",
       "distanceKm": 10.6,
@@ -1817,18 +1851,22 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13006097402"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80538319700029"
         }
       ]
     },
     {
-      "idService": "commerce-prox-62181-sirene-commerce-83854868300039",
+      "idService": "commerce-prox-62181-osm-commerce-62097-carrefour-contact-way-220945989",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "BDSH",
-      "adresse": "9 ROUTE NATIONALE 62123 BEAUMETZ-LES-LOGES",
+      "adresse": "9, 62123, Beaumetz-lès-Loges",
       "siret": "83854868300039",
       "implantationCommuneInsee": "62097",
       "implantationCommuneNom": "Beaumetz-lès-Loges",
@@ -1840,22 +1878,22 @@
         "Su 09:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 08:00-20:00; Su 09:00-13:00",
-      "gestionnaire": "BDSH",
+      "gestionnaire": "Commune de Beaumetz-lès-Loges",
       "collecteur": "commerces",
-      "latitude": 50.24075504270417,
-      "longitude": 2.6576510094143058,
+      "latitude": 50.240785,
+      "longitude": 2.656996,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83854868300039"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/220945989"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83854868300039"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/220945989"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83854868300039"
         }
       ]
     },
@@ -2094,6 +2132,31 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62181-decheterie-de-martinpuich-62561",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Martinpuich",
+      "adresse": "62450 Martinpuich",
+      "implantationCommuneInsee": "62561",
+      "implantationCommuneNom": "Martinpuich",
+      "distanceKm": 11.9,
+      "gestionnaire": "CC du Sud Artois",
+      "collecteur": "decheteries",
+      "latitude": 50.051912,
+      "longitude": 2.767772,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8324841113"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8324841113"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-62181-sirene-commerce-53209801900013",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -2117,31 +2180,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53209801900013"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-62181-decheterie-de-bapaume-62080",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Bapaume",
-      "adresse": "Rte De douai, 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 12.1,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.1094,
-      "longitude": 2.85794,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
@@ -2296,65 +2334,6 @@
       "distanceKm": 12.3,
       "telephone": "03 21 50 58 80",
       "collecteur": "gendarmerie",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62181-agence-france-travail-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail BAPAUME",
-      "adresse": "6 Rue de Douai 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 12.3,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.1018,
-      "longitude": 2.8559,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62181-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-bapaume-62080",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de l'Artois - accueil de Bapaume",
-      "adresse": "36 place Faidherbe 62450 Bapaume",
-      "implantationCommuneInsee": "62080",
-      "implantationCommuneNom": "Bapaume",
-      "distanceKm": 12.3,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
       "latitude": 50.1018,
       "longitude": 2.8559,
       "source": {
@@ -2615,14 +2594,14 @@
       "telephone": "03 21 48 24 76"
     },
     {
-      "idService": "commerce-prox-62181-sirene-commerce-84090855200010",
+      "idService": "commerce-prox-62181-osm-commerce-62099-le-gallia-node-7351156271",
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
       "nom": "Le Gallia",
       "nomCommercial": "Le Gallia",
       "raisonSociale": "GAELLE BOULOGNE (LE GALLIA)",
-      "adresse": "106 PLACE VARLET 62217 BEAURAINS",
+      "adresse": "Voie du Tourmalet, 62217, Beaurains",
       "siret": "84090855200010",
       "implantationCommuneInsee": "62099",
       "implantationCommuneNom": "Beaurains",
@@ -2631,22 +2610,22 @@
         "Mo-Su 07:00-18:00"
       ],
       "horairesTexte": "Mo-Su 07:00-18:00",
-      "gestionnaire": "GAELLE BOULOGNE (LE GALLIA)",
+      "gestionnaire": "Commune de Beaurains",
       "collecteur": "commerces",
-      "latitude": 50.264759629,
-      "longitude": 2.7792827524,
+      "latitude": 50.2647457,
+      "longitude": 2.7793349,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84090855200010"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7351156271"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84090855200010"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/7351156271"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84090855200010"
         }
       ]
     },
@@ -2748,31 +2727,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62181-decheterie-d-ecoust-saint-mein-62285",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Ecoust-saint-mein",
-      "adresse": "Rue de Bullecourt, 62128 Écoust-Saint-Mein",
-      "implantationCommuneInsee": "62285",
-      "implantationCommuneNom": "Écoust-Saint-Mein",
-      "distanceKm": 14.7,
-      "gestionnaire": "SMAV Syndicat Mixte Artois Valorisation",
-      "collecteur": "decheteries",
-      "latitude": 50.1767,
-      "longitude": 2.90248,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62181-sirene-commerce-78961729700021",
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
@@ -2828,8 +2782,9 @@
       "telephone": "03 21 23 30 00",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 23 30 00",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:56.106180+00:00"
         }
       ]
     },

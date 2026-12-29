@@ -10,32 +10,36 @@
   "lon": 3.0206,
   "services": [
     {
-      "idService": "mairie-59462-mairie-phalempin",
+      "idService": "mairie-59462-mairie-de-phalempin",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Phalempin",
-      "adresse": "5 rue Jean-Baptiste-Lebas 59133 Phalempin",
+      "nom": "Mairie de Phalempin",
+      "adresse": "5 Rue Jean-Baptiste Lebas, 59133 Phalempin",
       "implantationCommuneInsee": "59462",
       "implantationCommuneNom": "Phalempin",
       "distanceKm": 0,
       "telephone": "03 20 62 23 40",
       "siteWeb": "https://www.phalempin.fr",
       "horaires": [
-        "Lundi : 08h30 - 12h00 / 13h30 - 17h00",
-        "Mardi : 08h00 - 12h00",
-        "Vendredi : 08h00 - 12h00",
-        "Mercredi au Jeudi : 08h00 - 12h00 / 13h30 - 17h00"
+        "Mo 08:30-12:00,13:30-17:00",
+        "Tu 08:00-12:00",
+        "Fr 08:00-12:00",
+        "We-Th 08:00-12:00,13:30-17:00"
       ],
       "gestionnaire": "Commune de Phalempin",
       "collecteur": "mairies",
-      "latitude": 50.5113,
-      "longitude": 3.0206,
+      "latitude": 50.5182034,
+      "longitude": 3.0178601,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/231415365"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/231415365"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -91,6 +95,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50999395200043"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83406033700013"
         }
       ]
     },
@@ -251,32 +259,6 @@
       ]
     },
     {
-      "idService": "siret:83406033700013",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Molineri",
-      "adresse": "2 RUE GEORGES POMPIDOU 59133 PHALEMPIN",
-      "siret": "83406033700013",
-      "implantationCommuneInsee": "59462",
-      "implantationCommuneNom": "Phalempin",
-      "distanceKm": 0,
-      "gestionnaire": "MOLINERI",
-      "collecteur": "sante",
-      "latitude": 50.5155086330474,
-      "longitude": 3.01074095601758,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83406033700013"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83406033700013"
-        }
-      ]
-    },
-    {
       "idService": "ameli-pharma-59462-pharmacie-brunet-mary-8-rue-du-general-de-gaulle-59133-phalempin",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -302,44 +284,42 @@
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
         {
-          "type": "finess",
-          "id": "590025896",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
-        {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80201678200012"
         }
       ]
     },
     {
-      "idService": "ameli-pharma-59462-pharmacie-druon-11a-rue-jean-baptiste-lebas-59133-phalempin",
+      "idService": "siret:49105731100012",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
       "nom": "Pharmacie Druon",
-      "adresse": "11A RUE JEAN BAPTISTE LEBAS, 59133, Phalempin",
+      "adresse": "11 A RUE JEAN-BAPTISTE LEBAS 59133 PHALEMPIN",
       "siret": "49105731100012",
       "implantationCommuneInsee": "59462",
       "implantationCommuneNom": "Phalempin",
       "distanceKm": 0,
-      "telephone": "03 20 90 30 42",
-      "gestionnaire": "Commune de Phalempin",
+      "gestionnaire": "PHARMACIE DRUON",
       "collecteur": "sante",
-      "latitude": 50.5113,
-      "longitude": 3.0206,
+      "latitude": 50.518433154,
+      "longitude": 3.0187901276,
       "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49105731100012"
       },
       "sources": [
         {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49105731100012"
+        }
+      ],
+      "telephone": "03 20 90 30 42",
+      "phoneSources": [
+        {
+          "telephone": "03 20 90 30 42",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:30:37.592703+00:00"
         }
       ]
     },
@@ -492,28 +472,34 @@
       ]
     },
     {
-      "idService": "osm:node/13644895399",
+      "idService": "siret:43007734700010",
       "categorie": "Commerces de proximité",
-      "type": "charcuterie",
-      "sousType": "Charcuterie / Traiteur",
-      "nom": "Autour des Mets",
-      "nomCommercial": "Autour des Mets",
-      "adresse": "59133, Phalempin",
+      "type": "boucherie",
+      "sousType": "Boucherie",
+      "nom": "BOUCHERIE LUDOVIC MONCHY",
+      "nomCommercial": "Ludovic Monchy",
+      "raisonSociale": "BOUCHERIE LUDOVIC MONCHY",
+      "adresse": "10 RUE JEAN-BAPTISTE LEBAS 59133 PHALEMPIN",
+      "siret": "43007734700010",
       "implantationCommuneInsee": "59462",
       "implantationCommuneNom": "Phalempin",
       "distanceKm": 0,
-      "gestionnaire": "Commune de Phalempin",
+      "gestionnaire": "BOUCHERIE LUDOVIC MONCHY",
       "collecteur": "commerces",
-      "latitude": 50.5169043,
-      "longitude": 3.0181752,
+      "latitude": 50.517871039,
+      "longitude": 3.019127511,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13644895399"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43007734700010"
       },
       "sources": [
         {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43007734700010"
+        },
+        {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13644895399"
+          "url": "https://www.openstreetmap.org/way/185969419"
         }
       ]
     },
@@ -545,14 +531,14 @@
       ]
     },
     {
-      "idService": "siret:79981170800020",
+      "idService": "osm:way/784758022",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "JOUANDIS",
-      "adresse": "47 RUE JEAN-BAPTISTE LEBAS 59133 PHALEMPIN",
+      "adresse": "59133, Phalempin",
       "siret": "79981170800020",
       "implantationCommuneInsee": "59462",
       "implantationCommuneNom": "Phalempin",
@@ -564,22 +550,22 @@
         "Su 08:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 08:00-21:00; Su 08:00-13:00",
-      "gestionnaire": "JOUANDIS",
+      "gestionnaire": "Commune de Phalempin",
       "collecteur": "commerces",
-      "latitude": 50.520834899,
-      "longitude": 3.0204188315,
+      "latitude": 50.5208607,
+      "longitude": 3.020523,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79981170800020"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/784758022"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79981170800020"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/784758022"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79981170800020"
         }
       ]
     },
@@ -665,38 +651,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/185996819"
-        }
-      ]
-    },
-    {
-      "idService": "siret:43007734700010",
-      "categorie": "Commerces de proximité",
-      "type": "boucherie",
-      "sousType": "Boucherie",
-      "nom": "Ludovic Monchy",
-      "nomCommercial": "Ludovic Monchy",
-      "raisonSociale": "BOUCHERIE LUDOVIC MONCHY",
-      "adresse": "10 RUE JEAN-BAPTISTE LEBAS 59133 PHALEMPIN",
-      "siret": "43007734700010",
-      "implantationCommuneInsee": "59462",
-      "implantationCommuneNom": "Phalempin",
-      "distanceKm": 0,
-      "gestionnaire": "BOUCHERIE LUDOVIC MONCHY",
-      "collecteur": "commerces",
-      "latitude": 50.517871039,
-      "longitude": 3.019127511,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43007734700010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43007734700010"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/185969419"
         }
       ]
     },
@@ -877,6 +831,7 @@
       "type": "caviste",
       "sousType": "Caviste",
       "nom": "T.L.S. - AUTOUR DES METS",
+      "nomCommercial": "Autour des Mets",
       "raisonSociale": "T.L.S. - AUTOUR DES METS",
       "adresse": "PL J B COGET 59133 PHALEMPIN",
       "siret": "81205057300011",
@@ -895,6 +850,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81205057300011"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13644895399"
         }
       ]
     },
@@ -958,8 +917,9 @@
       "telephone": "03 20 90 24 58",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 20 90 24 58",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:30:37.813636+00:00"
         }
       ]
     },
@@ -995,8 +955,8 @@
       "phoneSources": [
         {
           "telephone": "03 20 58 08 65",
-          "source": "sirene",
-          "enrichedAt": "2026-12-28T20:28:44.874486+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:30:37.829244+00:00"
         }
       ]
     },
@@ -1152,37 +1112,10 @@
           "type": "finess",
           "id": "590064275",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59462-ameli-pharma-59123-pharmacie-deprez-41b-rue-nationale-59133-camphin-en-carembault",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Deprez",
-      "adresse": "41B RUE NATIONALE, 59133, Camphin-en-Carembault",
-      "implantationCommuneInsee": "59123",
-      "implantationCommuneNom": "Camphin-en-Carembault",
-      "distanceKm": 2.2,
-      "telephone": "03 20 32 08 88",
-      "gestionnaire": "Commune de Camphin-en-Carembault",
-      "collecteur": "sante",
-      "latitude": 50.5091,
-      "longitude": 2.9899,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
+        },
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "finess",
-          "id": "590012514",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
     },
@@ -1191,7 +1124,7 @@
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
-      "nom": "La fille du boulanger",
+      "nom": "LA FILLE DU BOULANGER",
       "nomCommercial": "La fille du boulanger",
       "raisonSociale": "LA FILLE DU BOULANGER",
       "adresse": "6 RUE DU GENERAL DE GAULLE 59133 CAMPHIN-EN-CAREMBAULT",
@@ -1442,8 +1375,9 @@
       "telephone": "03 20 90 37 76",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 20 90 37 76",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:30:37.990199+00:00"
         }
       ]
     },
@@ -1555,6 +1489,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93954514100029"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59145-mediatheque-de-chemy-node-2430214243",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque de Chemy",
+      "adresse": "59147, Chemy",
+      "implantationCommuneInsee": "59145",
+      "implantationCommuneNom": "Chemy",
+      "distanceKm": 2.9,
+      "gestionnaire": "Commune de Chemy",
+      "collecteur": "culture",
+      "latitude": 50.5323697,
+      "longitude": 2.9961853,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2430214243"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2430214243"
         }
       ]
     },
@@ -1724,25 +1683,29 @@
       ]
     },
     {
-      "idService": "sante-prox-59462-sirene-sante-38238547400020",
+      "idService": "sante-prox-59462-osm-sante-59022-dentiste-r-orman-way-180914278",
       "categorie": "Santé",
       "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Raymond Orman",
-      "adresse": "27 RUE JEAN-BAPTISTE COLLETTE 59551 ATTICHES",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dentiste R. Orman",
+      "adresse": "27 Rue Jean-Baptiste Collette, 59551, Attiches",
       "siret": "38238547400020",
       "implantationCommuneInsee": "59022",
       "implantationCommuneNom": "Attiches",
       "distanceKm": 3,
-      "gestionnaire": "RAYMOND ORMAN",
+      "gestionnaire": "Commune de Attiches",
       "collecteur": "sante",
-      "latitude": 50.52174995,
-      "longitude": 3.0592799078,
+      "latitude": 50.5217894,
+      "longitude": 3.0593184,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38238547400020"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/180914278"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/180914278"
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38238547400020"
@@ -1876,6 +1839,7 @@
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
       "nom": "MICHAEL THOMAS",
+      "nomCommercial": "Boulangerie Thomas",
       "raisonSociale": "MICHAEL THOMAS",
       "adresse": "23 RUE JEAN-BAPTISTE COLLETTE 59551 ATTICHES",
       "siret": "42384084200011",
@@ -1894,6 +1858,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42384084200011"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/180914244"
         }
       ]
     },
@@ -1927,28 +1895,27 @@
       ]
     },
     {
-      "idService": "sante-prox-59462-sirene-sante-92250318000023",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Dr. Simon Decque",
-      "adresse": "72 RUE ANATOLE FRANCE 59261 WAHAGNIES",
-      "siret": "92250318000023",
-      "implantationCommuneInsee": "59630",
-      "implantationCommuneNom": "Wahagnies",
+      "idService": "culture-prox-59462-osm-culture-59022-ateller-art-culture-way-180914249",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Ateller Art & Culture",
+      "adresse": "59551, Attiches",
+      "implantationCommuneInsee": "59022",
+      "implantationCommuneNom": "Attiches",
       "distanceKm": 3.1,
-      "gestionnaire": "DR. SIMON DECQUE",
-      "collecteur": "sante",
-      "latitude": 50.4853957741342,
-      "longitude": 3.03825547579867,
+      "gestionnaire": "Commune de Attiches",
+      "collecteur": "culture",
+      "latitude": 50.520902,
+      "longitude": 3.0610699,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92250318000023"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/180914249"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92250318000023"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/180914249"
         }
       ]
     },
@@ -2142,35 +2109,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51121792900013"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59462-caisse-primaire-d-assurance-maladie-cpam-de-lille-douai-accueil-de-seclin-59560",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de Lille-Douai - accueil de Seclin",
-      "adresse": "9 rue Jean Jaurès CCAS 59113 Seclin",
-      "implantationCommuneInsee": "59560",
-      "implantationCommuneNom": "Seclin",
-      "distanceKm": 3.8,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Vendredi : 08h30 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.5453,
-      "longitude": 3.0268,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
         }
       ]
     },
@@ -2446,6 +2384,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59462-osm-culture-59133-mediatheque-saint-exupery-node-8622969989",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Saint-Exupéry",
+      "adresse": "59112, Carnin",
+      "implantationCommuneInsee": "59133",
+      "implantationCommuneNom": "Carnin",
+      "distanceKm": 4.3,
+      "gestionnaire": "Commune de Carnin",
+      "collecteur": "culture",
+      "latitude": 50.5182844,
+      "longitude": 2.9602261,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8622969989"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8622969989"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59462-osm-commerce-59560-la-palette-du-libraire-node-8093369256",
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
@@ -2504,8 +2467,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Le Flash",
-      "nomCommercial": "Le Flash",
+      "nom": "LE FLASH",
+      "nomCommercial": "LE FLASH",
       "raisonSociale": "ODILE HACHE (EI HACHE ODILE)",
       "adresse": "8 RUE GABRIEL PERI 59113 SECLIN",
       "siret": "94809302600011",
@@ -2528,6 +2491,31 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13647907834"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59560-bibliotheque-municipale-jacques-estager-way-125558039",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale Jacques Estager",
+      "adresse": "59113, Seclin",
+      "implantationCommuneInsee": "59560",
+      "implantationCommuneNom": "Seclin",
+      "distanceKm": 4.4,
+      "gestionnaire": "Commune de Seclin",
+      "collecteur": "culture",
+      "latitude": 50.5501905,
+      "longitude": 3.031507,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/125558039"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/125558039"
         }
       ]
     },
@@ -2640,6 +2628,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91931401300013"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59266-mediatheque-jacques-duquesne-node-2278530441",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Jacques Duquesne",
+      "adresse": "59147, Gondecourt",
+      "implantationCommuneInsee": "59266",
+      "implantationCommuneNom": "Gondecourt",
+      "distanceKm": 4.6,
+      "gestionnaire": "Commune de Gondecourt",
+      "collecteur": "culture",
+      "latitude": 50.5465431,
+      "longitude": 2.9858596,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2278530441"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2278530441"
         }
       ]
     },
@@ -2909,32 +2922,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59462-decheterie-de-seclin-59560",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Seclin",
-      "adresse": "Rue De lorival, 59113 Seclin",
-      "implantationCommuneInsee": "59560",
-      "implantationCommuneNom": "Seclin",
-      "distanceKm": 5.4,
-      "telephone": "03 20 16 56 22",
-      "gestionnaire": "Urbaser Seclin",
-      "collecteur": "decheteries",
-      "latitude": 50.5598,
-      "longitude": 3.03154,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-59462-caisse-primaire-d-assurance-maladie-cpam-de-lille-douai-accueil-de-thumeries-59592",
       "categorie": "Service public & France Services",
       "type": "protection_sociale",
@@ -2989,28 +2976,167 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59462-decheterie-de-thumeries-59592",
+      "idService": "culture-prox-59462-osm-culture-59560-fort-de-seclin-node-2541087406",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Fort de Seclin",
+      "adresse": "Chemin du fort, 59113, Seclin",
+      "implantationCommuneInsee": "59560",
+      "implantationCommuneNom": "Seclin",
+      "distanceKm": 5.5,
+      "telephone": "03 20 97 14 18",
+      "siteWeb": "https://www.fortseclin.com//",
+      "gestionnaire": "Commune de Seclin",
+      "collecteur": "culture",
+      "latitude": 50.5560076,
+      "longitude": 3.0533427,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2541087406"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2541087406"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59585-musee-grande-guerre-et-artillerie-relation-21420425",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Grande Guerre et Artillerie",
+      "adresse": "59175, Templemars",
+      "implantationCommuneInsee": "59585",
+      "implantationCommuneNom": "Templemars",
+      "distanceKm": 5.5,
+      "gestionnaire": "Commune de Templemars",
+      "collecteur": "culture",
+      "latitude": 50.5560394,
+      "longitude": 3.0531958,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/relation/21420425"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/relation/21420425"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59005-espace-culturel-henri-delacroix-way-184254868",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Culturel Henri Delacroix",
+      "adresse": "37 Rue du Général de Gaulle, 59251, Allennes-les-Marais",
+      "implantationCommuneInsee": "59005",
+      "implantationCommuneNom": "Allennes-les-Marais",
+      "distanceKm": 5.6,
+      "gestionnaire": "Commune de Allennes-les-Marais",
+      "collecteur": "culture",
+      "latitude": 50.5351921,
+      "longitude": 2.95054,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/184254868"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/184254868"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59462-dechetterie-de-thumeries-59592",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Thumeries",
+      "nom": "Déchetterie de Thumeries",
       "adresse": "Cd N° 8 Route du sucre, 59239 Thumeries",
       "implantationCommuneInsee": "59592",
       "implantationCommuneNom": "Thumeries",
       "distanceKm": 5.7,
       "telephone": "03 20 86 40 41",
-      "gestionnaire": "Sita Nord",
+      "siteWeb": "https://www.pevelecarembault.fr/mon-quotidien/gestion-des-dechets/dechetteries/se-rendre-en-dechetterie",
+      "horaires": [
+        "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45",
+        "Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45",
+        "Su 09:00-11:45",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45; Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45; Su 09:00-11:45; PH off",
+      "gestionnaire": "CC Pévèle-Carembault",
       "collecteur": "decheteries",
-      "latitude": 50.4684,
-      "longitude": 3.0649,
+      "latitude": 50.468475,
+      "longitude": 3.064758,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/933162245"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/933162245"
+        },
+        {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59592-le-foyer-way-110771588",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Le Foyer",
+      "adresse": "59239, Thumeries",
+      "implantationCommuneInsee": "59592",
+      "implantationCommuneNom": "Thumeries",
+      "distanceKm": 5.8,
+      "gestionnaire": "Commune de Thumeries",
+      "collecteur": "culture",
+      "latitude": 50.470969,
+      "longitude": 3.0730155,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110771588"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110771588"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59316-mediatheque-node-12339155102",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "59263, Houplin-Ancoisne",
+      "implantationCommuneInsee": "59316",
+      "implantationCommuneNom": "Houplin-Ancoisne",
+      "distanceKm": 5.8,
+      "gestionnaire": "Commune de Houplin-Ancoisne",
+      "collecteur": "culture",
+      "latitude": 50.5615228,
+      "longitude": 3.0004157,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12339155102"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12339155102"
         }
       ]
     },
@@ -3147,6 +3273,57 @@
       "telephone": "03 20 34 37 44"
     },
     {
+      "idService": "culture-prox-59462-osm-culture-59466-espace-jean-claude-casadesus-way-926649268",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Jean-Claude Casadesus",
+      "adresse": "59710, Pont-à-Marcq",
+      "implantationCommuneInsee": "59466",
+      "implantationCommuneNom": "Pont-à-Marcq",
+      "distanceKm": 6.5,
+      "gestionnaire": "Commune de Pont-à-Marcq",
+      "collecteur": "culture",
+      "latitude": 50.518437,
+      "longitude": 3.1114271,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/926649268"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/926649268"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59462-monomeris-chemicals-59034",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Monomeris Chemicals",
+      "adresse": "8 Rue des Marlières, 59710 Avelin",
+      "implantationCommuneInsee": "59034",
+      "implantationCommuneNom": "Avelin",
+      "distanceKm": 6.6,
+      "siteWeb": "https://monomeris-chemicals.com/",
+      "gestionnaire": "CC Pévèle-Carembault",
+      "collecteur": "decheteries",
+      "latitude": 50.544379,
+      "longitude": 3.098168,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/74415357"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/74415357"
+        }
+      ]
+    },
+    {
       "idService": "secu-prox-59462-brigade-de-gendarmerie-pont-a-marcq-59466",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -3169,6 +3346,37 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59411-salle-des-batailles-node-6396186788",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Salle des Batailles",
+      "adresse": "Rue de l'Abbaye, 59246, Mons-en-Pévèle",
+      "implantationCommuneInsee": "59411",
+      "implantationCommuneNom": "Mons-en-Pévèle",
+      "distanceKm": 6.8,
+      "siteWeb": "https://www.mairie-monsenpevele.fr/salle-bataille.html",
+      "horaires": [
+        "We 14:00-17:00",
+        "Sa-Su 14:00-18:00"
+      ],
+      "horairesTexte": "We 14:00-17:00; Sa-Su 14:00-18:00",
+      "gestionnaire": "Commune de Mons-en-Pévèle",
+      "collecteur": "culture",
+      "latitude": 50.4785245,
+      "longitude": 3.101379,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6396186788"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6396186788"
         }
       ]
     },
@@ -3202,6 +3410,33 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59437-le-petit-musee-node-5525293591",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Le Petit Musée",
+      "adresse": "Hôtel Echevinal, 59139, Noyelles-lès-Seclin",
+      "implantationCommuneInsee": "59437",
+      "implantationCommuneNom": "Noyelles-lès-Seclin",
+      "distanceKm": 7.2,
+      "telephone": "03 20 90 01 75",
+      "siteWeb": "https://noyelles-les-seclin.fr/le-petit-musee",
+      "gestionnaire": "Commune de Noyelles-lès-Seclin",
+      "collecteur": "culture",
+      "latitude": 50.5759033,
+      "longitude": 3.0176033,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5525293591"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5525293591"
         }
       ]
     },
@@ -3435,6 +3670,64 @@
       ]
     },
     {
+      "idService": "culture-prox-59462-osm-culture-59220-les-arcades-node-5525557114",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Les Arcades",
+      "adresse": "16 Rue Kléber, 59155, Faches-Thumesnil",
+      "implantationCommuneInsee": "59220",
+      "implantationCommuneNom": "Faches-Thumesnil",
+      "distanceKm": 9.5,
+      "telephone": "03 20 62 96 96",
+      "siteWeb": "https://www.ville-fachesthumesnil.fr/Temps-libre/Centre-Musical-Les-Arcades",
+      "horaires": [
+        "Mo,Tu,Th,Fr 14:00-18:00",
+        "We 09:00-12:00,14:00-18:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo,Tu,Th,Fr 14:00-18:00; We 09:00-12:00,14:00-18:00; PH off",
+      "gestionnaire": "Commune de Faches-Thumesnil",
+      "collecteur": "culture",
+      "latitude": 50.5893738,
+      "longitude": 3.0759425,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5525557114"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5525557114"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59256-musee-de-la-vie-rurale-way-37126000",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Vie Rurale",
+      "adresse": "59273, Fretin",
+      "implantationCommuneInsee": "59256",
+      "implantationCommuneNom": "Fretin",
+      "distanceKm": 9.5,
+      "gestionnaire": "Commune de Fretin",
+      "collecteur": "culture",
+      "latitude": 50.5572295,
+      "longitude": 3.1334452,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/37126000"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/37126000"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59462-dt-https-data-datatourisme-fr-28-8862cbd1-5c73-3185-8c5e-e179b683d33b",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3508,6 +3801,57 @@
       ]
     },
     {
+      "idService": "culture-prox-59462-osm-culture-59524-la-scene-node-13368194819",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "La Scène",
+      "adresse": "6 Rue de l'Égalité, 59184, Sainghin-en-Weppes",
+      "implantationCommuneInsee": "59524",
+      "implantationCommuneNom": "Sainghin-en-Weppes",
+      "distanceKm": 10.1,
+      "gestionnaire": "Commune de Sainghin-en-Weppes",
+      "collecteur": "culture",
+      "latitude": 50.5627396,
+      "longitude": 2.9030183,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13368194819"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13368194819"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59507-theatre-de-marionnettes-node-7840475568",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre de Marionnettes",
+      "adresse": "59790, Ronchin",
+      "implantationCommuneInsee": "59507",
+      "implantationCommuneNom": "Ronchin",
+      "distanceKm": 10.6,
+      "siteWeb": "https://www.theatremarionnettes.com/",
+      "gestionnaire": "Commune de Ronchin",
+      "collecteur": "culture",
+      "latitude": 50.5954558,
+      "longitude": 3.0922103,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7840475568"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7840475568"
+        }
+      ]
+    },
+    {
       "idService": "culture-prox-59462-sirene-cinema-47844121500066",
       "categorie": "Culture",
       "type": "cinema",
@@ -3530,6 +3874,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47844121500066"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1509641460"
         }
       ]
     },
@@ -3604,6 +3952,31 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78378360800012"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59509-chateau-de-bernicourt-node-619219383",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Château de Bernicourt",
+      "adresse": "59286, Roost-Warendin",
+      "implantationCommuneInsee": "59509",
+      "implantationCommuneNom": "Roost-Warendin",
+      "distanceKm": 11.5,
+      "gestionnaire": "Commune de Roost-Warendin",
+      "collecteur": "culture",
+      "latitude": 50.4228823,
+      "longitude": 3.1035733,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/619219383"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/619219383"
         }
       ]
     },
@@ -3692,25 +4065,67 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59462-decheterie-de-genech-59258",
+      "idService": "culture-prox-59462-osm-culture-59350-musee-numerique-node-13810973374",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée numérique",
+      "adresse": "59000, Lille",
+      "implantationCommuneInsee": "59350",
+      "implantationCommuneNom": "Lille",
+      "distanceKm": 12.9,
+      "siteWeb": "https://maisonsfolie.lille.fr/le-musee-numerique",
+      "horaires": [
+        "We-Su 14:00-19:00"
+      ],
+      "horairesTexte": "We-Su 14:00-19:00",
+      "gestionnaire": "Commune de Lille",
+      "collecteur": "culture",
+      "latitude": 50.6229259,
+      "longitude": 3.0682693,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13810973374"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13810973374"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59462-dechetterie-de-genech-59258",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Genech",
-      "adresse": "Rte De genech, 59242 Genech",
+      "nom": "Déchetterie de Genech",
+      "adresse": "Rue Henri Connynck, 59242 Genech",
       "implantationCommuneInsee": "59258",
       "implantationCommuneNom": "Genech",
       "distanceKm": 13,
-      "telephone": "03 20 59 34 66",
-      "gestionnaire": "Suez Rv Nord Est",
+      "telephone": "09 67 80 34 66",
+      "siteWeb": "https://www.pevelecarembault.fr/mon-quotidien/gestion-des-dechets/dechetteries/se-rendre-en-dechetterie",
+      "horaires": [
+        "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45",
+        "Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45",
+        "Su 09:00-11:45",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45; Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45; Su 09:00-11:45; PH off",
+      "gestionnaire": "Pévèle Carembault",
       "collecteur": "decheteries",
-      "latitude": 50.5338,
-      "longitude": 3.2011,
+      "latitude": 50.533588,
+      "longitude": 3.201049,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/912689394"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/912689394"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -3718,54 +4133,29 @@
       ]
     },
     {
-      "idService": "culture-prox-59462-sirene-cinema-35299876900017",
+      "idService": "culture-prox-59462-osm-culture-59350-l-univers-node-6394318475",
       "categorie": "Culture",
       "type": "cinema",
       "sousType": "Cinéma",
-      "nom": "KINO CINE",
-      "adresse": "UNIVERSITE LILLE III CITE SCIENTIFIQUE 59491 VILLENEUVE D'ASCQ",
-      "siret": "35299876900017",
-      "implantationCommuneInsee": "59009",
-      "implantationCommuneNom": "Villeneuve-d'Ascq",
-      "distanceKm": 13.8,
-      "gestionnaire": "Commune de Villeneuve-d'Ascq",
+      "nom": "L'Univers",
+      "adresse": "59000, Lille",
+      "implantationCommuneInsee": "59350",
+      "implantationCommuneNom": "Lille",
+      "distanceKm": 13.1,
+      "telephone": "03 20 52 73 48",
+      "siteWeb": "https://lunivers.org/",
+      "gestionnaire": "Commune de Lille",
       "collecteur": "culture",
-      "latitude": 50.607634861,
-      "longitude": 3.1442073401,
+      "latitude": 50.6236733,
+      "longitude": 3.0743783,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35299876900017"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6394318475"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35299876900017"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-59462-sirene-cinema-34780600200528",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "UGC CINE CITE VILLENEUVE D'ASCQ",
-      "adresse": "CENTRE COMMERCIAL HERON PARC 21 AVENUE DE L'AVENIR 59650 VILLENEUVE-D'ASCQ",
-      "siret": "34780600200528",
-      "implantationCommuneInsee": "59009",
-      "implantationCommuneNom": "Villeneuve-d'Ascq",
-      "distanceKm": 13.8,
-      "gestionnaire": "Commune de Villeneuve-d'Ascq",
-      "collecteur": "culture",
-      "latitude": 50.615788818,
-      "longitude": 3.1253484635,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34780600200528"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34780600200528"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6394318475"
         }
       ]
     },
@@ -3904,25 +4294,37 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59462-decheterie-d-orchies-59449",
+      "idService": "decheterie-prox-59462-dechetterie-d-orchies-59449",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Orchies",
+      "nom": "Déchetterie d'Orchies",
       "adresse": "Zac De la carriere doree, 59310 Orchies",
       "implantationCommuneInsee": "59449",
       "implantationCommuneNom": "Orchies",
       "distanceKm": 15.6,
       "telephone": "03 20 71 80 24",
+      "siteWeb": "https://www.pevelecarembault.fr/mon-quotidien/gestion-des-dechets/dechetteries/se-rendre-en-dechetterie",
+      "horaires": [
+        "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45",
+        "Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45",
+        "Su 09:00-11:45",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Sep Mo-Sa 09:00-11:45,13:00-18:45; Oct-Mar Mo-Sa 09:00-11:45,13:00-16:45; Su 09:00-11:45; PH off",
       "gestionnaire": "Valdec",
       "collecteur": "decheteries",
-      "latitude": 50.4786,
-      "longitude": 3.23539,
+      "latitude": 50.478588,
+      "longitude": 3.235377,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/291819052"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/291819052"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -4195,6 +4597,56 @@
         }
       ],
       "telephone": "03 59 57 94 00"
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59105-maison-de-la-colombophilie-et-du-patrimoine-local-way-110612051",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison de la colombophilie et du patrimoine local",
+      "adresse": "59870, Bouvignies",
+      "implantationCommuneInsee": "59105",
+      "implantationCommuneNom": "Bouvignies",
+      "distanceKm": 18,
+      "gestionnaire": "Commune de Bouvignies",
+      "collecteur": "culture",
+      "latitude": 50.4343455,
+      "longitude": 3.2447865,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110612051"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110612051"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59462-osm-culture-59299-maison-du-patrimoine-et-d-histoire-locale-node-14183687256",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison du Patrimoine et d’Histoire Locale",
+      "adresse": "59510, Hem",
+      "implantationCommuneInsee": "59299",
+      "implantationCommuneNom": "Hem",
+      "distanceKm": 19.6,
+      "gestionnaire": "Commune de Hem",
+      "collecteur": "culture",
+      "latitude": 50.6525556,
+      "longitude": 3.1859344,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14183687256"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14183687256"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-59462-dt-https-data-datatourisme-fr-28-dfa296fb-ba3e-370a-adbd-084f6c88a2af",

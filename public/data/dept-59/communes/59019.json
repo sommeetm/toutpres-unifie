@@ -10,33 +10,37 @@
   "lon": 3.5385,
   "services": [
     {
-      "idService": "mairie-59019-mairie-artres",
+      "idService": "mairie-59019-mairie-d-artres",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Artres",
-      "adresse": "7 rue de la Fabrique 59269 Artres",
+      "nom": "Mairie d'Artres",
+      "adresse": "7 Rue de la Fabrique, 59269 Artres",
       "implantationCommuneInsee": "59019",
       "implantationCommuneNom": "Artres",
       "distanceKm": 0,
       "telephone": "03 27 27 14 17",
       "siteWeb": "https://www.artres.fr/",
       "horaires": [
-        "Lundi : 09h00 - 11h30 / 15h00 - 17h00",
-        "Mardi : 09h00 - 11h30",
-        "Mercredi : 09h00 - 11h30 / 15h00 - 17h00",
-        "Jeudi : 09h00 - 11h30",
-        "Vendredi : 09h00 - 11h30 / 15h00 - 17h00"
+        "Mo 09:00-11:00,15:00-18:00",
+        "Tu 09:00-11:00",
+        "We 09:00-11:00,15:00-17:00",
+        "Th 09:00-11:30",
+        "Fr 09:00-11:30,15:00-17:00"
       ],
       "gestionnaire": "Commune de Artres",
       "collecteur": "mairies",
-      "latitude": 50.2961,
-      "longitude": 3.5385,
+      "latitude": 50.29428,
+      "longitude": 3.541105,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/149201569"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/149201569"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -92,29 +96,7 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "finess:590010112",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Stas-Letient",
-      "adresse": "16 Rue du Marronnier, 59269, Artres",
-      "implantationCommuneInsee": "59019",
-      "implantationCommuneNom": "Artres",
-      "distanceKm": 0,
-      "telephone": "03 27 27 04 52",
-      "gestionnaire": "Commune de Artres",
-      "collecteur": "sante",
-      "latitude": 50.2961,
-      "longitude": 3.5385,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
+        },
         {
           "type": "finess",
           "id": "590010112",
@@ -363,32 +345,6 @@
       ]
     },
     {
-      "idService": "sante-prox-59019-ameli-cabinet-59221-59221-1-edmond-guillaume",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr MARIA-ELENA JUCAN (Médecin Généraliste)",
-      "adresse": "1 RUE EDMOND GUILLAUME, 59300, Famars",
-      "implantationCommuneInsee": "59221",
-      "implantationCommuneNom": "Famars",
-      "distanceKm": 1.7,
-      "telephone": "03 27 27 00 27",
-      "gestionnaire": "Commune de Famars",
-      "collecteur": "sante",
-      "latitude": 50.3089,
-      "longitude": 3.5261,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "decheterie-prox-59019-decheterie-de-maing-59369",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -411,6 +367,44 @@
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59019-dechetterie-de-maing-59221",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Maing",
+      "adresse": "59300 Famars",
+      "implantationCommuneInsee": "59221",
+      "implantationCommuneNom": "Famars",
+      "distanceKm": 1.7,
+      "telephone": "03 27 41 20 76",
+      "siteWeb": "https://www.valenciennes-metropole.fr/competences/developpement-durable/dechets/dechetteries/",
+      "horaires": [
+        "Apr-Sep Mo 13:00-18:00",
+        "Apr-Sep Tu-Fr 09:00-12:00,13:00-18:00",
+        "Apr-Sep Sa 09:00-18:00",
+        "Oct-Mar Mo 13:00-17:00",
+        "Oct-Mar Tu-Fr 09:00-12:00,13:00-17:00",
+        "Oct-Mar Sa 09:00-17:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Sep Mo 13:00-18:00; Apr-Sep Tu-Fr 09:00-12:00,13:00-18:00; Apr-Sep Sa 09:00-18:00; Oct-Mar Mo 13:00-17:00; Oct-Mar Tu-Fr 09:00-12:00,13:00-17:00; Oct-Mar Sa 09:00-17:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "Communauté d'agglomération Valenciennes Métropole",
+      "collecteur": "decheteries",
+      "latitude": 50.300511,
+      "longitude": 3.516062,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/198373293"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/198373293"
         }
       ]
     },
@@ -518,6 +512,37 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35217478300022"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59019-osm-culture-59221-bibliotheque-pmi-node-618922992",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque PMI",
+      "adresse": "59300, Famars",
+      "implantationCommuneInsee": "59221",
+      "implantationCommuneNom": "Famars",
+      "distanceKm": 2.3,
+      "horaires": [
+        "We 14:00-16:00",
+        "Sa 14:00-15:30",
+        "Su 10:45-12:00"
+      ],
+      "horairesTexte": "We 14:00-16:00; Sa 14:00-15:30;Su 10:45-12:00",
+      "gestionnaire": "Commune de Famars",
+      "collecteur": "culture",
+      "latitude": 50.3129,
+      "longitude": 3.5189634,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/618922992"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/618922992"
         }
       ]
     },
@@ -868,14 +893,14 @@
       ]
     },
     {
-      "idService": "commerce-prox-59019-sirene-commerce-10245693600016",
+      "idService": "commerce-prox-59019-osm-commerce-59221-carrefour-contact-node-639969107",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "DLS CONTACT",
-      "adresse": "37 T RUE ROGER SALENGRO 59300 FAMARS",
+      "adresse": "37 Rue Roger Salengro, 59300, Famars",
       "siret": "10245693600016",
       "implantationCommuneInsee": "59221",
       "implantationCommuneNom": "Famars",
@@ -887,22 +912,22 @@
         "Su 09:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 08:00-20:00; Su 09:00-13:00",
-      "gestionnaire": "DLS CONTACT",
+      "gestionnaire": "Commune de Famars",
       "collecteur": "commerces",
-      "latitude": 50.3203356774003,
-      "longitude": 3.51906173406534,
+      "latitude": 50.320051,
+      "longitude": 3.5187311,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10245693600016"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/639969107"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10245693600016"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/639969107"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10245693600016"
         }
       ]
     },
@@ -964,37 +989,6 @@
       ]
     },
     {
-      "idService": "sante-prox-59019-ameli-pharma-59032-pharmacie-bourgmayer-avenue-henri-matisse-59300-aulnoy-lez-valenciennes",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Bourgmayer",
-      "adresse": "AVENUE HENRI MATISSE, 59300, Aulnoy-lez-Valenciennes",
-      "implantationCommuneInsee": "59032",
-      "implantationCommuneNom": "Aulnoy-lez-Valenciennes",
-      "distanceKm": 3.2,
-      "telephone": "03 27 21 47 00",
-      "gestionnaire": "Commune de Aulnoy-lez-Valenciennes",
-      "collecteur": "sante",
-      "latitude": 50.3246,
-      "longitude": 3.5362,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "finess",
-          "id": "590010393",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-59019-finess-590000659",
       "categorie": "Santé",
       "type": "hopital",
@@ -1018,6 +1012,10 @@
           "type": "finess",
           "id": "590000659",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1104,38 +1102,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-59019-sirene-commerce-31060356800059",
-      "categorie": "Commerces de proximité",
-      "type": "boucherie",
-      "sousType": "Boucherie",
-      "nom": "Boucherie Michel Lesnes",
-      "nomCommercial": "Boucherie Michel Lesnes",
-      "raisonSociale": "ETABLISSEMENTS MICHEL LESNES",
-      "adresse": "5 PLACE DE LA LIBERATION RUE HENRI BARBUSSE 59990 PRESEAU",
-      "siret": "31060356800059",
-      "implantationCommuneInsee": "59471",
-      "implantationCommuneNom": "Préseau",
-      "distanceKm": 3.3,
-      "gestionnaire": "ETABLISSEMENTS MICHEL LESNES",
-      "collecteur": "commerces",
-      "latitude": 50.314386264,
-      "longitude": 3.5747894156,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31060356800059"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31060356800059"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13051920367"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-59019-sirene-commerce-83474021900011",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
@@ -1160,6 +1126,38 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83474021900011"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59019-sirene-commerce-31060356800059",
+      "categorie": "Commerces de proximité",
+      "type": "boucherie",
+      "sousType": "Boucherie",
+      "nom": "ETABLISSEMENTS MICHEL LESNES",
+      "nomCommercial": "Boucherie Michel Lesnes",
+      "raisonSociale": "ETABLISSEMENTS MICHEL LESNES",
+      "adresse": "5 PLACE DE LA LIBERATION RUE HENRI BARBUSSE 59990 PRESEAU",
+      "siret": "31060356800059",
+      "implantationCommuneInsee": "59471",
+      "implantationCommuneNom": "Préseau",
+      "distanceKm": 3.3,
+      "gestionnaire": "ETABLISSEMENTS MICHEL LESNES",
+      "collecteur": "commerces",
+      "latitude": 50.314386264,
+      "longitude": 3.5747894156,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31060356800059"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31060356800059"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13051920367"
         }
       ]
     },
@@ -1273,6 +1271,60 @@
       ]
     },
     {
+      "idService": "culture-prox-59019-osm-culture-59032-clj3-e14-node-11794179393",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "CLJ3-E14",
+      "adresse": "59300, Aulnoy-lez-Valenciennes",
+      "implantationCommuneInsee": "59032",
+      "implantationCommuneNom": "Aulnoy-lez-Valenciennes",
+      "distanceKm": 3.6,
+      "gestionnaire": "Commune de Aulnoy-lez-Valenciennes",
+      "collecteur": "culture",
+      "latitude": 50.3243186,
+      "longitude": 3.5150057,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11794179393"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11794179393"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59019-osm-culture-59606-bu-du-mont-houy-bat-josquin-des-pres-relation-2506816",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "BU du Mont Houy (Bât. Josquin des prés)",
+      "adresse": "Campus du Mont Houy, 59313, Valenciennes",
+      "implantationCommuneInsee": "59606",
+      "implantationCommuneNom": "Valenciennes",
+      "distanceKm": 3.8,
+      "horaires": [
+        "Mo-Th 08:00-20:00, Fr 08:00-19:00, Sa 08:00-13:00"
+      ],
+      "horairesTexte": "Mo-Th 08:00-20:00, Fr 08:00-19:00, Sa 08:00-13:00",
+      "gestionnaire": "Commune de Valenciennes",
+      "collecteur": "culture",
+      "latitude": 50.326031,
+      "longitude": 3.5137955,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/relation/2506816"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/relation/2506816"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59019-osm-commerce-59032-les-maitres-gourmets-node-4405902989",
       "categorie": "Commerces de proximité",
       "type": "boucherie",
@@ -1358,8 +1410,34 @@
       "telephone": "03 74 95 43 20",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 74 95 43 20",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:21:23.288846+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59019-osm-culture-59032-mediatheque-francois-rabelais-node-7687671953",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque François Rabelais",
+      "adresse": "59300, Aulnoy-lez-Valenciennes",
+      "implantationCommuneInsee": "59032",
+      "implantationCommuneNom": "Aulnoy-lez-Valenciennes",
+      "distanceKm": 4.1,
+      "gestionnaire": "Commune de Aulnoy-lez-Valenciennes",
+      "collecteur": "culture",
+      "latitude": 50.3311637,
+      "longitude": 3.5221119,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7687671953"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7687671953"
         }
       ]
     },
@@ -1498,6 +1576,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85174241100024"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85174870700029"
         }
       ]
     },
@@ -1565,8 +1647,8 @@
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
       "sousType": "Tabac / Presse",
-      "nom": "Le Chiquito",
-      "nomCommercial": "Le Chiquito",
+      "nom": "LE CHIQUITO",
+      "nomCommercial": "LE CHIQUITO",
       "raisonSociale": "BOUCAUT",
       "adresse": "147 AV LIBERATION 2 SEPTEMBRE 1944 59300 AULNOY-LEZ-VALENCIENNES",
       "siret": "89811388100012",
@@ -1671,6 +1753,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59019-osm-culture-59603-mediatheque-gustave-ansart-way-175381735",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Gustave Ansart",
+      "adresse": "59125, Trith-Saint-Léger",
+      "implantationCommuneInsee": "59603",
+      "implantationCommuneNom": "Trith-Saint-Léger",
+      "distanceKm": 5,
+      "gestionnaire": "Commune de Trith-Saint-Léger",
+      "collecteur": "culture",
+      "latitude": 50.3236539,
+      "longitude": 3.4836604,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/175381735"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/175381735"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59019-dt-https-data-datatourisme-fr-28-b2abaf4d-eaa4-35ee-9f2f-9b81427b83f8",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -1768,6 +1875,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44456712700220"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59019-osm-culture-59032-pathe-valenciennes-way-202013246",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Pathé Valenciennes",
+      "adresse": "59300, Aulnoy-lez-Valenciennes",
+      "implantationCommuneInsee": "59032",
+      "implantationCommuneNom": "Aulnoy-lez-Valenciennes",
+      "distanceKm": 5.2,
+      "siteWeb": "https://www.pathe.fr/cinemas/cinema-pathe-valenciennes",
+      "gestionnaire": "Commune de Aulnoy-lez-Valenciennes",
+      "collecteur": "culture",
+      "latitude": 50.3404402,
+      "longitude": 3.5157786,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/202013246"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/202013246"
         }
       ]
     },
@@ -1979,31 +2112,6 @@
       ]
     },
     {
-      "idService": "secu-prox-59019-police-municipale-marly-59383",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Marly",
-      "adresse": "79 avenue Henri-Barbusse 59770 Marly",
-      "implantationCommuneInsee": "59383",
-      "implantationCommuneNom": "Marly",
-      "distanceKm": 5.6,
-      "telephone": "03 27 45 65 45",
-      "collecteur": "gendarmerie",
-      "latitude": 50.3464,
-      "longitude": 3.5477,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-59019-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-marly-59383",
       "categorie": "Service public & France Services",
       "type": "emploi",
@@ -2062,8 +2170,9 @@
       "telephone": "03 27 46 82 64",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 27 46 82 64",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:21:23.560252+00:00"
         }
       ]
     },
@@ -2100,6 +2209,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59019-osm-culture-59407-bibliotheque-node-2533324894",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "Rue d'en Haut, 59224, Monchaux-sur-Écaillon",
+      "implantationCommuneInsee": "59407",
+      "implantationCommuneNom": "Monchaux-sur-Écaillon",
+      "distanceKm": 5.9,
+      "gestionnaire": "Commune de Monchaux-sur-Écaillon",
+      "collecteur": "culture",
+      "latitude": 50.2855079,
+      "longitude": 3.4576454,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2533324894"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2533324894"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-59019-10883A-59383",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -2129,6 +2263,32 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59019-osm-culture-59383-bar-a-rire-node-13307905070",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Bar à rire",
+      "adresse": "8 Rue Jean Jaurès, 59770, Marly",
+      "implantationCommuneInsee": "59383",
+      "implantationCommuneNom": "Marly",
+      "distanceKm": 6.1,
+      "siteWeb": "https://www.bar-a-rire.fr/",
+      "gestionnaire": "Commune de Marly",
+      "collecteur": "culture",
+      "latitude": 50.3505091,
+      "longitude": 3.5381607,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13307905070"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13307905070"
         }
       ]
     },
@@ -2207,6 +2367,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59019-osm-culture-59606-l-h-de-siege-way-110104883",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "L'H de Siège",
+      "adresse": "59300, Valenciennes",
+      "implantationCommuneInsee": "59606",
+      "implantationCommuneNom": "Valenciennes",
+      "distanceKm": 6.3,
+      "gestionnaire": "Commune de Valenciennes",
+      "collecteur": "culture",
+      "latitude": 50.3519535,
+      "longitude": 3.5207105,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110104883"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110104883"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59019-dt-https-data-datatourisme-fr-28-1359786f-c8dc-3b8a-8a91-7f7496cdbc34",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2249,6 +2434,31 @@
           "id": "93311105600018",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93311105600018",
           "dateConsultation": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59019-osm-culture-59606-l-espace-des-createurs-node-12999228870",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "L'Espace des Créateurs",
+      "adresse": "59300, Valenciennes",
+      "implantationCommuneInsee": "59606",
+      "implantationCommuneNom": "Valenciennes",
+      "distanceKm": 6.7,
+      "gestionnaire": "Commune de Valenciennes",
+      "collecteur": "culture",
+      "latitude": 50.35561,
+      "longitude": 3.5274314,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12999228870"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12999228870"
         }
       ]
     },
@@ -2387,7 +2597,7 @@
       "categorie": "Commerces de proximité",
       "type": "fromagerie",
       "sousType": "Fromagerie / Crémerie",
-      "nom": "Fromagerie Henri Haesaert",
+      "nom": "FROMAGERIE HAESAERT VALENCIENNES",
       "nomCommercial": "Fromagerie Henri Haesaert",
       "raisonSociale": "FROMAGERIE HAESAERT VALENCIENNES",
       "adresse": "81 RUE DU QUESNOY 59300 VALENCIENNES",
@@ -2441,6 +2651,33 @@
       ]
     },
     {
+      "idService": "culture-prox-59019-osm-culture-59606-musee-des-beaux-arts-way-1278585190",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée des Beaux-Arts",
+      "adresse": "59300, Valenciennes",
+      "implantationCommuneInsee": "59606",
+      "implantationCommuneNom": "Valenciennes",
+      "distanceKm": 6.9,
+      "telephone": "03 27 22 57 20",
+      "siteWeb": "https://musee.valenciennes.fr/",
+      "gestionnaire": "Commune de Valenciennes",
+      "collecteur": "culture",
+      "latitude": 50.3576145,
+      "longitude": 3.5308385,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1278585190"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1278585190"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59019-dt-https-data-datatourisme-fr-28-1e2f4932-370c-33aa-b440-36ebb0c48370",
       "categorie": "Tourisme",
       "family": "information",
@@ -2489,6 +2726,31 @@
       "telephone": "03 27 28 89 10"
     },
     {
+      "idService": "decheterie-prox-59019-decheterie-de-valenciennes-59606",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Valenciennes",
+      "adresse": "59300 Valenciennes",
+      "implantationCommuneInsee": "59606",
+      "implantationCommuneNom": "Valenciennes",
+      "distanceKm": 7,
+      "gestionnaire": "CA Valenciennes Métropole",
+      "collecteur": "decheteries",
+      "latitude": 50.357415,
+      "longitude": 3.516801,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5787850495"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5787850495"
+        }
+      ]
+    },
+    {
       "idService": "culture-prox-59019-sirene-cinema-84088859800025",
       "categorie": "Culture",
       "type": "cinema",
@@ -2511,6 +2773,67 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84088859800025"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59019-osm-culture-59606-auditorium-saint-nicolas-way-110103445",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Auditorium Saint-Nicolas",
+      "adresse": "59300, Valenciennes",
+      "implantationCommuneInsee": "59606",
+      "implantationCommuneNom": "Valenciennes",
+      "distanceKm": 7.2,
+      "gestionnaire": "Commune de Valenciennes",
+      "collecteur": "culture",
+      "latitude": 50.359711,
+      "longitude": 3.519908,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110103445"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110103445"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59019-osm-culture-59606-mediatheque-simone-veil-node-2027147825",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Simone Veil",
+      "adresse": "4 Rue Ferrand, 59300, Valenciennes",
+      "implantationCommuneInsee": "59606",
+      "implantationCommuneNom": "Valenciennes",
+      "distanceKm": 7.2,
+      "telephone": "03 27 22 57 00",
+      "siteWeb": "https://myriade.valenciennes-metropole.fr/accueil/valenciennes_mediatheque",
+      "horaires": [
+        "Tu 14:00-18:30",
+        "We 10:00-18:30",
+        "Th 14:00-18:30",
+        "Fr 10:00-18:30",
+        "Sa 10:00-18:00",
+        "PH off"
+      ],
+      "horairesTexte": "Tu 14:00-18:30; We 10:00-18:30; Th 14:00-18:30; Fr 10:00-18:30; Sa 10:00-18:00; PH off",
+      "gestionnaire": "Commune de Valenciennes",
+      "collecteur": "culture",
+      "latitude": 50.3597894,
+      "longitude": 3.5194841,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2027147825"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2027147825"
         }
       ]
     },
@@ -2609,6 +2932,39 @@
         }
       ],
       "telephone": "08 91 70 52 37"
+    },
+    {
+      "idService": "culture-prox-59019-osm-culture-59606-centre-culturel-l-odyssee-way-942976349",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Équipement culturel",
+      "nom": "Centre Culturel L'Odyssée",
+      "adresse": "180 Rue Lomprez, 59300, Valenciennes",
+      "implantationCommuneInsee": "59606",
+      "implantationCommuneNom": "Valenciennes",
+      "distanceKm": 7.4,
+      "telephone": "03 27 22 46 60",
+      "siteWeb": "https://myriade.valenciennes-metropole.fr/accueil/valenciennes_odyssee",
+      "horaires": [
+        "Tu,Th,Fr 15:00-18:00",
+        "We 10:00-12:00,14:00-18:00",
+        "Sa 14:00-18:00"
+      ],
+      "horairesTexte": "Tu,Th,Fr 15:00-18:00; We 10:00-12:00,14:00-18:00; Sa 14:00-18:00",
+      "gestionnaire": "Commune de Valenciennes",
+      "collecteur": "culture",
+      "latitude": 50.3542556,
+      "longitude": 3.4890659,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/942976349"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/942976349"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-59019-dt-https-data-datatourisme-fr-28-491a7805-3b5f-3485-a031-0c3ed985f6f4",
@@ -2745,7 +3101,7 @@
         {
           "telephone": "03 27 14 67 00",
           "source": "service_public",
-          "enrichedAt": "2026-12-28T20:28:40.218022+00:00"
+          "enrichedAt": "2026-12-29T00:21:23.765406+00:00"
         }
       ]
     },
@@ -2808,105 +3164,112 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59019-decheterie-d-herin-59515",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Hérin",
-      "adresse": "Za De l aerodrome ouest Rue louise de bettignies, 59220 Rouvignies",
-      "implantationCommuneInsee": "59515",
-      "implantationCommuneNom": "Rouvignies",
-      "distanceKm": 8.2,
-      "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
-      "collecteur": "decheteries",
-      "latitude": 50.3421,
-      "longitude": 3.4484,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-59019-osm-commerce-59544-le-bercail-node-14177661457",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "Le Bercail",
-      "nomCommercial": "Le Bercail",
-      "adresse": "59880, Saint-Saulve",
-      "implantationCommuneInsee": "59544",
-      "implantationCommuneNom": "Saint-Saulve",
-      "distanceKm": 8.4,
-      "gestionnaire": "Commune de Saint-Saulve",
-      "collecteur": "commerces",
-      "latitude": 50.3705905,
-      "longitude": 3.5555934,
+      "idService": "culture-prox-59019-osm-culture-59481-new-zealand-liberation-museum-te-arawhata-way-85272273",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "New Zealand Liberation Museum – Te Arawhata",
+      "adresse": "59530, Le Quesnoy",
+      "implantationCommuneInsee": "59481",
+      "implantationCommuneNom": "Le Quesnoy",
+      "distanceKm": 8.7,
+      "siteWeb": "https://nzmmtlq.nz/",
+      "gestionnaire": "Commune de Le Quesnoy",
+      "collecteur": "culture",
+      "latitude": 50.2484056,
+      "longitude": 3.6353599,
       "source": {
         "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14177661457"
+        "url": "https://www.openstreetmap.org/way/85272273"
       },
       "sources": [
         {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/14177661457"
+          "url": "https://www.openstreetmap.org/way/85272273"
         }
       ]
     },
     {
-      "idService": "decheterie-prox-59019-decheterie-de-valenciennes-59606",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Valenciennes",
-      "adresse": "Rue De la bleue du nord, 59300 Valenciennes",
-      "implantationCommuneInsee": "59606",
-      "implantationCommuneNom": "Valenciennes",
+      "idService": "culture-prox-59019-osm-culture-59014-musee-theophile-jouglet-way-194761903",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Théophile Jouglet",
+      "adresse": "215 Avenue Anatole France, 59410, Anzin",
+      "implantationCommuneInsee": "59014",
+      "implantationCommuneNom": "Anzin",
       "distanceKm": 8.8,
-      "telephone": "03 27 33 64 11",
-      "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
-      "collecteur": "decheteries",
-      "latitude": 50.375,
-      "longitude": 3.54118,
+      "telephone": "03 27 28 21 00",
+      "horaires": [
+        "closed"
+      ],
+      "horairesTexte": "closed",
+      "gestionnaire": "Commune de Anzin",
+      "collecteur": "culture",
+      "latitude": 50.372247,
+      "longitude": 3.502381,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/194761903"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/194761903"
         }
       ]
     },
     {
-      "idService": "decheterie-prox-59019-decheterie-de-beuvrages-59079",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Beuvrages",
-      "adresse": "Rue Rubert fuge, 59192 Beuvrages",
-      "implantationCommuneInsee": "59079",
-      "implantationCommuneNom": "Beuvrages",
-      "distanceKm": 10.6,
-      "telephone": "03 27 46 70 87",
-      "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
-      "collecteur": "decheteries",
-      "latitude": 50.3894,
-      "longitude": 3.511,
+      "idService": "culture-prox-59019-osm-culture-59179-l-imaginaire-node-7660689968",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "L'Imaginaire",
+      "adresse": "Place Paul Éluard, 59282, Douchy-les-Mines",
+      "implantationCommuneInsee": "59179",
+      "implantationCommuneNom": "Douchy-les-Mines",
+      "distanceKm": 10.4,
+      "telephone": "03 27 22 25 20",
+      "siteWeb": "https://imaginaire-douchy.fr/mot/cinema",
+      "gestionnaire": "Commune de Douchy-les-Mines",
+      "collecteur": "culture",
+      "latitude": 50.2999064,
+      "longitude": 3.3915192,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7660689968"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7660689968"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59019-osm-culture-59172-musee-municipal-de-denain-way-194403840",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Municipal de Denain",
+      "adresse": "9 Place Wilson, 59220, Denain",
+      "implantationCommuneInsee": "59172",
+      "implantationCommuneNom": "Denain",
+      "distanceKm": 10.4,
+      "telephone": "03 27 24 52 71",
+      "siteWeb": "http://www.denain-musee.fr/",
+      "gestionnaire": "Commune de Denain",
+      "collecteur": "culture",
+      "latitude": 50.3273633,
+      "longitude": 3.399999,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/194403840"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/194403840"
         }
       ]
     },
@@ -2946,32 +3309,6 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2021-10-06"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-59019-sirene-cinema-75150635300026",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "MEGARAMA",
-      "adresse": "RUE VILLARS 59220 DENAIN",
-      "siret": "75150635300026",
-      "implantationCommuneInsee": "59172",
-      "implantationCommuneNom": "Denain",
-      "distanceKm": 11.3,
-      "gestionnaire": "Commune de Denain",
-      "collecteur": "culture",
-      "latitude": 50.325537848,
-      "longitude": 3.3867068359,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75150635300026"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75150635300026"
         }
       ]
     },
@@ -3111,6 +3448,33 @@
       ]
     },
     {
+      "idService": "culture-prox-59019-osm-culture-59205-musee-de-la-mine-et-des-traditions-populaires-node-1719221067",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la mine et des traditions populaires",
+      "adresse": "59124, Escaudain",
+      "implantationCommuneInsee": "59205",
+      "implantationCommuneNom": "Escaudain",
+      "distanceKm": 14.4,
+      "telephone": "03 27 32 12 40",
+      "siteWeb": "https://escaudain.fr/index.php/culture-et-loisirs/associations-culturelles/85-musee",
+      "gestionnaire": "Commune de Escaudain",
+      "collecteur": "culture",
+      "latitude": 50.3330601,
+      "longitude": 3.3443559,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1719221067"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1719221067"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59019-dt-https-data-datatourisme-fr-28-dfa296fb-ba3e-370a-adbd-084f6c88a2af",
       "categorie": "Tourisme",
       "family": "nature",
@@ -3147,54 +3511,6 @@
           "dateMiseAJour": "2024-11-25"
         }
       ]
-    },
-    {
-      "idService": "tourisme-prox-59019-dt-https-data-datatourisme-fr-28-8617f25d-15dc-38f0-8939-09039f1b1d9f",
-      "categorie": "Tourisme",
-      "family": "nature",
-      "type": "site_naturel",
-      "sousType": "Site naturel",
-      "nom": "|JMZH| Visite guidée : Thermes et lisière de forêt",
-      "nomCommercial": "|Festival de l'Oiseau| Visite guidée : Thermes et lisière de forêt",
-      "nomVerifie": true,
-      "description": "Partez à la découverte du quartier thermal de Saint-Amand-les-Eaux et de son environnement naturel lors d'une visite guidée mêlant patrimoine et nature. Cette visite vous propose un éclairage historique sur les Thermes, l'usine d'emboutaillage et le quartier thermal. Le parcours se poursuit en lisière de forêt pour découvrir la forêt domaniale, ainsi que sa faune et sa flore. Visite exclusivement en extérieur (sans accès aux Thermes ni à l'usine d'embouteillage). Prévoir des chaussures adaptées.",
-      "adresse": "1303 Route la Fontaine Bouillon",
-      "implantationCommuneInsee": "59526",
-      "implantationCommuneNom": "Saint-Amand-les-Eaux",
-      "distanceKm": 17,
-      "siteWeb": null,
-      "statutActivite": "ouvert",
-      "niveauConfiance": "elevee",
-      "dateDerniereVerification": "2026-12-28",
-      "collecteur": "tourisme",
-      "latitude": 50.4440843,
-      "longitude": 3.4775452,
-      "source": {
-        "type": "datatourisme",
-        "id": "https://data.datatourisme.fr/28/8617f25d-15dc-38f0-8939-09039f1b1d9f",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
-        "dateConsultation": "2026-12-28",
-        "dateMiseAJour": "2023-05-25"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "id": "https://data.datatourisme.fr/28/8617f25d-15dc-38f0-8939-09039f1b1d9f",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
-          "dateConsultation": "2026-12-28",
-          "dateMiseAJour": "2023-05-25"
-        },
-        {
-          "type": "datatourisme-api",
-          "id": "d8b6423a-ef68-34cf-817e-9dcc2a090e5a",
-          "url": "https://data.datatourisme.fr/28/8617f25d-15dc-38f0-8939-09039f1b1d9f",
-          "champ": "telephone",
-          "confiance": "moyenne",
-          "methode": "nom+distance<=150m",
-          "dateConsultation": "2026-12-28"
-        }
-      ],
-      "telephone": "03 27 48 39 65"
     },
     {
       "idService": "tourisme-prox-59019-dt-https-data-datatourisme-fr-28-0003796a-16b6-383b-bdc9-f29386716b7f",
@@ -3271,6 +3587,13 @@
           "dateMiseAJour": "2026-12-10"
         },
         {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/8617f25d-15dc-38f0-8939-09039f1b1d9f",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261228-035017/datatourisme-product.csv",
+          "dateConsultation": "2026-12-28",
+          "dateMiseAJour": "2023-05-25"
+        },
+        {
           "type": "datatourisme-api",
           "id": "e01b1582-38eb-3cc8-b6dc-acd70cf4b6f7",
           "url": "https://data.datatourisme.fr/28/c4ca599b-1522-3480-b6b2-18c8afdef46b",
@@ -3281,32 +3604,6 @@
         }
       ],
       "telephone": "03 27 48 39 65"
-    },
-    {
-      "idService": "culture-prox-59019-sirene-cinema-84088859800017",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "CINE VALENCIENNES",
-      "adresse": "RUE MONT DES BRUYERES 59230 SAINT-AMAND-LES-EAUX",
-      "siret": "84088859800017",
-      "implantationCommuneInsee": "59526",
-      "implantationCommuneNom": "Saint-Amand-les-Eaux",
-      "distanceKm": 17.1,
-      "gestionnaire": "Commune de Saint-Amand-les-Eaux",
-      "collecteur": "culture",
-      "latitude": 50.437476958,
-      "longitude": 3.4419118578,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84088859800017"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84088859800017"
-        }
-      ]
     },
     {
       "idService": "tourisme-prox-59019-dt-https-data-datatourisme-fr-28-371c94f7-a08a-3c28-aa73-266ac3fbaa68",

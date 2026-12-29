@@ -10,6 +10,33 @@
   "lon": 1.8726,
   "services": [
     {
+      "idService": "mairie-62397-hotel-de-ville-de-guines",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Hôtel de Ville",
+      "nom": "Hôtel de Ville de Guînes",
+      "adresse": "23 Place Foch, 26340",
+      "implantationCommuneInsee": "62397",
+      "implantationCommuneNom": "Guînes",
+      "distanceKm": 0,
+      "telephone": "03 21 85 53 70",
+      "siteWeb": "http://www.mairie-guines.fr",
+      "gestionnaire": "Commune de Guînes",
+      "collecteur": "mairies",
+      "latitude": 50.8695982,
+      "longitude": 1.8697583,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/203848689"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/203848689"
+        }
+      ]
+    },
+    {
       "idService": "mairie-62397-mairie-guines",
       "categorie": "Mairie & démarches",
       "type": "mairie",
@@ -51,32 +78,6 @@
       "implantationCommuneNom": "Guînes",
       "distanceKm": 0,
       "telephone": "03 21 36 11 05",
-      "gestionnaire": "Commune de Guînes",
-      "collecteur": "sante",
-      "latitude": 50.855,
-      "longitude": 1.8726,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "ameli-cabinet-62397-62397-7-delannoy",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (2 Praticiens : Dr LOUIS-ETIENNE BARRON, Dr PHILIPPE DESCAMPS)",
-      "adresse": "7 BOULEVARD DELANNOY, 62340, Guînes",
-      "implantationCommuneInsee": "62397",
-      "implantationCommuneNom": "Guînes",
-      "distanceKm": 0,
-      "telephone": "03 21 36 66 96",
       "gestionnaire": "Commune de Guînes",
       "collecteur": "sante",
       "latitude": 50.855,
@@ -173,31 +174,13 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49200569900011"
         }
-      ]
-    },
-    {
-      "idService": "ameli-pharma-62397-pharmacie-de-la-tour-37-place-foch-62340-guines",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Tour",
-      "adresse": "37 PLACE FOCH, 62340, Guînes",
-      "implantationCommuneInsee": "62397",
-      "implantationCommuneNom": "Guînes",
-      "distanceKm": 0,
+      ],
       "telephone": "03 21 35 20 34",
-      "gestionnaire": "Commune de Guînes",
-      "collecteur": "sante",
-      "latitude": 50.855,
-      "longitude": 1.8726,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
+      "phoneSources": [
         {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+          "telephone": "03 21 35 20 34",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:43.328367+00:00"
         }
       ]
     },
@@ -260,6 +243,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49067723400018"
+        }
+      ],
+      "telephone": "03 21 35 20 26",
+      "phoneSources": [
+        {
+          "telephone": "03 21 35 20 26",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:43.328405+00:00"
         }
       ]
     },
@@ -459,25 +450,36 @@
       ]
     },
     {
-      "idService": "decheterie-sinoe-62397-15593",
+      "idService": "decheterie-62397-dechetterie-de-guines-1194665776",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Guines",
+      "nom": "Déchetterie de Guînes",
       "adresse": "Za Du moulin a huile Rd 231, 62340 GUINES",
       "implantationCommuneInsee": "62397",
       "implantationCommuneNom": "Guînes",
       "distanceKm": 0,
       "telephone": "03 21 82 57 14",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
+      "siteWeb": "https://www.sevadec.fr/infos-pratique-et-reglement/",
+      "horaires": [
+        "Mo-Sa 08:30-12:15,13:30-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:15,13:30-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "CC Pays d'Opale",
       "collecteur": "decheteries",
-      "latitude": 50.862,
-      "longitude": 1.88475,
+      "latitude": 50.863183,
+      "longitude": 1.887125,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194665776"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194665776"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -742,6 +744,38 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/11361593779"
+        }
+      ]
+    },
+    {
+      "idService": "siret:38785608100030",
+      "categorie": "Commerces de proximité",
+      "type": "boulangerie",
+      "sousType": "Boulangerie / Pâtisserie",
+      "nom": "AU PECHE MIGNON",
+      "nomCommercial": "AU PECHE MIGNON",
+      "raisonSociale": "GILLES BOURGIN",
+      "adresse": "3 PLACE D'ANGERVILLE 62340 GUINES",
+      "siret": "38785608100030",
+      "implantationCommuneInsee": "62397",
+      "implantationCommuneNom": "Guînes",
+      "distanceKm": 0,
+      "gestionnaire": "GILLES BOURGIN",
+      "collecteur": "commerces",
+      "latitude": 50.869770371,
+      "longitude": 1.8707708338,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38785608100030"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38785608100030"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/203851554"
         }
       ]
     },
@@ -1137,38 +1171,6 @@
       ]
     },
     {
-      "idService": "siret:38785608100030",
-      "categorie": "Commerces de proximité",
-      "type": "boulangerie",
-      "sousType": "Boulangerie / Pâtisserie",
-      "nom": "Le Péché Mignon",
-      "nomCommercial": "Le Péché Mignon",
-      "raisonSociale": "GILLES BOURGIN",
-      "adresse": "3 PLACE D'ANGERVILLE 62340 GUINES",
-      "siret": "38785608100030",
-      "implantationCommuneInsee": "62397",
-      "implantationCommuneNom": "Guînes",
-      "distanceKm": 0,
-      "gestionnaire": "GILLES BOURGIN",
-      "collecteur": "commerces",
-      "latitude": 50.869770371,
-      "longitude": 1.8707708338,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38785608100030"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38785608100030"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/203851554"
-        }
-      ]
-    },
-    {
       "idService": "osm:way/945185571",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
@@ -1202,35 +1204,35 @@
       ]
     },
     {
-      "idService": "siret:44750424200028",
+      "idService": "osm:way/203852513",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
-      "sousType": "Alimentation générale",
+      "sousType": "Épicerie / Supérette",
       "nom": "Point Frais",
       "nomCommercial": "Point Frais",
       "raisonSociale": "EURL GARENAUX OLIVIER",
-      "adresse": "2 PLACE D'ANGERVILLE 62340 GUINES",
+      "adresse": "2 Place Eugène d'Angerville, 62340, Guînes",
       "siret": "44750424200028",
       "implantationCommuneInsee": "62397",
       "implantationCommuneNom": "Guînes",
       "distanceKm": 0,
       "telephone": "03 21 35 15 22",
-      "gestionnaire": "EURL GARENAUX OLIVIER",
+      "gestionnaire": "Commune de Guînes",
       "collecteur": "commerces",
-      "latitude": 50.869535641,
-      "longitude": 1.8710558832,
+      "latitude": 50.8695277,
+      "longitude": 1.8710788,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44750424200028"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/203852513"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44750424200028"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/203852513"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44750424200028"
         }
       ]
     },
@@ -1326,8 +1328,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 33 65 50",
-          "source": "sirene",
-          "enrichedAt": "2026-12-28T20:33:36.571797+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:43.543872+00:00"
         }
       ]
     },
@@ -1549,8 +1551,9 @@
       "telephone": "03 21 85 78 39",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 85 78 39",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:43.597795+00:00"
         }
       ]
     },
@@ -1676,8 +1679,8 @@
       "phoneSources": [
         {
           "telephone": "09 77 40 40 44",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:36.573126+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:38:43.615813+00:00"
         }
       ]
     },
@@ -2732,14 +2735,14 @@
       "telephone": "03 21 82 27 51"
     },
     {
-      "idService": "commerce-prox-62397-sirene-commerce-80181890700025",
+      "idService": "commerce-prox-62397-osm-commerce-62487-carrefour-contact-way-245032199",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "D2J",
-      "adresse": "RUE JEAN MONNET 62250 LANDRETHUN-LE-NORD",
+      "adresse": "Rue Jean Monnet, 62250, Landrethun-le-Nord",
       "siret": "80181890700025",
       "implantationCommuneInsee": "62487",
       "implantationCommuneNom": "Landrethun-le-Nord",
@@ -2751,22 +2754,22 @@
         "Su 08:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 08:00-20:00; Su 08:00-13:00",
-      "gestionnaire": "D2J",
+      "gestionnaire": "Commune de Landrethun-le-Nord",
       "collecteur": "commerces",
-      "latitude": 50.839935959,
-      "longitude": 1.7744767189,
+      "latitude": 50.839829,
+      "longitude": 1.77464,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80181890700025"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/245032199"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80181890700025"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/245032199"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80181890700025"
         }
       ]
     },
@@ -3344,25 +3347,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62397-decheterie-de-licques-62506",
+      "idService": "decheterie-prox-62397-dechetterie-de-licques-62506",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Licques",
+      "nom": "Déchetterie de Licques",
       "adresse": "7 Voie Communale, 62850 Licques",
       "implantationCommuneInsee": "62506",
       "implantationCommuneNom": "Licques",
       "distanceKm": 8.4,
       "telephone": "03 21 00 24 16",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
+      "siteWeb": "https://www.sevadec.fr/infos-pratique-et-reglement/",
+      "horaires": [
+        "Mo-Sa 08:30-12:15,13:30-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:15,13:30-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "CC Pays d'Opale",
       "collecteur": "decheteries",
-      "latitude": 50.7883,
-      "longitude": 1.93003,
+      "latitude": 50.788248,
+      "longitude": 1.929841,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194666539"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194666539"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -3430,8 +3444,18 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2024-05-28"
+        },
+        {
+          "type": "openstreetmap",
+          "id": "way/230967014",
+          "url": "https://www.openstreetmap.org/way/230967014",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=75m",
+          "dateConsultation": "2026-12-28"
         }
-      ]
+      ],
+      "telephone": "03 21 85 97 78"
     },
     {
       "idService": "sante-prox-62397-finess-620027763",
@@ -3456,33 +3480,6 @@
         {
           "type": "finess",
           "id": "620027763",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62397-finess-620031906",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "MSP Bleriot- Sangatte",
-      "adresse": "83 ALL GABRIEL FAURE, 62231, Coquelles",
-      "implantationCommuneInsee": "62239",
-      "implantationCommuneNom": "Coquelles",
-      "distanceKm": 8.8,
-      "telephone": "03 21 46 64 00",
-      "gestionnaire": "Commune de Coquelles",
-      "collecteur": "sante",
-      "latitude": 50.9279,
-      "longitude": 1.8226,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "620031906",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
@@ -3605,25 +3602,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62397-decheterie-de-louches-62531",
+      "idService": "decheterie-prox-62397-dechetterie-de-louches-62531",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Louches",
+      "nom": "Déchetterie de Louches",
       "adresse": "Rd 225, 62610 LOUCHES",
       "implantationCommuneInsee": "62531",
       "implantationCommuneNom": "Louches",
       "distanceKm": 8.9,
       "telephone": "03 21 97 57 31",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
+      "siteWeb": "https://www.sevadec.fr/infos-pratique-et-reglement/",
+      "horaires": [
+        "Mo-Sa 08:30-12:15,13:30-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:15,13:30-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "CC Pays d'Opale",
       "collecteur": "decheteries",
-      "latitude": 50.8315,
-      "longitude": 1.99403,
+      "latitude": 50.831479,
+      "longitude": 1.993842,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194666826"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194666826"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -3684,25 +3692,36 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62397-decheterie-peuplingues-62654",
+      "idService": "decheterie-prox-62397-dechetterie-de-peuplingues-62654",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie Peuplingues",
-      "adresse": "Che Rd243, 62231 Peuplingues",
+      "nom": "Déchetterie de Peuplingues",
+      "adresse": "Route de Bonningues, 62231 Peuplingues",
       "implantationCommuneInsee": "62654",
       "implantationCommuneNom": "Peuplingues",
       "distanceKm": 9.2,
       "telephone": "03 21 85 52 24",
-      "gestionnaire": "SEVADEC Syndicat d'Elimination et de Valorisation des Déchets du Calaisis",
+      "siteWeb": "https://www.sevadec.fr/infos-pratique-et-reglement/",
+      "horaires": [
+        "Mo-Sa 08:30-12:15,13:30-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:15,13:30-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "CA Grand Calais Terres et Mers",
       "collecteur": "decheteries",
-      "latitude": 50.9042,
-      "longitude": 1.76727,
+      "latitude": 50.904275,
+      "longitude": 1.7672,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/572795397"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/572795397"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -3914,38 +3933,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-62397-sirene-commerce-32578471800018",
-      "categorie": "Commerces de proximité",
-      "type": "poissonnerie",
-      "sousType": "Poissonnerie",
-      "nom": "La bonne marée",
-      "nomCommercial": "La bonne marée",
-      "raisonSociale": "SARL A LA BONNE MAREE",
-      "adresse": "23 BOULEVARD DE L'EGALITE 62100 CALAIS",
-      "siret": "32578471800018",
-      "implantationCommuneInsee": "62193",
-      "implantationCommuneNom": "Calais",
-      "distanceKm": 10.1,
-      "gestionnaire": "SARL A LA BONNE MAREE",
-      "collecteur": "commerces",
-      "latitude": 50.945685815,
-      "longitude": 1.8673880397,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32578471800018"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32578471800018"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/125801861"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62397-osm-commerce-62193-le-saint-barth-node-14523542601",
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
@@ -3978,12 +3965,44 @@
       ]
     },
     {
+      "idService": "commerce-prox-62397-sirene-commerce-32578471800018",
+      "categorie": "Commerces de proximité",
+      "type": "poissonnerie",
+      "sousType": "Poissonnerie",
+      "nom": "SARL A LA BONNE MAREE",
+      "nomCommercial": "La bonne marée",
+      "raisonSociale": "SARL A LA BONNE MAREE",
+      "adresse": "23 BOULEVARD DE L'EGALITE 62100 CALAIS",
+      "siret": "32578471800018",
+      "implantationCommuneInsee": "62193",
+      "implantationCommuneNom": "Calais",
+      "distanceKm": 10.1,
+      "gestionnaire": "SARL A LA BONNE MAREE",
+      "collecteur": "commerces",
+      "latitude": 50.945685815,
+      "longitude": 1.8673880397,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32578471800018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32578471800018"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/125801861"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-62397-sirene-commerce-84887838500014",
       "categorie": "Commerces de proximité",
       "type": "primeur",
       "sousType": "Primeur",
-      "nom": "Ô Bonheur des Saveurs",
-      "nomCommercial": "Ô Bonheur des Saveurs",
+      "nom": "O BONHEUR DES SAVEURS",
+      "nomCommercial": "O BONHEUR DES SAVEURS",
       "raisonSociale": "DJEMILA DELLAL",
       "adresse": "33 BOULEVARD JACQUARD 62100 CALAIS",
       "siret": "84887838500014",
@@ -4081,32 +4100,6 @@
       "telephone": "03 21 97 09 27",
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
-      "latitude": 50.9523,
-      "longitude": 1.869,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62397-point-justice-en-france-services-calais-62193",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "Point-justice en France services - Calais",
-      "adresse": "62100 Calais",
-      "implantationCommuneInsee": "62193",
-      "implantationCommuneNom": "Calais",
-      "distanceKm": 10.8,
-      "telephone": "03 21 34 45 73",
-      "siteWeb": "https://www.cdad-pasdecalais.justice.fr/c/175/2/les-point-justice-et-maisons-justice-et-du-droit.html",
-      "gestionnaire": "Commune de Calais",
-      "collecteur": "france-services",
       "latitude": 50.9523,
       "longitude": 1.869,
       "source": {

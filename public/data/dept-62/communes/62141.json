@@ -38,6 +38,10 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/242623997"
         }
       ]
     },
@@ -276,6 +280,14 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ],
+      "telephone": "03 21 95 84 98",
+      "phoneSources": [
+        {
+          "telephone": "03 21 95 84 98",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:34.583569+00:00"
         }
       ]
     },
@@ -559,8 +571,9 @@
       "telephone": "03 21 39 11 63",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 39 11 63",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:34.636425+00:00"
         }
       ]
     },
@@ -1003,8 +1016,9 @@
       "telephone": "03 21 39 32 92",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 39 32 92",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:34.680692+00:00"
         }
       ]
     },
@@ -1234,8 +1248,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 39 47 25",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:33:33.884412+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:34.717037+00:00"
         }
       ]
     },
@@ -1357,57 +1371,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-62141-osm-commerce-62014-comptoir-laitier-fovet-way-194157361",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "Comptoir laitier Fovet",
-      "nomCommercial": "Comptoir laitier Fovet",
-      "adresse": "62120, Aire-sur-la-Lys",
-      "implantationCommuneInsee": "62014",
-      "implantationCommuneNom": "Aire-sur-la-Lys",
-      "distanceKm": 4.5,
-      "gestionnaire": "Commune de Aire-sur-la-Lys",
-      "collecteur": "commerces",
-      "latitude": 50.639261,
-      "longitude": 2.3842705,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/194157361"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/194157361"
-        }
-      ]
-    },
-    {
-      "idService": "mobilite-prox-62141-osm-mobilite-62014-aire-de-covoiturage-d-aire-sur-la-lys-way-896949299",
-      "categorie": "Mobilité",
-      "type": "covoiturage",
-      "sousType": "Aire de covoiturage",
-      "nom": "Aire de covoiturage d’Aire-Sur-La-Lys",
-      "adresse": "62120, Aire-sur-la-Lys",
-      "implantationCommuneInsee": "62014",
-      "implantationCommuneNom": "Aire-sur-la-Lys",
-      "distanceKm": 4.7,
-      "gestionnaire": "Commune de Aire-sur-la-Lys",
-      "collecteur": "mobilite",
-      "latitude": 50.6369266,
-      "longitude": 2.3898969,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/896949299"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/896949299"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-62141-osm-mobilite-62014-mouvauto-aire-sur-la-lys-node-14494792745",
       "categorie": "Mobilité",
       "type": "covoiturage",
@@ -1430,6 +1393,10 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/14494792745"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/896949299"
         }
       ]
     },
@@ -1534,6 +1501,35 @@
       ]
     },
     {
+      "idService": "sante-prox-62141-osm-sante-62014-clinique-veterinaire-du-bailliage-way-760514188",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Vétérinaire du Bailliage",
+      "adresse": "44 Boulevard Foch, 62120, Aire-sur-la-Lys",
+      "implantationCommuneInsee": "62014",
+      "implantationCommuneNom": "Aire-sur-la-Lys",
+      "distanceKm": 5.1,
+      "horaires": [
+        "Mo-Fr 08:30-12:15,13:00-19:00, Sa 09:00-12:15,14:00-17:00"
+      ],
+      "horairesTexte": "Mo-Fr 08:30-12:15,13:00-19:00, Sa 09:00-12:15,14:00-17:00",
+      "gestionnaire": "Commune de Aire-sur-la-Lys",
+      "collecteur": "sante",
+      "latitude": 50.6376107,
+      "longitude": 2.396135,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/760514188"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/760514188"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-62141-sirene-sante-49971824500032",
       "categorie": "Santé",
       "type": "hopital",
@@ -1634,8 +1630,9 @@
       "telephone": "03 21 02 78 45",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 21 02 78 45",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:34.788697+00:00"
         }
       ]
     },
@@ -1767,32 +1764,6 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-62141-sirene-sante-80214960900025",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Clinique vétérinaire",
-      "nom": "Clinique Veterinaire du Bailliage",
-      "adresse": "87 RUE DU BOIS 62120 AIRE-SUR-LA-LYS",
-      "siret": "80214960900025",
-      "implantationCommuneInsee": "62014",
-      "implantationCommuneNom": "Aire-sur-la-Lys",
-      "distanceKm": 5.9,
-      "gestionnaire": "CLINIQUE VETERINAIRE DU BAILLIAGE",
-      "collecteur": "sante",
-      "latitude": 50.635635881,
-      "longitude": 2.4097470168,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80214960900025"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80214960900025"
         }
       ]
     },
@@ -1968,32 +1939,6 @@
       "telephone": "03 21 27 36 47"
     },
     {
-      "idService": "commerce-prox-62141-osm-commerce-62620-au-rendez-vous-fermier-node-5760712505",
-      "categorie": "Commerces de proximité",
-      "type": "primeur",
-      "sousType": "Primeur",
-      "nom": "Au Rendez-Vous Fermier",
-      "nomCommercial": "Au Rendez-Vous Fermier",
-      "adresse": "62120, Norrent-Fontes",
-      "implantationCommuneInsee": "62620",
-      "implantationCommuneNom": "Norrent-Fontes",
-      "distanceKm": 6.9,
-      "gestionnaire": "Commune de Norrent-Fontes",
-      "collecteur": "commerces",
-      "latitude": 50.5796729,
-      "longitude": 2.4105386,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5760712505"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5760712505"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-62141-sirene-commerce-80509382000027",
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
@@ -2103,28 +2048,67 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62141-decheterie-d-isbergues-62473",
+      "idService": "decheterie-prox-62141-dechetterie-d-isbergues-62473",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Isbergues",
-      "adresse": "Rue Jean jaures, 62330 Isbergues",
+      "nom": "Déchetterie d'Isbergues",
+      "adresse": "Rue Jean Jaurès, 62330 Isbergues",
       "implantationCommuneInsee": "62473",
       "implantationCommuneNom": "Isbergues",
       "distanceKm": 8.9,
-      "telephone": "03 21 02 05 83",
-      "gestionnaire": "Communauté d'agglomération de Béthune-Bruay, Artois-Lys Romane",
+      "telephone": "03 21 61 54 40",
+      "siteWeb": "https://www.bethunebruay.fr/index.php/fr/annuaire-des-sites-communautaires-et-mairies/dechetterie-disbergues",
+      "horaires": [
+        "Tu-Sa 09:20-18:00",
+        "Su 09:20-12:00",
+        "PH 09:20-12:00",
+        "Jan 01, May 01, Dec 25 off"
+      ],
+      "horairesTexte": "Tu-Sa 09:20-18:00; Su 09:20-12:00; PH 09:20-12:00; Jan 01, May 01, Dec 25 off",
+      "gestionnaire": "CA de Béthune-Bruay, Artois-Lys Romane",
       "collecteur": "decheteries",
-      "latitude": 50.6159,
-      "longitude": 2.45849,
+      "latitude": 50.616217,
+      "longitude": 2.45839,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1195164397"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1195164397"
+        },
+        {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-62141-sirene-commerce-79004486100017",
+      "categorie": "Commerces de proximité",
+      "type": "primeur",
+      "sousType": "Primeur",
+      "nom": "LA FERME DES 3 POMMES",
+      "raisonSociale": "LA FERME DES 3 POMMES",
+      "adresse": "30 RUE PRINCIPALE 62190 BOURECQ",
+      "siret": "79004486100017",
+      "implantationCommuneInsee": "62162",
+      "implantationCommuneNom": "Bourecq",
+      "distanceKm": 9,
+      "gestionnaire": "LA FERME DES 3 POMMES",
+      "collecteur": "commerces",
+      "latitude": 50.5703204376798,
+      "longitude": 2.43640709229017,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79004486100017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79004486100017"
         }
       ]
     },
@@ -2212,25 +2196,37 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62141-decheterie-de-lillers-62516",
+      "idService": "decheterie-prox-62141-dechetterie-de-lillers-62516",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Lillers",
+      "nom": "Déchetterie de Lillers",
       "adresse": "Parc D activites nord Rue de flandres, 62190 Lillers",
       "implantationCommuneInsee": "62516",
       "implantationCommuneNom": "Lillers",
       "distanceKm": 11.2,
       "telephone": "03 21 54 43 11",
-      "gestionnaire": "Communauté d'agglomération de Béthune-Bruay, Artois-Lys Romane",
+      "siteWeb": "https://www.bethunebruay.fr/index.php/fr/annuaire-des-sites-communautaires-et-mairies/dechetterie-de-lillers-0",
+      "horaires": [
+        "Tu-Sa 09:20-18:00",
+        "Su 09:20-12:00",
+        "PH 09:20-12:00",
+        "Jan 01, May 01, Dec 25 off"
+      ],
+      "horairesTexte": "Tu-Sa 09:20-18:00; Su 09:20-12:00; PH 09:20-12:00; Jan 01, May 01, Dec 25 off",
+      "gestionnaire": "Agglomération Béthune-Bruay",
       "collecteur": "decheteries",
-      "latitude": 50.5698,
-      "longitude": 2.47258,
+      "latitude": 50.569717,
+      "longitude": 2.472237,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1161820096"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1161820096"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2369,36 +2365,6 @@
         }
       ],
       "telephone": "03 21 61 76 76"
-    },
-    {
-      "idService": "sp-fs-prox-62141-agence-france-travail-lillers-62516",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail LILLERS",
-      "adresse": "1 Rue de la Gare 62190 Lillers",
-      "implantationCommuneInsee": "62516",
-      "implantationCommuneNom": "Lillers",
-      "distanceKm": 12.2,
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Jeudi : 08h30 - 12h45",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.5622,
-      "longitude": 2.4824,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
     },
     {
       "idService": "sp-fs-prox-62141-caisse-primaire-d-assurance-maladie-cpam-de-l-artois-accueil-de-lillers-62516",
@@ -2914,6 +2880,14 @@
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85003488500010",
           "dateConsultation": "2026-12-28"
         }
+      ],
+      "telephone": "03 21 98 08 51",
+      "phoneSources": [
+        {
+          "telephone": "03 21 98 08 51",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:36:34.923996+00:00"
+        }
       ]
     },
     {
@@ -3037,6 +3011,40 @@
       ]
     },
     {
+      "idService": "decheterie-prox-62141-dechetterie-de-saint-venant-62747",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Saint-Venant",
+      "adresse": "Rue de Saint-Floris, 62350 Saint-Floris",
+      "implantationCommuneInsee": "62747",
+      "implantationCommuneNom": "Saint-Floris",
+      "distanceKm": 16.2,
+      "telephone": "03 21 54 00 54",
+      "siteWeb": "https://www.bethunebruay.fr/index.php/fr/annuaire-des-sites-communautaires-et-mairies/dechetterie-de-saint-venant",
+      "horaires": [
+        "Tu-Sa 09:20-18:00",
+        "Su 09:20-12:00",
+        "PH 09:20-12:00",
+        "Jan 01,May 01,Dec 25 off"
+      ],
+      "horairesTexte": "Tu-Sa 09:20-18:00; Su 09:20-12:00; PH 09:20-12:00; Jan 01,May 01,Dec 25 off",
+      "gestionnaire": "CA de Béthune-Bruay, Artois-Lys Romane",
+      "collecteur": "decheteries",
+      "latitude": 50.621815,
+      "longitude": 2.561193,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/155338640"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/155338640"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-62141-dt-https-data-datatourisme-fr-14-48936074-5ea3-3d49-af30-07aae68b98a0",
       "categorie": "Tourisme",
       "family": "information",
@@ -3129,32 +3137,6 @@
         }
       ],
       "telephone": "07 68 36 86 42"
-    },
-    {
-      "idService": "decheterie-prox-62141-decheterie-de-pernes-la-perte-62197",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Pernes la Perte",
-      "adresse": "Ham De la ferte Route d'ourton, 62470 Camblain-Châtelain",
-      "implantationCommuneInsee": "62197",
-      "implantationCommuneNom": "Camblain-Châtelain",
-      "distanceKm": 16.9,
-      "telephone": "03 21 47 30 11",
-      "gestionnaire": "Communauté de communes du Ternois",
-      "collecteur": "decheteries",
-      "latitude": 50.4786,
-      "longitude": 2.43225,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
     },
     {
       "idService": "tourisme-prox-62141-dt-https-data-datatourisme-fr-14-9272a362-1010-3747-a6cb-c8c1dbdf8b53",

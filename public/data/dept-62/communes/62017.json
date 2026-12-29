@@ -10,29 +10,33 @@
   "lon": 2.0011,
   "services": [
     {
-      "idService": "mairie-62017-mairie-aix-en-ergny",
+      "idService": "mairie-62017-mairie-d-aix-en-ergny",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Aix-en-Ergny",
-      "adresse": "29 rue de l'Église 62650 Aix-en-Ergny",
+      "nom": "Mairie d'Aix-en-Ergny",
+      "adresse": "29 Rue de l'Église, 62650 Aix-en-Ergny",
       "implantationCommuneInsee": "62017",
       "implantationCommuneNom": "Aix-en-Ergny",
       "distanceKm": 0,
       "telephone": "03 21 86 57 12",
       "horaires": [
-        "Mardi : 17h30 - 18h30",
-        "Vendredi : 10h30 - 12h30"
+        "Tu 17:30-19:30",
+        "Fr 10:30-12:30"
       ],
       "gestionnaire": "Commune de Aix-en-Ergny",
       "collecteur": "mairies",
-      "latitude": 50.5836,
-      "longitude": 2.0011,
+      "latitude": 50.5817395,
+      "longitude": 1.995969,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/245890914"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/245890914"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -66,33 +70,59 @@
       ]
     },
     {
-      "idService": "sante-prox-62017-ameli-pharma-62463-pharmacie-valerie-lefebvre-15-grand-place-62650-hucqueliers",
+      "idService": "osm:node/5949312017",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie de Licques",
+      "adresse": "308 Rue du Bourg, 62650, Aix-en-Ergny",
+      "implantationCommuneInsee": "62017",
+      "implantationCommuneNom": "Aix-en-Ergny",
+      "distanceKm": 0,
+      "telephone": "03 21 35 02 54",
+      "horaires": [
+        "Mo-Sa 08:30-12:00,14:00-19:00",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Sa 08:30-12:00,14:00-19:00; Su off",
+      "gestionnaire": "Commune de Aix-en-Ergny",
+      "collecteur": "sante",
+      "latitude": 50.7853977,
+      "longitude": 1.936546,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5949312017"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5949312017"
+        }
+      ]
+    },
+    {
+      "idService": "finess:620012450",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
       "nom": "Pharmacie Valerie Lefebvre",
-      "adresse": "15 GRAND PLACE, 62650, Hucqueliers",
-      "implantationCommuneInsee": "62463",
-      "implantationCommuneNom": "Hucqueliers",
+      "adresse": "15 Grand Place, 62650, Aix-en-Ergny",
+      "implantationCommuneInsee": "62017",
+      "implantationCommuneNom": "Aix-en-Ergny",
       "distanceKm": 0,
-      "telephone": "09 70 19 92 23",
-      "gestionnaire": "Commune de Hucqueliers",
+      "gestionnaire": "Commune de Aix-en-Ergny",
       "collecteur": "sante",
-      "latitude": 50.5724,
-      "longitude": 1.9161,
+      "latitude": 50.5836,
+      "longitude": 2.0011,
       "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
       },
       "sources": [
         {
           "type": "finess",
           "id": "620012450",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -221,24 +251,35 @@
       "telephone": "06 30 69 75 20"
     },
     {
-      "idService": "decheterie-prox-62017-decheterie-d-ergny-62302",
+      "idService": "decheterie-prox-62017-dechetterie-d-ergny-62302",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Ergny",
+      "nom": "Déchetterie d’Ergny",
       "adresse": "Ham De quehen, 62650 Ergny",
       "implantationCommuneInsee": "62302",
       "implantationCommuneNom": "Ergny",
       "distanceKm": 2.3,
+      "siteWeb": "https://www.cchpm.fr/preserver-se-divertir-et-decouvrir/les-dechetteries/",
+      "horaires": [
+        "Mo,We,Fr,Sa 09:00-12:00,14:00-17:00",
+        "Tu,Th,Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Mo,We,Fr,Sa 09:00-12:00,14:00-17:00; Tu,Th,Su off; PH off",
       "gestionnaire": "Communauté de communes du Haut Pays du Montreuillois",
       "collecteur": "decheteries",
-      "latitude": 50.5681,
-      "longitude": 1.97899,
+      "latitude": 50.568394,
+      "longitude": 1.979616,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/296216329"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/296216329"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1035,37 +1076,6 @@
       ]
     },
     {
-      "idService": "sante-prox-62017-ameli-pharma-62325-pharmacie-de-fauquembergues-avenue-roland-huguet-62560-fauquembergues",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Fauquembergues",
-      "adresse": "AVENUE ROLAND HUGUET, 62560, Fauquembergues",
-      "siret": "39835245000033",
-      "implantationCommuneInsee": "62325",
-      "implantationCommuneNom": "Fauquembergues",
-      "distanceKm": 6.6,
-      "telephone": "03 21 39 54 08",
-      "gestionnaire": "Commune de Fauquembergues",
-      "collecteur": "sante",
-      "latitude": 50.5902,
-      "longitude": 2.0935,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39835245000033"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-62017-brigade-de-gendarmerie-fauquembergues-62325",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -1118,14 +1128,14 @@
       ]
     },
     {
-      "idService": "commerce-prox-62017-sirene-commerce-97785850500018",
+      "idService": "commerce-prox-62017-osm-commerce-62463-carrefour-contact-way-245799300",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "DELLANDIS",
-      "adresse": "18 B RUE DE LA LONGEVILLE 62650 HUCQUELIERS",
+      "adresse": "18 Rue de la Longeville, 62650, Hucqueliers",
       "siret": "97785850500018",
       "implantationCommuneInsee": "62463",
       "implantationCommuneNom": "Hucqueliers",
@@ -1138,22 +1148,22 @@
         "Su 08:00-13:00"
       ],
       "horairesTexte": "Mo 08:30-20:00; Tu-Sa 08:00-20:00; Su 08:00-13:00",
-      "gestionnaire": "DELLANDIS",
+      "gestionnaire": "Commune de Hucqueliers",
       "collecteur": "commerces",
-      "latitude": 50.567771669,
-      "longitude": 1.9109812238,
+      "latitude": 50.5676625,
+      "longitude": 1.9106951,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97785850500018"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/245799300"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97785850500018"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/245799300"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97785850500018"
         }
       ]
     },
@@ -1212,8 +1222,8 @@
       "phoneSources": [
         {
           "telephone": "03 21 81 13 04",
-          "source": "sirene",
-          "enrichedAt": "2026-12-28T20:33:32.284786+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:35:25.405327+00:00"
         }
       ]
     },
@@ -1234,32 +1244,6 @@
         "Jeudi : 08h45 - 12h15 / 13h45 - 16h00",
         "Vendredi : 08h45 - 12h30 / 13h45 - 17h30"
       ],
-      "gestionnaire": "Commune de Fauquembergues",
-      "collecteur": "france-services",
-      "latitude": 50.5902,
-      "longitude": 2.0935,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-62017-point-justice-en-france-services-fauquembergues-62325",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "Point-justice en France services - Fauquembergues",
-      "adresse": "62560 Fauquembergues",
-      "implantationCommuneInsee": "62325",
-      "implantationCommuneNom": "Fauquembergues",
-      "distanceKm": 6.6,
-      "telephone": "03 74 18 20 03",
-      "siteWeb": "https://www.cdad-pasdecalais.justice.fr/c/175/2/les-point-justice-et-maisons-justice-et-du-droit.html",
       "gestionnaire": "Commune de Fauquembergues",
       "collecteur": "france-services",
       "latitude": 50.5902,
@@ -1407,6 +1391,40 @@
       ]
     },
     {
+      "idService": "sante-prox-62017-sirene-sante-39835245000033",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie de Fauquembergues",
+      "adresse": "460 RUE ROLAND HUGUET 62560 FAUQUEMBERGUES",
+      "siret": "39835245000033",
+      "implantationCommuneInsee": "62325",
+      "implantationCommuneNom": "Fauquembergues",
+      "distanceKm": 6.9,
+      "gestionnaire": "PHARMACIE DE FAUQUEMBERGUES",
+      "collecteur": "sante",
+      "latitude": 50.598925644,
+      "longitude": 2.0957125707,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39835245000033"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39835245000033"
+        }
+      ],
+      "telephone": "03 21 39 55 20",
+      "phoneSources": [
+        {
+          "telephone": "03 21 39 55 20",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:35:25.432729+00:00"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-62017-11560A-62325",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -1527,14 +1545,14 @@
       ]
     },
     {
-      "idService": "commerce-prox-62017-sirene-commerce-93342623100017",
+      "idService": "commerce-prox-62017-osm-commerce-62325-carrefour-contact-way-240236104",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "GMP",
-      "adresse": "500 AVENUE ROLAND HUGUET 62560 FAUQUEMBERGUES",
+      "adresse": "62560, Fauquembergues",
       "siret": "93342623100017",
       "implantationCommuneInsee": "62325",
       "implantationCommuneNom": "Fauquembergues",
@@ -1546,22 +1564,22 @@
         "Su 09:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 08:00-20:00; Su 09:00-13:00",
-      "gestionnaire": "GMP",
+      "gestionnaire": "Commune de Fauquembergues",
       "collecteur": "commerces",
-      "latitude": 50.5982880987565,
-      "longitude": 2.09562254649812,
+      "latitude": 50.5985907,
+      "longitude": 2.0952755,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93342623100017"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/240236104"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93342623100017"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/240236104"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93342623100017"
         }
       ]
     },
@@ -2111,25 +2129,38 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62017-decheterie-de-dennebroeucq-62267",
+      "idService": "decheterie-prox-62017-dechetterie-de-dennebroeucq-62267",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Dennebroeucq",
+      "nom": "Déchetterie de Dennebroeucq",
       "adresse": "Ld Le moulin a vent Rd 92 e, 62560 Dennebroeucq",
       "implantationCommuneInsee": "62267",
       "implantationCommuneNom": "Dennebrœucq",
       "distanceKm": 10.8,
       "telephone": "06 74 89 85 11",
-      "gestionnaire": "SMLA Syndicat Mixte Lys Audomarois",
+      "siteWeb": "https://www.ca-pso.fr/services/dechets/decheteries/",
+      "horaires": [
+        "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30",
+        "Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30",
+        "Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30; Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30; Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30; Su off; PH off",
+      "gestionnaire": "CAPSO",
       "collecteur": "decheteries",
-      "latitude": 50.5858,
-      "longitude": 2.15402,
+      "latitude": 50.585769,
+      "longitude": 2.153809,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1194741035"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1194741035"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2344,13 +2375,17 @@
       "telephone": "03 21 03 65 77",
       "gestionnaire": "Communauté de communes du Haut Pays du Montreuillois",
       "collecteur": "decheteries",
-      "latitude": 50.5138,
-      "longitude": 2.12837,
+      "latitude": 50.513592,
+      "longitude": 2.12894,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11826574993"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11826574993"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2666,8 +2701,8 @@
       "categorie": "Commerces de proximité",
       "type": "caviste",
       "sousType": "Caviste",
-      "nom": "La Cave de Christophe",
-      "nomCommercial": "La Cave de Christophe",
+      "nom": "LA CAVE DE CHRISTOPHE",
+      "nomCommercial": "LA CAVE DE CHRISTOPHE",
       "raisonSociale": "LA CAVE DE CHRISTOPHE",
       "adresse": "16 RUE DES POTIERS 62240 DESVRES",
       "siret": "91530097400010",
@@ -2793,25 +2828,38 @@
       ]
     },
     {
-      "idService": "decheterie-prox-62017-decheterie-de-lumbres-62534",
+      "idService": "decheterie-prox-62017-dechetterie-de-lumbres-62534",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Lumbres",
+      "nom": "Déchetterie de Lumbres",
       "adresse": "Ld Derriere la grange Lieu-dit \"Derrière la Grange\", 62380 Lumbres",
       "implantationCommuneInsee": "62534",
       "implantationCommuneNom": "Lumbres",
       "distanceKm": 15.3,
       "telephone": "03 21 12 84 05",
-      "gestionnaire": "SMLA Syndicat Mixte Lys Audomarois",
+      "siteWeb": "https://www.ca-pso.fr/services/dechets/decheteries/",
+      "horaires": [
+        "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30",
+        "Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30",
+        "Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30",
+        "Su off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr Mo[1]-Oct Mo[1] Mo-Sa 09:00-18:30; Oct Mo[1]-Apr Mo[1] Mo-Fr 09:00-11:45,14:00-17:30; Oct Mo[1]-Apr Mo[1] Sa 09:00-17:30; Su off; PH off",
+      "gestionnaire": "CC du Pays de Lumbres",
       "collecteur": "decheteries",
-      "latitude": 50.7041,
-      "longitude": 2.10537,
+      "latitude": 50.704049,
+      "longitude": 2.10524,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/3207443557"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/3207443557"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -2893,7 +2941,7 @@
         {
           "telephone": "03 21 93 45 46",
           "source": "datatourisme",
-          "enrichedAt": "2026-12-28T20:33:32.291008+00:00"
+          "enrichedAt": "2026-12-29T00:35:25.671693+00:00"
         }
       ]
     },

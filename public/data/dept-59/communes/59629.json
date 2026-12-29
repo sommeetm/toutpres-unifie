@@ -38,6 +38,10 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/105887455"
         }
       ]
     },
@@ -318,8 +322,8 @@
       "phoneSources": [
         {
           "telephone": "03 27 86 18 57",
-          "source": "openstreetmap",
-          "enrichedAt": "2026-12-28T20:28:46.476490+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:34:15.825800+00:00"
         }
       ]
     },
@@ -424,6 +428,45 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85264361800022"
+        }
+      ]
+    },
+    {
+      "idService": "commerce-prox-59629-osm-commerce-59456-boulangerie-la-gourman-digne-node-13256210221",
+      "categorie": "Commerces de proximité",
+      "type": "boulangerie",
+      "sousType": "Boulangerie / Pâtisserie",
+      "nom": "Boulangerie La Gourman'Digne",
+      "nomCommercial": "Boulangerie La Gourman'Digne",
+      "raisonSociale": "LA GOURMAN'DIGNE",
+      "adresse": "76 Rue Jules Guesde, 59146, Pecquencourt",
+      "siret": "98864290600016",
+      "implantationCommuneInsee": "59456",
+      "implantationCommuneNom": "Pecquencourt",
+      "distanceKm": 2.1,
+      "telephone": "07 50 70 43 54",
+      "horaires": [
+        "Mo off",
+        "Tu-Th,Sa-Su 07:30-20:00",
+        "Fr 07:30-13:00,15:00-20:00"
+      ],
+      "horairesTexte": "Mo off; Tu-Th,Sa-Su 07:30-20:00; Fr 07:30-13:00,15:00-20:00",
+      "gestionnaire": "Commune de Pecquencourt",
+      "collecteur": "commerces",
+      "latitude": 50.3754102,
+      "longitude": 3.2242863,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13256210221"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13256210221"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98864290600016"
         }
       ]
     },
@@ -541,32 +584,6 @@
       ]
     },
     {
-      "idService": "sante-prox-59629-ameli-cabinet-59456-59456-5-gustave-coliez",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr NATHALIE HERON (Médecin Généraliste)",
-      "adresse": "5 RUE GUSTAVE COLIEZ, 59146, Pecquencourt",
-      "implantationCommuneInsee": "59456",
-      "implantationCommuneNom": "Pecquencourt",
-      "distanceKm": 2.2,
-      "telephone": "03 27 92 87 37",
-      "gestionnaire": "Commune de Pecquencourt",
-      "collecteur": "sante",
-      "latitude": 50.3755,
-      "longitude": 3.2197,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-59629-ameli-pharma-59456-pharm-delsart-21-rue-du-beffroi-59146-pecquencourt",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -577,32 +594,6 @@
       "implantationCommuneNom": "Pecquencourt",
       "distanceKm": 2.2,
       "telephone": "03 27 86 44 51",
-      "gestionnaire": "Commune de Pecquencourt",
-      "collecteur": "sante",
-      "latitude": 50.3755,
-      "longitude": 3.2197,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-59629-ameli-pharma-59456-pharmacie-deleau-thierry-15b-rue-gustave-coliez-59146-pecquencourt",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Deleau Thierry",
-      "adresse": "15B RUE GUSTAVE COLIEZ, 59146, Pecquencourt",
-      "implantationCommuneInsee": "59456",
-      "implantationCommuneNom": "Pecquencourt",
-      "distanceKm": 2.2,
-      "telephone": "03 27 92 87 37",
       "gestionnaire": "Commune de Pecquencourt",
       "collecteur": "sante",
       "latitude": 50.3755,
@@ -643,12 +634,12 @@
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53902886000010"
         }
       ],
-      "telephone": "03 27 92 87 37",
+      "telephone": "03 27 86 44 51",
       "phoneSources": [
         {
-          "telephone": "03 27 92 87 37",
-          "source": "finess",
-          "enrichedAt": "2026-12-28T20:28:46.477506+00:00"
+          "telephone": "03 27 86 44 51",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:34:15.941167+00:00"
         }
       ]
     },
@@ -674,6 +665,31 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59501-mediatheque-node-2002406615",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "59870, Rieulay",
+      "implantationCommuneInsee": "59501",
+      "implantationCommuneNom": "Rieulay",
+      "distanceKm": 2.2,
+      "gestionnaire": "Commune de Rieulay",
+      "collecteur": "culture",
+      "latitude": 50.3803326,
+      "longitude": 3.2539288,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2002406615"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2002406615"
         }
       ]
     },
@@ -705,53 +721,14 @@
       ]
     },
     {
-      "idService": "commerce-prox-59629-sirene-commerce-98864290600016",
-      "categorie": "Commerces de proximité",
-      "type": "boulangerie",
-      "sousType": "Boulangerie / Pâtisserie",
-      "nom": "Boulangerie La Gourman'Digne",
-      "nomCommercial": "Boulangerie La Gourman'Digne",
-      "raisonSociale": "LA GOURMAN'DIGNE",
-      "adresse": "76 RUE JULES GUESDE 59146 PECQUENCOURT",
-      "siret": "98864290600016",
-      "implantationCommuneInsee": "59456",
-      "implantationCommuneNom": "Pecquencourt",
-      "distanceKm": 2.2,
-      "telephone": "07 50 70 43 54",
-      "horaires": [
-        "Mo off",
-        "Tu-Th,Sa-Su 07:30-20:00",
-        "Fr 07:30-13:00,15:00-20:00"
-      ],
-      "horairesTexte": "Mo off; Tu-Th,Sa-Su 07:30-20:00; Fr 07:30-13:00,15:00-20:00",
-      "gestionnaire": "LA GOURMAN'DIGNE",
-      "collecteur": "commerces",
-      "latitude": 50.3753323206659,
-      "longitude": 3.22429247941493,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98864290600016"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98864290600016"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13256210221"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-59629-sirene-commerce-93371609400034",
+      "idService": "commerce-prox-59629-osm-commerce-59456-boulangerie-maison-tepper-node-13257094275",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
       "sousType": "Boulangerie / Pâtisserie",
       "nom": "Boulangerie Maison Tepper",
       "nomCommercial": "Boulangerie Maison Tepper",
       "raisonSociale": "MAISON TEPPER",
-      "adresse": "3 RUE GABRIEL PERI 59146 PECQUENCOURT",
+      "adresse": "3 Rue Gabriel Péri, 59146, Pecquencourt",
       "siret": "93371609400034",
       "implantationCommuneInsee": "59456",
       "implantationCommuneNom": "Pecquencourt",
@@ -764,22 +741,22 @@
         "Tu,We off"
       ],
       "horairesTexte": "Mo,Th-Sa 08:00-12:30,15:00-19:00; Su 08:00-12:30; Tu,We off",
-      "gestionnaire": "MAISON TEPPER",
+      "gestionnaire": "Commune de Pecquencourt",
       "collecteur": "commerces",
-      "latitude": 50.3746056992708,
-      "longitude": 3.22775908047429,
+      "latitude": 50.374556,
+      "longitude": 3.2276222,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93371609400034"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13257094275"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93371609400034"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13257094275"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93371609400034"
         }
       ]
     },
@@ -854,32 +831,6 @@
         "Jeudi : 09h00 - 12h00",
         "Vendredi : 10h00 - 12h00 / 13h30 - 17h15"
       ],
-      "gestionnaire": "Commune de Pecquencourt",
-      "collecteur": "france-services",
-      "latitude": 50.3755,
-      "longitude": 3.2197,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59629-point-justice-en-france-services-maison-du-citoyen-de-pecquencourt-59456",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "Point-justice en France services - Maison du citoyen de Pecquencourt",
-      "adresse": "59146 Pecquencourt",
-      "implantationCommuneInsee": "59456",
-      "implantationCommuneNom": "Pecquencourt",
-      "distanceKm": 2.2,
-      "telephone": "03 27 80 51 46",
-      "siteWeb": "https://www.cdad-nord.justice.fr",
       "gestionnaire": "Commune de Pecquencourt",
       "collecteur": "france-services",
       "latitude": 50.3755,
@@ -1074,14 +1025,14 @@
       "telephone": "03 27 08 45 06"
     },
     {
-      "idService": "commerce-prox-59629-sirene-commerce-99191187600019",
+      "idService": "commerce-prox-59629-osm-commerce-59456-carrefour-contact-way-105861159",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
       "sousType": "Épicerie / Supérette",
       "nom": "Carrefour Contact",
       "nomCommercial": "Carrefour Contact",
       "raisonSociale": "GLVS",
-      "adresse": "32 RUE GUSTAVE COLIEZ 59146 PECQUENCOURT",
+      "adresse": "59146, Pecquencourt",
       "siret": "99191187600019",
       "implantationCommuneInsee": "59456",
       "implantationCommuneNom": "Pecquencourt",
@@ -1093,22 +1044,22 @@
         "Su 09:00-13:00"
       ],
       "horairesTexte": "Mo-Sa 08:00-20:00; Su 09:00-13:00",
-      "gestionnaire": "GLVS",
+      "gestionnaire": "Commune de Pecquencourt",
       "collecteur": "commerces",
-      "latitude": 50.3773685740249,
-      "longitude": 3.21270208878112,
+      "latitude": 50.377648,
+      "longitude": 3.2125565,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99191187600019"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/105861159"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99191187600019"
-        },
-        {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/105861159"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99191187600019"
         }
       ]
     },
@@ -1247,25 +1198,38 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59629-decheterie-de-rieulay-59501",
+      "idService": "decheterie-prox-59629-dechetterie-de-rieulay-59501",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Rieulay",
+      "nom": "Déchetterie de Rieulay",
       "adresse": "Ld Le marais berlon Rue rombeau - cd 247, 59870 RIEULAY",
       "implantationCommuneInsee": "59501",
       "implantationCommuneNom": "Rieulay",
-      "distanceKm": 2.7,
+      "distanceKm": 2.8,
       "telephone": "08 10 00 19 88",
+      "siteWeb": "https://www.siaved.fr/rieulay",
+      "horaires": [
+        "Apr-Oct Tu-Sa 09:00-12:15,13:30-18:30",
+        "Nov-Mar Tu-Sa 09:30-12:15,13:30-17:00",
+        "Su 09:00-12:00",
+        "Mo off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Oct Tu-Sa 09:00-12:15,13:30-18:30; Nov-Mar Tu-Sa 09:30-12:15,13:30-17:00; Su 09:00-12:00; Mo off; PH off",
       "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
       "collecteur": "decheteries",
-      "latitude": 50.3962,
-      "longitude": 3.26975,
+      "latitude": 50.39621,
+      "longitude": 3.269838,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/864181616"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/864181616"
+        },
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
@@ -1351,6 +1315,40 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88792147600016"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-59629-dechetterie-de-pecquencourt-59414",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Pecquencourt",
+      "adresse": "59182 Montigny-en-Ostrevent",
+      "implantationCommuneInsee": "59414",
+      "implantationCommuneNom": "Montigny-en-Ostrevent",
+      "distanceKm": 3.6,
+      "siteWeb": "https://www.siaved.fr/pecquencourt",
+      "horaires": [
+        "Apr-Oct Mo-Tu,Th-Sa 09:00-12:15,13:30-18:30",
+        "Nov-Mar Mo-Tu,Th-Sa 09:30-12:15,13:30-17:00",
+        "Su 09:00-12:00",
+        "We off",
+        "PH off"
+      ],
+      "horairesTexte": "Apr-Oct Mo-Tu,Th-Sa 09:00-12:15,13:30-18:30; Nov-Mar Mo-Tu,Th-Sa 09:30-12:15,13:30-17:00; Su 09:00-12:00; We off; PH off",
+      "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
+      "collecteur": "decheteries",
+      "latitude": 50.372546,
+      "longitude": 3.192826,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/888700877"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/888700877"
         }
       ]
     },
@@ -1579,6 +1577,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59629-osm-culture-59375-mediatheque-eugenie-rangier-node-14398770944",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Eugénie Rangier",
+      "adresse": "9 rue de l'Abbaye, 59870, Marchiennes",
+      "implantationCommuneInsee": "59375",
+      "implantationCommuneNom": "Marchiennes",
+      "distanceKm": 3.8,
+      "gestionnaire": "Commune de Marchiennes",
+      "collecteur": "culture",
+      "latitude": 50.4088924,
+      "longitude": 3.2799666,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14398770944"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14398770944"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-59629-sirene-commerce-88880758300016",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -1602,6 +1625,37 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88880758300016"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59375-musee-municipal-d-histoire-locale-node-4352193411",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée municipal d'histoire locale",
+      "adresse": "1 Rue Corbineau, 59870, Marchiennes",
+      "implantationCommuneInsee": "59375",
+      "implantationCommuneNom": "Marchiennes",
+      "distanceKm": 3.9,
+      "telephone": "03 27 99 21 95",
+      "siteWeb": "http://www.marchiennestourisme.fr/visiter.html",
+      "horaires": [
+        "We-Sa 14:00-17:00"
+      ],
+      "horairesTexte": "We-Sa 14:00-17:00",
+      "gestionnaire": "Commune de Marchiennes",
+      "collecteur": "culture",
+      "latitude": 50.4080159,
+      "longitude": 3.2812429,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4352193411"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4352193411"
         }
       ]
     },
@@ -1658,8 +1712,9 @@
       "telephone": "03 27 91 04 09",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 27 91 04 09",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:34:16.297593+00:00"
         }
       ]
     },
@@ -1782,6 +1837,31 @@
       ]
     },
     {
+      "idService": "culture-prox-59629-osm-culture-59414-bibliotheque-achille-dupuis-way-105792627",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Achille Dupuis",
+      "adresse": "59182, Montigny-en-Ostrevent",
+      "implantationCommuneInsee": "59414",
+      "implantationCommuneNom": "Montigny-en-Ostrevent",
+      "distanceKm": 4.2,
+      "gestionnaire": "Commune de Montigny-en-Ostrevent",
+      "collecteur": "culture",
+      "latitude": 50.3673385,
+      "longitude": 3.189979,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/105792627"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/105792627"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-59629-finess-590073961",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -1805,6 +1885,56 @@
           "type": "finess",
           "id": "590073961",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59105-bibliotheque-way-110612480",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "59870, Bouvignies",
+      "implantationCommuneInsee": "59105",
+      "implantationCommuneNom": "Bouvignies",
+      "distanceKm": 4.6,
+      "gestionnaire": "Commune de Bouvignies",
+      "collecteur": "culture",
+      "latitude": 50.4349,
+      "longitude": 3.2450525,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110612480"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110612480"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59105-maison-de-la-colombophilie-et-du-patrimoine-local-way-110612051",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Maison de la colombophilie et du patrimoine local",
+      "adresse": "59870, Bouvignies",
+      "implantationCommuneInsee": "59105",
+      "implantationCommuneNom": "Bouvignies",
+      "distanceKm": 4.6,
+      "gestionnaire": "Commune de Bouvignies",
+      "collecteur": "culture",
+      "latitude": 50.4343455,
+      "longitude": 3.2447865,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/110612051"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/110612051"
         }
       ]
     },
@@ -1905,35 +2035,6 @@
       "siteWeb": "https://www.caf.fr",
       "horaires": [
         "Jeudi : 09h30 - 12h30 / 13h30 - 16h00"
-      ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 50.3595,
-      "longitude": 3.2717,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-59629-caisse-primaire-d-assurance-maladie-cpam-de-lille-douai-accueil-de-somain-59574",
-      "categorie": "Service public & France Services",
-      "type": "protection_sociale",
-      "nom": "Caisse primaire d'assurance maladie (CPAM) de Lille-Douai - accueil de Somain",
-      "adresse": "49 rue Suzanne-Lanoy 59490 Somain",
-      "implantationCommuneInsee": "59574",
-      "implantationCommuneNom": "Somain",
-      "distanceKm": 4.8,
-      "telephone": "36 46",
-      "siteWeb": "https://www.ameli.fr",
-      "horaires": [
-        "Vendredi : 13h45 - 16h30"
       ],
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
@@ -2055,8 +2156,34 @@
       "telephone": "03 27 86 25 65",
       "phoneSources": [
         {
-          "source": "preserve-head",
-          "champ": "telephone"
+          "telephone": "03 27 86 25 65",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T00:34:16.413102+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59574-la-p-tite-recre-node-7756600997",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "La P'tite Récré",
+      "adresse": "59490, Somain",
+      "implantationCommuneInsee": "59574",
+      "implantationCommuneNom": "Somain",
+      "distanceKm": 5.3,
+      "gestionnaire": "Commune de Somain",
+      "collecteur": "culture",
+      "latitude": 50.3587475,
+      "longitude": 3.2817703,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7756600997"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7756600997"
         }
       ]
     },
@@ -2083,6 +2210,31 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/7727205685"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59574-theatre-gerard-philipe-way-116197281",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre Gérard Philipe",
+      "adresse": "59490, Somain",
+      "implantationCommuneInsee": "59574",
+      "implantationCommuneNom": "Somain",
+      "distanceKm": 5.4,
+      "gestionnaire": "Commune de Somain",
+      "collecteur": "culture",
+      "latitude": 50.3578905,
+      "longitude": 3.28189,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/116197281"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/116197281"
         }
       ]
     },
@@ -2121,6 +2273,32 @@
       ]
     },
     {
+      "idService": "culture-prox-59629-osm-culture-59227-mediatheque-de-fenain-way-1116328721",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque de Fenain",
+      "adresse": "59179, Fenain",
+      "implantationCommuneInsee": "59227",
+      "implantationCommuneNom": "Fenain",
+      "distanceKm": 5.7,
+      "siteWeb": "https://www.ville-fenain.fr/fr/rb/2205426/la-mediatheque-19",
+      "gestionnaire": "Commune de Fenain",
+      "collecteur": "culture",
+      "latitude": 50.3675691,
+      "longitude": 3.3004967,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1116328721"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1116328721"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-59629-18431D-59227",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -2149,6 +2327,32 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59227-maison-de-notre-histoire-node-13811156138",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Maison de Notre Histoire",
+      "adresse": "59179, Fenain",
+      "implantationCommuneInsee": "59227",
+      "implantationCommuneNom": "Fenain",
+      "distanceKm": 5.8,
+      "telephone": "03 27 86 90 00",
+      "gestionnaire": "Commune de Fenain",
+      "collecteur": "culture",
+      "latitude": 50.3662918,
+      "longitude": 3.3003082,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13811156138"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13811156138"
         }
       ]
     },
@@ -2314,32 +2518,6 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59629-decheterie-d-aniche-59008",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Aniche",
-      "adresse": "180 Rue Jean jaures, 59580 ANICHE",
-      "implantationCommuneInsee": "59008",
-      "implantationCommuneNom": "Aniche",
-      "distanceKm": 7.1,
-      "telephone": "08 10 34 42 91",
-      "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
-      "collecteur": "decheteries",
-      "latitude": 50.3338,
-      "longitude": 3.26547,
-      "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-      },
-      "sources": [
-        {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-59629-sirene-commerce-90495259500018",
       "categorie": "Commerces de proximité",
       "type": "poissonnerie",
@@ -2364,6 +2542,83 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90495259500018"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59008-complexe-culturel-communal-claude-berri-way-96472611",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Complexe culturel communal Claude Berri",
+      "adresse": "59580, Aniche",
+      "implantationCommuneInsee": "59008",
+      "implantationCommuneNom": "Aniche",
+      "distanceKm": 7.2,
+      "gestionnaire": "Commune de Aniche",
+      "collecteur": "culture",
+      "latitude": 50.3305329,
+      "longitude": 3.2521559,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/96472611"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/96472611"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59008-l-ideal-cinema-jacques-tati-node-7658403063",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "L'Idéal Cinéma Jacques-Tati",
+      "adresse": "Rue Émile Wambrouck, 59580, Aniche",
+      "implantationCommuneInsee": "59008",
+      "implantationCommuneNom": "Aniche",
+      "distanceKm": 7.2,
+      "telephone": "03 27 91 15 97",
+      "siteWeb": "https://www.aniche.fr/loisirs/culture/ideal-cinema-jacques-tati/",
+      "gestionnaire": "Commune de Aniche",
+      "collecteur": "culture",
+      "latitude": 50.330677,
+      "longitude": 3.2520711,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7658403063"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7658403063"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59486-livre-pour-tous-way-85967401",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Livre pour Tous",
+      "adresse": "59194, Râches",
+      "implantationCommuneInsee": "59486",
+      "implantationCommuneNom": "Râches",
+      "distanceKm": 7.2,
+      "gestionnaire": "Commune de Râches",
+      "collecteur": "culture",
+      "latitude": 50.4147813,
+      "longitude": 3.1352358,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/85967401"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/85967401"
         }
       ]
     },
@@ -2395,6 +2650,36 @@
       ]
     },
     {
+      "idService": "decheterie-prox-59629-decheterie-d-aniche-59008",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie d'Aniche",
+      "adresse": "180 Rue Jean jaures, 59580 ANICHE",
+      "implantationCommuneInsee": "59008",
+      "implantationCommuneNom": "Aniche",
+      "distanceKm": 7.3,
+      "telephone": "08 10 34 42 91",
+      "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
+      "collecteur": "decheteries",
+      "latitude": 50.332891,
+      "longitude": 3.266525,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11815803366"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11815803366"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
       "idService": "secu-prox-59629-commissariat-de-police-d-aniche-59008",
       "categorie": "Gendarmerie & police",
       "type": "police",
@@ -2420,6 +2705,32 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59486-musee-archeologique-arkeos-way-338174179",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Archéologique Arkeos",
+      "adresse": "59194, Râches",
+      "implantationCommuneInsee": "59486",
+      "implantationCommuneNom": "Râches",
+      "distanceKm": 7.4,
+      "siteWeb": "https://www.arkeos.fr/",
+      "gestionnaire": "Commune de Râches",
+      "collecteur": "culture",
+      "latitude": 50.4092321,
+      "longitude": 3.1299086,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/338174179"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/338174179"
         }
       ]
     },
@@ -2456,28 +2767,28 @@
       ]
     },
     {
-      "idService": "decheterie-prox-59629-decheterie-d-erre-59203",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie d'Erre",
-      "adresse": "Rue Des mines Le pont la perruque, 59171 Erre",
-      "implantationCommuneInsee": "59203",
-      "implantationCommuneNom": "Erre",
-      "distanceKm": 7.6,
-      "telephone": "08 10 00 60 65",
-      "gestionnaire": "SIAVED Syndicat Inter-Arrondissement de Valorisation et d'Elimination des Déchets 59",
-      "collecteur": "decheteries",
-      "latitude": 50.3499,
-      "longitude": 3.31308,
+      "idService": "culture-prox-59629-osm-culture-59486-arkeos-way-599466655",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Arkéos",
+      "adresse": "59194, Râches",
+      "implantationCommuneInsee": "59486",
+      "implantationCommuneNom": "Râches",
+      "distanceKm": 7.5,
+      "siteWeb": "https://www.arkeos.fr/",
+      "gestionnaire": "Commune de Râches",
+      "collecteur": "culture",
+      "latitude": 50.4097074,
+      "longitude": 3.1283104,
       "source": {
-        "type": "ademe_sinoe",
-        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/599466655"
       },
       "sources": [
         {
-          "type": "ademe_sinoe",
-          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/599466655"
         }
       ]
     },
@@ -2739,6 +3050,56 @@
       ]
     },
     {
+      "idService": "culture-prox-59629-osm-culture-59509-chateau-de-bernicourt-node-619219383",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Château de Bernicourt",
+      "adresse": "59286, Roost-Warendin",
+      "implantationCommuneInsee": "59509",
+      "implantationCommuneNom": "Roost-Warendin",
+      "distanceKm": 9.6,
+      "gestionnaire": "Commune de Roost-Warendin",
+      "collecteur": "culture",
+      "latitude": 50.4228823,
+      "longitude": 3.1035733,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/619219383"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/619219383"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59178-gayant-expo-way-83719489",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Gayant Expo",
+      "adresse": "59500, Douai",
+      "implantationCommuneInsee": "59178",
+      "implantationCommuneNom": "Douai",
+      "distanceKm": 9.8,
+      "gestionnaire": "Commune de Douai",
+      "collecteur": "culture",
+      "latitude": 50.3825364,
+      "longitude": 3.0944424,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/83719489"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/83719489"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59629-dt-https-data-datatourisme-fr-28-91b3a116-b581-355c-b986-664ae1cd83d0",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2841,6 +3202,33 @@
         }
       ],
       "telephone": "03 27 88 00 11"
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59205-musee-de-la-mine-et-des-traditions-populaires-node-1719221067",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la mine et des traditions populaires",
+      "adresse": "59124, Escaudain",
+      "implantationCommuneInsee": "59205",
+      "implantationCommuneNom": "Escaudain",
+      "distanceKm": 10.5,
+      "telephone": "03 27 32 12 40",
+      "siteWeb": "https://escaudain.fr/index.php/culture-et-loisirs/associations-culturelles/85-musee",
+      "gestionnaire": "Commune de Escaudain",
+      "collecteur": "culture",
+      "latitude": 50.3330601,
+      "longitude": 3.3443559,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1719221067"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1719221067"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-59629-dt-https-data-datatourisme-fr-28-692039be-0803-39cd-a5b2-273a13382533",
@@ -2999,6 +3387,56 @@
       "telephone": "03 27 88 70 04"
     },
     {
+      "idService": "culture-prox-59629-osm-culture-59178-cinema-paul-desmarets-way-232320702",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Cinéma Paul Desmarets",
+      "adresse": "59500, Douai",
+      "implantationCommuneInsee": "59178",
+      "implantationCommuneNom": "Douai",
+      "distanceKm": 11,
+      "gestionnaire": "Commune de Douai",
+      "collecteur": "culture",
+      "latitude": 50.3643244,
+      "longitude": 3.083701,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/232320702"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/232320702"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59178-hippodrome-way-155781089",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Hippodrome",
+      "adresse": "59500, Douai",
+      "implantationCommuneInsee": "59178",
+      "implantationCommuneNom": "Douai",
+      "distanceKm": 11,
+      "gestionnaire": "Commune de Douai",
+      "collecteur": "culture",
+      "latitude": 50.364126,
+      "longitude": 3.083419,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/155781089"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/155781089"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-59629-dt-https-data-datatourisme-fr-28-4763433d-1834-3f0e-8129-b87378067fd9",
       "categorie": "Tourisme",
       "family": "activite",
@@ -3057,6 +3495,7 @@
       "implantationCommuneInsee": "59178",
       "implantationCommuneNom": "Douai",
       "distanceKm": 11.2,
+      "siteWeb": "https://majestic-douai.com/",
       "gestionnaire": "Commune de Douai",
       "collecteur": "culture",
       "latitude": 50.376079976,
@@ -3069,6 +3508,37 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41922243500036"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/69928623"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-59629-osm-culture-59178-musee-de-la-chartreuse-way-83720907",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Chartreuse",
+      "adresse": "59500, Douai",
+      "implantationCommuneInsee": "59178",
+      "implantationCommuneNom": "Douai",
+      "distanceKm": 11.2,
+      "telephone": "03 27 71 38 80",
+      "siteWeb": "https://www.museedelachartreuse.fr",
+      "gestionnaire": "Commune de Douai",
+      "collecteur": "culture",
+      "latitude": 50.3746478,
+      "longitude": 3.0757445,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/83720907"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/83720907"
         }
       ]
     },
@@ -3083,6 +3553,7 @@
       "implantationCommuneInsee": "59172",
       "implantationCommuneNom": "Denain",
       "distanceKm": 13.4,
+      "siteWeb": "https://denain.megarama.fr/",
       "gestionnaire": "Commune de Denain",
       "collecteur": "culture",
       "latitude": 50.325537848,
@@ -3095,6 +3566,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75150635300026"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1041685291"
         }
       ]
     },
@@ -3195,32 +3670,6 @@
       "telephone": "03 27 48 39 65"
     },
     {
-      "idService": "culture-prox-59629-sirene-cinema-47844121500066",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "CINE PEVELE",
-      "adresse": "3 PLACE DE L'ETOILE 59242 TEMPLEUVE-EN-PEVELE",
-      "siret": "47844121500066",
-      "implantationCommuneInsee": "59586",
-      "implantationCommuneNom": "Templeuve-en-Pévèle",
-      "distanceKm": 15.1,
-      "gestionnaire": "Commune de Templeuve-en-Pévèle",
-      "collecteur": "culture",
-      "latitude": 50.52434302695699,
-      "longitude": 3.1716539773750854,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47844121500066"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47844121500066"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-59629-dt-https-data-datatourisme-fr-28-32afa7c7-1b70-3a47-acd8-f0763802791e",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -3256,32 +3705,6 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261228-034929/datatourisme-place.csv",
           "dateConsultation": "2026-12-28",
           "dateMiseAJour": "2021-10-06"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-59629-sirene-cinema-84088859800017",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "CINE VALENCIENNES",
-      "adresse": "RUE MONT DES BRUYERES 59230 SAINT-AMAND-LES-EAUX",
-      "siret": "84088859800017",
-      "implantationCommuneInsee": "59526",
-      "implantationCommuneNom": "Saint-Amand-les-Eaux",
-      "distanceKm": 15.7,
-      "gestionnaire": "Commune de Saint-Amand-les-Eaux",
-      "collecteur": "culture",
-      "latitude": 50.437476958,
-      "longitude": 3.4419118578,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84088859800017"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84088859800017"
         }
       ]
     },
