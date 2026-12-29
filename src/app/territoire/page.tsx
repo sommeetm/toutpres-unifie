@@ -1238,41 +1238,29 @@ function ProposerModificationModal({
 
       const trimmedComment = commentaire.trim();
       const basePayload = {
-        dept: (deptCode || "00").toUpperCase(),
+        departement_code: (deptCode || "80").toUpperCase(),
         commune_insee:
-          srv.implantationCommuneInsee || srv.communeOrigineInsee || "",
+          srv.implantationCommuneInsee || srv.communeOrigineInsee || null,
+        commune_nom:
+          srv.implantationCommuneNom || srv.communeOrigineNom || "Inconnue",
         id_service: srv.idService || srv._canonicalKey || srv.nom,
-        nom_service: srv.nom,
+        nom: srv.nom,
         categorie: srv.categorie,
         sous_type: isClosed ? null : sousType.trim() || null,
+        statut_activite: statutActivite,
         telephone: isClosed ? null : telephone.trim() || null,
         telephones_secondaires: isClosed
           ? null
           : telephonesSecondaires.trim() || null,
-        email: isClosed ? null : email.trim() || null,
+        email_contact: isClosed ? null : email.trim() || null,
         site_web: isClosed ? null : siteWeb.trim() || null,
         commentaire: trimmedComment || null,
-        statut: "en_attente",
+        status: "to_verify",
       };
 
-      let { error: dbErr } = await supabase
-        .from("territoire_suggestions")
-        .insert({
-          ...basePayload,
-          statut_activite: statutActivite,
-        });
-
-      if (dbErr && /statut_activite|schema cache/i.test(dbErr.message || "")) {
-        const tag = `[statut:${statutActivite}]`;
-        const fallbackComment = trimmedComment
-          ? `${tag} ${trimmedComment}`
-          : tag;
-        const retry = await supabase.from("territoire_suggestions").insert({
-          ...basePayload,
-          commentaire: fallbackComment,
-        });
-        dbErr = retry.error;
-      }
+      const { error: dbErr } = await supabase
+        .from("territoire_services")
+        .insert(basePayload);
 
       if (dbErr) {
         throw new Error(dbErr.message || "Envoi impossible.");
@@ -2014,43 +2002,43 @@ export default function TerritoirePage() {
       });
 
     if (supabase) {
-      const colsWithStatus =
-        "id, dept, commune_insee, id_service, nom_service, categorie, sous_type, statut_activite, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at";
-      const colsFallback =
-        "id, dept, commune_insee, id_service, nom_service, categorie, sous_type, telephone, telephones_secondaires, email, site_web, commentaire, updated_at, created_at";
+      const cols =
+        "id, departement_code, commune_insee, id_service, nom, categorie, sous_type, statut_activite, telephone, telephones_secondaires, email_contact, site_web, commentaire, updated_at, created_at";
 
       (async () => {
-        let rows: ValidatedSuggestionRow[] = [];
-
-        const resWithStatus = await supabase
-          .from("territoire_suggestions")
-          .select(colsWithStatus)
-          .eq("dept", deptCode.toUpperCase())
-          .eq("statut", "validee")
+        const res = await supabase
+          .from("territoire_services")
+          .select(cols)
+          .eq("departement_code", deptCode.toUpperCase())
+          .eq("status", UI_SUPABASE.statusPublished)
           .order("updated_at", { ascending: false });
 
-        if (!resWithStatus.error && Array.isArray(resWithStatus.data)) {
-          rows = resWithStatus.data as unknown as ValidatedSuggestionRow[];
-        } else if (
-          resWithStatus.error &&
-          /statut_activite|schema cache/i.test(
-            resWithStatus.error.message || ""
-          )
-        ) {
-          const resFallback = await supabase
-            .from("territoire_suggestions")
-            .select(colsFallback)
-            .eq("dept", deptCode.toUpperCase())
-            .eq("statut", "validee")
-            .order("updated_at", { ascending: false });
-
-          if (!resFallback.error && Array.isArray(resFallback.data)) {
-            rows = resFallback.data as unknown as ValidatedSuggestionRow[];
-          }
-        }
-
         if (controller.signal.aborted) return;
-        setValidatedSuggestions(rows);
+
+        if (!res.error && Array.isArray(res.data)) {
+          const mapped: ValidatedSuggestionRow[] = (
+            res.data as unknown as Record<string, string | null>[]
+          ).map((r) => ({
+            id: String(r.id || ""),
+            dept: String(r.departement_code || deptCode).toUpperCase(),
+            commune_insee: r.commune_insee || null,
+            id_service: String(r.id_service || r.id || ""),
+            nom_service: String(r.nom || ""),
+            categorie: r.categorie || null,
+            sous_type: r.sous_type || null,
+            statut_activite: r.statut_activite || null,
+            telephone: r.telephone || null,
+            telephones_secondaires: r.telephones_secondaires || null,
+            email: r.email_contact || null,
+            site_web: r.site_web || null,
+            commentaire: r.commentaire || null,
+            updated_at: String(r.updated_at || ""),
+            created_at: String(r.created_at || ""),
+          }));
+          setValidatedSuggestions(mapped);
+        } else {
+          setValidatedSuggestions([]);
+        }
       })();
     }
 
