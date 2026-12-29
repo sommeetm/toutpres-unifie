@@ -36,6 +36,12 @@ const ALLOWED_HEALTH_TYPES = new Set([
   "veterinaire",
 ]);
 
+const STRUCTURE_HEALTH_TYPES = new Set([
+  "hopital",
+  "maison_sante",
+  "pharmacie",
+]);
+
 const ALLOWED_SIRENE_NAF_PREFIXES = [
   "86.10", // Activités hospitalières
   "86.21", // Activité des médecins généralistes
@@ -338,6 +344,17 @@ function normalizeStreetKey(rawStreet) {
       " "
     )
     .replace(/\b(de|du|des|la|le|les|l)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizePersonNameKey(rawNom) {
+  return normalizeKeyPart(rawNom || "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(
+      /\b(dr|docteur|m|mr|mme|mlle|pedicure|podologue|podologie|chirurgien|dentiste|dentaire|orthodontiste|cabinet|medical|medicaux|medecin|generaliste|omnipraticien|infirmier|infirmiere|soins\s+infirmiers|kine|kinesitherapeute|masseur|orthophoniste|sage\s+femme|psychologue|psychotherapeute|psychiatre|osteopathe|veterinaire|clinique|selarl|scp|scm|sisa)\b/g,
+      " "
+    )
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -1709,32 +1726,24 @@ function buildDedupeKey(item) {
     return `sante|rpps:${rpps}`;
   }
 
-  const siret = cleanText(item.siret || "");
-  const streetKey = normalizeStreetKey(item.adresse || "");
+  const insee = cleanText(item.codeInsee || "");
+  const streetKey = normalizeStreetKey(item.adresse || "")
+    .replace(/\b(maison|sante|medicale|msp|pole|avre|centre)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   const nomKey = normalizeKeyPart(item.nom || "");
 
-  if (
-    siret &&
-    item.type !== "maison_sante" &&
-    item.type !== "hopital" &&
-    item.type !== "pharmacie"
-  ) {
-    return `sante|${cleanText(item.codeInsee)}|${item.type}|siret:${siret}`;
+  // Pour TOUS les praticiens / professionnels individuels (tout ce qui n'est pas une structure collective) :
+  // on fusionne par commune + type + nom normalisé, même si une source (SIRENE) a un SIRET et l'autre (Ameli/OSM) n'en a pas.
+  if (!STRUCTURE_HEALTH_TYPES.has(item.type)) {
+    const personKey = normalizePersonNameKey(item.nom || "");
+    if (personKey) {
+      return `sante|${insee}|${item.type}|${personKey}`;
+    }
   }
 
-  return [
-    "sante",
-    cleanText(item.codeInsee),
-    item.type,
-    streetKey || nomKey,
-    item.type === "pharmacie" ||
-    item.type === "maison_sante" ||
-    item.type === "dentiste" ||
-    item.type === "podologue" ||
-    item.type === "veterinaire"
-      ? nomKey
-      : "",
-  ].join("|");
+  // Pour les structures (hôpitaux, maisons de santé, pharmacies), on fusionne par commune + type + rue/nom
+  return ["sante", insee, item.type, streetKey || nomKey, nomKey].join("|");
 }
 
 function mergeItems(existing, incoming) {
@@ -1750,9 +1759,39 @@ function mergeItems(existing, incoming) {
     new Set([...(existing.preuves || []), ...(incoming.preuves || [])])
   );
 
+  // Nom : on garde le nom le plus complet
   if (incoming.nom && incoming.nom.length > (merged.nom || "").length) {
     merged.nom = incoming.nom;
   }
+
+  // Adresse : on conserve systématiquement la mention de Maison de santé / MSP / Pôle si présente dans l'une des deux fiches
+  const mspRegex =
+    /\b(maison\s+de\s+sante|maison\s+medicale|msp\b|pole\s+de\s+sante)\b/i;
+  const existingHasMsp = mspRegex.test(merged.adresse || "");
+  const incomingHasMsp = mspRegex.test(incoming.adresse || "");
+  if (!existingHasMsp && incomingHasMsp && incoming.adresse) {
+    merged.adresse = incoming.adresse;
+  } else if (
+    existingHasMsp === incomingHasMsp &&
+    (incoming.adresse || "").length > (merged.adresse || "").length
+  ) {
+    merged.adresse = incoming.adresse;
+  }
+
+  // Coordonnées GPS : on privilégie le géocodage précis (SIRENE / OSM) plutôt que le centroïde de commune (Ameli)
+  const existingIsAmeli = existing.source?.type === "ameli";
+  const incomingIsAmeli = incoming.source?.type === "ameli";
+  if (
+    existingIsAmeli &&
+    !incomingIsAmeli &&
+    typeof incoming.latitude === "number" &&
+    typeof incoming.longitude === "number"
+  ) {
+    merged.latitude = incoming.latitude;
+    merged.longitude = incoming.longitude;
+  }
+
+  // Fusion de tous les champs complémentaires manquants
   if (!merged.sousType && incoming.sousType) {
     merged.sousType = incoming.sousType;
   }
