@@ -1,4 +1,4 @@
-// collectors/sante.mjs : Hôpitaux, Maisons de santé, Médecins, Dentistes, Vétérinaires & Pharmacies (SIRENE + Service-Public + Overpass + cache optionnel)
+// collectors/sante.mjs : Hôpitaux, Maisons de santé, Médecins, Dentistes, Pédicures-podologues, Vétérinaires & Pharmacies (SIRENE + Service-Public + Overpass + cache optionnel)
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -30,6 +30,7 @@ const ALLOWED_HEALTH_TYPES = new Set([
   "hopital",
   "medecin",
   "dentiste",
+  "podologue",
   "pharmacie",
   "maison_sante",
   "veterinaire",
@@ -40,9 +41,9 @@ const ALLOWED_SIRENE_NAF_PREFIXES = [
   "86.21", // Activité des médecins généralistes
   "86.22", // Activité des médecins spécialistes
   "86.23", // Pratique dentaire
-  "86.90", // Autres activités pour la santé humaine (dont maisons / centres / soins / psy)
+  "86.90", // Autres activités pour la santé humaine (dont podologues / maisons / centres / soins / psy)
   "47.73", // Commerce de détail de produits pharmaceutiques en magasin spécialisé
-  "75.00", // Activités vétérivaires
+  "75.00", // Activités vétérinaires
 ];
 
 const MAX_NEARBY_RADIUS_KM = 30;
@@ -51,6 +52,7 @@ const NEARBY_QUOTAS_BY_TYPE = {
   maison_sante: 2,
   medecin: 3,
   dentiste: 3,
+  podologue: 2,
   pharmacie: 3,
   veterinaire: 2,
 };
@@ -272,6 +274,12 @@ function inferHealthSpecialite(item) {
   ) {
     return "Chirurgien-dentiste";
   }
+  if (
+    item?.type === "podologue" ||
+    /\b(pedicure|podologue|podologie)\b/.test(combinedNorm)
+  ) {
+    return "Pédicure-podologue";
+  }
   if (/\b(psychotherapeute|psychotherapie|psychologue|psychologie)\b/.test(combinedNorm)) {
     return "Psychothérapeute / Psychologue";
   }
@@ -359,6 +367,10 @@ function classifyAllowedHealthType(nomNorm, hint = "") {
     )
   ) {
     return "dentiste";
+  }
+
+  if (/\b(pedicure|podologue|podologie)\b/.test(combined)) {
+    return "podologue";
   }
 
   if (/\b(veterinaire|clinique\s+veterinaire|veto|univet)\b/.test(combined)) {
@@ -528,6 +540,9 @@ function resolveAmeliSpecialiteLabel(row) {
   if (/\b(dentiste|chirurgien\s+dentiste|dentaire|orthodontiste)\b/.test(textNorm)) {
     return "Chirurgien-dentiste";
   }
+  if (/\b(pedicure|podologue|podologie)\b/.test(textNorm)) {
+    return "Pédicure-podologue";
+  }
   if (/\b(psychotherapeute|psychotherapie|psychologue|psychologie)\b/.test(textNorm)) {
     return "Psychothérapeute / Psychologue";
   }
@@ -568,6 +583,10 @@ function buildItemsFromPreExtracted(
 
     const adresseAffichee = cleanText(
       [voieClean, cp, commune.nom].filter(Boolean).join(", ")
+    );
+
+    const rowSpecNorm = normalizeKeyPart(
+      `${specialiteLabel} ${row.raison_sociale || ""} ${row.complement || ""}`
     );
 
     if (String(row.specialite_code) === "50") {
@@ -627,7 +646,7 @@ function buildItemsFromPreExtracted(
     } else if (
       String(row.specialite_code) === "19" ||
       /\b(dentiste|chirurgien\s+dentiste|dentaire|orthodontiste)\b/.test(
-        normalizeKeyPart(`${specialiteLabel} ${row.raison_sociale || ""} ${row.complement || ""}`)
+        rowSpecNorm
       )
     ) {
       const praticien = cleanText(
@@ -686,10 +705,67 @@ function buildItemsFromPreExtracted(
           `Code INSEE : ${communeCode}`,
         ],
       });
+    } else if (/\b(pedicure|podologue|podologie)\b/.test(rowSpecNorm)) {
+      const praticien = formatHealthTitle(
+        [row.prenom, row.nom].filter(Boolean).join(" ")
+      );
+      const nomPodo =
+        praticien ||
+        raisonSocialeClean ||
+        `Cabinet de podologie — ${commune.nom}`;
+      const id = `ameli-podologue-${communeCode}-${slugify(`${nomPodo}-${adresseAffichee}`)}`;
+
+      items.push({
+        id,
+        idService: id,
+        categorie: "Santé",
+        categorieAffichage: "Santé",
+        type: "podologue",
+        sousType: "Pédicure-podologue",
+        nom: nomPodo,
+        commune: commune.nom,
+        codeInsee: communeCode,
+        codePostal: cp,
+        adresse: adresseAffichee || `${cp} ${commune.nom}`,
+        implantationCommuneInsee: communeCode,
+        implantationCommuneNom: commune.nom,
+        epciCode: commune.epciCode || null,
+        communeStrict: true,
+        distanceKm: 0,
+        gestionnaire: `Commune de ${commune.nom}`,
+        telephone: tel,
+        email: null,
+        siteWeb: null,
+        latitude: commune.lat,
+        longitude: commune.lon,
+        rpps: /^\d{11}$/.test(rpps) ? rpps : null,
+        siret: null,
+        osmId: null,
+        statutVerification: "confirme",
+        rattachement: "confirme",
+        motifRattachement:
+          "Pédicure-podologue recensé dans l'Annuaire Santé Ameli (data.gouv.fr)",
+        source: {
+          type: "ameli",
+          url: "https://www.data.gouv.fr/datasets/annuaire-sante-ameli",
+        },
+        sources: [
+          {
+            type: "ameli",
+            url: "https://www.data.gouv.fr/datasets/annuaire-sante-ameli",
+            dateCollecte: COLLECT_DATE,
+          },
+        ],
+        dateCollecte: COLLECT_DATE,
+        preuves: [
+          "Source : Annuaire Santé Ameli (Pédicure-podologue)",
+          `Code INSEE : ${communeCode}`,
+        ],
+      });
     } else if (
       String(row.specialite_code) === "01" ||
       /\b(psychotherapeute|psychologue|psychiatre|medecin|docteur)\b/.test(
-        normalizeKeyPart(`${specialiteLabel} ${row.raison_sociale || ""} ${row.complement || ""}`)
+        rowSpecNorm
       )
     ) {
       const praticien = cleanText(
@@ -981,12 +1057,17 @@ function ingestSireneResults(
       );
 
       const nomNorm = normalizeKeyPart(`${nom} ${raisonSociale}`);
+      const isMaisonSanteQuery =
+        q === "maison de sante" || q === "maison medicale";
       const type =
         naf === "75.00Z"
           ? "veterinaire"
           : naf === "86.23Z"
             ? "dentiste"
-            : classifyAllowedHealthType(nomNorm, q);
+            : classifyAllowedHealthType(
+                nomNorm,
+                isMaisonSanteQuery ? "" : q
+              );
       if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
       const commune = resolveCommune(
@@ -1095,6 +1176,8 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
     { q: "dentiste", naf: "86.23Z", maxPages: 60 },
     { q: "chirurgien dentiste", naf: "86.23Z", maxPages: 60 },
     { q: "cabinet dentaire", naf: "86.23Z", maxPages: 40 },
+    { q: "podologue", naf: "86.90E", maxPages: 40 },
+    { q: "pedicure podologue", naf: "86.90E", maxPages: 40 },
     { q: "maison de sante", naf: null, maxPages: 20 },
     { q: "maison medicale", naf: null, maxPages: 20 },
     { q: "centre hospitalier", naf: null, maxPages: 20 },
@@ -1116,7 +1199,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
           retries: 1,
           timeoutMs: 10000,
           label: `SIRENE Santé (${deptCode}, q=${q}, p=${page})`,
-          cacheNamespace: "sirene-sante-naf-v5",
+          cacheNamespace: "sirene-sante-naf-v6",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -1163,7 +1246,7 @@ async function fetchSireneSante(deptCode, communesBase, communesByCode) {
           retries: 1,
           timeoutMs: 10000,
           label: `SIRENE Dentistes (${cp}, p=${page})`,
-          cacheNamespace: "sirene-sante-naf-v5",
+          cacheNamespace: "sirene-sante-naf-v6",
           cacheMaxAgeMs: 24 * 3600 * 1000,
         });
         const json = await res.json();
@@ -1231,14 +1314,14 @@ async function fetchOverpassWithFallback(query, label, options = {}) {
 }
 
 async function fetchOsmSante(deptCode, communesBase, communesByCode) {
-  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"pharmacy|veterinary|dentist"](area.d);nwr["healthcare"~"centre|clinic|doctor|dentist|hospital|psychotherapist"](area.d);nwr["name"~"pharmacie|dentiste|dentaire|maison de sante|maison medicale|veterinaire|clinique veterinaire|univet",i](area.d););out center tags;`;
+  const query = `[out:json][timeout:45];area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${deptCode}"]->.d;(nwr["amenity"~"pharmacy|veterinary|dentist"](area.d);nwr["healthcare"~"centre|clinic|doctor|dentist|hospital|psychotherapist|podiatrist"](area.d);nwr["name"~"pharmacie|dentiste|dentaire|podologue|pedicure|maison de sante|maison medicale|veterinaire|clinique veterinaire|univet",i](area.d););out center tags;`;
   const json = await fetchOverpassWithFallback(
     query,
     `Overpass Santé (${deptCode})`,
     {
       retries: 1,
       timeoutMs: 25000,
-      cacheNamespace: "overpass-sante-v5",
+      cacheNamespace: "overpass-sante-v6",
       cacheMaxAgeMs: 24 * 3600 * 1000,
     }
   );
@@ -1253,17 +1336,19 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
     const hint =
       tags.amenity === "dentist" || tags.healthcare === "dentist"
         ? "dentiste"
-        : tags.amenity === "veterinary"
-          ? "veterinaire"
-          : tags.amenity === "pharmacy"
-            ? "pharmacie"
-            : tags.healthcare === "hospital"
-              ? "hopital"
-              : tags.healthcare === "centre" || tags.healthcare === "clinic"
-                ? "maison_sante"
-                : tags.healthcare === "psychotherapist"
-                  ? "psychotherapeute"
-                  : "";
+        : tags.healthcare === "podiatrist"
+          ? "podologue"
+          : tags.amenity === "veterinary"
+            ? "veterinaire"
+            : tags.amenity === "pharmacy"
+              ? "pharmacie"
+              : tags.healthcare === "hospital"
+                ? "hopital"
+                : tags.healthcare === "centre" || tags.healthcare === "clinic"
+                  ? "maison_sante"
+                  : tags.healthcare === "psychotherapist"
+                    ? "psychotherapeute"
+                    : "";
     const type = classifyAllowedHealthType(normalizeKeyPart(nom), hint);
     if (!type || !ALLOWED_HEALTH_TYPES.has(type)) continue;
 
@@ -1310,9 +1395,11 @@ async function fetchOsmSante(deptCode, communesBase, communesByCode) {
         tags["healthcare:speciality"] ||
         (type === "dentiste"
           ? "Chirurgien-dentiste"
-          : tags.healthcare === "psychotherapist"
-            ? "Psychothérapeute / Psychologue"
-            : ""),
+          : type === "podologue"
+            ? "Pédicure-podologue"
+            : tags.healthcare === "psychotherapist"
+              ? "Psychothérapeute / Psychologue"
+              : ""),
       nom,
       commune: commune.nom,
       codeInsee: communeCode,
@@ -1643,6 +1730,7 @@ function buildDedupeKey(item) {
     item.type === "pharmacie" ||
     item.type === "maison_sante" ||
     item.type === "dentiste" ||
+    item.type === "podologue" ||
     item.type === "veterinaire"
       ? nomKey
       : "",
@@ -1697,8 +1785,9 @@ function getHealthPriority(type) {
     maison_sante: 1,
     medecin: 2,
     dentiste: 3,
-    pharmacie: 4,
-    veterinaire: 5,
+    podologue: 4,
+    pharmacie: 5,
+    veterinaire: 6,
   };
   return order[type] ?? 99;
 }
