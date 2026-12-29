@@ -63,6 +63,7 @@
       "supermarket",
       "convenience",
       "grocery",
+      "general",
       "cheese",
       "seafood",
       "beverages",
@@ -134,7 +135,7 @@
     {
       "type": "epicerie",
       "nafPrefixes": ["47.11", "47.29"],
-      "shops": ["supermarket", "convenience", "grocery"],
+      "shops": ["supermarket", "convenience", "grocery", "general"],
       "amenities": ["marketplace"],
       "namePattern": "\\b(epicerie|suprette|superette|alimentation|marche|multi\\s+services|cocci|proxy|spar|sherpa|utilette|carrefour\\s+city|carrefour\\s+express|vival|proxi|8\\s+a\\s+huit|aldi|lidl|intermarche|netto)\\b"
     }
@@ -149,8 +150,9 @@
     ]
   },
   "sirene": {
-    "maxPagesPerNaf": 40,
+    "maxPagesPerNaf": 80,
     "perPage": 25,
+    "fallbackMaxPages": 4,
     "workerDelayMs": 300,
     "fallbackEnseigneQueries": [
       "coccimarket",
