@@ -10,33 +10,29 @@
   "lon": 1.9969,
   "services": [
     {
-      "idService": "mairie-80698-mairie-de-saint-aubin-montenoy",
+      "idService": "mairie-80698-mairie-saint-aubin-montenoy",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie de Saint-Aubin-Montenoy",
-      "adresse": "5 Place de l'Église",
+      "nom": "Mairie - Saint-Aubin-Montenoy",
+      "adresse": "5 place de l'Église 80540 Saint-Aubin-Montenoy",
       "implantationCommuneInsee": "80698",
       "implantationCommuneNom": "Saint-Aubin-Montenoy",
       "distanceKm": 0,
       "telephone": "03 22 90 71 77",
       "horaires": [
-        "Tu 17:00-18:00",
-        "Fr 16:30-18:00"
+        "Mardi : 17h00 - 18h00",
+        "Vendredi : 16h30 - 18h00"
       ],
       "gestionnaire": "Commune de Saint-Aubin-Montenoy",
       "collecteur": "mairies",
-      "latitude": 49.8468058,
-      "longitude": 1.9955984,
+      "latitude": 49.8424,
+      "longitude": 1.9969,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/363776588"
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
       },
       "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/363776588"
-        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -116,6 +112,31 @@
       "implantationCommuneNom": "Molliens-Dreuil",
       "distanceKm": 4.3,
       "telephone": "03 22 90 34 10",
+      "gestionnaire": "Commune de Molliens-Dreuil",
+      "collecteur": "sante",
+      "latitude": 49.8797,
+      "longitude": 2.0141,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80698-ameli-podologue-80554-mathilde-boulnois-4-rue-des-dragonesses-80540-molliens-dreuil",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Mathilde Boulnois",
+      "adresse": "4 RUE DES DRAGONESSES, 80540, Molliens-Dreuil",
+      "implantationCommuneInsee": "80554",
+      "implantationCommuneNom": "Molliens-Dreuil",
+      "distanceKm": 4.3,
       "gestionnaire": "Commune de Molliens-Dreuil",
       "collecteur": "sante",
       "latitude": 49.8797,
@@ -382,31 +403,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80698-osm-culture-80554-bibliotheque-municipale-de-molliens-dreuil-node-9917053178",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale de Molliens-Dreuil",
-      "adresse": "64 Rue du Général Leclerc, 80540, Molliens-Dreuil",
-      "implantationCommuneInsee": "80554",
-      "implantationCommuneNom": "Molliens-Dreuil",
-      "distanceKm": 4.8,
-      "gestionnaire": "Commune de Molliens-Dreuil",
-      "collecteur": "culture",
-      "latitude": 49.8832173,
-      "longitude": 2.0168844,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053178"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053178"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-80698-21188D-80554",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -551,14 +547,18 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92316911400017"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ],
-      "telephone": "03 22 90 34 10",
+      "telephone": "03 22 90 70 23",
       "phoneSources": [
         {
-          "telephone": "03 22 90 34 10",
-          "source": "ameli",
-          "enrichedAt": "2026-12-29T23:18:18.937011+00:00"
+          "telephone": "03 22 90 70 23",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T23:55:39.739758+00:00"
         }
       ]
     },
@@ -671,31 +671,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88250269300022"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80698-osm-culture-80656-mediatheque-communautaire-de-quevauvillers-node-9917053176",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire de Quevauvillers",
-      "adresse": "15 Rue Sainneville, 80710, Quevauvillers",
-      "implantationCommuneInsee": "80656",
-      "implantationCommuneNom": "Quevauvillers",
-      "distanceKm": 6.5,
-      "gestionnaire": "Commune de Quevauvillers",
-      "collecteur": "culture",
-      "latitude": 49.8227286,
-      "longitude": 2.0829276,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053176"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053176"
         }
       ]
     },
@@ -1013,35 +988,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80698-osm-culture-80630-mediatheque-communautaire-de-poix-de-picardie-node-9917053172",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire de Poix de Picardie",
-      "adresse": "26 Rue du Viaduc, 80290, Poix-de-Picardie",
-      "implantationCommuneInsee": "80630",
-      "implantationCommuneNom": "Poix-de-Picardie",
-      "distanceKm": 7.1,
-      "gestionnaire": "Commune de Poix-de-Picardie",
-      "collecteur": "culture",
-      "latitude": 49.7793499,
-      "longitude": 1.9807507,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053172"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053172"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/290743594"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80698-dt-https-data-datatourisme-fr-28-db915c00-44bf-393b-b8e0-526934c55cb8",
       "categorie": "Tourisme",
       "family": "information",
@@ -1141,31 +1087,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39038564900046"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80698-osm-culture-80106-cinema-trianon-node-7962123598",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Cinéma Trianon",
-      "adresse": "80290, Blangy-sous-Poix",
-      "implantationCommuneInsee": "80106",
-      "implantationCommuneNom": "Blangy-sous-Poix",
-      "distanceKm": 7.4,
-      "gestionnaire": "Commune de Blangy-sous-Poix",
-      "collecteur": "culture",
-      "latitude": 49.7763334,
-      "longitude": 1.9804625,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7962123598"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/7962123598"
         }
       ]
     },
@@ -1421,7 +1342,7 @@
         {
           "telephone": "03 22 90 37 37",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:18:18.988229+00:00"
+          "enrichedAt": "2026-12-29T23:55:39.802728+00:00"
         }
       ]
     },
@@ -1532,7 +1453,7 @@
         {
           "telephone": "03 22 90 91 91",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:18:18.998406+00:00"
+          "enrichedAt": "2026-12-29T23:55:39.818505+00:00"
         }
       ]
     },
@@ -1792,54 +1713,28 @@
       ]
     },
     {
-      "idService": "culture-prox-80698-osm-culture-80013-prieure-d-airaines-node-12480715896",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Prieuré d'Airaines",
-      "adresse": "80270, Airaines",
+      "idService": "sante-prox-80698-sirene-sante-45182986502139",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Veterinaire d'Airaines",
+      "adresse": "1 B RUE VIEILLE CHAUSSEE DE PARIS 80270 AIRAINES",
+      "siret": "45182986502139",
       "implantationCommuneInsee": "80013",
       "implantationCommuneNom": "Airaines",
       "distanceKm": 13.9,
-      "telephone": "03 22 29 45 05",
-      "siteWeb": "http://www.prieure-airaines.fr/",
-      "gestionnaire": "Commune de Airaines",
-      "collecteur": "culture",
-      "latitude": 49.962311,
-      "longitude": 1.9401297,
+      "gestionnaire": "LES CERISIERS",
+      "collecteur": "sante",
+      "latitude": 49.9626389523,
+      "longitude": 1.94271615725094,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12480715896"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502139"
       },
       "sources": [
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12480715896"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80698-osm-culture-80013-mediatheque-communautaire-d-airaines-node-9917053171",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire d'Airaines",
-      "adresse": "2 Rue Jules André, 80270, Airaines",
-      "implantationCommuneInsee": "80013",
-      "implantationCommuneNom": "Airaines",
-      "distanceKm": 14.2,
-      "gestionnaire": "Commune de Airaines",
-      "collecteur": "culture",
-      "latitude": 49.9653657,
-      "longitude": 1.9410596,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053171"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053171"
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502139"
         }
       ]
     },
@@ -2259,31 +2154,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80698-osm-culture-80062-mediatheque-communautaire-de-beaucamps-le-vieux-node-9917053174",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire de Beaucamps le vieux",
-      "adresse": "3 Rue de la Poste, 80430, Beaucamps-le-Vieux",
-      "implantationCommuneInsee": "80062",
-      "implantationCommuneNom": "Beaucamps-le-Vieux",
-      "distanceKm": 15.8,
-      "gestionnaire": "Commune de Beaucamps-le-Vieux",
-      "collecteur": "culture",
-      "latitude": 49.8435142,
-      "longitude": 1.7767907,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053174"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053174"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80698-dt-https-data-datatourisme-fr-28-31554c13-3c3f-3011-bc6e-7662671a8c4b",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2377,6 +2247,32 @@
         }
       ],
       "telephone": "03 22 41 08 18"
+    },
+    {
+      "idService": "sante-prox-80698-sirene-sante-52536862700028",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Vétérinaire",
+      "nom": "Cabinet Veterinaire de Conty",
+      "adresse": "160 RUE DE LA GARE 80160 CONTY",
+      "siret": "52536862700028",
+      "implantationCommuneInsee": "80211",
+      "implantationCommuneNom": "Conty",
+      "distanceKm": 16.1,
+      "gestionnaire": "ISABELLE VIX",
+      "collecteur": "sante",
+      "latitude": 49.740767071,
+      "longitude": 2.1558805646,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52536862700028"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52536862700028"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-80698-dt-https-data-datatourisme-fr-28-9a649065-e976-3e28-9d35-be8c988f286f",
@@ -2695,37 +2591,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80698-osm-sante-80261-popvet-way-64308339",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Popvet",
-      "adresse": "41 Avenue Paul Claudel, 80480, Dury",
-      "implantationCommuneInsee": "80261",
-      "implantationCommuneNom": "Dury",
-      "distanceKm": 20.1,
-      "telephone": "07 61 69 82 00",
-      "siteWeb": "https://popvet.fr/",
-      "horaires": [
-        "Mo-Fr 09:00-12:30,14:00-18:00"
-      ],
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-18:00",
-      "gestionnaire": "Commune de Dury",
-      "collecteur": "sante",
-      "latitude": 49.8744536,
-      "longitude": 2.2731478,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/64308339"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/64308339"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-80698-brigade-de-gendarmerie-oisemont-80606",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -2779,32 +2644,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80698-sirene-sante-50302753401750",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Univet",
-      "adresse": "4 AVENUE HENRI BARBUSSE 80330 LONGUEAU",
-      "siret": "50302753401750",
-      "implantationCommuneInsee": "80489",
-      "implantationCommuneNom": "Longueau",
-      "distanceKm": 25.6,
-      "gestionnaire": "UNIVET",
-      "collecteur": "sante",
-      "latitude": 49.873003022,
-      "longitude": 2.350949172,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50302753401750"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50302753401750"
         }
       ]
     },

@@ -10,36 +10,32 @@
   "lon": 2.0141,
   "services": [
     {
-      "idService": "mairie-80554-mairie-de-molliens-dreuil",
+      "idService": "mairie-80554-mairie-molliens-dreuil",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie de Molliens-Dreuil",
-      "adresse": "25 Rue du Général Leclerc",
+      "nom": "Mairie - Molliens-Dreuil",
+      "adresse": "25 rue du Général-Leclerc 80540 Molliens-Dreuil",
       "implantationCommuneInsee": "80554",
       "implantationCommuneNom": "Molliens-Dreuil",
       "distanceKm": 0,
       "telephone": "03 22 90 70 75",
       "siteWeb": "https://www.molliensdreuil.fr",
       "horaires": [
-        "Mo-Tu 09:00-12:00,14:00-17:00",
-        "We 09:00-12:00",
-        "Th-Fr 09:00-12:00,14:00-17:00",
-        "Sa 09:00-12:00"
+        "Lundi au Mardi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Molliens-Dreuil",
       "collecteur": "mairies",
-      "latitude": 49.8839075,
-      "longitude": 2.0198025,
+      "latitude": 49.8797,
+      "longitude": 2.0141,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/295774462"
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
       },
       "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/295774462"
-        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -57,6 +53,31 @@
       "implantationCommuneNom": "Molliens-Dreuil",
       "distanceKm": 0,
       "telephone": "03 22 90 34 10",
+      "gestionnaire": "Commune de Molliens-Dreuil",
+      "collecteur": "sante",
+      "latitude": 49.8797,
+      "longitude": 2.0141,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-podologue-80554-mathilde-boulnois-4-rue-des-dragonesses-80540-molliens-dreuil",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Mathilde Boulnois",
+      "adresse": "4 RUE DES DRAGONESSES, 80540, Molliens-Dreuil",
+      "implantationCommuneInsee": "80554",
+      "implantationCommuneNom": "Molliens-Dreuil",
+      "distanceKm": 0,
       "gestionnaire": "Commune de Molliens-Dreuil",
       "collecteur": "sante",
       "latitude": 49.8797,
@@ -95,14 +116,18 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92316911400017"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ],
-      "telephone": "03 22 90 34 10",
+      "telephone": "03 22 90 70 23",
       "phoneSources": [
         {
-          "telephone": "03 22 90 34 10",
-          "source": "ameli",
-          "enrichedAt": "2026-12-29T23:17:54.072685+00:00"
+          "telephone": "03 22 90 70 23",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T23:55:06.647012+00:00"
         }
       ]
     },
@@ -136,31 +161,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "osm:node/9917053178",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale de Molliens-Dreuil",
-      "adresse": "64 Rue du Général Leclerc, 80540, Molliens-Dreuil",
-      "implantationCommuneInsee": "80554",
-      "implantationCommuneNom": "Molliens-Dreuil",
-      "distanceKm": 0,
-      "gestionnaire": "Commune de Molliens-Dreuil",
-      "collecteur": "culture",
-      "latitude": 49.8832173,
-      "longitude": 2.0168844,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053178"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053178"
         }
       ]
     },
@@ -618,31 +618,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80554-osm-culture-80656-mediatheque-communautaire-de-quevauvillers-node-9917053176",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire de Quevauvillers",
-      "adresse": "15 Rue Sainneville, 80710, Quevauvillers",
-      "implantationCommuneInsee": "80656",
-      "implantationCommuneNom": "Quevauvillers",
-      "distanceKm": 8,
-      "gestionnaire": "Commune de Quevauvillers",
-      "collecteur": "culture",
-      "latitude": 49.8227286,
-      "longitude": 2.0829276,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053176"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053176"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-80554-sirene-commerce-45324496400012",
       "categorie": "Commerces de proximité",
       "type": "boucherie",
@@ -755,7 +730,7 @@
         {
           "telephone": "03 22 90 36 50",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:17:54.134938+00:00"
+          "enrichedAt": "2026-12-29T23:55:06.735128+00:00"
         }
       ]
     },
@@ -828,7 +803,6 @@
       "implantationCommuneInsee": "80656",
       "implantationCommuneNom": "Quevauvillers",
       "distanceKm": 8.6,
-      "telephone": "03 22 90 36 50",
       "gestionnaire": "Commune de Quevauvillers",
       "collecteur": "sante",
       "latitude": 49.8131,
@@ -1323,29 +1297,28 @@
       ]
     },
     {
-      "idService": "culture-prox-80554-osm-culture-80013-prieure-d-airaines-node-12480715896",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Prieuré d'Airaines",
-      "adresse": "80270, Airaines",
+      "idService": "sante-prox-80554-sirene-sante-45182986502139",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Veterinaire d'Airaines",
+      "adresse": "1 B RUE VIEILLE CHAUSSEE DE PARIS 80270 AIRAINES",
+      "siret": "45182986502139",
       "implantationCommuneInsee": "80013",
       "implantationCommuneNom": "Airaines",
-      "distanceKm": 10.6,
-      "telephone": "03 22 29 45 05",
-      "siteWeb": "http://www.prieure-airaines.fr/",
-      "gestionnaire": "Commune de Airaines",
-      "collecteur": "culture",
-      "latitude": 49.962311,
-      "longitude": 1.9401297,
+      "distanceKm": 10.5,
+      "gestionnaire": "LES CERISIERS",
+      "collecteur": "sante",
+      "latitude": 49.9626389523,
+      "longitude": 1.94271615725094,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12480715896"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502139"
       },
       "sources": [
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12480715896"
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502139"
         }
       ]
     },
@@ -1466,31 +1439,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80554-osm-culture-80013-mediatheque-communautaire-d-airaines-node-9917053171",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire d'Airaines",
-      "adresse": "2 Rue Jules André, 80270, Airaines",
-      "implantationCommuneInsee": "80013",
-      "implantationCommuneNom": "Airaines",
-      "distanceKm": 10.9,
-      "gestionnaire": "Commune de Airaines",
-      "collecteur": "culture",
-      "latitude": 49.9653657,
-      "longitude": 1.9410596,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053171"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053171"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-80554-osm-commerce-80013-presse-node-6210358449",
       "categorie": "Commerces de proximité",
       "type": "tabac_presse",
@@ -1597,35 +1545,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80554-osm-culture-80630-mediatheque-communautaire-de-poix-de-picardie-node-9917053172",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire de Poix de Picardie",
-      "adresse": "26 Rue du Viaduc, 80290, Poix-de-Picardie",
-      "implantationCommuneInsee": "80630",
-      "implantationCommuneNom": "Poix-de-Picardie",
-      "distanceKm": 11.4,
-      "gestionnaire": "Commune de Poix-de-Picardie",
-      "collecteur": "culture",
-      "latitude": 49.7793499,
-      "longitude": 1.9807507,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053172"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053172"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/290743594"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80554-dt-https-data-datatourisme-fr-28-db915c00-44bf-393b-b8e0-526934c55cb8",
       "categorie": "Tourisme",
       "family": "information",
@@ -1694,31 +1613,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/1526778134"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80106-cinema-trianon-node-7962123598",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Cinéma Trianon",
-      "adresse": "80290, Blangy-sous-Poix",
-      "implantationCommuneInsee": "80106",
-      "implantationCommuneNom": "Blangy-sous-Poix",
-      "distanceKm": 11.7,
-      "gestionnaire": "Commune de Blangy-sous-Poix",
-      "collecteur": "culture",
-      "latitude": 49.7763334,
-      "longitude": 1.9804625,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7962123598"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/7962123598"
         }
       ]
     },
@@ -2310,31 +2204,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80554-osm-culture-80011-bibliotheque-municipale-node-3004693933",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale",
-      "adresse": "80470, Ailly-sur-Somme",
-      "implantationCommuneInsee": "80011",
-      "implantationCommuneNom": "Ailly-sur-Somme",
-      "distanceKm": 14,
-      "gestionnaire": "Commune de Ailly-sur-Somme",
-      "collecteur": "culture",
-      "latitude": 49.9263725,
-      "longitude": 2.1956018,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3004693933"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/3004693933"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-80554-sirene-commerce-94247925400016",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -2525,6 +2394,32 @@
       "telephone": "03 22 24 42 50"
     },
     {
+      "idService": "sante-prox-80554-sirene-sante-45182986502105",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Veterinaire de Flixecourt",
+      "adresse": "63 RUE ROGER GODARD 80420 FLIXECOURT",
+      "siret": "45182986502105",
+      "implantationCommuneInsee": "80318",
+      "implantationCommuneNom": "Flixecourt",
+      "distanceKm": 15.7,
+      "gestionnaire": "LES CERISIERS",
+      "collecteur": "sante",
+      "latitude": 50.0139784188061,
+      "longitude": 2.0821335327266,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502105"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502105"
+        }
+      ]
+    },
+    {
       "idService": "sp-fs-prox-80554-france-services-flixecourt-80318",
       "categorie": "Service public & France Services",
       "type": "france_services",
@@ -2707,38 +2602,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39028028700025"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80791-mediatheque-de-vers-node-4263448341",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque de Vers",
-      "adresse": "Rue de Conty, 80480, Vers-sur-Selle",
-      "implantationCommuneInsee": "80791",
-      "implantationCommuneNom": "Vers-sur-Selle",
-      "distanceKm": 16,
-      "horaires": [
-        "Mo 18:00-19:30",
-        "We 14:15-16:00,18:00-19:00",
-        "Th 09:30-12:00,14:30-16:00",
-        "Sa 10:00-12:00"
-      ],
-      "horairesTexte": "Mo 18:00-19:30; We 14:15-16:00,18:00-19:00; Th 09:30-12:00,14:30-16:00; Sa 10:00-12:00",
-      "gestionnaire": "Commune de Vers-sur-Selle",
-      "collecteur": "culture",
-      "latitude": 49.8430557,
-      "longitude": 2.2303296,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4263448341"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/4263448341"
         }
       ]
     },
@@ -3049,189 +2912,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80554-osm-culture-80021-edouard-david-way-1113637029",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Édouard-David",
-      "adresse": "4 Avenue de Bourgogne, 80000, Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "distanceKm": 17.6,
-      "gestionnaire": "Commune de Amiens",
-      "collecteur": "culture",
-      "latitude": 49.9146222,
-      "longitude": 2.2544356,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1113637029"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/1113637029"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80486-le-petiit-musee-node-13078237652",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Le petiit musée",
-      "adresse": "80510, Long",
-      "implantationCommuneInsee": "80486",
-      "implantationCommuneNom": "Long",
-      "distanceKm": 17.9,
-      "gestionnaire": "Commune de Long",
-      "collecteur": "culture",
-      "latitude": 50.0389045,
-      "longitude": 1.9808721,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13078237652"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13078237652"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80021-auditorium-jules-verne-node-3337818889",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Auditorium Jules Verne",
-      "adresse": "80000, Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "distanceKm": 18.1,
-      "gestionnaire": "Commune de Amiens",
-      "collecteur": "culture",
-      "latitude": 49.8946102,
-      "longitude": 2.2652873,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3337818889"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/3337818889"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80021-zenith-node-298011532",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Zénith",
-      "adresse": "80000, Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "distanceKm": 18.3,
-      "gestionnaire": "Commune de Amiens",
-      "collecteur": "culture",
-      "latitude": 49.8956239,
-      "longitude": 2.2681286,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/298011532"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/298011532"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80554-osm-sante-80261-popvet-way-64308339",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Popvet",
-      "adresse": "41 Avenue Paul Claudel, 80480, Dury",
-      "implantationCommuneInsee": "80261",
-      "implantationCommuneNom": "Dury",
-      "distanceKm": 18.6,
-      "telephone": "07 61 69 82 00",
-      "siteWeb": "https://popvet.fr/",
-      "horaires": [
-        "Mo-Fr 09:00-12:30,14:00-18:00"
-      ],
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-18:00",
-      "gestionnaire": "Commune de Dury",
-      "collecteur": "sante",
-      "latitude": 49.8744536,
-      "longitude": 2.2731478,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/64308339"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/64308339"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80021-la-comedie-d-amiens-node-13658839771",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "La comedie d'Amiens",
-      "adresse": "80000, Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "distanceKm": 18.6,
-      "siteWeb": "https://www.comedie-amiens.fr/",
-      "gestionnaire": "Commune de Amiens",
-      "collecteur": "culture",
-      "latitude": 49.9082477,
-      "longitude": 2.2695786,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13658839771"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13658839771"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80711-le-vox-node-6335181874",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Le Vox",
-      "adresse": "13 Rue Ambroise Croizat, 80610, Saint-Ouen",
-      "implantationCommuneInsee": "80711",
-      "implantationCommuneNom": "Saint-Ouen",
-      "distanceKm": 19.2,
-      "telephone": "03 22 52 97 49",
-      "gestionnaire": "Commune de Saint-Ouen",
-      "collecteur": "culture",
-      "latitude": 50.0380799,
-      "longitude": 2.122089,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6335181874"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/6335181874"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-80554-osm-mobilite-80606-aire-de-covoityrage-de-oisemont-way-294247761",
       "categorie": "Mobilité",
       "type": "covoiturage",
@@ -3253,89 +2933,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/294247761"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80606-musee-d-art-local-d-oisemont-way-294289039",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée d'art local d'Oisemont",
-      "adresse": "18 Rue Sadi Carnot, 80140, Oisemont",
-      "implantationCommuneInsee": "80606",
-      "implantationCommuneNom": "Oisemont",
-      "distanceKm": 19.4,
-      "gestionnaire": "Commune de Oisemont",
-      "collecteur": "culture",
-      "latitude": 49.9546113,
-      "longitude": 1.7691545,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/294289039"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/294289039"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80793-mediateque-node-9420779316",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Médiateque",
-      "adresse": "80650, Vignacourt",
-      "implantationCommuneInsee": "80793",
-      "implantationCommuneNom": "Vignacourt",
-      "distanceKm": 19.7,
-      "gestionnaire": "Commune de Vignacourt",
-      "collecteur": "culture",
-      "latitude": 50.0116835,
-      "longitude": 2.1979267,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9420779316"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9420779316"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80793-musee-vignacourt-14-18-node-9453556825",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée Vignacourt 14-18",
-      "adresse": "196 Rue d'Amour, 80650, Vignacourt",
-      "implantationCommuneInsee": "80793",
-      "implantationCommuneNom": "Vignacourt",
-      "distanceKm": 19.8,
-      "siteWeb": "https://www.vignacourt1418.com/",
-      "horaires": [
-        "Apr-Oct: Tu-Fr 10:00-18:00",
-        "Sa,Su 14:00-18:00",
-        "Nov,Jan,Feb,Mar: Tu-Fr 13:30-17:00",
-        "Sa 14:00-17:00"
-      ],
-      "horairesTexte": "Apr-Oct: Tu-Fr 10:00-18:00; Sa,Su 14:00-18:00; Nov,Jan,Feb,Mar: Tu-Fr 13:30-17:00; Sa 14:00-17:00",
-      "gestionnaire": "Commune de Vignacourt",
-      "collecteur": "culture",
-      "latitude": 50.0146424,
-      "longitude": 2.1947329,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9453556825"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9453556825"
         }
       ]
     },
@@ -3393,57 +2990,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80554-osm-culture-80021-cinema-orson-welles-node-4210410066",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Cinéma Orson Welles",
-      "adresse": "80000, Amiens",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "distanceKm": 20,
-      "gestionnaire": "Commune de Amiens",
-      "collecteur": "culture",
-      "latitude": 49.8943363,
-      "longitude": 2.2918451,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4210410066"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/4210410066"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80554-sirene-sante-50302753401750",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Univet",
-      "adresse": "4 AVENUE HENRI BARBUSSE 80330 LONGUEAU",
-      "siret": "50302753401750",
-      "implantationCommuneInsee": "80489",
-      "implantationCommuneNom": "Longueau",
-      "distanceKm": 24.1,
-      "gestionnaire": "UNIVET",
-      "collecteur": "sante",
-      "latitude": 49.873003022,
-      "longitude": 2.350949172,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50302753401750"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50302753401750"
         }
       ]
     },

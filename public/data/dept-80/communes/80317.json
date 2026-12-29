@@ -10,33 +10,29 @@
   "lon": 2.1119,
   "services": [
     {
-      "idService": "mairie-80317-mairie-de-fleury",
+      "idService": "mairie-80317-mairie-fleury",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie de Fleury",
-      "adresse": "2 bis Rue de Belleuse",
+      "nom": "Mairie - Fleury",
+      "adresse": "2 bis rue de Belleuse 80160 Fleury",
       "implantationCommuneInsee": "80317",
       "implantationCommuneNom": "Fleury",
       "distanceKm": 0,
       "telephone": "03 22 41 30 28",
       "horaires": [
-        "Mo 14:45-17:45",
-        "Th 08:00-12:00"
+        "Lundi : 14h45 - 17h45",
+        "Jeudi : 08h00 - 12h00"
       ],
       "gestionnaire": "Commune de Fleury",
       "collecteur": "mairies",
-      "latitude": 49.7399795,
-      "longitude": 2.1205685,
+      "latitude": 49.7394,
+      "longitude": 2.1119,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/290703319"
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
       },
       "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/290703319"
-        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -54,6 +50,31 @@
       "implantationCommuneNom": "Conty",
       "distanceKm": 2.8,
       "telephone": "03 22 52 90 91",
+      "gestionnaire": "Commune de Conty",
+      "collecteur": "sante",
+      "latitude": 49.7489,
+      "longitude": 2.1476,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80317-ameli-podologue-80211-david-watin-14-rue-henry-dunant-80160-conty",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "David Watin",
+      "adresse": "14 RUE HENRY DUNANT, 80160, Conty",
+      "implantationCommuneInsee": "80211",
+      "implantationCommuneNom": "Conty",
+      "distanceKm": 2.8,
       "gestionnaire": "Commune de Conty",
       "collecteur": "sante",
       "latitude": 49.7489,
@@ -97,10 +118,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53331912500035"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47846966100050"
         }
       ]
     },
@@ -111,6 +128,7 @@
       "sousType": "Chirurgien-Dentiste",
       "nom": "Dr HELENE DEVIGNE",
       "adresse": "65 RUE DU GENERAL DEBENEY, 80160, Conty",
+      "siret": "47846966100050",
       "implantationCommuneInsee": "80211",
       "implantationCommuneNom": "Conty",
       "distanceKm": 2.8,
@@ -127,6 +145,10 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47846966100050"
         }
       ]
     },
@@ -179,14 +201,18 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89349712300016"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ],
-      "telephone": "03 22 41 22 15",
+      "telephone": "03 22 41 21 48",
       "phoneSources": [
         {
-          "telephone": "03 22 41 22 15",
-          "source": "ameli",
-          "enrichedAt": "2026-12-29T23:17:16.159186+00:00"
+          "telephone": "03 22 41 21 48",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T23:54:16.855503+00:00"
         }
       ]
     },
@@ -632,31 +658,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80317-osm-culture-80211-mediatheque-communautaire-de-conty-node-2021954663",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire de Conty",
-      "adresse": "2 Rue des Écoles, 80160, Conty",
-      "implantationCommuneInsee": "80211",
-      "implantationCommuneNom": "Conty",
-      "distanceKm": 3,
-      "gestionnaire": "Commune de Conty",
-      "collecteur": "culture",
-      "latitude": 49.7395219,
-      "longitude": 2.1531196,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2021954663"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/2021954663"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-80317-osm-mobilite-80211-carrefour-node-713291739",
       "categorie": "Mobilité",
       "type": "station_service",
@@ -689,7 +690,7 @@
         {
           "telephone": "03 22 41 25 66",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:17:16.205433+00:00"
+          "enrichedAt": "2026-12-29T23:54:16.920043+00:00"
         }
       ]
     },
@@ -729,6 +730,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51752665300012"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80317-sirene-sante-52536862700028",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Vétérinaire",
+      "nom": "Cabinet Veterinaire de Conty",
+      "adresse": "160 RUE DE LA GARE 80160 CONTY",
+      "siret": "52536862700028",
+      "implantationCommuneInsee": "80211",
+      "implantationCommuneNom": "Conty",
+      "distanceKm": 3.2,
+      "gestionnaire": "ISABELLE VIX",
+      "collecteur": "sante",
+      "latitude": 49.740767071,
+      "longitude": 2.1558805646,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52536862700028"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52536862700028"
         }
       ]
     },
@@ -959,7 +986,28 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80317-finess-800007296",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Crozet",
+      "adresse": "15 Place du Général de Gaulle, 80160, Belleuse",
+      "implantationCommuneInsee": "80079",
+      "implantationCommuneNom": "Belleuse",
+      "distanceKm": 3.9,
+      "gestionnaire": "Commune de Belleuse",
+      "collecteur": "sante",
+      "latitude": 49.7043,
+      "longitude": 2.1168,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
         {
           "type": "finess",
           "id": "800007296",
@@ -1227,7 +1275,6 @@
       "implantationCommuneInsee": "80656",
       "implantationCommuneNom": "Quevauvillers",
       "distanceKm": 8.6,
-      "telephone": "03 22 90 36 50",
       "gestionnaire": "Commune de Quevauvillers",
       "collecteur": "sante",
       "latitude": 49.8131,
@@ -1277,31 +1324,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80317-osm-culture-80656-mediatheque-communautaire-de-quevauvillers-node-9917053176",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire de Quevauvillers",
-      "adresse": "15 Rue Sainneville, 80710, Quevauvillers",
-      "implantationCommuneInsee": "80656",
-      "implantationCommuneNom": "Quevauvillers",
-      "distanceKm": 9.5,
-      "gestionnaire": "Commune de Quevauvillers",
-      "collecteur": "culture",
-      "latitude": 49.8227286,
-      "longitude": 2.0829276,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053176"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053176"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-80317-sirene-commerce-89323399900018",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
@@ -1333,7 +1355,7 @@
         {
           "telephone": "03 22 22 51 75",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:17:16.232358+00:00"
+          "enrichedAt": "2026-12-29T23:54:16.972038+00:00"
         }
       ]
     },
@@ -1571,7 +1593,7 @@
         {
           "telephone": "03 22 47 39 62",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:17:16.242802+00:00"
+          "enrichedAt": "2026-12-29T23:54:16.987989+00:00"
         }
       ]
     },
@@ -1632,31 +1654,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80317-osm-culture-80106-cinema-trianon-node-7962123598",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Cinéma Trianon",
-      "adresse": "80290, Blangy-sous-Poix",
-      "implantationCommuneInsee": "80106",
-      "implantationCommuneNom": "Blangy-sous-Poix",
-      "distanceKm": 10.3,
-      "gestionnaire": "Commune de Blangy-sous-Poix",
-      "collecteur": "culture",
-      "latitude": 49.7763334,
-      "longitude": 1.9804625,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7962123598"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/7962123598"
         }
       ]
     },
@@ -1766,7 +1763,7 @@
         {
           "telephone": "03 22 90 91 91",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:17:16.253200+00:00"
+          "enrichedAt": "2026-12-29T23:54:16.998673+00:00"
         }
       ]
     },
@@ -1828,35 +1825,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78066131000018"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80317-osm-culture-80630-mediatheque-communautaire-de-poix-de-picardie-node-9917053172",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire de Poix de Picardie",
-      "adresse": "26 Rue du Viaduc, 80290, Poix-de-Picardie",
-      "implantationCommuneInsee": "80630",
-      "implantationCommuneNom": "Poix-de-Picardie",
-      "distanceKm": 10.4,
-      "gestionnaire": "Commune de Poix-de-Picardie",
-      "collecteur": "culture",
-      "latitude": 49.7793499,
-      "longitude": 1.9807507,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053172"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053172"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/290743594"
         }
       ]
     },
@@ -1993,31 +1961,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80317-osm-culture-80611-mediatheque-communautaire-d-oresmaux-node-9917053179",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire d'Oresmaux",
-      "adresse": "26 Rue Mamou, 80160, Oresmaux",
-      "implantationCommuneInsee": "80611",
-      "implantationCommuneNom": "Oresmaux",
-      "distanceKm": 11.9,
-      "gestionnaire": "Commune de Oresmaux",
-      "collecteur": "culture",
-      "latitude": 49.7672802,
-      "longitude": 2.2718479,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053179"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053179"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80317-dt-https-data-datatourisme-fr-28-db915c00-44bf-393b-b8e0-526934c55cb8",
       "categorie": "Tourisme",
       "family": "information",
@@ -2115,38 +2058,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85098571400037"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80317-osm-culture-80791-mediatheque-de-vers-node-4263448341",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque de Vers",
-      "adresse": "Rue de Conty, 80480, Vers-sur-Selle",
-      "implantationCommuneInsee": "80791",
-      "implantationCommuneNom": "Vers-sur-Selle",
-      "distanceKm": 14.3,
-      "horaires": [
-        "Mo 18:00-19:30",
-        "We 14:15-16:00,18:00-19:00",
-        "Th 09:30-12:00,14:30-16:00",
-        "Sa 10:00-12:00"
-      ],
-      "horairesTexte": "Mo 18:00-19:30; We 14:15-16:00,18:00-19:00; Th 09:30-12:00,14:30-16:00; Sa 10:00-12:00",
-      "gestionnaire": "Commune de Vers-sur-Selle",
-      "collecteur": "culture",
-      "latitude": 49.8430557,
-      "longitude": 2.2303296,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4263448341"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/4263448341"
         }
       ]
     },
@@ -2343,32 +2254,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80317-osm-culture-80010-souffle-de-la-terre-node-1242819635",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Souffle de la Terre",
-      "adresse": "80250, Ailly-sur-Noye",
-      "implantationCommuneInsee": "80010",
-      "implantationCommuneNom": "Ailly-sur-Noye",
-      "distanceKm": 17.3,
-      "siteWeb": "https://www.souffledelaterre.com",
-      "gestionnaire": "Commune de Ailly-sur-Noye",
-      "collecteur": "culture",
-      "latitude": 49.7434147,
-      "longitude": 2.3525615,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1242819635"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/1242819635"
-        }
-      ]
-    },
-    {
       "idService": "sp-fs-prox-80317-cap-emploi-somme-80261",
       "categorie": "Service public & France Services",
       "type": "emploi",
@@ -2478,6 +2363,40 @@
         }
       ],
       "telephone": "06 69 41 22 02"
+    },
+    {
+      "idService": "sante-prox-80317-sirene-sante-52998786900037",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Vétérinaire",
+      "nom": "Selas Jb Veterinaire",
+      "adresse": "91 RUE SADI CARNOT 80250 AILLY-SUR-NOYE",
+      "siret": "52998786900037",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "distanceKm": 17.9,
+      "gestionnaire": "SELAS JB VETERINAIRE",
+      "collecteur": "sante",
+      "latitude": 49.7506486599226,
+      "longitude": 2.35984525643321,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52998786900037"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52998786900037"
+        }
+      ],
+      "telephone": "03 22 41 01 46",
+      "phoneSources": [
+        {
+          "telephone": "03 22 41 01 46",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T23:54:17.034793+00:00"
+        }
+      ]
     },
     {
       "idService": "tourisme-prox-80317-dt-https-data-datatourisme-fr-28-aa2e05bf-6c49-32b1-bf91-b0f4b02b7101",
@@ -2761,63 +2680,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80317-osm-sante-80261-popvet-way-64308339",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Popvet",
-      "adresse": "41 Avenue Paul Claudel, 80480, Dury",
-      "implantationCommuneInsee": "80261",
-      "implantationCommuneNom": "Dury",
-      "distanceKm": 19,
-      "telephone": "07 61 69 82 00",
-      "siteWeb": "https://popvet.fr/",
-      "horaires": [
-        "Mo-Fr 09:00-12:30,14:00-18:00"
-      ],
-      "horairesTexte": "Mo-Fr 09:00-12:30,14:00-18:00",
-      "gestionnaire": "Commune de Dury",
-      "collecteur": "sante",
-      "latitude": 49.8744536,
-      "longitude": 2.2731478,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/64308339"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/64308339"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80317-sirene-sante-50302753401750",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Univet",
-      "adresse": "4 AVENUE HENRI BARBUSSE 80330 LONGUEAU",
-      "siret": "50302753401750",
-      "implantationCommuneInsee": "80489",
-      "implantationCommuneNom": "Longueau",
-      "distanceKm": 22.7,
-      "gestionnaire": "UNIVET",
-      "collecteur": "sante",
-      "latitude": 49.873003022,
-      "longitude": 2.350949172,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50302753401750"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50302753401750"
         }
       ]
     },

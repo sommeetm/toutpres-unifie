@@ -10,35 +10,31 @@
   "lon": 1.5627,
   "services": [
     {
-      "idService": "mairie-80700-mairie-de-saint-blimont",
+      "idService": "mairie-80700-mairie-saint-blimont",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie de Saint-Blimont",
-      "adresse": "2 Rue de l'Église",
+      "nom": "Mairie - Saint-Blimont",
+      "adresse": "2 rue de l'Église 80960 Saint-Blimont",
       "implantationCommuneInsee": "80700",
       "implantationCommuneNom": "Saint-Blimont",
       "distanceKm": 0,
       "telephone": "03 22 30 24 08",
       "siteWeb": "http://www.mairiedesaintblimont.com",
       "horaires": [
-        "Mo-Tu 14:00-17:00",
-        "Th-Fr 14:00-17:00",
-        "Sa 09:00-12:00"
+        "Lundi au Mardi : 14h00 - 17h00",
+        "Jeudi au Vendredi : 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
       ],
       "gestionnaire": "Commune de Saint-Blimont",
       "collecteur": "mairies",
-      "latitude": 50.1200075,
-      "longitude": 1.5679365,
+      "latitude": 50.1206,
+      "longitude": 1.5627,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2981693093"
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
       },
       "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/2981693093"
-        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -572,32 +568,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80700-osm-culture-80368-espace-culturel-francois-mitterrand-node-12066964809",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Espace culturel François Mitterrand",
-      "adresse": "12 Rue Henri Barbusse, 80130, Friville-Escarbotin",
-      "implantationCommuneInsee": "80368",
-      "implantationCommuneNom": "Friville-Escarbotin",
-      "distanceKm": 3.6,
-      "siteWeb": "https://www.ville-friville-escarbotin.fr/bibliotheque-municipale/",
-      "gestionnaire": "Commune de Friville-Escarbotin",
-      "collecteur": "culture",
-      "latitude": 50.0898166,
-      "longitude": 1.5479708,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12066964809"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12066964809"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80700-sirene-sante-45356419700011",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -608,7 +578,6 @@
       "implantationCommuneInsee": "80368",
       "implantationCommuneNom": "Friville-Escarbotin",
       "distanceKm": 3.7,
-      "telephone": "03 22 30 21 54",
       "gestionnaire": "PHARMACIE LEFORT",
       "collecteur": "sante",
       "latitude": 50.088471231,
@@ -625,10 +594,14 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
+        }
+      ],
+      "telephone": "03 22 30 21 02",
+      "phoneSources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41013175900020"
+          "telephone": "03 22 30 21 02",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T23:55:40.146719+00:00"
         }
       ]
     },
@@ -665,6 +638,37 @@
       ]
     },
     {
+      "idService": "sante-prox-80700-ameli-dentiste-80368-dr-frederic-lemille-63-rue-henri-barbusse-80130-friville-escarbotin",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr FREDERIC LEMILLE",
+      "adresse": "63 RUE HENRI BARBUSSE, 80130, Friville-Escarbotin",
+      "siret": "41013175900020",
+      "implantationCommuneInsee": "80368",
+      "implantationCommuneNom": "Friville-Escarbotin",
+      "distanceKm": 3.8,
+      "telephone": "03 22 30 21 54",
+      "gestionnaire": "Commune de Friville-Escarbotin",
+      "collecteur": "sante",
+      "latitude": 50.088131738,
+      "longitude": 1.5471785049,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41013175900020"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-80700-dt-https-data-datatourisme-fr-28-7990d46b-6fa4-3ef4-827a-7b075434547d",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -672,9 +676,11 @@
       "sousType": "Camping",
       "nom": "Camping les Alizés",
       "nomCommercial": "Camping les Alizés",
+      "raisonSociale": "SAS GILLE - RAMET",
       "nomVerifie": true,
       "description": "-",
       "adresse": "330, chemin de Laleu",
+      "siret": "89289918800023",
       "implantationCommuneInsee": "80464",
       "implantationCommuneNom": "Lanchères",
       "distanceKm": 3.8,
@@ -699,6 +705,12 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
           "dateConsultation": "2026-12-29",
           "dateMiseAJour": "2002-06-05"
+        },
+        {
+          "type": "sirene",
+          "id": "89289918800023",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89289918800023",
+          "dateConsultation": "2026-12-29"
         },
         {
           "type": "datatourisme-api",
@@ -1023,34 +1035,6 @@
       "telephone": "03 22 60 71 87"
     },
     {
-      "idService": "culture-prox-80700-osm-culture-80368-musee-du-vimeu-node-12944955827",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée du Vimeu",
-      "adresse": "Place Adéodat Gilson, 80130, Friville-Escarbotin",
-      "implantationCommuneInsee": "80368",
-      "implantationCommuneNom": "Friville-Escarbotin",
-      "distanceKm": 4.6,
-      "telephone": "03 22 60 21 60",
-      "siteWeb": "https://www.ville-friville-escarbotin.fr/staff-members/musee-du-vimeu/",
-      "horairesTexte": "\" Sur rendez-vous \"",
-      "gestionnaire": "Commune de Friville-Escarbotin",
-      "collecteur": "culture",
-      "latitude": 50.0816316,
-      "longitude": 1.5404005,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12944955827"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12944955827"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80700-dt-https-data-datatourisme-fr-28-b8570413-0853-3d18-a97d-26a6bba78b0a",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -1333,7 +1317,7 @@
         {
           "telephone": "03 22 30 87 88",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:18:19.259493+00:00"
+          "enrichedAt": "2026-12-29T23:55:40.178557+00:00"
         }
       ]
     },
@@ -1430,31 +1414,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80700-osm-culture-80360-centre-culturel-maurice-petit-node-971983211",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Équipement culturel",
-      "nom": "Centre Culturel Maurice Petit",
-      "adresse": "80390, Fressenneville",
-      "implantationCommuneInsee": "80360",
-      "implantationCommuneNom": "Fressenneville",
-      "distanceKm": 5.7,
-      "gestionnaire": "Commune de Fressenneville",
-      "collecteur": "culture",
-      "latitude": 50.0699408,
-      "longitude": 1.5737808,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/971983211"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/971983211"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80700-dt-https-data-datatourisme-fr-28-a9d8479e-460c-326b-9f72-1e5715d4a337",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -1532,7 +1491,7 @@
         {
           "telephone": "03 22 20 49 99",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:18:19.269599+00:00"
+          "enrichedAt": "2026-12-29T23:55:40.188947+00:00"
         }
       ]
     },
@@ -1634,33 +1593,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/5241245217"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80700-osm-culture-80827-vim-arts-way-320989789",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Vim'Arts",
-      "adresse": "Place de la Mairie, 80520, Woincourt",
-      "implantationCommuneInsee": "80827",
-      "implantationCommuneNom": "Woincourt",
-      "distanceKm": 6.3,
-      "telephone": "03 22 30 00 27",
-      "siteWeb": "https://www.vimarts.fr/",
-      "gestionnaire": "Commune de Woincourt",
-      "collecteur": "culture",
-      "latitude": 50.065566,
-      "longitude": 1.5391205,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/320989789"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/320989789"
         }
       ]
     },
@@ -1908,7 +1840,6 @@
       "implantationCommuneInsee": "80182",
       "implantationCommuneNom": "Cayeux-sur-Mer",
       "distanceKm": 7,
-      "telephone": "03 22 26 60 30",
       "gestionnaire": "Commune de Cayeux-sur-Mer",
       "collecteur": "sante",
       "latitude": 50.1772,
@@ -1977,27 +1908,28 @@
       ]
     },
     {
-      "idService": "sante-prox-80700-osm-sante-80308-clinique-veterinaire-univet-jules-verne-way-319120660",
+      "idService": "sante-prox-80700-sirene-sante-38438297400028",
       "categorie": "Santé",
       "type": "veterinaire",
-      "sousType": "Clinique vétérinaire",
-      "nom": "Clinique Vétérinaire Univet Jules Verne",
-      "adresse": "8 Place Jean Jaurès, 80210, Feuquières-en-Vimeu",
+      "sousType": "Vétérinaire",
+      "nom": "Maxime Coquet",
+      "adresse": "8 PLACE JEAN JAURES 80210 FEUQUIERES-EN-VIMEU",
+      "siret": "38438297400028",
       "implantationCommuneInsee": "80308",
       "implantationCommuneNom": "Feuquières-en-Vimeu",
       "distanceKm": 7.4,
-      "gestionnaire": "Commune de Feuquières-en-Vimeu",
+      "gestionnaire": "MAXIME COQUET",
       "collecteur": "sante",
-      "latitude": 50.0614195,
-      "longitude": 1.609386,
+      "latitude": 50.061318734,
+      "longitude": 1.6092709035,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/319120660"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38438297400028"
       },
       "sources": [
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/319120660"
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38438297400028"
         }
       ]
     },
@@ -2217,86 +2149,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80700-osm-culture-80039-centre-culturel-jacques-prevert-way-331662921",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Équipement culturel",
-      "nom": "Centre Culturel Jacques Prévert",
-      "adresse": "80460, Ault",
-      "implantationCommuneInsee": "80039",
-      "implantationCommuneNom": "Ault",
-      "distanceKm": 8.1,
-      "gestionnaire": "Commune de Ault",
-      "collecteur": "culture",
-      "latitude": 50.1023116,
-      "longitude": 1.4530172,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/331662921"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/331662921"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80700-osm-culture-80039-villa-verveine-node-14430435662",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Villa Verveine",
-      "adresse": "80460, Ault",
-      "implantationCommuneInsee": "80039",
-      "implantationCommuneNom": "Ault",
-      "distanceKm": 8.2,
-      "telephone": "06 27 45 26 49",
-      "gestionnaire": "Commune de Ault",
-      "collecteur": "culture",
-      "latitude": 50.1052245,
-      "longitude": 1.4498148,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14430435662"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/14430435662"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80700-osm-culture-80039-bibliotheque-municipale-node-3034035365",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "80460, Ault",
-      "implantationCommuneInsee": "80039",
-      "implantationCommuneNom": "Ault",
-      "distanceKm": 8.3,
-      "gestionnaire": "Commune de Ault",
-      "collecteur": "culture",
-      "latitude": 50.1005031,
-      "longitude": 1.4507642,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/3034035365"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/3034035365"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/291693461"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80700-dt-https-data-datatourisme-fr-28-1fdeafbd-6b14-31e7-988f-c608e7ac1e1b",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -2456,39 +2308,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80700-osm-culture-80110-mediatheque-de-boismont-node-8936656701",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque de Boismont",
-      "adresse": "2 Rue de Mons, 80230, Boismont",
-      "implantationCommuneInsee": "80110",
-      "implantationCommuneNom": "Boismont",
-      "distanceKm": 8.4,
-      "telephone": "03 22 26 25 79",
-      "siteWeb": "https://www.boismont-pinchefalise-bretel.com/mediatheque",
-      "horaires": [
-        "Tu,We 10:00-12:00,16:00-18:30",
-        "Fr 16:00-18:30",
-        "Sa 10:30-12:00"
-      ],
-      "horairesTexte": "Tu,We 10:00-12:00,16:00-18:30; Fr 16:00-18:30; Sa 10:30-12:00",
-      "gestionnaire": "Commune de Boismont",
-      "collecteur": "culture",
-      "latitude": 50.1663275,
-      "longitude": 1.6566245,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8936656701"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8936656701"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80700-dt-https-data-datatourisme-fr-28-6f95ea11-6163-371c-9823-7e1fa40bc426",
       "categorie": "Tourisme",
       "family": "information",
@@ -2559,40 +2378,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10959517300013"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80700-osm-culture-80464-maison-de-la-baie-de-somme-et-de-l-oiseau-relation-3914231",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Maison de la Baie de Somme et de l'Oiseau",
-      "adresse": "Carrefour du Hourdel, 80230, Lanchères",
-      "implantationCommuneInsee": "80464",
-      "implantationCommuneNom": "Lanchères",
-      "distanceKm": 8.6,
-      "telephone": "03 22 26 93 93",
-      "siteWeb": "https://www.baiedesomme.fr/lieu/1-16-0-maison-de-la-baie-de-somme",
-      "horaires": [
-        "Apr-Sep 10:00-18:30",
-        "Oct 01-Nov 13 10:00-17:30",
-        "Nov 14-Dec 18 Sa,Su 10:00-17:30",
-        "Dec 19-31 10:00-17:30"
-      ],
-      "horairesTexte": "Apr-Sep 10:00-18:30; Oct 01-Nov 13 10:00-17:30; Nov 14-Dec 18 Sa,Su 10:00-17:30; Dec 19-31 10:00-17:30",
-      "gestionnaire": "Commune de Lanchères",
-      "collecteur": "culture",
-      "latitude": 50.1979688,
-      "longitude": 1.5524309,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/relation/3914231"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/relation/3914231"
         }
       ]
     },
@@ -2704,7 +2489,7 @@
         {
           "telephone": "03 22 60 28 04",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:18:19.318264+00:00"
+          "enrichedAt": "2026-12-29T23:55:40.257818+00:00"
         }
       ]
     },
@@ -2865,7 +2650,6 @@
       "implantationCommuneInsee": "80110",
       "implantationCommuneNom": "Boismont",
       "distanceKm": 9,
-      "telephone": "03 22 60 05 12",
       "gestionnaire": "Commune de Boismont",
       "collecteur": "sante",
       "latitude": 50.1588,
@@ -2878,38 +2662,6 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80700-osm-culture-80721-musee-picarvie-node-1839103477",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée Picarvie",
-      "adresse": "5 Quai du Romerel, 80230, Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "distanceKm": 9.1,
-      "telephone": "03 22 26 94 90",
-      "siteWeb": "https://www.picarvie.fr/",
-      "horaires": [
-        "Fr, Sa 10:00-12:30, 13:30-18:00",
-        "Su 13:30-18:00"
-      ],
-      "horairesTexte": "Fr, Sa 10:00-12:30, 13:30-18:00; Su 13:30-18:00",
-      "gestionnaire": "Commune de Saint-Valery-sur-Somme",
-      "collecteur": "culture",
-      "latitude": 50.1866461,
-      "longitude": 1.637137,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1839103477"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/1839103477"
         }
       ]
     },
@@ -3027,62 +2779,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80700-osm-culture-80303-mediatheque-way-1359323113",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque",
-      "adresse": "80120, Favières",
-      "implantationCommuneInsee": "80303",
-      "implantationCommuneNom": "Favières",
-      "distanceKm": 11.6,
-      "gestionnaire": "Commune de Favières",
-      "collecteur": "culture",
-      "latitude": 50.2158606,
-      "longitude": 1.6277563,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1359323113"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/1359323113"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80700-osm-sante-80063-cabinet-veterinaire-de-beauchamps-caron-maury-way-332630239",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Cabinet Vétérinaire de Beauchamps Caron Maury",
-      "adresse": "15 BIS Route de Bouvaincourt, 80770, Beauchamps",
-      "implantationCommuneInsee": "80063",
-      "implantationCommuneNom": "Beauchamps",
-      "distanceKm": 11.7,
-      "telephone": "03 22 30 23 60",
-      "horaires": [
-        "Mo-Fr 08:30-12:00,13:30-18:30",
-        "Sa 08:30-12:00"
-      ],
-      "horairesTexte": "Mo-Fr 08:30-12:00,13:30-18:30; Sa 08:30-12:00",
-      "gestionnaire": "Commune de Beauchamps",
-      "collecteur": "sante",
-      "latitude": 50.0228368,
-      "longitude": 1.5019351,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/332630239"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/332630239"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80700-dt-https-data-datatourisme-fr-28-fe662b91-6ea8-39fd-9bf0-96f31af75a54",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -3155,32 +2851,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88521284500022"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80700-osm-culture-80533-cinema-gerard-philipe-way-331509100",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Cinéma Gérard Philipe",
-      "adresse": "80350, Mers-les-Bains",
-      "implantationCommuneInsee": "80533",
-      "implantationCommuneNom": "Mers-les-Bains",
-      "distanceKm": 14.1,
-      "siteWeb": "http://cinemagerardphilipe.fr",
-      "gestionnaire": "Commune de Mers-les-Bains",
-      "collecteur": "culture",
-      "latitude": 50.0666975,
-      "longitude": 1.384136,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/331509100"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/331509100"
         }
       ]
     },
@@ -3355,6 +3025,32 @@
       "telephone": "03 22 31 64 88"
     },
     {
+      "idService": "sante-prox-80700-sirene-sante-88396099900018",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Vétérinaire",
+      "nom": "SELARL des Veterinaires de Rue",
+      "adresse": "34 ROUTE DU CROTOY 80120 RUE",
+      "siret": "88396099900018",
+      "implantationCommuneInsee": "80688",
+      "implantationCommuneNom": "Rue",
+      "distanceKm": 17.4,
+      "gestionnaire": "SELARL DES VETERINAIRES DE RUE",
+      "collecteur": "sante",
+      "latitude": 50.262782168,
+      "longitude": 1.6663636908,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88396099900018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88396099900018"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-80700-15301A-80446",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -3518,83 +3214,6 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
           "dateConsultation": "2026-12-29",
           "dateMiseAJour": "2017-06-30"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80700-osm-culture-80688-bibliotheque-charles-deloge-node-14166459150",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Charles Deloge",
-      "adresse": "80120, Rue",
-      "implantationCommuneInsee": "80688",
-      "implantationCommuneNom": "Rue",
-      "distanceKm": 18.5,
-      "gestionnaire": "Commune de Rue",
-      "collecteur": "culture",
-      "latitude": 50.2727081,
-      "longitude": 1.6672409,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14166459150"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/14166459150"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80700-osm-culture-80688-musee-des-freres-caudron-node-4534542515",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée des Frères Caudron",
-      "adresse": "80120, Rue",
-      "implantationCommuneInsee": "80688",
-      "implantationCommuneNom": "Rue",
-      "distanceKm": 18.6,
-      "siteWeb": "https://www.tourisme-baiedesomme.fr/patrimoine-culturel-baie-de-somme/musee-des-freres-caudron-pionniers-de-laviation-en-picardie/",
-      "gestionnaire": "Commune de Rue",
-      "collecteur": "culture",
-      "latitude": 50.2733876,
-      "longitude": 1.6678447,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4534542515"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/4534542515"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80700-osm-culture-80001-cgr-abbeville-way-694496637",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "CGR Abbeville",
-      "adresse": "80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 18.7,
-      "siteWeb": "https://www.cgrcinemas.fr/abbeville/",
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.1149506,
-      "longitude": 1.8249154,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/694496637"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/694496637"
         }
       ]
     },
@@ -3886,31 +3505,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80700-osm-culture-80001-theatre-municipal-node-5404337125",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Théâtre Municipal",
-      "adresse": "Boulevard Vauban, 80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 19.8,
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.1069586,
-      "longitude": 1.8402067,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5404337125"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5404337125"
         }
       ]
     },

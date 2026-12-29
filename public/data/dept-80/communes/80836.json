@@ -10,34 +10,30 @@
   "lon": 1.7855,
   "services": [
     {
-      "idService": "mairie-80836-mairie-d-yonval",
+      "idService": "mairie-80836-mairie-yonval",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie d'Yonval",
-      "adresse": "10 Place des Marronniers",
+      "nom": "Mairie - Yonval",
+      "adresse": "10 place des Marronniers 80132 Yonval",
       "implantationCommuneInsee": "80836",
       "implantationCommuneNom": "Yonval",
       "distanceKm": 0,
       "telephone": "03 22 24 74 75",
       "siteWeb": "https://yonval.fr",
       "horaires": [
-        "Tu 17:00-19:00",
-        "Fr 16:00-18:00"
+        "Mardi : 17h00 - 19h00",
+        "Vendredi : 16h00 - 18h00"
       ],
       "gestionnaire": "Commune de Yonval",
       "collecteur": "mairies",
-      "latitude": 50.089134,
-      "longitude": 1.7886435,
+      "latitude": 50.0902,
+      "longitude": 1.7855,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/251156787"
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
       },
       "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/251156787"
-        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -242,7 +238,7 @@
         {
           "telephone": "03 22 24 06 42",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:18:40.825537+00:00"
+          "enrichedAt": "2026-12-29T23:56:08.346837+00:00"
         }
       ]
     },
@@ -408,7 +404,7 @@
         {
           "telephone": "03 22 24 21 43",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T23:18:40.839193+00:00"
+          "enrichedAt": "2026-12-29T23:56:08.364972+00:00"
         }
       ]
     },
@@ -1008,6 +1004,37 @@
       ]
     },
     {
+      "idService": "sante-prox-80836-ameli-dentiste-80001-dr-gonzalo-vazquez-moreno-1-rue-saint-vulfran-80100-abbeville",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr GONZALO VAZQUEZ MORENO",
+      "adresse": "1 RUE SAINT VULFRAN, 80100, Abbeville",
+      "siret": "10924378200017",
+      "implantationCommuneInsee": "80001",
+      "implantationCommuneNom": "Abbeville",
+      "distanceKm": 3.6,
+      "telephone": "03 22 23 46 84",
+      "gestionnaire": "Commune de Abbeville",
+      "collecteur": "sante",
+      "latitude": 50.1048897860408,
+      "longitude": 1.8311506857213,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10924378200017"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80836-ameli-dentiste-80001-dr-marc-berquin-42-rue-des-saintes-maries-80100-abbeville",
       "categorie": "Santé",
       "type": "dentiste",
@@ -1049,13 +1076,6 @@
       "implantationCommuneInsee": "80001",
       "implantationCommuneNom": "Abbeville",
       "distanceKm": 3.6,
-      "telephone": "03 22 23 46 84",
-      "horaires": [
-        "Mo-Fr 09:00-13:00,14:00-19:30",
-        "Sa 09:00-13:00,14:00-18:30",
-        "Su off"
-      ],
-      "horairesTexte": "Mo-Fr 09:00-13:00,14:00-19:30; Sa 09:00-13:00,14:00-18:30; Su off",
       "gestionnaire": "PHARMACIE SAINT VULFRAN",
       "collecteur": "sante",
       "latitude": 50.104646842,
@@ -1068,18 +1088,48 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84264797600021"
-        },
+        }
+      ],
+      "telephone": "03 22 24 00 76",
+      "phoneSources": [
         {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/10924378200017"
-        },
+          "telephone": "03 22 24 00 76",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T23:56:08.442126+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80836-sirene-sante-99287178000019",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-dentiste",
+      "nom": "Selas Marrero Suarez & de Haro Perez",
+      "adresse": "1 RUE SAINT VULFRAN 80100 ABBEVILLE",
+      "siret": "99287178000019",
+      "implantationCommuneInsee": "80001",
+      "implantationCommuneNom": "Abbeville",
+      "distanceKm": 3.6,
+      "gestionnaire": "SELAS MARRERO SUAREZ & DE HARO PEREZ",
+      "collecteur": "sante",
+      "latitude": 50.1048897860408,
+      "longitude": 1.8311506857213,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99287178000019"
+      },
+      "sources": [
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99287178000019"
+        }
+      ],
+      "telephone": "03 22 23 46 84",
+      "phoneSources": [
+        {
+          "telephone": "03 22 23 46 84",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T23:56:08.442156+00:00"
         }
       ]
     },
@@ -1207,6 +1257,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80836-sirene-sante-45182986502121",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Veterinaire du Marche (abbeville)",
+      "adresse": "42 PLACE JACQUES BECQ 80100 ABBEVILLE",
+      "siret": "45182986502121",
+      "implantationCommuneInsee": "80001",
+      "implantationCommuneNom": "Abbeville",
+      "distanceKm": 3.7,
+      "gestionnaire": "LES CERISIERS",
+      "collecteur": "sante",
+      "latitude": 50.1042083429434,
+      "longitude": 1.83301159285367,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502121"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502121"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-80836-osm-commerce-80001-au-temps-des-mets-node-7944768482",
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
@@ -1269,36 +1345,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/2600040574"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80001-conservatoire-de-la-baie-de-somme-relation-12924560",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Équipement culturel",
-      "nom": "Conservatoire de la Baie de Somme",
-      "adresse": "80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 3.8,
-      "siteWeb": "https://www.conservatoiredelabaiedesomme.fr/",
-      "horaires": [
-        "Mo 14:00-20:00, Tu-Fr 09:00-20:00, Sa 07:45-14:00"
-      ],
-      "horairesTexte": "Mo 14:00-20:00, Tu-Fr 09:00-20:00, Sa 07:45-14:00",
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.1129626,
-      "longitude": 1.8250064,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/relation/12924560"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/relation/12924560"
         }
       ]
     },
@@ -1408,63 +1454,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80836-osm-culture-80001-boucher-de-perthes-node-638296084",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Boucher de Perthes",
-      "adresse": "80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 3.9,
-      "telephone": "03 22 24 08 49",
-      "siteWeb": "https://www.abbeville.fr/loisirs/musee-boucher-de-perthes.html",
-      "horaires": [
-        "Mo,We-Su 14:00-18:00"
-      ],
-      "horairesTexte": "Mo,We-Su 14:00-18:00",
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.1071737,
-      "longitude": 1.8333893,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/638296084"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/638296084"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80001-cgr-abbeville-way-694496637",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "CGR Abbeville",
-      "adresse": "80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 3.9,
-      "siteWeb": "https://www.cgrcinemas.fr/abbeville/",
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.1149506,
-      "longitude": 1.8249154,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/694496637"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/694496637"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-80836-sirene-commerce-79508087800023",
       "categorie": "Commerces de proximité",
       "type": "poissonnerie",
@@ -1519,6 +1508,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80836-sirene-sante-45182986502113",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Veterinaire de la Poste (abbeville)",
+      "adresse": "25 PLACE CLEMENCEAU 80100 ABBEVILLE",
+      "siret": "45182986502113",
+      "implantationCommuneInsee": "80001",
+      "implantationCommuneNom": "Abbeville",
+      "distanceKm": 4,
+      "gestionnaire": "LES CERISIERS",
+      "collecteur": "sante",
+      "latitude": 50.1081948414452,
+      "longitude": 1.83404242568603,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502113"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502113"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80836-ameli-podologue-80001-isabelle-villemant-18-place-clemenceau-80100-abbeville",
       "categorie": "Santé",
       "type": "podologue",
@@ -1528,7 +1543,6 @@
       "implantationCommuneInsee": "80001",
       "implantationCommuneNom": "Abbeville",
       "distanceKm": 4,
-      "telephone": "03 22 24 10 70",
       "gestionnaire": "Commune de Abbeville",
       "collecteur": "sante",
       "latitude": 50.1101,
@@ -1657,81 +1671,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80001-ecole-des-beaux-arts-node-10748034008",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "École des Beaux-Arts",
-      "adresse": "80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 4,
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.1088422,
-      "longitude": 1.8338761,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/10748034008"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/10748034008"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80001-le-rex-node-7644807261",
-      "categorie": "Culture",
-      "type": "cinema",
-      "sousType": "Cinéma",
-      "nom": "Le Rex",
-      "adresse": "80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 4,
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.1078588,
-      "longitude": 1.8340355,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7644807261"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/7644807261"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80001-mediatheque-robert-mallet-node-6064985685",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Robert Mallet",
-      "adresse": "80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 4,
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.1088271,
-      "longitude": 1.8341288,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6064985685"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/6064985685"
         }
       ]
     },
@@ -2029,35 +1968,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80836-osm-culture-80001-bibliotheque-way-139364104",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque",
-      "adresse": "80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 4.1,
-      "horaires": [
-        "We-Fr 14:00-18:00, Sa 10:00-12:00,14:00-17:00"
-      ],
-      "horairesTexte": "We-Fr 14:00-18:00, Sa 10:00-12:00,14:00-17:00",
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.109536,
-      "longitude": 1.8343675,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/139364104"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/139364104"
-        }
-      ]
-    },
-    {
       "idService": "culture-prox-80836-sirene-cinema-80896343300020",
       "categorie": "Culture",
       "type": "cinema",
@@ -2180,56 +2090,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38522103100086"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80001-theatre-municipal-node-5404337125",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Théâtre Municipal",
-      "adresse": "Boulevard Vauban, 80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 4.3,
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.1069586,
-      "longitude": 1.8402067,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5404337125"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5404337125"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80001-espace-culturel-saint-andre-node-6957007158",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Espace Culturel Saint-Andre",
-      "adresse": "80100, Abbeville",
-      "implantationCommuneInsee": "80001",
-      "implantationCommuneNom": "Abbeville",
-      "distanceKm": 4.6,
-      "gestionnaire": "Commune de Abbeville",
-      "collecteur": "culture",
-      "latitude": 50.1022908,
-      "longitude": 1.8468542,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6957007158"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/6957007158"
         }
       ]
     },
@@ -2972,32 +2832,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80836-osm-culture-80710-moulin-a-vent-de-saint-maxent-way-319104767",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Moulin à Vent de Saint-Maxent",
-      "adresse": "80140, Saint-Maxent",
-      "implantationCommuneInsee": "80710",
-      "implantationCommuneNom": "Saint-Maxent",
-      "distanceKm": 9.5,
-      "telephone": "03 22 28 50 67",
-      "gestionnaire": "Commune de Saint-Maxent",
-      "collecteur": "culture",
-      "latitude": 50.0112488,
-      "longitude": 1.7342731,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/319104767"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/319104767"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80836-dt-https-data-datatourisme-fr-28-0f74e073-380e-34d1-8b55-16c954fdc5fa",
       "categorie": "Tourisme",
       "family": "patrimoine",
@@ -3131,39 +2965,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80836-osm-culture-80110-mediatheque-de-boismont-node-8936656701",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque de Boismont",
-      "adresse": "2 Rue de Mons, 80230, Boismont",
-      "implantationCommuneInsee": "80110",
-      "implantationCommuneNom": "Boismont",
-      "distanceKm": 12.5,
-      "telephone": "03 22 26 25 79",
-      "siteWeb": "https://www.boismont-pinchefalise-bretel.com/mediatheque",
-      "horaires": [
-        "Tu,We 10:00-12:00,16:00-18:30",
-        "Fr 16:00-18:30",
-        "Sa 10:30-12:00"
-      ],
-      "horairesTexte": "Tu,We 10:00-12:00,16:00-18:30; Fr 16:00-18:30; Sa 10:30-12:00",
-      "gestionnaire": "Commune de Boismont",
-      "collecteur": "culture",
-      "latitude": 50.1663275,
-      "longitude": 1.6566245,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8936656701"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8936656701"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80836-dt-https-data-datatourisme-fr-28-485e84dc-7371-38d8-b248-739a032eee69",
       "categorie": "Tourisme",
       "family": "information",
@@ -3244,58 +3045,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80836-osm-culture-80716-le-preo-node-1088985353",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Le Préô",
-      "adresse": "80135, Saint-Riquier",
-      "implantationCommuneInsee": "80716",
-      "implantationCommuneNom": "Saint-Riquier",
-      "distanceKm": 12.6,
-      "gestionnaire": "Commune de Saint-Riquier",
-      "collecteur": "culture",
-      "latitude": 50.1350747,
-      "longitude": 1.9472826,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1088985353"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/1088985353"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80716-musee-departemental-de-la-vie-rurale-node-14219834693",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée départemental de la vie rurale",
-      "adresse": "80135, Saint-Riquier",
-      "implantationCommuneInsee": "80716",
-      "implantationCommuneNom": "Saint-Riquier",
-      "distanceKm": 12.6,
-      "telephone": "03 22 28 20 20",
-      "siteWeb": "https://www.somme-tourisme.com/activite/centre-culturel-departemental-abbaye-de-saint-riquier",
-      "gestionnaire": "Commune de Saint-Riquier",
-      "collecteur": "culture",
-      "latitude": 50.1335669,
-      "longitude": 1.9481563,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/14219834693"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/14219834693"
-        }
-      ]
-    },
-    {
       "idService": "poste-prox-80836-15291A-80406",
       "categorie": "La Poste",
       "type": "bureau_de_poste",
@@ -3348,31 +3097,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80836-osm-sante-80308-clinique-veterinaire-univet-jules-verne-way-319120660",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Clinique vétérinaire",
-      "nom": "Clinique Vétérinaire Univet Jules Verne",
-      "adresse": "8 Place Jean Jaurès, 80210, Feuquières-en-Vimeu",
-      "implantationCommuneInsee": "80308",
-      "implantationCommuneNom": "Feuquières-en-Vimeu",
-      "distanceKm": 13,
-      "gestionnaire": "Commune de Feuquières-en-Vimeu",
-      "collecteur": "sante",
-      "latitude": 50.0614195,
-      "longitude": 1.609386,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/319120660"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/319120660"
         }
       ]
     },
@@ -3554,165 +3278,6 @@
       ]
     },
     {
-      "idService": "culture-prox-80836-osm-culture-80606-mediatheque-communautaire-de-oisemont-node-9917053177",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque Communautaire de Oisemont",
-      "adresse": "8 Rue de la Commanderie, 80140, Oisemont",
-      "implantationCommuneInsee": "80606",
-      "implantationCommuneNom": "Oisemont",
-      "distanceKm": 15,
-      "gestionnaire": "Commune de Oisemont",
-      "collecteur": "culture",
-      "latitude": 49.9559185,
-      "longitude": 1.7645938,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9917053177"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9917053177"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80486-le-petiit-musee-node-13078237652",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Le petiit musée",
-      "adresse": "80510, Long",
-      "implantationCommuneInsee": "80486",
-      "implantationCommuneNom": "Long",
-      "distanceKm": 15.1,
-      "gestionnaire": "Commune de Long",
-      "collecteur": "culture",
-      "latitude": 50.0389045,
-      "longitude": 1.9808721,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13078237652"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13078237652"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80606-musee-d-art-local-d-oisemont-way-294289039",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée d'art local d'Oisemont",
-      "adresse": "18 Rue Sadi Carnot, 80140, Oisemont",
-      "implantationCommuneInsee": "80606",
-      "implantationCommuneNom": "Oisemont",
-      "distanceKm": 15.1,
-      "gestionnaire": "Commune de Oisemont",
-      "collecteur": "culture",
-      "latitude": 49.9546113,
-      "longitude": 1.7691545,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/294289039"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/294289039"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80721-musee-picarvie-node-1839103477",
-      "categorie": "Culture",
-      "type": "musee",
-      "sousType": "Musée",
-      "nom": "Musée Picarvie",
-      "adresse": "5 Quai du Romerel, 80230, Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "distanceKm": 15.1,
-      "telephone": "03 22 26 94 90",
-      "siteWeb": "https://www.picarvie.fr/",
-      "horaires": [
-        "Fr, Sa 10:00-12:30, 13:30-18:00",
-        "Su 13:30-18:00"
-      ],
-      "horairesTexte": "Fr, Sa 10:00-12:30, 13:30-18:00; Su 13:30-18:00",
-      "gestionnaire": "Commune de Saint-Valery-sur-Somme",
-      "collecteur": "culture",
-      "latitude": 50.1866461,
-      "longitude": 1.637137,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1839103477"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/1839103477"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80721-bibliotheque-municipale-way-291693461",
-      "categorie": "Culture",
-      "type": "bibliotheque",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "80230, Saint-Valery-sur-Somme",
-      "implantationCommuneInsee": "80721",
-      "implantationCommuneNom": "Saint-Valery-sur-Somme",
-      "distanceKm": 15.7,
-      "gestionnaire": "Commune de Saint-Valery-sur-Somme",
-      "collecteur": "culture",
-      "latitude": 50.188399,
-      "longitude": 1.6279906,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/291693461"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/291693461"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80836-osm-culture-80827-vim-arts-way-320989789",
-      "categorie": "Culture",
-      "type": "theatre",
-      "sousType": "Théâtre",
-      "nom": "Vim'Arts",
-      "adresse": "Place de la Mairie, 80520, Woincourt",
-      "implantationCommuneInsee": "80827",
-      "implantationCommuneNom": "Woincourt",
-      "distanceKm": 17.8,
-      "telephone": "03 22 30 00 27",
-      "siteWeb": "https://www.vimarts.fr/",
-      "gestionnaire": "Commune de Woincourt",
-      "collecteur": "culture",
-      "latitude": 50.065566,
-      "longitude": 1.5391205,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/320989789"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/320989789"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80836-dt-https-data-datatourisme-fr-28-2a86cc34-2dad-3a4d-89b7-5bcce34f175c",
       "categorie": "Tourisme",
       "family": "nature",
@@ -3843,37 +3408,6 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
           "dateConsultation": "2026-12-29",
           "dateMiseAJour": "2017-06-30"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80836-osm-sante-80063-cabinet-veterinaire-de-beauchamps-caron-maury-way-332630239",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "Cabinet Vétérinaire de Beauchamps Caron Maury",
-      "adresse": "15 BIS Route de Bouvaincourt, 80770, Beauchamps",
-      "implantationCommuneInsee": "80063",
-      "implantationCommuneNom": "Beauchamps",
-      "distanceKm": 21.6,
-      "telephone": "03 22 30 23 60",
-      "horaires": [
-        "Mo-Fr 08:30-12:00,13:30-18:30",
-        "Sa 08:30-12:00"
-      ],
-      "horairesTexte": "Mo-Fr 08:30-12:00,13:30-18:30; Sa 08:30-12:00",
-      "gestionnaire": "Commune de Beauchamps",
-      "collecteur": "sante",
-      "latitude": 50.0228368,
-      "longitude": 1.5019351,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/332630239"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/332630239"
         }
       ]
     },
