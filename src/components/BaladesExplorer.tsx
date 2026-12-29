@@ -334,7 +334,13 @@ function FallbackCover({ item }: { item: LieuOuBalade }) {
   );
 }
 
-const RAYONS_OPTIONS = [10, 25, 50, 0] as const;
+const DISTANCE_OPTIONS = [
+  { value: 10, label: "≤ 10 km", shortLabel: "10 km" },
+  { value: 25, label: "≤ 25 km", shortLabel: "25 km" },
+  { value: 50, label: "≤ 50 km", shortLabel: "50 km" },
+  { value: 0, label: "Tout le territoire", shortLabel: "Tout" },
+] as const;
+
 const DEFAULT_RAYON_KM = 25;
 const PAGE_SIZE = 24;
 
@@ -745,6 +751,17 @@ export default function BaladesExplorer({
     typeof activeLocation.lat === "number" &&
     typeof activeLocation.lon === "number";
 
+  const activeDistanceIdx = Math.max(
+    0,
+    DISTANCE_OPTIONS.findIndex((opt) => opt.value === rayonKm)
+  );
+  const activeDistanceOption =
+    DISTANCE_OPTIONS[activeDistanceIdx] ?? DISTANCE_OPTIONS[0];
+  const distancePct =
+    DISTANCE_OPTIONS.length > 1
+      ? (activeDistanceIdx / (DISTANCE_OPTIONS.length - 1)) * 100
+      : 0;
+
   return (
     <div className="space-y-4">
       <section className="rounded-card border border-line bg-surface p-3.5 shadow-card sm:p-4">
@@ -795,30 +812,64 @@ export default function BaladesExplorer({
         </div>
 
         {activeLocation.hasLocation ? (
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-control bg-primary-tint px-3 py-2 text-xs sm:text-small text-primary">
-            <span className="flex items-center gap-1.5 font-semibold">
-              <CheckCircle2 size={15} aria-hidden className="flex-none" />
-              <span>
-                <strong className="font-extrabold">{activeLocation.label}</strong>
-              </span>
-            </span>
+          <div className="mt-2.5 space-y-2.5 rounded-control bg-primary-tint px-3.5 py-3 text-xs sm:text-small text-primary">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label
+                htmlFor="balades-radius-range"
+                className="flex items-center gap-1.5 font-display font-bold"
+              >
+                <CheckCircle2 size={15} aria-hidden className="flex-none" />
+                <span>
+                  Rayon autour de{" "}
+                  <strong className="font-extrabold">
+                    {activeLocation.label}
+                  </strong>
+                </span>
+              </label>
+
+              {hasCoords && (
+                <span className="rounded-full bg-primary px-3 py-1 font-display text-xs font-extrabold text-white shadow-xs">
+                  {activeDistanceOption.label}
+                </span>
+              )}
+            </div>
 
             {hasCoords && (
-              <div className="flex flex-wrap items-center gap-1">
-                {RAYONS_OPTIONS.map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setRayonKm(r)}
-                    className={`rounded-[10px] px-2 py-1 text-xs font-bold cursor-pointer ${
-                      rayonKm === r
-                        ? "bg-primary text-white"
-                        : "bg-surface text-primary hover:bg-white"
-                    }`}
-                  >
-                    {r === 0 ? "Tout" : `≤ ${r} km`}
-                  </button>
-                ))}
+              <div className="pt-0.5">
+                <input
+                  id="balades-radius-range"
+                  type="range"
+                  min={0}
+                  max={DISTANCE_OPTIONS.length - 1}
+                  step={1}
+                  value={activeDistanceIdx}
+                  onChange={(e) => {
+                    const idx = Number(e.target.value);
+                    const next = DISTANCE_OPTIONS[idx];
+                    if (next) setRayonKm(next.value);
+                  }}
+                  aria-valuetext={activeDistanceOption.label}
+                  style={{
+                    background: `linear-gradient(to right, var(--color-primary, #0f766e) 0%, var(--color-primary, #0f766e) ${distancePct}%, var(--color-line, #cbd5e1) ${distancePct}%, var(--color-line, #cbd5e1) 100%)`,
+                  }}
+                  className="h-2.5 w-full cursor-pointer appearance-none rounded-full accent-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                />
+                <div className="mt-1.5 flex items-center justify-between px-0.5 font-display text-[11px] font-bold text-primary/75">
+                  {DISTANCE_OPTIONS.map((opt, idx) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setRayonKm(opt.value)}
+                      className={`cursor-pointer transition hover:text-primary ${
+                        idx === activeDistanceIdx
+                          ? "font-extrabold text-primary"
+                          : ""
+                      }`}
+                    >
+                      {opt.shortLabel}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
