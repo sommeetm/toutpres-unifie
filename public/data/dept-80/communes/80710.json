@@ -10,30 +10,34 @@
   "lon": 1.7318,
   "services": [
     {
-      "idService": "mairie-80710-mairie-saint-maxent",
+      "idService": "mairie-80710-mairie-de-saint-maxent",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Saint-Maxent",
-      "adresse": "8 rue de la Mairie 80140 Saint-Maxent",
+      "nom": "Mairie de Saint-Maxent",
+      "adresse": "8 Rue de la Mairie",
       "implantationCommuneInsee": "80710",
       "implantationCommuneNom": "Saint-Maxent",
       "distanceKm": 0,
       "telephone": "03 22 28 50 67",
       "horaires": [
-        "Lundi : 08h00 - 13h00",
-        "Mercredi : 08h00 - 13h00",
-        "Vendredi : 08h00 - 13h00 / 18h00 - 19h00"
+        "Mo 17:00-18:00",
+        "We 14:00-15:00",
+        "Fr 18:00-19:00"
       ],
       "gestionnaire": "Commune de Saint-Maxent",
       "collecteur": "mairies",
-      "latitude": 49.9967,
-      "longitude": 1.7318,
+      "latitude": 50.0042685,
+      "longitude": 1.731433,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/319105648"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/319105648"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -575,6 +579,14 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82049006800021"
         }
+      ],
+      "telephone": "03 22 25 14 00",
+      "phoneSources": [
+        {
+          "telephone": "03 22 25 14 00",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:13:55.690091+00:00"
+        }
       ]
     },
     {
@@ -750,32 +762,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80710-sirene-sante-89224707300026",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "David Leblond",
-      "adresse": "MAISON DE LA SANTE 37 RUE JULES FERRY 80140 OISEMONT",
-      "siret": "89224707300026",
-      "implantationCommuneInsee": "80606",
-      "implantationCommuneNom": "Oisemont",
-      "distanceKm": 5,
-      "gestionnaire": "DAVID LEBLOND",
-      "collecteur": "sante",
-      "latitude": 49.958657458,
-      "longitude": 1.7688787483,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89224707300026"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89224707300026"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80710-sirene-sante-89967410500023",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -798,6 +784,10 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89967410500023"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52356114000030"
         }
       ]
     },
@@ -830,6 +820,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80710-ameli-podologue-80606-ambre-magnier-37-rue-jules-ferry-80140-oisemont",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Ambre Magnier",
+      "adresse": "37 RUE JULES FERRY, 80140, Oisemont",
+      "implantationCommuneInsee": "80606",
+      "implantationCommuneNom": "Oisemont",
+      "distanceKm": 5.1,
+      "telephone": "07 87 27 79 01",
+      "gestionnaire": "Commune de Oisemont",
+      "collecteur": "sante",
+      "latitude": 49.955,
+      "longitude": 1.7614,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80710-ameli-cabinet-80606-80606-37-jules-ferry",
       "categorie": "Santé",
       "type": "medecin",
@@ -840,6 +856,32 @@
       "implantationCommuneNom": "Oisemont",
       "distanceKm": 5.1,
       "telephone": "03 22 25 16 16",
+      "gestionnaire": "Commune de Oisemont",
+      "collecteur": "sante",
+      "latitude": 49.955,
+      "longitude": 1.7614,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80710-ameli-dentiste-80606-dr-marine-morgand-40-rue-roger-salengro-80140-oisemont",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr MARINE MORGAND",
+      "adresse": "40 RUE ROGER SALENGRO, 80140, Oisemont",
+      "implantationCommuneInsee": "80606",
+      "implantationCommuneNom": "Oisemont",
+      "distanceKm": 5.1,
+      "telephone": "03 22 25 14 00",
       "gestionnaire": "Commune de Oisemont",
       "collecteur": "sante",
       "latitude": 49.955,
@@ -1142,7 +1184,7 @@
         {
           "telephone": "09 83 76 90 39",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:54:05.552645+00:00"
+          "enrichedAt": "2026-12-29T22:13:55.715444+00:00"
         }
       ]
     },
@@ -1347,32 +1389,6 @@
       "telephone": "06 34 18 20 32"
     },
     {
-      "idService": "sante-prox-80710-sirene-sante-93316557300017",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Marine Morgand",
-      "adresse": "48 RUE MONSIEUR 80140 VILLEROY",
-      "siret": "93316557300017",
-      "implantationCommuneInsee": "80796",
-      "implantationCommuneNom": "Villeroy",
-      "distanceKm": 6.3,
-      "gestionnaire": "MARINE MORGAND",
-      "collecteur": "sante",
-      "latitude": 49.9397237327641,
-      "longitude": 1.72679569773093,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93316557300017"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93316557300017"
-        }
-      ]
-    },
-    {
       "idService": "decheterie-prox-80710-decheterie-huchenneville-80076",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -1399,6 +1415,31 @@
         {
           "type": "ademe_sinoe",
           "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80710-ameli-podologue-80120-loic-alexandre-3-rue-charles-de-gaulle-80220-bouillancourt-en-sery",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Loic Alexandre",
+      "adresse": "3 RUE CHARLES DE GAULLE, 80220, Bouillancourt-en-Séry",
+      "implantationCommuneInsee": "80120",
+      "implantationCommuneNom": "Bouillancourt-en-Séry",
+      "distanceKm": 8.4,
+      "gestionnaire": "Commune de Bouillancourt-en-Séry",
+      "collecteur": "sante",
+      "latitude": 49.959,
+      "longitude": 1.6302,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -2027,12 +2068,12 @@
       "categorie": "Santé",
       "type": "medecin",
       "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr MOUNA LAVILLE (Médecin Généraliste)",
+      "nom": "Cabinet Médical (2 Praticiens : Dr CHLOE DENIVELLE, Dr MOUNA LAVILLE)",
       "adresse": "3 ALLEE DES TISSERANDS, 80490, Hallencourt",
       "implantationCommuneInsee": "80406",
       "implantationCommuneNom": "Hallencourt",
       "distanceKm": 10.7,
-      "telephone": "07 88 91 91 31",
+      "telephone": "03 65 17 01 67",
       "gestionnaire": "Commune de Hallencourt",
       "collecteur": "sante",
       "latitude": 49.9966,
@@ -2098,32 +2139,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91501947500028"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80710-sirene-sante-49825081000039",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Embaumeur de la Somme",
-      "adresse": "27 RUE MAILLEFEU 80132 MAREUIL-CAUBERT",
-      "siret": "49825081000039",
-      "implantationCommuneInsee": "80512",
-      "implantationCommuneNom": "Mareuil-Caubert",
-      "distanceKm": 10.9,
-      "gestionnaire": "EMBAUMEUR DE LA SOMME",
-      "collecteur": "sante",
-      "latitude": 50.071923321,
-      "longitude": 1.8301280672,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49825081000039"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49825081000039"
         }
       ]
     },
@@ -3432,7 +3447,7 @@
         {
           "telephone": "03 22 19 14 16",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:54:05.670934+00:00"
+          "enrichedAt": "2026-12-29T22:13:55.788307+00:00"
         }
       ]
     },

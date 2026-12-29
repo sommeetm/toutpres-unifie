@@ -10,30 +10,34 @@
   "lon": 1.9773,
   "services": [
     {
-      "idService": "mairie-80099-mairie-bettencourt-riviere",
+      "idService": "mairie-80099-mairie-de-bettencourt-riviere",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Bettencourt-Rivière",
-      "adresse": "2 rue du Château 80270 Bettencourt-Rivière",
+      "nom": "Mairie de Bettencourt-Rivière",
+      "adresse": "2 Rue du Château",
       "implantationCommuneInsee": "80099",
       "implantationCommuneNom": "Bettencourt-Rivière",
       "distanceKm": 0,
       "telephone": "03 22 31 86 89",
       "siteWeb": "https://bettencourt-riviere.fr",
       "horaires": [
-        "Lundi : 17h00 - 18h00",
-        "Samedi : 09h00 - 12h00"
+        "Mo 17:00-18:00",
+        "Sa 09:00-12:00"
       ],
       "gestionnaire": "Commune de Bettencourt-Rivière",
       "collecteur": "mairies",
-      "latitude": 49.9923,
-      "longitude": 1.9773,
+      "latitude": 49.9968743,
+      "longitude": 1.9777574,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/294362536"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/294362536"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -126,7 +130,7 @@
       "sousType": "Pharmacie",
       "nom": "Pharmacie du Moulin",
       "adresse": "18 RUE DU MOULIN, 80510, Longpré-les-Corps-Saints",
-      "siret": "48060649000054",
+      "siret": "94006075900013",
       "implantationCommuneInsee": "80488",
       "implantationCommuneNom": "Longpré-les-Corps-Saints",
       "distanceKm": 2.4,
@@ -155,10 +159,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/5917810311"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48060649000054"
         },
         {
           "type": "sirene",
@@ -351,32 +351,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48385800700014"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80099-sirene-sante-48060649000013",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Claire Paulet",
-      "adresse": "19 GRANDE RUE 80510 LONGPRE-LES-CORPS-SAINTS",
-      "siret": "48060649000013",
-      "implantationCommuneInsee": "80488",
-      "implantationCommuneNom": "Longpré-les-Corps-Saints",
-      "distanceKm": 2.5,
-      "gestionnaire": "CLAIRE PAULET",
-      "collecteur": "sante",
-      "latitude": 50.012086556,
-      "longitude": 1.9929420655,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48060649000013"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48060649000013"
         }
       ]
     },
@@ -615,7 +589,7 @@
         {
           "telephone": "03 22 31 87 42",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:29.063885+00:00"
+          "enrichedAt": "2026-12-29T22:12:54.142370+00:00"
         }
       ]
     },
@@ -710,12 +684,38 @@
       ]
     },
     {
-      "idService": "sante-prox-80099-ameli-pharma-80013-selas-pharmacie-antoine-legrand-avenue-du-general-leclerc-80270-airaines",
+      "idService": "sante-prox-80099-ameli-dentiste-80013-dr-mathilde-dujardin-2-rue-jean-moulin-80270-airaines",
       "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Selas Pharmacie Antoine Legrand",
-      "adresse": "AVENUE DU GENERAL LECLERC, 80270, Airaines",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr MATHILDE DUJARDIN",
+      "adresse": "2 RUE JEAN MOULIN, 80270, Airaines",
+      "implantationCommuneInsee": "80013",
+      "implantationCommuneNom": "Airaines",
+      "distanceKm": 3,
+      "telephone": "03 22 29 42 77",
+      "gestionnaire": "Commune de Airaines",
+      "collecteur": "sante",
+      "latitude": 49.9707,
+      "longitude": 1.9511,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80099-ameli-dentiste-80013-dr-patrice-macquet-2-rue-jean-moulin-80270-airaines",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr PATRICE MACQUET",
+      "adresse": "2 RUE JEAN MOULIN, 80270, Airaines",
       "implantationCommuneInsee": "80013",
       "implantationCommuneNom": "Airaines",
       "distanceKm": 3,
@@ -871,7 +871,7 @@
         {
           "telephone": "03 22 31 96 98",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:29.070052+00:00"
+          "enrichedAt": "2026-12-29T22:12:54.146554+00:00"
         }
       ]
     },
@@ -1066,58 +1066,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502139"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80099-sirene-sante-13400116300010",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Mathilde Dujardin",
-      "adresse": "2 RUE JEAN MOULIN 80270 AIRAINES",
-      "siret": "13400116300010",
-      "implantationCommuneInsee": "80013",
-      "implantationCommuneNom": "Airaines",
-      "distanceKm": 4.2,
-      "gestionnaire": "MATHILDE DUJARDIN",
-      "collecteur": "sante",
-      "latitude": 49.960884034718,
-      "longitude": 1.9435140234723285,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13400116300010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13400116300010"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80099-sirene-sante-34412914300022",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Patrice Macquet",
-      "adresse": "2 RUE JEAN MOULIN 80270 AIRAINES",
-      "siret": "34412914300022",
-      "implantationCommuneInsee": "80013",
-      "implantationCommuneNom": "Airaines",
-      "distanceKm": 4.2,
-      "gestionnaire": "PATRICE MACQUET",
-      "collecteur": "sante",
-      "latitude": 49.9609048449669,
-      "longitude": 1.94352083303225,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34412914300022"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34412914300022"
         }
       ]
     },
@@ -1514,32 +1462,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80099-sirene-sante-90118588400011",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Lea de Braeckelaer",
-      "adresse": "15 RUE GAMBETTA 80420 FLIXECOURT",
-      "siret": "90118588400011",
-      "implantationCommuneInsee": "80318",
-      "implantationCommuneNom": "Flixecourt",
-      "distanceKm": 7.7,
-      "gestionnaire": "LEA DE BRAECKELAER",
-      "collecteur": "sante",
-      "latitude": 50.015714193,
-      "longitude": 2.0785422032,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
-        }
-      ]
-    },
-    {
       "idService": "decheterie-prox-80099-dechetterie-d-hallencourt-80406",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -1603,6 +1525,58 @@
       ]
     },
     {
+      "idService": "sante-prox-80099-ameli-podologue-80318-edouard-carton-6-rue-catiche-80420-flixecourt",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Edouard Carton",
+      "adresse": "6 RUE CATICHE, 80420, Flixecourt",
+      "implantationCommuneInsee": "80318",
+      "implantationCommuneNom": "Flixecourt",
+      "distanceKm": 8.1,
+      "telephone": "03 22 51 60 92",
+      "gestionnaire": "Commune de Flixecourt",
+      "collecteur": "sante",
+      "latitude": 50.013,
+      "longitude": 2.0865,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80099-maison-sante-80318-80318-catiche",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison Medicale",
+      "adresse": "CHEMIN DE LA CATICHE, 80420, Flixecourt",
+      "implantationCommuneInsee": "80318",
+      "implantationCommuneNom": "Flixecourt",
+      "distanceKm": 8.1,
+      "telephone": "03 22 51 60 26",
+      "gestionnaire": "Commune de Flixecourt",
+      "collecteur": "sante",
+      "latitude": 50.013,
+      "longitude": 2.0865,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-80099-osm-mobilite-80635-way-1203891155",
       "categorie": "Mobilité",
       "type": "covoiturage",
@@ -1624,6 +1598,32 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/1203891155"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80099-sirene-sante-99897568400015",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison de Sante Pluriprofessionnelle de Pont-Remy",
+      "adresse": "10 PLACE DU MAISNIEL 80580 PONT-REMY",
+      "siret": "99897568400015",
+      "implantationCommuneInsee": "80635",
+      "implantationCommuneNom": "Pont-Remy",
+      "distanceKm": 8.7,
+      "gestionnaire": "MAISON DE SANTE PLURIPROFESSIONNELLE DE PONT-REMY",
+      "collecteur": "sante",
+      "latitude": 50.0539043320516,
+      "longitude": 1.90278966539817,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99897568400015"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99897568400015"
         }
       ]
     },
@@ -2038,7 +2038,7 @@
         {
           "telephone": "03 22 19 14 16",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:29.125693+00:00"
+          "enrichedAt": "2026-12-29T22:12:54.179354+00:00"
         }
       ]
     },

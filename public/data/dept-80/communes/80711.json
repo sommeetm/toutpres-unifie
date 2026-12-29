@@ -10,33 +10,63 @@
   "lon": 2.1278,
   "services": [
     {
-      "idService": "mairie-80711-mairie-saint-ouen",
+      "idService": "mairie-80711-mairie-de-saint-ouen",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Saint-Ouen",
-      "adresse": "7 rue Philippe-Louis 80610 Saint-Ouen",
+      "nom": "Mairie de Saint-Ouen",
+      "adresse": "7 Rue Philippe Louis",
       "implantationCommuneInsee": "80711",
       "implantationCommuneNom": "Saint-Ouen",
       "distanceKm": 0,
       "telephone": "03 22 52 91 39",
       "siteWeb": "http://www.mairie-saint-ouen.com",
       "horaires": [
-        "Lundi au Jeudi : 08h00 - 10h00 / 15h30 - 17h30",
-        "Vendredi : 08h00 - 10h00"
+        "Mo-Th 08:00-10:00,15:30-17:30",
+        "Fr 08:00-10:00"
       ],
       "gestionnaire": "Commune de Saint-Ouen",
       "collecteur": "mairies",
-      "latitude": 50.0335,
-      "longitude": 2.1278,
+      "latitude": 50.0370405,
+      "longitude": 2.121741,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/291359004"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/291359004"
+        },
+        {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-podologue-80711-julien-tison-80-rue-du-general-de-gaulle-80610-saint-ouen",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Julien Tison",
+      "adresse": "80 RUE DU GENERAL DE GAULLE, 80610, Saint-Ouen",
+      "implantationCommuneInsee": "80711",
+      "implantationCommuneNom": "Saint-Ouen",
+      "distanceKm": 0,
+      "telephone": "03 23 09 54 79",
+      "gestionnaire": "Commune de Saint-Ouen",
+      "collecteur": "sante",
+      "latitude": 50.0335,
+      "longitude": 2.1278,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -127,38 +157,7 @@
         {
           "telephone": "03 22 52 91 24",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:54:05.686818+00:00"
-        }
-      ]
-    },
-    {
-      "idService": "siret:39206362400044",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Sylvie Gosse",
-      "adresse": "80 RUE DU GENERAL DE GAULLE 80610 SAINT-OUEN",
-      "siret": "39206362400044",
-      "implantationCommuneInsee": "80711",
-      "implantationCommuneNom": "Saint-Ouen",
-      "distanceKm": 0,
-      "horaires": [
-        "Mo-Fr 08:00-19:00",
-        "Sa 08:00-12:00"
-      ],
-      "horairesTexte": "Mo-Fr 08:00-19:00; Sa 08:00-12:00",
-      "gestionnaire": "SYLVIE GOSSE",
-      "collecteur": "sante",
-      "latitude": 50.04249502,
-      "longitude": 2.1234802939,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39206362400044"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39206362400044"
+          "enrichedAt": "2026-12-29T22:13:55.798445+00:00"
         }
       ]
     },
@@ -500,32 +499,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80711-ameli-cabinet-80100-80100-80-general-gaulle",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr AURELE DECAYEUX (Médecin Généraliste)",
-      "adresse": "80 RUE DU GENERAL DE GAULLE, 80610, Bettencourt-Saint-Ouen",
-      "implantationCommuneInsee": "80100",
-      "implantationCommuneNom": "Bettencourt-Saint-Ouen",
-      "distanceKm": 1.6,
-      "telephone": "03 22 52 90 91",
-      "gestionnaire": "Commune de Bettencourt-Saint-Ouen",
-      "collecteur": "sante",
-      "latitude": 50.02,
-      "longitude": 2.1216,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80711-finess-800021396",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -550,6 +523,32 @@
           "id": "800021396",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80711-maison-sante-80100-80100-80-general-gaulle",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "SISA MSP de la Nievre",
+      "adresse": "80 RUE DU GENERAL DE GAULLE, 80610, Bettencourt-Saint-Ouen",
+      "implantationCommuneInsee": "80100",
+      "implantationCommuneNom": "Bettencourt-Saint-Ouen",
+      "distanceKm": 1.6,
+      "telephone": "03 22 52 90 91",
+      "gestionnaire": "Commune de Bettencourt-Saint-Ouen",
+      "collecteur": "sante",
+      "latitude": 50.02,
+      "longitude": 2.1216,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
@@ -588,7 +587,7 @@
         {
           "telephone": "03 22 39 09 12",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:54:05.711374+00:00"
+          "enrichedAt": "2026-12-29T22:13:55.813828+00:00"
         }
       ]
     },
@@ -896,16 +895,73 @@
       ]
     },
     {
-      "idService": "sante-prox-80711-maison-sante-80318-80318-catiche",
+      "idService": "sante-prox-80711-ameli-cabinet-80318-80318-catiche",
       "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Maison Medicale",
+      "type": "medecin",
+      "sousType": "Médecin Généraliste",
+      "nom": "Cabinet Médical (2 Praticiens : Dr FABRICE AUBRIOT, Dr AUDREY STOOP)",
       "adresse": "CHEMIN DE LA CATICHE, 80420, Flixecourt",
       "implantationCommuneInsee": "80318",
       "implantationCommuneNom": "Flixecourt",
       "distanceKm": 3.7,
       "telephone": "03 22 51 60 26",
+      "gestionnaire": "Commune de Flixecourt",
+      "collecteur": "sante",
+      "latitude": 50.013,
+      "longitude": 2.0865,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80711-ameli-dentiste-80318-dr-lea-de-braeckelaer-15-rue-gambetta-80420-flixecourt",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr LEA de BRAECKELAER",
+      "adresse": "15 RUE GAMBETTA, 80420, Flixecourt",
+      "siret": "90118588400011",
+      "implantationCommuneInsee": "80318",
+      "implantationCommuneNom": "Flixecourt",
+      "distanceKm": 3.7,
+      "telephone": "03 22 51 60 78",
+      "gestionnaire": "Commune de Flixecourt",
+      "collecteur": "sante",
+      "latitude": 50.013,
+      "longitude": 2.0865,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80711-ameli-dentiste-80318-dr-yann-demoulin-15-rue-gambetta-80420-flixecourt",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr YANN DEMOULIN",
+      "adresse": "15 RUE GAMBETTA, 80420, Flixecourt",
+      "implantationCommuneInsee": "80318",
+      "implantationCommuneNom": "Flixecourt",
+      "distanceKm": 3.7,
+      "telephone": "03 22 51 60 92",
       "gestionnaire": "Commune de Flixecourt",
       "collecteur": "sante",
       "latitude": 50.013,
@@ -1124,58 +1180,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80711-sirene-sante-98201353400010",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Dr Demoulin Yann",
-      "adresse": "15 RUE GAMBETTA 80420 FLIXECOURT",
-      "siret": "98201353400010",
-      "implantationCommuneInsee": "80318",
-      "implantationCommuneNom": "Flixecourt",
-      "distanceKm": 4,
-      "gestionnaire": "DR DEMOULIN YANN",
-      "collecteur": "sante",
-      "latitude": 50.015714193,
-      "longitude": 2.0785422032,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98201353400010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98201353400010"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80711-sirene-sante-90118588400011",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Lea de Braeckelaer",
-      "adresse": "15 RUE GAMBETTA 80420 FLIXECOURT",
-      "siret": "90118588400011",
-      "implantationCommuneInsee": "80318",
-      "implantationCommuneNom": "Flixecourt",
-      "distanceKm": 4,
-      "gestionnaire": "LEA DE BRAECKELAER",
-      "collecteur": "sante",
-      "latitude": 50.015714193,
-      "longitude": 2.0785422032,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-80711-sirene-commerce-90469300900014",
       "categorie": "Commerces de proximité",
       "type": "fleuriste",
@@ -1232,7 +1236,7 @@
         {
           "telephone": "03 22 39 28 76",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:54:05.751055+00:00"
+          "enrichedAt": "2026-12-29T22:13:55.839121+00:00"
         }
       ]
     },
@@ -1294,7 +1298,7 @@
         {
           "telephone": "03 22 54 00 03",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:54:05.754273+00:00"
+          "enrichedAt": "2026-12-29T22:13:55.841255+00:00"
         }
       ]
     },
@@ -1328,7 +1332,33 @@
         {
           "telephone": "03 22 39 05 67",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:54:05.754285+00:00"
+          "enrichedAt": "2026-12-29T22:13:55.841263+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80711-ameli-podologue-80793-bertille-desumeur-180-rue-godard-dubuc-80650-vignacourt",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Bertille Desumeur",
+      "adresse": "180 RUE GODARD DUBUC, 80650, Vignacourt",
+      "implantationCommuneInsee": "80793",
+      "implantationCommuneNom": "Vignacourt",
+      "distanceKm": 5.1,
+      "telephone": "03 22 52 92 10",
+      "gestionnaire": "Commune de Vignacourt",
+      "collecteur": "sante",
+      "latitude": 50.0053,
+      "longitude": 2.1843,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1523,32 +1553,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42450569100016"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80711-sirene-sante-43192385300029",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Laurent Dominiak",
-      "adresse": "106 RUE DE LA BRIQUETERIE 80650 VIGNACOURT",
-      "siret": "43192385300029",
-      "implantationCommuneInsee": "80793",
-      "implantationCommuneNom": "Vignacourt",
-      "distanceKm": 5.7,
-      "gestionnaire": "LAURENT DOMINIAK",
-      "collecteur": "sante",
-      "latitude": 50.012631171,
-      "longitude": 2.2013231175,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43192385300029"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43192385300029"
         }
       ]
     },

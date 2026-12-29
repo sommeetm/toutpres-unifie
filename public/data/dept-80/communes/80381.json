@@ -10,28 +10,32 @@
   "lon": 2.1821,
   "services": [
     {
-      "idService": "mairie-80381-mairie-gorges",
+      "idService": "mairie-80381-mairie-de-gorges",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Gorges",
-      "adresse": "1 rue de la Mairie 80370 Gorges",
+      "nom": "Mairie de Gorges",
+      "adresse": "1 Rue de la Mairie",
       "implantationCommuneInsee": "80381",
       "implantationCommuneNom": "Gorges",
       "distanceKm": 0,
       "telephone": "03 22 32 55 80",
       "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 18h00"
+        "Mo-Fr 09:00-12:00,14:00-18:00"
       ],
       "gestionnaire": "Commune de Gorges",
       "collecteur": "mairies",
-      "latitude": 50.1056,
-      "longitude": 2.1821,
+      "latitude": 50.1100496,
+      "longitude": 2.1783659,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/255702771"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/255702771"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -161,7 +165,7 @@
         {
           "telephone": "03 22 32 20 00",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:14.598610+00:00"
+          "enrichedAt": "2026-12-29T22:13:23.251527+00:00"
         }
       ]
     },
@@ -268,32 +272,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80511158000017"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80381-sirene-sante-82903340600028",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Aurelie Pecqueur (duchauffour)",
-      "adresse": "MAISON MEDICALE 25 RUE DU GENERAL JEAN CREPIN 80370 BERNAVILLE",
-      "siret": "82903340600028",
-      "implantationCommuneInsee": "80086",
-      "implantationCommuneNom": "Bernaville",
-      "distanceKm": 3.1,
-      "gestionnaire": "AURELIE PECQUEUR (DUCHAUFFOUR)",
-      "collecteur": "sante",
-      "latitude": 50.1312683421989,
-      "longitude": 2.16463628130933,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82903340600028"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82903340600028"
         }
       ]
     },
@@ -575,6 +553,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80381-ameli-podologue-80086-caroline-asquin-25-rue-general-crepin-80370-bernaville",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Caroline Asquin",
+      "adresse": "25 RUE GENERAL CREPIN, 80370, Bernaville",
+      "implantationCommuneInsee": "80086",
+      "implantationCommuneNom": "Bernaville",
+      "distanceKm": 3.3,
+      "telephone": "03 22 32 77 26",
+      "gestionnaire": "Commune de Bernaville",
+      "collecteur": "sante",
+      "latitude": 50.1347,
+      "longitude": 2.171,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80381-ameli-pharma-80086-pharmacie-loeuillet-58-rue-du-general-jean-crepin-80370-bernaville",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -755,6 +759,32 @@
         {
           "type": "finess",
           "id": "800000069",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80381-finess-800020463",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "MSP de Doullens",
+      "adresse": "1 R JEAN MOULIN, 80600, Autheux",
+      "implantationCommuneInsee": "80042",
+      "implantationCommuneNom": "Autheux",
+      "distanceKm": 5.3,
+      "gestionnaire": "Commune de Autheux",
+      "collecteur": "sante",
+      "latitude": 50.1384,
+      "longitude": 2.2353,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "800020463",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
@@ -947,7 +977,7 @@
         {
           "telephone": "03 22 54 00 03",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:14.666534+00:00"
+          "enrichedAt": "2026-12-29T22:13:23.294397+00:00"
         }
       ]
     },
@@ -1050,7 +1080,7 @@
       "categorie": "Santé",
       "type": "medecin",
       "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr ANNE CLAUDE DANZEL d'AUMONT (Médecin Généraliste)",
+      "nom": "Cabinet Médical (2 Praticiens : Dr ANNE CLAUDE DANZEL d'AUMONT, Dr AGNES CUVILLIER)",
       "adresse": "108 RUE DE L'EGLISE, 80670, Canaples",
       "implantationCommuneInsee": "80166",
       "implantationCommuneNom": "Canaples",
@@ -1153,6 +1183,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80381-ameli-podologue-80168-david-schuller-26b-rue-de-la-gare-80750-candas",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "David Schuller",
+      "adresse": "26B RUE DE LA GARE, 80750, Candas",
+      "implantationCommuneInsee": "80168",
+      "implantationCommuneNom": "Candas",
+      "distanceKm": 7.2,
+      "telephone": "06 82 19 85 00",
+      "gestionnaire": "Commune de Candas",
+      "collecteur": "sante",
+      "latitude": 50.0992,
+      "longitude": 2.282,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "culture-prox-80381-osm-culture-80711-le-vox-node-6335181874",
       "categorie": "Culture",
       "type": "cinema",
@@ -1183,7 +1239,7 @@
       "categorie": "Santé",
       "type": "medecin",
       "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (4 Praticiens : Dr MARC BOCQUILLON, Dr MAXIMILIEN DURAND, Dr DIDIER LEBLANC…)",
+      "nom": "Cabinet Médical (5 Praticiens : Dr MARC BOCQUILLON, Dr MAXIMILIEN DURAND, Dr DIDIER LEBLANC…)",
       "adresse": "80 RUE DU GENERAL DE GAULLE, 80610, Saint-Ouen",
       "implantationCommuneInsee": "80711",
       "implantationCommuneNom": "Saint-Ouen",
@@ -1308,32 +1364,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/9453556825"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80381-sirene-sante-43192385300029",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Laurent Dominiak",
-      "adresse": "106 RUE DE LA BRIQUETERIE 80650 VIGNACOURT",
-      "siret": "43192385300029",
-      "implantationCommuneInsee": "80793",
-      "implantationCommuneNom": "Vignacourt",
-      "distanceKm": 10.4,
-      "gestionnaire": "LAURENT DOMINIAK",
-      "collecteur": "sante",
-      "latitude": 50.012631171,
-      "longitude": 2.2013231175,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43192385300029"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43192385300029"
         }
       ]
     },
@@ -1636,6 +1666,37 @@
       ]
     },
     {
+      "idService": "sante-prox-80381-ameli-dentiste-80793-dr-laurent-dominiak-106-rue-de-la-briqueterie-80650-vignacourt",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr LAURENT DOMINIAK",
+      "adresse": "106 RUE DE LA BRIQUETERIE, 80650, Vignacourt",
+      "siret": "43192385300029",
+      "implantationCommuneInsee": "80793",
+      "implantationCommuneNom": "Vignacourt",
+      "distanceKm": 11.2,
+      "telephone": "03 22 39 98 18",
+      "gestionnaire": "Commune de Vignacourt",
+      "collecteur": "sante",
+      "latitude": 50.0053,
+      "longitude": 2.1843,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43192385300029"
+        }
+      ]
+    },
+    {
       "idService": "decheterie-prox-80381-decheterie-de-doullens-80253",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -1778,54 +1839,28 @@
       ]
     },
     {
-      "idService": "sante-prox-80381-sirene-sante-98201353400010",
+      "idService": "sante-prox-80381-ameli-dentiste-80318-dr-lea-de-braeckelaer-15-rue-gambetta-80420-flixecourt",
       "categorie": "Santé",
       "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Dr Demoulin Yann",
-      "adresse": "15 RUE GAMBETTA 80420 FLIXECOURT",
-      "siret": "98201353400010",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr LEA de BRAECKELAER",
+      "adresse": "15 RUE GAMBETTA, 80420, Flixecourt",
       "implantationCommuneInsee": "80318",
       "implantationCommuneNom": "Flixecourt",
       "distanceKm": 12.4,
-      "gestionnaire": "DR DEMOULIN YANN",
+      "telephone": "03 22 51 60 78",
+      "gestionnaire": "Commune de Flixecourt",
       "collecteur": "sante",
-      "latitude": 50.015714193,
-      "longitude": 2.0785422032,
+      "latitude": 50.013,
+      "longitude": 2.0865,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98201353400010"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98201353400010"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80381-sirene-sante-90118588400011",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Lea de Braeckelaer",
-      "adresse": "15 RUE GAMBETTA 80420 FLIXECOURT",
-      "siret": "90118588400011",
-      "implantationCommuneInsee": "80318",
-      "implantationCommuneNom": "Flixecourt",
-      "distanceKm": 12.4,
-      "gestionnaire": "LEA DE BRAECKELAER",
-      "collecteur": "sante",
-      "latitude": 50.015714193,
-      "longitude": 2.0785422032,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },

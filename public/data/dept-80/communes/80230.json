@@ -10,28 +10,32 @@
   "lon": 2.8647,
   "services": [
     {
-      "idService": "mairie-80230-mairie-curchy",
+      "idService": "mairie-80230-mairie-de-curchy",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Curchy",
-      "adresse": "1 rue de la Mairie 80190 Curchy",
+      "nom": "Mairie de Curchy",
+      "adresse": "1 Rue de la Mairie",
       "implantationCommuneInsee": "80230",
       "implantationCommuneNom": "Curchy",
       "distanceKm": 0,
       "telephone": "03 22 88 89 78",
       "horaires": [
-        "Mardi : 17h30 - 19h30"
+        "Tu 17:30-19:30"
       ],
       "gestionnaire": "Commune de Curchy",
       "collecteur": "mairies",
-      "latitude": 49.7801,
-      "longitude": 2.8647,
+      "latitude": 49.7754611,
+      "longitude": 2.8581036,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/426518136"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/426518136"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -765,7 +769,7 @@
         {
           "telephone": "03 22 88 49 70",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:50.848681+00:00"
+          "enrichedAt": "2026-12-29T22:13:07.914901+00:00"
         }
       ]
     },
@@ -1055,32 +1059,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80230-sirene-sante-87912114300017",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Agathe Bruyer",
-      "adresse": "MAISON MEDICALE 16 T AVENUE ARISTIDE BRIAND 80320 CHAULNES",
-      "siret": "87912114300017",
-      "implantationCommuneInsee": "80186",
-      "implantationCommuneNom": "Chaulnes",
-      "distanceKm": 5.6,
-      "gestionnaire": "AGATHE BRUYER",
-      "collecteur": "sante",
-      "latitude": 49.812993992,
-      "longitude": 2.8051880516,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87912114300017"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87912114300017"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-80230-sirene-commerce-42506244500027",
       "categorie": "Commerces de proximité",
       "type": "epicerie",
@@ -1190,28 +1168,59 @@
       ]
     },
     {
-      "idService": "sante-prox-80230-sirene-sante-34912805800014",
+      "idService": "sante-prox-80230-ameli-dentiste-80186-dr-herve-dellacherie-40-rue-roger-salengro-80320-chaulnes",
       "categorie": "Santé",
       "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Herve Dellacherie",
-      "adresse": "40 RUE ROGER SALENGRO 80320 CHAULNES",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr HERVE DELLACHERIE",
+      "adresse": "40 RUE ROGER SALENGRO, 80320, Chaulnes",
       "siret": "34912805800014",
       "implantationCommuneInsee": "80186",
       "implantationCommuneNom": "Chaulnes",
-      "distanceKm": 5.9,
-      "gestionnaire": "HERVE DELLACHERIE",
+      "distanceKm": 6.1,
+      "telephone": "03 22 85 40 07",
+      "gestionnaire": "Commune de Chaulnes",
       "collecteur": "sante",
-      "latitude": 49.815536502171,
-      "longitude": 2.80422823763361,
+      "latitude": 49.817,
+      "longitude": 2.8015,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34912805800014"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34912805800014"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80230-maison-sante-80186-80186-16t-aristide-briand",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison de Sante",
+      "adresse": "16T AVENUE ARISTIDE BRIAND, 80320, Chaulnes",
+      "implantationCommuneInsee": "80186",
+      "implantationCommuneNom": "Chaulnes",
+      "distanceKm": 6.1,
+      "telephone": "03 22 86 31 02",
+      "gestionnaire": "Commune de Chaulnes",
+      "collecteur": "sante",
+      "latitude": 49.817,
+      "longitude": 2.8015,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1490,32 +1499,6 @@
         }
       ],
       "telephone": "03 22 88 98 63"
-    },
-    {
-      "idService": "sante-prox-80230-sirene-sante-80904180900041",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Charles Vanysacker",
-      "adresse": "AV DE LA GARE HAUTE PICARDIE 80200 ESTREES-DENIECOURT",
-      "siret": "80904180900041",
-      "implantationCommuneInsee": "80288",
-      "implantationCommuneNom": "Estrées-Deniécourt",
-      "distanceKm": 9.1,
-      "gestionnaire": "CHARLES VANYSACKER",
-      "collecteur": "sante",
-      "latitude": 49.858807309,
-      "longitude": 2.8311601069,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80904180900041"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80904180900041"
-        }
-      ]
     },
     {
       "idService": "mobilite-prox-80230-osm-mobilite-80288-kiwhi-pass-charging-station-node-9138248975",

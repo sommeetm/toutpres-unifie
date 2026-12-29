@@ -10,60 +10,38 @@
   "lon": 1.9926,
   "services": [
     {
-      "idService": "mairie-80559-mairie-montagne-fayel",
+      "idService": "mairie-80559-mairie-de-montagne-fayel",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Montagne-Fayel",
-      "adresse": "6 rue du Maréchal-Leclerc 80540 Montagne-Fayel",
+      "nom": "Mairie de Montagne-Fayel",
+      "adresse": "6 Rue du Maréchal Leclerc",
       "implantationCommuneInsee": "80559",
       "implantationCommuneNom": "Montagne-Fayel",
       "distanceKm": 0,
       "telephone": "03 22 90 75 58",
       "horaires": [
-        "Lundi au Mardi : 09h00 - 12h00",
-        "Jeudi : 09h00 - 12h00",
-        "Vendredi : 14h00 - 18h00",
-        "Samedi : 12h00 - 13h00"
+        "Mo-Tu 09:00-12:00",
+        "Th 09:00-12:00",
+        "Fr 14:00-18:00",
+        "Sa 12:00-13:00"
       ],
       "gestionnaire": "Commune de Montagne-Fayel",
       "collecteur": "mairies",
-      "latitude": 49.9112,
-      "longitude": 1.9926,
+      "latitude": 49.9118973,
+      "longitude": 1.9834079,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/333379977"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/333379977"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80559-sirene-sante-34892803700038",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Nathalie Baudry",
-      "adresse": "MAISON MEDICALE DU SAINT LANDON 4 RUE DES DRAGONESSES 80540 MOLLIENS-DREUIL",
-      "siret": "34892803700038",
-      "implantationCommuneInsee": "80554",
-      "implantationCommuneNom": "Molliens-Dreuil",
-      "distanceKm": 3.5,
-      "gestionnaire": "NATHALIE BAUDRY",
-      "collecteur": "sante",
-      "latitude": 49.885239033,
-      "longitude": 2.0212149903,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34892803700038"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34892803700038"
         }
       ]
     },
@@ -385,6 +363,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80559-sirene-sante-97757231200014",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Charlotte Normand Pedicure Podologue",
+      "adresse": "5 RUE DU GENERAL LECLERC 80540 BOUGAINVILLE",
+      "siret": "97757231200014",
+      "implantationCommuneInsee": "80119",
+      "implantationCommuneNom": "Bougainville",
+      "distanceKm": 5.7,
+      "gestionnaire": "CHARLOTTE NORMAND (CHARLOTTE NORMAND PEDICURE PODOLOGUE)",
+      "collecteur": "sante",
+      "latitude": 49.871406979,
+      "longitude": 2.0422307785,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97757231200014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97757231200014"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80559-finess-800012569",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -406,6 +410,32 @@
         {
           "type": "finess",
           "id": "800012569",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80559-finess-800019192",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison Médicale du Saint Landon",
+      "adresse": "4 R DES DRAGONESSES, 80540, Bougainville",
+      "implantationCommuneInsee": "80119",
+      "implantationCommuneNom": "Bougainville",
+      "distanceKm": 6.3,
+      "gestionnaire": "Commune de Bougainville",
+      "collecteur": "sante",
+      "latitude": 49.8657,
+      "longitude": 2.0459,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "800019192",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
@@ -434,6 +464,14 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13400116300010"
         }
+      ],
+      "telephone": "03 22 29 42 77",
+      "phoneSources": [
+        {
+          "telephone": "03 22 29 42 77",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:13:40.069309+00:00"
+        }
       ]
     },
     {
@@ -459,6 +497,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34412914300022"
+        }
+      ],
+      "telephone": "03 22 29 40 77",
+      "phoneSources": [
+        {
+          "telephone": "03 22 29 40 77",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:13:40.069338+00:00"
         }
       ]
     },
@@ -839,12 +885,38 @@
       "categorie": "Santé",
       "type": "medecin",
       "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (2 Praticiens : Dr ISABELLE FORATIER, Dr MARCO ACHERONTI)",
+      "nom": "Cabinet Médical (3 Praticiens : Dr ISABELLE FORATIER, Dr MARCO ACHERONTI, Dr ELISE VANDENBULCKE)",
       "adresse": "1 RUE JEAN MOULIN, 80270, Airaines",
       "implantationCommuneInsee": "80013",
       "implantationCommuneNom": "Airaines",
       "distanceKm": 7.3,
       "telephone": "03 22 29 39 73",
+      "gestionnaire": "Commune de Airaines",
+      "collecteur": "sante",
+      "latitude": 49.9707,
+      "longitude": 1.9511,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80559-ameli-dentiste-80013-dr-younes-ahbari-2-rue-jean-moulin-80270-airaines",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr YOUNES AHBARI",
+      "adresse": "2 RUE JEAN MOULIN, 80270, Airaines",
+      "implantationCommuneInsee": "80013",
+      "implantationCommuneNom": "Airaines",
+      "distanceKm": 7.3,
+      "telephone": "03 22 29 42 77",
       "gestionnaire": "Commune de Airaines",
       "collecteur": "sante",
       "latitude": 49.9707,
@@ -1225,6 +1297,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80559-ameli-cabinet-80443-80443-15-8-mai-1945",
+      "categorie": "Santé",
+      "type": "medecin",
+      "sousType": "Médecin Généraliste",
+      "nom": "Cabinet Médical (2 Praticiens : Dr CLEMENT VAN ACKER, Dr LUC DESCHAMPS)",
+      "adresse": "15 RUE DU 8 MAI 1945, 80640, Hornoy-le-Bourg",
+      "implantationCommuneInsee": "80443",
+      "implantationCommuneNom": "Hornoy-le-Bourg",
+      "distanceKm": 10.1,
+      "telephone": "03 22 71 52 59",
+      "gestionnaire": "Commune de Hornoy-le-Bourg",
+      "collecteur": "sante",
+      "latitude": 49.8406,
+      "longitude": 1.9041,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "secu-prox-80559-brigade-de-gendarmerie-hornoy-le-bourg-80443",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -1247,32 +1345,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80559-ameli-cabinet-80622-80622-49-general-gaulle",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr BERTRAND CARDON (Médecin Généraliste)",
-      "adresse": "49 PLACE DU GENERAL DE GAULLE, 80310, Picquigny",
-      "implantationCommuneInsee": "80622",
-      "implantationCommuneNom": "Picquigny",
-      "distanceKm": 10.5,
-      "telephone": "03 22 51 11 11",
-      "gestionnaire": "Commune de Picquigny",
-      "collecteur": "sante",
-      "latitude": 49.9265,
-      "longitude": 2.1374,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1306,7 +1378,7 @@
         {
           "telephone": "03 22 31 96 98",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:40.959388+00:00"
+          "enrichedAt": "2026-12-29T22:13:40.105542+00:00"
         }
       ]
     },
@@ -1862,32 +1934,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502105"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80559-sirene-sante-90118588400011",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Lea de Braeckelaer",
-      "adresse": "15 RUE GAMBETTA 80420 FLIXECOURT",
-      "siret": "90118588400011",
-      "implantationCommuneInsee": "80318",
-      "implantationCommuneNom": "Flixecourt",
-      "distanceKm": 13.1,
-      "gestionnaire": "LEA DE BRAECKELAER",
-      "collecteur": "sante",
-      "latitude": 50.015714193,
-      "longitude": 2.0785422032,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
         }
       ]
     },

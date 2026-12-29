@@ -10,29 +10,33 @@
   "lon": 2.1827,
   "services": [
     {
-      "idService": "mairie-80060-mairie-bealcourt",
+      "idService": "mairie-80060-mairie-de-bealcourt",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Béalcourt",
-      "adresse": "3 bis rue du Grand-Marais 80370 Béalcourt",
+      "nom": "Mairie de Béalcourt",
+      "adresse": "3 bis Rue du Grand Marais",
       "implantationCommuneInsee": "80060",
       "implantationCommuneNom": "Béalcourt",
       "distanceKm": 0,
       "telephone": "09 63 69 42 40",
       "horaires": [
-        "Mardi : 14h00 - 16h00",
-        "Vendredi : 09h00 - 11h00"
+        "Tu 14:00-16:00",
+        "Fr 09:00-11:00"
       ],
       "gestionnaire": "Commune de Béalcourt",
       "collecteur": "mairies",
-      "latitude": 50.1975,
-      "longitude": 2.1827,
+      "latitude": 50.2049035,
+      "longitude": 2.1844915,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/296128809"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/296128809"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -201,13 +205,12 @@
       ]
     },
     {
-      "idService": "sante-prox-80060-ameli-pharma-80086-pharmacie-loeuillet-58-rue-du-general-jean-crepin-80370-bernaville",
+      "idService": "sante-prox-80060-ameli-podologue-80086-caroline-asquin-25-rue-general-crepin-80370-bernaville",
       "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Loeuillet",
-      "adresse": "58 RUE DU GENERAL JEAN CREPIN, 80370, Bernaville",
-      "siret": "49803008900029",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Caroline Asquin",
+      "adresse": "25 RUE GENERAL CREPIN, 80370, Bernaville",
       "implantationCommuneInsee": "80086",
       "implantationCommuneNom": "Bernaville",
       "distanceKm": 7,
@@ -224,10 +227,6 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49803008900029"
         }
       ]
     },
@@ -422,6 +421,40 @@
       ]
     },
     {
+      "idService": "sante-prox-80060-sirene-sante-49803008900029",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Loeuillet",
+      "adresse": "58 RUE DU GENERAL JEAN CREPIN 80370 BERNAVILLE",
+      "siret": "49803008900029",
+      "implantationCommuneInsee": "80086",
+      "implantationCommuneNom": "Bernaville",
+      "distanceKm": 7.3,
+      "gestionnaire": "PHARMACIE LOEUILLET",
+      "collecteur": "sante",
+      "latitude": 50.132466999,
+      "longitude": 2.1686542761,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49803008900029"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49803008900029"
+        }
+      ],
+      "telephone": "03 22 32 77 26",
+      "phoneSources": [
+        {
+          "telephone": "03 22 32 77 26",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T22:12:50.358440+00:00"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-80060-osm-mobilite-80086-freshmile-node-13919755882",
       "categorie": "Mobilité",
       "type": "borne_recharge",
@@ -557,32 +590,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/13921872373"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80060-sirene-sante-82903340600028",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Aurelie Pecqueur (duchauffour)",
-      "adresse": "MAISON MEDICALE 25 RUE DU GENERAL JEAN CREPIN 80370 BERNAVILLE",
-      "siret": "82903340600028",
-      "implantationCommuneInsee": "80086",
-      "implantationCommuneNom": "Bernaville",
-      "distanceKm": 7.5,
-      "gestionnaire": "AURELIE PECQUEUR (DUCHAUFFOUR)",
-      "collecteur": "sante",
-      "latitude": 50.1312683421989,
-      "longitude": 2.16463628130933,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82903340600028"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82903340600028"
         }
       ]
     },
@@ -777,6 +784,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80060-finess-800020463",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "MSP de Doullens",
+      "adresse": "1 R JEAN MOULIN, 80600, Autheux",
+      "implantationCommuneInsee": "80042",
+      "implantationCommuneNom": "Autheux",
+      "distanceKm": 7.6,
+      "gestionnaire": "Commune de Autheux",
+      "collecteur": "sante",
+      "latitude": 50.1384,
+      "longitude": 2.2353,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "800020463",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-80060-osm-mobilite-80086-coccinelle-way-414428001",
       "categorie": "Mobilité",
       "type": "station_service",
@@ -809,7 +842,7 @@
         {
           "telephone": "03 22 32 20 00",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:23.263784+00:00"
+          "enrichedAt": "2026-12-29T22:12:50.384045+00:00"
         }
       ]
     },
@@ -1793,6 +1826,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80060-ameli-podologue-80168-david-schuller-26b-rue-de-la-gare-80750-candas",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "David Schuller",
+      "adresse": "26B RUE DE LA GARE, 80750, Candas",
+      "implantationCommuneInsee": "80168",
+      "implantationCommuneNom": "Candas",
+      "distanceKm": 13,
+      "telephone": "06 82 19 85 00",
+      "gestionnaire": "Commune de Candas",
+      "collecteur": "sante",
+      "latitude": 50.0992,
+      "longitude": 2.282,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80060-ameli-cabinet-80253-80253-11-eugene-andrieu",
       "categorie": "Santé",
       "type": "medecin",
@@ -1803,6 +1862,32 @@
       "implantationCommuneNom": "Doullens",
       "distanceKm": 13.1,
       "telephone": "03 22 77 16 43",
+      "gestionnaire": "Commune de Doullens",
+      "collecteur": "sante",
+      "latitude": 50.1515,
+      "longitude": 2.3516,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80060-ameli-dentiste-80253-dr-romain-padieu-36-rue-de-menchon-80600-doullens",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr ROMAIN PADIEU",
+      "adresse": "36 RUE DE MENCHON, 80600, Doullens",
+      "implantationCommuneInsee": "80253",
+      "implantationCommuneNom": "Doullens",
+      "distanceKm": 13.1,
+      "telephone": "03 22 32 50 54",
       "gestionnaire": "Commune de Doullens",
       "collecteur": "sante",
       "latitude": 50.1515,
@@ -2404,32 +2489,6 @@
       "telephone": "03 22 24 78 40"
     },
     {
-      "idService": "sante-prox-80060-sirene-sante-39124407600025",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Christelle Bernard (schietequatte)",
-      "adresse": "17 RUE D'ERGNIES 80690 AILLY-LE-HAUT-CLOCHER",
-      "siret": "39124407600025",
-      "implantationCommuneInsee": "80009",
-      "implantationCommuneNom": "Ailly-le-Haut-Clocher",
-      "distanceKm": 18.3,
-      "gestionnaire": "CHRISTELLE BERNARD (SCHIETEQUATTE)",
-      "collecteur": "sante",
-      "latitude": 50.080214029,
-      "longitude": 2.002671211,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39124407600025"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39124407600025"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80060-dt-https-data-datatourisme-fr-28-485e84dc-7371-38d8-b248-739a032eee69",
       "categorie": "Tourisme",
       "family": "information",
@@ -2475,6 +2534,32 @@
         }
       ],
       "telephone": "03 22 23 62 65"
+    },
+    {
+      "idService": "sante-prox-80060-ameli-dentiste-80009-dr-christele-bernard-17-rue-d-ergnies-80690-ailly-le-haut-clocher",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr CHRISTELE BERNARD",
+      "adresse": "17 RUE D'ERGNIES, 80690, Ailly-le-Haut-Clocher",
+      "implantationCommuneInsee": "80009",
+      "implantationCommuneNom": "Ailly-le-Haut-Clocher",
+      "distanceKm": 18.7,
+      "telephone": "03 22 28 07 45",
+      "gestionnaire": "Commune de Ailly-le-Haut-Clocher",
+      "collecteur": "sante",
+      "latitude": 50.0784,
+      "longitude": 1.9965,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "culture-prox-80060-osm-culture-80584-cite-souterraine-de-naours-node-9328267133",
@@ -2584,31 +2669,13 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43192385300029"
         }
-      ]
-    },
-    {
-      "idService": "sante-prox-80060-sirene-sante-90118588400011",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Lea de Braeckelaer",
-      "adresse": "15 RUE GAMBETTA 80420 FLIXECOURT",
-      "siret": "90118588400011",
-      "implantationCommuneInsee": "80318",
-      "implantationCommuneNom": "Flixecourt",
-      "distanceKm": 21.5,
-      "gestionnaire": "LEA DE BRAECKELAER",
-      "collecteur": "sante",
-      "latitude": 50.015714193,
-      "longitude": 2.0785422032,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
-      },
-      "sources": [
+      ],
+      "telephone": "03 22 39 98 18",
+      "phoneSources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
+          "telephone": "03 22 39 98 18",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:12:50.431242+00:00"
         }
       ]
     },

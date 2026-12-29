@@ -10,29 +10,33 @@
   "lon": 2.1173,
   "services": [
     {
-      "idService": "mairie-80671-mairie-ribeaucourt",
+      "idService": "mairie-80671-mairie-de-ribeaucourt",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Ribeaucourt",
-      "adresse": "10 rue de l'Église 80620 Ribeaucourt",
+      "nom": "Mairie de Ribeaucourt",
+      "adresse": "10 Rue de l'Église",
       "implantationCommuneInsee": "80671",
       "implantationCommuneNom": "Ribeaucourt",
       "distanceKm": 0,
       "telephone": "03 22 54 04 41",
       "horaires": [
-        "Lundi : 10h00 - 12h00",
-        "Jeudi : 16h00 - 18h00"
+        "Mo 10:00-12:00",
+        "Th 16:00-18:00"
       ],
       "gestionnaire": "Commune de Ribeaucourt",
       "collecteur": "mairies",
-      "latitude": 50.1193,
-      "longitude": 2.1173,
+      "latitude": 50.1179415,
+      "longitude": 2.1150185,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/295954487"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/295954487"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -311,32 +315,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80671-sirene-sante-82903340600028",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Aurelie Pecqueur (duchauffour)",
-      "adresse": "MAISON MEDICALE 25 RUE DU GENERAL JEAN CREPIN 80370 BERNAVILLE",
-      "siret": "82903340600028",
-      "implantationCommuneInsee": "80086",
-      "implantationCommuneNom": "Bernaville",
-      "distanceKm": 3.6,
-      "gestionnaire": "AURELIE PECQUEUR (DUCHAUFFOUR)",
-      "collecteur": "sante",
-      "latitude": 50.1312683421989,
-      "longitude": 2.16463628130933,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82903340600028"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82903340600028"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80671-sirene-sante-32806907500047",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -588,7 +566,33 @@
         {
           "telephone": "03 22 32 20 00",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:58.741889+00:00"
+          "enrichedAt": "2026-12-29T22:13:51.351807+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80671-ameli-podologue-80086-caroline-asquin-25-rue-general-crepin-80370-bernaville",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Caroline Asquin",
+      "adresse": "25 RUE GENERAL CREPIN, 80370, Bernaville",
+      "implantationCommuneInsee": "80086",
+      "implantationCommuneNom": "Bernaville",
+      "distanceKm": 4.2,
+      "telephone": "03 22 32 77 26",
+      "gestionnaire": "Commune de Bernaville",
+      "collecteur": "sante",
+      "latitude": 50.1347,
+      "longitude": 2.171,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -880,7 +884,7 @@
         {
           "telephone": "03 22 54 00 03",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:58.754511+00:00"
+          "enrichedAt": "2026-12-29T22:13:51.360176+00:00"
         }
       ]
     },
@@ -1002,6 +1006,37 @@
           "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
           "dateConsultation": "2026-12-29",
           "dateMiseAJour": "2022-12-28"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80671-osm-sante-80711-maison-medicale-de-saint-ouen-way-291356014",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "General",
+      "nom": "Maison Médicale de Saint-Ouen",
+      "adresse": "80 Rue du Général de Gaulle, 80610, Saint-Ouen",
+      "implantationCommuneInsee": "80711",
+      "implantationCommuneNom": "Saint-Ouen",
+      "distanceKm": 8.6,
+      "telephone": "03 22 52 90 91",
+      "horaires": [
+        "Mo-Fr 08:00-19:00",
+        "Sa 08:00-12:00"
+      ],
+      "horairesTexte": "Mo-Fr 08:00-19:00; Sa 08:00-12:00",
+      "gestionnaire": "Commune de Saint-Ouen",
+      "collecteur": "sante",
+      "latitude": 50.0420082,
+      "longitude": 2.1214456,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/291356014"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/291356014"
         }
       ]
     },
@@ -1155,42 +1190,42 @@
       ]
     },
     {
-      "idService": "sante-prox-80671-sirene-sante-39124407600025",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Christelle Bernard (schietequatte)",
-      "adresse": "17 RUE D'ERGNIES 80690 AILLY-LE-HAUT-CLOCHER",
-      "siret": "39124407600025",
-      "implantationCommuneInsee": "80009",
-      "implantationCommuneNom": "Ailly-le-Haut-Clocher",
-      "distanceKm": 9.3,
-      "gestionnaire": "CHRISTELLE BERNARD (SCHIETEQUATTE)",
-      "collecteur": "sante",
-      "latitude": 50.080214029,
-      "longitude": 2.002671211,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39124407600025"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39124407600025"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80671-ameli-cabinet-80711-80711-80-general-gaulle",
       "categorie": "Santé",
       "type": "medecin",
       "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (4 Praticiens : Dr MARC BOCQUILLON, Dr MAXIMILIEN DURAND, Dr DIDIER LEBLANC…)",
+      "nom": "Cabinet Médical (5 Praticiens : Dr MARC BOCQUILLON, Dr MAXIMILIEN DURAND, Dr DIDIER LEBLANC…)",
       "adresse": "80 RUE DU GENERAL DE GAULLE, 80610, Saint-Ouen",
       "implantationCommuneInsee": "80711",
       "implantationCommuneNom": "Saint-Ouen",
       "distanceKm": 9.6,
       "telephone": "03 22 52 90 91",
+      "gestionnaire": "Commune de Saint-Ouen",
+      "collecteur": "sante",
+      "latitude": 50.0335,
+      "longitude": 2.1278,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80671-ameli-podologue-80711-julien-tison-80-rue-du-general-de-gaulle-80610-saint-ouen",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Julien Tison",
+      "adresse": "80 RUE DU GENERAL DE GAULLE, 80610, Saint-Ouen",
+      "implantationCommuneInsee": "80711",
+      "implantationCommuneNom": "Saint-Ouen",
+      "distanceKm": 9.6,
+      "telephone": "03 23 09 54 79",
       "gestionnaire": "Commune de Saint-Ouen",
       "collecteur": "sante",
       "latitude": 50.0335,
@@ -1217,6 +1252,32 @@
       "implantationCommuneNom": "Ailly-le-Haut-Clocher",
       "distanceKm": 9.7,
       "telephone": "06 14 88 52 84",
+      "gestionnaire": "Commune de Ailly-le-Haut-Clocher",
+      "collecteur": "sante",
+      "latitude": 50.0784,
+      "longitude": 1.9965,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80671-ameli-dentiste-80009-dr-christele-bernard-17-rue-d-ergnies-80690-ailly-le-haut-clocher",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr CHRISTELE BERNARD",
+      "adresse": "17 RUE D'ERGNIES, 80690, Ailly-le-Haut-Clocher",
+      "implantationCommuneInsee": "80009",
+      "implantationCommuneNom": "Ailly-le-Haut-Clocher",
+      "distanceKm": 9.7,
+      "telephone": "03 22 28 07 45",
       "gestionnaire": "Commune de Ailly-le-Haut-Clocher",
       "collecteur": "sante",
       "latitude": 50.0784,
@@ -1434,6 +1495,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
+        }
+      ],
+      "telephone": "03 22 51 60 78",
+      "phoneSources": [
+        {
+          "telephone": "03 22 51 60 78",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:13:51.376006+00:00"
         }
       ]
     },

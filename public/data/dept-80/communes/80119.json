@@ -10,34 +10,64 @@
   "lon": 2.0459,
   "services": [
     {
-      "idService": "mairie-80119-mairie-bougainville",
+      "idService": "mairie-80119-mairie-de-bougainville",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Bougainville",
-      "adresse": "2 place de la Mairie 80540 Bougainville",
+      "nom": "Mairie de Bougainville",
+      "adresse": "2 Place de la Mairie",
       "implantationCommuneInsee": "80119",
       "implantationCommuneNom": "Bougainville",
       "distanceKm": 0,
       "telephone": "03 22 90 71 08",
       "siteWeb": "https://www.bougainville.fr",
       "horaires": [
-        "Lundi : 09h30 - 12h00",
-        "Mercredi : 09h30 - 12h00 / 15h00 - 18h00",
-        "Samedi : 09h30 - 12h00"
+        "Mo 09:30-12:00",
+        "We 09:30-12:00,15:00-18:00",
+        "Sa 09:30-12:00"
       ],
       "gestionnaire": "Commune de Bougainville",
       "collecteur": "mairies",
-      "latitude": 49.8657,
-      "longitude": 2.0459,
+      "latitude": 49.870689,
+      "longitude": 2.0415955,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/294142094"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/294142094"
+        },
+        {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "siret:97757231200014",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Charlotte Normand Pedicure Podologue",
+      "adresse": "5 RUE DU GENERAL LECLERC 80540 BOUGAINVILLE",
+      "siret": "97757231200014",
+      "implantationCommuneInsee": "80119",
+      "implantationCommuneNom": "Bougainville",
+      "distanceKm": 0,
+      "gestionnaire": "CHARLOTTE NORMAND (CHARLOTTE NORMAND PEDICURE PODOLOGUE)",
+      "collecteur": "sante",
+      "latitude": 49.871406979,
+      "longitude": 2.0422307785,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97757231200014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97757231200014"
         }
       ]
     },
@@ -141,32 +171,6 @@
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80119-sirene-sante-34892803700038",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Nathalie Baudry",
-      "adresse": "MAISON MEDICALE DU SAINT LANDON 4 RUE DES DRAGONESSES 80540 MOLLIENS-DREUIL",
-      "siret": "34892803700038",
-      "implantationCommuneInsee": "80554",
-      "implantationCommuneNom": "Molliens-Dreuil",
-      "distanceKm": 2.8,
-      "gestionnaire": "NATHALIE BAUDRY",
-      "collecteur": "sante",
-      "latitude": 49.885239033,
-      "longitude": 2.0212149903,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34892803700038"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34892803700038"
         }
       ]
     },
@@ -576,8 +580,8 @@
       "phoneSources": [
         {
           "telephone": "03 22 90 36 50",
-          "source": "finess",
-          "enrichedAt": "2026-12-29T16:52:32.127811+00:00"
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T22:12:56.130191+00:00"
         }
       ]
     },
@@ -669,11 +673,37 @@
       ]
     },
     {
-      "idService": "sante-prox-80119-ameli-cabinet-80656-80656-10-briqueterie",
+      "idService": "sante-prox-80119-ameli-podologue-80656-adrien-pinaud-10-rue-de-la-briqueterie-80710-quevauvillers",
       "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (4 Praticiens : Dr MARIE CHARLOTTE PELTIER, Dr NINON WYREMBLEWSKI, Dr JEAN BAPTISTE BUFFET…)",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Adrien Pinaud",
+      "adresse": "10 RUE DE LA BRIQUETERIE, 80710, Quevauvillers",
+      "implantationCommuneInsee": "80656",
+      "implantationCommuneNom": "Quevauvillers",
+      "distanceKm": 6.2,
+      "telephone": "03 22 90 36 50",
+      "gestionnaire": "Commune de Quevauvillers",
+      "collecteur": "sante",
+      "latitude": 49.8131,
+      "longitude": 2.0762,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80119-maison-sante-80656-80656-10-briqueterie",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "MSP de Quevauvillers",
       "adresse": "10 RUE DE LA BRIQUETERIE, 80710, Quevauvillers",
       "implantationCommuneInsee": "80656",
       "implantationCommuneNom": "Quevauvillers",
@@ -1172,6 +1202,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39038564900046"
+        }
+      ],
+      "telephone": "03 22 90 93 93",
+      "phoneSources": [
+        {
+          "telephone": "03 22 90 93 93",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:12:56.152101+00:00"
         }
       ]
     },
@@ -1725,6 +1763,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80119-ameli-dentiste-80643-dr-laurent-dubois-18-rue-du-stade-80160-prouzel",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr LAURENT DUBOIS",
+      "adresse": "18 RUE DU STADE, 80160, Prouzel",
+      "implantationCommuneInsee": "80643",
+      "implantationCommuneNom": "Prouzel",
+      "distanceKm": 11.9,
+      "telephone": "03 22 47 02 21",
+      "gestionnaire": "Commune de Prouzel",
+      "collecteur": "sante",
+      "latitude": 49.8133,
+      "longitude": 2.1903,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-80119-sirene-commerce-94247925400016",
       "categorie": "Commerces de proximité",
       "type": "caviste",
@@ -1749,6 +1813,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94247925400016"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80119-ameli-dentiste-80724-dr-axel-larger-142b-rue-jean-catelas-80480-saleux",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr AXEL LARGER",
+      "adresse": "142B RUE JEAN CATELAS, 80480, Saleux",
+      "implantationCommuneInsee": "80724",
+      "implantationCommuneNom": "Saleux",
+      "distanceKm": 12.4,
+      "telephone": "03 22 33 57 57",
+      "gestionnaire": "Commune de Saleux",
+      "collecteur": "sante",
+      "latitude": 49.8622,
+      "longitude": 2.2191,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1782,7 +1872,7 @@
         {
           "telephone": "03 22 90 91 91",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:32.189268+00:00"
+          "enrichedAt": "2026-12-29T22:12:56.168719+00:00"
         }
       ]
     },
@@ -1838,58 +1928,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/3004693933"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80119-sirene-sante-13400116300010",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Mathilde Dujardin",
-      "adresse": "2 RUE JEAN MOULIN 80270 AIRAINES",
-      "siret": "13400116300010",
-      "implantationCommuneInsee": "80013",
-      "implantationCommuneNom": "Airaines",
-      "distanceKm": 12.9,
-      "gestionnaire": "MATHILDE DUJARDIN",
-      "collecteur": "sante",
-      "latitude": 49.960884034718,
-      "longitude": 1.9435140234723285,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13400116300010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13400116300010"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80119-sirene-sante-34412914300022",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Patrice Macquet",
-      "adresse": "2 RUE JEAN MOULIN 80270 AIRAINES",
-      "siret": "34412914300022",
-      "implantationCommuneInsee": "80013",
-      "implantationCommuneNom": "Airaines",
-      "distanceKm": 12.9,
-      "gestionnaire": "PATRICE MACQUET",
-      "collecteur": "sante",
-      "latitude": 49.9609048449669,
-      "longitude": 1.94352083303225,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34412914300022"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34412914300022"
         }
       ]
     },

@@ -10,34 +10,38 @@
   "lon": 2.4767,
   "services": [
     {
-      "idService": "mairie-80570-mairie-moreuil",
+      "idService": "mairie-80570-hotel-de-ville-de-moreuil",
       "categorie": "Mairie & démarches",
       "type": "mairie",
-      "sousType": "Mairie",
-      "nom": "Mairie - Moreuil",
-      "adresse": "Place Norbert-Malterre 80110 Moreuil",
+      "sousType": "Hôtel de Ville",
+      "nom": "Hôtel de Ville de Moreuil",
+      "adresse": "Place Norbert Malterre",
       "implantationCommuneInsee": "80570",
       "implantationCommuneNom": "Moreuil",
       "distanceKm": 0,
       "telephone": "03 22 35 33 33",
       "siteWeb": "http://www.moreuil.com",
       "horaires": [
-        "Lundi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Mardi : 09h00 - 12h00 / 14h00 - 18h00",
-        "Mercredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Jeudi : 08h30 - 12h00",
-        "Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 10h00 - 12h00"
+        "Mo 09:00-12:00,14:00-17:00",
+        "Tu 09:00-12:00,14:00-18:00",
+        "We 09:00-12:00,14:00-17:00",
+        "Th 08:30-12:00",
+        "Fr 09:00-12:00,14:00-17:00",
+        "Sa 10:00-12:00"
       ],
       "gestionnaire": "Commune de Moreuil",
       "collecteur": "mairies",
-      "latitude": 49.7704,
-      "longitude": 2.4767,
+      "latitude": 49.7722868,
+      "longitude": 2.4833128,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/329713934"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/329713934"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -45,28 +49,33 @@
       ]
     },
     {
-      "idService": "siret:40164441400021",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Benedicte Marchal",
-      "adresse": "1 RUE CARNOT 80110 MOREUIL",
-      "siret": "40164441400021",
+      "idService": "mairie-80570-maire-de-morisel",
+      "categorie": "Mairie & démarches",
+      "type": "mairie",
+      "sousType": "Mairie",
+      "nom": "Maire de Morisel",
+      "adresse": "Place de la Mairie",
       "implantationCommuneInsee": "80570",
       "implantationCommuneNom": "Moreuil",
       "distanceKm": 0,
-      "gestionnaire": "BENEDICTE MARCHAL",
-      "collecteur": "sante",
-      "latitude": 49.772830582,
-      "longitude": 2.4825057145,
+      "telephone": "03 22 09 99 70",
+      "siteWeb": "https://www.morisel.fr/",
+      "horaires": [
+        "Mo 09:00-11:45",
+        "Th 15:00-19:00"
+      ],
+      "gestionnaire": "Commune de Moreuil",
+      "collecteur": "mairies",
+      "latitude": 49.7689125,
+      "longitude": 2.4769705,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40164441400021"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/362630590"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40164441400021"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/362630590"
         }
       ]
     },
@@ -123,6 +132,37 @@
       ]
     },
     {
+      "idService": "ameli-dentiste-80570-dr-benedicte-marchal-1-rue-carnot-80110-moreuil",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr BENEDICTE MARCHAL",
+      "adresse": "1 RUE CARNOT, 80110, Moreuil",
+      "siret": "40164441400021",
+      "implantationCommuneInsee": "80570",
+      "implantationCommuneNom": "Moreuil",
+      "distanceKm": 0,
+      "telephone": "03 22 35 45 45",
+      "gestionnaire": "Commune de Moreuil",
+      "collecteur": "sante",
+      "latitude": 49.7704,
+      "longitude": 2.4767,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40164441400021"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "siret:80209967100074",
       "categorie": "Santé",
       "type": "hopital",
@@ -145,6 +185,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80209967100074"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-podologue-80570-nathan-allou-28-rue-gambetta-80110-moreuil",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Nathan Allou",
+      "adresse": "28 RUE GAMBETTA, 80110, Moreuil",
+      "implantationCommuneInsee": "80570",
+      "implantationCommuneNom": "Moreuil",
+      "distanceKm": 0,
+      "telephone": "06 98 62 15 42",
+      "gestionnaire": "Commune de Moreuil",
+      "collecteur": "sante",
+      "latitude": 49.7704,
+      "longitude": 2.4767,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -180,16 +246,16 @@
       ]
     },
     {
-      "idService": "ameli-pharma-80570-pharmacie-michel-1-place-norbert-malterre-80110-moreuil",
+      "idService": "ameli-podologue-80570-raphael-dethoor-28-rue-gambetta-80110-moreuil",
       "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie MICHEL",
-      "adresse": "1 PLACE NORBERT MALTERRE, 80110, Moreuil",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Raphael Dethoor",
+      "adresse": "28 RUE GAMBETTA, 80110, Moreuil",
       "implantationCommuneInsee": "80570",
       "implantationCommuneNom": "Moreuil",
       "distanceKm": 0,
-      "telephone": "03 22 35 45 45",
+      "telephone": "03 22 72 67 86",
       "gestionnaire": "Commune de Moreuil",
       "collecteur": "sante",
       "latitude": 49.7704,
@@ -1556,62 +1622,10 @@
       ]
     },
     {
-      "idService": "sante-prox-80570-sirene-sante-84012367300039",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Claire Dufour",
-      "adresse": "104 RUE MARCEL THOMAS 80500 TROIS-RIVIERES",
-      "siret": "84012367300039",
-      "implantationCommuneInsee": "80625",
-      "implantationCommuneNom": "Trois-Rivières",
-      "distanceKm": 7.4,
-      "gestionnaire": "CLAIRE DUFOUR",
-      "collecteur": "sante",
-      "latitude": 49.721768973,
-      "longitude": 2.5470039474,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84012367300039"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84012367300039"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80570-sirene-sante-98905242800020",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Melina Spillemaecker (spillemaecker)",
-      "adresse": "MAISON DE SANTE DE L'AVRE 104 RUE MARCEL THOMAS 80500 TROIS-RIVIERES",
-      "siret": "98905242800020",
-      "implantationCommuneInsee": "80625",
-      "implantationCommuneNom": "Trois-Rivières",
-      "distanceKm": 7.4,
-      "gestionnaire": "MELINA SPILLEMAECKER (SPILLEMAECKER)",
-      "collecteur": "sante",
-      "latitude": 49.7217704115642,
-      "longitude": 2.54700410786469,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98905242800020"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98905242800020"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80570-sirene-sante-90959161200033",
       "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
       "nom": "Pedicure Podologue Ambre Dessaint",
       "adresse": "MAISON DE SANTE 104 RUE MARCEL THOMAS 80500 TROIS-RIVIERES",
       "siret": "90959161200033",
@@ -1716,16 +1730,16 @@
       ]
     },
     {
-      "idService": "sante-prox-80570-ameli-cabinet-80625-80625-104-marcel-thomas",
+      "idService": "sante-prox-80570-ameli-podologue-80625-ambre-dessaint-104-rue-marcel-thomas-80500-trois-rivieres",
       "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (4 Praticiens : Dr MARION GRAUX-BRUANT, Dr CHARLES HENRI BOISSEAU, Dr ANGELIQUE DEBEAULIEU…)",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Ambre Dessaint",
       "adresse": "104 RUE MARCEL THOMAS, 80500, Trois-Rivières",
       "implantationCommuneInsee": "80625",
       "implantationCommuneNom": "Trois-Rivières",
       "distanceKm": 7.8,
-      "telephone": "03 22 88 49 50",
+      "telephone": "03 22 78 10 79",
       "gestionnaire": "Commune de Trois-Rivières",
       "collecteur": "sante",
       "latitude": 49.7139,
@@ -1742,16 +1756,47 @@
       ]
     },
     {
-      "idService": "sante-prox-80570-ameli-pharma-80625-pharmacie-de-la-vallee-1495-rue-nationale-80500-trois-rivieres",
+      "idService": "sante-prox-80570-ameli-dentiste-80625-dr-claire-dufour-104-rue-marcel-thomas-80500-trois-rivieres",
       "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de la Vallee",
-      "adresse": "1495 RUE NATIONALE, 80500, Trois-Rivières",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr CLAIRE DUFOUR",
+      "adresse": "104 RUE MARCEL THOMAS, 80500, Trois-Rivières",
+      "siret": "84012367300039",
       "implantationCommuneInsee": "80625",
       "implantationCommuneNom": "Trois-Rivières",
       "distanceKm": 7.8,
-      "telephone": "03 22 78 10 79",
+      "telephone": "03 75 69 00 39",
+      "gestionnaire": "Commune de Trois-Rivières",
+      "collecteur": "sante",
+      "latitude": 49.7139,
+      "longitude": 2.5409,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84012367300039"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80570-maison-sante-80625-80625-104-marcel-thomas",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "MSP de l'Avre",
+      "adresse": "104 RUE MARCEL THOMAS, 80500, Trois-Rivières",
+      "implantationCommuneInsee": "80625",
+      "implantationCommuneNom": "Trois-Rivières",
+      "distanceKm": 7.8,
+      "telephone": "03 22 88 49 50",
       "gestionnaire": "Commune de Trois-Rivières",
       "collecteur": "sante",
       "latitude": 49.7139,
@@ -1872,7 +1917,7 @@
         {
           "telephone": "03 22 89 16 85",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:42.608857+00:00"
+          "enrichedAt": "2026-12-29T22:13:41.157173+00:00"
         }
       ]
     },
@@ -1907,7 +1952,7 @@
         {
           "telephone": "03 22 41 04 51",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:42.608893+00:00"
+          "enrichedAt": "2026-12-29T22:13:41.157203+00:00"
         }
       ]
     },
@@ -2170,7 +2215,7 @@
         {
           "telephone": "03 22 41 01 28",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:42.618769+00:00"
+          "enrichedAt": "2026-12-29T22:13:41.163627+00:00"
         }
       ]
     },
@@ -2296,6 +2341,33 @@
       ]
     },
     {
+      "idService": "sante-prox-80570-osm-sante-80010-maison-de-sante-pluriprofessionnelle-d-ailly-sur-noye-node-10020757307",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "General;kinesitherapy",
+      "nom": "Maison de Santé Pluriprofessionnelle d'Ailly-sur-Noye",
+      "adresse": "60 Rue Sadi Carnot, 80250, Ailly-sur-Noye",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "distanceKm": 8.5,
+      "telephone": "03 22 41 48 06",
+      "siteWeb": "https://finess.esante.gouv.fr/fininter/jsp/actionDetailEtablissement.do?noFiness=800020521",
+      "gestionnaire": "Commune de Ailly-sur-Noye",
+      "collecteur": "sante",
+      "latitude": 49.7542005,
+      "longitude": 2.3612794,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10020757307"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10020757307"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80570-sirene-sante-52998786900037",
       "categorie": "Santé",
       "type": "veterinaire",
@@ -2325,7 +2397,7 @@
         {
           "telephone": "03 22 41 01 46",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:42.618791+00:00"
+          "enrichedAt": "2026-12-29T22:13:41.163642+00:00"
         }
       ]
     },
@@ -2523,6 +2595,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94837574600013"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80570-ameli-cabinet-80010-80010-2b-docteur-binant",
+      "categorie": "Santé",
+      "type": "medecin",
+      "sousType": "Médecin Généraliste",
+      "nom": "Cabinet Médical — Dr KATEL DENIVET (Médecin Généraliste)",
+      "adresse": "2B RUE DU DOCTEUR BINANT, 80250, Ailly-sur-Noye",
+      "implantationCommuneInsee": "80010",
+      "implantationCommuneNom": "Ailly-sur-Noye",
+      "distanceKm": 9.2,
+      "telephone": "03 22 41 01 28",
+      "gestionnaire": "Commune de Ailly-sur-Noye",
+      "collecteur": "sante",
+      "latitude": 49.7493,
+      "longitude": 2.3524,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -2804,32 +2902,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80570-sirene-sante-40195966300022",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Stephane Bouche",
-      "adresse": "23 B RUE VICTOR HUGO 80440 BOVES",
-      "siret": "40195966300022",
-      "implantationCommuneInsee": "80131",
-      "implantationCommuneNom": "Boves",
-      "distanceKm": 10.3,
-      "gestionnaire": "STEPHANE BOUCHE",
-      "collecteur": "sante",
-      "latitude": 49.845903803,
-      "longitude": 2.3931131673,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40195966300022"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40195966300022"
         }
       ]
     },
@@ -4428,7 +4500,7 @@
         {
           "telephone": "03 22 91 61 23",
           "source": "openstreetmap",
-          "enrichedAt": "2026-12-29T16:53:42.717319+00:00"
+          "enrichedAt": "2026-12-29T22:13:41.225867+00:00"
         }
       ]
     }

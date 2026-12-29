@@ -10,30 +10,34 @@
   "lon": 1.8991,
   "services": [
     {
-      "idService": "mairie-80179-mairie-caulieres",
+      "idService": "mairie-80179-mairie-de-caulieres",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Caulières",
-      "adresse": "11 rue de l'Église 80290 Caulières",
+      "nom": "Mairie de Caulières",
+      "adresse": "11 Rue de l'Église",
       "implantationCommuneInsee": "80179",
       "implantationCommuneNom": "Caulières",
       "distanceKm": 0,
       "telephone": "03 22 38 08 47",
-      "siteWeb": "https://caulieres.fr",
+      "siteWeb": "https://www.caulieres.fr",
       "horaires": [
-        "Lundi : 09h00 - 12h30",
-        "Vendredi : 14h00 - 18h00"
+        "Mo 09:00-12:30",
+        "Fr 14:00-18:00"
       ],
       "gestionnaire": "Commune de Caulières",
       "collecteur": "mairies",
-      "latitude": 49.7863,
-      "longitude": 1.8991,
+      "latitude": 49.7813009,
+      "longitude": 1.8876172,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/148210779"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/148210779"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -426,7 +430,6 @@
       "sousType": "Maison de santé / Maison médicale",
       "nom": "Maison de Santé Pluriprofessionnelle",
       "adresse": "5 Rue du Capitaine Fay, 80290, Poix-de-Picardie",
-      "siret": "53240480300027",
       "implantationCommuneInsee": "80630",
       "implantationCommuneNom": "Poix-de-Picardie",
       "distanceKm": 5.8,
@@ -443,36 +446,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/290745096"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53240480300027"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80179-sirene-sante-39038564900046",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Philippe Level",
-      "adresse": "11 RUE D AUMALE 80290 POIX-DE-PICARDIE",
-      "siret": "39038564900046",
-      "implantationCommuneInsee": "80630",
-      "implantationCommuneNom": "Poix-de-Picardie",
-      "distanceKm": 5.8,
-      "gestionnaire": "PHILIPPE LEVEL",
-      "collecteur": "sante",
-      "latitude": 49.778041827,
-      "longitude": 1.9787243873,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39038564900046"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39038564900046"
         }
       ]
     },
@@ -622,7 +595,7 @@
         {
           "telephone": "03 22 90 37 37",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:42.115048+00:00"
+          "enrichedAt": "2026-12-29T22:13:02.445878+00:00"
         }
       ]
     },
@@ -794,7 +767,7 @@
         {
           "telephone": "03 22 90 37 37",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:42.134000+00:00"
+          "enrichedAt": "2026-12-29T22:13:02.458165+00:00"
         }
       ]
     },
@@ -854,7 +827,59 @@
         {
           "telephone": "03 22 90 91 91",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:42.137173+00:00"
+          "enrichedAt": "2026-12-29T22:13:02.460217+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80179-ameli-cabinet-80443-80443-15-8-mai-1945",
+      "categorie": "Santé",
+      "type": "medecin",
+      "sousType": "Médecin Généraliste",
+      "nom": "Cabinet Médical (2 Praticiens : Dr CLEMENT VAN ACKER, Dr LUC DESCHAMPS)",
+      "adresse": "15 RUE DU 8 MAI 1945, 80640, Hornoy-le-Bourg",
+      "implantationCommuneInsee": "80443",
+      "implantationCommuneNom": "Hornoy-le-Bourg",
+      "distanceKm": 6,
+      "telephone": "03 22 71 52 59",
+      "gestionnaire": "Commune de Hornoy-le-Bourg",
+      "collecteur": "sante",
+      "latitude": 49.8406,
+      "longitude": 1.9041,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80179-ameli-podologue-80443-laurence-pepin-rue-voltaire-80640-hornoy-le-bourg",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Laurence Pepin",
+      "adresse": "RUE VOLTAIRE, 80640, Hornoy-le-Bourg",
+      "implantationCommuneInsee": "80443",
+      "implantationCommuneNom": "Hornoy-le-Bourg",
+      "distanceKm": 6,
+      "telephone": "03 22 72 05 50",
+      "gestionnaire": "Commune de Hornoy-le-Bourg",
+      "collecteur": "sante",
+      "latitude": 49.8406,
+      "longitude": 1.9041,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1022,7 +1047,7 @@
         {
           "telephone": "03 22 90 00 35",
           "source": "openstreetmap",
-          "enrichedAt": "2026-12-29T16:52:42.137209+00:00"
+          "enrichedAt": "2026-12-29T22:13:02.460237+00:00"
         }
       ]
     },
@@ -1148,7 +1173,7 @@
         {
           "telephone": "03 22 47 39 62",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:42.140364+00:00"
+          "enrichedAt": "2026-12-29T22:13:02.462254+00:00"
         }
       ]
     },
@@ -1184,7 +1209,7 @@
         {
           "telephone": "03 22 49 61 66",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:42.140373+00:00"
+          "enrichedAt": "2026-12-29T22:13:02.462259+00:00"
         }
       ]
     },
@@ -1511,6 +1536,63 @@
       ]
     },
     {
+      "idService": "sante-prox-80179-ameli-dentiste-80630-dr-philippe-level-11-route-d-aumale-80290-poix-de-picardie",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr PHILIPPE LEVEL",
+      "adresse": "11 ROUTE D'AUMALE, 80290, Poix-de-Picardie",
+      "siret": "39038564900046",
+      "implantationCommuneInsee": "80630",
+      "implantationCommuneNom": "Poix-de-Picardie",
+      "distanceKm": 7.1,
+      "telephone": "03 22 90 93 93",
+      "gestionnaire": "Commune de Poix-de-Picardie",
+      "collecteur": "sante",
+      "latitude": 49.7474,
+      "longitude": 1.9781,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39038564900046"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80179-ameli-podologue-80630-marie-saelens-5-place-de-la-republique-80290-poix-de-picardie",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Marie Saelens",
+      "adresse": "5 PLACE DE LA REPUBLIQUE, 80290, Poix-de-Picardie",
+      "implantationCommuneInsee": "80630",
+      "implantationCommuneNom": "Poix-de-Picardie",
+      "distanceKm": 7.1,
+      "telephone": "03 22 90 96 23",
+      "gestionnaire": "Commune de Poix-de-Picardie",
+      "collecteur": "sante",
+      "latitude": 49.7474,
+      "longitude": 1.9781,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "secu-prox-80179-brigade-de-gendarmerie-poix-de-picardie-80630",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -1657,6 +1739,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80179-finess-800019861",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "MSP de Liomer",
+      "adresse": "R JEAN MOULIN, 80430, Beaucamps-le-Jeune",
+      "implantationCommuneInsee": "80061",
+      "implantationCommuneNom": "Beaucamps-le-Jeune",
+      "distanceKm": 9.8,
+      "gestionnaire": "Commune de Beaucamps-le-Jeune",
+      "collecteur": "sante",
+      "latitude": 49.816,
+      "longitude": 1.7711,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "800019861",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-80179-15304A-80484",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -1726,7 +1834,7 @@
       "categorie": "Santé",
       "type": "medecin",
       "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (4 Praticiens : Dr LUCIE BERGEZ-KOSTEK, Dr PATRICE TERNISIEN, Dr NICOLAS CAPON…)",
+      "nom": "Cabinet Médical (5 Praticiens : Dr LUCIE BERGEZ-KOSTEK, Dr PATRICE TERNISIEN, Dr NICOLAS CAPON…)",
       "adresse": "RUE JEAN MOULIN, 80430, Liomer",
       "implantationCommuneInsee": "80484",
       "implantationCommuneNom": "Liomer",
@@ -1861,32 +1969,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94247925400016"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80179-ameli-cabinet-80656-80656-10-briqueterie",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (4 Praticiens : Dr MARIE CHARLOTTE PELTIER, Dr NINON WYREMBLEWSKI, Dr JEAN BAPTISTE BUFFET…)",
-      "adresse": "10 RUE DE LA BRIQUETERIE, 80710, Quevauvillers",
-      "implantationCommuneInsee": "80656",
-      "implantationCommuneNom": "Quevauvillers",
-      "distanceKm": 13.1,
-      "telephone": "03 22 90 80 80",
-      "gestionnaire": "Commune de Quevauvillers",
-      "collecteur": "sante",
-      "latitude": 49.8131,
-      "longitude": 2.0762,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -2070,6 +2152,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80179-ameli-dentiste-80211-dr-delphine-dabert-65-rue-du-general-debeney-80160-conty",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr DELPHINE DABERT",
+      "adresse": "65 RUE DU GENERAL DEBENEY, 80160, Conty",
+      "implantationCommuneInsee": "80211",
+      "implantationCommuneNom": "Conty",
+      "distanceKm": 18.3,
+      "telephone": "03 22 41 22 15",
+      "gestionnaire": "Commune de Conty",
+      "collecteur": "sante",
+      "latitude": 49.7489,
+      "longitude": 2.1476,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-80179-sirene-mobilite-35092947700049",
       "categorie": "Mobilité",
       "type": "station_bus",
@@ -2142,58 +2250,6 @@
         }
       ],
       "telephone": "03 22 41 30 23"
-    },
-    {
-      "idService": "sante-prox-80179-sirene-sante-53331912500035",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Delphine Dabert",
-      "adresse": "65 RUE DU GENERAL DEBENEY 80160 CONTY",
-      "siret": "53331912500035",
-      "implantationCommuneInsee": "80211",
-      "implantationCommuneNom": "Conty",
-      "distanceKm": 18.9,
-      "gestionnaire": "DELPHINE DABERT",
-      "collecteur": "sante",
-      "latitude": 49.737283447,
-      "longitude": 2.1513077036,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53331912500035"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53331912500035"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80179-sirene-sante-47846966100050",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Helene Dervaux",
-      "adresse": "65 RUE DU GENERAL DEBENEY 80160 CONTY",
-      "siret": "47846966100050",
-      "implantationCommuneInsee": "80211",
-      "implantationCommuneNom": "Conty",
-      "distanceKm": 18.9,
-      "gestionnaire": "HELENE DERVAUX",
-      "collecteur": "sante",
-      "latitude": 49.737283447,
-      "longitude": 2.1513077036,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47846966100050"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47846966100050"
-        }
-      ]
     },
     {
       "idService": "culture-prox-80179-osm-culture-80211-mediatheque-communautaire-de-conty-node-2021954663",

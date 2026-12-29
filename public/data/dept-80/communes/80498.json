@@ -10,34 +10,64 @@
   "lon": 2.6015,
   "services": [
     {
-      "idService": "mairie-80498-mairie-mailly-maillet",
+      "idService": "mairie-80498-mairie-de-mailly-maillet",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Mailly-Maillet",
-      "adresse": "2 rue Lepage 80560 Mailly-Maillet",
+      "nom": "Mairie de Mailly-Maillet",
+      "adresse": "2 Rue Lepage",
       "implantationCommuneInsee": "80498",
       "implantationCommuneNom": "Mailly-Maillet",
       "distanceKm": 0,
       "telephone": "03 75 63 01 01",
       "siteWeb": "https://maillymaillet.fr/",
       "horaires": [
-        "Lundi : 09h00 - 16h00",
-        "Mardi : 09h00 - 12h00",
-        "Jeudi au Vendredi : 09h00 - 12h00"
+        "Mo 09:00-16:00",
+        "Tu 09:00-12:00",
+        "Th-Fr 09:00-12:00"
       ],
       "gestionnaire": "Commune de Mailly-Maillet",
       "collecteur": "mairies",
-      "latitude": 50.08,
-      "longitude": 2.6015,
+      "latitude": 50.0767985,
+      "longitude": 2.605041,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/297509258"
       },
       "sources": [
         {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/297509258"
+        },
+        {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "ameli-podologue-80498-agathe-plouviez-1-rue-lepage-80560-mailly-maillet",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Agathe Plouviez",
+      "adresse": "1 RUE LEPAGE, 80560, Mailly-Maillet",
+      "implantationCommuneInsee": "80498",
+      "implantationCommuneNom": "Mailly-Maillet",
+      "distanceKm": 0,
+      "telephone": "03 21 73 49 74",
+      "gestionnaire": "Commune de Mailly-Maillet",
+      "collecteur": "sante",
+      "latitude": 50.08,
+      "longitude": 2.6015,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -356,32 +386,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80498-sirene-sante-75405196900048",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Marine Cambray",
-      "adresse": "14 RUE DE VARENNES 80560 ACHEUX-EN-AMIENOIS",
-      "siret": "75405196900048",
-      "implantationCommuneInsee": "80003",
-      "implantationCommuneNom": "Acheux-en-Amiénois",
-      "distanceKm": 4.7,
-      "gestionnaire": "MARINE CAMBRAY",
-      "collecteur": "sante",
-      "latitude": 50.068230737,
-      "longitude": 2.5380296501,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75405196900048"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75405196900048"
-        }
-      ]
-    },
-    {
       "idService": "decheterie-prox-80498-decheterie-de-acheux-en-amienois-80003",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -442,6 +446,32 @@
       "implantationCommuneNom": "Acheux-en-Amiénois",
       "distanceKm": 5.1,
       "telephone": "03 65 89 99 95",
+      "gestionnaire": "Commune de Acheux-en-Amiénois",
+      "collecteur": "sante",
+      "latitude": 50.0716,
+      "longitude": 2.5319,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80498-ameli-podologue-80003-leonie-philippe-45-rue-de-leavillers-80560-acheux-en-amienois",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Leonie Philippe",
+      "adresse": "45 RUE DE LEAVILLERS, 80560, Acheux-en-Amiénois",
+      "implantationCommuneInsee": "80003",
+      "implantationCommuneNom": "Acheux-en-Amiénois",
+      "distanceKm": 5.1,
+      "telephone": "07 52 06 95 45",
       "gestionnaire": "Commune de Acheux-en-Amiénois",
       "collecteur": "sante",
       "latitude": 50.0716,
@@ -704,7 +734,7 @@
         {
           "telephone": "03 22 74 46 40",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:31.758359+00:00"
+          "enrichedAt": "2026-12-29T22:13:34.294227+00:00"
         }
       ]
     },
@@ -774,7 +804,7 @@
         {
           "telephone": "03 22 74 46 40",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:31.761591+00:00"
+          "enrichedAt": "2026-12-29T22:13:34.296452+00:00"
         }
       ]
     },
@@ -1000,11 +1030,37 @@
       ]
     },
     {
-      "idService": "sante-prox-80498-ameli-cabinet-80820-80820-edgard-godard",
+      "idService": "sante-prox-80498-ameli-podologue-80820-emma-pouillaude-place-edgard-godard-80300-warloy-baillon",
       "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (3 Praticiens : Dr ALEXANDRE MEGARBANE, Dr MARIE CLAIRE MASQUELIER, Dr ANNE LAURE AUBRIOT)",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Emma Pouillaude",
+      "adresse": "PLACE EDGARD GODARD, 80300, Warloy-Baillon",
+      "implantationCommuneInsee": "80820",
+      "implantationCommuneNom": "Warloy-Baillon",
+      "distanceKm": 8.4,
+      "telephone": "06 31 30 42 44",
+      "gestionnaire": "Commune de Warloy-Baillon",
+      "collecteur": "sante",
+      "latitude": 50.019,
+      "longitude": 2.5321,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80498-maison-sante-80820-80820-edgard-godard",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison de Sante",
       "adresse": "PLACE EDGARD GODARD, 80300, Warloy-Baillon",
       "implantationCommuneInsee": "80820",
       "implantationCommuneNom": "Warloy-Baillon",
@@ -1221,32 +1277,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80498-sirene-sante-94017476600011",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Charles Douillet",
-      "adresse": "8 PLACE PAUL DOUMER 80300 ALBERT",
-      "siret": "94017476600011",
-      "implantationCommuneInsee": "80016",
-      "implantationCommuneNom": "Albert",
-      "distanceKm": 9,
-      "gestionnaire": "CHARLES DOUILLET",
-      "collecteur": "sante",
-      "latitude": 50.0045555620561,
-      "longitude": 2.64641145669812,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94017476600011"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94017476600011"
-        }
-      ]
-    },
-    {
       "idService": "decheterie-prox-80498-decheterie-de-albert-80016",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -1353,32 +1383,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80498-sirene-sante-38461130700016",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Bertrand Vadurel",
-      "adresse": "15 RUE HOCHE 80300 ALBERT",
-      "siret": "38461130700016",
-      "implantationCommuneInsee": "80016",
-      "implantationCommuneNom": "Albert",
-      "distanceKm": 9.1,
-      "gestionnaire": "BERTRAND VADUREL",
-      "collecteur": "sante",
-      "latitude": 50.003959192,
-      "longitude": 2.6493324144,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38461130700016"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38461130700016"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80498-sirene-sante-50539787700026",
       "categorie": "Santé",
       "type": "hopital",
@@ -1406,10 +1410,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80209967100025"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91228573100010"
         }
       ]
     },

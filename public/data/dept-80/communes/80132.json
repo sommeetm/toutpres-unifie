@@ -10,30 +10,34 @@
   "lon": 2.4985,
   "services": [
     {
-      "idService": "mairie-80132-mairie-braches",
+      "idService": "mairie-80132-mairie-de-braches",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Braches",
-      "adresse": "7 rue de l'Église 80110 Braches",
+      "nom": "Mairie de Braches",
+      "adresse": "7 Rue de l'Église",
       "implantationCommuneInsee": "80132",
       "implantationCommuneNom": "Braches",
       "distanceKm": 0,
       "telephone": "03 22 09 91 95",
       "siteWeb": "https://www.braches.fr",
       "horaires": [
-        "Mercredi : 09h00 - 12h00 / 14h00 - 17h45",
-        "Samedi : 09h00 - 11h45"
+        "We 09:00-12:00,14:00-17:45",
+        "Sa 09:00-11:45"
       ],
       "gestionnaire": "Commune de Braches",
       "collecteur": "mairies",
-      "latitude": 49.7293,
-      "longitude": 2.4985,
+      "latitude": 49.7330945,
+      "longitude": 2.5069785,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/356445102"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/356445102"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -123,30 +127,82 @@
       ]
     },
     {
-      "idService": "sante-prox-80132-sirene-sante-84179391200020",
+      "idService": "sante-prox-80132-ameli-podologue-80625-ambre-dessaint-104-rue-marcel-thomas-80500-trois-rivieres",
       "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Caroline Borgne (thorel)",
-      "adresse": "MAISON DE SANTE CONTOIRE HAMEL 80500 TROIS-RIVIERES",
-      "siret": "84179391200020",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Ambre Dessaint",
+      "adresse": "104 RUE MARCEL THOMAS, 80500, Trois-Rivières",
       "implantationCommuneInsee": "80625",
       "implantationCommuneNom": "Trois-Rivières",
       "distanceKm": 3.5,
       "telephone": "03 22 78 10 79",
-      "gestionnaire": "CAROLINE BORGNE (THOREL)",
+      "gestionnaire": "Commune de Trois-Rivières",
       "collecteur": "sante",
       "latitude": 49.7139,
       "longitude": 2.5409,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84179391200020"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84179391200020"
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80132-ameli-dentiste-80625-dr-claire-dufour-104-rue-marcel-thomas-80500-trois-rivieres",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr CLAIRE DUFOUR",
+      "adresse": "104 RUE MARCEL THOMAS, 80500, Trois-Rivières",
+      "siret": "84012367300039",
+      "implantationCommuneInsee": "80625",
+      "implantationCommuneNom": "Trois-Rivières",
+      "distanceKm": 3.5,
+      "telephone": "03 75 69 00 39",
+      "gestionnaire": "Commune de Trois-Rivières",
+      "collecteur": "sante",
+      "latitude": 49.7139,
+      "longitude": 2.5409,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84012367300039"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80132-ameli-podologue-80625-melina-spillemaecker-104-rue-marcel-thomas-80500-trois-rivieres",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Melina Spillemaecker",
+      "adresse": "104 RUE MARCEL THOMAS, 80500, Trois-Rivières",
+      "implantationCommuneInsee": "80625",
+      "implantationCommuneNom": "Trois-Rivières",
+      "distanceKm": 3.5,
+      "telephone": "06 68 09 38 70",
+      "gestionnaire": "Commune de Trois-Rivières",
+      "collecteur": "sante",
+      "latitude": 49.7139,
+      "longitude": 2.5409,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
         {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
@@ -277,32 +333,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90411171300015"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80132-sirene-sante-84012367300039",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Claire Dufour",
-      "adresse": "104 RUE MARCEL THOMAS 80500 TROIS-RIVIERES",
-      "siret": "84012367300039",
-      "implantationCommuneInsee": "80625",
-      "implantationCommuneNom": "Trois-Rivières",
-      "distanceKm": 3.6,
-      "gestionnaire": "CLAIRE DUFOUR",
-      "collecteur": "sante",
-      "latitude": 49.721768973,
-      "longitude": 2.5470039474,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84012367300039"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84012367300039"
         }
       ]
     },
@@ -501,12 +531,12 @@
       ]
     },
     {
-      "idService": "sante-prox-80132-ameli-pharma-80570-pharmacie-michel-1-place-norbert-malterre-80110-moreuil",
+      "idService": "sante-prox-80132-ameli-dentiste-80570-dr-benedicte-marchal-1-rue-carnot-80110-moreuil",
       "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie MICHEL",
-      "adresse": "1 PLACE NORBERT MALTERRE, 80110, Moreuil",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr BENEDICTE MARCHAL",
+      "adresse": "1 RUE CARNOT, 80110, Moreuil",
       "implantationCommuneInsee": "80570",
       "implantationCommuneNom": "Moreuil",
       "distanceKm": 4.8,
@@ -929,32 +959,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80132-sirene-sante-40164441400021",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Benedicte Marchal",
-      "adresse": "1 RUE CARNOT 80110 MOREUIL",
-      "siret": "40164441400021",
-      "implantationCommuneInsee": "80570",
-      "implantationCommuneNom": "Moreuil",
-      "distanceKm": 5,
-      "gestionnaire": "BENEDICTE MARCHAL",
-      "collecteur": "sante",
-      "latitude": 49.772830582,
-      "longitude": 2.4825057145,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40164441400021"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40164441400021"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-80132-sirene-commerce-51068583700054",
       "categorie": "Commerces de proximité",
       "type": "boulangerie",
@@ -1289,6 +1293,33 @@
       "telephone": "06 12 70 54 02"
     },
     {
+      "idService": "sante-prox-80132-finess-800019705",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison de Santé de Hangest en Santerre",
+      "adresse": "11 R DU QUESNEL, 80134, Hangest-en-Santerre",
+      "implantationCommuneInsee": "80415",
+      "implantationCommuneNom": "Hangest-en-Santerre",
+      "distanceKm": 7.9,
+      "telephone": "03 22 94 30 08",
+      "gestionnaire": "Commune de Hangest-en-Santerre",
+      "collecteur": "sante",
+      "latitude": 49.7523,
+      "longitude": 2.6031,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "800019705",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
       "idService": "commerce-prox-80132-sirene-commerce-81382527000016",
       "categorie": "Commerces de proximité",
       "type": "charcuterie",
@@ -1617,32 +1648,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80132-sirene-sante-40043807300035",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Mustapha Ghoussein",
-      "adresse": "11 PLACE PARMENTIER 80500 MONTDIDIER",
-      "siret": "40043807300035",
-      "implantationCommuneInsee": "80561",
-      "implantationCommuneNom": "Montdidier",
-      "distanceKm": 10.2,
-      "gestionnaire": "MUSTAPHA GHOUSSEIN",
-      "collecteur": "sante",
-      "latitude": 49.648474902,
-      "longitude": 2.5668859482,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40043807300035"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40043807300035"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80132-sirene-sante-52998786900037",
       "categorie": "Santé",
       "type": "veterinaire",
@@ -1672,7 +1677,7 @@
         {
           "telephone": "03 22 41 01 46",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:34.306593+00:00"
+          "enrichedAt": "2026-12-29T22:12:57.497223+00:00"
         }
       ]
     },
@@ -1844,7 +1849,7 @@
         {
           "telephone": "03 22 89 16 85",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:34.310110+00:00"
+          "enrichedAt": "2026-12-29T22:12:57.499662+00:00"
         }
       ]
     },

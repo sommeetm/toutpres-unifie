@@ -10,28 +10,32 @@
   "lon": 2.785,
   "services": [
     {
-      "idService": "mairie-80513-mairie-maricourt",
+      "idService": "mairie-80513-mairie-de-maricourt",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Maricourt",
-      "adresse": "15 rue de la Mairie 80360 Maricourt",
+      "nom": "Mairie de Maricourt",
+      "adresse": "15 Rue de la Mairie",
       "implantationCommuneInsee": "80513",
       "implantationCommuneNom": "Maricourt",
       "distanceKm": 0,
       "telephone": "03 22 84 18 65",
       "horaires": [
-        "Lundi : 14h00 - 17h00"
+        "Mo 14:00-17:00"
       ],
       "gestionnaire": "Commune de Maricourt",
       "collecteur": "mairies",
-      "latitude": 49.9813,
-      "longitude": 2.785,
+      "latitude": 49.980487,
+      "longitude": 2.7873305,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/297578891"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/297578891"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -597,6 +601,63 @@
       ]
     },
     {
+      "idService": "sante-prox-80513-ameli-podologue-80136-aude-sinoquet-5-allee-des-petits-pas-80340-bray-sur-somme",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Aude Sinoquet",
+      "adresse": "5 ALLEE DES PETITS PAS, 80340, Bray-sur-Somme",
+      "implantationCommuneInsee": "80136",
+      "implantationCommuneNom": "Bray-sur-Somme",
+      "distanceKm": 6,
+      "telephone": "06 69 48 30 04",
+      "gestionnaire": "Commune de Bray-sur-Somme",
+      "collecteur": "sante",
+      "latitude": 49.9479,
+      "longitude": 2.7184,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80513-ameli-dentiste-80136-dr-iakovos-anastasas-20-rue-du-1er-septembre-1944-80340-bray-sur-somme",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr IAKOVOS ANASTASAS",
+      "adresse": "20 RUE DU 1ER SEPTEMBRE 1944, 80340, Bray-sur-Somme",
+      "siret": "87935958600010",
+      "implantationCommuneInsee": "80136",
+      "implantationCommuneNom": "Bray-sur-Somme",
+      "distanceKm": 6,
+      "telephone": "03 22 76 02 94",
+      "gestionnaire": "Commune de Bray-sur-Somme",
+      "collecteur": "sante",
+      "latitude": 49.9479,
+      "longitude": 2.7184,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87935958600010"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80513-maison-sante-80136-80136-5-petits-pas",
       "categorie": "Santé",
       "type": "maison_sante",
@@ -953,36 +1014,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80513-sirene-sante-87935958600010",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Iakovos Anastasas",
-      "adresse": "20 RUE DU 1ER SEPTEMBRE 1944 80340 BRAY-SUR-SOMME",
-      "siret": "87935958600010",
-      "implantationCommuneInsee": "80136",
-      "implantationCommuneNom": "Bray-sur-Somme",
-      "distanceKm": 6.6,
-      "gestionnaire": "IAKOVOS ANASTASAS",
-      "collecteur": "sante",
-      "latitude": 49.9378509,
-      "longitude": 2.7224449382,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87935958600010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87935958600010"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90460752000015"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80513-sirene-sante-75360552600015",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -1012,7 +1043,7 @@
         {
           "telephone": "03 22 85 00 22",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:33.915824+00:00"
+          "enrichedAt": "2026-12-29T22:13:35.710639+00:00"
         }
       ]
     },
@@ -1120,7 +1151,7 @@
         {
           "telephone": "03 22 76 70 90",
           "source": "ameli",
-          "enrichedAt": "2026-12-29T16:53:33.919101+00:00"
+          "enrichedAt": "2026-12-29T22:13:35.712856+00:00"
         }
       ]
     },
@@ -1274,32 +1305,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/3747372009"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80513-sirene-sante-32079115500023",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Patrice Baticle",
-      "adresse": "9 RTE DE CORBIE 80340 BRAY-SUR-SOMME",
-      "siret": "32079115500023",
-      "implantationCommuneInsee": "80136",
-      "implantationCommuneNom": "Bray-sur-Somme",
-      "distanceKm": 7.1,
-      "gestionnaire": "PATRICE BATICLE",
-      "collecteur": "sante",
-      "latitude": 49.940323646,
-      "longitude": 2.7084066772,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32079115500023"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32079115500023"
         }
       ]
     },

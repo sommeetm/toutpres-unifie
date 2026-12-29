@@ -10,29 +10,33 @@
   "lon": 1.8544,
   "services": [
     {
-      "idService": "mairie-80269-mairie-epaumesnil",
+      "idService": "mairie-80269-mairie-d-epaumesnil",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Épaumesnil",
-      "adresse": "24 rue Principale 80140 Épaumesnil",
+      "nom": "Mairie d'Épaumesnil",
+      "adresse": "24 Rue Principale",
       "implantationCommuneInsee": "80269",
       "implantationCommuneNom": "Épaumesnil",
       "distanceKm": 0,
       "telephone": "03 22 25 77 13",
       "horaires": [
-        "Mardi : 13h30 - 15h30",
-        "Vendredi : 09h30 - 11h30"
+        "Tu 13:30-15:30",
+        "Fr 09:30-11:30"
       ],
       "gestionnaire": "Commune de Épaumesnil",
       "collecteur": "mairies",
-      "latitude": 49.9124,
-      "longitude": 1.8544,
+      "latitude": 49.9117672,
+      "longitude": 1.8521347,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/320514099"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/320514099"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -1054,6 +1058,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80269-ameli-podologue-80606-ambre-magnier-37-rue-jules-ferry-80140-oisemont",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Ambre Magnier",
+      "adresse": "37 RUE JULES FERRY, 80140, Oisemont",
+      "implantationCommuneInsee": "80606",
+      "implantationCommuneNom": "Oisemont",
+      "distanceKm": 8.2,
+      "telephone": "07 87 27 79 01",
+      "gestionnaire": "Commune de Oisemont",
+      "collecteur": "sante",
+      "latitude": 49.955,
+      "longitude": 1.7614,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80269-ameli-cabinet-80606-80606-37-jules-ferry",
       "categorie": "Santé",
       "type": "medecin",
@@ -1064,6 +1094,32 @@
       "implantationCommuneNom": "Oisemont",
       "distanceKm": 8.2,
       "telephone": "03 22 25 16 16",
+      "gestionnaire": "Commune de Oisemont",
+      "collecteur": "sante",
+      "latitude": 49.955,
+      "longitude": 1.7614,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80269-ameli-dentiste-80606-dr-marine-morgand-40-rue-roger-salengro-80140-oisemont",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr MARINE MORGAND",
+      "adresse": "40 RUE ROGER SALENGRO, 80140, Oisemont",
+      "implantationCommuneInsee": "80606",
+      "implantationCommuneNom": "Oisemont",
+      "distanceKm": 8.2,
+      "telephone": "03 22 25 14 00",
       "gestionnaire": "Commune de Oisemont",
       "collecteur": "sante",
       "latitude": 49.955,
@@ -1299,31 +1355,13 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/13400116300010"
         }
-      ]
-    },
-    {
-      "idService": "sante-prox-80269-sirene-sante-34412914300022",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Patrice Macquet",
-      "adresse": "2 RUE JEAN MOULIN 80270 AIRAINES",
-      "siret": "34412914300022",
-      "implantationCommuneInsee": "80013",
-      "implantationCommuneNom": "Airaines",
-      "distanceKm": 8.4,
-      "gestionnaire": "PATRICE MACQUET",
-      "collecteur": "sante",
-      "latitude": 49.9609048449669,
-      "longitude": 1.94352083303225,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34412914300022"
-      },
-      "sources": [
+      ],
+      "telephone": "03 22 29 42 77",
+      "phoneSources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34412914300022"
+          "telephone": "03 22 29 42 77",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:13:11.956032+00:00"
         }
       ]
     },
@@ -1354,32 +1392,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80269-sirene-sante-82049006800021",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Sophie Neuville",
-      "adresse": "40 RUE ROGER SALENGRO 80140 OISEMONT",
-      "siret": "82049006800021",
-      "implantationCommuneInsee": "80606",
-      "implantationCommuneNom": "Oisemont",
-      "distanceKm": 8.5,
-      "gestionnaire": "SOPHIE NEUVILLE",
-      "collecteur": "sante",
-      "latitude": 49.960087796,
-      "longitude": 1.7623906335,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82049006800021"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82049006800021"
-        }
-      ]
-    },
-    {
       "idService": "culture-prox-80269-osm-culture-80013-mediatheque-communautaire-d-airaines-node-9917053171",
       "categorie": "Culture",
       "type": "bibliotheque",
@@ -1401,6 +1413,58 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/9917053171"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80269-ameli-cabinet-80443-80443-15-8-mai-1945",
+      "categorie": "Santé",
+      "type": "medecin",
+      "sousType": "Médecin Généraliste",
+      "nom": "Cabinet Médical (2 Praticiens : Dr CLEMENT VAN ACKER, Dr LUC DESCHAMPS)",
+      "adresse": "15 RUE DU 8 MAI 1945, 80640, Hornoy-le-Bourg",
+      "implantationCommuneInsee": "80443",
+      "implantationCommuneNom": "Hornoy-le-Bourg",
+      "distanceKm": 8.7,
+      "telephone": "03 22 71 52 59",
+      "gestionnaire": "Commune de Hornoy-le-Bourg",
+      "collecteur": "sante",
+      "latitude": 49.8406,
+      "longitude": 1.9041,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80269-ameli-podologue-80443-laurence-pepin-rue-voltaire-80640-hornoy-le-bourg",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Laurence Pepin",
+      "adresse": "RUE VOLTAIRE, 80640, Hornoy-le-Bourg",
+      "implantationCommuneInsee": "80443",
+      "implantationCommuneNom": "Hornoy-le-Bourg",
+      "distanceKm": 8.7,
+      "telephone": "03 22 72 05 50",
+      "gestionnaire": "Commune de Hornoy-le-Bourg",
+      "collecteur": "sante",
+      "latitude": 49.8406,
+      "longitude": 1.9041,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1632,32 +1696,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80269-ameli-cabinet-80013-80013-1-jean-moulin",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (2 Praticiens : Dr ISABELLE FORATIER, Dr MARCO ACHERONTI)",
-      "adresse": "1 RUE JEAN MOULIN, 80270, Airaines",
-      "implantationCommuneInsee": "80013",
-      "implantationCommuneNom": "Airaines",
-      "distanceKm": 9.5,
-      "telephone": "03 22 29 39 73",
-      "gestionnaire": "Commune de Airaines",
-      "collecteur": "sante",
-      "latitude": 49.9707,
-      "longitude": 1.9511,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },

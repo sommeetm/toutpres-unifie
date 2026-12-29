@@ -10,33 +10,37 @@
   "lon": 2.0762,
   "services": [
     {
-      "idService": "mairie-80656-mairie-quevauvillers",
+      "idService": "mairie-80656-mairie-de-quevauvillers",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Quevauvillers",
-      "adresse": "67 chaussée Thiers 80710 Quevauvillers",
+      "nom": "Mairie de Quevauvillers",
+      "adresse": "67 Chaussée Thiers",
       "implantationCommuneInsee": "80656",
       "implantationCommuneNom": "Quevauvillers",
       "distanceKm": 0,
       "telephone": "03 22 90 92 81",
       "siteWeb": "http://www.quevauvillers.fr",
       "horaires": [
-        "Lundi : 09h00 - 12h30 / 14h00 - 18h00",
-        "Mardi : 13h30 - 18h00",
-        "Mercredi : 09h00 - 12h30 / 14h00 - 17h30",
-        "Jeudi : 09h00 - 12h30 / 14h00 - 18h00",
-        "Vendredi : 13h30 - 17h30"
+        "Mo 09:00-12:30,14:00-18:00",
+        "Tu 13:30-18:00",
+        "We 09:00-12:30,14:00-17:30",
+        "Th 09:00-12:30,14:00-18:00",
+        "Fr 13:30-17:30"
       ],
       "gestionnaire": "Commune de Quevauvillers",
       "collecteur": "mairies",
-      "latitude": 49.8131,
-      "longitude": 2.0762,
+      "latitude": 49.8216245,
+      "longitude": 2.084113,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/290785292"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/290785292"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -44,28 +48,33 @@
       ]
     },
     {
-      "idService": "siret:38871403200041",
+      "idService": "ameli-podologue-80656-adrien-pinaud-10-rue-de-la-briqueterie-80710-quevauvillers",
       "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Isabelle Deroussent",
-      "adresse": "MAISON DE SANTE PLURIDISCIPLINAIRE 10 RUE DE LA BRIQUETERIE 80710 QUEVAUVILLERS",
-      "siret": "38871403200041",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Adrien Pinaud",
+      "adresse": "10 RUE DE LA BRIQUETERIE, 80710, Quevauvillers",
       "implantationCommuneInsee": "80656",
       "implantationCommuneNom": "Quevauvillers",
       "distanceKm": 0,
-      "gestionnaire": "ISABELLE DEROUSSENT",
+      "telephone": "03 22 90 36 50",
+      "gestionnaire": "Commune de Quevauvillers",
       "collecteur": "sante",
-      "latitude": 49.8269555057617,
-      "longitude": 2.08899037387559,
+      "latitude": 49.8131,
+      "longitude": 2.0762,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38871403200041"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38871403200041"
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "id": "800012601",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
     },
@@ -96,64 +105,36 @@
       ]
     },
     {
-      "idService": "finess:800012601",
+      "idService": "siret:45010434400020",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
       "nom": "Pharmacie de Quevauvillers",
-      "adresse": "2 CHS THIERS, 80710, Quevauvillers",
+      "adresse": "2 T CHAUSSEE THIERS 80710 QUEVAUVILLERS",
       "siret": "45010434400020",
       "implantationCommuneInsee": "80656",
       "implantationCommuneNom": "Quevauvillers",
       "distanceKm": 0,
-      "telephone": "03 22 90 36 50",
-      "gestionnaire": "Commune de Quevauvillers",
+      "gestionnaire": "PHARMACIE DE QUEVAUVILLERS",
       "collecteur": "sante",
-      "latitude": 49.8131,
-      "longitude": 2.0762,
+      "latitude": 49.824893684,
+      "longitude": 2.090552045,
       "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45010434400020"
       },
       "sources": [
-        {
-          "type": "finess",
-          "id": "800012601",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        },
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45010434400020"
         }
-      ]
-    },
-    {
-      "idService": "siret:91749035100025",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Thibaut Klopp",
-      "adresse": "MAISON DE SANTE PLURIPROFESSIONNELLE D 10 RUE DE LA BRIQUETERIE 80710 QUEVAUVILLERS",
-      "siret": "91749035100025",
-      "implantationCommuneInsee": "80656",
-      "implantationCommuneNom": "Quevauvillers",
-      "distanceKm": 0,
-      "gestionnaire": "THIBAUT KLOPP (THIBAUT KLOPP)",
-      "collecteur": "sante",
-      "latitude": 49.8269555057617,
-      "longitude": 2.08899037387559,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91749035100025"
-      },
-      "sources": [
+      ],
+      "telephone": "03 22 90 36 50",
+      "phoneSources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91749035100025"
+          "telephone": "03 22 90 36 50",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-29T22:13:49.829949+00:00"
         }
       ]
     },
@@ -705,6 +686,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80656-sirene-sante-97757231200014",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Charlotte Normand Pedicure Podologue",
+      "adresse": "5 RUE DU GENERAL LECLERC 80540 BOUGAINVILLE",
+      "siret": "97757231200014",
+      "implantationCommuneInsee": "80119",
+      "implantationCommuneNom": "Bougainville",
+      "distanceKm": 6.9,
+      "gestionnaire": "CHARLOTTE NORMAND (CHARLOTTE NORMAND PEDICURE PODOLOGUE)",
+      "collecteur": "sante",
+      "latitude": 49.871406979,
+      "longitude": 2.0422307785,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97757231200014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97757231200014"
+        }
+      ]
+    },
+    {
       "idService": "mobilite-prox-80656-osm-mobilite-80630-poix-de-picardie-node-1526778134",
       "categorie": "Mobilité",
       "type": "gare",
@@ -761,7 +768,7 @@
         {
           "telephone": "03 22 22 51 75",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:56.431313+00:00"
+          "enrichedAt": "2026-12-29T22:13:49.867655+00:00"
         }
       ]
     },
@@ -1055,7 +1062,7 @@
         {
           "telephone": "03 22 47 39 62",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:56.455944+00:00"
+          "enrichedAt": "2026-12-29T22:13:49.883885+00:00"
         }
       ]
     },
@@ -1117,7 +1124,7 @@
         {
           "telephone": "03 22 49 61 66",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:56.459124+00:00"
+          "enrichedAt": "2026-12-29T22:13:49.885993+00:00"
         }
       ]
     },
@@ -1157,7 +1164,7 @@
         {
           "telephone": "03 22 90 96 23",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:56.459135+00:00"
+          "enrichedAt": "2026-12-29T22:13:49.885998+00:00"
         }
       ]
     },
@@ -1197,7 +1204,7 @@
         {
           "telephone": "03 22 90 01 09",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:56.459142+00:00"
+          "enrichedAt": "2026-12-29T22:13:49.886003+00:00"
         }
       ]
     },
@@ -1224,6 +1231,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39038564900046"
+        }
+      ],
+      "telephone": "03 22 90 93 93",
+      "phoneSources": [
+        {
+          "telephone": "03 22 90 93 93",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:13:49.886008+00:00"
         }
       ]
     },
@@ -1392,7 +1407,7 @@
         {
           "telephone": "03 22 90 01 36",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:56.468681+00:00"
+          "enrichedAt": "2026-12-29T22:13:49.890181+00:00"
         }
       ]
     },
@@ -1567,29 +1582,54 @@
       ]
     },
     {
-      "idService": "sante-prox-80656-sirene-sante-53240480300027",
+      "idService": "sante-prox-80656-ameli-dentiste-80643-dr-laurent-dubois-18-rue-du-stade-80160-prouzel",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr LAURENT DUBOIS",
+      "adresse": "18 RUE DU STADE, 80160, Prouzel",
+      "implantationCommuneInsee": "80643",
+      "implantationCommuneNom": "Prouzel",
+      "distanceKm": 8.2,
+      "telephone": "03 22 47 02 21",
+      "gestionnaire": "Commune de Prouzel",
+      "collecteur": "sante",
+      "latitude": 49.8133,
+      "longitude": 2.1903,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80656-osm-sante-80630-maison-de-sante-pluriprofessionnelle-way-290745096",
       "categorie": "Santé",
       "type": "maison_sante",
       "sousType": "Maison de santé / Maison médicale",
-      "nom": "Sabine Tarabon",
-      "adresse": "MAISON DE SANTE 5 RUE DU CAPITAINE FAY 80290 POIX-DE-PICARDIE",
-      "siret": "53240480300027",
+      "nom": "Maison de Santé Pluriprofessionnelle",
+      "adresse": "5 Rue du Capitaine Fay, 80290, Poix-de-Picardie",
       "implantationCommuneInsee": "80630",
       "implantationCommuneNom": "Poix-de-Picardie",
       "distanceKm": 8.2,
       "telephone": "03 22 90 11 11",
-      "gestionnaire": "SABINE TARABON",
+      "gestionnaire": "Commune de Poix-de-Picardie",
       "collecteur": "sante",
-      "latitude": 49.7755825438774,
-      "longitude": 1.97817647286636,
+      "latitude": 49.775706,
+      "longitude": 1.9778038,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53240480300027"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/290745096"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53240480300027"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/290745096"
         }
       ]
     },
@@ -1840,6 +1880,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80656-ameli-dentiste-80211-dr-delphine-dabert-65-rue-du-general-debeney-80160-conty",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr DELPHINE DABERT",
+      "adresse": "65 RUE DU GENERAL DEBENEY, 80160, Conty",
+      "implantationCommuneInsee": "80211",
+      "implantationCommuneNom": "Conty",
+      "distanceKm": 8.8,
+      "telephone": "03 22 41 22 15",
+      "gestionnaire": "Commune de Conty",
+      "collecteur": "sante",
+      "latitude": 49.7489,
+      "longitude": 2.1476,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-80656-19108D-80554",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -1974,33 +2040,7 @@
         {
           "telephone": "03 22 90 91 91",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:56.478354+00:00"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80656-sirene-sante-48212496300034",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Laurent Dubois",
-      "adresse": "18 RUE DU STADE 80160 PROUZEL",
-      "siret": "48212496300034",
-      "implantationCommuneInsee": "80643",
-      "implantationCommuneNom": "Prouzel",
-      "distanceKm": 9.2,
-      "gestionnaire": "LAURENT DUBOIS",
-      "collecteur": "sante",
-      "latitude": 49.811923118,
-      "longitude": 2.2050859822,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48212496300034"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48212496300034"
+          "enrichedAt": "2026-12-29T22:13:49.896545+00:00"
         }
       ]
     },
@@ -2364,32 +2404,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/2021954663"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80656-sirene-sante-47846966100050",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Helene Dervaux",
-      "adresse": "65 RUE DU GENERAL DEBENEY 80160 CONTY",
-      "siret": "47846966100050",
-      "implantationCommuneInsee": "80211",
-      "implantationCommuneNom": "Conty",
-      "distanceKm": 10,
-      "gestionnaire": "HELENE DERVAUX",
-      "collecteur": "sante",
-      "latitude": 49.737283447,
-      "longitude": 2.1513077036,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47846966100050"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47846966100050"
         }
       ]
     },

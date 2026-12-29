@@ -38,6 +38,10 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/294466116"
         }
       ]
     },
@@ -275,32 +279,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80486-finess-800011785",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Moulin",
-      "adresse": "18 Rue du Moulin, 80510, Cocquerel",
-      "implantationCommuneInsee": "80200",
-      "implantationCommuneNom": "Cocquerel",
-      "distanceKm": 2.8,
-      "gestionnaire": "Commune de Cocquerel",
-      "collecteur": "sante",
-      "latitude": 50.059,
-      "longitude": 1.9585,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "id": "800011785",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-80486-sirene-mobilite-84875710000013",
       "categorie": "Mobilité",
       "type": "garage",
@@ -481,39 +459,13 @@
       ]
     },
     {
-      "idService": "sante-prox-80486-sirene-sante-48060649000013",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Claire Paulet",
-      "adresse": "19 GRANDE RUE 80510 LONGPRE-LES-CORPS-SAINTS",
-      "siret": "48060649000013",
-      "implantationCommuneInsee": "80488",
-      "implantationCommuneNom": "Longpré-les-Corps-Saints",
-      "distanceKm": 3.3,
-      "gestionnaire": "CLAIRE PAULET",
-      "collecteur": "sante",
-      "latitude": 50.012086556,
-      "longitude": 1.9929420655,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48060649000013"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48060649000013"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80486-ameli-pharma-80488-pharmacie-du-moulin-18-rue-du-moulin-80510-longpre-les-corps-saints",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
       "nom": "Pharmacie du Moulin",
       "adresse": "18 RUE DU MOULIN, 80510, Longpré-les-Corps-Saints",
-      "siret": "48060649000054",
+      "siret": "94006075900013",
       "implantationCommuneInsee": "80488",
       "implantationCommuneNom": "Longpré-les-Corps-Saints",
       "distanceKm": 3.3,
@@ -536,16 +488,17 @@
       },
       "sources": [
         {
+          "type": "finess",
+          "id": "800011785",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        },
+        {
           "type": "ameli",
           "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/5917810311"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48060649000054"
         },
         {
           "type": "sirene",
@@ -937,7 +890,7 @@
         {
           "telephone": "03 22 31 87 42",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:29.731845+00:00"
+          "enrichedAt": "2026-12-29T22:13:33.019467+00:00"
         }
       ]
     },
@@ -1004,6 +957,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80486-ameli-dentiste-80009-dr-christele-bernard-17-rue-d-ergnies-80690-ailly-le-haut-clocher",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr CHRISTELE BERNARD",
+      "adresse": "17 RUE D'ERGNIES, 80690, Ailly-le-Haut-Clocher",
+      "implantationCommuneInsee": "80009",
+      "implantationCommuneNom": "Ailly-le-Haut-Clocher",
+      "distanceKm": 4.1,
+      "telephone": "03 22 28 07 45",
+      "gestionnaire": "Commune de Ailly-le-Haut-Clocher",
+      "collecteur": "sante",
+      "latitude": 50.0784,
+      "longitude": 1.9965,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "secu-prox-80486-brigade-de-gendarmerie-ailly-le-haut-clocher-80009",
       "categorie": "Gendarmerie & police",
       "type": "gendarmerie",
@@ -1026,32 +1005,6 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80486-sirene-sante-39124407600025",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Christelle Bernard (schietequatte)",
-      "adresse": "17 RUE D'ERGNIES 80690 AILLY-LE-HAUT-CLOCHER",
-      "siret": "39124407600025",
-      "implantationCommuneInsee": "80009",
-      "implantationCommuneNom": "Ailly-le-Haut-Clocher",
-      "distanceKm": 4.4,
-      "gestionnaire": "CHRISTELLE BERNARD (SCHIETEQUATTE)",
-      "collecteur": "sante",
-      "latitude": 50.080214029,
-      "longitude": 2.002671211,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39124407600025"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39124407600025"
         }
       ]
     },
@@ -1085,7 +1038,7 @@
         {
           "telephone": "03 22 31 96 98",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:29.737857+00:00"
+          "enrichedAt": "2026-12-29T22:13:33.021480+00:00"
         }
       ]
     },
@@ -1145,6 +1098,32 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80486-sirene-sante-99897568400015",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison de Sante Pluriprofessionnelle de Pont-Remy",
+      "adresse": "10 PLACE DU MAISNIEL 80580 PONT-REMY",
+      "siret": "99897568400015",
+      "implantationCommuneInsee": "80635",
+      "implantationCommuneNom": "Pont-Remy",
+      "distanceKm": 6.1,
+      "gestionnaire": "MAISON DE SANTE PLURIPROFESSIONNELLE DE PONT-REMY",
+      "collecteur": "sante",
+      "latitude": 50.0539043320516,
+      "longitude": 1.90278966539817,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99897568400015"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99897568400015"
         }
       ]
     },
@@ -1281,6 +1260,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80486-ameli-podologue-80147-helene-mesnard-11-rue-de-francieres-80132-buigny-l-abbe",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Helene Mesnard",
+      "adresse": "11 RUE DE FRANCIERES, 80132, Buigny-l'Abbé",
+      "implantationCommuneInsee": "80147",
+      "implantationCommuneNom": "Buigny-l'Abbé",
+      "distanceKm": 6.9,
+      "telephone": "03 60 22 48 35",
+      "gestionnaire": "Commune de Buigny-l'Abbé",
+      "collecteur": "sante",
+      "latitude": 50.0976,
+      "longitude": 1.9446,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80486-sirene-sante-98201353400010",
       "categorie": "Santé",
       "type": "dentiste",
@@ -1329,6 +1334,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
+        }
+      ],
+      "telephone": "03 22 51 60 78",
+      "phoneSources": [
+        {
+          "telephone": "03 22 51 60 78",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:13:33.031328+00:00"
         }
       ]
     },
@@ -1385,6 +1398,32 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502105"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80486-maison-sante-80318-80318-catiche",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison Medicale",
+      "adresse": "CHEMIN DE LA CATICHE, 80420, Flixecourt",
+      "implantationCommuneInsee": "80318",
+      "implantationCommuneNom": "Flixecourt",
+      "distanceKm": 7.8,
+      "telephone": "03 22 51 60 26",
+      "gestionnaire": "Commune de Flixecourt",
+      "collecteur": "sante",
+      "latitude": 50.013,
+      "longitude": 2.0865,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1986,7 +2025,7 @@
         {
           "telephone": "03 22 19 14 16",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:29.784390+00:00"
+          "enrichedAt": "2026-12-29T22:13:33.051858+00:00"
         }
       ]
     },

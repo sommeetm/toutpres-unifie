@@ -10,33 +10,37 @@
   "lon": 2.2838,
   "services": [
     {
-      "idService": "mairie-80584-mairie-naours",
+      "idService": "mairie-80584-mairie-de-naours",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Naours",
-      "adresse": "5 rue de l'Église 80260 Naours",
+      "nom": "Mairie de Naours",
+      "adresse": "5 Rue de l'Église",
       "implantationCommuneInsee": "80584",
       "implantationCommuneNom": "Naours",
       "distanceKm": 0,
       "telephone": "03 22 93 30 77",
       "siteWeb": "https://www.naours.com",
       "horaires": [
-        "Lundi : 08h00 - 12h00 / 14h00 - 18h00",
-        "Mardi : 09h00 - 12h00 / 14h00 - 18h00",
-        "Mercredi : 09h00 - 12h00",
-        "Jeudi : 09h00 - 12h00 / 16h00 - 18h00",
-        "Vendredi : 09h00 - 12h00"
+        "Mo 08:00-12:00,14:00-18:00",
+        "Tu 09:00-12:00,14:00-18:00",
+        "We 09:00-12:00",
+        "Th 09:00-12:00,16:00-18:00",
+        "Fr 09:00-12:00"
       ],
       "gestionnaire": "Commune de Naours",
       "collecteur": "mairies",
-      "latitude": 50.047,
-      "longitude": 2.2838,
+      "latitude": 50.035633,
+      "longitude": 2.275339,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/291415006"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/291415006"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -394,7 +398,7 @@
       "categorie": "Santé",
       "type": "medecin",
       "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr ANNE CLAUDE DANZEL d'AUMONT (Médecin Généraliste)",
+      "nom": "Cabinet Médical (2 Praticiens : Dr ANNE CLAUDE DANZEL d'AUMONT, Dr AGNES CUVILLIER)",
       "adresse": "108 RUE DE L'EGLISE, 80670, Canaples",
       "implantationCommuneInsee": "80166",
       "implantationCommuneNom": "Canaples",
@@ -800,32 +804,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80584-sirene-sante-80142085200031",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Arnaud Grandclaude",
-      "adresse": "619 RUE DE SAINT VAAST 80260 FLESSELLES",
-      "siret": "80142085200031",
-      "implantationCommuneInsee": "80316",
-      "implantationCommuneNom": "Flesselles",
-      "distanceKm": 5.6,
-      "gestionnaire": "ARNAUD GRANDCLAUDE",
-      "collecteur": "sante",
-      "latitude": 50.0004767561589,
-      "longitude": 2.25247962492838,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80142085200031"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80142085200031"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80584-ameli-cabinet-80316-80316-619-st-vast",
       "categorie": "Santé",
       "type": "medecin",
@@ -852,28 +830,106 @@
       ]
     },
     {
-      "idService": "sante-prox-80584-sirene-sante-80399547100031",
+      "idService": "sante-prox-80584-ameli-podologue-80316-laurine-duval-619-rue-de-st-vaast-80260-flesselles",
       "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Charline Gonera Theot (gonera)",
-      "adresse": "CABINET MEDICAL 619 RUE DE SAINT VAAST 80260 FLESSELLES",
-      "siret": "80399547100031",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Laurine Duval",
+      "adresse": "619 RUE DE ST VAAST, 80260, Flesselles",
       "implantationCommuneInsee": "80316",
       "implantationCommuneNom": "Flesselles",
       "distanceKm": 5.6,
-      "gestionnaire": "CHARLINE GONERA THEOT (GONERA)",
+      "telephone": "03 22 45 18 87",
+      "gestionnaire": "Commune de Flesselles",
       "collecteur": "sante",
-      "latitude": 50.000478913,
-      "longitude": 2.252479872,
+      "latitude": 49.999,
+      "longitude": 2.2601,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80399547100031"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80399547100031"
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80584-ameli-dentiste-80798-dr-guillaume-parisot-9-rue-du-plein-soleil-80260-villers-bocage",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr GUILLAUME PARISOT",
+      "adresse": "9 RUE DU PLEIN SOLEIL, 80260, Villers-Bocage",
+      "implantationCommuneInsee": "80798",
+      "implantationCommuneNom": "Villers-Bocage",
+      "distanceKm": 5.7,
+      "telephone": "03 22 93 52 20",
+      "gestionnaire": "Commune de Villers-Bocage",
+      "collecteur": "sante",
+      "latitude": 50.0025,
+      "longitude": 2.3227,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80584-ameli-dentiste-80798-dr-philippe-collery-9-rue-plein-soleil-80260-villers-bocage",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr PHILIPPE COLLERY",
+      "adresse": "9 RUE PLEIN SOLEIL, 80260, Villers-Bocage",
+      "implantationCommuneInsee": "80798",
+      "implantationCommuneNom": "Villers-Bocage",
+      "distanceKm": 5.7,
+      "telephone": "03 22 93 40 75",
+      "gestionnaire": "Commune de Villers-Bocage",
+      "collecteur": "sante",
+      "latitude": 50.0025,
+      "longitude": 2.3227,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80584-maison-sante-80798-80798-1t-neuve",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison Medicale",
+      "adresse": "1T RUE NEUVE, 80260, Villers-Bocage",
+      "implantationCommuneInsee": "80798",
+      "implantationCommuneNom": "Villers-Bocage",
+      "distanceKm": 5.7,
+      "telephone": "03 22 93 70 30",
+      "gestionnaire": "Commune de Villers-Bocage",
+      "collecteur": "sante",
+      "latitude": 50.0025,
+      "longitude": 2.3227,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1018,84 +1074,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80584-sirene-sante-80003948900011",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Guillaume Parisot",
-      "adresse": "9 RUE DU PLEIN SOLEIL 80260 VILLERS-BOCAGE",
-      "siret": "80003948900011",
-      "implantationCommuneInsee": "80798",
-      "implantationCommuneNom": "Villers-Bocage",
-      "distanceKm": 6.5,
-      "gestionnaire": "GUILLAUME PARISOT",
-      "collecteur": "sante",
-      "latitude": 49.992710447,
-      "longitude": 2.3190335471,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80003948900011"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80003948900011"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80584-sirene-sante-87891389600022",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Maria Godinho (pinto Biscaia Godinho)",
-      "adresse": "9 RUE DU PLEIN SOLEIL 80260 VILLERS-BOCAGE",
-      "siret": "87891389600022",
-      "implantationCommuneInsee": "80798",
-      "implantationCommuneNom": "Villers-Bocage",
-      "distanceKm": 6.5,
-      "gestionnaire": "MARIA GODINHO (PINTO BISCAIA GODINHO)",
-      "collecteur": "sante",
-      "latitude": 49.992710447,
-      "longitude": 2.3190335471,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87891389600022"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87891389600022"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80584-sirene-sante-32603379200010",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Yves Guillo",
-      "adresse": "9 RUE DU PLEIN SOLEIL 80260 VILLERS-BOCAGE",
-      "siret": "32603379200010",
-      "implantationCommuneInsee": "80798",
-      "implantationCommuneNom": "Villers-Bocage",
-      "distanceKm": 6.5,
-      "gestionnaire": "YVES GUILLO",
-      "collecteur": "sante",
-      "latitude": 49.992710447,
-      "longitude": 2.3190335471,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32603379200010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/32603379200010"
-        }
-      ]
-    },
-    {
       "idService": "decheterie-prox-80584-dechetterie-de-flesselles-80316",
       "categorie": "Déchèterie",
       "type": "decheterie",
@@ -1195,7 +1173,7 @@
         {
           "telephone": "03 22 93 47 63",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:44.710858+00:00"
+          "enrichedAt": "2026-12-29T22:13:42.455025+00:00"
         }
       ]
     },
@@ -1263,6 +1241,33 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/14518957501"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80584-finess-800020216",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison de Sante de Beauval",
+      "adresse": "22 R ARNAUD DEVILLERS, 80630, Beauval",
+      "implantationCommuneInsee": "80071",
+      "implantationCommuneNom": "Beauval",
+      "distanceKm": 7,
+      "telephone": "03 22 32 91 49",
+      "gestionnaire": "Commune de Beauval",
+      "collecteur": "sante",
+      "latitude": 50.102,
+      "longitude": 2.3312,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "800020216",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
         }
       ]
     },

@@ -10,30 +10,34 @@
   "lon": 2.0571,
   "services": [
     {
-      "idService": "mairie-80145-mairie-brucamps",
+      "idService": "mairie-80145-mairie-de-brucamps",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie - Brucamps",
-      "adresse": "3 Grande rue 80690 Brucamps",
+      "nom": "Mairie de Brucamps",
+      "adresse": "3 Grande Rue",
       "implantationCommuneInsee": "80145",
       "implantationCommuneNom": "Brucamps",
       "distanceKm": 0,
       "telephone": "03 22 28 78 79",
       "horaires": [
-        "Lundi : 08h30 - 12h30",
-        "Mardi : 13h00 - 17h00",
-        "Jeudi : 08h30 - 12h30"
+        "Mo 08:30-12:30",
+        "Tu 13:00-17:00",
+        "Th 08:30-12:30"
       ],
       "gestionnaire": "Commune de Brucamps",
       "collecteur": "mairies",
-      "latitude": 50.0701,
-      "longitude": 2.0571,
+      "latitude": 50.0742766,
+      "longitude": 2.0564381,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/285738965"
       },
       "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/285738965"
+        },
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
@@ -115,32 +119,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82407539400026"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80145-sirene-sante-39124407600025",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Christelle Bernard (schietequatte)",
-      "adresse": "17 RUE D'ERGNIES 80690 AILLY-LE-HAUT-CLOCHER",
-      "siret": "39124407600025",
-      "implantationCommuneInsee": "80009",
-      "implantationCommuneNom": "Ailly-le-Haut-Clocher",
-      "distanceKm": 4,
-      "gestionnaire": "CHRISTELLE BERNARD (SCHIETEQUATTE)",
-      "collecteur": "sante",
-      "latitude": 50.080214029,
-      "longitude": 2.002671211,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39124407600025"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39124407600025"
         }
       ]
     },
@@ -229,6 +207,37 @@
       ]
     },
     {
+      "idService": "sante-prox-80145-ameli-dentiste-80009-dr-christele-bernard-17-rue-d-ergnies-80690-ailly-le-haut-clocher",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr CHRISTELE BERNARD",
+      "adresse": "17 RUE D'ERGNIES, 80690, Ailly-le-Haut-Clocher",
+      "implantationCommuneInsee": "80009",
+      "implantationCommuneNom": "Ailly-le-Haut-Clocher",
+      "distanceKm": 4.4,
+      "telephone": "03 22 28 07 45",
+      "gestionnaire": "Commune de Ailly-le-Haut-Clocher",
+      "collecteur": "sante",
+      "latitude": 50.0784,
+      "longitude": 1.9965,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "id": "800003675",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80145-sirene-sante-79471743900010",
       "categorie": "Santé",
       "type": "pharmacie",
@@ -258,38 +267,7 @@
         {
           "telephone": "03 22 20 33 73",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:36.410380+00:00"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-80145-ameli-pharma-80009-pharmacie-du-ht-clocher-sannier-28-rte-nationale-80690-ailly-le-haut-clocher",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie du Ht Clocher Sannier",
-      "adresse": "28 RTE NATIONALE, 80690, Ailly-le-Haut-Clocher",
-      "implantationCommuneInsee": "80009",
-      "implantationCommuneNom": "Ailly-le-Haut-Clocher",
-      "distanceKm": 4.4,
-      "telephone": "03 22 28 07 45",
-      "gestionnaire": "Commune de Ailly-le-Haut-Clocher",
-      "collecteur": "sante",
-      "latitude": 50.0784,
-      "longitude": 1.9965,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "finess",
-          "id": "800003675",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+          "enrichedAt": "2026-12-29T22:12:58.849289+00:00"
         }
       ]
     },
@@ -559,7 +537,7 @@
         {
           "telephone": "03 22 40 30 60",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:36.422411+00:00"
+          "enrichedAt": "2026-12-29T22:12:58.857435+00:00"
         }
       ]
     },
@@ -626,7 +604,7 @@
         {
           "telephone": "03 22 39 05 67",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:36.422444+00:00"
+          "enrichedAt": "2026-12-29T22:12:58.857446+00:00"
         }
       ]
     },
@@ -757,7 +735,7 @@
         {
           "telephone": "03 22 54 00 03",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:36.428562+00:00"
+          "enrichedAt": "2026-12-29T22:12:58.861551+00:00"
         }
       ]
     },
@@ -873,37 +851,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80145-sirene-sante-39206362400044",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Sylvie Gosse",
-      "adresse": "80 RUE DU GENERAL DE GAULLE 80610 SAINT-OUEN",
-      "siret": "39206362400044",
-      "implantationCommuneInsee": "80711",
-      "implantationCommuneNom": "Saint-Ouen",
-      "distanceKm": 5.6,
-      "horaires": [
-        "Mo-Fr 08:00-19:00",
-        "Sa 08:00-12:00"
-      ],
-      "horairesTexte": "Mo-Fr 08:00-19:00; Sa 08:00-12:00",
-      "gestionnaire": "SYLVIE GOSSE",
-      "collecteur": "sante",
-      "latitude": 50.04249502,
-      "longitude": 2.1234802939,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39206362400044"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39206362400044"
-        }
-      ]
-    },
-    {
       "idService": "culture-prox-80145-osm-culture-80711-le-vox-node-6335181874",
       "categorie": "Culture",
       "type": "cinema",
@@ -1005,6 +952,14 @@
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90118588400011"
         }
+      ],
+      "telephone": "03 22 51 60 78",
+      "phoneSources": [
+        {
+          "telephone": "03 22 51 60 78",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:12:58.867647+00:00"
+        }
       ]
     },
     {
@@ -1030,6 +985,58 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986502105"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80145-ameli-podologue-80711-julien-tison-80-rue-du-general-de-gaulle-80610-saint-ouen",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Julien Tison",
+      "adresse": "80 RUE DU GENERAL DE GAULLE, 80610, Saint-Ouen",
+      "implantationCommuneInsee": "80711",
+      "implantationCommuneNom": "Saint-Ouen",
+      "distanceKm": 6.5,
+      "telephone": "03 23 09 54 79",
+      "gestionnaire": "Commune de Saint-Ouen",
+      "collecteur": "sante",
+      "latitude": 50.0335,
+      "longitude": 2.1278,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80145-maison-sante-80711-80711-80-general-gaulle",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "MSP de la Nievre",
+      "adresse": "80 RUE DU GENERAL DE GAULLE, 80610, Saint-Ouen",
+      "implantationCommuneInsee": "80711",
+      "implantationCommuneNom": "Saint-Ouen",
+      "distanceKm": 6.5,
+      "telephone": "03 22 52 90 91",
+      "gestionnaire": "Commune de Saint-Ouen",
+      "collecteur": "sante",
+      "latitude": 50.0335,
+      "longitude": 2.1278,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1136,6 +1143,32 @@
         }
       ],
       "telephone": "03 22 31 84 27"
+    },
+    {
+      "idService": "sante-prox-80145-ameli-podologue-80318-edouard-carton-6-rue-catiche-80420-flixecourt",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Edouard Carton",
+      "adresse": "6 RUE CATICHE, 80420, Flixecourt",
+      "implantationCommuneInsee": "80318",
+      "implantationCommuneNom": "Flixecourt",
+      "distanceKm": 6.7,
+      "telephone": "03 22 51 60 92",
+      "gestionnaire": "Commune de Flixecourt",
+      "collecteur": "sante",
+      "latitude": 50.013,
+      "longitude": 2.0865,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
     },
     {
       "idService": "secu-prox-80145-brigade-de-gendarmerie-flixecourt-80318",
@@ -2179,7 +2212,7 @@
         {
           "telephone": "03 22 19 14 16",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:52:36.496088+00:00"
+          "enrichedAt": "2026-12-29T22:12:58.902451+00:00"
         }
       ]
     },

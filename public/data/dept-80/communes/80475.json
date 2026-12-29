@@ -37,6 +37,10 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/411764050"
         }
       ]
     },
@@ -400,32 +404,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80475-sirene-sante-75335610400038",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Benoit Mondot",
-      "adresse": "MAISON MEDICALE 5 VALLEE DES MOU 80740 EPEHY",
-      "siret": "75335610400038",
-      "implantationCommuneInsee": "80271",
-      "implantationCommuneNom": "Épehy",
-      "distanceKm": 5.6,
-      "gestionnaire": "BENOIT MONDOT",
-      "collecteur": "sante",
-      "latitude": 49.999887211,
-      "longitude": 3.1288968811,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75335610400038"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75335610400038"
-        }
-      ]
-    },
-    {
       "idService": "sante-prox-80475-ameli-cabinet-80015-80015-2-herons",
       "categorie": "Santé",
       "type": "medecin",
@@ -766,6 +744,59 @@
       ]
     },
     {
+      "idService": "sante-prox-80475-ameli-dentiste-80271-dr-laurence-hery-5-val-des-moulins-80740-epehy",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr LAURENCE HERY",
+      "adresse": "5 VAL DES MOULINS, 80740, Épehy",
+      "implantationCommuneInsee": "80271",
+      "implantationCommuneNom": "Épehy",
+      "distanceKm": 6.1,
+      "telephone": "03 22 86 77 00",
+      "gestionnaire": "Commune de Épehy",
+      "collecteur": "sante",
+      "latitude": 50.0064,
+      "longitude": 3.1337,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80475-finess-800019218",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison de Santé d'Épehy",
+      "adresse": "5 VAL DES MOULINS, 80740, Épehy",
+      "implantationCommuneInsee": "80271",
+      "implantationCommuneNom": "Épehy",
+      "distanceKm": 6.1,
+      "telephone": "03 22 86 64 25",
+      "gestionnaire": "Commune de Épehy",
+      "collecteur": "sante",
+      "latitude": 50.0064,
+      "longitude": 3.1337,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "800019218",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
       "idService": "poste-prox-80475-15319A-80552",
       "categorie": "La Poste",
       "type": "agence_postale_communale",
@@ -959,6 +990,14 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34381412500013"
+        }
+      ],
+      "telephone": "03 22 86 60 24",
+      "phoneSources": [
+        {
+          "telephone": "03 22 86 60 24",
+          "source": "ameli",
+          "enrichedAt": "2026-12-29T22:13:32.036201+00:00"
         }
       ]
     },
@@ -1194,7 +1233,33 @@
         {
           "telephone": "03 22 86 56 78",
           "source": "osm-overpass",
-          "enrichedAt": "2026-12-29T16:53:28.226721+00:00"
+          "enrichedAt": "2026-12-29T22:13:32.048301+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80475-ameli-podologue-80677-axelle-van-overbeke-23-rue-pasteur-80240-roisel",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Axelle Van Overbeke",
+      "adresse": "23 RUE PASTEUR, 80240, Roisel",
+      "implantationCommuneInsee": "80677",
+      "implantationCommuneNom": "Roisel",
+      "distanceKm": 6.7,
+      "telephone": "06 02 47 04 48",
+      "gestionnaire": "Commune de Roisel",
+      "collecteur": "sante",
+      "latitude": 49.9418,
+      "longitude": 3.0973,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
@@ -1670,32 +1735,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80475-sirene-sante-98744850300019",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Spfpl du Dr Jean-Baptiste Pamar",
-      "adresse": "24 AVENUE CHARLES BOULANGER 80200 PERONNE",
-      "siret": "98744850300019",
-      "implantationCommuneInsee": "80620",
-      "implantationCommuneNom": "Péronne",
-      "distanceKm": 10.7,
-      "gestionnaire": "SPFPL DU DR JEAN-BAPTISTE PAMAR",
-      "collecteur": "sante",
-      "latitude": 49.9330988262859,
-      "longitude": 2.9345668290946,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98744850300019"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98744850300019"
-        }
-      ]
-    },
-    {
       "idService": "commerce-prox-80475-sirene-commerce-53156171000025",
       "categorie": "Commerces de proximité",
       "type": "primeur",
@@ -2152,6 +2191,32 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/4901534333"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80475-ameli-podologue-80620-aubry-engelen-46-faubourg-de-bretagne-80200-peronne",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Aubry Engelen",
+      "adresse": "46 FAUBOURG DE BRETAGNE, 80200, Péronne",
+      "implantationCommuneInsee": "80620",
+      "implantationCommuneNom": "Péronne",
+      "distanceKm": 11.7,
+      "telephone": "03 22 84 03 11",
+      "gestionnaire": "Commune de Péronne",
+      "collecteur": "sante",
+      "latitude": 49.9262,
+      "longitude": 2.926,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
     },
