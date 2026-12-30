@@ -45,6 +45,10 @@ function cleanText(v) {
   return String(v ?? "").replace(/\s+/g, " ").trim();
 }
 
+function getCommuneCode(c) {
+  return cleanText(c?.code || c?.codeInsee || c?.insee || "").toUpperCase();
+}
+
 function normalizeMatch(v) {
   return cleanText(v)
     .normalize("NFD")
@@ -169,11 +173,19 @@ function isBlockedService(srv, blocklist) {
   if (id && blocklist.ids.has(id)) return true;
 
   const nomNorm = normalizeMatch(srv.nom || "");
-  const codeInsee = cleanText(srv.codeInsee || srv.implantationCommuneInsee || "");
+  const codeInsee = cleanText(
+    srv.codeInsee || srv.implantationCommuneInsee || ""
+  ).toUpperCase();
   for (const entry of blocklist.entries) {
     if (!entry || typeof entry !== "object") continue;
     if (entry.siret && siret === cleanText(entry.siret)) return true;
-    if (entry.codeInsee && codeInsee && codeInsee !== cleanText(entry.codeInsee)) continue;
+    if (
+      entry.codeInsee &&
+      codeInsee &&
+      codeInsee !== cleanText(entry.codeInsee).toUpperCase()
+    ) {
+      continue;
+    }
     if (entry.nom && nomNorm && nomNorm.includes(normalizeMatch(entry.nom))) return true;
   }
   return false;
@@ -187,22 +199,24 @@ async function writeJsonAtomic(filePath, data) {
 }
 
 async function resolveTargetDepartments(args) {
-  const rawList = args.length > 0 ? args : [process.env.TERRITOIRE_DEPT || "80"];
+  const rawList = args.length > 0 ? args : [process.env.TERRITOIRE_DEPT || ""];
   const cleaned = rawList
     .flatMap((a) => String(a).split(/[\s,]+/))
-    .map((a) => cleanText(a))
+    .map((a) => cleanText(a).toUpperCase())
     .filter(Boolean);
 
   if (cleaned.length === 0) {
-    throw new Error("Indiquez au moins un code département (ex: 80, 62 59) ou 'all'.");
+    throw new Error(
+      "Indiquez au moins un code département (ex: 80, 62 59, 2A), TERRITOIRE_DEPT ou 'all'."
+    );
   }
 
-  if (cleaned.some((a) => a.toLowerCase() === "all")) {
+  if (cleaned.some((a) => a === "ALL")) {
     const list = await fetchJson(`${GEO_BASE}/departements?fields=code,nom`);
     if (!Array.isArray(list) || list.length === 0) {
       throw new Error("Impossible de récupérer la liste des départements.");
     }
-    return list.map((d) => cleanText(d.code)).filter(Boolean);
+    return list.map((d) => cleanText(d.code).toUpperCase()).filter(Boolean);
   }
 
   return Array.from(new Set(cleaned));
@@ -270,17 +284,18 @@ function compactServiceForPublic(srv) {
 }
 
 function buildFallbackMairie(c, collectDate) {
+  const code = getCommuneCode(c);
   return {
-    id: `mairie-principale-${c.code}`,
-    idService: `mairie-principale-${c.code}`,
+    id: `mairie-principale-${code}`,
+    idService: `mairie-principale-${code}`,
     categorie: "Mairie & démarches",
     type: "mairie_principale",
     nom: `Mairie - ${c.nom}`,
     commune: c.nom,
-    codeInsee: c.code,
+    codeInsee: code,
     codePostal: c.codePostal || null,
     adresse: `${c.codePostal || ""} ${c.nom}`.trim(),
-    implantationCommuneInsee: c.code,
+    implantationCommuneInsee: code,
     implantationCommuneNom: c.nom,
     communeStrict: true,
     gestionnaire: `Commune de ${c.nom}`,
@@ -296,17 +311,18 @@ function buildFallbackMairie(c, collectDate) {
 }
 
 async function fetchDeptBase(deptCode) {
+  const cleanDept = cleanText(deptCode).toUpperCase();
   const [deptInfo, rawCommunes] = await Promise.all([
-    fetchJson(`${GEO_BASE}/departements/${encodeURIComponent(deptCode)}?fields=code,nom`),
+    fetchJson(`${GEO_BASE}/departements/${encodeURIComponent(cleanDept)}?fields=code,nom`),
     fetchJson(
       `${GEO_BASE}/departements/${encodeURIComponent(
-        deptCode
+        cleanDept
       )}/communes?fields=code,nom,codesPostaux,population,centre,codeEpci,epci&format=json`
     ),
   ]);
 
   const communesBase = (Array.isArray(rawCommunes) ? rawCommunes : []).map((c) => ({
-    code: cleanText(c.code),
+    code: cleanText(c.code).toUpperCase(),
     nom: cleanText(c.nom),
     codePostal: Array.isArray(c.codesPostaux) ? c.codesPostaux[0] || "" : "",
     codesPostaux: Array.isArray(c.codesPostaux) ? c.codesPostaux : [],
@@ -318,17 +334,20 @@ async function fetchDeptBase(deptCode) {
   }));
 
   return {
-    deptInfo: deptInfo || { code: deptCode, nom: `Département ${deptCode}` },
+    deptInfo: deptInfo
+      ? { ...deptInfo, code: cleanText(deptInfo.code || cleanDept).toUpperCase() }
+      : { code: cleanDept, nom: `Département ${cleanDept}` },
     communesBase,
   };
 }
 
 async function processDepartment(deptCode) {
+  const cleanDept = cleanText(deptCode).toUpperCase();
   const outDir = path.join(
     process.cwd(),
     "public",
     "data",
-    `dept-${deptCode.toLowerCase()}`
+    `dept-${cleanDept.toLowerCase()}`
   );
   const communesDir = path.join(outDir, "communes");
   const indexPath = path.join(outDir, "index.json");
@@ -336,14 +355,14 @@ async function processDepartment(deptCode) {
     process.cwd(),
     "data",
     "cache",
-    `territoire-${deptCode.toLowerCase()}.json`
+    `territoire-${cleanDept.toLowerCase()}.json`
   );
 
   const collectDate = new Date().toISOString().slice(0, 10);
 
-  console.log(`Mise à jour territoriale (département ${deptCode})...`);
+  console.log(`Mise à jour territoriale (département ${cleanDept})...`);
   const [{ deptInfo, communesBase }, blocklist] = await Promise.all([
-    fetchDeptBase(deptCode),
+    fetchDeptBase(cleanDept),
     loadBlocklist(),
   ]);
 
@@ -351,13 +370,13 @@ async function processDepartment(deptCode) {
   // Commerces en dernier, seul : évite de cumuler les requêtes SIRENE/Overpass (429).
   const first = await runCollectors(
     COLLECTORS.filter((c) => c.name !== "commerces"),
-    deptCode,
+    cleanDept,
     communesBase,
     previousByCollector
   );
   const last = await runCollectors(
     COLLECTORS.filter((c) => c.name === "commerces"),
-    deptCode,
+    cleanDept,
     communesBase,
     previousByCollector
   );
@@ -385,8 +404,8 @@ async function processDepartment(deptCode) {
 
   const nowIso = new Date().toISOString();
   const departementMeta = {
-    code: deptInfo.code || deptCode,
-    nom: deptInfo.nom || `Département ${deptCode}`,
+    code: cleanText(deptInfo.code || cleanDept).toUpperCase(),
+    nom: deptInfo.nom || `Département ${cleanDept}`,
     totalCommunes: communesBase.length,
   };
 
@@ -399,16 +418,17 @@ async function processDepartment(deptCode) {
   );
 
   for (const c of sortedCommunes) {
+    const communeCode = getCommuneCode(c);
     const mergedRaw = [];
     for (const [collectorName, byInsee] of results.entries()) {
-      let items = byInsee.get(c.code) || [];
+      let items = byInsee.get(communeCode) || byInsee.get(c.code) || [];
       if (collectorName === "mairies" && items.length === 0) {
         items = [buildFallbackMairie(c, collectDate)];
       }
       for (const item of items) {
         const candidate = {
           ...item,
-          codeInsee: item.codeInsee || c.code,
+          codeInsee: cleanText(item.codeInsee || communeCode).toUpperCase(),
           collecteur: item.collecteur || collectorName,
         };
         if (isBlockedService(candidate, blocklist)) continue;
@@ -421,7 +441,7 @@ async function processDepartment(deptCode) {
     totalServices += services.length;
 
     const communePayload = {
-      insee: c.code,
+      insee: communeCode,
       nom: c.nom,
       codePostal: c.codePostal,
       departementCode: departementMeta.code,
@@ -433,12 +453,15 @@ async function processDepartment(deptCode) {
       services: services.map(compactServiceForPublic),
     };
 
-    await writeJsonAtomic(path.join(communesDir, `${c.code}.json`), communePayload);
+    await writeJsonAtomic(
+      path.join(communesDir, `${communeCode}.json`),
+      communePayload
+    );
     snapshotCommunes.push(communePayload);
 
     communesIndex.push({
-      id: `${slugify(c.nom)}-${c.code}`,
-      insee: c.code,
+      id: `${slugify(c.nom)}-${communeCode}`,
+      insee: communeCode,
       nom: c.nom,
       codePostal: c.codePostal,
       departementCode: departementMeta.code,
@@ -472,7 +495,7 @@ async function processDepartment(deptCode) {
       communes: communesIndex,
     });
   } else {
-    console.log(`[dept-${deptCode}] index.json inchangé (updatedAt conservé).`);
+    console.log(`[dept-${cleanDept}] index.json inchangé (updatedAt conservé).`);
   }
 
   const prevSnapshot = await readJsonIfExists(snapshotPath);
@@ -488,11 +511,11 @@ async function processDepartment(deptCode) {
       communes: snapshotCommunes,
     });
   } else {
-    console.log(`[dept-${deptCode}] snapshot cache inchangé.`);
+    console.log(`[dept-${cleanDept}] snapshot cache inchangé.`);
   }
 
   console.log(
-    `Département ${deptCode} terminé : ${communesIndex.length} communes, ${totalServices} services.`
+    `Département ${cleanDept} terminé : ${communesIndex.length} communes, ${totalServices} services.`
   );
 }
 
