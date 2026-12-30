@@ -15,7 +15,9 @@ import { haversineKm } from "../lib/commune-resolver.mjs";
 
 const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const CATEGORY_LABEL = "Déchèterie";
-const CACHE_DIR = path.join(process.cwd(), ".cache", "territoire");
+const CACHE_DIR =
+  cleanText(process.env.TERRITOIRE_CACHE_DIR || "") ||
+  path.join(process.cwd(), ".cache", "territoire");
 const OSM_ENRICH_TTL_MS = 30 * 24 * 3600 * 1000;
 const OSM_ENRICH_MAX_QUERIES = 40;
 const MAX_PROXIMITY_RADIUS_KM = 30;
@@ -27,6 +29,12 @@ const OVERPASS_ENDPOINTS = [
   "https://overpass.kumi.systems/api/interpreter",
 ];
 const overpassDeadEndpoints = new Set();
+
+function getCommuneCode(c) {
+  return cleanText(
+    c?.code || c?.codeInsee || c?.code_commune || c?.insee || ""
+  ).toUpperCase();
+}
 
 function formatErrorMessage(err) {
   if (err instanceof Error && err.message) return err.message;
@@ -194,12 +202,16 @@ async function fetchOverpassWithFallback(query, label, options = {}) {
 
 async function readSinoeFallback(deptCode, communesBase) {
   const cleanDept = String(deptCode || "").toLowerCase();
-  const candidates = [
-    path.join(CACHE_DIR, `decheteries-${cleanDept}-raw.json`),
-    ...(cleanDept === "80"
-      ? [path.join(CACHE_DIR, "decheteries-somme-raw.json")]
-      : []),
-  ];
+  const cacheDirs = Array.from(
+    new Set([
+      CACHE_DIR,
+      path.join(process.cwd(), ".cache", "territoire"),
+      path.join(process.cwd(), "data", "cache"),
+    ])
+  );
+  const candidates = cacheDirs.map((dir) =>
+    path.join(dir, `decheteries-${cleanDept}-raw.json`)
+  );
 
   let rows = [];
   for (const filePath of candidates) {
@@ -221,13 +233,16 @@ async function readSinoeFallback(deptCode, communesBase) {
   if (rows.length === 0) return [];
 
   const byInsee = new Map(
-    communesBase.map((c) => [cleanText(c.code).toUpperCase(), c])
+    communesBase
+      .map((c) => [getCommuneCode(c), c])
+      .filter(([k]) => Boolean(k))
   );
   const items = [];
 
   for (const r of rows) {
     const insee = cleanText(r.code_insee || "").toUpperCase();
     const commune = byInsee.get(insee);
+    const communeCode = commune ? getCommuneCode(commune) : insee;
     const lat = Number(r.latitude);
     const lon = Number(r.longitude);
     const validCoords =
@@ -254,8 +269,8 @@ async function readSinoeFallback(deptCode, communesBase) {
     const adresse = [rue, `${communeCp} ${communeNom}`.trim()]
       .filter(Boolean)
       .join(", ");
-    const cService = cleanText(r.c_service || slugify(`${nom}-${insee}`));
-    const id = `decheterie-sinoe-${insee || cleanDept}-${slugify(cService)}`;
+    const cService = cleanText(r.c_service || slugify(`${nom}-${communeCode}`));
+    const id = `decheterie-sinoe-${communeCode || cleanDept}-${slugify(cService)}`;
 
     items.push({
       id,
@@ -267,10 +282,10 @@ async function readSinoeFallback(deptCode, communesBase) {
       sousType: "Déchèterie",
       nom,
       commune: commune?.nom || communeNom,
-      codeInsee: commune?.code || insee,
+      codeInsee: communeCode,
       codePostal: communeCp || null,
       adresse,
-      implantationCommuneInsee: commune?.code || insee,
+      implantationCommuneInsee: communeCode,
       implantationCommuneNom: commune?.nom || communeNom,
       epciCode: commune?.epciCode || null,
       communeStrict: true,
@@ -483,6 +498,8 @@ export async function collectDecheteries(deptCode, communesBase) {
   for (const entry of resolved) {
     if (!entry) continue;
     const { el, tags, lat, lon, commune } = entry;
+    const communeCode = getCommuneCode(commune);
+    if (!communeCode) continue;
 
     const nom = cleanText(tags.name || `Déchèterie de ${commune.nom}`);
     const rue = cleanText(
@@ -503,7 +520,7 @@ export async function collectDecheteries(deptCode, communesBase) {
     const email =
       extractEmail(tags.email || tags["contact:email"] || "") || null;
 
-    const id = `decheterie-${commune.code}-${slugify(`${nom}-${el.id}`)}`;
+    const id = `decheterie-${communeCode}-${slugify(`${nom}-${el.id}`)}`;
     const candidate = {
       id,
       idService: id,
@@ -514,10 +531,10 @@ export async function collectDecheteries(deptCode, communesBase) {
       sousType: "Déchèterie",
       nom,
       commune: commune.nom,
-      codeInsee: commune.code,
+      codeInsee: communeCode,
       codePostal: commune.codePostal || null,
       adresse,
-      implantationCommuneInsee: commune.code,
+      implantationCommuneInsee: communeCode,
       implantationCommuneNom: commune.nom,
       epciCode: commune.epciCode || null,
       communeStrict: true,
@@ -611,11 +628,14 @@ export async function collectDecheteries(deptCode, communesBase) {
   }
 
   for (const commune of communesBase) {
-    const current = byInsee.get(commune.code) || [];
+    const communeCode = getCommuneCode(commune);
+    if (!communeCode) continue;
+
+    const current = byInsee.get(communeCode) || [];
     const seen = new Set(current.map((x) => x.idService));
 
     const nearby = directItems
-      .filter((d) => d.implantationCommuneInsee !== commune.code)
+      .filter((d) => d.implantationCommuneInsee !== communeCode)
       .map((d) => {
         const dist = haversineKm(
           commune.lat,
@@ -642,7 +662,7 @@ export async function collectDecheteries(deptCode, communesBase) {
 
     for (const { d, dist, sameEpci } of nearby) {
       const distanceKm = roundDistanceKm(dist);
-      const proxId = `decheterie-prox-${commune.code}-${slugify(`${d.nom}-${d.implantationCommuneInsee}`)}`;
+      const proxId = `decheterie-prox-${communeCode}-${slugify(`${d.nom}-${d.implantationCommuneInsee}`)}`;
       if (seen.has(proxId)) continue;
       seen.add(proxId);
       current.push({
@@ -650,7 +670,7 @@ export async function collectDecheteries(deptCode, communesBase) {
         id: proxId,
         idService: proxId,
         commune: commune.nom,
-        codeInsee: commune.code,
+        codeInsee: communeCode,
         communeStrict: false,
         distanceKm,
         rattachement: sameEpci ? "epci" : "proximite",
@@ -663,7 +683,7 @@ export async function collectDecheteries(deptCode, communesBase) {
     }
 
     if (current.length > 0) {
-      byInsee.set(commune.code, current);
+      byInsee.set(communeCode, current);
     }
   }
 
