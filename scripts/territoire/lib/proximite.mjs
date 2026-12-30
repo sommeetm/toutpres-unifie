@@ -1,3 +1,9 @@
+function getCommuneCode(c) {
+  return String(c?.code || c?.codeInsee || c?.insee || "")
+    .trim()
+    .toUpperCase();
+}
+
 export function haversineKm(lat1, lon1, lat2, lon2) {
   if (
     typeof lat1 !== "number" ||
@@ -40,13 +46,22 @@ export function attachProximityServices({
   const byInsee = new Map();
 
   for (const commune of communesBase) {
+    const communeCode = getCommuneCode(commune);
+    if (!communeCode) continue;
+
     const localItems = directItems.filter(
-      (item) => item.implantationCommuneInsee === commune.code
+      (item) =>
+        String(item.implantationCommuneInsee || "").trim().toUpperCase() ===
+        communeCode
     );
 
     const familyCounts = {};
     const candidates = directItems
-      .filter((item) => item.implantationCommuneInsee !== commune.code)
+      .filter(
+        (item) =>
+          String(item.implantationCommuneInsee || "").trim().toUpperCase() !==
+          communeCode
+      )
       .map((item) => ({
         item,
         dist: haversineKm(commune.lat, commune.lon, item.latitude, item.longitude),
@@ -74,7 +89,7 @@ export function attachProximityServices({
 
       attached.push(
         buildProximityItem({
-          commune,
+          commune: { ...commune, code: communeCode },
           item,
           distanceKm,
           sameEpci,
@@ -93,7 +108,7 @@ export function attachProximityServices({
     });
 
     if (combined.length > 0) {
-      byInsee.set(commune.code, combined);
+      byInsee.set(communeCode, combined);
     }
   }
 
