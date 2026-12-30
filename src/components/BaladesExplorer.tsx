@@ -1158,8 +1158,9 @@ export default function BaladesExplorer({
               const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
               const isSelected = item.id === selectedId;
               const showImage = Boolean(item.image && !brokenImages[item.id]);
+              const isRoute = Boolean(item.gpx);
               const useSatellite =
-                !brokenSatellite[item.id] && (isBalade || !showImage);
+                !brokenSatellite[item.id] && (isRoute || !showImage);
 
               return (
                 <article
