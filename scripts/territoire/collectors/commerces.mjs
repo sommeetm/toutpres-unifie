@@ -1003,7 +1003,7 @@ function areDistinctGeoAndNameCompatible(cfg, a, b) {
   const streetA = normalizeAddressStreetKey(a.adresse);
   const streetB = normalizeAddressStreetKey(b.adresse);
   const tokensA = new Set(significantNameTokens(cfg, a.nom));
-  const tokensB = significantNameTokens(cfg, b.nom);
+  const tokensB = new Set(significantNameTokens(cfg, b.nom));
   const sharedTokens = tokensB.filter((t) => tokensA.has(t));
 
   if (streetA && streetB && streetA === streetB) {
@@ -1022,7 +1022,13 @@ function areDistinctGeoAndNameCompatible(cfg, a, b) {
     return distMeters === null || distMeters <= maxGeo;
   }
 
-  // 4. Noms proches (tokens communs) + proximité GPS stricte
+  // 4. Même type de commerce dans la même commune à moins de 30 m
+  //    (couvre les cas où l'enseigne OSM diffère de la raison sociale SIRENE, ex. L'Épicerie vs La Grange)
+  if (a.type && b.type && a.type === b.type && distMeters !== null && distMeters <= 30) {
+    return true;
+  }
+
+  // 5. Noms proches (tokens communs) + proximité GPS stricte
   const minTokens = Number(cfg.dedupe.minSharedNameTokens) || 2;
   if (
     sharedTokens.length >= minTokens &&
