@@ -407,6 +407,7 @@ jobs:
 
           git add public/data/
           if [ -d data/commerces-lastgood ]; then git add data/commerces-lastgood/; fi
+          if [ -d data/mobilite-lastgood ]; then git add data/mobilite-lastgood/; fi
           if git diff --staged --quiet; then
             echo "Aucun changement détecté dans public/data/."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
