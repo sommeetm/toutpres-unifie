@@ -839,13 +839,13 @@ function getServiceCanonicalKey(
   }
 
   const siret = normalizeSiretDigits(srv.siret);
+  if (siret) {
+    return `siret:${siret}`;
+  }
+
   const inseeKey = (srv.implantationCommuneInsee || "").trim() || "sans-insee";
   const nomKey = normalizeSearch(srv.nom) || "service";
   const addrKey = normalizeSearch(cleanAddress);
-
-  if (siret) {
-    return `siret:${siret}|${inseeKey}|${normalizeSearch(srv.type || "")}|${nomKey}`;
-  }
 
   if (addrKey) {
     return `${nomKey}|${addrKey}|${inseeKey}`;
@@ -2625,6 +2625,13 @@ out center tags;
 
         const implInsee = srv.implantationCommuneInsee || originInsee;
         const implNom = srv.implantationCommuneNom || originNom;
+
+        // Ne jamais ré-importer une fiche "de proximité" depuis le JSON d'une commune voisine
+        // (on garde uniquement les vrais services implantés dans la commune voisine)
+        if (originInsee !== communeDetail.insee && implInsee !== originInsee) {
+          continue;
+        }
+
         const isOnCommune = isServiceOnSelectedCommune(
           {
             implantationCommuneInsee: implInsee,
