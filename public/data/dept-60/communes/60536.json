@@ -18,6 +18,7 @@
       "adresse": "24 Grande rue 60410 Rhuis",
       "implantationCommuneInsee": "60536",
       "implantationCommuneNom": "Rhuis",
+      "distanceKm": 0,
       "telephone": "03 44 40 51 79",
       "siteWeb": "https://www.rhuis60.fr/fr/",
       "horaires": [
@@ -36,31 +37,383 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/141416619"
         }
       ]
     },
     {
-      "idService": "sante-prox-60536-sirene-sante-40140756400012",
+      "idService": "finess:600004212",
       "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Arnaud Marechal",
-      "adresse": "11 RUE JULIETTE ADAM 60410 VERBERIE",
-      "siret": "40140756400012",
-      "implantationCommuneInsee": "60667",
-      "implantationCommuneNom": "Verberie",
-      "gestionnaire": "ARNAUD MARECHAL",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Gorin",
+      "adresse": "38 Rue de la République, 60410, Rhuis",
+      "implantationCommuneInsee": "60536",
+      "implantationCommuneNom": "Rhuis",
+      "distanceKm": 0,
+      "gestionnaire": "Commune de Rhuis",
       "collecteur": "sante",
-      "latitude": 49.3089154218503,
-      "longitude": 2.72998155772197,
+      "latitude": 49.3034,
+      "longitude": 2.6981,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "600004212",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "osm:node/4996276476",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Espace Dagobert",
+      "adresse": "60410, Rhuis",
+      "implantationCommuneInsee": "60536",
+      "implantationCommuneNom": "Rhuis",
+      "distanceKm": 0,
+      "gestionnaire": "Commune de Rhuis",
+      "collecteur": "culture",
+      "latitude": 49.3081053,
+      "longitude": 2.7172778,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4996276476"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4996276476"
+        }
+      ]
+    },
+    {
+      "idService": "dt-https-data-datatourisme-fr-28-304e4b1e-c16b-37aa-9efa-17db5cc4c7cb",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "auberge",
+      "sousType": "Auberge",
+      "nom": "L'Auberge du Moulin de Rhuis",
+      "nomCommercial": "L'Auberge du Moulin de Rhuis",
+      "nomVerifie": true,
+      "description": "L'Auberge du Moulin de Rhuis vous accueille dans une ambiance authentique et familiale. Venez déguster une cuisine faite maison en intérieur avec sa cheminée ou à l'extérieur dans la cour végétalisée à l'abri du vent. Par la suite, vous aurez la possibilité d'organiser des événements (mariage, anniversaire, séminaire, etc) dans une salle indépendante.",
+      "adresse": "2 Chemin de la Praye",
+      "implantationCommuneInsee": "60536",
+      "implantationCommuneNom": "Rhuis",
+      "distanceKm": 0,
+      "siteWeb": "https://www.aubergedumoulinderhuis.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.30984,
+      "longitude": 2.68827,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/304e4b1e-c16b-37aa-9efa-17db5cc4c7cb",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2023-09-20"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/304e4b1e-c16b-37aa-9efa-17db5cc4c7cb",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2023-09-20"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "e2d9bd2d-3e09-36e9-ad66-6c57518b7c26",
+          "url": "https://data.datatourisme.fr/28/304e4b1e-c16b-37aa-9efa-17db5cc4c7cb",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 93 60 32"
+    },
+    {
+      "idService": "osm:node/11724872640",
+      "categorie": "Mobilité",
+      "type": "borne_recharge",
+      "sousType": "Borne de recharge électrique",
+      "nom": "Freshmile SAS",
+      "adresse": "60410, Rhuis",
+      "implantationCommuneInsee": "60536",
+      "implantationCommuneNom": "Rhuis",
+      "distanceKm": 0,
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "Freshmile SAS",
+      "collecteur": "mobilite",
+      "latitude": 49.3198265,
+      "longitude": 2.6968378,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11724872640"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11724872640"
+        }
+      ]
+    },
+    {
+      "idService": "osm:node/8364979415",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "Garage Filloux",
+      "adresse": "138 Rue des Cerisiers Roussel, 60410, Rhuis",
+      "implantationCommuneInsee": "60536",
+      "implantationCommuneNom": "Rhuis",
+      "distanceKm": 0,
+      "telephone": "03 44 53 19 60",
+      "horaires": [
+        "Mo-Sa 08:00-18:00",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Sa 08:00-18:00; Su off",
+      "gestionnaire": "Commune de Rhuis",
+      "collecteur": "mobilite",
+      "latitude": 49.3127062,
+      "longitude": 2.676774,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8364979415"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8364979415"
+        }
+      ]
+    },
+    {
+      "idService": "osm:way/137994980",
+      "categorie": "Mobilité",
+      "type": "station_service",
+      "sousType": "Station-service",
+      "nom": "IDS",
+      "adresse": "60410, Rhuis",
+      "implantationCommuneInsee": "60536",
+      "implantationCommuneNom": "Rhuis",
+      "distanceKm": 0,
+      "gestionnaire": "Commune de Rhuis",
+      "collecteur": "mobilite",
+      "latitude": 49.3195795,
+      "longitude": 2.700093,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/137994980"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/137994980"
+        }
+      ]
+    },
+    {
+      "idService": "osm:way/137994819",
+      "categorie": "Mobilité",
+      "type": "station_service",
+      "sousType": "Station-service",
+      "nom": "XPO",
+      "adresse": "60410, Rhuis",
+      "implantationCommuneInsee": "60536",
+      "implantationCommuneNom": "Rhuis",
+      "distanceKm": 0,
+      "gestionnaire": "Commune de Rhuis",
+      "collecteur": "mobilite",
+      "latitude": 49.320986,
+      "longitude": 2.7006655,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/137994819"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/137994819"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60536-sirene-mobilite-88501708700010",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "KEL LAVAGES",
+      "adresse": "9 CHEMIN DES CARRIEUSES 60410 ROBERVAL",
+      "siret": "88501708700010",
+      "implantationCommuneInsee": "60541",
+      "implantationCommuneNom": "Roberval",
+      "distanceKm": 0.9,
+      "gestionnaire": "KEL LAVAGES (KEL LAVAGES)",
+      "collecteur": "mobilite",
+      "latitude": 49.295789187,
+      "longitude": 2.69369087,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40140756400012"
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88501708700010"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40140756400012"
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88501708700010"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60536-sirene-mobilite-99124233000017",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "L'ATELIER DES CARROSSERIES",
+      "adresse": "2 B CHEMIN DE FOSSE 60410 ROBERVAL",
+      "siret": "99124233000017",
+      "implantationCommuneInsee": "60541",
+      "implantationCommuneNom": "Roberval",
+      "distanceKm": 0.9,
+      "gestionnaire": "L'ATELIER DES CARROSSERIES",
+      "collecteur": "mobilite",
+      "latitude": 49.2973664749379,
+      "longitude": 2.68967820844361,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99124233000017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99124233000017"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60536-sirene-mobilite-81372078600017",
+      "categorie": "Mobilité",
+      "type": "controle_technique",
+      "sousType": "Contrôle technique",
+      "nom": "DEA CT AUTO",
+      "adresse": "ZA MORU 377 CHE DES CERISIERS ROUSSEL 60700 PONTPOINT",
+      "siret": "81372078600017",
+      "implantationCommuneInsee": "60508",
+      "implantationCommuneNom": "Pontpoint",
+      "distanceKm": 1.5,
+      "gestionnaire": "DEA CT AUTO",
+      "collecteur": "mobilite",
+      "latitude": 49.3103235,
+      "longitude": 2.6803441454,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81372078600017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81372078600017"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60536-osm-mobilite-60667-ecole-node-5352745138",
+      "categorie": "Mobilité",
+      "type": "borne_recharge",
+      "sousType": "Borne de recharge électrique",
+      "nom": "École",
+      "adresse": "60410, Verberie",
+      "implantationCommuneInsee": "60667",
+      "implantationCommuneNom": "Verberie",
+      "distanceKm": 2.2,
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "Freshmile",
+      "collecteur": "mobilite",
+      "latitude": 49.3084728,
+      "longitude": 2.7271984,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5352745138"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5352745138"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60536-sirene-sante-81866756000010",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Nicolas Gorin",
+      "adresse": "PHARMACIE DE VERBERIE 38 RUE DE LA REPUBLIQUE 60410 VERBERIE",
+      "siret": "81866756000010",
+      "implantationCommuneInsee": "60667",
+      "implantationCommuneNom": "Verberie",
+      "distanceKm": 2.3,
+      "gestionnaire": "NICOLAS GORIN",
+      "collecteur": "sante",
+      "latitude": 49.308230368,
+      "longitude": 2.7285474991,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81866756000010"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81866756000010"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60536-ameli-pharma-60667-pharmacie-de-verberie-38-rue-de-la-republique-60410-verberie",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie de Verberie",
+      "adresse": "38 RUE DE LA REPUBLIQUE, 60410, Verberie",
+      "siret": "81797343100015",
+      "implantationCommuneInsee": "60667",
+      "implantationCommuneNom": "Verberie",
+      "distanceKm": 2.3,
+      "telephone": "03 44 38 80 80",
+      "gestionnaire": "Commune de Verberie",
+      "collecteur": "sante",
+      "latitude": 49.308230368,
+      "longitude": 2.7285474991,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81797343100015"
         }
       ]
     },
@@ -74,6 +427,7 @@
       "siret": "50839079600011",
       "implantationCommuneInsee": "60667",
       "implantationCommuneNom": "Verberie",
+      "distanceKm": 2.4,
       "gestionnaire": "CABINET DU DOCTEUR SILBERBERG",
       "collecteur": "sante",
       "latitude": 49.3089154218503,
@@ -90,140 +444,110 @@
       ]
     },
     {
-      "idService": "sante-prox-60536-sirene-sante-50069750300018",
+      "idService": "sante-prox-60536-ameli-dentiste-60667-dr-arnaud-marechal-11-rue-juliette-adam-60410-verberie",
       "categorie": "Santé",
       "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Gilles Charbonnier",
-      "adresse": "48 PL GEORGES 60710 CHEVRIERES",
-      "siret": "50069750300018",
-      "implantationCommuneInsee": "60149",
-      "implantationCommuneNom": "Chevrières",
-      "gestionnaire": "GILLES CHARBONNIER",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr ARNAUD MARECHAL",
+      "adresse": "11 RUE JULIETTE ADAM, 60410, Verberie",
+      "siret": "40140756400012",
+      "implantationCommuneInsee": "60667",
+      "implantationCommuneNom": "Verberie",
+      "distanceKm": 2.4,
+      "telephone": "03 44 40 92 24",
+      "gestionnaire": "Commune de Verberie",
       "collecteur": "sante",
-      "latitude": 49.346516151,
-      "longitude": 2.6814422109,
+      "latitude": 49.3089154218503,
+      "longitude": 2.72998155772197,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50069750300018"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50069750300018"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60536-sirene-sante-89158150600013",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Daniela Jimborean",
-      "adresse": "CENTRE HOSPITALIER 8 AVENUE HENRI ADNOT 60200 COMPIEGNE",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "gestionnaire": "FEDERICO GENNUSO",
-      "collecteur": "sante",
-      "latitude": 49.3865024100972,
-      "longitude": 2.7900796788396,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89158150600013"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89158150600013"
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84490277500015"
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40140756400012"
         }
       ]
     },
     {
-      "idService": "sante-prox-60536-sirene-sante-20003465000057",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Hospitalisation a Domicile",
-      "adresse": "ZAC DE MERCIERE ZON 3 8 AVENUE HENRI ADNOT 60200 COMPIEGNE",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL COMPIEGNE NOYON (CHICN)",
-      "collecteur": "sante",
-      "latitude": 49.3865024100972,
-      "longitude": 2.7900796788396,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000057"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000057"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60536-sirene-sante-80774436200037",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Pole Prevention de la Maison de Sante Almaguil",
-      "adresse": "29 RUE CHARLES LESCOT 60700 PONT-SAINTE-MAXENCE",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "gestionnaire": "POLE PREVENTION DE LA MAISON DE SANTE ALMAGUIL",
-      "collecteur": "sante",
-      "latitude": 49.301580622591,
-      "longitude": 2.60561089975134,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200037"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200037"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60536-sirene-sante-80774436200045",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Pole Prevention de la Maison de Sante Almaguil",
-      "adresse": "4 PLACE PIERRE MENDES FRANCE 60700 PONT-SAINTE-MAXENCE",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "gestionnaire": "POLE PREVENTION DE LA MAISON DE SANTE ALMAGUIL",
-      "collecteur": "sante",
-      "latitude": 49.3013501006199,
-      "longitude": 2.60521573358218,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200045"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200045"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60536-ameli-cabinet-60667-60667-4b-pecherie",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr ANETA GONCALVES-GALAN (Médecin Généraliste)",
-      "adresse": "4B RUE DE LA PECHERIE, 60410, Verberie",
+      "idService": "poste-prox-60536-21657D-60667",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "VERBERIE CARREFOUR CONTACT LPP",
+      "adresse": "RUE JULIETTE ADAM, 60410 Verberie",
       "implantationCommuneInsee": "60667",
       "implantationCommuneNom": "Verberie",
-      "telephone": "09 70 69 00 62",
+      "distanceKm": 2.4,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 08h00 - 20h00",
+        "Mardi : 08h00 - 20h00",
+        "Mercredi : 08h00 - 20h00",
+        "Jeudi : 08h00 - 20h00",
+        "Samedi : 08h00 - 20h00",
+        "Dimanche : 09h00 - 13h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.309169393977,
+      "longitude": 2.7305150412048,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60536-osm-mobilite-60667-station-service-carrefour-contact-node-2602221152",
+      "categorie": "Mobilité",
+      "type": "station_service",
+      "sousType": "Station-service",
+      "nom": "Station service Carrefour Contact",
+      "adresse": "Rue Saint-Nicolas, 60410, Verberie",
+      "implantationCommuneInsee": "60667",
+      "implantationCommuneNom": "Verberie",
+      "distanceKm": 2.5,
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "Carrefour",
+      "collecteur": "mobilite",
+      "latitude": 49.3086215,
+      "longitude": 2.7323436,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2602221152"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2602221152"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60536-ameli-podologue-60667-anne-laure-morele-316-rue-des-remparts-60410-verberie",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Anne-Laure Morele",
+      "adresse": "316 RUE DES REMPARTS, 60410, Verberie",
+      "implantationCommuneInsee": "60667",
+      "implantationCommuneNom": "Verberie",
+      "distanceKm": 3,
       "gestionnaire": "Commune de Verberie",
       "collecteur": "sante",
       "latitude": 49.3074,
@@ -240,15 +564,16 @@
       ]
     },
     {
-      "idService": "sante-prox-60536-ameli-cabinet-60667-60667-21-saintines",
+      "idService": "sante-prox-60536-ameli-cabinet-60667-60667-4b-pecherie",
       "categorie": "Santé",
       "type": "medecin",
       "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical — Dr PHILIPPE ATTENTI (Médecin Généraliste)",
-      "adresse": "21 RUE DE SAINTINES, 60410, Verberie",
+      "nom": "Cabinet Médical — Dr ANETA GONCALVES-GALAN (Médecin Généraliste)",
+      "adresse": "4B RUE DE LA PECHERIE, 60410, Verberie",
       "implantationCommuneInsee": "60667",
       "implantationCommuneNom": "Verberie",
-      "telephone": "03 44 40 93 60",
+      "distanceKm": 3,
+      "telephone": "09 70 69 00 62",
       "gestionnaire": "Commune de Verberie",
       "collecteur": "sante",
       "latitude": 49.3074,
@@ -273,6 +598,7 @@
       "adresse": "316 RUE DES REMPARTS, 60410, Verberie",
       "implantationCommuneInsee": "60667",
       "implantationCommuneNom": "Verberie",
+      "distanceKm": 3,
       "telephone": "03 64 47 63 94",
       "gestionnaire": "Commune de Verberie",
       "collecteur": "sante",
@@ -290,39 +616,16 @@
       ]
     },
     {
-      "idService": "sante-prox-60536-sirene-sante-81797343100015",
+      "idService": "sante-prox-60536-ameli-dentiste-60667-dr-catherine-mangold-11-rue-juliette-adam-60410-verberie",
       "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Verberie",
-      "adresse": "38 RUE DE LA REPUBLIQUE 60410 VERBERIE",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr CATHERINE MANGOLD",
+      "adresse": "11 RUE JULIETTE ADAM, 60410, Verberie",
       "implantationCommuneInsee": "60667",
       "implantationCommuneNom": "Verberie",
-      "gestionnaire": "PHARMACIE DE VERBERIE",
-      "collecteur": "sante",
-      "latitude": 49.308230368,
-      "longitude": 2.7285474991,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81797343100015"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81797343100015"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60536-ameli-pharma-60667-pharmacie-de-verberie-38-rue-de-la-republique-60410-verberie",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Verberie",
-      "adresse": "38 RUE DE LA REPUBLIQUE, 60410, Verberie",
-      "implantationCommuneInsee": "60667",
-      "implantationCommuneNom": "Verberie",
-      "telephone": "03 44 38 80 80",
+      "distanceKm": 3,
+      "telephone": "06 74 39 35 96",
       "gestionnaire": "Commune de Verberie",
       "collecteur": "sante",
       "latitude": 49.3074,
@@ -339,28 +642,77 @@
       ]
     },
     {
-      "idService": "finess:600004212",
+      "idService": "sante-prox-60536-ameli-podologue-60667-flora-giacuzzo-316-rue-des-remparts-60410-verberie",
       "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Gorin",
-      "adresse": "38 Rue de la République, 60410, Rhuis",
-      "implantationCommuneInsee": "60536",
-      "implantationCommuneNom": "Rhuis",
-      "gestionnaire": "Commune de Rhuis",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Flora Giacuzzo",
+      "adresse": "316 RUE DES REMPARTS, 60410, Verberie",
+      "implantationCommuneInsee": "60667",
+      "implantationCommuneNom": "Verberie",
+      "distanceKm": 3,
+      "gestionnaire": "Commune de Verberie",
       "collecteur": "sante",
-      "latitude": 49.3034,
-      "longitude": 2.6981,
+      "latitude": 49.3074,
+      "longitude": 2.7386,
       "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
-          "type": "finess",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         }
       ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-3078829b-a022-3089-891d-cfd94c9d9adb",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "auberge",
+      "sousType": "Auberge",
+      "nom": "Chez Jako - L'Auberge du Clocher",
+      "nomCommercial": "Chez Jako - L'Auberge du Clocher",
+      "nomVerifie": true,
+      "description": "Posters de Coluche, cartes postales envoyées par des clients fidèles, bâtisse en pierre avec poutres apparentes et cheminée, ce restaurant-bar-bistrot est unique avec sa déco rétro avec nappes à carreaux. La table est à l'image de son propriétaire Jako, originaire de la région lyonnaise et de son épouse, Agnès : joviale et un brin \"canaille\". Au menu pied de cochon, tête de veau, saucisson chaud et le tartare façon Jako ! A noter : pas de wifi chez eux et c'est tant mieux ! Petit + : une belle et grande terrasse aux beaux jours",
+      "adresse": "30, rue de Flandres",
+      "implantationCommuneInsee": "60680",
+      "implantationCommuneNom": "Villeneuve-sur-Verberie",
+      "distanceKm": 3.3,
+      "siteWeb": "http://www.restaurant-chezjako.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2746167,
+      "longitude": 2.68883593,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/3078829b-a022-3089-891d-cfd94c9d9adb",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2010-04-27"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/3078829b-a022-3089-891d-cfd94c9d9adb",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2010-04-27"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "1c009f61-c993-3df0-8b3f-c2ab007be59e",
+          "url": "https://data.datatourisme.fr/28/3078829b-a022-3089-891d-cfd94c9d9adb",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 54 70 13"
     },
     {
       "idService": "sante-prox-60536-ameli-pharma-60508-pharmacie-karayan-n-547-rue-st-paterne-60700-pontpoint",
@@ -371,6 +723,7 @@
       "adresse": "547 RUE ST PATERNE, 60700, Pontpoint",
       "implantationCommuneInsee": "60508",
       "implantationCommuneNom": "Pontpoint",
+      "distanceKm": 3.5,
       "telephone": "03 44 72 04 70",
       "gestionnaire": "Commune de Pontpoint",
       "collecteur": "sante",
@@ -388,128 +741,6 @@
       ]
     },
     {
-      "idService": "sante-prox-60536-sirene-sante-45182986500273",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Clinique vétérinaire",
-      "nom": "Clinique Veterinaire des Mercieres",
-      "adresse": "PARC TERTIAIRE LA CROIX ST OUEN 40 RUE CLAUDE BOURGELAT 60610 LACROIX-SAINT-OUEN",
-      "implantationCommuneInsee": "60338",
-      "implantationCommuneNom": "Lacroix-Saint-Ouen",
-      "gestionnaire": "LES CERISIERS",
-      "collecteur": "sante",
-      "latitude": 49.380326064,
-      "longitude": 2.7864203838,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986500273"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45182986500273"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60536-sirene-sante-89244600600017",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "SELARL Veterinaires de Royallieu",
-      "adresse": "32 RUE DE SENLIS 60200 COMPIEGNE",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "gestionnaire": "SELARL VETERINAIRES DE ROYALLIEU",
-      "collecteur": "sante",
-      "latitude": 49.395035928,
-      "longitude": 2.8033509384,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89244600600017"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89244600600017"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-60536-brigade-de-gendarmerie-brenouille-60102",
-      "categorie": "Gendarmerie & police",
-      "type": "gendarmerie",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Brenouille",
-      "adresse": "1 rue de la Planchette 60870 Brenouille",
-      "implantationCommuneInsee": "60102",
-      "implantationCommuneNom": "Brenouille",
-      "telephone": "03 44 27 34 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "collecteur": "gendarmerie",
-      "latitude": 49.3073,
-      "longitude": 2.5506,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-60536-brigade-de-gendarmerie-pont-sainte-maxence-60509",
-      "categorie": "Gendarmerie & police",
-      "type": "gendarmerie",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Pont-Sainte-Maxence",
-      "adresse": "223 rue Charles Frigaux 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 31 71 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "collecteur": "gendarmerie",
-      "latitude": 49.308,
-      "longitude": 2.6151,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-60536-police-municipale-pont-sainte-maxence-60509",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Pont-Sainte-Maxence",
-      "adresse": "2 quai Auguste-Deschamps 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 72 07 17",
-      "collecteur": "gendarmerie",
-      "latitude": 49.308,
-      "longitude": 2.6151,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
       "idService": "secu-prox-60536-police-municipale-pontpoint-60508",
       "categorie": "Gendarmerie & police",
       "type": "police",
@@ -518,6 +749,7 @@
       "adresse": "984 rue Saint-Gervais 60700 Pontpoint",
       "implantationCommuneInsee": "60508",
       "implantationCommuneNom": "Pontpoint",
+      "distanceKm": 3.5,
       "telephone": "06 74 69 82 13",
       "collecteur": "gendarmerie",
       "latitude": 49.3006,
@@ -534,130 +766,117 @@
       ]
     },
     {
-      "idService": "poste-prox-60536-11260A-60562",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Sacy-le-Grand",
-      "adresse": "88 RUE GAMBETTA, 60700 Sacy-le-Grand",
-      "implantationCommuneInsee": "60562",
-      "implantationCommuneNom": "Sacy-le-Grand",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Mardi : 09h00 - 12h00",
-        "Mercredi : 15h00 - 18h00",
-        "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
-      ],
-      "gestionnaire": "Commune de Sacy-le-Grand",
-      "collecteur": "laposte",
-      "latitude": 49.352654562,
-      "longitude": 2.5472648221,
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-a230a6c7-e952-3b2d-a3a5-249ad6cae06d",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Chateau Le Quesnoy",
+      "nomCommercial": "Chateau Le Quesnoy",
+      "nomVerifie": true,
+      "description": "Maison d’hôtes avec 5 chambres dans un parc de 11 ha. Charme ancien et décoration soignée. Idéal séjour nature et détente.",
+      "adresse": "1800 lieu dit le Quesnoy",
+      "implantationCommuneInsee": "60318",
+      "implantationCommuneNom": "Houdancourt",
+      "distanceKm": 3.6,
+      "siteWeb": "http://www.chateaulequesnoy.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.3295076,
+      "longitude": 2.66845465,
       "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/a230a6c7-e952-3b2d-a3a5-249ad6cae06d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2017-07-04"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/a230a6c7-e952-3b2d-a3a5-249ad6cae06d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2017-07-04"
         }
       ]
     },
     {
-      "idService": "poste-prox-60536-11156A-60154",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "CINQUEUX BP",
-      "adresse": "5 RUE DE L IMAGE, 60940 Cinqueux",
-      "implantationCommuneInsee": "60154",
-      "implantationCommuneNom": "Cinqueux",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Mardi : 14h00 - 17h00",
-        "Mercredi : 14h00 - 17h00",
-        "Jeudi : 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.319595,
-      "longitude": 2.526777,
+      "idService": "mobilite-prox-60536-osm-mobilite-60149-chevrieres-node-9805725591",
+      "categorie": "Mobilité",
+      "type": "gare",
+      "sousType": "Gare / Halte ferroviaire",
+      "nom": "Chevrières",
+      "adresse": "60710, Chevrières",
+      "implantationCommuneInsee": "60149",
+      "implantationCommuneNom": "Chevrières",
+      "distanceKm": 3.9,
+      "gestionnaire": "SNCF Gares & Connexions",
+      "collecteur": "mobilite",
+      "latitude": 49.3373089,
+      "longitude": 2.6828221,
       "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9805725591"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9805725591"
         }
       ]
     },
     {
-      "idService": "poste-prox-60536-11247A-60509",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "PONT STE MAXENCE BP",
-      "adresse": "1 ALLEE RENE BLANCHON, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Lundi : 09h00 - 12h30 / 14h00 - 17h30",
-        "Mardi : 09h00 - 12h30 / 14h00 - 17h30",
-        "Mercredi : 09h00 - 12h30 / 14h00 - 17h30",
-        "Jeudi : 09h00 - 12h30",
-        "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
-      ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.296480770954,
-      "longitude": 2.5976694474186,
+      "idService": "mobilite-prox-60536-sirene-mobilite-50797188500029",
+      "categorie": "Mobilité",
+      "type": "controle_technique",
+      "sousType": "Contrôle technique",
+      "nom": "AUTO CONTROL VERBERIE",
+      "adresse": "7 ROUTE DE COMPIEGNE 60410 VERBERIE",
+      "siret": "50797188500029",
+      "implantationCommuneInsee": "60667",
+      "implantationCommuneNom": "Verberie",
+      "distanceKm": 4,
+      "gestionnaire": "BCTVL (AUTO-CONTROL)",
+      "collecteur": "mobilite",
+      "latitude": 49.322208168,
+      "longitude": 2.7458889099,
       "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50797188500029"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50797188500029"
         }
       ]
     },
     {
-      "idService": "poste-prox-60536-22514D-60509",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "PONT STE MAXENCE E.LECLERC LPP",
-      "adresse": "AVENUE D AUVELAIS, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Lundi : 08h30 - 20h00",
-        "Mardi : 08h30 - 20h00",
-        "Mercredi : 08h30 - 20h00",
-        "Jeudi : 08h30 - 20h00",
-        "Samedi : 08h30 - 20h30",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
-      ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.31089796558,
-      "longitude": 2.6058366997468,
+      "idService": "mobilite-prox-60536-sirene-mobilite-41228073722272",
+      "categorie": "Mobilité",
+      "type": "gare",
+      "sousType": "Gare / Halte ferroviaire",
+      "nom": "SNCF RESEAU",
+      "adresse": "216 ROUTE DE SAINT-SAUVEUR 60410 VERBERIE",
+      "siret": "41228073722272",
+      "implantationCommuneInsee": "60667",
+      "implantationCommuneNom": "Verberie",
+      "distanceKm": 4.1,
+      "gestionnaire": "SNCF RESEAU",
+      "collecteur": "mobilite",
+      "latitude": 49.3203739477005,
+      "longitude": 2.7490387477958,
       "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41228073722272"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41228073722272"
         }
       ]
     },
@@ -669,6 +888,7 @@
       "adresse": "812 RUE SAINT GERVAIS, 60700 Pontpoint",
       "implantationCommuneInsee": "60508",
       "implantationCommuneNom": "Pontpoint",
+      "distanceKm": 4.3,
       "telephone": "3631",
       "siteWeb": "https://www.laposte.fr/",
       "horaires": [
@@ -677,7 +897,7 @@
         "Jeudi : 08h00 - 20h00",
         "Samedi : 08h00 - 20h00",
         "Dimanche : 09h00 - 19h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+        "Fermeture exceptionnelle : vendredi 01/01/2027"
       ],
       "gestionnaire": "La Poste",
       "collecteur": "laposte",
@@ -695,113 +915,15 @@
       ]
     },
     {
-      "idService": "poste-prox-60536-11256A-60539",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "RIEUX BP",
-      "adresse": "1 RUE JEAN MAUGUET, 60870 Rieux",
-      "implantationCommuneInsee": "60539",
-      "implantationCommuneNom": "Rieux",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Lundi : 09h00 - 12h00",
-        "Mardi : 09h00 - 12h00",
-        "Mercredi : 09h00 - 12h00",
-        "Jeudi : 09h00 - 12h00",
-        "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
-      ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.300539,
-      "longitude": 2.51573,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60536-21657D-60667",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "VERBERIE CARREFOUR CONTACT LPP",
-      "adresse": "RUE JULIETTE ADAM, 60410 Verberie",
-      "implantationCommuneInsee": "60667",
-      "implantationCommuneNom": "Verberie",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Lundi : 08h00 - 20h00",
-        "Mardi : 08h00 - 20h00",
-        "Mercredi : 08h00 - 20h00",
-        "Jeudi : 08h00 - 20h00",
-        "Samedi : 08h00 - 20h00",
-        "Dimanche : 09h00 - 13h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
-      ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.309169393977,
-      "longitude": 2.7305150412048,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60536-11293A-60670",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "VERNEUIL EN HALATTE BP",
-      "adresse": "5 PLACE DE PIEGARO, 60550 Verneuil-en-Halatte",
-      "implantationCommuneInsee": "60670",
-      "implantationCommuneNom": "Verneuil-en-Halatte",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Lundi : 14h00 - 17h00",
-        "Mercredi : 14h00 - 17h00",
-        "Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
-      ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.273704965,
-      "longitude": 2.5164613406,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-60536-decheterie-de-chevrieres-60149",
+      "idService": "decheterie-prox-60536-decheterie-de-longueil-sainte-marie-60369",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Chevrières",
-      "adresse": "60710 Chevrières",
-      "implantationCommuneInsee": "60149",
-      "implantationCommuneNom": "Chevrières",
+      "nom": "Déchèterie de Longueil-Sainte-Marie",
+      "adresse": "60126 Longueil-Sainte-Marie",
+      "implantationCommuneInsee": "60369",
+      "implantationCommuneNom": "Longueil-Sainte-Marie",
+      "distanceKm": 4.4,
       "gestionnaire": "CC de la Plaine d'Estrées",
       "collecteur": "decheteries",
       "latitude": 49.342731,
@@ -818,38 +940,923 @@
       ]
     },
     {
-      "idService": "decheterie-prox-60536-decheterie-de-longueil-sainte-marie-60369",
+      "idService": "decheterie-prox-60536-dechetterie-de-verberie-60667",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchèterie de Longueil-Sainte-Marie",
-      "adresse": "60126 Longueil-Sainte-Marie",
-      "implantationCommuneInsee": "60369",
-      "implantationCommuneNom": "Longueil-Sainte-Marie",
-      "gestionnaire": "CC de la Plaine d'Estrées",
+      "nom": "Déchetterie de Verberie",
+      "adresse": "Rte De saint sauveur, 60410 VERBERIE",
+      "implantationCommuneInsee": "60667",
+      "implantationCommuneNom": "Verberie",
+      "distanceKm": 4.8,
+      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-verberie/",
+      "horaires": [
+        "Mo off",
+        "Tu-Sa 09:00-12:00,14:00-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "Syndicat Mixte du Département de l'Oise",
       "collecteur": "decheteries",
-      "latitude": 49.353441,
-      "longitude": 2.700762,
+      "latitude": 49.320011,
+      "longitude": 2.75853,
       "source": {
         "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7866264086"
+        "url": "https://www.openstreetmap.org/way/243697409"
       },
       "sources": [
         {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/7866264086"
+          "url": "https://www.openstreetmap.org/way/243697409"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
     {
-      "idService": "decheterie-prox-60536-dechetterie-de-brenouille-60102",
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-6a49d383-9e31-3420-8cc8-3a7e0b2daabb",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Cabanes des Grands Chênes – Coucoo Cabanes",
+      "nomCommercial": "Cabanes des Grands Chênes – Coucoo Cabanes",
+      "nomVerifie": true,
+      "description": "Au cœur d'un magnifique domaine de verdure, nous vous invitons à découvrir les Cabanes des Grands Chênes (Coucoo Cabanes) à 50 min seulement au Nord de Paris (Oise). Dans l'un de ces 25 nids perchés entre 7 et 13 mètres du sol dans les branches de chênes centenaires, vous vivrez l'expérience du luxe à l'état sauvage ! Vous serez surpris par le confort de ces cabanes équipées d'eau, d'électricité, de salle de bain et certaines de bains nordiques écologiques à 8 mètres de hauteur ! Une aventure inoubliable à vivre en amoureux en famille ou entre amis ! Boutique : Boutique de produits locaux gourmands, à boire, artisanaux. Ouvert à la clientèle extérieure 7j/7 pendant la période d’ouverture des cabanes de mars à novembre. Espace bien-être : Espace spa accueillant 2 salles massage duo. Massages et soins à la carte : prénatal, 4 mains, à la bougie, au bambou, signature relaxant… Ouvert à la clientèle extérieure 7j/7 pendant la période d’ouverture des cabanes de mars à novembre.",
+      "adresse": "Rue Jean Cocteau",
+      "implantationCommuneInsee": "60525",
+      "implantationCommuneNom": "Raray",
+      "distanceKm": 4.8,
+      "siteWeb": "http://www.cabanesdesgrandschenes.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.26191,
+      "longitude": 2.71577,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/6a49d383-9e31-3420-8cc8-3a7e0b2daabb",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2024-01-30"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/6a49d383-9e31-3420-8cc8-3a7e0b2daabb",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2024-01-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "d36abc37-05b6-304b-b529-de25347c2bac",
+          "url": "https://data.datatourisme.fr/28/6a49d383-9e31-3420-8cc8-3a7e0b2daabb",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 58 39 08"
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-0666b0e4-38c0-3657-a62c-2c4e0e333346",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Meublé tourisme à Chevrières",
+      "nomCommercial": "Meublé tourisme à Chevrières",
+      "nomVerifie": true,
+      "description": "Petit cottage indépendant de +200 ans complétement rénové avec jardin.",
+      "adresse": "57 Rue de Compiègne",
+      "implantationCommuneInsee": "60149",
+      "implantationCommuneNom": "Chevrières",
+      "distanceKm": 5,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.3471086,
+      "longitude": 2.6822853,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/0666b0e4-38c0-3657-a62c-2c4e0e333346",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-12-08"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/0666b0e4-38c0-3657-a62c-2c4e0e333346",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-12-08"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-8f6f6e85-af48-3342-84fe-cc15dbbde1d4",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Le Refuge de Saintines",
+      "nomCommercial": "Le Refuge de Saintines",
+      "raisonSociale": "MARCEAU HUART (LE REFUGE DE SAINTINES)",
+      "nomVerifie": true,
+      "description": "Identifiants envoyés le 13.10.2025",
+      "adresse": "80 Impasse du Lavoir",
+      "siret": "97756757700027",
+      "implantationCommuneInsee": "60578",
+      "implantationCommuneNom": "Saintines",
+      "distanceKm": 5.5,
+      "siteWeb": "https://gite-refugedesaintines.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.3051387,
+      "longitude": 2.773758,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/8f6f6e85-af48-3342-84fe-cc15dbbde1d4",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-10-13"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/8f6f6e85-af48-3342-84fe-cc15dbbde1d4",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-10-13"
+        },
+        {
+          "type": "sirene",
+          "id": "97756757700027",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/97756757700027",
+          "dateConsultation": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-85dea4b4-9311-3b93-8e98-93723c52f8dd",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Le Chalet du Hibou",
+      "nomCommercial": "Le Chalet du Hibou",
+      "nomVerifie": true,
+      "description": "Chalet indépendant de plain-pied avec terrasse couverte, jardin, parking clos et wifi. Cuisine équipée, chambre et canapé convertible. Cadre calme.",
+      "adresse": "646 rue de la Liberté",
+      "implantationCommuneInsee": "60068",
+      "implantationCommuneNom": "Béthisy-Saint-Pierre",
+      "distanceKm": 5.8,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.3130489,
+      "longitude": 2.77730173,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/85dea4b4-9311-3b93-8e98-93723c52f8dd",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2021-05-05"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/85dea4b4-9311-3b93-8e98-93723c52f8dd",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2021-05-05"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60536-brigade-de-gendarmerie-pont-sainte-maxence-60509",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Pont-Sainte-Maxence",
+      "adresse": "223 rue Charles Frigaux 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 6,
+      "telephone": "03 44 31 71 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.308,
+      "longitude": 2.6151,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60536-france-services-pont-sainte-maxence-60509",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Pont-Sainte-Maxence",
+      "adresse": "51 rue Charles-Lescot Bus France services 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 6,
+      "telephone": "03 44 61 55 12",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mercredi : 09h30 - 12h30 / 14h00 - 17h15",
+        "Jeudi : 09h30 - 12h30 / 14h00 - 17h30",
+        "Vendredi : 09h00 - 12h30"
+      ],
+      "gestionnaire": "Commune de Pont-Sainte-Maxence",
+      "collecteur": "france-services",
+      "latitude": 49.308,
+      "longitude": 2.6151,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60597-giromes-livres-node-8259362706",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Giromes'livres",
+      "adresse": "60320, Saint-Sauveur",
+      "implantationCommuneInsee": "60597",
+      "implantationCommuneNom": "Saint-Sauveur",
+      "distanceKm": 6.3,
+      "gestionnaire": "Commune de Saint-Sauveur",
+      "collecteur": "culture",
+      "latitude": 49.3171041,
+      "longitude": 2.7824892,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8259362706"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8259362706"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60536-osm-mobilite-60369-coccinelle-node-7335611084",
+      "categorie": "Mobilité",
+      "type": "station_service",
+      "sousType": "Station-service",
+      "nom": "Coccinelle",
+      "adresse": "60126, Longueil-Sainte-Marie",
+      "implantationCommuneInsee": "60369",
+      "implantationCommuneNom": "Longueil-Sainte-Marie",
+      "distanceKm": 6.4,
+      "gestionnaire": "Commune de Longueil-Sainte-Marie",
+      "collecteur": "mobilite",
+      "latitude": 49.3590805,
+      "longitude": 2.7175846,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7335611084"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7335611084"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60536-sirene-sante-80774436200037",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Pole Prevention de la Maison de Sante Almaguil",
+      "adresse": "29 RUE CHARLES LESCOT 60700 PONT-SAINTE-MAXENCE",
+      "siret": "80774436200037",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 6.7,
+      "gestionnaire": "POLE PREVENTION DE LA MAISON DE SANTE ALMAGUIL",
+      "collecteur": "sante",
+      "latitude": 49.301580622591,
+      "longitude": 2.60561089975134,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200037"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200037"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200045"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60536-22514D-60509",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "PONT STE MAXENCE E.LECLERC LPP",
+      "adresse": "AVENUE D AUVELAIS, 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 6.7,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 08h30 - 20h00",
+        "Mardi : 08h30 - 20h00",
+        "Mercredi : 08h30 - 20h00",
+        "Jeudi : 08h30 - 20h00",
+        "Samedi : 08h30 - 20h30",
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.31089796558,
+      "longitude": 2.6058366997468,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-acdbfa46-e6e9-3b74-b543-eeae597f0a36",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Domaine de l'Orangerie",
+      "nomCommercial": "Domaine de l'Orangerie",
+      "nomVerifie": true,
+      "description": "L'ancienne orangerie du château de Villette entourée d’arbres plusieurs fois centenaire est un lieu idéal pour vos séminaires, anniversaires, mariages ou repas de groupe à partir de 15 personnes. Avec une salle de 200 m² et une terrasse. L’établissement peut accueillir 120 personnes en banquet et 250 personnes en cocktail extérieur. Location du domaine du vendredi soir au dimanche.",
+      "adresse": "impasse du château",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 6.7,
+      "siteWeb": "https://www.lorangeriedevillette.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.3011357,
+      "longitude": 2.605709,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/acdbfa46-e6e9-3b74-b543-eeae597f0a36",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2017-12-19"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/acdbfa46-e6e9-3b74-b543-eeae597f0a36",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2017-12-19"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "16036dd2-ad90-3fe6-9649-34f5cfbcfd1f",
+          "url": "https://data.datatourisme.fr/28/acdbfa46-e6e9-3b74-b543-eeae597f0a36",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "07 66 15 80 98"
+    },
+    {
+      "idService": "mobilite-prox-60536-osm-mobilite-60509-freshmile-node-12108068999",
+      "categorie": "Mobilité",
+      "type": "borne_recharge",
+      "sousType": "Borne de recharge électrique",
+      "nom": "freshmile",
+      "adresse": "60700, Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 6.7,
+      "gestionnaire": "freshmile",
+      "collecteur": "mobilite",
+      "latitude": 49.3183911,
+      "longitude": 2.6088615,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12108068999"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12108068999"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60509-la-manekine-way-141436792",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "La Manekine",
+      "adresse": "60700, Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 6.9,
+      "gestionnaire": "Commune de Pont-Sainte-Maxence",
+      "collecteur": "culture",
+      "latitude": 49.3006719,
+      "longitude": 2.6024267,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/141436792"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/141436792"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60509-le-palace-way-141437036",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Le Palace",
+      "adresse": "1 Rue des Pêcheurs, 60700, Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 6.9,
+      "telephone": "03 44 72 28 11",
+      "siteWeb": "https://www.cinepont.fr",
+      "gestionnaire": "Commune de Pont-Sainte-Maxence",
+      "collecteur": "culture",
+      "latitude": 49.3022075,
+      "longitude": 2.603553,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/141437036"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/141437036"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-8af3898b-a160-3a83-8e67-d3b4121fdb9a",
+      "categorie": "Tourisme",
+      "family": "information",
+      "type": "office_tourisme",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme des Pays d'Oise et d'Halatte",
+      "nomCommercial": "Office de Tourisme des Pays d'Oise et d'Halatte",
+      "raisonSociale": "OFFICE TOURISME-SYNDICAT D'INITIATIVE",
+      "nomVerifie": true,
+      "adresse": "18 rue Boilet BP 40139",
+      "siret": "31138300400026",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 7,
+      "siteWeb": "https://www.oisehalatte-tourisme.eu/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.3002071,
+      "longitude": 2.6021232,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/8af3898b-a160-3a83-8e67-d3b4121fdb9a",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-09-18"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/8af3898b-a160-3a83-8e67-d3b4121fdb9a",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-09-18"
+        },
+        {
+          "type": "sirene",
+          "id": "31138300400026",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31138300400026",
+          "dateConsultation": "2026-12-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "8520c31c-d480-31c7-88cb-07e93de91cd9",
+          "url": "https://data.datatourisme.fr/28/8af3898b-a160-3a83-8e67-d3b4121fdb9a",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 72 35 90"
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60509-bibliotheque-reine-philiberte-way-141442020",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Reine-Philiberte",
+      "adresse": "5 Rue Théophile Richard, 60700, Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 7.1,
+      "gestionnaire": "Commune de Pont-Sainte-Maxence",
+      "collecteur": "culture",
+      "latitude": 49.300524,
+      "longitude": 2.6008055,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/141442020"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/141442020"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60536-11247A-60509",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "PONT STE MAXENCE BP",
+      "adresse": "1 ALLEE RENE BLANCHON, 60700 Pont-Sainte-Maxence",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 7.3,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 12h30 / 14h00 - 17h30",
+        "Mardi : 09h00 - 12h30 / 14h00 - 17h30",
+        "Mercredi : 09h00 - 12h30 / 14h00 - 17h30",
+        "Jeudi : 09h00 - 12h30",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.296480770954,
+      "longitude": 2.5976694474186,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-beb2e7b8-ce32-353d-830d-64c4f61f15ac",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "auberge",
+      "sousType": "Auberge",
+      "nom": "Auberge du Bac",
+      "nomCommercial": "Auberge du Bac",
+      "nomVerifie": true,
+      "description": "L'Auberge du Bac est un restaurant traditionnel situé au bord de l'Oise à Lacroix-Saint-Ouen. Nous vous proposons une carte de saison conçue à partir de produits de saison, ainsi qu'un menu du marché évoluant toutes les trois semaines ! Votre restaurant à Lacroix-Saint-Ouen, dispose d'une très jolie terrasse au bord de l'Oise mais également côté jardin. Nous sommes équipés pour recevoir vos bébés de chaises hautes. Nous mettons également à votre disposition une connexion wi-fi gratuite. Fermeture annuelle - Le Jeudi 29 Mai 2025 - Du Samedi 02 Aout 2025 au Mardi 26 Aout 2025 - Ouverture le Mercredi 27 Aout 2025",
+      "adresse": "1, quai d'Estienne d'Orves",
+      "implantationCommuneInsee": "60338",
+      "implantationCommuneNom": "Lacroix-Saint-Ouen",
+      "distanceKm": 7.4,
+      "siteWeb": "https://www.restaurant-aubergedubac.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.352483,
+      "longitude": 2.76760413,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/beb2e7b8-ce32-353d-830d-64c4f61f15ac",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2002-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/beb2e7b8-ce32-353d-830d-64c4f61f15ac",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2002-08-28"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "ffe817e3-6778-3e6d-b6cf-4d939b6cd255",
+          "url": "https://data.datatourisme.fr/28/beb2e7b8-ce32-353d-830d-64c4f61f15ac",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 41 20 01"
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-649e76a1-bedb-3ef3-b3e7-e96c9088db7d",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "auberge",
+      "sousType": "Auberge",
+      "nom": "Auberge de la Vieille Ferme",
+      "nomCommercial": "Auberge de la Vieille Ferme",
+      "raisonSociale": "AUBERGE DE LA VIEILLE FERME",
+      "nomVerifie": true,
+      "description": "Pour passer une heure en entretien, se donner rendez-vous pour une réunion, ou en séminaire, nous mettons à votre disposition une salle privée. La salle dispose d’un écran et d’un vidéoprojecteur, d’un paperboard et du wifi. Nous vous offrons la possibilité de compléter votre réunion / séminaire par un petit-déjeuner, pause-café, déjeuner ou dîner. La salle peut accueillir jusqu'à 16 personnes maximum.",
+      "adresse": "58 Rue de la République",
+      "siret": "50339793700015",
+      "implantationCommuneInsee": "60402",
+      "implantationCommuneNom": "Le Meux",
+      "distanceKm": 7.7,
+      "siteWeb": "https://www.hotel-restaurant-oise.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.36494,
+      "longitude": 2.74558,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/649e76a1-bedb-3ef3-b3e7-e96c9088db7d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2024-06-05"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/649e76a1-bedb-3ef3-b3e7-e96c9088db7d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2024-06-05"
+        },
+        {
+          "type": "sirene",
+          "id": "50339793700015",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50339793700015",
+          "dateConsultation": "2026-12-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "901e9ca4-520c-3750-b83a-3cfd20abd38b",
+          "url": "https://data.datatourisme.fr/28/649e76a1-bedb-3ef3-b3e7-e96c9088db7d",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 41 58 54"
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60587-mediatheque-node-8927578896",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque",
+      "adresse": "Place des Tilleuls, 60700, Saint-Martin-Longueau",
+      "implantationCommuneInsee": "60587",
+      "implantationCommuneNom": "Saint-Martin-Longueau",
+      "distanceKm": 8,
+      "telephone": "03 44 29 94 27",
+      "horaires": [
+        "Tu 16:00-18:30",
+        "We 10:00-12:00,14:00-18:00",
+        "Th 15:00-18:00",
+        "Fr 16:00-18:00",
+        "Sa 10:00-13:00",
+        "SH Tu 10:00-12:00,14:00-18:30",
+        "SH Th 14:00-18:00",
+        "SH Fr 10:00-12:00,16:00-18:00"
+      ],
+      "horairesTexte": "Tu 16:00-18:30; We 10:00-12:00,14:00-18:00; Th 15:00-18:00; Fr 16:00-18:00; Sa 10:00-13:00; SH Tu 10:00-12:00,14:00-18:30; SH Th 14:00-18:00; SH Fr 10:00-12:00,16:00-18:00",
+      "gestionnaire": "Commune de Saint-Martin-Longueau",
+      "collecteur": "culture",
+      "latitude": 49.3416604,
+      "longitude": 2.6047911,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/8927578896"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7384472592"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8927578896"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-f698eaf6-5813-3052-9407-558c63a78e5a",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Gîte Le Meux",
+      "nomCommercial": "Gîte l'Ormeau",
+      "nomVerifie": true,
+      "description": "À 70 km au nord de Paris et à 7 km de Compiègne se trouve le Gîte Le Meux. Un gîte de 75m² pour 4/5 personnes, situé dans une dépendance de la fermette, au calme, dans un village avec tous commerces. Comprend 2 chambres, cuisine équipée ouverte sur le séjour / Cour fermée et jardinet fleuri. Tout confort, ce paisible gîte vous offre un moment de détente et de tranquillité assuré au sein de son harmonieuse bâtisse.",
+      "adresse": "30 Rue du Colonel Fabien",
+      "implantationCommuneInsee": "60402",
+      "implantationCommuneNom": "Le Meux",
+      "distanceKm": 8.1,
+      "siteWeb": "http://www.gitelemeux.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.36922,
+      "longitude": 2.74561,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/f698eaf6-5813-3052-9407-558c63a78e5a",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2013-07-31"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/f698eaf6-5813-3052-9407-558c63a78e5a",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2013-07-31"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-bd7f298f-8911-3020-a31c-65ab2b1711c5",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "auberge",
+      "sousType": "Auberge",
+      "nom": "Auberge des 3 Canards",
+      "nomCommercial": "Auberge des 3 Canards",
+      "nomVerifie": true,
+      "description": "L'Auberge des trois canards, restaurant gastronomique situé au coeur d'un charmant village près de Senlis, vous propose une sélection de plats qui réveilleront vos papilles dans un cadre chaleureux. Le restaurant dispose d'une terrasse ombragée l'été.",
+      "adresse": "3 place de l'Eglise",
+      "implantationCommuneInsee": "60682",
+      "implantationCommuneNom": "Villers-Saint-Frambourg-Ognon",
+      "distanceKm": 8.4,
+      "siteWeb": "http://www.troiscanards.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2362785,
+      "longitude": 2.6445676,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/bd7f298f-8911-3020-a31c-65ab2b1711c5",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2008-07-10"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/bd7f298f-8911-3020-a31c-65ab2b1711c5",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2008-07-10"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "41158e5b-6c98-3790-95da-08d85d998bcd",
+          "url": "https://data.datatourisme.fr/28/bd7f298f-8911-3020-a31c-65ab2b1711c5",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 54 33 68"
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60338-espace-culturel-marcel-herve-et-mediatheque-way-1188934140",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Espace Culturel Marcel Hervé et Médiathéque",
+      "adresse": "63 Rue Nationale, 60610, Lacroix-Saint-Ouen",
+      "implantationCommuneInsee": "60338",
+      "implantationCommuneNom": "Lacroix-Saint-Ouen",
+      "distanceKm": 8.6,
+      "telephone": "03 44 23 15 13",
+      "horaires": [
+        "Mo off",
+        "Tu 14:00-17:30",
+        "We 10:00-12:00,14:00-18:30",
+        "Th,Fr 14:00-17:30",
+        "Sa 10:00-12:00,14:00-18:00",
+        "Su off"
+      ],
+      "horairesTexte": "Mo off; Tu 14:00-17:30; We 10:00-12:00,14:00-18:30; Th,Fr 14:00-17:30; Sa 10:00-12:00,14:00-18:00; Su off",
+      "gestionnaire": "Commune de Lacroix-Saint-Ouen",
+      "collecteur": "culture",
+      "latitude": 49.3550735,
+      "longitude": 2.7863467,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1188934140"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1188934140"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-60536-decheterie-de-brenouille-60102",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Brenouille",
+      "adresse": "All Des artisans Zi de pont sainte maxence brenouille, 60870 BRENOUILLE",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "distanceKm": 8.8,
+      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
+      "collecteur": "decheteries",
+      "latitude": 49.3064,
+      "longitude": 2.57726,
+      "source": {
+        "type": "ademe_sinoe",
+        "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+      },
+      "sources": [
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-60536-dechetterie-de-brenouille-60006",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
       "nom": "Déchetterie de Brenouille",
-      "adresse": "Allée des Artisans, 60870 Brenouille",
-      "implantationCommuneInsee": "60102",
-      "implantationCommuneNom": "Brenouille",
+      "adresse": "Allée des Artisans, 60700 Les Ageux",
+      "implantationCommuneInsee": "60006",
+      "implantationCommuneNom": "Les Ageux",
+      "distanceKm": 8.8,
       "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-brenouille/",
       "horaires": [
         "Mo off",
@@ -874,304 +1881,361 @@
       ]
     },
     {
-      "idService": "decheterie-prox-60536-dechetterie-de-verberie-60667",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Verberie",
-      "adresse": "60410 Verberie",
-      "implantationCommuneInsee": "60667",
-      "implantationCommuneNom": "Verberie",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-verberie/",
-      "horaires": [
-        "Mo off",
-        "Tu-Sa 09:00-12:00,14:00-18:00",
-        "Su 09:00-12:00",
-        "PH off"
-      ],
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "Syndicat Mixte du Département de l'Oise",
-      "collecteur": "decheteries",
-      "latitude": 49.320011,
-      "longitude": 2.75853,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/243697409"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/243697409"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-60536-espace-dagobert-60667",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Théâtre",
-      "nom": "Espace Dagobert",
-      "adresse": "60410 Verberie",
-      "implantationCommuneInsee": "60667",
-      "implantationCommuneNom": "Verberie",
-      "collecteur": "culture",
-      "latitude": 49.308105,
-      "longitude": 2.717278,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4996276476"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/4996276476"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-60536-giromes-livres-60597",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Giromes'livres",
-      "adresse": "60320 Saint-Sauveur",
-      "implantationCommuneInsee": "60597",
-      "implantationCommuneNom": "Saint-Sauveur",
-      "collecteur": "culture",
-      "latitude": 49.317104,
-      "longitude": 2.782489,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8259362706"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8259362706"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-60536-le-palace-60509",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Cinéma",
-      "nom": "Le Palace",
-      "adresse": "1 Rue des Pêcheurs, 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 72 28 11",
-      "siteWeb": "https://www.cinepont.fr",
-      "collecteur": "culture",
-      "latitude": 49.302208,
-      "longitude": 2.603553,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/141437036"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/141437036"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-60536-mediatheque-60369",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Médiathèque",
-      "adresse": "60126 Longueil-Sainte-Marie",
-      "implantationCommuneInsee": "60369",
-      "implantationCommuneNom": "Longueil-Sainte-Marie",
-      "horaires": [
-        "We,Fr,Sa"
-      ],
-      "horairesTexte": "We,Fr,Sa",
-      "collecteur": "culture",
-      "latitude": 49.356889,
-      "longitude": 2.718174,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7384472592"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/7384472592"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-60536-60525-cabanes-des-grands-chenes-coucoo-cabanes-394",
-      "categorie": "Tourisme",
-      "type": "camping",
-      "sousType": "Camping",
-      "nom": "Cabanes des Grands Chênes – Coucoo Cabanes",
-      "adresse": "Rue Jean Cocteau, 60810 Raray",
-      "implantationCommuneInsee": "60525",
-      "implantationCommuneNom": "Raray",
-      "siteWeb": "http://www.cabanesdesgrandschenes.com/",
-      "collecteur": "tourisme",
-      "latitude": 49.26191,
-      "longitude": 2.71577,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-60536-60562-camping-de-la-frette-790",
-      "categorie": "Tourisme",
-      "type": "camping",
-      "sousType": "Camping",
-      "nom": "Camping de la Frette",
-      "adresse": "741 RUE DE LABRUYERE, 60700 Sacy-le-Grand",
-      "implantationCommuneInsee": "60562",
-      "implantationCommuneNom": "Sacy-le-Grand",
-      "collecteur": "tourisme",
-      "latitude": 49.352729205,
-      "longitude": 2.5269912662,
+      "idService": "mobilite-prox-60536-sirene-mobilite-52722098200088",
+      "categorie": "Mobilité",
+      "type": "station_bus",
+      "sousType": "Gare routière / Arrêt car",
+      "nom": "KEOLIS OISE",
+      "adresse": "ZI DU PONT DE BRENOUILLE RUE DU CORROY 60870 BRENOUILLE",
+      "siret": "52722098200088",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "distanceKm": 9.1,
+      "gestionnaire": "KEOLIS OISE (SATA)",
+      "collecteur": "mobilite",
+      "latitude": 49.3036996461972,
+      "longitude": 2.57315861224793,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53452482200036"
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52722098200088"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53452482200036"
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52722098200088"
         }
       ]
     },
     {
-      "idService": "tourisme-prox-60536-60667-hotel-d-aramont-823",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Hôtel",
-      "nom": "Hôtel d'Aramont",
-      "adresse": "11 Rue Saint-Pierre, 60410 Verberie",
-      "implantationCommuneInsee": "60667",
-      "implantationCommuneNom": "Verberie",
-      "telephone": "03 44 40 63 29",
-      "siteWeb": "https://auberge-aramont.eatbu.com",
-      "horairesTexte": "Lundi–Samedi 07h00–00h00",
-      "collecteur": "tourisme",
-      "latitude": 49.3100268,
-      "longitude": 2.727526,
+      "idService": "mobilite-prox-60536-sirene-mobilite-92259774500012",
+      "categorie": "Mobilité",
+      "type": "station_bus",
+      "sousType": "Gare routière / Arrêt car",
+      "nom": "AG. AUTO-SERVICES (AG.A-S)",
+      "adresse": "BAT B 16 RUE DES PLAIDEURS 60610 LACROIX-SAINT-OUEN",
+      "siret": "92259774500012",
+      "implantationCommuneInsee": "60338",
+      "implantationCommuneNom": "Lacroix-Saint-Ouen",
+      "distanceKm": 9.2,
+      "gestionnaire": "AG. GLOBAL TRADE - SOLUTIONS (AG)",
+      "collecteur": "mobilite",
+      "latitude": 49.3582387566859,
+      "longitude": 2.79342090712363,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92259774500012"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92259774500012"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60536-brigade-de-gendarmerie-brenouille-60102",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Brenouille",
+      "adresse": "1 rue de la Planchette 60870 Brenouille",
+      "implantationCommuneInsee": "60102",
+      "implantationCommuneNom": "Brenouille",
+      "distanceKm": 10.7,
+      "telephone": "03 44 27 34 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.3073,
+      "longitude": 2.5506,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60536-sirene-sante-20003465000073",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Hôpital / Établissement de soins",
+      "nom": "Centre Hospitalier",
+      "adresse": "8 AVENUE HENRI ADNOT 60200 COMPIEGNE",
+      "siret": "20003465000073",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 11.4,
+      "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL COMPIEGNE NOYON (CHICN)",
+      "collecteur": "sante",
+      "latitude": 49.3865024100972,
+      "longitude": 2.7900796788396,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000073"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000073"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60536-sirene-sante-20003465000057",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Hôpital / Établissement de soins",
+      "nom": "Hospitalisation a Domicile",
+      "adresse": "ZAC DE MERCIERE ZON 3 8 AVENUE HENRI ADNOT 60200 COMPIEGNE",
+      "siret": "20003465000057",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 11.4,
+      "gestionnaire": "CENTRE HOSPITALIER INTERCOMMUNAL COMPIEGNE NOYON (CHICN)",
+      "collecteur": "sante",
+      "latitude": 49.3865024100972,
+      "longitude": 2.7900796788396,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000057"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/20003465000057"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60159-l-ere-de-musique-way-139119472",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "L'Ère de Musique",
+      "adresse": "22 Chemin de Mercières, 60200, Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 11.9,
+      "siteWeb": "http://www.ecole-lere-de-musique-compiegne.com/",
+      "horaires": [
+        "Mo-Su 10:00-21:00"
+      ],
+      "horairesTexte": "Mo-Su 10:00-21:00",
+      "gestionnaire": "Commune de Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.3887905,
+      "longitude": 2.796772,
       "source": {
         "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/4996128290"
+        "url": "https://www.openstreetmap.org/way/139119472"
       },
       "sources": [
         {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/4996128290"
+          "url": "https://www.openstreetmap.org/way/139119472"
         }
       ]
     },
     {
-      "idService": "tourisme-prox-60536-60667-le-clos-des-tilleuls-130",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Chambres d'hôtes",
-      "nom": "Le Clos des Tilleuls",
-      "adresse": "28 rue de la Pecherie, 60410 Verberie",
-      "implantationCommuneInsee": "60667",
-      "implantationCommuneNom": "Verberie",
-      "siteWeb": "http://chambre-hotes-verberie-oise.com/",
-      "collecteur": "tourisme",
-      "latitude": 49.3107,
-      "longitude": 2.72633999,
+      "idService": "poste-prox-60536-11260A-60562",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Sacy-le-Grand",
+      "adresse": "88 RUE GAMBETTA, 60700 Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "distanceKm": 12.2,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00",
+        "Mercredi : 15h00 - 18h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Sacy-le-Grand",
+      "collecteur": "laposte",
+      "latitude": 49.352654562,
+      "longitude": 2.5472648221,
       "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
       },
       "sources": [
         {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
         }
       ]
     },
     {
-      "idService": "tourisme-60536-o-clos-du-rhuis-330",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Gîte / Meublé",
-      "nom": "O Clos du Rhuis",
-      "adresse": "9 Chemin de Catillon, 60410 Rhuis",
-      "implantationCommuneInsee": "60536",
-      "implantationCommuneNom": "Rhuis",
-      "collecteur": "tourisme",
-      "latitude": 49.30556,
-      "longitude": 2.69096,
+      "idService": "culture-prox-60536-osm-culture-60325-cinema-majestic-way-138837394",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Cinema Majestic",
+      "adresse": "60880, Jaux",
+      "implantationCommuneInsee": "60325",
+      "implantationCommuneNom": "Jaux",
+      "distanceKm": 12.4,
+      "siteWeb": "https://www.majestic-compiegne.fr/",
+      "gestionnaire": "Commune de Jaux",
+      "collecteur": "culture",
+      "latitude": 49.4035489,
+      "longitude": 2.7747548,
       "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/138837394"
       },
       "sources": [
         {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/138837394"
         }
       ]
     },
     {
-      "idService": "tourisme-prox-60536-60612-office-de-tourisme-de-chantilly-senlis-482",
-      "categorie": "Tourisme",
-      "type": "office",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme de Chantilly-Senlis",
-      "adresse": "Place du Parvis Notre-dame, 60300 Senlis",
+      "idService": "culture-prox-60536-sirene-cinema-42818768600020",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "MAJESTIC COMPIEGNE",
+      "adresse": "PLACE JACQUES TATI 60880 JAUX",
+      "siret": "42818768600020",
+      "implantationCommuneInsee": "60325",
+      "implantationCommuneNom": "Jaux",
+      "distanceKm": 12.4,
+      "gestionnaire": "Commune de Jaux",
+      "collecteur": "culture",
+      "latitude": 49.403083607,
+      "longitude": 2.775891331,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42818768600020"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42818768600020"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60536-11156A-60154",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "CINQUEUX BP",
+      "adresse": "5 RUE DE L IMAGE, 60940 Cinqueux",
+      "implantationCommuneInsee": "60154",
+      "implantationCommuneNom": "Cinqueux",
+      "distanceKm": 12.5,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 14h00 - 17h00",
+        "Mercredi : 14h00 - 17h00",
+        "Jeudi : 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.319595,
+      "longitude": 2.526777,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60562-bibliotheque-node-2244880575",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque",
+      "adresse": "60700, Sacy-le-Grand",
+      "implantationCommuneInsee": "60562",
+      "implantationCommuneNom": "Sacy-le-Grand",
+      "distanceKm": 12.5,
+      "gestionnaire": "Commune de Sacy-le-Grand",
+      "collecteur": "culture",
+      "latitude": 49.3541546,
+      "longitude": 2.5441968,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2244880575"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2244880575"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60536-bureau-d-aide-aux-victimes-du-tribunal-judiciaire-de-senlis-60612",
+      "categorie": "Service public & France Services",
+      "type": "justice",
+      "nom": "Bureau d'aide aux victimes du tribunal judiciaire de Senlis",
+      "adresse": "60300 Senlis",
       "implantationCommuneInsee": "60612",
       "implantationCommuneNom": "Senlis",
-      "siteWeb": "https://www.chantilly-senlis-tourisme.com/",
-      "collecteur": "tourisme",
-      "latitude": 49.207061,
-      "longitude": 2.585529,
+      "distanceKm": 12.5,
+      "telephone": "03 44 53 91 00",
+      "siteWeb": "https://francevictimes60.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 13h00 - 17h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2156,
+      "longitude": 2.5912,
       "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
       },
       "sources": [
         {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/2407234664"
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
         }
       ]
     },
     {
-      "idService": "tourisme-prox-60536-60509-office-de-tourisme-des-pays-d-oise-et-d-halatte-486",
-      "categorie": "Tourisme",
-      "type": "office",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme des Pays d'Oise et d'Halatte",
-      "adresse": "18 rue Boilet BP 40139, 60721 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "siteWeb": "https://www.oisehalatte-tourisme.eu/",
-      "collecteur": "tourisme",
-      "latitude": 49.3002071,
-      "longitude": 2.6021232,
+      "idService": "sp-fs-prox-60536-point-d-accueil-numerique-senlis-sous-prefecture-60612",
+      "categorie": "Service public & France Services",
+      "type": "prefecture",
+      "nom": "Point d'accueil numérique - Senlis (Sous-préfecture)",
+      "adresse": "3 place Gérard de Nerval 60300 Senlis",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "distanceKm": 12.5,
+      "telephone": "03 44 06 12 60",
+      "siteWeb": "https://www.oise.gouv.fr/",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.2156,
+      "longitude": 2.5912,
       "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
       },
       "sources": [
         {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
         }
       ]
     },
@@ -1183,6 +2247,7 @@
       "adresse": "20-24 chaussée Brunehaut 60300 Senlis",
       "implantationCommuneInsee": "60612",
       "implantationCommuneNom": "Senlis",
+      "distanceKm": 12.5,
       "telephone": "03 44 53 05 48",
       "siteWeb": "https://www.impots.gouv.fr/accueil",
       "horaires": [
@@ -1205,187 +2270,847 @@
       ]
     },
     {
-      "idService": "sp-fs-prox-60536-france-services-pont-sainte-maxence-60509",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "France services - Pont-Sainte-Maxence",
-      "adresse": "51 rue Charles-Lescot Bus France services 60700 Pont-Sainte-Maxence",
-      "implantationCommuneInsee": "60509",
-      "implantationCommuneNom": "Pont-Sainte-Maxence",
-      "telephone": "03 44 61 55 12",
-      "siteWeb": "https://www.france-services.gouv.fr",
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-ed657f4e-8dcd-3947-921d-9c69a863ccd6",
+      "categorie": "Tourisme",
+      "family": "nature",
+      "type": "site_naturel",
+      "sousType": "Site naturel",
+      "nom": "La forêt enchantée - Maison entière",
+      "nomCommercial": "La forêt enchantée - Maison entière",
+      "nomVerifie": true,
+      "description": "Nichée dans un quartier calme, à 5 minutes en voiture du centre-ville historique, cette maison de 70 m² révèle un univers féerique conçu pour émerveiller petits",
+      "adresse": "4 Rue de Stalingrad",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 12.9,
+      "siteWeb": "https://www.airbnb.fr/rooms/1539667159907415021?source_impression_id=p3_1762326625_P3U0hNCoMvIpFx0P",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.39768,
+      "longitude": 2.80255,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/ed657f4e-8dcd-3947-921d-9c69a863ccd6",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/ed657f4e-8dcd-3947-921d-9c69a863ccd6",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-08-28"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60028-musee-henri-barbusse-way-177969114",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Henri Barbusse",
+      "adresse": "60300, Aumont-en-Halatte",
+      "implantationCommuneInsee": "60028",
+      "implantationCommuneNom": "Aumont-en-Halatte",
+      "distanceKm": 13.1,
+      "gestionnaire": "Commune de Aumont-en-Halatte",
+      "collecteur": "culture",
+      "latitude": 49.2318565,
+      "longitude": 2.5540705,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/177969114"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/177969114"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60536-11256A-60539",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "RIEUX BP",
+      "adresse": "1 RUE JEAN MAUGUET, 60870 Rieux",
+      "implantationCommuneInsee": "60539",
+      "implantationCommuneNom": "Rieux",
+      "distanceKm": 13.2,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
       "horaires": [
-        "Lundi au Mercredi : 09h30 - 12h30 / 14h00 - 17h15",
-        "Jeudi : 09h30 - 12h30 / 14h00 - 17h30",
-        "Vendredi : 09h00 - 12h30"
+        "Lundi : 09h00 - 12h00",
+        "Mardi : 09h00 - 12h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi : 09h00 - 12h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
       ],
-      "gestionnaire": "Commune de Pont-Sainte-Maxence",
-      "collecteur": "service-public",
-      "latitude": 49.308,
-      "longitude": 2.6151,
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.300539,
+      "longitude": 2.51573,
       "source": {
         "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "url": "https://www.laposte.fr/"
       },
       "sources": [
         {
           "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "url": "https://www.laposte.fr/"
         }
       ]
     },
     {
-      "idService": "sp-fs-prox-60536-bureau-d-aide-aux-victimes-du-tribunal-judiciaire-de-senlis-60612",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Bureau d'aide aux victimes du tribunal judiciaire de Senlis",
-      "adresse": "Senlis",
+      "idService": "culture-prox-60536-osm-culture-60332-musee-du-cheval-de-trait-node-1153076854",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée du Cheval de Trait",
+      "adresse": "60140, Labruyère",
+      "implantationCommuneInsee": "60332",
+      "implantationCommuneNom": "Labruyère",
+      "distanceKm": 13.3,
+      "gestionnaire": "Commune de Labruyère",
+      "collecteur": "culture",
+      "latitude": 49.3552972,
+      "longitude": 2.5325013,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1153076854"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1153076854"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-sirene-cinema-78057691400011",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "SAINT RIEUL",
+      "adresse": "10 RUE DU CIMETIERE SAINT-RIEUL 60300 SENLIS",
+      "siret": "78057691400011",
       "implantationCommuneInsee": "60612",
       "implantationCommuneNom": "Senlis",
-      "telephone": "03 44 53 91 00",
-      "siteWeb": "https://francevictimes60.fr/",
+      "distanceKm": 13.3,
+      "gestionnaire": "Commune de Senlis",
+      "collecteur": "culture",
+      "latitude": 49.208273251,
+      "longitude": 2.5869561752,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78057691400011"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/78057691400011"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60612-musee-d-art-et-d-archeologie-way-142255492",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée d'art et d'archéologie",
+      "adresse": "Place Notre-Dame, 60300, Senlis",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "distanceKm": 13.5,
+      "telephone": "03 44 24 86 72",
+      "siteWeb": "https://musees.ville-senlis.fr",
       "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 13h00 - 17h00"
+        "We-Su 10:00-13:00, 14:00-18:00"
       ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 49.207336,
-      "longitude": 2.587679,
+      "horairesTexte": "We-Su 10:00-13:00, 14:00-18:00",
+      "gestionnaire": "Commune de Senlis",
+      "collecteur": "culture",
+      "latitude": 49.2064295,
+      "longitude": 2.586454,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/142255492"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/142255492"
         }
       ]
     },
     {
-      "idService": "sp-fs-prox-60536-point-justice-de-senlis-60612",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Point-justice de Senlis",
-      "adresse": "60300 Senlis",
+      "idService": "culture-prox-60536-osm-culture-60612-musee-de-la-venerie-node-5357724995",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Vénerie",
+      "adresse": "60300, Senlis",
       "implantationCommuneInsee": "60612",
       "implantationCommuneNom": "Senlis",
-      "telephone": "03 44 53 66 89",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 49.2156,
-      "longitude": 2.5912,
+      "distanceKm": 13.5,
+      "telephone": "03 44 26 15 50",
+      "siteWeb": "https://musees.ville-senlis.fr/",
+      "gestionnaire": "Commune de Senlis",
+      "collecteur": "culture",
+      "latitude": 49.2072693,
+      "longitude": 2.5833865,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5357724995"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5357724995"
         }
       ]
     },
     {
-      "idService": "sp-fs-prox-60536-pole-specialise-en-matiere-de-violence-intrafamiliales-du-tribunal-judiciaire-de-senlis-60612",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Pôle spécialisé en matière de violence intrafamiliales du Tribunal judiciaire de Senlis",
-      "adresse": "60300 Senlis",
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-21578404-ce1f-3f90-8645-23a3ed271b68",
+      "categorie": "Tourisme",
+      "family": "information",
+      "type": "office_tourisme",
+      "sousType": "Office de tourisme",
+      "nom": "Office de tourisme de Chantilly-Senlis",
+      "nomCommercial": "Office de tourisme de Chantilly-Senlis",
+      "raisonSociale": "CHANTILLY-SENLIS TOURISME",
+      "nomVerifie": true,
+      "adresse": "Place du Parvis Notre-dame",
+      "siret": "85292959500027",
       "implantationCommuneInsee": "60612",
       "implantationCommuneNom": "Senlis",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 49.2156,
-      "longitude": 2.5912,
+      "distanceKm": 13.5,
+      "siteWeb": "https://www.chantilly-senlis-tourisme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.207061,
+      "longitude": 2.585529,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/21578404-ce1f-3f90-8645-23a3ed271b68",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-09-18"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/21578404-ce1f-3f90-8645-23a3ed271b68",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-09-18"
+        },
+        {
+          "type": "sirene",
+          "id": "85292959500027",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85292959500027",
+          "dateConsultation": "2026-12-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "fbe05522-9951-3a91-88f4-705e5443780d",
+          "url": "https://data.datatourisme.fr/28/21578404-ce1f-3f90-8645-23a3ed271b68",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
         }
-      ]
+      ],
+      "telephone": "03 44 67 37 37"
     },
     {
-      "idService": "sp-fs-prox-60536-tribunal-judiciaire-de-senlis-60612",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Tribunal judiciaire de Senlis",
-      "adresse": "60300 Senlis",
-      "implantationCommuneInsee": "60612",
-      "implantationCommuneNom": "Senlis",
-      "telephone": "03 44 53 91 00",
-      "siteWeb": "http://www.justice.gouv.fr/",
+      "idService": "poste-prox-60536-11293A-60670",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "VERNEUIL EN HALATTE BP",
+      "adresse": "5 PLACE DE PIEGARO, 60550 Verneuil-en-Halatte",
+      "implantationCommuneInsee": "60670",
+      "implantationCommuneNom": "Verneuil-en-Halatte",
+      "distanceKm": 13.6,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h15 / 13h15 - 17h00"
+        "Lundi : 14h00 - 17h00",
+        "Mercredi : 14h00 - 17h00",
+        "Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
       ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 49.2156,
-      "longitude": 2.5912,
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.273704965,
+      "longitude": 2.5164613406,
       "source": {
         "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "url": "https://www.laposte.fr/"
       },
       "sources": [
         {
           "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "url": "https://www.laposte.fr/"
         }
       ]
     },
     {
-      "idService": "sp-fs-prox-60536-tribunal-pour-enfants-de-senlis-60612",
-      "categorie": "Service public & France Services",
-      "type": "justice",
-      "nom": "Tribunal pour enfants de Senlis",
-      "adresse": "Senlis",
+      "idService": "sante-prox-60536-osm-sante-60612-clinique-veterinaire-vet-arenes-way-796241779",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Vétérinaire Vet'Arenes",
+      "adresse": "11 Avenue de Chantilly, 60300, Senlis",
       "implantationCommuneInsee": "60612",
       "implantationCommuneNom": "Senlis",
-      "telephone": "03 44 53 91 00",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 49.207336,
-      "longitude": 2.587679,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60536-point-d-accueil-numerique-senlis-sous-prefecture-60612",
-      "categorie": "Service public & France Services",
-      "type": "prefecture",
-      "nom": "Point d'accueil numérique - Senlis (Sous-préfecture)",
-      "adresse": "3 place Gérard de Nerval 60300 Senlis",
-      "implantationCommuneInsee": "60612",
-      "implantationCommuneNom": "Senlis",
-      "telephone": "03 44 06 12 60",
-      "siteWeb": "https://www.oise.gouv.fr/",
+      "distanceKm": 14,
+      "telephone": "03 44 53 20 16",
+      "siteWeb": "https://www.vetarenes.com/",
       "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00"
+        "Mo-Sa 10:00-12:00, Mo-Fr 14:00-19:30 \"sur rendez-vous\"",
+        "Sa 14:00-17:00 \"sur rendez-vous\""
       ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 49.2156,
-      "longitude": 2.5912,
+      "horairesTexte": "Mo-Sa 10:00-12:00, Mo-Fr 14:00-19:30 \"sur rendez-vous\"; Sa 14:00-17:00 \"sur rendez-vous\"",
+      "gestionnaire": "Commune de Senlis",
+      "collecteur": "sante",
+      "latitude": 49.2059153,
+      "longitude": 2.5759764,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/796241779"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/796241779"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60665-espace-jean-legendre-way-38895306",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Jean Legendre",
+      "adresse": "60280, Venette",
+      "implantationCommuneInsee": "60665",
+      "implantationCommuneNom": "Venette",
+      "distanceKm": 14,
+      "siteWeb": "https://www.theatresdecompiegne.com/",
+      "gestionnaire": "Commune de Venette",
+      "collecteur": "culture",
+      "latitude": 49.4069759,
+      "longitude": 2.8085259,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/38895306"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/38895306"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60665-conservatoire-way-105831536",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Équipement culturel",
+      "nom": "Conservatoire",
+      "adresse": "60280, Venette",
+      "implantationCommuneInsee": "60665",
+      "implantationCommuneNom": "Venette",
+      "distanceKm": 14.2,
+      "siteWeb": "https://www.agglo-compiegne.fr/conservatoire-de-musique",
+      "gestionnaire": "Commune de Venette",
+      "collecteur": "culture",
+      "latitude": 49.4082927,
+      "longitude": 2.8110671,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/105831536"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/105831536"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60536-osm-sante-60670-clinique-veterinaire-circee-way-142362418",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Vétérinaire Circée",
+      "adresse": "60 Rue Aristide Briand, 60550, Verneuil-en-Halatte",
+      "implantationCommuneInsee": "60670",
+      "implantationCommuneNom": "Verneuil-en-Halatte",
+      "distanceKm": 14.3,
+      "gestionnaire": "Commune de Verneuil-en-Halatte",
+      "collecteur": "sante",
+      "latitude": 49.2774735,
+      "longitude": 2.5044735,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/142362418"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/142362418"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60382-l-esprit-d-art-node-13932103579",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "L’esprit d’art",
+      "adresse": "60280, Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 15.2,
+      "gestionnaire": "Commune de Margny-lès-Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4141345,
+      "longitude": 2.8221131,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13932103579"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13932103579"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-5f555a5d-b89c-3563-95e8-00628455d98d",
+      "categorie": "Tourisme",
+      "family": "nature",
+      "type": "site_naturel",
+      "sousType": "Site naturel",
+      "nom": "Nid dans la forêt",
+      "nomCommercial": "Nid dans la forêt",
+      "nomVerifie": true,
+      "description": "Situé en pleine forêt le Nid dans la forêt est idéal pour un groupe (15 personnes). Au calme au bord d'un étang privé et entouré d'arbres, tout équipé pour y séjourner plusieurs jours. Idéal pour la pêche, la randonnée à pied ou à vélo, pour les cavaliers et terrain clos pour les chevaux pour de longues promenades dans la forêt domaniale de Compiègne. Un étang poissonneux sera aussi un lieu de détente sur la terrasse au dessus de l'étang, ou sur une barque …",
+      "adresse": "15 Route du Parquet",
+      "implantationCommuneInsee": "60579",
+      "implantationCommuneNom": "Saint-Jean-aux-Bois",
+      "distanceKm": 15.2,
+      "siteWeb": "https://www.niddanslaforet.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.34464,
+      "longitude": 2.89835,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/5f555a5d-b89c-3563-95e8-00628455d98d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2021-05-07"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/5f555a5d-b89c-3563-95e8-00628455d98d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2021-05-07"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-dabdf908-397d-379a-922d-70cc17ec52dd",
+      "categorie": "Tourisme",
+      "family": "information",
+      "type": "office_tourisme",
+      "sousType": "Office de tourisme",
+      "nom": "Office de tourisme du Pays de Valois",
+      "nomCommercial": "Office de tourisme du Pays de Valois",
+      "raisonSociale": "OFFICE DE TOURISME DU PAYS DE VALOIS",
+      "nomVerifie": true,
+      "adresse": "82 rue nationale",
+      "siret": "38520724600021",
+      "implantationCommuneInsee": "60176",
+      "implantationCommuneNom": "Crépy-en-Valois",
+      "distanceKm": 15.6,
+      "siteWeb": "http://www.valois-tourisme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2373598,
+      "longitude": 2.8880185,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/dabdf908-397d-379a-922d-70cc17ec52dd",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-09-18"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/dabdf908-397d-379a-922d-70cc17ec52dd",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-09-18"
+        },
+        {
+          "type": "sirene",
+          "id": "38520724600021",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38520724600021",
+          "dateConsultation": "2026-12-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "10bd5d58-9b26-33e2-9b71-35b4c07005c7",
+          "url": "https://data.datatourisme.fr/28/dabdf908-397d-379a-922d-70cc17ec52dd",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 59 03 97"
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60159-theatre-a-moustaches-node-7405901370",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théatre à moustaches",
+      "adresse": "1bis Place Saint-Jacques, 60200, Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 15.7,
+      "siteWeb": "https://letheatreamoustaches.com/",
+      "gestionnaire": "Commune de Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4173691,
+      "longitude": 2.8271342,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7405901370"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7405901370"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60159-eglise-saint-andrew-way-106360224",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Église Saint-Andrew",
+      "adresse": "6 bis Avenue Thiers, 60200, Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 15.8,
+      "gestionnaire": "Commune de Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4143294,
+      "longitude": 2.8341597,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/106360224"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/106360224"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60536-osm-culture-60382-theatre-imperial-de-compiegne-way-138712502",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre impérial de Compiègne",
+      "adresse": "60280, Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 16.1,
+      "gestionnaire": "Commune de Margny-lès-Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.419686,
+      "longitude": 2.830424,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/138712502"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/138712502"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-840ae677-abc7-35b3-ad7e-cbcb0983de93",
+      "categorie": "Tourisme",
+      "family": "activite",
+      "type": "visite_guidee",
+      "sousType": "Visite guidée",
+      "nom": "Gant Maille : Visite guidée d'une des dernières ganteries françaises",
+      "nomCommercial": "Gant Maille : Visite guidée d'une des dernières ganteries françaises",
+      "nomVerifie": true,
+      "description": "Plongez dans l’univers unique de la Maison Gant Maille, symbole d’un savoir-faire artisanal transmis depuis plusieurs générations. Installée à Margny-lès-Compiègne, Gant Maille est l'une des dernières ganteries en maille française. La visite guidée vous fera découvrir les ateliers en fonctionnement ainsi que les étapes de fabrication d'une paire de gants, de la fourniture à la finition et expédition, en passant par la coupe, l'assemblage, l'appairage... À l'issue de la visite guidée, le showroom vous permettra d'acheter les articles de la manufacture au tarif d'usine. Informations pratiques : - Durée de la visite : 45 minutes - Visite conseillée à partir de 8 ans - Uniquement sur réservation en ligne",
+      "adresse": "120 Rue René Caudron",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 16.6,
+      "siteWeb": "https://billetterie.compiegne-pierrefonds.fr/visites-maison-gant-maille",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.43729,
+      "longitude": 2.79979,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/840ae677-abc7-35b3-ad7e-cbcb0983de93",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-05-15"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/840ae677-abc7-35b3-ad7e-cbcb0983de93",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-05-15"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "642a2b7b-4940-3c73-8474-9038dbb9df2f",
+          "url": "https://data.datatourisme.fr/28/840ae677-abc7-35b3-ad7e-cbcb0983de93",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 40 01 00"
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-8f45aed0-5eb3-37e9-ac80-4b6cc3fda889",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Le Manoir des Cavaliers",
+      "nomCommercial": "Le Manoir des Cavaliers",
+      "nomVerifie": true,
+      "description": "Le Manoir des Cavaliers, véritable havre de paix, propose plusieurs chambres d’hôtes dans une demeure unique et privée, située dans une magnifique propriété du XIXème siècle, à deux pas de Chantilly, dans la commune de Vineuil-Saint-Firmin. Le grand domaine est juste à côté du Château de Chantilly, du Golf de Chantilly et du célèbre Hippodrome, et à quelques minutes en voiture de centre (restaurants) de Chantilly ou 15 minutes à pied. La piscine (15x6m) extérieure chauffée et ouverte de fin mai à mi-septembre et le court de tennis sont situés au milieu de jardins magnifiquement aménagés sur 7000 m² de terrain. Le petit-déjeuner de roi est servi dans un cadre idyllique.",
+      "adresse": "4 place Charolais",
+      "implantationCommuneInsee": "60695",
+      "implantationCommuneNom": "Vineuil-Saint-Firmin",
+      "distanceKm": 19.3,
+      "siteWeb": "http://www.manoirdescavaliers.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2008838,
+      "longitude": 2.48361679,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/8f45aed0-5eb3-37e9-ac80-4b6cc3fda889",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2018-01-24"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/8f45aed0-5eb3-37e9-ac80-4b6cc3fda889",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2018-01-24"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-c71431f0-50db-34bb-bbf8-f6191ebfcb0d",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Château de Vertefeuille",
+      "nomCommercial": "Château de Vertefeuille",
+      "nomVerifie": true,
+      "description": "Offrez-vous une parenthèse hors du temps dans ce château entièrement rénové, où le charme de l’histoire rencontre le confort le plus moderne.",
+      "adresse": "34 Rue Soeur Aurélie",
+      "implantationCommuneInsee": "60491",
+      "implantationCommuneNom": "Pierrefonds",
+      "distanceKm": 20,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.344598,
+      "longitude": 2.96708,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/c71431f0-50db-34bb-bbf8-f6191ebfcb0d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2026-02-17"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/c71431f0-50db-34bb-bbf8-f6191ebfcb0d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2026-02-17"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-9a679073-efac-3432-90ea-f5c8b08e025c",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Château de Roberville",
+      "nomCommercial": "Château de Roberville",
+      "nomVerifie": true,
+      "description": "Restaurées avec soin, entretenues avec amour, les chambres d’hôtes du château de Roberville offrent confort et charme au cœur d’un village calme et apaisant que rythment les heures du clocher. Nous serons heureux de vous recevoir et que vous puissiez découvrir notre belle région des Hauts-de-France.",
+      "adresse": "3 rue Cavan",
+      "implantationCommuneInsee": "60392",
+      "implantationCommuneNom": "Mélicocq",
+      "distanceKm": 24.8,
+      "siteWeb": "https://chateauderoberville.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.49483,
+      "longitude": 2.87475,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/9a679073-efac-3432-90ea-f5c8b08e025c",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2012-01-06"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/9a679073-efac-3432-90ea-f5c8b08e025c",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2012-01-06"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-9a4f4059-dd77-3d7d-82ba-b14d649396fa",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Manoir du Plessis au Bois",
+      "nomCommercial": "Manoir du Plessis au Bois",
+      "nomVerifie": true,
+      "description": "Si dormir dans un Monument Historique vous tente, vous êtes au bon endroit ! Diane et Paul-Etienne, propriétaires de ce manoir Renaissance ont décoré les chambres d'une manière authentique pour vous recevoir. Offrant une vue sur le jardin, le Manoir du Plessis au Bois comprend une connexion Wi-Fi gratuite et un parking privé. Chaque hébergement dispose d’une salle de bains privative équipée d’une douche, d’articles de toilette gratuits, d’un sèche-cheveux et de peignoirs. Une terrasse est également à votre disposition. Vous pourrez profiter de votre séjour pour pratiquer la randonnée à pieds ou à vélo dans la Forêt d'Exception de Retz, vous détendre dans les jardin, ou encore partir à la découverte des sites emblématiques alentour tels que le château de Chantilly, de Pierrefonds, de Villers-Cotterêts ou de Compiègne. Le manoir est également à proximité de l’abbaye de Chaalis. L’aéroport le plus proche est l’aéroport de Paris–Roissy–Charles-de-Gaulle.",
+      "adresse": "Manoir du Plessis au Bois",
+      "implantationCommuneInsee": "60658",
+      "implantationCommuneNom": "Vauciennes",
+      "distanceKm": 25.2,
+      "siteWeb": "http://www.chambresauchateau.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.23699,
+      "longitude": 3.030354,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/9a4f4059-dd77-3d7d-82ba-b14d649396fa",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2017-02-17"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/9a4f4059-dd77-3d7d-82ba-b14d649396fa",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2017-02-17"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "4563b66b-caa4-3132-b511-1fbda58c82e5",
+          "url": "https://data.datatourisme.fr/28/9a4f4059-dd77-3d7d-82ba-b14d649396fa",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 88 46 98"
+    },
+    {
+      "idService": "tourisme-prox-60536-dt-https-data-datatourisme-fr-28-7eefc06f-3c43-3eb7-924e-add285821de6",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Chambres d'hôtes au Chateau Vert",
+      "nomCommercial": "Chambres d'hôtes au Chateau Vert",
+      "nomVerifie": true,
+      "description": "Le Domaine du château vert est avant tout une histoire familiale dans une demeure chargée d'histoire datant de 1826. Paola est ravie de vous accueillir pour vous offrir une déconnexion en pleine nature. Elle vous propose de séjourner dans l'une de ces 5 chambres d'hôtes que compte la maison et de profiter d'un petit déjeuner pris dans la salle à manger, un petit salon est disponible et ouvert à tous les hôtes pour boire un thé ou profiter d'un moment devant un feu de cheminée. Les chambres d'hôtes sont situées au 1er et 2ème étage de la maison des propriétaires, elles disposent toutes de surfaces très agréable, sont aménagées pour 2 personnes (lit 160 x 200 cm) et bénéficient toutes de leurs salles d'eau ou de bain et toilettes privatifs. Vous aurez accès au domaine de 40 hectares, aux étangs, au sauna, ainsi qu'aux multiples activités : paddles ou vélos. Stationnement dans la propriété. Wifi",
+      "adresse": "501 rue de Beauvais",
+      "implantationCommuneInsee": "60317",
+      "implantationCommuneNom": "Hondainville",
+      "distanceKm": 29.1,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.344353,
+      "longitude": 2.302055,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/7eefc06f-3c43-3eb7-924e-add285821de6",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2022-11-04"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/7eefc06f-3c43-3eb7-924e-add285821de6",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2022-11-04"
         }
       ]
     }

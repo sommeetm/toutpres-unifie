@@ -15,9 +15,10 @@
       "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Mello",
-      "adresse": "2 Place de la Mairie 60660 Mello",
+      "adresse": "2 place de la Mairie 60660 Mello",
       "implantationCommuneInsee": "60393",
       "implantationCommuneNom": "Mello",
+      "distanceKm": 0,
       "telephone": "03 44 56 40 80",
       "siteWeb": "http://communedemello.fr/",
       "horaires": [
@@ -28,8 +29,8 @@
       ],
       "gestionnaire": "Commune de Mello",
       "collecteur": "mairies",
-      "latitude": 49.272236,
-      "longitude": 2.365108,
+      "latitude": 49.2762,
+      "longitude": 2.3766,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
@@ -38,179 +39,429 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/93539438"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/93547145"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/237679953"
         }
       ]
     },
     {
-      "idService": "sante-prox-60393-sirene-sante-40009621000044",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Eva Bettan",
-      "adresse": "MAGENTA 17 RUE SALVADOR ALLENDE 60160 MONTATAIRE",
-      "siret": "40009621000044",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "gestionnaire": "EVA BETTAN",
-      "collecteur": "sante",
-      "latitude": 49.257677741,
-      "longitude": 2.4119423261,
+      "idService": "dt-https-data-datatourisme-fr-28-8b08472a-fadc-3386-b13b-fa78eafbd4c7",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "hotel",
+      "sousType": "Hôtel",
+      "nom": "Le Château des saveurs",
+      "nomCommercial": "Le Château des saveurs",
+      "nomVerifie": true,
+      "description": "Située dans le charmant village de Mello, cette propriété offre un cadre accueillant aux voyageurs désireux de profiter du confort, de la simplicité et de l'ambiance authentique de la campagne française. Que ce soit pour un court séjour ou un séjour plus long, vous y trouverez un havre de paix où vous détendre à la fin de chaque journée. Profitez de chambres aménagées avec soin, alliant fonctionnalité et confort, pour offrir un cadre agréable tant aux voyageurs d'agrément qu'aux voyageurs d'affaires. Chaque séjour est conçu pour que vous vous sentiez comme chez vous dès votre arrivée.",
+      "adresse": "3 Place du Jeu d'Arc",
+      "implantationCommuneInsee": "60393",
+      "implantationCommuneNom": "Mello",
+      "distanceKm": 0,
+      "siteWeb": "https://www.lechateaudessaveurs.fr/fr#",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2723478,
+      "longitude": 2.3662905,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/8b08472a-fadc-3386-b13b-fa78eafbd4c7",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2002-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/8b08472a-fadc-3386-b13b-fa78eafbd4c7",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2002-08-28"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "beee50a5-424a-36d0-a47e-9bf48e62f98d",
+          "url": "https://data.datatourisme.fr/28/8b08472a-fadc-3386-b13b-fa78eafbd4c7",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 26 66 71"
+    },
+    {
+      "idService": "osm:node/660947887",
+      "categorie": "Mobilité",
+      "type": "gare",
+      "sousType": "Gare / Halte ferroviaire",
+      "nom": "Cires-lès-Mello",
+      "adresse": "60660, Mello",
+      "implantationCommuneInsee": "60393",
+      "implantationCommuneNom": "Mello",
+      "distanceKm": 0,
+      "gestionnaire": "SNCF Gares & Connexions",
+      "collecteur": "mobilite",
+      "latitude": 49.271703,
+      "longitude": 2.3601736,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/660947887"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/660947887"
+        }
+      ]
+    },
+    {
+      "idService": "osm:way/237679525",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "Garage Henri Dauchy",
+      "adresse": "41 Grande Rue, 60660, Mello",
+      "implantationCommuneInsee": "60393",
+      "implantationCommuneNom": "Mello",
+      "distanceKm": 0,
+      "telephone": "03 44 56 40 84",
+      "horaires": [
+        "Mo-Fr 08:00-19:00",
+        "Sa,Su off"
+      ],
+      "horairesTexte": "Mo-Fr 08:00-19:00; Sa,Su off",
+      "gestionnaire": "Commune de Mello",
+      "collecteur": "mobilite",
+      "latitude": 49.2722716,
+      "longitude": 2.3631509,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/237679525"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/237679525"
+        }
+      ]
+    },
+    {
+      "idService": "osm:node/7294912496",
+      "categorie": "Mobilité",
+      "type": "borne_recharge",
+      "sousType": "Borne de recharge électrique",
+      "nom": "Mairie",
+      "adresse": "60660, Mello",
+      "implantationCommuneInsee": "60393",
+      "implantationCommuneNom": "Mello",
+      "distanceKm": 0,
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "Freshmile",
+      "collecteur": "mobilite",
+      "latitude": 49.2753744,
+      "longitude": 2.3584981,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7294912496"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7294912496"
+        }
+      ],
+      "telephone": "03 44 56 40 11",
+      "phoneSources": [
+        {
+          "telephone": "03 44 56 40 11",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-30T12:45:57.627401+00:00"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60393-sirene-mobilite-45077940000032",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "DAC",
+      "adresse": "FERME DE BARISSEUSE 60660 SAINT-VAAST-LES-MELLO",
+      "siret": "45077940000032",
+      "implantationCommuneInsee": "60601",
+      "implantationCommuneNom": "Saint-Vaast-lès-Mello",
+      "distanceKm": 1,
+      "gestionnaire": "DAC",
+      "collecteur": "mobilite",
+      "latitude": 49.272344783,
+      "longitude": 2.3893178003,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40009621000044"
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45077940000032"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40009621000044"
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45077940000032"
         }
       ]
     },
     {
-      "idService": "sante-prox-60393-sirene-sante-48978164100027",
+      "idService": "sante-prox-60393-sirene-sante-45178826900012",
       "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "SELARL Eva Bettan",
-      "adresse": "17 RUE SALVADOR ALLENDE 60160 MONTATAIRE",
-      "siret": "48978164100027",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "gestionnaire": "SELARL EVA BETTAN",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie de Cires les Mello",
+      "adresse": "2 RUE DE LA STATION 60660 CIRES-LES-MELLO",
+      "siret": "45178826900012",
+      "implantationCommuneInsee": "60155",
+      "implantationCommuneNom": "Cires-lès-Mello",
+      "distanceKm": 1.3,
+      "gestionnaire": "PHARMACIE DE CIRES LES MELLO",
       "collecteur": "sante",
-      "latitude": 49.257677741,
-      "longitude": 2.4119423261,
+      "latitude": 49.272435293,
+      "longitude": 2.3599285664,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48978164100027"
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45178826900012"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48978164100027"
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45178826900012"
+        }
+      ],
+      "telephone": "03 44 56 40 98",
+      "phoneSources": [
+        {
+          "telephone": "03 44 56 40 98",
+          "source": "osm-overpass",
+          "enrichedAt": "2026-12-30T12:45:57.632442+00:00"
         }
       ]
     },
     {
-      "idService": "sante-prox-60393-sirene-sante-31853734700011",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Thi Nguyen (pham)",
-      "adresse": "56 RUE DE LA REPUBLIQUE 60160 MONTATAIRE",
-      "siret": "31853734700011",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "gestionnaire": "THI NGUYEN (PHAM)",
-      "collecteur": "sante",
-      "latitude": 49.256783036,
-      "longitude": 2.4324528213,
+      "idService": "poste-prox-60393-11157A-60155",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "CIRES LES MELLO BP",
+      "adresse": "4 RUE SAINT MARTIN, 60660 Cires-lès-Mello",
+      "implantationCommuneInsee": "60155",
+      "implantationCommuneNom": "Cires-lès-Mello",
+      "distanceKm": 1.3,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 12h00",
+        "Mardi : 09h00 - 12h00",
+        "Mercredi : 09h00 - 12h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.274833986,
+      "longitude": 2.359239162,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60393-sirene-mobilite-42505895500013",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "GARAGE CORROY SARL",
+      "adresse": "37 RUE DE TANFORT 60660 CIRES-LES-MELLO",
+      "siret": "42505895500013",
+      "implantationCommuneInsee": "60155",
+      "implantationCommuneNom": "Cires-lès-Mello",
+      "distanceKm": 1.4,
+      "gestionnaire": "GARAGE CORROY SARL",
+      "collecteur": "mobilite",
+      "latitude": 49.277788408,
+      "longitude": 2.357528024,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31853734700011"
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42505895500013"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31853734700011"
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42505895500013"
         }
       ]
     },
     {
-      "idService": "sante-prox-60393-sirene-sante-38818817900013",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Gie Imagerie Medicale du Sud de l'Oise",
-      "adresse": "CENTRE HOSPITALIER GENERAL 67 BOULEVARD LAENNEC 60100 CREIL",
-      "implantationCommuneInsee": "60175",
-      "implantationCommuneNom": "Creil",
-      "gestionnaire": "GIE IMAGERIE MEDICALE DU SUD DE L'OISE",
-      "collecteur": "sante",
-      "latitude": 49.2475440727822,
-      "longitude": 2.4595775589148,
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-92923006-d57c-30be-b5f9-8c3b27fc5a52",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "hotel",
+      "sousType": "Hôtel",
+      "nom": "Le Clos Barisseuse",
+      "nomCommercial": "Le Clos Barisseuse",
+      "nomVerifie": true,
+      "description": "Proche des aéroports de Roissy et de Beauvais, cet ancien corps de ferme du 18ème (entièrement rénové) vous propose un havre de paix en pleine nature. Au Clos Barisseuse, vous pourrez profiter d’une structure de charme où tout est fait pour vous accueillir. Dix-huit chambres de grand confort, salle de séminaires et de réception, salons, billard, bibliothèque, restauration, possibilité de taxi et de réservation auprès des centres «touristiques». La Table du Hameau le vendredi soir sur réservation : Le principe est simple. Pas de menu, ni carte simplement à la réservation vous nous dîtes viande ou poisson et le chef fait le reste (sauf préconisation à la réservation) Le principe \"COMME A LA MAISON\" Faire plaisir...",
+      "adresse": "144, hameau de Barisseuse",
+      "implantationCommuneInsee": "60601",
+      "implantationCommuneNom": "Saint-Vaast-lès-Mello",
+      "distanceKm": 1.7,
+      "siteWeb": "http://closbarisseuse.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2821853,
+      "longitude": 2.39747051,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38818817900013"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/92923006-d57c-30be-b5f9-8c3b27fc5a52",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2010-01-04"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38818817900013"
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/92923006-d57c-30be-b5f9-8c3b27fc5a52",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2010-01-04"
         }
       ]
     },
     {
-      "idService": "sante-prox-60393-sirene-sante-43346028400014",
-      "categorie": "Santé",
-      "type": "hopital",
-      "sousType": "Hôpital / Établissement de soins",
-      "nom": "Irm-Creil",
-      "adresse": "75 BOULEVARD LAENNEC 60100 CREIL",
-      "implantationCommuneInsee": "60175",
-      "implantationCommuneNom": "Creil",
-      "gestionnaire": "IRM-CREIL",
-      "collecteur": "sante",
-      "latitude": 49.247565582,
-      "longitude": 2.4596428025,
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-17e6611f-f80d-37dd-8b5e-de83a6f53650",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "eglise_remarquable",
+      "sousType": "Patrimoine religieux",
+      "nom": "Abbaye de Rousseloy",
+      "nomCommercial": "Abbaye de Rousseloy",
+      "nomVerifie": true,
+      "description": "Séjournez en famille dans cette ancienne abbaye du XIe siècle entièrement restaurée, alliant charme historique et confort moderne. Répartie sur deux bâtiments, elle comprend une maison principale pouvant accueillir jusqu’à dix personnes et une maison annexe pour quatre voyageurs. Avec ses vastes espaces de vie, son grand jardin et ses nombreuses chambres, cette propriété est idéale pour un séjour paisible au cœur d’un cadre chargé d’histoire.",
+      "adresse": "56 Rue de Mello",
+      "implantationCommuneInsee": "60551",
+      "implantationCommuneNom": "Rousseloy",
+      "distanceKm": 1.9,
+      "siteWeb": "https://idylliq.fr/house_page/abbaye-de-rousseloy/?checkIn=2026-11-13&checkOut=2026-11-15&adults=1",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.292915,
+      "longitude": 2.3827994,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43346028400014"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/17e6611f-f80d-37dd-8b5e-de83a6f53650",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2026-09-02"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43346028400014"
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/17e6611f-f80d-37dd-8b5e-de83a6f53650",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2026-09-02"
         }
       ]
     },
     {
-      "idService": "sante-prox-60393-finess-600013700",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Maison Médicale de Montataire - 3m",
-      "adresse": "43 R ANATOLE FRANCE, 60160, Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "telephone": "03 44 53 68 40",
-      "gestionnaire": "Commune de Montataire",
-      "collecteur": "sante",
-      "latitude": 49.2629,
-      "longitude": 2.4302,
+      "idService": "culture-prox-60393-osm-culture-60551-bibliotheque-de-rousseloy-way-253683278",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque de Rousseloy",
+      "adresse": "Rue de Mello, 60660, Rousseloy",
+      "implantationCommuneInsee": "60551",
+      "implantationCommuneNom": "Rousseloy",
+      "distanceKm": 2.2,
+      "gestionnaire": "Commune de Rousseloy",
+      "collecteur": "culture",
+      "latitude": 49.2944175,
+      "longitude": 2.3871125,
       "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/253683278"
       },
       "sources": [
         {
-          "type": "finess",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/253683278"
         }
       ]
     },
     {
-      "idService": "sante-prox-60393-maison-sante-60414-60414-43-anatole-france",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "MSP la 3M Cabinet du Dr Salima Bouhamida",
-      "adresse": "43 AVENUE ANATOLE FRANCE, 60160, Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "telephone": "03 44 66 66 95",
-      "gestionnaire": "Commune de Montataire",
-      "collecteur": "sante",
-      "latitude": 49.2629,
-      "longitude": 2.4302,
+      "idService": "mobilite-prox-60393-osm-mobilite-60173-cramoisy-node-660939056",
+      "categorie": "Mobilité",
+      "type": "gare",
+      "sousType": "Gare / Halte ferroviaire",
+      "nom": "Cramoisy",
+      "adresse": "60660, Cramoisy",
+      "implantationCommuneInsee": "60173",
+      "implantationCommuneNom": "Cramoisy",
+      "distanceKm": 3,
+      "gestionnaire": "SNCF Gares & Connexions",
+      "collecteur": "mobilite",
+      "latitude": 49.2566188,
+      "longitude": 2.4048424,
       "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/660939056"
       },
       "sources": [
         {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/660939056"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60393-osm-mobilite-60044-balagny-saint-epin-node-662072272",
+      "categorie": "Mobilité",
+      "type": "gare",
+      "sousType": "Gare / Halte ferroviaire",
+      "nom": "Balagny - Saint-Épin",
+      "adresse": "60250, Balagny-sur-Thérain",
+      "implantationCommuneInsee": "60044",
+      "implantationCommuneNom": "Balagny-sur-Thérain",
+      "distanceKm": 3.1,
+      "gestionnaire": "SNCF Gares & Connexions",
+      "collecteur": "mobilite",
+      "latitude": 49.2942243,
+      "longitude": 2.3440459,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/662072272"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/662072272"
         }
       ]
     },
@@ -223,6 +474,7 @@
       "adresse": "8 RUE DE BLAINCOURT, 60660, Cires-lès-Mello",
       "implantationCommuneInsee": "60155",
       "implantationCommuneNom": "Cires-lès-Mello",
+      "distanceKm": 3.3,
       "telephone": "03 44 56 46 08",
       "gestionnaire": "Commune de Cires-lès-Mello",
       "collecteur": "sante",
@@ -248,6 +500,7 @@
       "adresse": "3B RUE DES PETITS PRES, 60660, Cires-lès-Mello",
       "implantationCommuneInsee": "60155",
       "implantationCommuneNom": "Cires-lès-Mello",
+      "distanceKm": 3.3,
       "telephone": "03 44 03 50 62",
       "gestionnaire": "Commune de Cires-lès-Mello",
       "collecteur": "sante",
@@ -265,19 +518,58 @@
       ]
     },
     {
-      "idService": "sante-prox-60393-ameli-cabinet-60414-60414-43-anatole-france",
+      "idService": "sante-prox-60393-osm-sante-60414-dr-bettan-eva-node-9471316893",
       "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (8 Praticiens : Dr SOFIA AISSAOUI, Dr ALI BADARA KONATE, Dr HAMIDA BOUDHAR…)",
-      "adresse": "43 AVENUE ANATOLE FRANCE, 60160, Montataire",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr Bettan Eva",
+      "adresse": "17 Rue Salvador Allende, 60160, Montataire",
+      "siret": "40009621000044",
       "implantationCommuneInsee": "60414",
       "implantationCommuneNom": "Montataire",
-      "telephone": "03 44 66 66 95",
+      "distanceKm": 3.3,
+      "telephone": "03 44 24 66 75",
       "gestionnaire": "Commune de Montataire",
       "collecteur": "sante",
-      "latitude": 49.2629,
-      "longitude": 2.4302,
+      "latitude": 49.2576161,
+      "longitude": 2.4122026,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9471316893"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9471316893"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/40009621000044"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48978164100027"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60393-ameli-podologue-60155-jerome-rossiny-1-rue-rue-du-colombier-60660-cires-les-mello",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Jerome Rossiny",
+      "adresse": "1 RUE RUE DU COLOMBIER, 60660, Cires-lès-Mello",
+      "implantationCommuneInsee": "60155",
+      "implantationCommuneNom": "Cires-lès-Mello",
+      "distanceKm": 3.3,
+      "gestionnaire": "Commune de Cires-lès-Mello",
+      "collecteur": "sante",
+      "latitude": 49.2644,
+      "longitude": 2.3348,
       "source": {
         "type": "ameli",
         "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
@@ -298,6 +590,7 @@
       "adresse": "2 RUE DE LA STATION, 60660, Cires-lès-Mello",
       "implantationCommuneInsee": "60155",
       "implantationCommuneNom": "Cires-lès-Mello",
+      "distanceKm": 3.3,
       "telephone": "03 44 56 40 98",
       "gestionnaire": "Commune de Cires-lès-Mello",
       "collecteur": "sante",
@@ -314,103 +607,8 @@
         },
         {
           "type": "finess",
+          "id": "600005029",
           "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60393-sirene-sante-45178826900012",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie de Cires les Mello",
-      "adresse": "2 RUE DE LA STATION 60660 CIRES-LES-MELLO",
-      "implantationCommuneInsee": "60155",
-      "implantationCommuneNom": "Cires-lès-Mello",
-      "gestionnaire": "PHARMACIE DE CIRES LES MELLO",
-      "collecteur": "sante",
-      "latitude": 49.272435293,
-      "longitude": 2.3599285664,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45178826900012"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/45178826900012"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60393-sirene-sante-44370206300019",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "SELARL Pharmacie de Balagny",
-      "adresse": "11 PLACE GABRIEL PERI 60250 BALAGNY-SUR-THERAIN",
-      "implantationCommuneInsee": "60044",
-      "implantationCommuneNom": "Balagny-sur-Thérain",
-      "gestionnaire": "SELARL PHARMACIE DE BALAGNY",
-      "collecteur": "sante",
-      "latitude": 49.295592905,
-      "longitude": 2.3366023423,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44370206300019"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44370206300019"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60393-sirene-sante-90848178100023",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Clinique vétérinaire",
-      "nom": "Clinique Veterinaire les Mille Pattes",
-      "adresse": "39 RUE DU GENERAL DE GAULLE 60160 MONTATAIRE",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "gestionnaire": "SAS DES VETERINAIRES GRAND NORD 1 (CLINIQUE VETERINAIRE MAISONS MESNIL)",
-      "collecteur": "sante",
-      "latitude": 49.25888291,
-      "longitude": 2.4275625293,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90848178100023"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90848178100023"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60393-sirene-sante-82509908800015",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "SELARL Veterinaire Croizat",
-      "adresse": "40 AVENUE AMBROISE CROIZAT 60160 MONTATAIRE",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "gestionnaire": "SELARL VETERINAIRE CROIZAT",
-      "collecteur": "sante",
-      "latitude": 49.251717055,
-      "longitude": 2.432121852,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82509908800015"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82509908800015"
         }
       ]
     },
@@ -423,6 +621,7 @@
       "adresse": "12 ter rue de la Station 60660 Cires-lès-Mello",
       "implantationCommuneInsee": "60155",
       "implantationCommuneNom": "Cires-lès-Mello",
+      "distanceKm": 3.3,
       "telephone": "03 44 24 77 17",
       "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
       "collecteur": "gendarmerie",
@@ -440,133 +639,33 @@
       ]
     },
     {
-      "idService": "secu-prox-60393-police-municipale-boran-sur-oise-60086",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Boran-sur-Oise",
-      "adresse": "1 rue de la Comte 60820 Boran-sur-Oise",
-      "implantationCommuneInsee": "60086",
-      "implantationCommuneNom": "Boran-sur-Oise",
-      "collecteur": "gendarmerie",
-      "latitude": 49.1728,
-      "longitude": 2.3471,
+      "idService": "sante-prox-60393-ameli-pharma-60044-selarl-pharmacie-de-balagny-11-place-gabriel-peri-60250-balagny-sur-therain",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "SELARL Pharmacie de BALAGNY",
+      "adresse": "11 PLACE GABRIEL PERI, 60250, Balagny-sur-Thérain",
+      "siret": "44370206300019",
+      "implantationCommuneInsee": "60044",
+      "implantationCommuneNom": "Balagny-sur-Thérain",
+      "distanceKm": 3.6,
+      "telephone": "03 44 26 43 23",
+      "gestionnaire": "Commune de Balagny-sur-Thérain",
+      "collecteur": "sante",
+      "latitude": 49.295592905,
+      "longitude": 2.3366023423,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-60393-police-municipale-neuilly-en-thelle-60450",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Neuilly-en-Thelle",
-      "adresse": "3 avenue des Cinq-Martyrs Hôtel de ville 60530 Neuilly-En-Thelle",
-      "implantationCommuneInsee": "60450",
-      "implantationCommuneNom": "Neuilly-en-Thelle",
-      "collecteur": "gendarmerie",
-      "latitude": 49.2281,
-      "longitude": 2.2769,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-60393-police-municipale-precy-sur-oise-60513",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Precy-sur-Oise",
-      "adresse": "49 bis rue Charles-de-Gaulle 60460 Precy-sur-Oise",
-      "implantationCommuneInsee": "60513",
-      "implantationCommuneNom": "Précy-sur-Oise",
-      "telephone": "03 44 27 30 17",
-      "collecteur": "gendarmerie",
-      "latitude": 49.2024,
-      "longitude": 2.3616,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60393-11148A-60135",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Cauvigny",
-      "adresse": "PLACE DE LA MAIRIE, 60730 Cauvigny",
-      "implantationCommuneInsee": "60135",
-      "implantationCommuneNom": "Cauvigny",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Mardi : 09h30 - 12h30",
-        "Mercredi : 09h30 - 12h30",
-        "Jeudi : 09h30 - 12h30",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, mercredi 30/12/2026 (+3)"
-      ],
-      "gestionnaire": "Commune de Cauvigny",
-      "collecteur": "laposte",
-      "latitude": 49.30135624,
-      "longitude": 2.2480677778,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60393-22261D-60398",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Le Mesnil-en-Thelle",
-      "adresse": "5 RUE DE LA MAIRIE, 60530 Le Mesnil-en-Thelle",
-      "implantationCommuneInsee": "60398",
-      "implantationCommuneNom": "Le Mesnil-en-Thelle",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Mardi : 13h30 - 17h30",
-        "Mercredi : 13h30 - 17h30",
-        "Fermeture exceptionnelle : jeudi 24/12/2026, jeudi 31/12/2026"
-      ],
-      "gestionnaire": "Commune de Le Mesnil-en-Thelle",
-      "collecteur": "laposte",
-      "latitude": 49.178993348811,
-      "longitude": 2.287082629224,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44370206300019"
         }
       ]
     },
@@ -578,6 +677,7 @@
       "adresse": "18 PLACE GABRIEL PERI, 60250 Balagny-sur-Thérain",
       "implantationCommuneInsee": "60044",
       "implantationCommuneNom": "Balagny-sur-Thérain",
+      "distanceKm": 3.6,
       "telephone": "3631",
       "siteWeb": "https://www.laposte.fr/",
       "horaires": [
@@ -585,7 +685,7 @@
         "Mercredi : 09h15 - 12h00",
         "Jeudi : 09h15 - 12h00",
         "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+        "Fermeture exceptionnelle : vendredi 01/01/2027"
       ],
       "gestionnaire": "La Poste",
       "collecteur": "laposte",
@@ -603,68 +703,808 @@
       ]
     },
     {
-      "idService": "poste-prox-60393-11134A-60086",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "BORAN SUR OISE BP",
-      "adresse": "14 RUE JOSEPH ET JOSEPHINE COURTOIS, 60820 Boran-sur-Oise",
-      "implantationCommuneInsee": "60086",
-      "implantationCommuneNom": "Boran-sur-Oise",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
+      "idService": "sante-prox-60393-osm-sante-60414-clinique-les-mille-pattes-way-71313264",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Vétérinaire",
+      "nom": "Clinique les Mille Pattes",
+      "adresse": "39 Rue du Général de Gaulle, 60160, Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 4.1,
+      "telephone": "03 44 27 51 46",
+      "siteWeb": "http://lesmillepattes.mon-veterinaire.com/",
       "horaires": [
-        "Lundi : 09h00 - 12h00",
-        "Mercredi : 09h00 - 12h00",
-        "Jeudi : 09h00 - 12h00",
-        "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+        "Mo-Fr 08:15-12:15,14:00-19:15",
+        "Sa 08:15-13:00"
       ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.167375,
-      "longitude": 2.361158,
+      "horairesTexte": "Mo-Fr 08:15-12:15,14:00-19:15; Sa 08:15-13:00",
+      "gestionnaire": "Commune de Montataire",
+      "collecteur": "sante",
+      "latitude": 49.2590708,
+      "longitude": 2.427142,
       "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/71313264"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/71313264"
         }
       ]
     },
     {
-      "idService": "poste-prox-60393-11157A-60155",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "CIRES LES MELLO BP",
-      "adresse": "4 RUE SAINT MARTIN, 60660 Cires-lès-Mello",
-      "implantationCommuneInsee": "60155",
-      "implantationCommuneNom": "Cires-lès-Mello",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
+      "idService": "sante-prox-60393-ameli-podologue-60414-cecile-cortana-43-avenue-anatole-france-60160-montataire",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Cecile Cortana",
+      "adresse": "43 AVENUE ANATOLE FRANCE, 60160, Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 4.2,
+      "telephone": "03 44 24 53 41",
+      "gestionnaire": "Commune de Montataire",
+      "collecteur": "sante",
+      "latitude": 49.2629,
+      "longitude": 2.4302,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60393-ameli-dentiste-60414-dr-christine-nguyen-56-rue-de-la-republique-60160-montataire",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr CHRISTINE NGUYEN",
+      "adresse": "56 RUE DE LA REPUBLIQUE, 60160, Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 4.2,
+      "telephone": "03 44 25 57 93",
+      "gestionnaire": "Commune de Montataire",
+      "collecteur": "sante",
+      "latitude": 49.2629,
+      "longitude": 2.4302,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60393-finess-600013700",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Maison Médicale de Montataire - 3m",
+      "adresse": "43 R ANATOLE FRANCE, 60160, Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 4.2,
+      "telephone": "03 44 66 66 95",
       "horaires": [
-        "Lundi : 09h00 - 12h00",
-        "Mardi : 09h00 - 12h00",
-        "Mercredi : 09h00 - 12h00",
-        "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+        "Mo-Fr 08:00-20:00",
+        "Sa 08:00-13:00"
       ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.274833986,
-      "longitude": 2.359239162,
+      "horairesTexte": "Mo-Fr 08:00-20:00; Sa 08:00-13:00",
+      "gestionnaire": "Commune de Montataire",
+      "collecteur": "sante",
+      "latitude": 49.2629,
+      "longitude": 2.4302,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "600013700",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60414-espace-elsa-triolet-node-9187610638",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Elsa Triolet",
+      "adresse": "92 Avenue Anatole France, 60160, Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 4.2,
+      "telephone": "03 44 27 39 70",
+      "siteWeb": "http://www.mairie-montataire.fr/bibliotheques_municipales.html",
+      "gestionnaire": "Commune de Montataire",
+      "collecteur": "culture",
+      "latitude": 49.2656893,
+      "longitude": 2.4318767,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/9187610638"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/9187610638"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60393-sirene-mobilite-51413110100032",
+      "categorie": "Mobilité",
+      "type": "station_bus",
+      "sousType": "Gare routière / Arrêt car",
+      "nom": "BRICE GUEDOU",
+      "adresse": "84 RUE VICTOR HUGO 60160 MONTATAIRE",
+      "siret": "51413110100032",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 4.2,
+      "gestionnaire": "BRICE GUEDOU",
+      "collecteur": "mobilite",
+      "latitude": 49.2562485578904,
+      "longitude": 2.42504370191644,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51413110100032"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51413110100032"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60393-sirene-mobilite-92849937500014",
+      "categorie": "Mobilité",
+      "type": "station_bus",
+      "sousType": "Gare routière / Arrêt car",
+      "nom": "SH VTC",
+      "adresse": "28 RUE DU COLONEL FABIEN 60160 MONTATAIRE",
+      "siret": "92849937500014",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 4.2,
+      "gestionnaire": "SH VTC",
+      "collecteur": "mobilite",
+      "latitude": 49.2625617387431,
+      "longitude": 2.43025213368332,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92849937500014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92849937500014"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60393-france-services-montataire-60414",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Montataire",
+      "adresse": "1 place Auguste Genie Bureau de Poste 60160 Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 4.2,
+      "telephone": "03 44 27 30 50",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 09h00 - 12h30 / 14h00 - 17h30",
+        "Mardi : 09h00 - 12h30",
+        "Jeudi : 09h00 - 12h30 / 14h00 - 17h30",
+        "Vendredi : 14h00 - 17h30",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Montataire",
+      "collecteur": "france-services",
+      "latitude": 49.2629,
+      "longitude": 2.4302,
       "source": {
         "type": "service_public",
-        "url": "https://www.laposte.fr/"
+        "url": "https://api-lannuaire.service-public.fr/"
       },
       "sources": [
         {
           "type": "service_public",
-          "url": "https://www.laposte.fr/"
+          "url": "https://api-lannuaire.service-public.fr/"
         }
       ]
+    },
+    {
+      "idService": "mobilite-prox-60393-osm-mobilite-60635-station-service-e-leclerc-way-71315198",
+      "categorie": "Mobilité",
+      "type": "station_service",
+      "sousType": "Station-service",
+      "nom": "Station Service E. Leclerc",
+      "adresse": "60160, Thiverny",
+      "implantationCommuneInsee": "60635",
+      "implantationCommuneNom": "Thiverny",
+      "distanceKm": 4.5,
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "E. Leclerc",
+      "collecteur": "mobilite",
+      "latitude": 49.2534798,
+      "longitude": 2.4283808,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/71315198"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/71315198"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60393-sirene-mobilite-93887580400016",
+      "categorie": "Mobilité",
+      "type": "station_service",
+      "sousType": "Station-service",
+      "nom": "SARL STRIMCONNECT",
+      "adresse": "33 AVENUE GUY MOQUET 60160 MONTATAIRE",
+      "siret": "93887580400016",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 4.6,
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "SARL STRIMCONNECT",
+      "collecteur": "mobilite",
+      "latitude": 49.2561040359927,
+      "longitude": 2.43249372105356,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93887580400016"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93887580400016"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50806319500053"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/71316297"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60393-france-services-laigneville-60342",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Laigneville",
+      "adresse": "1 rue de Nogent 60290 Laigneville",
+      "implantationCommuneInsee": "60342",
+      "implantationCommuneNom": "Laigneville",
+      "distanceKm": 4.7,
+      "telephone": "03 75 19 03 10",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
+      ],
+      "gestionnaire": "Commune de Laigneville",
+      "collecteur": "france-services",
+      "latitude": 49.2974,
+      "longitude": 2.4328,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60393-osm-sante-60635-clinique-veterinaire-croizat-node-7012201448",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Vétérinaire Croizat",
+      "adresse": "40 Avenue Ambroise Croizat, 60160, Thiverny",
+      "implantationCommuneInsee": "60635",
+      "implantationCommuneNom": "Thiverny",
+      "distanceKm": 5,
+      "siteWeb": "https://www.cliniqueveterinairecroizat.fr/",
+      "horaires": [
+        "Mo-Fr 09:00-13:00,14:00-19:00",
+        "Sa 09:00-13:00,14:00-17:00",
+        "Su off"
+      ],
+      "horairesTexte": "Mo-Fr 09:00-13:00,14:00-19:00; Sa 09:00-13:00,14:00-17:00; Su off",
+      "gestionnaire": "Commune de Thiverny",
+      "collecteur": "sante",
+      "latitude": 49.2510628,
+      "longitude": 2.4341425,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7012201448"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7012201448"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60414-bibliotheque-paul-eluard-way-71316560",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Paul Eluard",
+      "adresse": "4 Rue des Déportés, 60160, Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 5,
+      "telephone": "03 44 64 45 50",
+      "siteWeb": "http://www.mairie-montataire.fr/bibliotheques_municipales.html",
+      "gestionnaire": "Commune de Montataire",
+      "collecteur": "culture",
+      "latitude": 49.2558114,
+      "longitude": 2.4378591,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/71316560"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/71316560"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60414-le-palace-way-71317259",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Le Palace",
+      "adresse": "8 bis Rue des Déportés, 60160, Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 5,
+      "telephone": "03 44 24 69 97",
+      "siteWeb": "http://www.mairie-montataire.fr/culture_le_palace.html",
+      "gestionnaire": "Commune de Montataire",
+      "collecteur": "culture",
+      "latitude": 49.2561174,
+      "longitude": 2.4375518,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/71317259"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/71317259"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60393-sirene-mobilite-80358112300020",
+      "categorie": "Mobilité",
+      "type": "controle_technique",
+      "sousType": "Contrôle technique",
+      "nom": "CTAL",
+      "adresse": "661 RUE DE LA REPUBLIQUE 60290 LAIGNEVILLE",
+      "siret": "80358112300020",
+      "implantationCommuneInsee": "60342",
+      "implantationCommuneNom": "Laigneville",
+      "distanceKm": 5.2,
+      "gestionnaire": "CONTROLE TECHNIQUE AUTOMOBILE SAINT MAXIMIN",
+      "collecteur": "mobilite",
+      "latitude": 49.291178207,
+      "longitude": 2.4448385035,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80358112300020"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80358112300020"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60414-centre-de-musique-amem-way-71309694",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Centre de musique AMEM",
+      "adresse": "60160, Montataire",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 5.3,
+      "gestionnaire": "Commune de Montataire",
+      "collecteur": "culture",
+      "latitude": 49.2572344,
+      "longitude": 2.4429954,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/71309694"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/71309694"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60342-espace-robert-desnoyers-way-188576641",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Espace Robert Desnoyers",
+      "adresse": "60290, Laigneville",
+      "implantationCommuneInsee": "60342",
+      "implantationCommuneNom": "Laigneville",
+      "distanceKm": 5.5,
+      "gestionnaire": "Commune de Laigneville",
+      "collecteur": "culture",
+      "latitude": 49.292915,
+      "longitude": 2.447968,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/188576641"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/188576641"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60393-osm-mobilite-60342-node-14365809827",
+      "categorie": "Mobilité",
+      "type": "borne_recharge",
+      "sousType": "Borne de recharge électrique",
+      "nom": "Borne de recharge électrique",
+      "adresse": "60290, Laigneville",
+      "implantationCommuneInsee": "60342",
+      "implantationCommuneNom": "Laigneville",
+      "distanceKm": 5.6,
+      "gestionnaire": "Commune de Laigneville",
+      "collecteur": "mobilite",
+      "latitude": 49.2926066,
+      "longitude": 2.4499267,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14365809827"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14365809827"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11370688880"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-sirene-cinema-44456712700303",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Pathé Montataire",
+      "adresse": "91 RUE LOUIS BLANC 60160 MONTATAIRE",
+      "siret": "44456712700303",
+      "implantationCommuneInsee": "60414",
+      "implantationCommuneNom": "Montataire",
+      "distanceKm": 5.7,
+      "siteWeb": "https://www.pathe.fr/cinemas/cinema-pathe-montataire",
+      "gestionnaire": "Commune de Montataire",
+      "collecteur": "culture",
+      "latitude": 49.260184210678,
+      "longitude": 2.45118490033355,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44456712700303"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44456712700303"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/620865754"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60393-sirene-mobilite-51950285000018",
+      "categorie": "Mobilité",
+      "type": "controle_technique",
+      "sousType": "Contrôle technique",
+      "nom": "FLASH CONTROLE",
+      "adresse": "73 RUE FAIDHERBE 60180 NOGENT-SUR-OISE",
+      "siret": "51950285000018",
+      "implantationCommuneInsee": "60463",
+      "implantationCommuneNom": "Nogent-sur-Oise",
+      "distanceKm": 5.8,
+      "gestionnaire": "FLASH CONTROLE",
+      "collecteur": "mobilite",
+      "latitude": 49.282380734,
+      "longitude": 2.4559557937,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51950285000018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51950285000018"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60393-france-services-nogent-sur-oise-60463",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Nogent-sur-Oise",
+      "adresse": "25 avenue Saint-Exupéry France services Pimms Médiation de Nogent-sur-Oise 60180 Nogent-sur-Oise",
+      "implantationCommuneInsee": "60463",
+      "implantationCommuneNom": "Nogent-sur-Oise",
+      "distanceKm": 6.4,
+      "telephone": "09 66 97 52 08",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 16h30",
+        "Vendredi : 09h00 - 12h30"
+      ],
+      "gestionnaire": "Commune de Nogent-sur-Oise",
+      "collecteur": "france-services",
+      "latitude": 49.2764,
+      "longitude": 2.4644,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60463-centre-de-ressources-culturelles-maison-du-lac-way-80805738",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Centre de Ressources Culturelles \"Maison du Lac\"",
+      "adresse": "60180, Nogent-sur-Oise",
+      "implantationCommuneInsee": "60463",
+      "implantationCommuneNom": "Nogent-sur-Oise",
+      "distanceKm": 6.5,
+      "gestionnaire": "Commune de Nogent-sur-Oise",
+      "collecteur": "culture",
+      "latitude": 49.2704119,
+      "longitude": 2.4655579,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/80805738"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/80805738"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60463-mediatheque-maurice-schumann-way-80807235",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Maurice Schumann",
+      "adresse": "60180, Nogent-sur-Oise",
+      "implantationCommuneInsee": "60463",
+      "implantationCommuneNom": "Nogent-sur-Oise",
+      "distanceKm": 6.6,
+      "gestionnaire": "Commune de Nogent-sur-Oise",
+      "collecteur": "culture",
+      "latitude": 49.2733881,
+      "longitude": 2.4681551,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/80807235"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/80807235"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60393-sirene-sante-38818817900013",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Hôpital / Établissement de soins",
+      "nom": "Gie Imagerie Medicale du Sud de l'Oise",
+      "adresse": "CENTRE HOSPITALIER GENERAL 67 BOULEVARD LAENNEC 60100 CREIL",
+      "siret": "38818817900013",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "distanceKm": 6.8,
+      "gestionnaire": "GIE IMAGERIE MEDICALE DU SUD DE L'OISE",
+      "collecteur": "sante",
+      "latitude": 49.2475440727822,
+      "longitude": 2.4595775589148,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38818817900013"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38818817900013"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60393-sirene-sante-43346028400014",
+      "categorie": "Santé",
+      "type": "hopital",
+      "sousType": "Hôpital / Établissement de soins",
+      "nom": "Irm-Creil",
+      "adresse": "75 BOULEVARD LAENNEC 60100 CREIL",
+      "siret": "43346028400014",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "distanceKm": 6.8,
+      "gestionnaire": "IRM-CREIL",
+      "collecteur": "sante",
+      "latitude": 49.247565582,
+      "longitude": 2.4596428025,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43346028400014"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43346028400014"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-cc2a02e5-f710-3148-926f-033f11ec5028",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Campix",
+      "nomCommercial": "Campix",
+      "nomVerifie": true,
+      "description": "Site attractif et inhabituel développé sur une ancienne carrière calcaire. Environnement tranquille et très abrité. Piscine réservée aux campeurs.",
+      "adresse": "Chemin des Carrières BP 37",
+      "implantationCommuneInsee": "60584",
+      "implantationCommuneNom": "Saint-Leu-d'Esserent",
+      "distanceKm": 6.8,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2245729,
+      "longitude": 2.42649793,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/cc2a02e5-f710-3148-926f-033f11ec5028",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2002-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/cc2a02e5-f710-3148-926f-033f11ec5028",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2002-08-28"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "2b8242b0-25cf-34fd-81ac-697d066dbece",
+          "url": "https://data.datatourisme.fr/28/cc2a02e5-f710-3148-926f-033f11ec5028",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 56 08 48"
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-3606916d-0ec2-3a6d-8ae7-47e7044f42aa",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Loueur et réparateur de vélo_ Relais vélo AXO",
+      "nomCommercial": "Loueur et réparateur de vélo_ Relais vélo AXO",
+      "nomVerifie": true,
+      "description": "Louez un vélo à la journée ou pour une plus longue durée au Relais Vélo AXO !",
+      "adresse": "41 Place du Général de Gaulle",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "distanceKm": 6.9,
+      "siteWeb": "https://velos-axo.flt.is/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2629,
+      "longitude": 2.46912,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/3606916d-0ec2-3a6d-8ae7-47e7044f42aa",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2021-04-26"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/3606916d-0ec2-3a6d-8ae7-47e7044f42aa",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2021-04-26"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "f2b2ad7d-6006-3992-bb09-fa54c50c099c",
+          "url": "https://data.datatourisme.fr/28/3606916d-0ec2-3a6d-8ae7-47e7044f42aa",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 60 11 63"
     },
     {
       "idService": "poste-prox-60393-11177A-60212",
@@ -674,10 +1514,15 @@
       "adresse": "76 RUE DU PREAU, 60530 Ercuis",
       "implantationCommuneInsee": "60212",
       "implantationCommuneNom": "Ercuis",
+      "distanceKm": 7,
       "telephone": "3631",
       "siteWeb": "https://www.laposte.fr/",
       "horaires": [
-        "Fermeture exceptionnelle : lundi 21/12/2026, mardi 22/12/2026, mercredi 23/12/2026 (+3)"
+        "Lundi : 09h30 - 12h00",
+        "Mardi : 09h30 - 12h00",
+        "Mercredi : 09h30 - 12h00",
+        "Jeudi : 09h30 - 12h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
       ],
       "gestionnaire": "La Poste",
       "collecteur": "laposte",
@@ -695,36 +1540,400 @@
       ]
     },
     {
-      "idService": "poste-prox-60393-11231A-60450",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "NEUILLY EN THELLE BP",
-      "adresse": "BOULEVARD LEBEGUE, 60530 Neuilly-en-Thelle",
-      "implantationCommuneInsee": "60450",
-      "implantationCommuneNom": "Neuilly-en-Thelle",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
+      "idService": "culture-prox-60393-osm-culture-60134-bibliotheque-municipale-way-103939765",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Municipale",
+      "adresse": "60290, Cauffry",
+      "implantationCommuneInsee": "60134",
+      "implantationCommuneNom": "Cauffry",
+      "distanceKm": 7,
+      "siteWeb": "https://cauffry-pom.c3rb.org/",
       "horaires": [
-        "Mardi : 09h00 - 12h00 / 14h00 - 16h30",
-        "Mercredi : 09h00 - 12h00 / 14h00 - 16h30",
-        "Jeudi : 09h00 - 12h00",
-        "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+        "Mo-Fr 15:30-18:00",
+        "We 09:00-12:00,14:00-18:00",
+        "Th off",
+        "Sa 09:00-12:00"
       ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.221458993,
-      "longitude": 2.2851797116,
+      "horairesTexte": "Mo-Fr 15:30-18:00; We 09:00-12:00,14:00-18:00; Th off; Sa 09:00-12:00",
+      "gestionnaire": "Commune de Cauffry",
+      "collecteur": "culture",
+      "latitude": 49.3218083,
+      "longitude": 2.4426479,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/103939765"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7006945609"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/103939765"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-3612d398-9b48-3e96-9776-164a59ed173c",
+      "categorie": "Tourisme",
+      "family": "information",
+      "type": "office_tourisme",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Creil Sud Oise",
+      "nomCommercial": "Office de Tourisme Creil Sud Oise",
+      "raisonSociale": "CREIL SUD OISE TOURISME",
+      "nomVerifie": true,
+      "adresse": "6 Avenue Jules Uhry",
+      "siret": "83421278900046",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "distanceKm": 7,
+      "siteWeb": "https://www.creilsudoise-tourisme.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.262951,
+      "longitude": 2.471019,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/3612d398-9b48-3e96-9776-164a59ed173c",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-09-18"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/3612d398-9b48-3e96-9776-164a59ed173c",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-09-18"
+        },
+        {
+          "type": "sirene",
+          "id": "83421278900046",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83421278900046",
+          "dateConsultation": "2026-12-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "90e465e3-6e49-361a-826e-2f045c5fa8ca",
+          "url": "https://data.datatourisme.fr/28/3612d398-9b48-3e96-9776-164a59ed173c",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 75 19 01 70"
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60175-musee-galle-juillet-way-80661332",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Gallé-Juillet",
+      "adresse": "Place François Mitterrand, 60100, Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "distanceKm": 7.1,
+      "telephone": "03 44 29 51 50",
+      "siteWeb": "https://museegallejuillet.fr/",
+      "gestionnaire": "Commune de Creil",
+      "collecteur": "culture",
+      "latitude": 49.2608026,
+      "longitude": 2.4722703,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/80661332"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/80661332"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60175-maison-de-la-faience-way-80656940",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Maison de la Faïence",
+      "adresse": "Place François Mitterrand, 60100, Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "distanceKm": 7.2,
+      "siteWeb": "https://www.creil.fr/la-maison-la-faience",
+      "gestionnaire": "Commune de Creil",
+      "collecteur": "culture",
+      "latitude": 49.2604003,
+      "longitude": 2.4722182,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/80656940"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/80656940"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-16fc4246-3b79-31cc-9aac-3987e79c341d",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Gîte H2O Spa",
+      "nomCommercial": "Gîte H2O Spa",
+      "nomVerifie": true,
+      "description": "Le gîte de 36 m2 comprend : -Un salon avec TV connectée, accès internet, décodeur, deux fauteuils, une banquette, table basse. -Une salle à manger avec table et quatre chaises, meuble bas, tourne disques - port USB-CD-radio. -Une cuisine équipée avec micro-ondes, cuisinière électrique, grille-pain, percolateur. -Une chambre avec un double lit de 160 cm, couette et coussins, banc, deux tables de nuit, lampes de chevet. -Une salle d'eau, wc, lavabo, séche-cheveux. -Une terrasse avec salon de jardin, chaises longues, barbecue, grand \"spa Portofinio\". -Une place de parking -Les plus : Balnéothérapie 5 places \"spa Portofino\" - Aromathérapie - Chromothérapie, halothérapie \"cadre sel rose de l'Himalaya\", deux masseurs oculaires. Possibilité de télétravailler. A proximité : Chantilly : 15 minutes, Senlis 30 minutes, Beauvais 45 minutes, Paris 60 minutes. Service Traiteur, restaurant, supérette, gare de Précy sur Oise. Randonnée, berges de l'Oise, base nautique St Leu, château de Chantilly, Potager des Princes, musée du cheval, cathédrale de Senlis, parc Astérix...",
+      "adresse": "22 Sente Sorel",
+      "implantationCommuneInsee": "60513",
+      "implantationCommuneNom": "Précy-sur-Oise",
+      "distanceKm": 7.2,
+      "siteWeb": "https://www.gite-h2o-spa.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.21137,
+      "longitude": 2.37794,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/16fc4246-3b79-31cc-9aac-3987e79c341d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2023-06-17"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/16fc4246-3b79-31cc-9aac-3987e79c341d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2023-06-17"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60175-la-faiencerie-relation-1210945",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "La Faïencerie",
+      "adresse": "60100, Creil",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "distanceKm": 7.3,
+      "gestionnaire": "Commune de Creil",
+      "collecteur": "culture",
+      "latitude": 49.2592509,
+      "longitude": 2.4732937,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/relation/1210945"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/relation/1210945"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-5ec6c1a9-237e-3dd0-ae82-c6e31cddb1af",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de l'Abbatiale",
+      "nomCommercial": "Camping de l'Abbatiale",
+      "nomVerifie": true,
+      "description": "Bienvenue au Camping de l'Abbatiale **, un camping en bord de rivière, à 30 minutes du Parc Astérix et à 10 minutes du Château de Chantilly. Vous y êtes accueillis en location de mobil-home ou emplacement traditionnel, dans un espace paisible et naturel à proximité d'une base de loisirs., idéalement situé pour profiter confortablement des magnifiques sites touristiques à découvrir, au carrefour des régions Hauts de France et de l'Ile de France. Caravanes, camping-car, tentes sont les bienvenus pour s'installer sur nos parcelles de 90m² délimitées et séparées de haies végétales. Vous pouvez également choisir un séjour confort dans une de nos locations de mobil-homes, tous équipés de climatisation. Pour se retrouver en famille, en couple ou entre amis, vous trouverez sur place tous les ingrédients permettant de passer des moments inoubliables !",
+      "adresse": "39 rue Salvador -Allende",
+      "implantationCommuneInsee": "60584",
+      "implantationCommuneNom": "Saint-Leu-d'Esserent",
+      "distanceKm": 7.3,
+      "siteWeb": "http://www.camping-abbatiale.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2123419,
+      "longitude": 2.40251759,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/5ec6c1a9-237e-3dd0-ae82-c6e31cddb1af",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2002-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/5ec6c1a9-237e-3dd0-ae82-c6e31cddb1af",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2002-08-28"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "f4876f3c-50c1-3822-a60c-f434d3b082e3",
+          "url": "https://data.datatourisme.fr/28/5ec6c1a9-237e-3dd0-ae82-c6e31cddb1af",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 56 38 76"
+    },
+    {
+      "idService": "sp-fs-prox-60393-france-services-mouy-60439",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Mouy",
+      "adresse": "10 rue Jules-Ferry Bureau de Poste de Mouy 60250 Mouy",
+      "implantationCommuneInsee": "60439",
+      "implantationCommuneNom": "Mouy",
+      "distanceKm": 7.3,
+      "telephone": "03 44 72 72 34",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Mardi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Mouy",
+      "collecteur": "france-services",
+      "latitude": 49.3193,
+      "longitude": 2.3003,
       "source": {
         "type": "service_public",
-        "url": "https://www.laposte.fr/"
+        "url": "https://api-lannuaire.service-public.fr/"
       },
       "sources": [
         {
           "type": "service_public",
-          "url": "https://www.laposte.fr/"
+          "url": "https://api-lannuaire.service-public.fr/"
         }
       ]
+    },
+    {
+      "idService": "sp-fs-prox-60393-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-mouy-60439",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Mouy",
+      "adresse": "7 place du docteur-Avinin 60250 Mouy",
+      "implantationCommuneInsee": "60439",
+      "implantationCommuneNom": "Mouy",
+      "distanceKm": 7.3,
+      "telephone": "03 44 68 27 27",
+      "siteWeb": "https://mission-locale-clermont.fr/",
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.3193,
+      "longitude": 2.3003,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-sirene-cinema-69578056900015",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "CINEMA THEATRE DE CREIL",
+      "adresse": "1 RUE JULES MICHELET 60100 CREIL",
+      "siret": "69578056900015",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "distanceKm": 7.4,
+      "gestionnaire": "Commune de Creil",
+      "collecteur": "culture",
+      "latitude": 49.261370817,
+      "longitude": 2.4754834598,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/69578056900015"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/69578056900015"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-9dc2aaa5-9891-36ec-80cd-769dbbf593e2",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "hotel",
+      "sousType": "Hôtel",
+      "nom": "Hôtel de l'Oise",
+      "nomCommercial": "Hôtel de l'Oise",
+      "raisonSociale": "HOTEL DE L'OISE",
+      "nomVerifie": true,
+      "description": "Situé face à l'Oise, l'Hôtel de l'Oise vous accueille dans un cadre agréable et calme. Cuisine traditionnelle généreuse avec des produits frais.",
+      "adresse": "25 Quai d'Amont",
+      "siret": "48769301200014",
+      "implantationCommuneInsee": "60584",
+      "implantationCommuneNom": "Saint-Leu-d'Esserent",
+      "distanceKm": 7.6,
+      "siteWeb": "http://www.hotel-de-loise.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2146151,
+      "longitude": 2.42280009,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/9dc2aaa5-9891-36ec-80cd-769dbbf593e2",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2002-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/9dc2aaa5-9891-36ec-80cd-769dbbf593e2",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2002-08-28"
+        },
+        {
+          "type": "sirene",
+          "id": "48769301200014",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48769301200014",
+          "dateConsultation": "2026-12-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "6f284342-e589-377d-8c4c-c61160cf5479",
+          "url": "https://data.datatourisme.fr/28/9aef946f-1a27-3e0e-9113-ba850eb4dcfe",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 56 60 24"
     },
     {
       "idService": "poste-prox-60393-11248A-60513",
@@ -734,6 +1943,7 @@
       "adresse": "RUE DU 8 MAI 1945, 60460 Précy-sur-Oise",
       "implantationCommuneInsee": "60513",
       "implantationCommuneNom": "Précy-sur-Oise",
+      "distanceKm": 7.7,
       "telephone": "3631",
       "siteWeb": "https://www.laposte.fr/",
       "horaires": [
@@ -741,7 +1951,7 @@
         "Mercredi : 09h00 - 12h30",
         "Jeudi : 09h00 - 12h30",
         "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
+        "Fermeture exceptionnelle : vendredi 01/01/2027, jeudi 28/01/2027"
       ],
       "gestionnaire": "La Poste",
       "collecteur": "laposte",
@@ -759,14 +1969,137 @@
       ]
     },
     {
+      "idService": "culture-prox-60393-sirene-cinema-84196288900017",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "CINE RADO",
+      "adresse": "CINE RADO 11 RUE DU CLOS DE LA CHAPELLE 60460 PRECY-SUR-OISE",
+      "siret": "84196288900017",
+      "implantationCommuneInsee": "60513",
+      "implantationCommuneNom": "Précy-sur-Oise",
+      "distanceKm": 7.7,
+      "gestionnaire": "Commune de Précy-sur-Oise",
+      "collecteur": "culture",
+      "latitude": 49.207139385,
+      "longitude": 2.3757705252,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84196288900017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84196288900017"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-451711cd-8029-3a64-8e43-0ed036e1bb1c",
+      "categorie": "Tourisme",
+      "family": "activite",
+      "type": "parc_loisirs",
+      "sousType": "Loisirs / Parc",
+      "nom": "Base de Loisirs de Saint-Leu-d'Esserent",
+      "nomCommercial": "Base de Loisirs de Saint-Leu-d'Esserent",
+      "nomVerifie": true,
+      "description": "Rendez-vous à la Base de Loisirs de Saint-Leu-d'Esserent, à quelques kilomètres seulement du Val d'Oise ou de Chantilly ! Vous y passerez une journée pleine d'émotions. Vous pourrez vous baigner, farnienter sur une belle plage de sable, naviguer en canoë ou pédalos sur le lac, vous essayer à l'accrobranche ou faire un Explor'Game avec le Parc des Loups, ou encore offrir une balade en poney à vos enfants... Saviez-vous que vous pouvez même faire de la patinoire en été ? Des aires de jeux et de jeux d'eau ainsi qu'une ferme des animaux fera le bonheur des plus petits ! Et pour les gourmands et la pause déjeuner, vous pourrez profiter des nombreuses tables et aires de pique-nique ainsi que des barbecues qui sont mis à votre disposition pour vous régaler entre amis ou en famille ! Vous êtes plutôt fast-food ? Un snack assure le service en été ! BON À SAVOIR La Baignade est ouverte et surveillée uniquement en été. L'eau est changée et contrôlée, afin de garantir sa qualité. Les horaires et jours d'ouvertures sont disponible sur le site Internet basestleu.com Un parking est à votre disposition et gratuit toute l'année. Les chiens, même tenus en laisse, ne sont pas acceptés. Activités comprises dans le prix du billet d'entrée à la Base de Loisirs : - Baignade surveillée - Ferme des animaux - Aires de jeux et jeux d'eau - Aires de pique-nique - Terrains multisports Activités payantes : - Aquaslide - Accrobranche - Explor'Game® - Patinoire éternelle - Balades en poney - Activités nautiques : canoë, kayak, pédalos, paddle BONS PLANS Vous habitez, travaillez ou étudiez dans l'une de ces villes : Montataire, Saint-Leu-d’Esserent, Saint-Maximin, Thiverny, Maysel, Rousseloy, Cramoisy ou Saint-Vaast-lès-Mello ? Profitez de la carte SIBL (Carte Syndicat Intercommunal de la Base de Loisirs) pour des tarifs vraiment très avantageux ! Disponible dans votre mairie.",
+      "adresse": "19 rue de la Garenne",
+      "implantationCommuneInsee": "60584",
+      "implantationCommuneNom": "Saint-Leu-d'Esserent",
+      "distanceKm": 7.7,
+      "siteWeb": "http://www.basestleu.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2109623,
+      "longitude": 2.41246805,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/451711cd-8029-3a64-8e43-0ed036e1bb1c",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2002-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/451711cd-8029-3a64-8e43-0ed036e1bb1c",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2002-08-28"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "ac36dfaf-9ff9-3928-a9af-bebf33ac8a14",
+          "url": "https://data.datatourisme.fr/28/451711cd-8029-3a64-8e43-0ed036e1bb1c",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 56 77 88"
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-a22b32bb-55bd-3352-a7de-af613a544532",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "hotel",
+      "sousType": "Hôtel",
+      "nom": "B&B Hôtel Creil Chantilly",
+      "nomCommercial": "B&B Hôtel Creil Chantilly",
+      "nomVerifie": true,
+      "description": "L'hôtel de situe près du centre commercial, dans la ZAC des Bois des Fenêtres (sud de Creil), à deux pas de la D201, à 10 mn de l'A1 (échangeur n°8), 30 mn de l'aéroport de Roissy-CDG. Cet établissement fait partie des huit hôtels B&B de France à développer le \"Nouveau Concept\" de la chaîne : plus de design, plus confortable et toujours plus agréable.",
+      "adresse": "Zac du Bois des Fenêtres 53 rue Rouget de Lisle",
+      "implantationCommuneInsee": "60175",
+      "implantationCommuneNom": "Creil",
+      "distanceKm": 7.9,
+      "siteWeb": "https://www.hotel-bb.com/fr/hotel/creil-chantilly?utm_source=googlemaps&utm_medium=fichehotel&utm_campaign=yext",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2444301,
+      "longitude": 2.47368335,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/a22b32bb-55bd-3352-a7de-af613a544532",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2008-07-07"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/a22b32bb-55bd-3352-a7de-af613a544532",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2008-07-07"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "ab70af04-2180-3cd3-b488-d20c39651f54",
+          "url": "https://data.datatourisme.fr/28/a22b32bb-55bd-3352-a7de-af613a544532",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "08 92 78 81 15"
+    },
+    {
       "idService": "decheterie-prox-60393-dechetterie-de-neuilly-en-thelle-60450",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
       "nom": "Déchetterie de Neuilly en Thelle",
-      "adresse": "Route d'Ercuis, 60530 Neuilly-en-Thelle",
+      "adresse": "Za De la croix de guerre, 60530 Neuilly-en-Thelle",
       "implantationCommuneInsee": "60450",
       "implantationCommuneNom": "Neuilly-en-Thelle",
+      "distanceKm": 8,
       "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-neuilly-en-thelle/",
       "horaires": [
         "Mo 14:00-18:00",
@@ -787,6 +2120,529 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/1189709118"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-0b514bd4-abd6-3123-aeaa-6d9088601634",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "hotel",
+      "sousType": "Hôtel",
+      "nom": "Campanile Villers Saint Paul",
+      "nomCommercial": "Campanile Villers Saint Paul",
+      "raisonSociale": "LOURDES INVEST HOTELS",
+      "nomVerifie": true,
+      "description": "Localisé dans la périphérie de Creil, cet établissement s'est établi à proximité des grands axes de communication, permettant ainsi de rejoindre facilement Chantilly et son Château (15 mn), Senlis et le Parc Astérix (20 mn) et l'aéroport de Roissy-CDG (30 mn). Rénové, cet hôtel accueille sa clientèle dans un parc au bord de la rivière de la Brèche.",
+      "adresse": "3 rue du Marais Le parc de Villers",
+      "siret": "38760437400075",
+      "implantationCommuneInsee": "60684",
+      "implantationCommuneNom": "Villers-Saint-Paul",
+      "distanceKm": 8.1,
+      "siteWeb": "https://creil-villers-saint-paul.campanile.com/fr-fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2834418,
+      "longitude": 2.48759865,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/0b514bd4-abd6-3123-aeaa-6d9088601634",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2002-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/0b514bd4-abd6-3123-aeaa-6d9088601634",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2002-08-28"
+        },
+        {
+          "type": "sirene",
+          "id": "38760437400075",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38760437400075",
+          "dateConsultation": "2026-12-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "2b250b9f-4de8-3f27-a2e0-c0971efdd0f2",
+          "url": "https://data.datatourisme.fr/28/0b514bd4-abd6-3123-aeaa-6d9088601634",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 74 56 11"
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-17ba5437-8058-36f7-b3c2-cdea69460fc8",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping le Pré des Moines",
+      "nomCommercial": "Le Gite du Pré des Moines",
+      "nomVerifie": true,
+      "description": "À 10 minutes en voiture de Chantilly et à 25 minutes du Parc Astérix, le camping le Pré des Moines vous accueille dans un parc verdoyant.",
+      "adresse": "1, le Pont de Saint-Leu",
+      "implantationCommuneInsee": "60282",
+      "implantationCommuneNom": "Gouvieux",
+      "distanceKm": 8.1,
+      "siteWeb": "http://www.camping-lepredesmoines.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2114238,
+      "longitude": 2.4278496,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/17ba5437-8058-36f7-b3c2-cdea69460fc8",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2002-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/17ba5437-8058-36f7-b3c2-cdea69460fc8",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2002-08-28"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "a52f57a8-99b1-384c-8bb2-b083668aaffb",
+          "url": "https://data.datatourisme.fr/28/17ba5437-8058-36f7-b3c2-cdea69460fc8",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 56 60 48"
+    },
+    {
+      "idService": "secu-prox-60393-police-municipale-precy-sur-oise-60513",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Precy-sur-Oise",
+      "adresse": "49 bis rue Charles-de-Gaulle 60460 Precy-sur-Oise",
+      "implantationCommuneInsee": "60513",
+      "implantationCommuneNom": "Précy-sur-Oise",
+      "distanceKm": 8.3,
+      "telephone": "03 44 27 30 17",
+      "collecteur": "gendarmerie",
+      "latitude": 49.2024,
+      "longitude": 2.3616,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60589-musee-des-bombardements-node-12943610919",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée des bombardements",
+      "adresse": "60740, Saint-Maximin",
+      "implantationCommuneInsee": "60589",
+      "implantationCommuneNom": "Saint-Maximin",
+      "distanceKm": 8.5,
+      "gestionnaire": "Commune de Saint-Maximin",
+      "collecteur": "culture",
+      "latitude": 49.2177872,
+      "longitude": 2.451826,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12943610919"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12943610919"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60393-police-municipale-neuilly-en-thelle-60450",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Neuilly-en-Thelle",
+      "adresse": "3 avenue des Cinq-Martyrs Hôtel de ville 60530 Neuilly-En-Thelle",
+      "implantationCommuneInsee": "60450",
+      "implantationCommuneNom": "Neuilly-en-Thelle",
+      "distanceKm": 9,
+      "collecteur": "gendarmerie",
+      "latitude": 49.2281,
+      "longitude": 2.2769,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60393-11231A-60450",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "NEUILLY EN THELLE BP",
+      "adresse": "BOULEVARD LEBEGUE, 60530 Neuilly-en-Thelle",
+      "implantationCommuneInsee": "60450",
+      "implantationCommuneNom": "Neuilly-en-Thelle",
+      "distanceKm": 9,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Mercredi : 09h00 - 12h00 / 14h00 - 16h30",
+        "Jeudi : 09h00 - 12h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.221458993,
+      "longitude": 2.2851797116,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60393-france-services-neuilly-en-thelle-60450",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Neuilly-en-Thelle",
+      "adresse": "7 avenue de l'Europe 60530 Neuilly-en-Thelle",
+      "implantationCommuneInsee": "60450",
+      "implantationCommuneNom": "Neuilly-en-Thelle",
+      "distanceKm": 9,
+      "telephone": "03 44 26 99 53",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 13h30 - 17h30",
+        "Mardi : 08h00 - 12h00",
+        "Mercredi : 09h00 - 13h00 / 14h00 - 18h00",
+        "Jeudi : 09h00 - 12h00 / 14h00 - 18h00",
+        "Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Neuilly-en-Thelle",
+      "collecteur": "france-services",
+      "latitude": 49.2281,
+      "longitude": 2.2769,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-7eefc06f-3c43-3eb7-924e-add285821de6",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Chambres d'hôtes au Chateau Vert",
+      "nomCommercial": "Chambres d'hôtes au Chateau Vert",
+      "nomVerifie": true,
+      "description": "Le Domaine du château vert est avant tout une histoire familiale dans une demeure chargée d'histoire datant de 1826. Paola est ravie de vous accueillir pour vous offrir une déconnexion en pleine nature. Elle vous propose de séjourner dans l'une de ces 5 chambres d'hôtes que compte la maison et de profiter d'un petit déjeuner pris dans la salle à manger, un petit salon est disponible et ouvert à tous les hôtes pour boire un thé ou profiter d'un moment devant un feu de cheminée. Les chambres d'hôtes sont situées au 1er et 2ème étage de la maison des propriétaires, elles disposent toutes de surfaces très agréable, sont aménagées pour 2 personnes (lit 160 x 200 cm) et bénéficient toutes de leurs salles d'eau ou de bain et toilettes privatifs. Vous aurez accès au domaine de 40 hectares, aux étangs, au sauna, ainsi qu'aux multiples activités : paddles ou vélos. Stationnement dans la propriété. Wifi",
+      "adresse": "501 rue de Beauvais",
+      "implantationCommuneInsee": "60317",
+      "implantationCommuneNom": "Hondainville",
+      "distanceKm": 9.3,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.344353,
+      "longitude": 2.302055,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/7eefc06f-3c43-3eb7-924e-add285821de6",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2022-11-04"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/7eefc06f-3c43-3eb7-924e-add285821de6",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2022-11-04"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60360-musee-national-gadzart-node-1498660142",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée National Gadzart",
+      "adresse": "60140, Liancourt",
+      "implantationCommuneInsee": "60360",
+      "implantationCommuneNom": "Liancourt",
+      "distanceKm": 9.4,
+      "telephone": "03 44 73 12 09",
+      "siteWeb": "https://fondationartsetmetiers.org/liancourt/musee-gadzarts/",
+      "horaires": [
+        "Mo-Fr \"sur rendez vous\"",
+        "Sa,Su 14:00-17:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo-Fr \"sur rendez vous\"; Sa,Su 14:00-17:00; PH off",
+      "gestionnaire": "Commune de Liancourt",
+      "collecteur": "culture",
+      "latitude": 49.3356006,
+      "longitude": 2.4690315,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1498660142"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1498660142"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60393-11148A-60135",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Cauvigny",
+      "adresse": "PLACE DE LA MAIRIE, 60730 Cauvigny",
+      "implantationCommuneInsee": "60135",
+      "implantationCommuneNom": "Cauvigny",
+      "distanceKm": 9.7,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h30 - 12h30",
+        "Fermeture exceptionnelle : mercredi 30/12/2026, jeudi 31/12/2026, vendredi 01/01/2027 (+1)"
+      ],
+      "gestionnaire": "Commune de Cauvigny",
+      "collecteur": "laposte",
+      "latitude": 49.30135624,
+      "longitude": 2.2480677778,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60670-musee-serge-ramond-node-6219440340",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Serge Ramond",
+      "adresse": "Place de Piegaro, 60550, Verneuil-en-Halatte",
+      "implantationCommuneInsee": "60670",
+      "implantationCommuneNom": "Verneuil-en-Halatte",
+      "distanceKm": 10.1,
+      "siteWeb": "https://www.xn--musedelammoiredesmursetdeshommes-d3cg.fr/",
+      "gestionnaire": "Commune de Verneuil-en-Halatte",
+      "collecteur": "culture",
+      "latitude": 49.2739363,
+      "longitude": 2.5162921,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6219440340"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6219440340"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-sirene-cinema-69568055300028",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Cinéma Elysée",
+      "adresse": "25 AVENUE DU MARECHAL JOFFRE 60500 CHANTILLY",
+      "siret": "69568055300028",
+      "implantationCommuneInsee": "60141",
+      "implantationCommuneNom": "Chantilly",
+      "distanceKm": 11.4,
+      "siteWeb": "https://www.cinemaelysee.fr/",
+      "gestionnaire": "Commune de Chantilly",
+      "collecteur": "culture",
+      "latitude": 49.191375556828,
+      "longitude": 2.46423729894144,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/69568055300028"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/69568055300028"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2692405437"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-8f45aed0-5eb3-37e9-ac80-4b6cc3fda889",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Le Manoir des Cavaliers",
+      "nomCommercial": "Le Manoir des Cavaliers",
+      "nomVerifie": true,
+      "description": "Le Manoir des Cavaliers, véritable havre de paix, propose plusieurs chambres d’hôtes dans une demeure unique et privée, située dans une magnifique propriété du XIXème siècle, à deux pas de Chantilly, dans la commune de Vineuil-Saint-Firmin. Le grand domaine est juste à côté du Château de Chantilly, du Golf de Chantilly et du célèbre Hippodrome, et à quelques minutes en voiture de centre (restaurants) de Chantilly ou 15 minutes à pied. La piscine (15x6m) extérieure chauffée et ouverte de fin mai à mi-septembre et le court de tennis sont situés au milieu de jardins magnifiquement aménagés sur 7000 m² de terrain. Le petit-déjeuner de roi est servi dans un cadre idyllique.",
+      "adresse": "4 place Charolais",
+      "implantationCommuneInsee": "60695",
+      "implantationCommuneNom": "Vineuil-Saint-Firmin",
+      "distanceKm": 11.4,
+      "siteWeb": "http://www.manoirdescavaliers.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.2008838,
+      "longitude": 2.48361679,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/8f45aed0-5eb3-37e9-ac80-4b6cc3fda889",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2018-01-24"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/8f45aed0-5eb3-37e9-ac80-4b6cc3fda889",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2018-01-24"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60393-osm-culture-60695-theatre-de-la-faisanderie-way-530850146",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre de la Faisanderie",
+      "adresse": "60500, Vineuil-Saint-Firmin",
+      "implantationCommuneInsee": "60695",
+      "implantationCommuneNom": "Vineuil-Saint-Firmin",
+      "distanceKm": 11.5,
+      "gestionnaire": "Commune de Vineuil-Saint-Firmin",
+      "collecteur": "culture",
+      "latitude": 49.1962626,
+      "longitude": 2.4765105,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/530850146"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/530850146"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60393-police-municipale-boran-sur-oise-60086",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Boran-sur-Oise",
+      "adresse": "1 rue de la Comte 60820 Boran-sur-Oise",
+      "implantationCommuneInsee": "60086",
+      "implantationCommuneNom": "Boran-sur-Oise",
+      "distanceKm": 11.7,
+      "collecteur": "gendarmerie",
+      "latitude": 49.1728,
+      "longitude": 2.3471,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60393-11134A-60086",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "BORAN SUR OISE BP",
+      "adresse": "14 RUE JOSEPH ET JOSEPHINE COURTOIS, 60820 Boran-sur-Oise",
+      "implantationCommuneInsee": "60086",
+      "implantationCommuneNom": "Boran-sur-Oise",
+      "distanceKm": 12.2,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : mercredi 30/12/2026, jeudi 31/12/2026, vendredi 01/01/2027 (+2)"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.167375,
+      "longitude": 2.361158,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
         }
       ]
     },
@@ -796,9 +2652,10 @@
       "type": "decheterie",
       "sousType": "Déchèterie",
       "nom": "Déchetterie de Sainte-Geneviève",
-      "adresse": "60730 Sainte-Geneviève",
+      "adresse": "Rte De mels Novillers, 60730 Sainte-Geneviève",
       "implantationCommuneInsee": "60575",
       "implantationCommuneNom": "Sainte-Geneviève",
+      "distanceKm": 12.3,
       "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-sainte-genevieve/",
       "horaires": [
         "Mo 14:00-18:00",
@@ -819,38 +2676,74 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/1189798640"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
     {
-      "idService": "decheterie-prox-60393-dechetterie-de-villers-saint-sepulcre-60685",
+      "idService": "poste-prox-60393-22261D-60398",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Le Mesnil-en-Thelle",
+      "adresse": "5 RUE DE LA MAIRIE, 60530 Le Mesnil-en-Thelle",
+      "implantationCommuneInsee": "60398",
+      "implantationCommuneNom": "Le Mesnil-en-Thelle",
+      "distanceKm": 12.6,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 13h30 - 17h30",
+        "Mercredi : 13h30 - 17h30",
+        "Fermeture exceptionnelle : jeudi 31/12/2026"
+      ],
+      "gestionnaire": "Commune de Le Mesnil-en-Thelle",
+      "collecteur": "laposte",
+      "latitude": 49.178993348811,
+      "longitude": 2.287082629224,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-60393-dechetterie-de-bornel-60517",
       "categorie": "Déchèterie",
       "type": "decheterie",
       "sousType": "Déchèterie",
-      "nom": "Déchetterie de Villers-Saint-Sépulcre",
-      "adresse": "60134 Villers-Saint-Sépulcre",
-      "implantationCommuneInsee": "60685",
-      "implantationCommuneNom": "Villers-Saint-Sépulcre",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-villers-saint-sepulcre/",
+      "nom": "Déchetterie de Bornel",
+      "adresse": "Rue ZI d'Outreville, 60540 Puiseux-le-Hauberger",
+      "implantationCommuneInsee": "60517",
+      "implantationCommuneNom": "Puiseux-le-Hauberger",
+      "distanceKm": 13.6,
+      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-bornel/",
       "horaires": [
-        "Mo 14:00-18:00",
-        "Tu,We,Fr,Sa 09:00-12:00,14:00-18:00",
-        "Th,Su off",
+        "Mo off",
+        "Tu-Sa 09:00-12:00,14:00-18:00",
+        "Su 09:00-12:00",
         "PH off"
       ],
-      "horairesTexte": "Mo 14:00-18:00; Tu,We,Fr,Sa 09:00-12:00,14:00-18:00; Th,Su off; PH off",
+      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
       "gestionnaire": "Smdo",
       "collecteur": "decheteries",
-      "latitude": 49.360965,
-      "longitude": 2.22381,
+      "latitude": 49.204586,
+      "longitude": 2.224958,
       "source": {
         "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1189799813"
+        "url": "https://www.openstreetmap.org/way/1189798066"
       },
       "sources": [
         {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/1189799813"
+          "url": "https://www.openstreetmap.org/way/1189798066"
         }
       ]
     },
@@ -863,6 +2756,7 @@
       "adresse": "Route de Chambly, 60530 Le Mesnil-en-Thelle",
       "implantationCommuneInsee": "60398",
       "implantationCommuneNom": "Le Mesnil-en-Thelle",
+      "distanceKm": 14.2,
       "telephone": "08 00 60 20 02",
       "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-mesnil-en-thelle/",
       "horaires": [
@@ -883,521 +2777,256 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/6579843387"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-60393-bibliotheque-de-rousseloy-60551",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque de Rousseloy",
-      "adresse": "Rue de Mello, 60660 Rousseloy",
-      "implantationCommuneInsee": "60551",
-      "implantationCommuneNom": "Rousseloy",
-      "collecteur": "culture",
-      "latitude": 49.294418,
-      "longitude": 2.387113,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/253683278"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/253683278"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-60393-bibliotheque-municipale-60635",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Municipale",
-      "adresse": "Place Roger Salengro, 60160 Thiverny",
-      "implantationCommuneInsee": "60635",
-      "implantationCommuneNom": "Thiverny",
-      "collecteur": "culture",
-      "latitude": 49.24762,
-      "longitude": 2.432924,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/7006945609"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/7006945609"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-60393-bibliotheque-paul-eluard-60414",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque Paul Eluard",
-      "adresse": "4 Rue des Déportés, 60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "telephone": "03 44 64 45 50",
-      "siteWeb": "http://www.mairie-montataire.fr/bibliotheques_municipales.html",
-      "collecteur": "culture",
-      "latitude": 49.255811,
-      "longitude": 2.437859,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/71316560"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/71316560"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-60393-espace-elsa-triolet-60414",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Espace Elsa Triolet",
-      "adresse": "92 Avenue Anatole France, 60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "telephone": "03 44 27 39 70",
-      "siteWeb": "http://www.mairie-montataire.fr/bibliotheques_municipales.html",
-      "collecteur": "culture",
-      "latitude": 49.265689,
-      "longitude": 2.431877,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9187610638"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9187610638"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-60393-60155-camping-les-aubepines-731",
-      "categorie": "Tourisme",
-      "type": "camping",
-      "sousType": "Camping",
-      "nom": "Camping les Aubépines",
-      "adresse": "Route de Maysel, 60660 Cires-lès-Mello",
-      "implantationCommuneInsee": "60155",
-      "implantationCommuneNom": "Cires-lès-Mello",
-      "telephone": "03 22 27 01 34",
-      "siteWeb": "https://www.camping-lesaubepines.com/",
-      "horairesTexte": "Mar 31–Oct 9 · Oct 20–Nov 5",
-      "collecteur": "tourisme",
-      "latitude": 49.2644,
-      "longitude": 2.3348,
-      "source": {
-        "type": "atout_france",
-        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
-      },
-      "sources": [
-        {
-          "type": "atout_france",
-          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
         },
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/559258887"
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
         }
       ]
     },
     {
-      "idService": "tourisme-prox-60393-60155-camping-parc-naturel-de-week-end-189",
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-8af3898b-a160-3a83-8e67-d3b4121fdb9a",
       "categorie": "Tourisme",
-      "type": "camping",
-      "sousType": "Camping",
-      "nom": "Camping Parc Naturel de Week-End",
-      "adresse": "6 Route de Balagny, 60660 Cires-lès-Mello",
-      "implantationCommuneInsee": "60155",
-      "implantationCommuneNom": "Cires-lès-Mello",
-      "siteWeb": "https://www.parcnatureldeweekend.fr/",
-      "collecteur": "tourisme",
-      "latitude": 49.28669,
-      "longitude": 2.35371,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-        },
-        {
-          "type": "atout_france",
-          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-60393-auberge-du-jeu-d-arc-723",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Hôtel",
-      "nom": "Auberge du Jeu d'Arc",
-      "adresse": "3 place du jeu d'arc, 60660 Mello",
-      "implantationCommuneInsee": "60393",
-      "implantationCommuneNom": "Mello",
-      "siteWeb": "https://lauberge-du-jeu-darc-hotel-mello.eatbu.com/?lang=fr#",
-      "collecteur": "tourisme",
-      "latitude": 49.2762,
-      "longitude": 2.3766,
-      "source": {
-        "type": "atout_france",
-        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
-      },
-      "sources": [
-        {
-          "type": "atout_france",
-          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-60393-le-chateau-des-saveurs-654",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Hôtel",
-      "nom": "Le Château des Saveurs",
-      "adresse": "3 Place du Jeu d'Arc, 60660 Mello",
-      "implantationCommuneInsee": "60393",
-      "implantationCommuneNom": "Mello",
-      "siteWeb": "https://www.lechateaudessaveurs.fr/fr",
-      "collecteur": "tourisme",
-      "latitude": 49.2723478,
-      "longitude": 2.3662905,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-60393-60601-le-clos-barisseuse-58",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Hôtel",
-      "nom": "Le Clos Barisseuse",
-      "adresse": "144, hameau de Barisseuse, 60660 Saint-Vaast-lès-Mello",
-      "implantationCommuneInsee": "60601",
-      "implantationCommuneNom": "Saint-Vaast-lès-Mello",
-      "siteWeb": "http://closbarisseuse.com/",
-      "collecteur": "tourisme",
-      "latitude": 49.2821853,
-      "longitude": 2.39747051,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5058042064"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-60393-60463-cci-oise-839",
-      "categorie": "Tourisme",
-      "type": "office",
+      "family": "information",
+      "type": "office_tourisme",
       "sousType": "Office de tourisme",
-      "nom": "CCI Oise",
-      "adresse": "60180 Nogent-sur-Oise",
-      "implantationCommuneInsee": "60463",
-      "implantationCommuneNom": "Nogent-sur-Oise",
+      "nom": "Office de Tourisme des Pays d'Oise et d'Halatte",
+      "nomCommercial": "Office de Tourisme des Pays d'Oise et d'Halatte",
+      "raisonSociale": "OFFICE TOURISME-SYNDICAT D'INITIATIVE",
+      "nomVerifie": true,
+      "adresse": "18 rue Boilet BP 40139",
+      "siret": "31138300400026",
+      "implantationCommuneInsee": "60509",
+      "implantationCommuneNom": "Pont-Sainte-Maxence",
+      "distanceKm": 16.6,
+      "siteWeb": "https://www.oisehalatte-tourisme.eu/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
       "collecteur": "tourisme",
-      "latitude": 49.2705341,
-      "longitude": 2.4893639,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9759263869"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9759263869"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-60393-60175-office-de-tourisme-creil-sud-oise-711",
-      "categorie": "Tourisme",
-      "type": "office",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme Creil Sud Oise",
-      "adresse": "6 Avenue Jules Uhry, 60100 Creil",
-      "implantationCommuneInsee": "60175",
-      "implantationCommuneNom": "Creil",
-      "telephone": "03 75 19 01 70",
-      "siteWeb": "https://www.creilsudoise-tourisme.fr/",
-      "horairesTexte": "Lundi 13h30–17h00 · Mardi–Vendredi 09h30–12h30, 13h30–17h00",
-      "collecteur": "tourisme",
-      "latitude": 49.262951,
-      "longitude": 2.471019,
+      "latitude": 49.3002071,
+      "longitude": 2.6021232,
       "source": {
         "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        "id": "https://data.datatourisme.fr/28/8af3898b-a160-3a83-8e67-d3b4121fdb9a",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-09-18"
       },
       "sources": [
         {
           "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+          "id": "https://data.datatourisme.fr/28/8af3898b-a160-3a83-8e67-d3b4121fdb9a",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-09-18"
         },
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/relation/13383015"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60393-chambre-de-commerce-et-d-industrie-cci-60-oise-antenne-de-nogent-sur-oise-60463",
-      "categorie": "Service public & France Services",
-      "type": "administration_publique",
-      "nom": "Chambre de commerce et d'industrie (CCI) 60 - Oise - Antenne de Nogent sur Oise",
-      "adresse": "116 rue Charles Somasco Parc d’activités Sud 60180 Nogent sur Oise",
-      "implantationCommuneInsee": "60463",
-      "implantationCommuneNom": "Nogent-sur-Oise",
-      "telephone": "03 44 79 80 81",
-      "siteWeb": "https://www.oise.cci.fr/",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 49.2764,
-      "longitude": 2.4644,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
+          "type": "sirene",
+          "id": "31138300400026",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31138300400026",
+          "dateConsultation": "2026-12-30"
+        },
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "datatourisme-api",
+          "id": "8520c31c-d480-31c7-88cb-07e93de91cd9",
+          "url": "https://data.datatourisme.fr/28/8af3898b-a160-3a83-8e67-d3b4121fdb9a",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
         }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60393-agence-france-travail-creil-montataire-60414",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail CREIL MONTATAIRE",
-      "adresse": "38 Avenue Ambroise Croizat 60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
       ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 49.251301,
-      "longitude": 2.433285,
+      "telephone": "03 44 72 35 90"
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-21578404-ce1f-3f90-8645-23a3ed271b68",
+      "categorie": "Tourisme",
+      "family": "information",
+      "type": "office_tourisme",
+      "sousType": "Office de tourisme",
+      "nom": "Office de tourisme de Chantilly-Senlis",
+      "nomCommercial": "Office de tourisme de Chantilly-Senlis",
+      "raisonSociale": "CHANTILLY-SENLIS TOURISME",
+      "nomVerifie": true,
+      "adresse": "Place du Parvis Notre-dame",
+      "siret": "85292959500027",
+      "implantationCommuneInsee": "60612",
+      "implantationCommuneNom": "Senlis",
+      "distanceKm": 17,
+      "siteWeb": "https://www.chantilly-senlis-tourisme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.207061,
+      "longitude": 2.585529,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/21578404-ce1f-3f90-8645-23a3ed271b68",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-09-18"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60393-mission-locale-pour-l-insertion-professionnelle-et-sociale-des-jeunes-16-25-ans-mouy-60439",
-      "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Mission locale pour l'insertion professionnelle et sociale des jeunes (16-25 ans) - Mouy",
-      "adresse": "7 Place du Docteur Avinin 60250 Mouy",
-      "implantationCommuneInsee": "60439",
-      "implantationCommuneNom": "Mouy",
-      "telephone": "03 44 68 27 27",
-      "siteWeb": "https://mission-locale-clermont.fr/",
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 49.319287,
-      "longitude": 2.320459,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/21578404-ce1f-3f90-8645-23a3ed271b68",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-09-18"
+        },
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "sirene",
+          "id": "85292959500027",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/85292959500027",
+          "dateConsultation": "2026-12-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "fbe05522-9951-3a91-88f4-705e5443780d",
+          "url": "https://data.datatourisme.fr/28/21578404-ce1f-3f90-8645-23a3ed271b68",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
         }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60393-france-services-laigneville-60342",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "France services - Laigneville",
-      "adresse": "1 rue de Nogent 60290 Laigneville",
-      "implantationCommuneInsee": "60342",
-      "implantationCommuneNom": "Laigneville",
-      "telephone": "03 75 19 03 10",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h00 / 13h30 - 17h00"
       ],
-      "gestionnaire": "Commune de Laigneville",
-      "collecteur": "service-public",
-      "latitude": 49.2974,
-      "longitude": 2.4328,
+      "telephone": "03 44 67 37 37"
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-e2e2701f-b99e-3386-a074-c637eeec1051",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Le Château d'eau",
+      "nomCommercial": "Le Château d'eau",
+      "nomVerifie": true,
+      "description": "Vous serez charmé par notre spacieux séjour au rez-de-chaussée, comprenant une cuisine moderne et bien équipée, une grande table à manger pour des repas conviviaux ainsi qu'un vaste espace avec canapés confortables et télévision pour vous détendre. C'est l'endroit idéal pour réunir famille et amis, profiter de moments de partage et créer des souvenirs mémorables.",
+      "adresse": "42 Rue du Moulin à Vent",
+      "implantationCommuneInsee": "60103",
+      "implantationCommuneNom": "Bresles",
+      "distanceKm": 18,
+      "siteWeb": "https://gite-chateaudeau-bresles.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.41593,
+      "longitude": 2.25058,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/e2e2701f-b99e-3386-a074-c637eeec1051",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2024-09-02"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/e2e2701f-b99e-3386-a074-c637eeec1051",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2024-09-02"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "01aa4d54-f821-32d2-84c4-282b52cc44fa",
+          "url": "https://data.datatourisme.fr/28/e2e2701f-b99e-3386-a074-c637eeec1051",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "07 49 28 83 78"
+    },
+    {
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-a230a6c7-e952-3b2d-a3a5-249ad6cae06d",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Chateau Le Quesnoy",
+      "nomCommercial": "Chateau Le Quesnoy",
+      "nomVerifie": true,
+      "description": "Maison d’hôtes avec 5 chambres dans un parc de 11 ha. Charme ancien et décoration soignée. Idéal séjour nature et détente.",
+      "adresse": "1800 lieu dit le Quesnoy",
+      "implantationCommuneInsee": "60318",
+      "implantationCommuneNom": "Houdancourt",
+      "distanceKm": 22,
+      "siteWeb": "http://www.chateaulequesnoy.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.3295076,
+      "longitude": 2.66845465,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/a230a6c7-e952-3b2d-a3a5-249ad6cae06d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2017-07-04"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/a230a6c7-e952-3b2d-a3a5-249ad6cae06d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2017-07-04"
         }
       ]
     },
     {
-      "idService": "sp-fs-prox-60393-france-services-montataire-60414",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "France services - Montataire",
-      "adresse": "1 place Auguste Genie Bureau de Poste 60160 Montataire",
-      "implantationCommuneInsee": "60414",
-      "implantationCommuneNom": "Montataire",
-      "telephone": "03 44 27 30 50",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 09h00 - 12h30 / 14h00 - 17h30",
-        "Mardi : 09h00 - 12h30",
-        "Jeudi : 09h00 - 12h30 / 14h00 - 17h30",
-        "Vendredi : 14h00 - 17h30",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Montataire",
-      "collecteur": "service-public",
-      "latitude": 49.2629,
-      "longitude": 2.4302,
+      "idService": "tourisme-prox-60393-dt-https-data-datatourisme-fr-28-150c2443-fd0b-392e-8fc2-5916f8730acb",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Le Manoir Enchanté",
+      "nomCommercial": "Le Manoir Enchanté",
+      "nomVerifie": true,
+      "description": "Situé à 5Km de Saint-Rémy-en-l'eau, vous y découvrirez le Château et son parc paysager. A 40 minutes des châteaux de Chantilly et de Compiègne. A 30mn de Beauvais et sa cathédrale. Maison indépendante sur 2 niveaux. RDC: cuisine équipée, micro-ondes, lave-vaisselle, lave-linge. Séjour/salon, canapé-lit (2pers),TV, lecteur DVD. WC. Etage: 2 chb (1 lit 2 pers 160x200 - 2 lits simples) - sde. Jardin clos (60m²) dans une propriété de 2600m², salon de jardin, barbecue. Parking dans la propriété. Chauffage compris. Wifi. Gîte non-fumeur.",
+      "adresse": "38 rue Ernest Mercier",
+      "implantationCommuneInsee": "60581",
+      "implantationCommuneNom": "Saint-Just-en-Chaussée",
+      "distanceKm": 26.1,
+      "siteWeb": "http://gite-compiegne-chantilly.jimdofree.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.50888,
+      "longitude": 2.42861,
       "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/150c2443-fd0b-392e-8fc2-5916f8730acb",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2013-12-05"
       },
       "sources": [
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60393-france-services-mouy-60439",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "France services - Mouy",
-      "adresse": "10 rue Jules-Ferry Bureau de Poste de Mouy 60250 Mouy",
-      "implantationCommuneInsee": "60439",
-      "implantationCommuneNom": "Mouy",
-      "telephone": "03 44 72 72 34",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Mardi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Mercredi : 09h00 - 12h00",
-        "Jeudi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Mouy",
-      "collecteur": "service-public",
-      "latitude": 49.3193,
-      "longitude": 2.3003,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/150c2443-fd0b-392e-8fc2-5916f8730acb",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2013-12-05"
+        },
         {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
+          "type": "datatourisme-api",
+          "id": "4f63a3b8-2f78-3a58-ad0d-98c1711ac61f",
+          "url": "https://data.datatourisme.fr/28/150c2443-fd0b-392e-8fc2-5916f8730acb",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
         }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60393-france-services-neuilly-en-thelle-60450",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "France services - Neuilly-en-Thelle",
-      "adresse": "7 avenue de l'Europe 60530 Neuilly-en-Thelle",
-      "implantationCommuneInsee": "60450",
-      "implantationCommuneNom": "Neuilly-en-Thelle",
-      "telephone": "03 44 26 99 53",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 13h30 - 17h30",
-        "Mardi : 08h00 - 12h00",
-        "Mercredi : 09h00 - 13h00 / 14h00 - 18h00",
-        "Jeudi : 09h00 - 12h00 / 14h00 - 18h00",
-        "Vendredi : 09h00 - 12h00"
       ],
-      "gestionnaire": "Commune de Neuilly-en-Thelle",
-      "collecteur": "service-public",
-      "latitude": 49.2281,
-      "longitude": 2.2769,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60393-france-services-nogent-sur-oise-60463",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "France services - Nogent-sur-Oise",
-      "adresse": "25 avenue Saint-Exupéry France services Pimms Médiation de Nogent-sur-Oise 60180 Nogent-sur-Oise",
-      "implantationCommuneInsee": "60463",
-      "implantationCommuneNom": "Nogent-sur-Oise",
-      "telephone": "09 66 97 52 08",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Jeudi : 09h00 - 12h30 / 13h30 - 16h30",
-        "Vendredi : 09h00 - 12h30"
-      ],
-      "gestionnaire": "Commune de Nogent-sur-Oise",
-      "collecteur": "service-public",
-      "latitude": 49.2764,
-      "longitude": 2.4644,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
+      "telephone": "03 44 19 52 12"
     }
   ]
 }

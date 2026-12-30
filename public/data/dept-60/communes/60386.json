@@ -15,9 +15,10 @@
       "type": "mairie",
       "sousType": "Mairie",
       "nom": "Mairie - Marquéglise",
-      "adresse": "40 Rue de Margny 60490 Marquéglise",
+      "adresse": "40 rue de Margny 60490 Marquéglise",
       "implantationCommuneInsee": "60386",
       "implantationCommuneNom": "Marquéglise",
+      "distanceKm": 0,
       "telephone": "03 44 42 66 20",
       "horaires": [
         "Mardi : 17h30 - 19h00",
@@ -25,8 +26,8 @@
       ],
       "gestionnaire": "Commune de Marquéglise",
       "collecteur": "mairies",
-      "latitude": 49.51696,
-      "longitude": 2.763772,
+      "latitude": 49.516,
+      "longitude": 2.7488,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
@@ -35,8 +36,60 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/651771175"
         }
       ]
+    },
+    {
+      "idService": "dt-https-data-datatourisme-fr-28-c5c3994d-80e8-309b-ad65-84ffb0fdd9fe",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Gîte du marquais",
+      "nomCommercial": "Gîte du marquais",
+      "nomVerifie": true,
+      "description": "Sylvie et Philippe vous accueillent dans un gîte indépendant de 65 m², aménagé sur 2 niveaux pour 4 personnes avec 2 chambres. Au Rez-de-chaussée vous disposez d'une entrée, d'une salle d'eau (douche 65x65 cm, meuble vasque, sèche cheveux) et de Wc. Vous trouverez également une pièce de vie composée d'une cuisine ouverte entièrement équipée (réfrigérateur, congélateur, micro-ondes, lave-linge, lave-vaisselle, cafetière, bouilloire, grille pain, plaque de cuisson 4 feux gaz) - un séjour/salon avec un canapé et 2 fauteuils, TV 80 cm, ancien poêle décoratif . Un 2ème salon de lecture a été aménagé au rdc, il est équipé d'un canapé. Etage : 2 chambres aménagées sous les combles pour 2 personnes (2 lits 90x 190 cm dans la première chambre et un 1 lit 140 x190 cm dans la deuxième); Lit et chaise bébé . Vous disposerez d'une cour fermée dans laquelle vous pourrez stationner 1 à 2 véhicules, Jardin (250m²), salon de jardin, barbecue. Connexion internet.",
+      "adresse": "140 rue de Ressons",
+      "implantationCommuneInsee": "60386",
+      "implantationCommuneNom": "Marquéglise",
+      "distanceKm": 0,
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.517832,
+      "longitude": 2.762011,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/c5c3994d-80e8-309b-ad65-84ffb0fdd9fe",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2012-02-17"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/c5c3994d-80e8-309b-ad65-84ffb0fdd9fe",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2012-02-17"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "0fcce2e3-f8d4-36e7-8c8f-34e65aa33318",
+          "url": "https://data.datatourisme.fr/28/c5c3994d-80e8-309b-ad65-84ffb0fdd9fe",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 64 60 60 10"
     },
     {
       "idService": "sante-prox-60386-sirene-sante-93513464300011",
@@ -45,8 +98,11 @@
       "sousType": "Chirurgien-dentiste",
       "nom": "Cabinet Dentaire du Dr Severine Dufosse",
       "adresse": "89 IMPASSE JEAN-MARC JULLIEN 60490 RESSONS-SUR-MATZ",
+      "siret": "93513464300011",
       "implantationCommuneInsee": "60533",
       "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.1,
+      "telephone": "03 44 42 83 35",
       "gestionnaire": "CABINET DENTAIRE DU DR SEVERINE DUFOSSE",
       "collecteur": "sante",
       "latitude": 49.5341376117831,
@@ -59,28 +115,615 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93513464300011"
+        },
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48866601700030"
         }
       ]
     },
     {
-      "idService": "sante-prox-60386-sirene-sante-35096529900034",
+      "idService": "decheterie-prox-60386-dechetterie-de-ressons-sur-matz-60533",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Ressons-sur-Matz",
+      "adresse": "60 ressons sur matz, 60490 Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.1,
+      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-ressons-sur-matz/",
+      "horaires": [
+        "Mo off",
+        "Tu-Sa 09:00-12:00,14:00-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
+      "collecteur": "decheteries",
+      "latitude": 49.533727,
+      "longitude": 2.74098,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/682599684"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/682599684"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60386-osm-mobilite-60533-engie-resson-ouest-way-1179707726",
+      "categorie": "Mobilité",
+      "type": "borne_recharge",
+      "sousType": "Borne de recharge électrique",
+      "nom": "EnGie Resson Ouest",
+      "adresse": "60490, Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.1,
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "Greenflux",
+      "collecteur": "mobilite",
+      "latitude": 49.5186104,
+      "longitude": 2.7196745,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1179707726"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1179707726"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60386-osm-mobilite-60533-relais-ressons-est-node-25211131",
+      "categorie": "Mobilité",
+      "type": "station_service",
+      "sousType": "Station-service",
+      "nom": "Relais Ressons Est",
+      "adresse": "Autoroute A1, 60490, Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.1,
+      "telephone": "03 44 42 79 00",
+      "siteWeb": "https://store.totalenergies.fr/en_EN/NF058967",
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "Total",
+      "collecteur": "mobilite",
+      "latitude": 49.5236035,
+      "longitude": 2.7226381,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/25211131"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/25211131"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60386-osm-mobilite-60533-relais-ressons-ouest-node-5516372623",
+      "categorie": "Mobilité",
+      "type": "station_service",
+      "sousType": "Station-service",
+      "nom": "Relais Ressons Ouest",
+      "adresse": "60490, Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.1,
+      "telephone": "03 44 30 13 00",
+      "siteWeb": "https://store.totalenergies.fr/fr_FR/NF080294",
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "mobilite",
+      "latitude": 49.5195768,
+      "longitude": 2.7195335,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5516372623"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5516372623"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60386-osm-mobilite-60533-totalenergies-node-10957085841",
+      "categorie": "Mobilité",
+      "type": "borne_recharge",
+      "sousType": "Borne de recharge électrique",
+      "nom": "TotalEnergies",
+      "adresse": "60490, Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.1,
+      "siteWeb": "https://apps.total-ev-charge.com/charge-points/TOTAL-NF080294",
+      "horaires": [
+        "24/7"
+      ],
+      "horairesTexte": "24/7",
+      "gestionnaire": "TotalEnergies",
+      "collecteur": "mobilite",
+      "latitude": 49.5202218,
+      "longitude": 2.7200606,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10957085841"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10957085841"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-ce860249-bf9f-358b-bcf3-627a2db5ff27",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "auberge",
+      "sousType": "Auberge",
+      "nom": "La Petite Auberge",
+      "nomCommercial": "La Petite Auberge",
+      "nomVerifie": true,
+      "description": "Restaurant cuisinant des produits frais et locaux",
+      "adresse": "172 Grande rue",
+      "implantationCommuneInsee": "60383",
+      "implantationCommuneNom": "Margny-sur-Matz",
+      "distanceKm": 2.2,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.5216083,
+      "longitude": 2.7779591,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/ce860249-bf9f-358b-bcf3-627a2db5ff27",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2005-09-15"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/ce860249-bf9f-358b-bcf3-627a2db5ff27",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2005-09-15"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "8c2d6e72-d117-3992-9420-b811fe3758b7",
+          "url": "https://data.datatourisme.fr/28/ce860249-bf9f-358b-bcf3-627a2db5ff27",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 42 03 26"
+    },
+    {
+      "idService": "mobilite-prox-60386-sirene-mobilite-88843441200027",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "MARGNY MECA PL SERVICES",
+      "adresse": "397 RUE DE GOURNAY 60490 RESSONS-SUR-MATZ",
+      "siret": "88843441200027",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.2,
+      "gestionnaire": "MARGNY MECA PL SERVICES",
+      "collecteur": "mobilite",
+      "latitude": 49.5350250044189,
+      "longitude": 2.74054494749618,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88843441200027"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88843441200027"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60386-sirene-mobilite-49996879000026",
+      "categorie": "Mobilité",
+      "type": "garage",
+      "sousType": "Garage / Réparation auto",
+      "nom": "MATLYSTE",
+      "adresse": "284 RUE DES VIGNES 60162 VIGNEMONT",
+      "siret": "49996879000026",
+      "implantationCommuneInsee": "60675",
+      "implantationCommuneNom": "Vignemont",
+      "distanceKm": 2.2,
+      "gestionnaire": "FREDERIC LERMINIER (MATLYSTE)",
+      "collecteur": "mobilite",
+      "latitude": 49.501437324,
+      "longitude": 2.7702618924,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49996879000026"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49996879000026"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60386-ameli-cabinet-60533-60533-114-georges-latapie",
+      "categorie": "Santé",
+      "type": "medecin",
+      "sousType": "Médecin Généraliste",
+      "nom": "Cabinet Médical (2 Praticiens : Dr OCEANE BLANC TOUSSAINTS, Dr STEPHANE TOUSSAINTS)",
+      "adresse": "114 RUE GEORGES LATAPIE, 60490, Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.3,
+      "telephone": "03 64 88 01 30",
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "sante",
+      "latitude": 49.534,
+      "longitude": 2.7318,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60386-ameli-podologue-60533-michel-rollet-70-place-andre-leger-60490-ressons-sur-matz",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Michel Rollet",
+      "adresse": "70 PLACE ANDRE LEGER, 60490, Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.3,
+      "telephone": "03 44 42 40 13",
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "sante",
+      "latitude": 49.534,
+      "longitude": 2.7318,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60386-ameli-pharma-60533-pharmacie-clerbout-kukla-131-rue-georges-latapie-60490-ressons-sur-matz",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Clerbout Kukla",
+      "adresse": "131 RUE GEORGES LATAPIE, 60490, Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.3,
+      "telephone": "03 44 42 61 55",
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "sante",
+      "latitude": 49.534,
+      "longitude": 2.7318,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "finess",
+          "id": "600004444",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60386-brigade-de-gendarmerie-ressons-sur-matz-60533",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Ressons-sur-Matz",
+      "adresse": "220 rue de Belloy 60490 Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.3,
+      "telephone": "03 44 42 79 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.534,
+      "longitude": 2.7318,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60386-france-services-ressons-sur-matz-60533",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Ressons-sur-Matz",
+      "adresse": "91 rue de Compiègne Maison du conseil départemental 60490 Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.3,
+      "telephone": "03 44 10 82 43",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 14h00 - 17h00",
+        "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "france-services",
+      "latitude": 49.534,
+      "longitude": 2.7318,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-9cc1802d-3376-3eb3-a27e-dd3558ff360f",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Le refuge des voyageurs - gîte et chambres d'hôtes",
+      "nomCommercial": "Le refuge des voyageurs - chambres d'hôtes",
+      "nomVerifie": true,
+      "description": "Bienvenue au Refuge des voyageurs, une grange entièrement rénovée avec amour au cœur de Ressons-Sur-Matz à deux pas de tous commerces et de l'autoroute A1, sortie 11. Le gîte classé 3 étoiles peut accueillir jusqu'à 5 personnes grâce à ses 2 chambres. La pièce de vie donne sur un espace extérieur avec spa chauffé commun,( d' avril à fin septembre ) table à manger extérieure, transats; de quoi profiter pleinement de la campagne tout en étant dans un village dynamique. Pour une halte ou un séjour au cœur de la destination Nord Compiégnois, le Refuge des voyageurs sera une excellente adresse où Frédérique et Yoann sauront vous accueillir. nous avons aussi trois chambres d'hôtes qui sont également disponibles à la location. Soit une capacité de 11 couchages entre le gîte et les chambres d'hôtes ! Au plaisir de vous accueillir bientôt",
+      "adresse": "227 Place du Bail",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.5,
+      "telephone": "06 64 86 04 98",
+      "siteWeb": "https://www.airbnb.fr/rooms/1735326646998065821?adults=2&children=0&infants=0&pets=0&wishlist_item_id=11006648604983&source_impression_id=p3_1787563800_P3S3qaJvDIGghSuB&previous_page_section_name=1001",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.5381581,
+      "longitude": 2.743622,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/9cc1802d-3376-3eb3-a27e-dd3558ff360f",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2026-08-24"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/9cc1802d-3376-3eb3-a27e-dd3558ff360f",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2026-08-24"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60386-11253A-60533",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "RESSONS SUR MATZ BP",
+      "adresse": "84 PLACE DU BAIL, 60490 Ressons-sur-Matz",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.6,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 12h30 / 13h30 - 17h00",
+        "Mardi : 14h00 - 17h00",
+        "Mercredi : 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.539396,
+      "longitude": 2.744616,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-sirene-cinema-80764327500017",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "ASS RESSONS CINE MATZ",
+      "adresse": "MAIRIE 1 PLACE DE VERDUN 60490 RESSONS-SUR-MATZ",
+      "siret": "80764327500017",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.6,
+      "gestionnaire": "Commune de Ressons-sur-Matz",
+      "collecteur": "culture",
+      "latitude": 49.538820742,
+      "longitude": 2.7444606094,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80764327500017"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80764327500017"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60386-sirene-mobilite-80745166100019",
+      "categorie": "Mobilité",
+      "type": "controle_technique",
+      "sousType": "Contrôle technique",
+      "nom": "CT RESSONS",
+      "adresse": "P.A.E INTERCOMMUNAL DE LA VALLEE DU MA RUE MADELON DURIEZ 60490 RESSONS-SUR-MATZ",
+      "siret": "80745166100019",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.7,
+      "gestionnaire": "CT RESSONS",
+      "collecteur": "mobilite",
+      "latitude": 49.538484045,
+      "longitude": 2.734028493,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80745166100019"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80745166100019"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60386-sirene-sante-81945960300018",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Regionale",
+      "adresse": "131 RUE GEORGES LATAPIE 60490 RESSONS-SUR-MATZ",
+      "siret": "81945960300018",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 2.9,
+      "gestionnaire": "PHARMACIE REGIONALE",
+      "collecteur": "sante",
+      "latitude": 49.542152541,
+      "longitude": 2.7457158666,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81945960300018"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81945960300018"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60386-sirene-mobilite-80830609600021",
+      "categorie": "Mobilité",
+      "type": "station_bus",
+      "sousType": "Gare routière / Arrêt car",
+      "nom": "ABDELALI ZAGHDOUD",
+      "adresse": "MAISON 5 255 RUE DE LA LAITERIE 60490 RESSONS-SUR-MATZ",
+      "siret": "80830609600021",
+      "implantationCommuneInsee": "60533",
+      "implantationCommuneNom": "Ressons-sur-Matz",
+      "distanceKm": 3,
+      "gestionnaire": "ABDELALI ZAGHDOUD",
+      "collecteur": "mobilite",
+      "latitude": 49.5429791871479,
+      "longitude": 2.74952780100211,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80830609600021"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80830609600021"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60386-ameli-dentiste-60533-dr-olivier-damery-628-rue-georges-latapie-60490-ressons-sur-matz",
       "categorie": "Santé",
       "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Olivier Damery",
-      "adresse": "628 RUE GEORGES LATAPIE 60490 RESSONS-SUR-MATZ",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr OLIVIER DAMERY",
+      "adresse": "628 RUE GEORGES LATAPIE, 60490, Ressons-sur-Matz",
       "siret": "35096529900034",
       "implantationCommuneInsee": "60533",
       "implantationCommuneNom": "Ressons-sur-Matz",
-      "gestionnaire": "OLIVIER DAMERY",
+      "distanceKm": 3.3,
+      "telephone": "03 44 42 66 86",
+      "gestionnaire": "Commune de Ressons-sur-Matz",
       "collecteur": "sante",
       "latitude": 49.546094721,
       "longitude": 2.74909681,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35096529900034"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/35096529900034"
@@ -88,27 +731,1518 @@
       ]
     },
     {
-      "idService": "sante-prox-60386-sirene-sante-48866601700030",
-      "categorie": "Santé",
-      "type": "dentiste",
-      "sousType": "Chirurgien-dentiste",
-      "nom": "Severine Dufosse",
-      "adresse": "89 B IMP J M JULIEN 60490 RESSONS-SUR-MATZ",
-      "siret": "48866601700030",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "gestionnaire": "SEVERINE DUFOSSE",
-      "collecteur": "sante",
-      "latitude": 49.534137612,
-      "longitude": 2.7405423852,
+      "idService": "decheterie-prox-60386-decheterie-de-mareuil-la-motte-60379",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Mareuil-la-Motte",
+      "adresse": "60490 Mareuil-la-Motte",
+      "implantationCommuneInsee": "60379",
+      "implantationCommuneNom": "Mareuil-la-Motte",
+      "distanceKm": 4.2,
+      "gestionnaire": "CC du Pays des Sources",
+      "collecteur": "decheteries",
+      "latitude": 49.541857,
+      "longitude": 2.791234,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/6619102570"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/6619102570"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-3d8dce01-a2cd-330b-85e6-d8ab7b35d9d6",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Le refuge des hauteurs",
+      "nomCommercial": "Le refuge des hauteurs",
+      "nomVerifie": true,
+      "description": "Évadez vous au Refuge des Hauteurs, niché au cœur de notre parcelle de noisetiers et de chênes, perchée sur l’un des points culminants de l’Oise. Depuis ce lieu privilégié, laissez-vous séduire par une vue imprenable sur la vallée et la forêt environnante. Ici, place au calme absolu, aux rencontres furtives avec la faune sauvage, et à la magie d’un bain nordique sous un ciel étoilé. Une pause idéale pour se ressourcer en pleine nature et découvrir la destination Nord Compiégnois.",
+      "adresse": "Ferme de Saint Claude",
+      "implantationCommuneInsee": "60379",
+      "implantationCommuneNom": "Mareuil-la-Motte",
+      "distanceKm": 4.4,
+      "siteWeb": "https://www.lerefugedumaraicher.com/fr/Le-refuge-des-hauteurs.htm",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.544832,
+      "longitude": 2.790654,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/3d8dce01-a2cd-330b-85e6-d8ab7b35d9d6",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2026-01-08"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/3d8dce01-a2cd-330b-85e6-d8ab7b35d9d6",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2026-01-08"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-166d1335-036c-3455-a98c-46043fa208d7",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Gîte du verger",
+      "nomCommercial": "Gîte l'Orangerie",
+      "nomVerifie": true,
+      "description": "Gîte indépendant de 137 m². Rez-de-chaussée: salon/séjour- coin cuisine : micro-ondes, cafetière filtre, lave-vaisselle. Cheminée. Lave-linge, sèche-linge - WC. Étage: mezzanine, TV/DVD - 3 chambres (1 lit 2 personnes 160x200 - 2 lits 1 personne 90x200 - 2 lits 1 personne 90x200)- 1 lit bébé avec draps - salle de bains - WC indépendants - Jardin commun aux propriétaires (600m²), salon de jardin, parasol, barbecue. Terrasse fermée de 45m² . Trampoline commun aux 2 gîtes et 1 portique par hébergement. Wifi (faible qualité). Piscine extérieure chauffée commune à 1 autre gîte: ouverte du 1er juillet au 31 Août 2024 de 11h-12h et 16h-18h sauf le dimanche. Chauffage, draps, bois de cheminée inclus. Séjours professionnels : un forfait adapté aux professionnels de 110€ vous sera demandé pour 15 jours de location (changement des draps et ménage dans le gite)",
+      "adresse": "Domaine de Séchelles Ferme de Séchelles",
+      "implantationCommuneInsee": "60191",
+      "implantationCommuneNom": "Cuvilly",
+      "distanceKm": 4.8,
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.5521142,
+      "longitude": 2.7116587,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/166d1335-036c-3455-a98c-46043fa208d7",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2012-02-17"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/166d1335-036c-3455-a98c-46043fa208d7",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2012-02-17"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "4d4a49ad-5974-3617-aa2f-80c8a9336b95",
+          "url": "https://data.datatourisme.fr/28/166d1335-036c-3455-a98c-46043fa208d7",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 64 60 60 10"
+    },
+    {
+      "idService": "poste-prox-60386-11224A-60408",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Monchy-Humières",
+      "adresse": "4 PLACE DU CHATEAU, 60113 Monchy-Humières",
+      "implantationCommuneInsee": "60408",
+      "implantationCommuneNom": "Monchy-Humières",
+      "distanceKm": 5.3,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h00 - 12h00",
+        "Mardi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : mercredi 30/12/2026, jeudi 31/12/2026, vendredi 01/01/2027 (+2)"
+      ],
+      "gestionnaire": "Commune de Monchy-Humières",
+      "collecteur": "laposte",
+      "latitude": 49.468372571,
+      "longitude": 2.7499507487,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60386-11189A-60281",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Gournay-sur-Aronde",
+      "adresse": "RUE BRUNET, 60190 Gournay-sur-Aronde",
+      "implantationCommuneInsee": "60281",
+      "implantationCommuneNom": "Gournay-sur-Aronde",
+      "distanceKm": 5.8,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 15h00 - 18h00",
+        "Fermeture exceptionnelle : mercredi 30/12/2026, jeudi 31/12/2026, vendredi 01/01/2027 (+2)"
+      ],
+      "gestionnaire": "Commune de Gournay-sur-Aronde",
+      "collecteur": "laposte",
+      "latitude": 49.493443132,
+      "longitude": 2.6762671158,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-9cfab186-1d41-3fc1-a097-8a1c90f3f24e",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Gîte de l'Aronde",
+      "nomCommercial": "Gîte de l'Aronde",
+      "nomVerifie": true,
+      "description": "Le Gîte de l'Aronde est une maison indépendante de plain pied située dans la cour des propriétaires, qui vous ont aménagé un endroit à vous dans lequel vous pourrez vous détendre et profiter du calme du village. Le gite de 80m² a été totalement rénové pour vous accueillir, un savoureux mélange d'ancien et de moderne. Vous disposerez d'un séjour avec espace repas et salon (canapé, fauteuils, Télévision écran plat (100cm) . 2 chambres communicantes chacune pour 2 personnes : 1 chambre ( lit 180x200) - 1 chambre ( 2 lits de 90x200) équipée d'un espace bureau pour le télétravail. Une cuisine totalement équipée (micro-onde, four, réfrigérateur, congélateur- lave linge/ sèche linge- lave vaisselle, cafetière dosette et filtre, grille pain...). Salle d'eau avec douche et wc. Jardin clos (180 m²) avec terrasse , salon de jardin- transats. Parking privatif et sécurisé dans la cour Wifi. Ce gite n’est pas adapté aux personnes à mobilité réduite",
+      "adresse": "8 place du jeu de paume",
+      "implantationCommuneInsee": "60281",
+      "implantationCommuneNom": "Gournay-sur-Aronde",
+      "distanceKm": 5.8,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.4919263,
+      "longitude": 2.6769024,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/9cfab186-1d41-3fc1-a097-8a1c90f3f24e",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2016-04-15"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/9cfab186-1d41-3fc1-a097-8a1c90f3f24e",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2016-04-15"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "43539807-c9d1-3288-8b9d-afe2f038d988",
+          "url": "https://data.datatourisme.fr/28/9cfab186-1d41-3fc1-a097-8a1c90f3f24e",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 42 22 69"
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-3b532181-864a-3aee-9c17-8e23664386db",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Le gîte Bleu - 3 étoiles",
+      "nomCommercial": "Le gîte vert - 3 étoiles",
+      "nomVerifie": true,
+      "description": "Classé 3 étoiles, découvrez le gîte Bleu pour un weekend ou plus et laisser vous charmer par l'ambiance maison de campagne dans un joli village, à deux pas de l'autoroute A1 et de Compiègne. Aux gîtes les 3M, vous aurez à disposition tout ce qu’il vous faut pour passer un bon séjour et pourrez découvrir la destination Nord Compiégnois grâce aux conseils de vos hôtes, Sophie et Jérôme.",
+      "adresse": "3 Rue de l'Église",
+      "implantationCommuneInsee": "60048",
+      "implantationCommuneNom": "Baugy",
+      "distanceKm": 5.9,
+      "siteWeb": "https://www.gites-baugy-oise.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.4631181,
+      "longitude": 2.7515379,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/3b532181-864a-3aee-9c17-8e23664386db",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2026-01-08"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/3b532181-864a-3aee-9c17-8e23664386db",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2026-01-08"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-e8af4bf1-8754-38f2-aba4-066b0cdb656c",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "camping",
+      "sousType": "Camping",
+      "nom": "Camping de Sorel",
+      "nomCommercial": "Camping de Sorel",
+      "nomVerifie": true,
+      "description": "D'accès facile, à seulement 50 minutes de Paris, ( à 10 minutes de l'autoroute), et à 30 minutes du parc Astérix, le Camping de Sorel sera votre étape dans votre trajet, le temps d'une journée, d'un week-end ou d'une semaine de vacances entre nature et patrimoine. Que vous soyez en camping-car, caravane, ou juste en voiture (locatif ou toile de tente), Didier et son équipe sauront rendre votre séjour des plus agréables. Respectueux de l'environnement.",
+      "adresse": "24 Rue Saint-Claude",
+      "implantationCommuneInsee": "60483",
+      "implantationCommuneNom": "Orvillers-Sorel",
+      "distanceKm": 6.4,
+      "siteWeb": "http://www.aestiva.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.56726,
+      "longitude": 2.70832,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/e8af4bf1-8754-38f2-aba4-066b0cdb656c",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2002-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/e8af4bf1-8754-38f2-aba4-066b0cdb656c",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2002-08-28"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "5925ee7d-3ed9-38f1-971b-067f6a5cebac",
+          "url": "https://data.datatourisme.fr/28/e8af4bf1-8754-38f2-aba4-066b0cdb656c",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 85 02 74"
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-a2aad242-ffab-334a-b2b9-01d4e0db126d",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Gite du p'tit Colibri",
+      "nomCommercial": "Gite du p'tit Colibri",
+      "raisonSociale": "ISABELLE COLLERY (FRANQUET) (LA FERME DU P'TIT COLIBRI)",
+      "nomVerifie": true,
+      "description": "Le Gite du p'tit Colibri est une maison aménagée sur 2 niveaux pour 4 personnes / 2 chambres (3 couchages indépendants). Elle est située dans la cour des propriétaires qui disposent également de 3 chambres d'hôtes (G602202). Rez-de-chaussée : Grande pièce de vie ouverte composée d'une cuisine équipée (Réfrigérateur/ congélateur - lave-vaisselle, micro-onde, four, cafetières dosette et filtre ), séjour/ salon avec TV (108cm) . Salle d'eau avec grande douche (1.20 x 0.80), meuble vasque, sèche cheveux, lave linge. WC indépendant. Etage : 1 chambre pour 2 personnes (2 lits 90x200 cm modulables en 1 lit 180x200 cm), 1 chambre pour 2 personnes (2 lits 90x200 cm modulables) . Terrasse de 35 m² avec salon de jardin , barbecue, parasol. Jardin non clos (dans la propriété fermée) et potager à disposition. Stationnement 2 voitures dans la cour des propriétaires devant le gite. Tout est compris (draps, linge de toilette, charges, ménage fin séjour) Lit et chaise haute à disposition",
+      "adresse": "05 rue du petit lendit",
+      "siret": "89481546300019",
+      "implantationCommuneInsee": "60292",
+      "implantationCommuneNom": "Gury",
+      "distanceKm": 6.6,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.5673427,
+      "longitude": 2.79536115,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/a2aad242-ffab-334a-b2b9-01d4e0db126d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2023-07-25"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/a2aad242-ffab-334a-b2b9-01d4e0db126d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2023-07-25"
+        },
+        {
+          "type": "sirene",
+          "id": "89481546300019",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89481546300019",
+          "dateConsultation": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60386-sirene-mobilite-95153021100014",
+      "categorie": "Mobilité",
+      "type": "controle_technique",
+      "sousType": "Contrôle technique",
+      "nom": "FLYTECH AUTOMOTIVE",
+      "adresse": "21 RUE DU MOULIN 60190 NEUFVY-SUR-ARONDE",
+      "siret": "95153021100014",
+      "implantationCommuneInsee": "60449",
+      "implantationCommuneNom": "Neufvy-sur-Aronde",
+      "distanceKm": 6.8,
+      "gestionnaire": "LAURA FLANDRE (FLYTECH AUTOMOTIVE)",
+      "collecteur": "mobilite",
+      "latitude": 49.494521518,
+      "longitude": 2.6607532671,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48866601700030"
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95153021100014"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48866601700030"
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95153021100014"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60386-11163A-60166",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Coudun",
+      "adresse": "87 RUE SAINT HILAIRE, 60150 Coudun",
+      "implantationCommuneInsee": "60166",
+      "implantationCommuneNom": "Coudun",
+      "distanceKm": 7.6,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00",
+        "Mercredi : 09h00 - 12h00",
+        "Jeudi : 09h00 - 12h00",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027"
+      ],
+      "gestionnaire": "Commune de Coudun",
+      "collecteur": "laposte",
+      "latitude": 49.46126619758,
+      "longitude": 2.8125849777011,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60386-11242A-60483",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Orvillers-Sorel",
+      "adresse": "Place Mathilde Havart, 60490 Orvillers-Sorel",
+      "implantationCommuneInsee": "60483",
+      "implantationCommuneNom": "Orvillers-Sorel",
+      "distanceKm": 7.6,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 09h30 - 12h00 / 13h00 - 15h30",
+        "Mardi : 09h30 - 12h00 / 13h00 - 15h30",
+        "Fermeture exceptionnelle : jeudi 31/12/2026, samedi 02/01/2027, lundi 29/03/2027"
+      ],
+      "gestionnaire": "Commune de Orvillers-Sorel",
+      "collecteur": "laposte",
+      "latitude": 49.578352909,
+      "longitude": 2.7053179679,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60386-ameli-cabinet-60166-60166-399-saint-hilaire",
+      "categorie": "Santé",
+      "type": "medecin",
+      "sousType": "Médecin Généraliste",
+      "nom": "Cabinet Médical (3 Praticiens : Dr ETIENNE GUYON, Dr SYLVIE BISSONNIER, Dr MARC GUILGOT)",
+      "adresse": "399 RUE SAINT HILAIRE, 60150, Coudun",
+      "implantationCommuneInsee": "60166",
+      "implantationCommuneNom": "Coudun",
+      "distanceKm": 7.7,
+      "telephone": "03 44 83 12 72",
+      "gestionnaire": "Commune de Coudun",
+      "collecteur": "sante",
+      "latitude": 49.4584,
+      "longitude": 2.8068,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-48242c5f-150a-32d4-8bd6-bf93f2ebec84",
+      "categorie": "Tourisme",
+      "family": "hebergement",
+      "type": "gite",
+      "sousType": "Gîte / Hébergement",
+      "nom": "Gîte de Mr Flon",
+      "nomCommercial": "Gîte de Mr Flon",
+      "nomVerifie": true,
+      "description": "Aménagé dans une ambiance maison de famille, ce gite de plain pied dispose d'une superficie de 90 m² très agréable pour 6 personnes . Vous disposerez d'une cuisine totalement équipée (lave vaisselle- réfrigérateur _ congélateur -four - micro-onde - 2 cafetières (classique et dosette ). Le gîte dispose d'un poêle à bois (bois fournit gratuitement) dans le séjour/salon, équipé d'un canapé convertible pour 1 personne , d'une télévision, d'une chaine hifi. Le gîte dispose de 2 chambres pour 2 personnes (1 lit 140x190cm / 1 lit 160x190 cm) dont une avec salle d'eau (lave-linge) avec WC . Un deuxième WC est accessible par quelques marches Vous pourrez profiter d'un Jardin/parc (1 hectare) autour du gite, d'un salon de jardin et barbecue . Vos véhicules seront stationnés dans la cour du gite fermée ou dans un garage à disposition sur place. Chauffage électrique selon consommation (relevé de compteur) - Bois pour le poêle gratuit. Mare non sécurisée.",
+      "adresse": "64 grande rue",
+      "implantationCommuneInsee": "60434",
+      "implantationCommuneNom": "Mortemer",
+      "distanceKm": 7.8,
+      "siteWeb": "https://www.gites-de-france-oise.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.570392,
+      "longitude": 2.679569,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/48242c5f-150a-32d4-8bd6-bf93f2ebec84",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2011-09-29"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/48242c5f-150a-32d4-8bd6-bf93f2ebec84",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2011-09-29"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "dc0266b4-dff0-300a-9cf0-e32568e987c4",
+          "url": "https://data.datatourisme.fr/28/48242c5f-150a-32d4-8bd6-bf93f2ebec84",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 64 60 60 10"
+    },
+    {
+      "idService": "sante-prox-60386-ameli-podologue-60531-lea-callet-610-rue-de-noyon-60190-remy",
+      "categorie": "Santé",
+      "type": "podologue",
+      "sousType": "Pédicure-podologue",
+      "nom": "Lea Callet",
+      "adresse": "610 RUE DE NOYON, 60190, Remy",
+      "implantationCommuneInsee": "60531",
+      "implantationCommuneNom": "Remy",
+      "distanceKm": 9,
+      "telephone": "03 44 41 02 80",
+      "gestionnaire": "Commune de Remy",
+      "collecteur": "sante",
+      "latitude": 49.4415,
+      "longitude": 2.6992,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60386-police-municipale-remy-60531",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Remy",
+      "adresse": "126 rue de l'Église 60190 Remy",
+      "implantationCommuneInsee": "60531",
+      "implantationCommuneNom": "Remy",
+      "distanceKm": 9,
+      "telephone": "03 44 42 93 04",
+      "collecteur": "gendarmerie",
+      "latitude": 49.4415,
+      "longitude": 2.6992,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60386-sirene-sante-80774436200029",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "Pole Prevention de la Maison de Sante Almaguil",
+      "adresse": "41 RUE DU TOUR DE VILLE 60190 REMY",
+      "siret": "80774436200029",
+      "implantationCommuneInsee": "60531",
+      "implantationCommuneNom": "Remy",
+      "distanceKm": 9.3,
+      "gestionnaire": "POLE PREVENTION DE LA MAISON DE SANTE ALMAGUIL",
+      "collecteur": "sante",
+      "latitude": 49.435579558,
+      "longitude": 2.7124923545,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200029"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200029"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-9a679073-efac-3432-90ea-f5c8b08e025c",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Château de Roberville",
+      "nomCommercial": "Château de Roberville",
+      "nomVerifie": true,
+      "description": "Restaurées avec soin, entretenues avec amour, les chambres d’hôtes du château de Roberville offrent confort et charme au cœur d’un village calme et apaisant que rythment les heures du clocher. Nous serons heureux de vous recevoir et que vous puissiez découvrir notre belle région des Hauts-de-France.",
+      "adresse": "3 rue Cavan",
+      "implantationCommuneInsee": "60392",
+      "implantationCommuneNom": "Mélicocq",
+      "distanceKm": 9.4,
+      "siteWeb": "https://chateauderoberville.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.49483,
+      "longitude": 2.87475,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/9a679073-efac-3432-90ea-f5c8b08e025c",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2012-01-06"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/9a679073-efac-3432-90ea-f5c8b08e025c",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2012-01-06"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-840ae677-abc7-35b3-ad7e-cbcb0983de93",
+      "categorie": "Tourisme",
+      "family": "activite",
+      "type": "visite_guidee",
+      "sousType": "Visite guidée",
+      "nom": "Gant Maille : Visite guidée d'une des dernières ganteries françaises",
+      "nomCommercial": "Gant Maille : Visite guidée d'une des dernières ganteries françaises",
+      "nomVerifie": true,
+      "description": "Plongez dans l’univers unique de la Maison Gant Maille, symbole d’un savoir-faire artisanal transmis depuis plusieurs générations. Installée à Margny-lès-Compiègne, Gant Maille est l'une des dernières ganteries en maille française. La visite guidée vous fera découvrir les ateliers en fonctionnement ainsi que les étapes de fabrication d'une paire de gants, de la fourniture à la finition et expédition, en passant par la coupe, l'assemblage, l'appairage... À l'issue de la visite guidée, le showroom vous permettra d'acheter les articles de la manufacture au tarif d'usine. Informations pratiques : - Durée de la visite : 45 minutes - Visite conseillée à partir de 8 ans - Uniquement sur réservation en ligne",
+      "adresse": "120 Rue René Caudron",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 9.5,
+      "siteWeb": "https://billetterie.compiegne-pierrefonds.fr/visites-maison-gant-maille",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.43729,
+      "longitude": 2.79979,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/840ae677-abc7-35b3-ad7e-cbcb0983de93",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-05-15"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/840ae677-abc7-35b3-ad7e-cbcb0983de93",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-05-15"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "642a2b7b-4940-3c73-8474-9038dbb9df2f",
+          "url": "https://data.datatourisme.fr/28/840ae677-abc7-35b3-ad7e-cbcb0983de93",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 40 01 00"
+    },
+    {
+      "idService": "mobilite-prox-60386-sirene-mobilite-82043965100010",
+      "categorie": "Mobilité",
+      "type": "station_bus",
+      "sousType": "Gare routière / Arrêt car",
+      "nom": "BLUE LINE EXPRESS",
+      "adresse": "28 RUE DE LA LIBERATION 60420 WACQUEMOULIN",
+      "siret": "82043965100010",
+      "implantationCommuneInsee": "60698",
+      "implantationCommuneNom": "Wacquemoulin",
+      "distanceKm": 9.7,
+      "gestionnaire": "BLUE LINE EXPRESS",
+      "collecteur": "mobilite",
+      "latitude": 49.501276329,
+      "longitude": 2.6160563088,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82043965100010"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82043965100010"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60386-osm-mobilite-60531-remy-node-10253473066",
+      "categorie": "Mobilité",
+      "type": "gare",
+      "sousType": "Gare / Halte ferroviaire",
+      "nom": "Rémy",
+      "adresse": "60190, Remy",
+      "implantationCommuneInsee": "60531",
+      "implantationCommuneNom": "Remy",
+      "distanceKm": 9.7,
+      "gestionnaire": "SNCF Gares & Connexions",
+      "collecteur": "mobilite",
+      "latitude": 49.4332568,
+      "longitude": 2.7059291,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/10253473066"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/10253473066"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60254-musee-de-la-sucrerie-de-francieres-way-1534283775",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Sucrerie de Francières",
+      "adresse": "12 Hameau de la Sucrerie, 60190, Francières",
+      "implantationCommuneInsee": "60254",
+      "implantationCommuneNom": "Francières",
+      "distanceKm": 9.8,
+      "siteWeb": "https://sucrerie-francieres.fr/visiter-la-sucrerie/",
+      "gestionnaire": "Commune de Francières",
+      "collecteur": "culture",
+      "latitude": 49.4533052,
+      "longitude": 2.6535956,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/1534283775"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/1534283775"
+        }
+      ]
+    },
+    {
+      "idService": "mobilite-prox-60386-osm-mobilite-60368-longueil-annel-node-1564543358",
+      "categorie": "Mobilité",
+      "type": "gare",
+      "sousType": "Gare / Halte ferroviaire",
+      "nom": "Longueil-Annel",
+      "adresse": "60150, Longueil-Annel",
+      "implantationCommuneInsee": "60368",
+      "implantationCommuneNom": "Longueil-Annel",
+      "distanceKm": 9.9,
+      "gestionnaire": "SNCF Gares & Connexions",
+      "collecteur": "mobilite",
+      "latitude": 49.4671008,
+      "longitude": 2.8631508,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1564543358"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1564543358"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60368-cite-des-bateliers-node-5310803541",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Cité des Bateliers",
+      "adresse": "60150, Longueil-Annel",
+      "implantationCommuneInsee": "60368",
+      "implantationCommuneNom": "Longueil-Annel",
+      "distanceKm": 10.1,
+      "siteWeb": "https://www.citedesbateliers.com/",
+      "gestionnaire": "Commune de Longueil-Annel",
+      "collecteur": "culture",
+      "latitude": 49.4611415,
+      "longitude": 2.8609057,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5310803541"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5310803541"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60386-police-municipale-margny-les-compiegne-60382",
+      "categorie": "Gendarmerie & police",
+      "type": "police",
+      "sousType": "Police",
+      "nom": "Police municipale - Margny-lès-Compiègne",
+      "adresse": "37 rue de la Prairie 60280 Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 10.2,
+      "telephone": "03 44 83 86 60",
+      "collecteur": "gendarmerie",
+      "latitude": 49.4315,
+      "longitude": 2.8046,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60386-agence-france-travail-compiegne-margny-60382",
+      "categorie": "Service public & France Services",
+      "type": "emploi",
+      "nom": "Agence France Travail COMPIEGNE MARGNY",
+      "adresse": "25 Rue Pierre et Marie Curie 60280 Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 10.2,
+      "telephone": "3949",
+      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "horaires": [
+        "Lundi au Vendredi : 08h30 - 12h30"
+      ],
+      "gestionnaire": "Administration publique",
+      "collecteur": "service-public",
+      "latitude": 49.4315,
+      "longitude": 2.8046,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60386-maison-sante-60636-60636-53b-republique",
+      "categorie": "Santé",
+      "type": "maison_sante",
+      "sousType": "Maison de santé / Maison médicale",
+      "nom": "MAISON MEDICALE Cabinet du Dr Florian Leblond",
+      "adresse": "53B RUE DE LA REPUBLIQUE, 60150, Thourotte",
+      "implantationCommuneInsee": "60636",
+      "implantationCommuneNom": "Thourotte",
+      "distanceKm": 10.4,
+      "telephone": "03 65 98 10 20",
+      "gestionnaire": "Commune de Thourotte",
+      "collecteur": "sante",
+      "latitude": 49.4789,
+      "longitude": 2.8803,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60386-11207A-60350",
+      "categorie": "La Poste",
+      "type": "bureau_de_poste",
+      "nom": "LASSIGNY BP",
+      "adresse": "5 RUE DE SAINT CREPIN, 60310 Lassigny",
+      "implantationCommuneInsee": "60350",
+      "implantationCommuneNom": "Lassigny",
+      "distanceKm": 10.5,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h30",
+        "Mercredi : 09h00 - 12h30",
+        "Jeudi : 09h00 - 12h30",
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : vendredi 01/01/2027"
+      ],
+      "gestionnaire": "La Poste",
+      "collecteur": "laposte",
+      "latitude": 49.587214,
+      "longitude": 2.844535,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60168-la-maison-du-circuit-des-chars-la-bataille-du-matz-node-12385269268",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "La Maison du circuit des chars & la Bataille du Matz",
+      "adresse": "60420, Courcelles-Epayelles",
+      "implantationCommuneInsee": "60168",
+      "implantationCommuneNom": "Courcelles-Epayelles",
+      "distanceKm": 10.6,
+      "telephone": "06 44 32 90 61",
+      "gestionnaire": "Commune de Courcelles-Epayelles",
+      "collecteur": "culture",
+      "latitude": 49.568241,
+      "longitude": 2.6252879,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12385269268"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12385269268"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60156-bibliotheque-municipale-node-12035982876",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque municipale",
+      "adresse": "1 bis Rue du Général de Gaulle, 60280, Clairoix",
+      "implantationCommuneInsee": "60156",
+      "implantationCommuneNom": "Clairoix",
+      "distanceKm": 10.9,
+      "siteWeb": "https://www.clairoix.fr/services/bibliotheque/",
+      "gestionnaire": "Commune de Clairoix",
+      "collecteur": "culture",
+      "latitude": 49.4406998,
+      "longitude": 2.846332,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12035982876"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12035982876"
+        }
+      ]
+    },
+    {
+      "idService": "poste-prox-60386-11280A-60632",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Thiescourt",
+      "adresse": "12 RUE DE L EGLISE, 60310 Thiescourt",
+      "implantationCommuneInsee": "60632",
+      "implantationCommuneNom": "Thiescourt",
+      "distanceKm": 11.2,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Lundi : 10h00 - 12h00",
+        "Mardi : 16h00 - 18h00",
+        "Fermeture exceptionnelle : mercredi 30/12/2026, vendredi 01/01/2027, samedi 02/01/2027 (+1)"
+      ],
+      "gestionnaire": "Commune de Thiescourt",
+      "collecteur": "laposte",
+      "latitude": 49.56621494,
+      "longitude": 2.8831495886,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-60386-dechetterie-de-lassigny-60350",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchetterie de Lassigny",
+      "adresse": "Ld Le pissot, 60310 LASSIGNY",
+      "implantationCommuneInsee": "60350",
+      "implantationCommuneNom": "Lassigny",
+      "distanceKm": 11.3,
+      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-lassigny/",
+      "horaires": [
+        "Mo off",
+        "Tu-Sa 09:00-12:00,14:00-18:00",
+        "Su 09:00-12:00",
+        "PH off"
+      ],
+      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
+      "gestionnaire": "CC du Pays des Sources",
+      "collecteur": "decheteries",
+      "latitude": 49.59307,
+      "longitude": 2.850668,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/366534064"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/366534064"
+        },
+        {
+          "type": "ademe_sinoe",
+          "url": "https://data.ademe.fr/datasets/sinoe-(r)-annuaire-des-decheteries-dma"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60382-mediatheque-jean-moulin-way-138827841",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Jean Moulin",
+      "adresse": "70 Rue Aimé Dennel, 60280, Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 11.3,
+      "telephone": "03 44 36 31 55",
+      "siteWeb": "https://www.mediatheque-margnylescompiegne.fr/",
+      "horaires": [
+        "Tu,Th 14:00-18:00",
+        "We 10:00-12:00,14:00-18:00",
+        "Sa 10:00-17:00"
+      ],
+      "horairesTexte": "Tu,Th 14:00-18:00; We 10:00-12:00,14:00-18:00; Sa 10:00-17:00",
+      "gestionnaire": "Commune de Margny-lès-Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.422846,
+      "longitude": 2.810453,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/138827841"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/138827841"
+        }
+      ]
+    },
+    {
+      "idService": "secu-prox-60386-brigade-de-gendarmerie-lassigny-60350",
+      "categorie": "Gendarmerie & police",
+      "type": "gendarmerie",
+      "sousType": "Gendarmerie",
+      "nom": "Brigade de gendarmerie - Lassigny",
+      "adresse": "14 rue du Plémont 60310 Lassigny",
+      "implantationCommuneInsee": "60350",
+      "implantationCommuneNom": "Lassigny",
+      "distanceKm": 11.5,
+      "telephone": "03 44 43 80 17",
+      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
+      "collecteur": "gendarmerie",
+      "latitude": 49.5997,
+      "longitude": 2.8423,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60382-les-chevalets-margnotins-node-11086701361",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Les Chevalets Margnotins",
+      "adresse": "60280, Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 11.5,
+      "siteWeb": "https://chevaletsmargnotins.e-monsite.com",
+      "gestionnaire": "Commune de Margny-lès-Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4232548,
+      "longitude": 2.8196293,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11086701361"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11086701361"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60386-france-services-lassigny-60350",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Lassigny",
+      "adresse": "10 rue Saint-Crépin 60310 Lassigny",
+      "implantationCommuneInsee": "60350",
+      "implantationCommuneNom": "Lassigny",
+      "distanceKm": 11.5,
+      "telephone": "03 44 43 51 60",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi : 14h00 - 17h00",
+        "Mardi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Vendredi : 09h00 - 12h00"
+      ],
+      "gestionnaire": "Commune de Lassigny",
+      "collecteur": "france-services",
+      "latitude": 49.5997,
+      "longitude": 2.8423,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60665-mediatheque-maison-intergeneration-node-2582531726",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Médiathèque Maison InterGénération",
+      "adresse": "60280, Venette",
+      "implantationCommuneInsee": "60665",
+      "implantationCommuneNom": "Venette",
+      "distanceKm": 11.8,
+      "gestionnaire": "Commune de Venette",
+      "collecteur": "culture",
+      "latitude": 49.4149128,
+      "longitude": 2.8006382,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/2582531726"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2582531726"
+        }
+      ]
+    },
+    {
+      "idService": "decheterie-prox-60386-decheterie-de-dives-60198",
+      "categorie": "Déchèterie",
+      "type": "decheterie",
+      "sousType": "Déchèterie",
+      "nom": "Déchèterie de Dives",
+      "adresse": "60310 Dives",
+      "implantationCommuneInsee": "60198",
+      "implantationCommuneNom": "Dives",
+      "distanceKm": 11.9,
+      "horaires": [
+        "off \"Privée\""
+      ],
+      "horairesTexte": "off \"Privée\"",
+      "gestionnaire": "CC du Pays des Sources",
+      "collecteur": "decheteries",
+      "latitude": 49.578179,
+      "longitude": 2.883883,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/367907245"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/367907245"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60156-bibliotheque-bellicart-node-462022612",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Bellicart",
+      "adresse": "7 Rue de la Bannière du Roi, 60280, Clairoix",
+      "implantationCommuneInsee": "60156",
+      "implantationCommuneNom": "Clairoix",
+      "distanceKm": 11.9,
+      "telephone": "03 44 85 24 27",
+      "siteWeb": "https://bibliotheques.compiegne.fr/",
+      "horaires": [
+        "Mo,Fr 09:00-12:30,14:00-18:00",
+        "Tu off",
+        "We,Sa 14:00-18:00",
+        "Th off",
+        "Su off"
+      ],
+      "horairesTexte": "Mo,Fr 09:00-12:30,14:00-18:00; Tu off; We,Sa 14:00-18:00; Th off; Su off",
+      "gestionnaire": "Commune de Clairoix",
+      "collecteur": "culture",
+      "latitude": 49.4254595,
+      "longitude": 2.8353387,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/462022612"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/462022612"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60382-musee-antoine-vivenel-way-105680987",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée Antoine Vivenel",
+      "adresse": "60280, Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 12.1,
+      "telephone": "03 44 20 26 04",
+      "siteWeb": "http://www.musee-vivenel.fr",
+      "horaires": [
+        "Tu,Sa,Su 10:00-13:00+,14:00-18:00",
+        "We-Fr 14:00-18:00"
+      ],
+      "horairesTexte": "Tu,Sa,Su 10:00-13:00+,14:00-18:00; We-Fr 14:00-18:00",
+      "gestionnaire": "Commune de Margny-lès-Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4175051,
+      "longitude": 2.821398,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/105680987"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/105680987"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60382-musee-de-la-figurine-node-5339422294",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Figurine",
+      "adresse": "60280, Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 12.2,
+      "telephone": "03 44 40 72 55",
+      "siteWeb": "https://www.musees-compiegne.fr/musee-de-la-figurine-historique/",
+      "gestionnaire": "Commune de Margny-lès-Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4198844,
+      "longitude": 2.830133,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/5339422294"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/5339422294"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60382-theatre-imperial-de-compiegne-way-138712502",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre impérial de Compiègne",
+      "adresse": "60280, Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 12.2,
+      "gestionnaire": "Commune de Margny-lès-Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.419686,
+      "longitude": 2.830424,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/138712502"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/138712502"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60382-theatre-louis-philippe-node-12078904686",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théâtre Louis-Philippe",
+      "adresse": "60280, Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 12.2,
+      "gestionnaire": "Commune de Margny-lès-Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4201363,
+      "longitude": 2.8319269,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/12078904686"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/12078904686"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-24cd65e3-2ee3-37cc-abfc-e39818856b37",
+      "categorie": "Tourisme",
+      "family": "information",
+      "type": "office_tourisme",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme de l'Agglomération de Compiègne",
+      "nomCommercial": "Office de Tourisme de l'Agglomération de Compiègne",
+      "nomVerifie": true,
+      "adresse": "Place de l'Hôtel de Ville BP 9",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 12.2,
+      "siteWeb": "https://www.compiegne-tourisme.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.4179084,
+      "longitude": 2.8255018,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/24cd65e3-2ee3-37cc-abfc-e39818856b37",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-09-18"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/24cd65e3-2ee3-37cc-abfc-e39818856b37",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-09-18"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "6824ab4b-2319-3a0c-a103-5c7a987613a0",
+          "url": "https://data.datatourisme.fr/28/24cd65e3-2ee3-37cc-abfc-e39818856b37",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 40 01 00"
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60382-bibliotheque-saint-corneille-node-13876178432",
+      "categorie": "Culture",
+      "type": "bibliotheque",
+      "sousType": "Bibliothèque / Médiathèque",
+      "nom": "Bibliothèque Saint-Corneille",
+      "adresse": "60280, Margny-lès-Compiègne",
+      "implantationCommuneInsee": "60382",
+      "implantationCommuneNom": "Margny-lès-Compiègne",
+      "distanceKm": 12.3,
+      "siteWeb": "https://bibliotheques.compiegne.fr/infos-pratiques/vos-bibliotheques/176-saint-corneille",
+      "gestionnaire": "Commune de Margny-lès-Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4168822,
+      "longitude": 2.8249066,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/13876178432"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/13876178432"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60159-galerie-de-l-est-darya-brient-node-14135973157",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Équipement culturel",
+      "nom": "Galerie de l'Est - Darya Brient",
+      "adresse": "2 Promenade Saint-Pierre des Minimes, 60200, Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 12.3,
+      "telephone": "06 17 89 25 45",
+      "siteWeb": "https://galerie-est.fr/",
+      "horaires": [
+        "Th,Fr 14:00-18:00",
+        "Sa 10:00-13:00,14:00-19:00"
+      ],
+      "horairesTexte": "Th,Fr 14:00-18:00; Sa 10:00-13:00,14:00-19:00",
+      "gestionnaire": "Commune de Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4182585,
+      "longitude": 2.827487,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/14135973157"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/14135973157"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60159-musee-de-la-voiture-de-compiegne-node-1789073777",
+      "categorie": "Culture",
+      "type": "musee",
+      "sousType": "Musée",
+      "nom": "Musée de la Voiture de Compiègne",
+      "adresse": "Place du Général de Gaulle, 60200, Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 12.3,
+      "telephone": "03 44 38 47 00",
+      "siteWeb": "https://palaisdecompiegne.fr/decouvrir/le-musee-national-de-la-voiture",
+      "horaires": [
+        "We,Th,Sa,Su 14:00-18:00"
+      ],
+      "horairesTexte": "We,Th,Sa,Su 14:00-18:00",
+      "gestionnaire": "Commune de Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4193566,
+      "longitude": 2.8308398,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/1789073777"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/1789073777"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-osm-culture-60159-theatre-a-moustaches-node-7405901370",
+      "categorie": "Culture",
+      "type": "theatre",
+      "sousType": "Théâtre",
+      "nom": "Théatre à moustaches",
+      "adresse": "1bis Place Saint-Jacques, 60200, Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 12.3,
+      "siteWeb": "https://letheatreamoustaches.com/",
+      "gestionnaire": "Commune de Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4173691,
+      "longitude": 2.8271342,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/7405901370"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/7405901370"
         }
       ]
     },
@@ -119,8 +2253,10 @@
       "sousType": "Hôpital / Établissement de soins",
       "nom": "Bertrand Metayer",
       "adresse": "42 B RUE DE PARIS 60200 COMPIEGNE",
+      "siret": "79530729700023",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
+      "distanceKm": 12.5,
       "gestionnaire": "BERTRAND METAYER",
       "collecteur": "sante",
       "latitude": 49.413698341265,
@@ -143,8 +2279,10 @@
       "sousType": "Hôpital / Établissement de soins",
       "nom": "Christian Troivaux",
       "adresse": "CENTRE HOSPITALIER 42 RUE DE PARIS 60200 COMPIEGNE",
+      "siret": "38464539600019",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
+      "distanceKm": 12.5,
       "gestionnaire": "CHRISTIAN TROIVAUX",
       "collecteur": "sante",
       "latitude": 49.41369942,
@@ -161,999 +2299,229 @@
       ]
     },
     {
-      "idService": "sante-prox-60386-maison-sante-60636-60636-53b-republique",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "MAISON MEDICALE Cabinet du Dr Florian Leblond",
-      "adresse": "53B RUE DE LA REPUBLIQUE, 60150, Thourotte",
-      "implantationCommuneInsee": "60636",
-      "implantationCommuneNom": "Thourotte",
-      "telephone": "03 65 98 10 20",
-      "gestionnaire": "Commune de Thourotte",
-      "collecteur": "sante",
-      "latitude": 49.4789,
-      "longitude": 2.8803,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60386-sirene-sante-80774436200029",
-      "categorie": "Santé",
-      "type": "maison_sante",
-      "sousType": "Maison de santé / Maison médicale",
-      "nom": "Pole Prevention de la Maison de Sante Almaguil",
-      "adresse": "41 RUE DU TOUR DE VILLE 60190 REMY",
-      "implantationCommuneInsee": "60531",
-      "implantationCommuneNom": "Remy",
-      "gestionnaire": "POLE PREVENTION DE LA MAISON DE SANTE ALMAGUIL",
-      "collecteur": "sante",
-      "latitude": 49.435579558,
-      "longitude": 2.7124923545,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200029"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80774436200029"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60386-ameli-cabinet-60533-60533-114-georges-latapie",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (2 Praticiens : Dr OCEANE BLANC TOUSSAINTS, Dr STEPHANE TOUSSAINTS)",
-      "adresse": "114 RUE GEORGES LATAPIE, 60490, Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "telephone": "03 64 88 01 30",
-      "gestionnaire": "Commune de Ressons-sur-Matz",
-      "collecteur": "sante",
-      "latitude": 49.534,
-      "longitude": 2.7318,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60386-ameli-cabinet-60533-60533-205-plantes",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (2 Praticiens : Dr SARAH VASSEUR, Dr STEVE FARCY)",
-      "adresse": "205 RUE DES PLANTES, 60490, Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "telephone": "03 44 42 65 20",
-      "gestionnaire": "Commune de Ressons-sur-Matz",
-      "collecteur": "sante",
-      "latitude": 49.534,
-      "longitude": 2.7318,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60386-ameli-cabinet-60166-60166-399-saint-hilaire",
-      "categorie": "Santé",
-      "type": "medecin",
-      "sousType": "Médecin Généraliste",
-      "nom": "Cabinet Médical (3 Praticiens : Dr ETIENNE GUYON, Dr SYLVIE BISSONNIER, Dr MARC GUILGOT)",
-      "adresse": "399 RUE SAINT HILAIRE, 60150, Coudun",
-      "implantationCommuneInsee": "60166",
-      "implantationCommuneNom": "Coudun",
-      "telephone": "03 44 83 12 72",
-      "gestionnaire": "Commune de Coudun",
-      "collecteur": "sante",
-      "latitude": 49.4584,
-      "longitude": 2.8068,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60386-finess-600004444",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Clerbout - Kukla",
-      "adresse": "131 Rue Georges Latapie, 60490, Belloy",
-      "implantationCommuneInsee": "60061",
-      "implantationCommuneNom": "Belloy",
-      "gestionnaire": "Commune de Belloy",
-      "collecteur": "sante",
-      "latitude": 49.5335,
-      "longitude": 2.6539,
-      "source": {
-        "type": "finess",
-        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-      },
-      "sources": [
-        {
-          "type": "finess",
-          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60386-ameli-pharma-60533-pharmacie-clerbout-kukla-131-rue-georges-latapie-60490-ressons-sur-matz",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Clerbout Kukla",
-      "adresse": "131 RUE GEORGES LATAPIE, 60490, Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "telephone": "03 44 42 61 55",
-      "gestionnaire": "Commune de Ressons-sur-Matz",
-      "collecteur": "sante",
-      "latitude": 49.534,
-      "longitude": 2.7318,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60386-sirene-sante-81945960300018",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Regionale",
-      "adresse": "131 RUE GEORGES LATAPIE 60490 RESSONS-SUR-MATZ",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "gestionnaire": "PHARMACIE REGIONALE",
-      "collecteur": "sante",
-      "latitude": 49.542152541,
-      "longitude": 2.7457158666,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81945960300018"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81945960300018"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60386-sirene-sante-37880298700024",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "SCP Saunier Fatiguet - Cabinet Veterinaire du Docteur Laurence Fatiguet",
-      "adresse": "147 PLACE DU BAIL 60490 RESSONS-SUR-MATZ",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "gestionnaire": "SCP SAUNIER FATIGUET - CABINET VETERINAIRE DU DOCTEUR LAURENCE FATIGUET",
-      "collecteur": "sante",
-      "latitude": 49.538624181,
-      "longitude": 2.7450523679,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/37880298700024"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/37880298700024"
-        }
-      ]
-    },
-    {
-      "idService": "sante-prox-60386-sirene-sante-79140084900018",
-      "categorie": "Santé",
-      "type": "veterinaire",
-      "sousType": "Vétérinaire",
-      "nom": "SELARL des Docteurs Veterinaires Peuchmaur et Hechard",
-      "adresse": "20 RUE DE CHOISY 60150 LE PLESSIS-BRION",
-      "implantationCommuneInsee": "60501",
-      "implantationCommuneNom": "Le Plessis-Brion",
-      "gestionnaire": "SELARL DES DOCTEURS VETERINAIRES PEUCHMAUR ET HECHARD",
-      "collecteur": "sante",
-      "latitude": 49.463539198,
-      "longitude": 2.8865475872,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79140084900018"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79140084900018"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-60386-brigade-de-gendarmerie-lassigny-60350",
-      "categorie": "Gendarmerie & police",
-      "type": "gendarmerie",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Lassigny",
-      "adresse": "14 rue du Plémont 60310 Lassigny",
-      "implantationCommuneInsee": "60350",
-      "implantationCommuneNom": "Lassigny",
-      "telephone": "03 44 43 80 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "collecteur": "gendarmerie",
-      "latitude": 49.5997,
-      "longitude": 2.8423,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-60386-brigade-de-gendarmerie-ressons-sur-matz-60533",
-      "categorie": "Gendarmerie & police",
-      "type": "gendarmerie",
-      "sousType": "Gendarmerie",
-      "nom": "Brigade de gendarmerie - Ressons-sur-Matz",
-      "adresse": "220 rue de Belloy 60490 Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "telephone": "03 44 42 79 17",
-      "siteWeb": "https://www.gendarmerie.interieur.gouv.fr",
-      "collecteur": "gendarmerie",
-      "latitude": 49.534,
-      "longitude": 2.7318,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-60386-police-municipale-margny-les-compiegne-60382",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Margny-lès-Compiègne",
-      "adresse": "37 rue de la Prairie 60280 Margny-lès-Compiègne",
+      "idService": "culture-prox-60386-osm-culture-60382-l-esprit-d-art-node-13932103579",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "L’esprit d’art",
+      "adresse": "60280, Margny-lès-Compiègne",
       "implantationCommuneInsee": "60382",
       "implantationCommuneNom": "Margny-lès-Compiègne",
-      "telephone": "03 44 83 86 60",
-      "collecteur": "gendarmerie",
-      "latitude": 49.4315,
-      "longitude": 2.8046,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "secu-prox-60386-police-municipale-remy-60531",
-      "categorie": "Gendarmerie & police",
-      "type": "police",
-      "sousType": "Police",
-      "nom": "Police municipale - Remy",
-      "adresse": "126 Rue de l'Eglise 60190 Remy",
-      "implantationCommuneInsee": "60531",
-      "implantationCommuneNom": "Remy",
-      "telephone": "03 44 42 93 04",
-      "collecteur": "gendarmerie",
-      "latitude": 49.441559,
-      "longitude": 2.708468,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60386-11125A-60053",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Beaulieu-les-Fontaines",
-      "adresse": "11 GRAND PLACE, 60310 Beaulieu-les-Fontaines",
-      "implantationCommuneInsee": "60053",
-      "implantationCommuneNom": "Beaulieu-les-Fontaines",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Mardi : 09h00 - 12h00",
-        "Mercredi : 09h00 - 12h00",
-        "Jeudi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, mardi 29/12/2026 (+4)"
-      ],
-      "gestionnaire": "Commune de Beaulieu-les-Fontaines",
-      "collecteur": "laposte",
-      "latitude": 49.658899,
-      "longitude": 2.913466,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60386-11163A-60166",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Coudun",
-      "adresse": "87 RUE SAINT HILAIRE, 60150 Coudun",
-      "implantationCommuneInsee": "60166",
-      "implantationCommuneNom": "Coudun",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Mardi : 09h00 - 12h00",
-        "Mercredi : 09h00 - 12h00",
-        "Jeudi : 09h00 - 12h00",
-        "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
-      ],
-      "gestionnaire": "Commune de Coudun",
-      "collecteur": "laposte",
-      "latitude": 49.46126619758,
-      "longitude": 2.8125849777011,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60386-11189A-60281",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Gournay-sur-Aronde",
-      "adresse": "RUE BRUNET, 60190 Gournay-sur-Aronde",
-      "implantationCommuneInsee": "60281",
-      "implantationCommuneNom": "Gournay-sur-Aronde",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Mardi : 15h00 - 18h00",
-        "Fermeture exceptionnelle : mercredi 23/12/2026, jeudi 24/12/2026, vendredi 25/12/2026 (+7)"
-      ],
-      "gestionnaire": "Commune de Gournay-sur-Aronde",
-      "collecteur": "laposte",
-      "latitude": 49.493443132,
-      "longitude": 2.6762671158,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60386-11224A-60408",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Monchy-Humières",
-      "adresse": "4 PLACE DU CHATEAU, 60113 Monchy-Humières",
-      "implantationCommuneInsee": "60408",
-      "implantationCommuneNom": "Monchy-Humières",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Lundi : 09h00 - 12h00 / 14h00 - 17h30",
-        "Mardi : 09h00 - 12h00 / 14h00 - 17h30",
-        "Mercredi : 09h00 - 12h00 / 14h00 - 17h30",
-        "Jeudi : 09h00 - 12h00 / 14h00 - 17h30",
-        "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, lundi 28/12/2026, mardi 29/12/2026 (+4)"
-      ],
-      "gestionnaire": "Commune de Monchy-Humières",
-      "collecteur": "laposte",
-      "latitude": 49.468372571,
-      "longitude": 2.7499507487,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60386-11242A-60483",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Orvillers-Sorel",
-      "adresse": "Place Mathilde Havart, 60490 Orvillers-Sorel",
-      "implantationCommuneInsee": "60483",
-      "implantationCommuneNom": "Orvillers-Sorel",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Fermeture exceptionnelle : lundi 21/12/2026, mardi 22/12/2026, jeudi 24/12/2026 (+5)"
-      ],
-      "gestionnaire": "Commune de Orvillers-Sorel",
-      "collecteur": "laposte",
-      "latitude": 49.578352909,
-      "longitude": 2.7053179679,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60386-11280A-60632",
-      "categorie": "La Poste",
-      "type": "agence_postale_communale",
-      "nom": "La Poste Agence Communale - Thiescourt",
-      "adresse": "12 RUE DE L EGLISE, 60310 Thiescourt",
-      "implantationCommuneInsee": "60632",
-      "implantationCommuneNom": "Thiescourt",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Lundi : 10h00 - 12h00",
-        "Mardi : 16h00 - 18h00",
-        "Mercredi : 10h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, lundi 28/12/2026 (+4)"
-      ],
-      "gestionnaire": "Commune de Thiescourt",
-      "collecteur": "laposte",
-      "latitude": 49.56621494,
-      "longitude": 2.8831495886,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60386-11207A-60350",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "LASSIGNY BP",
-      "adresse": "5 RUE DE SAINT CREPIN, 60310 Lassigny",
-      "implantationCommuneInsee": "60350",
-      "implantationCommuneNom": "Lassigny",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Mardi : 09h00 - 12h30",
-        "Mercredi : 09h00 - 12h30",
-        "Jeudi : 09h00 - 12h30",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, samedi 26/12/2026, vendredi 01/01/2027"
-      ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.587214,
-      "longitude": 2.844535,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "poste-prox-60386-11253A-60533",
-      "categorie": "La Poste",
-      "type": "bureau_de_poste",
-      "nom": "RESSONS SUR MATZ BP",
-      "adresse": "84 PLACE DU BAIL, 60490 Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "telephone": "3631",
-      "siteWeb": "https://www.laposte.fr/",
-      "horaires": [
-        "Lundi : 09h00 - 12h30 / 13h30 - 17h00",
-        "Mardi : 14h00 - 17h00",
-        "Mercredi : 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 25/12/2026, vendredi 01/01/2027"
-      ],
-      "gestionnaire": "La Poste",
-      "collecteur": "laposte",
-      "latitude": 49.539396,
-      "longitude": 2.744616,
-      "source": {
-        "type": "service_public",
-        "url": "https://www.laposte.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-60386-decheterie-de-dives-60198",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Dives",
-      "adresse": "60310 Dives",
-      "implantationCommuneInsee": "60198",
-      "implantationCommuneNom": "Dives",
-      "horaires": [
-        "off \"Privée\""
-      ],
-      "horairesTexte": "off \"Privée\"",
-      "gestionnaire": "CC du Pays des Sources",
-      "collecteur": "decheteries",
-      "latitude": 49.578179,
-      "longitude": 2.883883,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/367907245"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/367907245"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-60386-decheterie-de-mareuil-la-motte-60379",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchèterie de Mareuil-la-Motte",
-      "adresse": "60490 Mareuil-la-Motte",
-      "implantationCommuneInsee": "60379",
-      "implantationCommuneNom": "Mareuil-la-Motte",
-      "gestionnaire": "CC du Pays des Sources",
-      "collecteur": "decheteries",
-      "latitude": 49.541857,
-      "longitude": 2.791234,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/6619102570"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/6619102570"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-60386-dechetterie-de-lassigny-60350",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Lassigny",
-      "adresse": "60310 Lassigny",
-      "implantationCommuneInsee": "60350",
-      "implantationCommuneNom": "Lassigny",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-lassigny/",
-      "horaires": [
-        "Mo off",
-        "Tu-Sa 09:00-12:00,14:00-18:00",
-        "Su 09:00-12:00",
-        "PH off"
-      ],
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "CC du Pays des Sources",
-      "collecteur": "decheteries",
-      "latitude": 49.59307,
-      "longitude": 2.850668,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/366534064"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/366534064"
-        }
-      ]
-    },
-    {
-      "idService": "decheterie-prox-60386-dechetterie-de-ressons-sur-matz-60533",
-      "categorie": "Déchèterie",
-      "type": "decheterie",
-      "sousType": "Déchèterie",
-      "nom": "Déchetterie de Ressons-sur-Matz",
-      "adresse": "60490 Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "siteWeb": "https://www.smdoise.fr/dechetteries/dechetterie-de-ressons-sur-matz/",
-      "horaires": [
-        "Mo off",
-        "Tu-Sa 09:00-12:00,14:00-18:00",
-        "Su 09:00-12:00",
-        "PH off"
-      ],
-      "horairesTexte": "Mo off; Tu-Sa 09:00-12:00,14:00-18:00; Su 09:00-12:00; PH off",
-      "gestionnaire": "SMDO Syndicat Mixte du Département de l'Oise",
-      "collecteur": "decheteries",
-      "latitude": 49.533727,
-      "longitude": 2.74098,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/682599684"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/682599684"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-60386-bibliotheque-municipale-60156",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Bibliothèque / Médiathèque",
-      "nom": "Bibliothèque municipale",
-      "adresse": "1 bis Rue du Général de Gaulle, 60280 Clairoix",
-      "implantationCommuneInsee": "60156",
-      "implantationCommuneNom": "Clairoix",
-      "siteWeb": "https://www.clairoix.fr/services/bibliotheque/",
+      "distanceKm": 12.5,
+      "gestionnaire": "Commune de Margny-lès-Compiègne",
       "collecteur": "culture",
-      "latitude": 49.4407,
-      "longitude": 2.846332,
+      "latitude": 49.4141345,
+      "longitude": 2.8221131,
       "source": {
         "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12035982876"
+        "url": "https://www.openstreetmap.org/node/13932103579"
       },
       "sources": [
         {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12035982876"
+          "url": "https://www.openstreetmap.org/node/13932103579"
         }
       ]
     },
     {
-      "idService": "culture-prox-60386-cite-des-bateliers-60368",
+      "idService": "culture-prox-60386-osm-culture-60325-cinema-majestic-way-138837394",
       "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Musée",
-      "nom": "Cité des Bateliers",
-      "adresse": "60150 Longueil-Annel",
-      "implantationCommuneInsee": "60368",
-      "implantationCommuneNom": "Longueil-Annel",
-      "siteWeb": "https://www.citedesbateliers.com/",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Cinema Majestic",
+      "adresse": "60880, Jaux",
+      "implantationCommuneInsee": "60325",
+      "implantationCommuneNom": "Jaux",
+      "distanceKm": 12.6,
+      "siteWeb": "https://www.majestic-compiegne.fr/",
+      "gestionnaire": "Commune de Jaux",
       "collecteur": "culture",
-      "latitude": 49.461141,
-      "longitude": 2.860906,
+      "latitude": 49.4035489,
+      "longitude": 2.7747548,
       "source": {
         "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5310803541"
+        "url": "https://www.openstreetmap.org/way/138837394"
       },
       "sources": [
         {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5310803541"
+          "url": "https://www.openstreetmap.org/way/138837394"
         }
       ]
     },
     {
-      "idService": "culture-prox-60386-la-maison-du-circuit-des-chars-la-bataille-du-matz-60168",
+      "idService": "culture-prox-60386-sirene-cinema-42818768600020",
       "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Musée",
-      "nom": "La Maison du circuit des chars & la Bataille du Matz",
-      "adresse": "60420 Courcelles-Epayelles",
-      "implantationCommuneInsee": "60168",
-      "implantationCommuneNom": "Courcelles-Epayelles",
-      "telephone": "06 44 32 90 61",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "MAJESTIC COMPIEGNE",
+      "adresse": "PLACE JACQUES TATI 60880 JAUX",
+      "siret": "42818768600020",
+      "implantationCommuneInsee": "60325",
+      "implantationCommuneNom": "Jaux",
+      "distanceKm": 12.7,
+      "gestionnaire": "Commune de Jaux",
       "collecteur": "culture",
-      "latitude": 49.568241,
-      "longitude": 2.625288,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12385269268"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12385269268"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-60386-musee-de-la-sucrerie-de-francieres-60254",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Musée",
-      "nom": "Musée de la Sucrerie de Francières",
-      "adresse": "12 Hameau de la Sucrerie, 60190 Francières",
-      "implantationCommuneInsee": "60254",
-      "implantationCommuneNom": "Francières",
-      "siteWeb": "https://sucrerie-francieres.fr/visiter-la-sucrerie/",
-      "collecteur": "culture",
-      "latitude": 49.453305,
-      "longitude": 2.653596,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/1534283775"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/1534283775"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-60386-60483-camping-aestiva-724",
-      "categorie": "Tourisme",
-      "type": "camping",
-      "sousType": "Camping",
-      "nom": "Camping Aestiva",
-      "adresse": "24 rue Saint Claude, 60490 Orvillers-Sorel",
-      "implantationCommuneInsee": "60483",
-      "implantationCommuneNom": "Orvillers-Sorel",
-      "siteWeb": "http://camping-sorel.com",
-      "collecteur": "tourisme",
-      "latitude": 49.5736,
-      "longitude": 2.7064,
-      "source": {
-        "type": "atout_france",
-        "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
-      },
-      "sources": [
-        {
-          "type": "atout_france",
-          "url": "https://www.data.gouv.fr/datasets/hebergements-touristiques-classes-en-france"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-60386-60483-camping-de-sorel-102",
-      "categorie": "Tourisme",
-      "type": "camping",
-      "sousType": "Camping",
-      "nom": "Camping de Sorel",
-      "adresse": "24 Rue Saint-Claude, 60490 Orvillers-Sorel",
-      "implantationCommuneInsee": "60483",
-      "implantationCommuneNom": "Orvillers-Sorel",
-      "telephone": "03 44 85 02 74",
-      "siteWeb": "http://www.aestiva.fr/",
-      "collecteur": "tourisme",
-      "latitude": 49.56726,
-      "longitude": 2.70832,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/357665550"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-60386-gite-du-marquais-73",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Gîte / Meublé",
-      "nom": "Gîte du Marquais",
-      "adresse": "140 rue de Ressons, 60490 Marquéglise",
-      "implantationCommuneInsee": "60386",
-      "implantationCommuneNom": "Marquéglise",
-      "siteWeb": "https://www.gites-de-france-oise.fr/",
-      "collecteur": "tourisme",
-      "latitude": 49.517832,
-      "longitude": 2.762011,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-60386-60533-le-refuge-des-voyageurs-gite-et-chambres-d-hotes-478",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Chambres d'hôtes",
-      "nom": "Le Refuge des Voyageurs - Gîte et Chambres d'Hôtes",
-      "adresse": "227 Place du Bail, 60490 Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "siteWeb": "https://www.airbnb.fr/rooms/1735326646998065821?adults=2&children=0&infants=0&pets=0&wishlist_item_id=11006648604983&source_impression_id=p3_1787563800_P3S3qaJvDIGghSuB&previous_page_section_name=1001",
-      "collecteur": "tourisme",
-      "latitude": 49.5381581,
-      "longitude": 2.743622,
-      "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-      },
-      "sources": [
-        {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-        }
-      ]
-    },
-    {
-      "idService": "tourisme-prox-60386-60533-sarl-hoteliere-de-clermont-770",
-      "categorie": "Tourisme",
-      "type": "hebergement",
-      "sousType": "Hébergement touristique",
-      "nom": "Sarl Hoteliere de Clermont",
-      "adresse": "67 RUE DE L'EGLISE, 60490 Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "collecteur": "tourisme",
-      "latitude": 49.54106947,
-      "longitude": 2.7465544081,
+      "latitude": 49.403083607,
+      "longitude": 2.775891331,
       "source": {
         "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51034841000018"
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42818768600020"
       },
       "sources": [
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51034841000018"
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/42818768600020"
         }
       ]
     },
     {
-      "idService": "tourisme-prox-60386-60150-expositions-864",
-      "categorie": "Tourisme",
-      "type": "office",
-      "sousType": "Office de tourisme",
-      "nom": "Expositions",
-      "adresse": "60138 Chiry-Ourscamp",
-      "implantationCommuneInsee": "60150",
-      "implantationCommuneNom": "Chiry-Ourscamp",
-      "collecteur": "tourisme",
-      "latitude": 49.535447,
-      "longitude": 2.9707085,
+      "idService": "sante-prox-60386-osm-sante-60223-clinique-veterinaire-du-moulin-node-11176031887",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Clinique vétérinaire",
+      "nom": "Clinique Vétérinaire du Moulin",
+      "adresse": "79 Avenue de Flandres, 60190, Estrées-Saint-Denis",
+      "implantationCommuneInsee": "60223",
+      "implantationCommuneNom": "Estrées-Saint-Denis",
+      "distanceKm": 12.8,
+      "telephone": "03 44 41 30 67",
+      "siteWeb": "https://www.veterinairedumoulin.com/",
+      "horaires": [
+        "Mo-Tu 08:30-12:00,13:30-19:00",
+        "We 08:30-12:00,14:00-19:00",
+        "Th-Fr 08:30-12:00,13:30-19:00",
+        "Sa 08:30-13:00",
+        "2026 Dec 31 08:30-12:00,13:30-17:00"
+      ],
+      "horairesTexte": "Mo-Tu 08:30-12:00,13:30-19:00; We 08:30-12:00,14:00-19:00; Th-Fr 08:30-12:00,13:30-19:00; Sa 08:30-13:00; 2026 Dec 31 08:30-12:00,13:30-17:00",
+      "gestionnaire": "Commune de Estrées-Saint-Denis",
+      "collecteur": "sante",
+      "latitude": 49.4265188,
+      "longitude": 2.6377557,
       "source": {
         "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/144640721"
+        "url": "https://www.openstreetmap.org/node/11176031887"
       },
       "sources": [
         {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/144640721"
+          "url": "https://www.openstreetmap.org/node/11176031887"
         }
       ]
     },
     {
-      "idService": "tourisme-prox-60386-60159-office-de-tourisme-de-l-agglomeration-de-compiegne-483",
-      "categorie": "Tourisme",
-      "type": "office",
-      "sousType": "Office de tourisme",
-      "nom": "Office de Tourisme de l'Agglomération de la Région Compiègne",
-      "adresse": "Place de l'Hôtel de Ville BP 9, 60321 Compiègne",
+      "idService": "culture-prox-60386-osm-culture-60159-eglise-saint-andrew-way-106360224",
+      "categorie": "Culture",
+      "type": "patrimoine",
+      "sousType": "Monument & patrimoine",
+      "nom": "Église Saint-Andrew",
+      "adresse": "6 bis Avenue Thiers, 60200, Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
-      "siteWeb": "https://www.compiegne-tourisme.fr/",
-      "collecteur": "tourisme",
-      "latitude": 49.4179084,
-      "longitude": 2.8255018,
+      "distanceKm": 12.9,
+      "gestionnaire": "Commune de Compiègne",
+      "collecteur": "culture",
+      "latitude": 49.4143294,
+      "longitude": 2.8341597,
       "source": {
-        "type": "datatourisme",
-        "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/106360224"
       },
       "sources": [
         {
-          "type": "datatourisme",
-          "url": "https://www.data.gouv.fr/datasets/datatourisme-la-plateforme-nationale-des-donnees-touristiques"
-        },
-        {
           "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/1422533068"
+          "url": "https://www.openstreetmap.org/way/106360224"
         }
       ]
     },
     {
-      "idService": "sp-fs-prox-60386-agence-france-travail-compiegne-margny-60382",
+      "idService": "sp-fs-prox-60386-france-services-estrees-saint-denis-60223",
       "categorie": "Service public & France Services",
-      "type": "emploi",
-      "nom": "Agence France Travail COMPIEGNE MARGNY",
-      "adresse": "25 Rue Pierre et Marie Curie 60280 Margny-lès-Compiègne",
-      "implantationCommuneInsee": "60382",
-      "implantationCommuneNom": "Margny-lès-Compiègne",
-      "telephone": "3949",
-      "siteWeb": "https://www.francetravail.fr/accueil/",
+      "type": "france_services",
+      "nom": "France services - Estrées-Saint-Denis",
+      "adresse": "2 rue Guyemer Bureau de Poste 60190 Estrées-Saint-Denis",
+      "implantationCommuneInsee": "60223",
+      "implantationCommuneNom": "Estrées-Saint-Denis",
+      "distanceKm": 13.2,
+      "telephone": "03 44 09 62 68",
+      "siteWeb": "https://www.france-services.gouv.fr",
       "horaires": [
-        "Lundi au Vendredi : 08h30 - 12h30"
+        "Mardi : 09h00 - 12h00",
+        "Mercredi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
+        "Samedi : 09h00 - 12h00"
       ],
-      "gestionnaire": "Administration publique",
-      "collecteur": "service-public",
-      "latitude": 49.423723,
-      "longitude": 2.824148,
+      "gestionnaire": "Commune de Estrées-Saint-Denis",
+      "collecteur": "france-services",
+      "latitude": 49.426,
+      "longitude": 2.6305,
+      "source": {
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-ed657f4e-8dcd-3947-921d-9c69a863ccd6",
+      "categorie": "Tourisme",
+      "family": "nature",
+      "type": "site_naturel",
+      "sousType": "Site naturel",
+      "nom": "La forêt enchantée - Maison entière",
+      "nomCommercial": "La forêt enchantée - Maison entière",
+      "nomVerifie": true,
+      "description": "Nichée dans un quartier calme, à 5 minutes en voiture du centre-ville historique, cette maison de 70 m² révèle un univers féerique conçu pour émerveiller petits",
+      "adresse": "4 Rue de Stalingrad",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 13.7,
+      "siteWeb": "https://www.airbnb.fr/rooms/1539667159907415021?source_impression_id=p3_1762326625_P3U0hNCoMvIpFx0P",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.39768,
+      "longitude": 2.80255,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/ed657f4e-8dcd-3947-921d-9c69a863ccd6",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-08-28"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/ed657f4e-8dcd-3947-921d-9c69a863ccd6",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-08-28"
+        }
+      ]
+    },
+    {
+      "idService": "sp-fs-prox-60386-france-services-compiegne-puy-du-roy-60159",
+      "categorie": "Service public & France Services",
+      "type": "france_services",
+      "nom": "France services - Compiegne Puy-du-Roy",
+      "adresse": "5 square du Puy-du-Roy Bureau de Poste de Compiègne - Puy du Roy 60200 Compiègne",
+      "implantationCommuneInsee": "60159",
+      "implantationCommuneNom": "Compiègne",
+      "distanceKm": 14.9,
+      "telephone": "03 44 09 62 98",
+      "siteWeb": "https://www.france-services.gouv.fr",
+      "horaires": [
+        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
+      ],
+      "gestionnaire": "Commune de Compiègne",
+      "collecteur": "france-services",
+      "latitude": 49.4006,
+      "longitude": 2.8547,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
@@ -1173,6 +2541,7 @@
       "adresse": "12-14 rue Saint-Germain 60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
+      "distanceKm": 14.9,
       "telephone": "03 44 36 34 44",
       "siteWeb": "https://www.ml-compiegne.org/",
       "horaires": [
@@ -1198,9 +2567,10 @@
       "categorie": "Service public & France Services",
       "type": "finances_publiques",
       "nom": "Service des impôts des entreprises (SIE) - Compiegne",
-      "adresse": "6 Rue Winston Churchill 60200 Compiègne",
+      "adresse": "6 rue Winston-Churchill 60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
+      "distanceKm": 14.9,
       "telephone": "08 06 80 78 07",
       "siteWeb": "https://www.impots.gouv.fr/accueil",
       "horaires": [
@@ -1209,125 +2579,8 @@
       ],
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
-      "latitude": 49.411504,
-      "longitude": 2.813575,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60386-france-services-compiegne-puy-du-roy-60159",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "France services - Compiegne Puy-du-Roy",
-      "adresse": "5 square du Puy-du-Roy Bureau de Poste de Compiègne - Puy du Roy 60200 Compiègne",
-      "implantationCommuneInsee": "60159",
-      "implantationCommuneNom": "Compiègne",
-      "telephone": "03 44 09 62 98",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00"
-      ],
-      "gestionnaire": "Commune de Compiègne",
-      "collecteur": "service-public",
       "latitude": 49.4006,
       "longitude": 2.8547,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60386-france-services-estrees-saint-denis-60223",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "France services - Estrées-Saint-Denis",
-      "adresse": "2 rue Guyemer Bureau de Poste 60190 Estrées-Saint-Denis",
-      "implantationCommuneInsee": "60223",
-      "implantationCommuneNom": "Estrées-Saint-Denis",
-      "telephone": "03 44 09 62 68",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Mardi : 09h00 - 12h00",
-        "Mercredi au Vendredi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Samedi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Estrées-Saint-Denis",
-      "collecteur": "service-public",
-      "latitude": 49.426,
-      "longitude": 2.6305,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60386-france-services-lassigny-60350",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "France services - Lassigny",
-      "adresse": "10 rue Saint-Crépin 60310 Lassigny",
-      "implantationCommuneInsee": "60350",
-      "implantationCommuneNom": "Lassigny",
-      "telephone": "03 44 43 51 60",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 14h00 - 17h00",
-        "Mardi au Jeudi : 09h00 - 12h00 / 14h00 - 17h00",
-        "Vendredi : 09h00 - 12h00"
-      ],
-      "gestionnaire": "Commune de Lassigny",
-      "collecteur": "service-public",
-      "latitude": 49.5997,
-      "longitude": 2.8423,
-      "source": {
-        "type": "service_public",
-        "url": "https://api-lannuaire.service-public.fr/"
-      },
-      "sources": [
-        {
-          "type": "service_public",
-          "url": "https://api-lannuaire.service-public.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "sp-fs-prox-60386-france-services-ressons-sur-matz-60533",
-      "categorie": "Service public & France Services",
-      "type": "france_services",
-      "nom": "France services - Ressons-sur-Matz",
-      "adresse": "91 rue de Compiègne Maison du conseil départemental 60490 Ressons-sur-Matz",
-      "implantationCommuneInsee": "60533",
-      "implantationCommuneNom": "Ressons-sur-Matz",
-      "telephone": "03 44 10 82 43",
-      "siteWeb": "https://www.france-services.gouv.fr",
-      "horaires": [
-        "Lundi : 14h00 - 17h00",
-        "Mardi au Vendredi : 09h30 - 12h30 / 14h00 - 17h00"
-      ],
-      "gestionnaire": "Commune de Ressons-sur-Matz",
-      "collecteur": "service-public",
-      "latitude": 49.534,
-      "longitude": 2.7318,
       "source": {
         "type": "service_public",
         "url": "https://api-lannuaire.service-public.fr/"
@@ -1347,6 +2600,7 @@
       "adresse": "60200 Compiègne",
       "implantationCommuneInsee": "60159",
       "implantationCommuneNom": "Compiègne",
+      "distanceKm": 14.9,
       "telephone": "03 44 38 51 51",
       "gestionnaire": "Administration publique",
       "collecteur": "service-public",
@@ -1360,6 +2614,484 @@
         {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-60386-sirene-cinema-47767891600024",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "NOUVEAU CINEMA LE PARADISIO",
+      "adresse": "DES FRERES LUMIERES VC ZAC DU MONT RENAUD 60400 NOYON",
+      "siret": "47767891600024",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "distanceKm": 17.8,
+      "gestionnaire": "Commune de Noyon",
+      "collecteur": "culture",
+      "latitude": 49.570501088,
+      "longitude": 2.9804055864,
+      "source": {
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47767891600024"
+      },
+      "sources": [
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/47767891600024"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-41546890-2d6f-3b27-aaa3-3d0bd685b363",
+      "categorie": "Tourisme",
+      "family": "information",
+      "type": "office_tourisme",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme du Pays du Noyonnais",
+      "nomCommercial": "Office de Tourisme du Pays du Noyonnais",
+      "raisonSociale": "OFFICE DE TOURISME DU PAYS NOYONNAIS",
+      "nomVerifie": true,
+      "adresse": "Place Bertrand Labarre",
+      "siret": "82182291300025",
+      "implantationCommuneInsee": "60471",
+      "implantationCommuneNom": "Noyon",
+      "distanceKm": 19.5,
+      "siteWeb": "https://noyon-tourisme.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.5807214,
+      "longitude": 3.0001338,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/41546890-2d6f-3b27-aaa3-3d0bd685b363",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-09-18"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/41546890-2d6f-3b27-aaa3-3d0bd685b363",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-09-18"
+        },
+        {
+          "type": "sirene",
+          "id": "82182291300025",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82182291300025",
+          "dateConsultation": "2026-12-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "e41d8629-8dbb-3fb5-9bfe-c8beb30d863d",
+          "url": "https://data.datatourisme.fr/28/41546890-2d6f-3b27-aaa3-3d0bd685b363",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 44 21 88"
+    },
+    {
+      "idService": "poste-prox-60386-11125A-60053",
+      "categorie": "La Poste",
+      "type": "agence_postale_communale",
+      "nom": "La Poste Agence Communale - Beaulieu-les-Fontaines",
+      "adresse": "11 GRAND PLACE, 60310 Beaulieu-les-Fontaines",
+      "implantationCommuneInsee": "60053",
+      "implantationCommuneNom": "Beaulieu-les-Fontaines",
+      "distanceKm": 19.8,
+      "telephone": "3631",
+      "siteWeb": "https://www.laposte.fr/",
+      "horaires": [
+        "Mardi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : mercredi 30/12/2026, jeudi 31/12/2026, vendredi 01/01/2027 (+1)"
+      ],
+      "gestionnaire": "Commune de Beaulieu-les-Fontaines",
+      "collecteur": "laposte",
+      "latitude": 49.658899,
+      "longitude": 2.913466,
+      "source": {
+        "type": "service_public",
+        "url": "https://www.laposte.fr/"
+      },
+      "sources": [
+        {
+          "type": "service_public",
+          "url": "https://www.laposte.fr/"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-4023d2f9-ce05-3ff3-8c30-1af2dcb5cc8d",
+      "categorie": "Tourisme",
+      "family": "activite",
+      "type": "visite_guidee",
+      "sousType": "Visite guidée",
+      "nom": "Visite guidée du sanctuaire de Jeanne d'Arc",
+      "nomCommercial": "Visite guidée du sanctuaire de Jeanne d'Arc",
+      "nomVerifie": true,
+      "description": "Venez découvrir le sanctuaire et le cachot de Jeanne d'Arc dans un lieu pourtant méconnu du grand public ! En effet, le 23 mai 1430, Jeanne d’Arc fut faite prisonnière aux portes de Compiègne, puis, après quelques jours à Margny-lès-Compiègne et peut-être à Clairoix, elle fut emprisonnée au château de Beaulieu-les-Fontaines. Elle essaya de s’en échapper, mais en vain, et y resta environ un mois, avant d’être transférée à Beaurevoir, commune de l’Aisne.",
+      "adresse": "9 Rue Jeanne d'Arc",
+      "implantationCommuneInsee": "60053",
+      "implantationCommuneNom": "Beaulieu-les-Fontaines",
+      "distanceKm": 19.8,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.6592712,
+      "longitude": 2.9119045,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/4023d2f9-ce05-3ff3-8c30-1af2dcb5cc8d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2026-12-08"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/4023d2f9-ce05-3ff3-8c30-1af2dcb5cc8d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/0254ad40-3d26-472e-a628-bd9233f22ee0/20261230-035055/datatourisme-product.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2026-12-08"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "66807078-984b-36da-b3b2-e2a571646142",
+          "url": "https://data.datatourisme.fr/28/4023d2f9-ce05-3ff3-8c30-1af2dcb5cc8d",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "06 64 50 58 54"
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-a230a6c7-e952-3b2d-a3a5-249ad6cae06d",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Chateau Le Quesnoy",
+      "nomCommercial": "Chateau Le Quesnoy",
+      "nomVerifie": true,
+      "description": "Maison d’hôtes avec 5 chambres dans un parc de 11 ha. Charme ancien et décoration soignée. Idéal séjour nature et détente.",
+      "adresse": "1800 lieu dit le Quesnoy",
+      "implantationCommuneInsee": "60318",
+      "implantationCommuneNom": "Houdancourt",
+      "distanceKm": 21.5,
+      "siteWeb": "http://www.chateaulequesnoy.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.3295076,
+      "longitude": 2.66845465,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/a230a6c7-e952-3b2d-a3a5-249ad6cae06d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2017-07-04"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/a230a6c7-e952-3b2d-a3a5-249ad6cae06d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2017-07-04"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-5f555a5d-b89c-3563-95e8-00628455d98d",
+      "categorie": "Tourisme",
+      "family": "nature",
+      "type": "site_naturel",
+      "sousType": "Site naturel",
+      "nom": "Nid dans la forêt",
+      "nomCommercial": "Nid dans la forêt",
+      "nomVerifie": true,
+      "description": "Situé en pleine forêt le Nid dans la forêt est idéal pour un groupe (15 personnes). Au calme au bord d'un étang privé et entouré d'arbres, tout équipé pour y séjourner plusieurs jours. Idéal pour la pêche, la randonnée à pied ou à vélo, pour les cavaliers et terrain clos pour les chevaux pour de longues promenades dans la forêt domaniale de Compiègne. Un étang poissonneux sera aussi un lieu de détente sur la terrasse au dessus de l'étang, ou sur une barque …",
+      "adresse": "15 Route du Parquet",
+      "implantationCommuneInsee": "60579",
+      "implantationCommuneNom": "Saint-Jean-aux-Bois",
+      "distanceKm": 21.9,
+      "siteWeb": "https://www.niddanslaforet.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.34464,
+      "longitude": 2.89835,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/5f555a5d-b89c-3563-95e8-00628455d98d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2021-05-07"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/5f555a5d-b89c-3563-95e8-00628455d98d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2021-05-07"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-60386-osm-sante-60188-veterinaire-gaye-metens-way-157025701",
+      "categorie": "Santé",
+      "type": "veterinaire",
+      "sousType": "Vétérinaire",
+      "nom": "Vétérinaire Gaye Metens",
+      "adresse": "4 bis Rue du Docteur Moussaud, 60350, Cuise-la-Motte",
+      "implantationCommuneInsee": "60188",
+      "implantationCommuneNom": "Cuise-la-Motte",
+      "distanceKm": 22.4,
+      "gestionnaire": "Commune de Cuise-la-Motte",
+      "collecteur": "sante",
+      "latitude": 49.404017,
+      "longitude": 3.0062353,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/way/157025701"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/157025701"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-150c2443-fd0b-392e-8fc2-5916f8730acb",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Le Manoir Enchanté",
+      "nomCommercial": "Le Manoir Enchanté",
+      "nomVerifie": true,
+      "description": "Situé à 5Km de Saint-Rémy-en-l'eau, vous y découvrirez le Château et son parc paysager. A 40 minutes des châteaux de Chantilly et de Compiègne. A 30mn de Beauvais et sa cathédrale. Maison indépendante sur 2 niveaux. RDC: cuisine équipée, micro-ondes, lave-vaisselle, lave-linge. Séjour/salon, canapé-lit (2pers),TV, lecteur DVD. WC. Etage: 2 chb (1 lit 2 pers 160x200 - 2 lits simples) - sde. Jardin clos (60m²) dans une propriété de 2600m², salon de jardin, barbecue. Parking dans la propriété. Chauffage compris. Wifi. Gîte non-fumeur.",
+      "adresse": "38 rue Ernest Mercier",
+      "implantationCommuneInsee": "60581",
+      "implantationCommuneNom": "Saint-Just-en-Chaussée",
+      "distanceKm": 23.1,
+      "siteWeb": "http://gite-compiegne-chantilly.jimdofree.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.50888,
+      "longitude": 2.42861,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/150c2443-fd0b-392e-8fc2-5916f8730acb",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2013-12-05"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/150c2443-fd0b-392e-8fc2-5916f8730acb",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2013-12-05"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "4f63a3b8-2f78-3a58-ad0d-98c1711ac61f",
+          "url": "https://data.datatourisme.fr/28/150c2443-fd0b-392e-8fc2-5916f8730acb",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 19 52 12"
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-c71431f0-50db-34bb-bbf8-f6191ebfcb0d",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Château de Vertefeuille",
+      "nomCommercial": "Château de Vertefeuille",
+      "nomVerifie": true,
+      "description": "Offrez-vous une parenthèse hors du temps dans ce château entièrement rénové, où le charme de l’histoire rencontre le confort le plus moderne.",
+      "adresse": "34 Rue Soeur Aurélie",
+      "implantationCommuneInsee": "60491",
+      "implantationCommuneNom": "Pierrefonds",
+      "distanceKm": 24.7,
+      "siteWeb": null,
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.344598,
+      "longitude": 2.96708,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/c71431f0-50db-34bb-bbf8-f6191ebfcb0d",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2026-02-17"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/c71431f0-50db-34bb-bbf8-f6191ebfcb0d",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2026-02-17"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-c1baea42-4f4c-3e9c-94d1-405168820160",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Château de Broyes",
+      "nomCommercial": "Château de Broyes",
+      "nomVerifie": true,
+      "description": "Vous y trouverez 3 chambres aménagées au 1er et 2ème étage. Dans une décoration traditionnelle et moderne à la fois, nous vous proposons des lieux magiques. Une décoration de style, un mobilier d'origine, vos nuits seront bercés par le resplendissement des murs. 1er étage : 1 suite (1 lit 2 personnes) salon attenant, salle de bains balnéo/wc. Au 2ème étage : 1 chambre (2 lits 1 personne), salle de bains/wc - 1 chambre familiale (1 lit 2 personnes - 2 lits 1 personne), salle de bains/wc - Les petits déjeuners vous seront servis dans le cuisine du château ou dans la véranda. Piscine couverte chauffée de 10x5m (1,90 m de profondeur, nage à contre courant) ouverte du 15/04 au 1/11 - Spa extérieur 3 places . Parking dans la propriété.",
+      "adresse": "Chateau de Broyes",
+      "implantationCommuneInsee": "60111",
+      "implantationCommuneNom": "Broyes",
+      "distanceKm": 24.9,
+      "telephone": "05 16 88 20 16",
+      "siteWeb": "http://www.chateaudebroyes.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.6339252,
+      "longitude": 2.45445982,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/c1baea42-4f4c-3e9c-94d1-405168820160",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2012-01-06"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/c1baea42-4f4c-3e9c-94d1-405168820160",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2012-01-06"
+        }
+      ]
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-8cedcb38-16d8-37f5-8dd2-0aabde3fe4fe",
+      "categorie": "Tourisme",
+      "family": "information",
+      "type": "office_tourisme",
+      "sousType": "Office de tourisme",
+      "nom": "Office de Tourisme Pierrefonds, Lisières de l'Oise",
+      "nomCommercial": "Office de Tourisme Pierrefonds, Lisières de l'Oise",
+      "raisonSociale": "OFFICE DE TOURISME DE LA COMMUNAUTE DE COMMUNES DES LISIERES DE L'OISE",
+      "nomVerifie": true,
+      "adresse": "1 Place de l'Hôtel de Ville",
+      "siret": "81821437100010",
+      "implantationCommuneInsee": "60491",
+      "implantationCommuneNom": "Pierrefonds",
+      "distanceKm": 25,
+      "siteWeb": "https://www.compiegne-pierrefonds.fr/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.3474293,
+      "longitude": 2.9776568,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/8cedcb38-16d8-37f5-8dd2-0aabde3fe4fe",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2025-09-18"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/8cedcb38-16d8-37f5-8dd2-0aabde3fe4fe",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2025-09-18"
+        },
+        {
+          "type": "sirene",
+          "id": "81821437100010",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81821437100010",
+          "dateConsultation": "2026-12-30"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "ba1df8ed-3016-3e55-bcba-4a85c77a538f",
+          "url": "https://data.datatourisme.fr/28/8cedcb38-16d8-37f5-8dd2-0aabde3fe4fe",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
+        }
+      ],
+      "telephone": "03 44 42 81 44"
+    },
+    {
+      "idService": "tourisme-prox-60386-dt-https-data-datatourisme-fr-28-cb64dcfe-e46b-3a76-ab23-196ef0d04ba0",
+      "categorie": "Tourisme",
+      "family": "patrimoine",
+      "type": "chateau_visitable",
+      "sousType": "Château / Manoir",
+      "nom": "Le château de Quesmy",
+      "nomCommercial": "Le château de Quesmy",
+      "nomVerifie": true,
+      "description": "Au milieu d'un plan d'eau, entouré d'un parc paysagé, le château de Quesmy jouit d'un environnement qui incite à une promenade romantique.",
+      "adresse": "78, rue du chateau",
+      "implantationCommuneInsee": "60519",
+      "implantationCommuneNom": "Quesmy",
+      "distanceKm": 26.3,
+      "siteWeb": "http://www.chateaudequesmy.com/",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.6352962,
+      "longitude": 3.0642448,
+      "source": {
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/cb64dcfe-e46b-3a76-ab23-196ef0d04ba0",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2013-03-04"
+      },
+      "sources": [
+        {
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/cb64dcfe-e46b-3a76-ab23-196ef0d04ba0",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2013-03-04"
         }
       ]
     }

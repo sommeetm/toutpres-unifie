@@ -10,37 +10,68 @@
   "lon": 2.3984,
   "services": [
     {
-      "idService": "mairie-80550-mairie-de-mirvaux",
+      "idService": "mairie-80550-mairie-mirvaux",
       "categorie": "Mairie & démarches",
       "type": "mairie",
       "sousType": "Mairie",
-      "nom": "Mairie de Mirvaux",
-      "adresse": "7 Rue de la Chaussée",
+      "nom": "Mairie - Mirvaux",
+      "adresse": "7 rue de la Chaussée 80260 Mirvaux",
       "implantationCommuneInsee": "80550",
       "implantationCommuneNom": "Mirvaux",
       "distanceKm": 0,
       "telephone": "03 22 93 06 64",
       "siteWeb": "https://mirvaux.fr",
       "horaires": [
-        "Tu 09:30-11:30",
-        "Th 13:30-15:00,18:00-19:00"
+        "Mardi : 09h30 - 11h30",
+        "Jeudi : 13h30 - 15h00 / 18h00 - 19h00"
       ],
       "gestionnaire": "Commune de Mirvaux",
       "collecteur": "mairies",
-      "latitude": 50.00297,
-      "longitude": 2.394212,
+      "latitude": 50.0044,
+      "longitude": 2.3984,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/297721517"
+        "type": "service_public",
+        "url": "https://api-lannuaire.service-public.fr/"
       },
       "sources": [
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/297721517"
-        },
-        {
           "type": "service_public",
           "url": "https://api-lannuaire.service-public.fr/"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/297721517"
+        }
+      ]
+    },
+    {
+      "idService": "sante-prox-80550-ameli-pharma-80686-pharmacie-louvet-2-rue-de-l-eglise-80260-rubempre",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "SELARL Pharmacie Louvet",
+      "adresse": "2 RUE DE L'EGLISE, 80260, Rubempré",
+      "siret": "81047080700019",
+      "implantationCommuneInsee": "80686",
+      "implantationCommuneNom": "Rubempré",
+      "distanceKm": 1.8,
+      "telephone": "03 22 93 79 80",
+      "gestionnaire": "Commune de Rubempré",
+      "collecteur": "sante",
+      "latitude": 50.018403464,
+      "longitude": 2.3859636133,
+      "source": {
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+      },
+      "sources": [
+        {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81047080700019"
         }
       ]
     },
@@ -59,7 +90,8 @@
         "Lundi : 16h30 - 19h00",
         "Mercredi : 09h00 - 12h00",
         "Jeudi : 14h30 - 17h30",
-        "Samedi : 09h00 - 12h00"
+        "Samedi : 09h00 - 12h00",
+        "Fermeture exceptionnelle : lundi 29/03/2027"
       ],
       "gestionnaire": "Commune de Rubempré",
       "collecteur": "laposte",
@@ -103,37 +135,6 @@
       ]
     },
     {
-      "idService": "sante-prox-80550-ameli-pharma-80686-pharmacie-louvet-2-rue-de-l-eglise-80260-rubempre",
-      "categorie": "Santé",
-      "type": "pharmacie",
-      "sousType": "Pharmacie",
-      "nom": "Pharmacie Louvet",
-      "adresse": "2 RUE DE L'EGLISE, 80260, Rubempré",
-      "siret": "81047080700019",
-      "implantationCommuneInsee": "80686",
-      "implantationCommuneNom": "Rubempré",
-      "distanceKm": 2.3,
-      "telephone": "03 22 93 79 80",
-      "gestionnaire": "Commune de Rubempré",
-      "collecteur": "sante",
-      "latitude": 50.0178,
-      "longitude": 2.3744,
-      "source": {
-        "type": "ameli",
-        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-      },
-      "sources": [
-        {
-          "type": "ameli",
-          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81047080700019"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-80550-sirene-mobilite-80479587000018",
       "categorie": "Mobilité",
       "type": "garage",
@@ -156,59 +157,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80479587000018"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-osm-commerce-80562-boulangerie-herve-delpierre-node-13443137669",
-      "categorie": "Commerces de proximité",
-      "type": "boulangerie",
-      "sousType": "Boulangerie / Pâtisserie",
-      "nom": "Boulangerie Hervé Delpierre",
-      "nomCommercial": "Boulangerie Hervé Delpierre",
-      "adresse": "80260, Montigny-sur-l'Hallue",
-      "implantationCommuneInsee": "80562",
-      "implantationCommuneNom": "Montigny-sur-l'Hallue",
-      "distanceKm": 3.8,
-      "gestionnaire": "Commune de Montigny-sur-l'Hallue",
-      "collecteur": "commerces",
-      "latitude": 49.9862834,
-      "longitude": 2.443235,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/13443137669"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/13443137669"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-sirene-commerce-34746974400010",
-      "categorie": "Commerces de proximité",
-      "type": "boulangerie",
-      "sousType": "Boulangerie / Pâtisserie",
-      "nom": "HERVE DELPIERRE",
-      "raisonSociale": "HERVE DELPIERRE",
-      "adresse": "22 RUE PRINCIPALE 80260 BEAUCOURT-SUR-L'HALLUE",
-      "siret": "34746974400010",
-      "implantationCommuneInsee": "80066",
-      "implantationCommuneNom": "Beaucourt-sur-l'Hallue",
-      "distanceKm": 3.8,
-      "gestionnaire": "HERVE DELPIERRE",
-      "collecteur": "commerces",
-      "latitude": 49.986307057,
-      "longitude": 2.4433230134,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34746974400010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/34746974400010"
         }
       ]
     },
@@ -320,68 +268,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-80550-osm-commerce-80661-le-fournil-de-l-ecolier-node-12253780592",
-      "categorie": "Commerces de proximité",
-      "type": "boulangerie",
-      "sousType": "Boulangerie / Pâtisserie",
-      "nom": "Le Fournil de l'Écolier",
-      "nomCommercial": "Le Fournil de l'Écolier",
-      "adresse": "3 Rue de Pierregot, 80260, Rainneville",
-      "implantationCommuneInsee": "80661",
-      "implantationCommuneNom": "Rainneville",
-      "distanceKm": 4.5,
-      "telephone": "09 83 02 75 72",
-      "horaires": [
-        "Mo-Tu 07:00-19:00",
-        "We off",
-        "Th-Sa 07:00-19:00",
-        "Su 07:00-13:00"
-      ],
-      "horairesTexte": "Mo-Tu 07:00-19:00; We off; Th-Sa 07:00-19:00; Su 07:00-13:00",
-      "gestionnaire": "Commune de Rainneville",
-      "collecteur": "commerces",
-      "latitude": 49.9740627,
-      "longitude": 2.3557292,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/12253780592"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/12253780592"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-sirene-commerce-53453912700017",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Alimentation générale",
-      "nom": "EPICERIE MARQUIS",
-      "nomCommercial": "EPICERIE MARQUIS",
-      "raisonSociale": "EPICERIE MARQUIS",
-      "adresse": "3 RUE DE PIERREGOT 80260 RAINNEVILLE",
-      "siret": "53453912700017",
-      "implantationCommuneInsee": "80661",
-      "implantationCommuneNom": "Rainneville",
-      "distanceKm": 4.6,
-      "gestionnaire": "EPICERIE MARQUIS",
-      "collecteur": "commerces",
-      "latitude": 49.9743275284503,
-      "longitude": 2.35500696479936,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53453912700017"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53453912700017"
-        }
-      ]
-    },
-    {
       "idService": "mobilite-prox-80550-osm-mobilite-80661-cafe-des-sports-node-7332718743",
       "categorie": "Mobilité",
       "type": "station_service",
@@ -403,36 +289,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/7332718743"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-osm-commerce-80704-cueillette-de-saint-gratien-way-842157009",
-      "categorie": "Commerces de proximité",
-      "type": "primeur",
-      "sousType": "Primeur",
-      "nom": "Cueillette de Saint-Gratien",
-      "nomCommercial": "Cueillette de Saint-Gratien",
-      "adresse": "80260, Saint-Gratien",
-      "implantationCommuneInsee": "80704",
-      "implantationCommuneNom": "Saint-Gratien",
-      "distanceKm": 5,
-      "horaires": [
-        "Sa-Th 14:00-19:00, Tu-Th,Sa,Su 09:30-12:00"
-      ],
-      "horairesTexte": "Sa-Th 14:00-19:00, Tu-Th,Sa,Su 09:30-12:00",
-      "gestionnaire": "Commune de Saint-Gratien",
-      "collecteur": "commerces",
-      "latitude": 49.9609649,
-      "longitude": 2.4145201,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/842157009"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/842157009"
         }
       ]
     },
@@ -459,33 +315,6 @@
         {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92032831700010"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-sirene-commerce-38363042300010",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Alimentation générale",
-      "nom": "BLED",
-      "raisonSociale": "BLED",
-      "adresse": "6 RUE BASSE 80260 FRECHENCOURT",
-      "siret": "38363042300010",
-      "implantationCommuneInsee": "80351",
-      "implantationCommuneNom": "Fréchencourt",
-      "distanceKm": 5.3,
-      "gestionnaire": "BLED",
-      "collecteur": "commerces",
-      "latitude": 49.966740907,
-      "longitude": 2.4440805441,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38363042300010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38363042300010"
         }
       ]
     },
@@ -541,16 +370,15 @@
       ]
     },
     {
-      "idService": "sante-prox-80550-ameli-dentiste-80798-dr-guillaume-parisot-9-rue-du-plein-soleil-80260-villers-bocage",
+      "idService": "sante-prox-80550-ameli-dentiste-80798-dr-andre-arderius-9-rue-du-plein-soleil-80260-villers-bocage",
       "categorie": "Santé",
       "type": "dentiste",
       "sousType": "Chirurgien-Dentiste",
-      "nom": "Dr GUILLAUME PARISOT",
+      "nom": "Dr ANDRE ARDERIUS",
       "adresse": "9 RUE DU PLEIN SOLEIL, 80260, Villers-Bocage",
       "implantationCommuneInsee": "80798",
       "implantationCommuneNom": "Villers-Bocage",
       "distanceKm": 5.4,
-      "telephone": "03 22 93 40 75",
       "gestionnaire": "Commune de Villers-Bocage",
       "collecteur": "sante",
       "latitude": 50.0025,
@@ -567,7 +395,7 @@
       ]
     },
     {
-      "idService": "sante-prox-80550-sirene-sante-50251980400012",
+      "idService": "sante-prox-80550-ameli-pharma-80798-pharmacie-de-villers-bocage-rue-du-chateau-d-eau-80260-villers-bocage",
       "categorie": "Santé",
       "type": "pharmacie",
       "sousType": "Pharmacie",
@@ -577,26 +405,23 @@
       "implantationCommuneInsee": "80798",
       "implantationCommuneNom": "Villers-Bocage",
       "distanceKm": 5.4,
-      "gestionnaire": "PHARMACIE DE VILLERS BOCAGE",
+      "telephone": "03 22 93 52 20",
+      "gestionnaire": "Commune de Villers-Bocage",
       "collecteur": "sante",
       "latitude": 49.998086933,
       "longitude": 2.3234815116,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50251980400012"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50251980400012"
-        }
-      ],
-      "telephone": "03 22 93 52 20",
-      "phoneSources": [
-        {
-          "telephone": "03 22 93 52 20",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-30T00:16:39.151764+00:00"
         }
       ]
     },
@@ -740,73 +565,62 @@
       ]
     },
     {
-      "idService": "commerce-prox-80550-osm-commerce-80798-aldi-node-9393113057",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "Aldi",
-      "nomCommercial": "Aldi",
-      "raisonSociale": "ALDI MARCHE CUINCY",
-      "adresse": "Rue du Château d'Eau, 80260, Villers-Bocage",
-      "siret": "44432947800929",
+      "idService": "sante-prox-80550-ameli-dentiste-80798-dr-guillaume-parisot-9-rue-du-plein-soleil-80260-villers-bocage",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Dr GUILLAUME PARISOT",
+      "adresse": "9 RUE DU PLEIN SOLEIL, 80260, Villers-Bocage",
+      "siret": "80003948900011",
       "implantationCommuneInsee": "80798",
       "implantationCommuneNom": "Villers-Bocage",
-      "distanceKm": 6,
-      "telephone": "09 77 40 40 44",
-      "siteWeb": "https://www.aldi.fr/magasins-et-horaires-d-ouverture.html/l/villers-bocage/98-rue-du-chateau-d-eau/3435468",
-      "horaires": [
-        "Mo-Sa 08:30-19:30",
-        "Su 08:30-12:30"
-      ],
-      "horairesTexte": "Mo-Sa 08:30-19:30; Su 08:30-12:30",
+      "distanceKm": 5.8,
       "gestionnaire": "Commune de Villers-Bocage",
-      "collecteur": "commerces",
-      "latitude": 50.0022887,
-      "longitude": 2.3144775,
+      "collecteur": "sante",
+      "latitude": 49.992710447,
+      "longitude": 2.3190335471,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9393113057"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9393113057"
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
         },
         {
           "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/44432947800929"
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80003948900011"
         }
       ]
     },
     {
-      "idService": "commerce-prox-80550-osm-commerce-80798-la-vie-claire-node-5862290770",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "La Vie Claire",
-      "nomCommercial": "La Vie Claire",
-      "adresse": "80260, Villers-Bocage",
+      "idService": "sante-prox-80550-ameli-dentiste-80798-dr-maria-godinho-9-rue-du-plein-soleil-80260-villers-bocage",
+      "categorie": "Santé",
+      "type": "dentiste",
+      "sousType": "Chirurgien-Dentiste",
+      "nom": "Maria Godinho (pinto Biscaia Godinho)",
+      "adresse": "9 RUE DU PLEIN SOLEIL, 80260, Villers-Bocage",
+      "siret": "87891389600022",
       "implantationCommuneInsee": "80798",
       "implantationCommuneNom": "Villers-Bocage",
-      "distanceKm": 6,
-      "telephone": "03 60 24 67 71",
-      "siteWeb": "https://www.lavieclaire.com/magasin-bio/villers-bocage.html",
-      "horaires": [
-        "Mo-Sa 09:00-19:00"
-      ],
-      "horairesTexte": "Mo-Sa 09:00-19:00",
+      "distanceKm": 5.8,
       "gestionnaire": "Commune de Villers-Bocage",
-      "collecteur": "commerces",
-      "latitude": 50.0021502,
-      "longitude": 2.3141352,
+      "collecteur": "sante",
+      "latitude": 49.992710447,
+      "longitude": 2.3190335471,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5862290770"
+        "type": "ameli",
+        "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
       },
       "sources": [
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5862290770"
+          "type": "ameli",
+          "url": "https://www.data.gouv.fr/datasets/annuaire-sante-ameli"
+        },
+        {
+          "type": "sirene",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87891389600022"
         }
       ]
     },
@@ -836,66 +650,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/2831564030"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-osm-commerce-80798-carrefour-market-node-703519392",
-      "categorie": "Commerces de proximité",
-      "type": "epicerie",
-      "sousType": "Épicerie / Supérette",
-      "nom": "Carrefour Market",
-      "nomCommercial": "Carrefour Market",
-      "adresse": "80260, Villers-Bocage",
-      "implantationCommuneInsee": "80798",
-      "implantationCommuneNom": "Villers-Bocage",
-      "distanceKm": 6.1,
-      "telephone": "03 22 93 67 83",
-      "siteWeb": "https://www.carrefour.fr/magasin/market-villers-bocage",
-      "horaires": [
-        "Mo-Sa 08:30-20:00",
-        "Su 08:30-12:30"
-      ],
-      "horairesTexte": "Mo-Sa 08:30-20:00; Su 08:30-12:30",
-      "gestionnaire": "Commune de Villers-Bocage",
-      "collecteur": "commerces",
-      "latitude": 50.004162,
-      "longitude": 2.3133833,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/703519392"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/703519392"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-sirene-commerce-82079515100050",
-      "categorie": "Commerces de proximité",
-      "type": "boucherie",
-      "sousType": "Boucherie",
-      "nom": "VLM 80",
-      "raisonSociale": "VLM 80",
-      "adresse": "ROUTE NATIONALE 80260 VILLERS-BOCAGE",
-      "siret": "82079515100050",
-      "implantationCommuneInsee": "80798",
-      "implantationCommuneNom": "Villers-Bocage",
-      "distanceKm": 6.3,
-      "gestionnaire": "VLM 80",
-      "collecteur": "commerces",
-      "latitude": 49.992635791,
-      "longitude": 2.3124072968,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82079515100050"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82079515100050"
         }
       ]
     },
@@ -958,6 +712,32 @@
       ]
     },
     {
+      "idService": "sante-prox-80550-finess-800012551",
+      "categorie": "Santé",
+      "type": "pharmacie",
+      "sousType": "Pharmacie",
+      "nom": "Pharmacie Mathieu-Cabassa",
+      "adresse": "12 RTE NATIONALE, 80260, Allonville",
+      "implantationCommuneInsee": "80020",
+      "implantationCommuneNom": "Allonville",
+      "distanceKm": 7.6,
+      "gestionnaire": "Commune de Allonville",
+      "collecteur": "sante",
+      "latitude": 49.9405,
+      "longitude": 2.361,
+      "source": {
+        "type": "finess",
+        "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+      },
+      "sources": [
+        {
+          "type": "finess",
+          "id": "800012551",
+          "url": "https://www.data.gouv.fr/datasets/finess-structures-1"
+        }
+      ]
+    },
+    {
       "idService": "sante-prox-80550-sirene-sante-51288601100059",
       "categorie": "Santé",
       "type": "veterinaire",
@@ -1009,67 +789,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-80550-sirene-commerce-95278580600037",
-      "categorie": "Commerces de proximité",
-      "type": "fleuriste",
-      "sousType": "Fleuriste",
-      "nom": "A FLEUR D'IDEES",
-      "nomCommercial": "A FLEUR D'IDEES",
-      "raisonSociale": "A FLEUR D'IDEES",
-      "adresse": "28 ROUTE NATIONALE 80115 QUERRIEU",
-      "siret": "95278580600037",
-      "implantationCommuneInsee": "80650",
-      "implantationCommuneNom": "Querrieu",
-      "distanceKm": 7.7,
-      "gestionnaire": "A FLEUR D'IDEES",
-      "collecteur": "commerces",
-      "latitude": 49.9386545254445,
-      "longitude": 2.43092435731645,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95278580600037"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95278580600037"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-osm-commerce-80650-la-laiterie-de-carus-rivus-node-9947495217",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "La Laiterie de Carus Rivus",
-      "nomCommercial": "La Laiterie de Carus Rivus",
-      "raisonSociale": "LA LAITERIE DE CARUS RIVUS",
-      "adresse": "80115, Querrieu",
-      "siret": "80195286200010",
-      "implantationCommuneInsee": "80650",
-      "implantationCommuneNom": "Querrieu",
-      "distanceKm": 7.7,
-      "siteWeb": "http://www.carusrivus.fr/",
-      "gestionnaire": "Commune de Querrieu",
-      "collecteur": "commerces",
-      "latitude": 49.9380511,
-      "longitude": 2.4305454,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/9947495217"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/9947495217"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80195286200010"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80550-dt-https-data-datatourisme-fr-28-278a2f3b-366d-34c0-98ec-35fee9d541a9",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -1077,11 +796,9 @@
       "sousType": "Camping",
       "nom": "Camping du Château",
       "nomCommercial": "Camping du Château",
-      "raisonSociale": "BAGUSTA",
       "nomVerifie": true,
       "description": "A 10 km au nord d'Amiens, dans un cadre verdoyant, proche du château classé monument historique. C'est la halte idéale pour visiter la cathédrale, les Hortillonnages, les souterrains refuges de Naours, les champs de bataille de la Somme, le château de Bertangles et encore bien d'autres merveilles à découvrir.",
       "adresse": "11 Rue du Château",
-      "siret": "91209120400020",
       "implantationCommuneInsee": "80092",
       "implantationCommuneNom": "Bertangles",
       "distanceKm": 7.9,
@@ -1095,7 +812,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/278a2f3b-366d-34c0-98ec-35fee9d541a9",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2002-06-14"
       },
@@ -1103,15 +820,9 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/278a2f3b-366d-34c0-98ec-35fee9d541a9",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2002-06-14"
-        },
-        {
-          "type": "sirene",
-          "id": "91209120400020",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91209120400020",
-          "dateConsultation": "2026-12-30"
         },
         {
           "type": "datatourisme-api",
@@ -1149,7 +860,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/89d44fc0-cf37-3c5a-bc7f-f048b1007419",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2002-06-04"
       },
@@ -1157,7 +868,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/89d44fc0-cf37-3c5a-bc7f-f048b1007419",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2002-06-04"
         },
@@ -1172,42 +883,6 @@
         }
       ],
       "telephone": "06 81 79 05 45"
-    },
-    {
-      "idService": "commerce-prox-80550-sirene-commerce-31291055700056",
-      "categorie": "Commerces de proximité",
-      "type": "fleuriste",
-      "sousType": "Fleuriste",
-      "nom": "BOTANIC",
-      "nomCommercial": "BOTANIC",
-      "raisonSociale": "LES JARDINERIES DU SALEVE",
-      "adresse": "682 ROUTE NATIONALE 80260 POULAINVILLE",
-      "siret": "31291055700056",
-      "implantationCommuneInsee": "80639",
-      "implantationCommuneNom": "Poulainville",
-      "distanceKm": 8.6,
-      "gestionnaire": "LES JARDINERIES DU SALEVE",
-      "collecteur": "commerces",
-      "latitude": 49.951649963,
-      "longitude": 2.3112470628,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31291055700056"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/31291055700056"
-        }
-      ],
-      "telephone": "03 22 44 10 00",
-      "phoneSources": [
-        {
-          "telephone": "03 22 44 10 00",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-30T00:16:39.196106+00:00"
-        }
-      ]
     },
     {
       "idService": "poste-prox-80550-15235A-80070",
@@ -1225,7 +900,7 @@
         "Mardi : 09h00 - 12h00",
         "Mercredi : 09h00 - 12h00",
         "Jeudi : 09h00 - 12h00",
-        "Fermeture exceptionnelle : vendredi 01/01/2027, samedi 02/01/2027"
+        "Fermeture exceptionnelle : vendredi 01/01/2027, samedi 02/01/2027, lundi 29/03/2027"
       ],
       "gestionnaire": "Commune de Beauquesne",
       "collecteur": "laposte",
@@ -1266,7 +941,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/f187e5bb-7126-33ff-a804-a03159686d45",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2019-01-04"
       },
@@ -1274,7 +949,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/f187e5bb-7126-33ff-a804-a03159686d45",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2019-01-04"
         },
@@ -1356,7 +1031,7 @@
         "Lundi : 13h30 - 16h00",
         "Mardi : 13h30 - 16h00",
         "Mercredi : 13h45 - 16h00",
-        "Fermeture exceptionnelle : jeudi 31/12/2026, vendredi 01/01/2027"
+        "Fermeture exceptionnelle : jeudi 31/12/2026, vendredi 01/01/2027, lundi 29/03/2027"
       ],
       "gestionnaire": "La Poste",
       "collecteur": "laposte",
@@ -1441,72 +1116,6 @@
       ]
     },
     {
-      "idService": "commerce-prox-80550-sirene-commerce-89806805100025",
-      "categorie": "Commerces de proximité",
-      "type": "boucherie",
-      "sousType": "Boucherie",
-      "nom": "AUX VIANDES D'ALFRED",
-      "nomCommercial": "AUX VIANDES D'ALFRED",
-      "raisonSociale": "ALFRED BOUCHEZ (AUX VIANDES D'ALFRED)",
-      "adresse": "62 RUE DE CANDAS 80600 TERRAMESNIL",
-      "siret": "89806805100025",
-      "implantationCommuneInsee": "80749",
-      "implantationCommuneNom": "Terramesnil",
-      "distanceKm": 11,
-      "gestionnaire": "ALFRED BOUCHEZ (AUX VIANDES D'ALFRED)",
-      "collecteur": "commerces",
-      "latitude": 50.1024531476658,
-      "longitude": 2.38263842692851,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89806805100025"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89806805100025"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-osm-commerce-80021-henri-node-5278220527",
-      "categorie": "Commerces de proximité",
-      "type": "boucherie",
-      "sousType": "Boucherie",
-      "nom": "Henri",
-      "nomCommercial": "Henri",
-      "raisonSociale": "FRAMEAT",
-      "adresse": "150 Avenue de l'Europe, 80080, Amiens",
-      "siret": "81217027200049",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "distanceKm": 11.1,
-      "telephone": "03 22 99 04 13",
-      "siteWeb": "https://www.henri-boucher.fr/",
-      "horaires": [
-        "Mo-Sa 08:30-19:00"
-      ],
-      "horairesTexte": "Mo-Sa 08:30-19:00",
-      "gestionnaire": "Commune de Amiens",
-      "collecteur": "commerces",
-      "latitude": 49.9231511,
-      "longitude": 2.3090669,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5278220527"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5278220527"
-        },
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81217027200049"
-        }
-      ]
-    },
-    {
       "idService": "tourisme-prox-80550-dt-https-data-datatourisme-fr-28-cb3ffe84-c5a9-3986-853e-259be92583e4",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -1530,7 +1139,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/cb3ffe84-c5a9-3986-853e-259be92583e4",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2012-06-01"
       },
@@ -1538,7 +1147,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/cb3ffe84-c5a9-3986-853e-259be92583e4",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2012-06-01"
         },
@@ -1578,7 +1187,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/1c970862-abc6-3bbe-a4e1-1488ccf17bbd",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2002-05-22"
       },
@@ -1586,7 +1195,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/1c970862-abc6-3bbe-a4e1-1488ccf17bbd",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2002-05-22"
         },
@@ -1601,33 +1210,6 @@
         }
       ],
       "telephone": "03 22 40 61 04"
-    },
-    {
-      "idService": "commerce-prox-80550-sirene-commerce-38436610000038",
-      "categorie": "Commerces de proximité",
-      "type": "primeur",
-      "sousType": "Primeur",
-      "nom": "FOLLET PARMENTIER",
-      "raisonSociale": "FOLLET PARMENTIER",
-      "adresse": "RUE LE TINTORET 80080 AMIENS",
-      "siret": "38436610000038",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "distanceKm": 11.5,
-      "gestionnaire": "FOLLET PARMENTIER",
-      "collecteur": "commerces",
-      "latitude": 49.924713013,
-      "longitude": 2.2963014206,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38436610000038"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38436610000038"
-        }
-      ]
     },
     {
       "idService": "sp-fs-prox-80550-france-services-corbie-80212",
@@ -1837,7 +1419,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/97b0fda6-c946-3591-9a68-04454108fdb6",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2002-04-23"
       },
@@ -1845,7 +1427,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/97b0fda6-c946-3591-9a68-04454108fdb6",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2002-04-23"
         },
@@ -1869,11 +1451,9 @@
       "sousType": "Hôtel",
       "nom": "Hôtel Première Classe",
       "nomCommercial": "Hôtel Première Classe",
-      "raisonSociale": "HOTEL INVEST AMIENS",
       "nomVerifie": true,
       "description": "Vous aimerez : la situation Amiens Nord (périphérie de ville), accès immédiat zone industrielle nord, ceinture rocade, A16.",
       "adresse": "Rue Raphaël",
-      "siret": "79960990400021",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "distanceKm": 12.1,
@@ -1887,7 +1467,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/ae0ad33c-a986-39d2-acc8-a42038597b66",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2004-02-05"
       },
@@ -1895,15 +1475,9 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/ae0ad33c-a986-39d2-acc8-a42038597b66",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2004-02-05"
-        },
-        {
-          "type": "sirene",
-          "id": "79960990400021",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79960990400021",
-          "dateConsultation": "2026-12-30"
         },
         {
           "type": "datatourisme-api",
@@ -2010,7 +1584,7 @@
         "Mardi : 09h15 - 11h45",
         "Jeudi : 09h15 - 11h45",
         "Samedi : 09h00 - 11h00",
-        "Fermeture exceptionnelle : vendredi 01/01/2027"
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
       ],
       "gestionnaire": "La Poste",
       "collecteur": "laposte",
@@ -2044,7 +1618,7 @@
         "Mercredi : 07h30 - 12h30 / 15h00 - 19h00",
         "Jeudi : 07h30 - 12h30 / 15h00 - 19h00",
         "Samedi : 07h30 - 12h30 / 15h00 - 19h00",
-        "Fermeture exceptionnelle : vendredi 01/01/2027"
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
       ],
       "gestionnaire": "La Poste",
       "collecteur": "laposte",
@@ -2058,87 +1632,6 @@
         {
           "type": "service_public",
           "url": "https://www.laposte.fr/"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-sirene-commerce-95351278700011",
-      "categorie": "Commerces de proximité",
-      "type": "caviste",
-      "sousType": "Caviste",
-      "nom": "LA CAVE DES HORTILLONS",
-      "nomCommercial": "LA CAVE DES HORTILLONS",
-      "raisonSociale": "LYSY",
-      "adresse": "94 RUE DU GENERAL DE GAULLE 80450 CAMON",
-      "siret": "95351278700011",
-      "implantationCommuneInsee": "80164",
-      "implantationCommuneNom": "Camon",
-      "distanceKm": 12.4,
-      "gestionnaire": "LYSY",
-      "collecteur": "commerces",
-      "latitude": 49.8988845261287,
-      "longitude": 2.34179957561648,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95351278700011"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95351278700011"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-osm-commerce-80071-maison-de-la-presse-node-11984861823",
-      "categorie": "Commerces de proximité",
-      "type": "tabac_presse",
-      "sousType": "Tabac / Presse",
-      "nom": "Maison de la Presse",
-      "nomCommercial": "Maison de la Presse",
-      "adresse": "80630, Beauval",
-      "implantationCommuneInsee": "80071",
-      "implantationCommuneNom": "Beauval",
-      "distanceKm": 12.4,
-      "gestionnaire": "Commune de Beauval",
-      "collecteur": "commerces",
-      "latitude": 50.1085406,
-      "longitude": 2.3346077,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/11984861823"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/11984861823"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-sirene-commerce-53227973400026",
-      "categorie": "Commerces de proximité",
-      "type": "tabac_presse",
-      "sousType": "Tabac / Presse",
-      "nom": "MONIQUE LUTIGNEAUX (GRENIER)",
-      "raisonSociale": "MONIQUE LUTIGNEAUX (GRENIER)",
-      "adresse": "30 RUE CHARLES CAGNY 80630 BEAUVAL",
-      "siret": "53227973400026",
-      "implantationCommuneInsee": "80071",
-      "implantationCommuneNom": "Beauval",
-      "distanceKm": 12.4,
-      "gestionnaire": "MONIQUE LUTIGNEAUX (GRENIER)",
-      "collecteur": "commerces",
-      "latitude": 50.108556051,
-      "longitude": 2.3349756734,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53227973400026"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53227973400026"
         }
       ]
     },
@@ -2242,7 +1735,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/9499b109-4e15-307b-a69a-bd04d0380e4f",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2004-02-19"
       },
@@ -2250,7 +1743,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/9499b109-4e15-307b-a69a-bd04d0380e4f",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2004-02-19"
         },
@@ -2265,31 +1758,6 @@
         }
       ],
       "telephone": "03 22 40 19 37"
-    },
-    {
-      "idService": "culture-prox-80550-osm-culture-80674-annick-habare-darras-node-8458413457",
-      "categorie": "Culture",
-      "type": "culture",
-      "sousType": "Lieu culturel",
-      "nom": "Annick Habare Darras",
-      "adresse": "80136, Rivery",
-      "implantationCommuneInsee": "80674",
-      "implantationCommuneNom": "Rivery",
-      "distanceKm": 12.8,
-      "gestionnaire": "Commune de Rivery",
-      "collecteur": "culture",
-      "latitude": 49.9009913,
-      "longitude": 2.3210355,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8458413457"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8458413457"
-        }
-      ]
     },
     {
       "idService": "culture-prox-80550-osm-culture-80021-le-chaudron-node-3332827745",
@@ -2317,28 +1785,58 @@
       ]
     },
     {
-      "idService": "culture-prox-80550-osm-culture-80674-pole-socio-culturel-jean-cayeux-way-910914004",
+      "idService": "culture-prox-80550-osm-culture-80674-annick-habare-darras-node-8458413457",
       "categorie": "Culture",
       "type": "culture",
       "sousType": "Lieu culturel",
       "nom": "Pôle Socio-Culturel Jean Cayeux",
-      "adresse": "63 Rue Baudrez, 80136, Rivery",
+      "adresse": "80136, Rivery",
       "implantationCommuneInsee": "80674",
       "implantationCommuneNom": "Rivery",
       "distanceKm": 12.8,
       "siteWeb": "https://www.ville-rivery.fr/culture/pole-socio-culturel-jean-cayeux/",
       "gestionnaire": "Commune de Rivery",
       "collecteur": "culture",
-      "latitude": 49.9010179,
-      "longitude": 2.3207259,
+      "latitude": 49.9009913,
+      "longitude": 2.3210355,
       "source": {
         "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/way/910914004"
+        "url": "https://www.openstreetmap.org/node/8458413457"
       },
       "sources": [
         {
           "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/8458413457"
+        },
+        {
+          "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/way/910914004"
+        }
+      ]
+    },
+    {
+      "idService": "culture-prox-80550-osm-culture-80164-nymphea-node-11613355547",
+      "categorie": "Culture",
+      "type": "culture",
+      "sousType": "Lieu culturel",
+      "nom": "Nymphéa",
+      "adresse": "80450, Camon",
+      "implantationCommuneInsee": "80164",
+      "implantationCommuneNom": "Camon",
+      "distanceKm": 12.9,
+      "siteWeb": "https://www.amiens.fr/Vivre-a-Amiens/Culture-Patrimoine/Etablissements-culturels/Espace-culturel-de-Camon",
+      "gestionnaire": "Commune de Camon",
+      "collecteur": "culture",
+      "latitude": 49.8934085,
+      "longitude": 2.3456987,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/11613355547"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/11613355547"
         }
       ]
     },
@@ -2384,13 +1882,6 @@
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "distanceKm": 13.2,
-      "telephone": "03 22 82 71 95",
-      "siteWeb": "https://www.bu.u-picardie.fr/team/bu-amiens/",
-      "horaires": [
-        "Mo-Fr 08:00-19:30",
-        "Sa 08:30-13:00"
-      ],
-      "horairesTexte": "Mo-Fr 08:00-19:30; Sa 08:30-13:00",
       "gestionnaire": "Commune de Amiens",
       "collecteur": "culture",
       "latitude": 49.9044276,
@@ -2403,10 +1894,6 @@
         {
           "type": "openstreetmap",
           "url": "https://www.openstreetmap.org/node/5926513996"
-        },
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/way/140252383"
         }
       ]
     },
@@ -2461,7 +1948,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/3f9d80e9-4657-3cba-825a-769a40ba809f",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2008-01-11"
       },
@@ -2469,7 +1956,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/3f9d80e9-4657-3cba-825a-769a40ba809f",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2008-01-11"
         }
@@ -2498,7 +1985,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/7c8b2aaa-e70d-31c8-b9c7-445d3c4ad6f4",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2025-09-18"
       },
@@ -2506,7 +1993,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/7c8b2aaa-e70d-31c8-b9c7-445d3c4ad6f4",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2025-09-18"
         },
@@ -2523,167 +2010,12 @@
       "telephone": "03 22 96 95 76"
     },
     {
-      "idService": "commerce-prox-80550-sirene-commerce-93106004000025",
-      "categorie": "Commerces de proximité",
-      "type": "tabac_presse",
-      "sousType": "Tabac / Presse",
-      "nom": "CIVAPE",
-      "nomCommercial": "CIVAPE",
-      "raisonSociale": "SNC ESTAYO",
-      "adresse": "4 RUE MARCELLIN TRUQUIN 80800 CORBIE",
-      "siret": "93106004000025",
-      "implantationCommuneInsee": "80212",
-      "implantationCommuneNom": "Corbie",
-      "distanceKm": 13.4,
-      "gestionnaire": "SNC ESTAYO",
-      "collecteur": "commerces",
-      "latitude": 49.9085742872031,
-      "longitude": 2.51185351351776,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93106004000025"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93106004000025"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-sirene-commerce-87886125100014",
-      "categorie": "Commerces de proximité",
-      "type": "caviste",
-      "sousType": "Caviste",
-      "nom": "LA CAVE MI-MALT MI-RAISIN",
-      "nomCommercial": "LA CAVE MI-MALT MI-RAISIN",
-      "raisonSociale": "LA CAVE MI-MALT MI-RAISIN",
-      "adresse": "18 RUE JEAN ET MARCELLIN TRUQUIN 80800 CORBIE",
-      "siret": "87886125100014",
-      "implantationCommuneInsee": "80212",
-      "implantationCommuneNom": "Corbie",
-      "distanceKm": 13.4,
-      "gestionnaire": "LA CAVE MI-MALT MI-RAISIN",
-      "collecteur": "commerces",
-      "latitude": 49.908029006,
-      "longitude": 2.5116744263,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87886125100014"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87886125100014"
-        }
-      ],
-      "telephone": "03 22 52 17 82",
-      "phoneSources": [
-        {
-          "telephone": "03 22 52 17 82",
-          "source": "osm-overpass",
-          "enrichedAt": "2026-12-30T00:16:39.302606+00:00"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-osm-commerce-80212-boucherie-charcuterie-godebert-node-1899164180",
-      "categorie": "Commerces de proximité",
-      "type": "charcuterie",
-      "sousType": "Charcuterie / Traiteur",
-      "nom": "Boucherie Charcuterie Godebert",
-      "nomCommercial": "Boucherie Charcuterie Godebert",
-      "adresse": "2 Rue Faidherbe, 80800, Corbie",
-      "implantationCommuneInsee": "80212",
-      "implantationCommuneNom": "Corbie",
-      "distanceKm": 13.5,
-      "telephone": "03 22 48 42 28",
-      "horaires": [
-        "Mo off",
-        "Tu-Fr 09:00-12:45,15:00-19:00",
-        "Sa 09:00-13:00, 15:00-18:00"
-      ],
-      "horairesTexte": "Mo off; Tu-Fr 09:00-12:45,15:00-19:00; Sa 09:00-13:00, 15:00-18:00",
-      "gestionnaire": "Commune de Corbie",
-      "collecteur": "commerces",
-      "latitude": 49.9076079,
-      "longitude": 2.5116193,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/1899164180"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/1899164180"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-osm-commerce-80489-un-jour-a-la-campagne-node-8139976382",
-      "categorie": "Commerces de proximité",
-      "type": "fromagerie",
-      "sousType": "Fromagerie / Crémerie",
-      "nom": "Un jour à la campagne",
-      "nomCommercial": "Un jour à la campagne",
-      "adresse": "28 Rue du Onze Novembre, 80330, Longueau",
-      "implantationCommuneInsee": "80489",
-      "implantationCommuneNom": "Longueau",
-      "distanceKm": 13.5,
-      "gestionnaire": "Commune de Longueau",
-      "collecteur": "commerces",
-      "latitude": 49.8879827,
-      "longitude": 2.3454091,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/8139976382"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/8139976382"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-osm-commerce-80164-boucherie-charcuterie-guiraut-node-5863458461",
-      "categorie": "Commerces de proximité",
-      "type": "charcuterie",
-      "sousType": "Charcuterie / Traiteur",
-      "nom": "Boucherie Charcuterie Guiraut",
-      "nomCommercial": "Boucherie Charcuterie Guiraut",
-      "adresse": "1 Rue Raymond Lefebvre, 80450, Camon",
-      "implantationCommuneInsee": "80164",
-      "implantationCommuneNom": "Camon",
-      "distanceKm": 13.7,
-      "telephone": "03 22 46 51 88",
-      "siteWeb": "http://www.boucherie-charcuterie-traiteur-guiraut.fr",
-      "horaires": [
-        "Tu,Sa 08:30-12:30,16:00-19:30"
-      ],
-      "horairesTexte": "Tu,Sa 08:30-12:30,16:00-19:30",
-      "gestionnaire": "Commune de Camon",
-      "collecteur": "commerces",
-      "latitude": 49.8855124,
-      "longitude": 2.3469722,
-      "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/5863458461"
-      },
-      "sources": [
-        {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/5863458461"
-        }
-      ]
-    },
-    {
-      "idService": "culture-prox-80550-osm-culture-80021-cine-saint-leu-node-2984685697",
+      "idService": "culture-prox-80550-sirene-cinema-43396722100014",
       "categorie": "Culture",
       "type": "cinema",
       "sousType": "Cinéma",
-      "nom": "Ciné Saint-Leu",
-      "adresse": "33 Rue Vanmarcke, 80000, Amiens",
+      "nom": "ASSOCIATION CINE ST LEU",
+      "adresse": "9 RUE DE LA PLUMETTE 80000 AMIENS",
       "siret": "43396722100014",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
@@ -2692,20 +2024,20 @@
       "siteWeb": "https://www.cine-st-leu.com/",
       "gestionnaire": "Commune de Amiens",
       "collecteur": "culture",
-      "latitude": 49.8965667,
-      "longitude": 2.3018236,
+      "latitude": 49.896606519,
+      "longitude": 2.3020802908,
       "source": {
-        "type": "openstreetmap",
-        "url": "https://www.openstreetmap.org/node/2984685697"
+        "type": "sirene",
+        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43396722100014"
       },
       "sources": [
         {
-          "type": "openstreetmap",
-          "url": "https://www.openstreetmap.org/node/2984685697"
-        },
-        {
           "type": "sirene",
           "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43396722100014"
+        },
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/2984685697"
         }
       ]
     },
@@ -2733,7 +2065,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/920845b6-b8d6-3f93-8419-4a5f7c6c3c1f",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2014-06-05"
       },
@@ -2741,7 +2073,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/920845b6-b8d6-3f93-8419-4a5f7c6c3c1f",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2014-06-05"
         },
@@ -2766,11 +2098,10 @@
       "nom": "Office de tourisme d'Amiens Métropole",
       "nomCommercial": "Office de tourisme d'Amiens Métropole",
       "nomVerifie": true,
-      "adresse": "23 place Notre Dame BP11018",
+      "adresse": "BP11018 23 place Notre Dame",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
       "distanceKm": 14,
-      "telephone": "03 22 22 58 98",
       "siteWeb": "http://www.amiens-tourisme.com/",
       "statutActivite": "ouvert",
       "niveauConfiance": "elevee",
@@ -2781,7 +2112,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/abefbe18-fbe4-3fa3-9f18-2232ceab1f7b",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2025-09-18"
       },
@@ -2789,63 +2120,57 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/abefbe18-fbe4-3fa3-9f18-2232ceab1f7b",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2025-09-18"
+        },
+        {
+          "type": "datatourisme-api",
+          "id": "f814c733-b503-3923-b894-ebfc485d8173",
+          "url": "https://data.datatourisme.fr/28/abefbe18-fbe4-3fa3-9f18-2232ceab1f7b",
+          "champ": "telephone",
+          "confiance": "moyenne",
+          "methode": "nom+distance<=150m",
+          "dateConsultation": "2026-12-30"
         }
-      ]
+      ],
+      "telephone": "03 22 71 60 50"
     },
     {
-      "idService": "commerce-prox-80550-sirene-commerce-79393691500032",
-      "categorie": "Commerces de proximité",
-      "type": "poissonnerie",
-      "sousType": "Poissonnerie",
-      "nom": "BOULOGNE PECHE",
-      "raisonSociale": "BOULOGNE PECHE",
-      "adresse": "1 B RUE DES CHAUDRONNIERS 80000 AMIENS",
-      "siret": "79393691500032",
+      "idService": "tourisme-prox-80550-dt-https-data-datatourisme-fr-28-89b36403-5946-32df-b991-4723f3f6f7c1",
+      "categorie": "Tourisme",
+      "family": "activite",
+      "type": "visite_guidee",
+      "sousType": "Visite guidée",
+      "nom": "Visite guidée : 1h pour décrypter Amiens",
+      "nomCommercial": "Visite guidée : 1h pour décrypter Amiens",
+      "nomVerifie": true,
+      "description": "Prenez la DeLorean pour vous plonger dans une époque différente grâce à nos visites thématiques ! Comment les Amiénois vivaient-ils au Moyen Âge ou durant la période industrielle ? De la motte castrale de Boves à l’ère romantique, vous deviendrez incollable sur la grande et la petite Histoire d’Amiens. Réservation conseillée : billetterie.amiens-tourisme.com ou 03 22 22 58 98",
+      "adresse": "23 place Notre-Dame",
       "implantationCommuneInsee": "80021",
       "implantationCommuneNom": "Amiens",
-      "distanceKm": 14.1,
-      "gestionnaire": "BOULOGNE PECHE",
-      "collecteur": "commerces",
-      "latitude": 49.8955585789809,
-      "longitude": 2.29639143589107,
+      "distanceKm": 14,
+      "telephone": "03 22 22 58 98",
+      "statutActivite": "ouvert",
+      "niveauConfiance": "elevee",
+      "dateDerniereVerification": "2026-12-30",
+      "collecteur": "tourisme",
+      "latitude": 49.8951885,
+      "longitude": 2.3013298,
       "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79393691500032"
+        "type": "datatourisme",
+        "id": "https://data.datatourisme.fr/28/89b36403-5946-32df-b991-4723f3f6f7c1",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+        "dateConsultation": "2026-12-30",
+        "dateMiseAJour": "2026-09-02"
       },
       "sources": [
         {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79393691500032"
-        }
-      ]
-    },
-    {
-      "idService": "commerce-prox-80550-sirene-commerce-91864977300010",
-      "categorie": "Commerces de proximité",
-      "type": "poissonnerie",
-      "sousType": "Poissonnerie",
-      "nom": "PECHERIE BOULONNAISE",
-      "raisonSociale": "PECHERIE BOULONNAISE",
-      "adresse": "1 B RUE DES CHAUDRONNIERS 80000 AMIENS",
-      "siret": "91864977300010",
-      "implantationCommuneInsee": "80021",
-      "implantationCommuneNom": "Amiens",
-      "distanceKm": 14.1,
-      "gestionnaire": "PECHERIE BOULONNAISE",
-      "collecteur": "commerces",
-      "latitude": 49.895558579,
-      "longitude": 2.2963914359,
-      "source": {
-        "type": "sirene",
-        "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91864977300010"
-      },
-      "sources": [
-        {
-          "type": "sirene",
-          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91864977300010"
+          "type": "datatourisme",
+          "id": "https://data.datatourisme.fr/28/89b36403-5946-32df-b991-4723f3f6f7c1",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
+          "dateConsultation": "2026-12-30",
+          "dateMiseAJour": "2026-09-02"
         }
       ]
     },
@@ -2900,7 +2225,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/617835a9-7d22-3e58-887a-cad251019fbd",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2018-01-03"
       },
@@ -2908,7 +2233,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/617835a9-7d22-3e58-887a-cad251019fbd",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2018-01-03"
         }
@@ -2971,6 +2296,31 @@
       ]
     },
     {
+      "idService": "culture-prox-80550-osm-culture-80021-cinema-orson-welles-node-4210410066",
+      "categorie": "Culture",
+      "type": "cinema",
+      "sousType": "Cinéma",
+      "nom": "Cinéma Orson Welles",
+      "adresse": "80000, Amiens",
+      "implantationCommuneInsee": "80021",
+      "implantationCommuneNom": "Amiens",
+      "distanceKm": 14.4,
+      "gestionnaire": "Commune de Amiens",
+      "collecteur": "culture",
+      "latitude": 49.8943363,
+      "longitude": 2.2918451,
+      "source": {
+        "type": "openstreetmap",
+        "url": "https://www.openstreetmap.org/node/4210410066"
+      },
+      "sources": [
+        {
+          "type": "openstreetmap",
+          "url": "https://www.openstreetmap.org/node/4210410066"
+        }
+      ]
+    },
+    {
       "idService": "tourisme-prox-80550-dt-https-data-datatourisme-fr-28-c53c0153-6987-3239-8d87-e387817c7a90",
       "categorie": "Tourisme",
       "family": "hebergement",
@@ -2997,7 +2347,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/c53c0153-6987-3239-8d87-e387817c7a90",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2002-04-18"
       },
@@ -3005,7 +2355,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/c53c0153-6987-3239-8d87-e387817c7a90",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2002-04-18"
         },
@@ -3098,7 +2448,7 @@
         "Mardi : 09h00 - 11h30",
         "Jeudi : 09h00 - 11h30",
         "Samedi : 09h00 - 11h30",
-        "Fermeture exceptionnelle : vendredi 01/01/2027"
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
       ],
       "gestionnaire": "Commune de Candas",
       "collecteur": "laposte",
@@ -3139,7 +2489,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/3c228da6-7562-3f33-a29c-91e2f3f6f9ed",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2012-06-01"
       },
@@ -3147,7 +2497,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/3c228da6-7562-3f33-a29c-91e2f3f6f9ed",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2012-06-01"
         },
@@ -3329,7 +2679,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/84ca5bcf-8735-369d-b921-6cc177b8c6b3",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2025-09-18"
       },
@@ -3337,7 +2687,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/84ca5bcf-8735-369d-b921-6cc177b8c6b3",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2025-09-18"
         },
@@ -3371,7 +2721,7 @@
         "Jeudi : 07h30 - 19h30",
         "Samedi : 07h30 - 19h30",
         "Dimanche : 09h00 - 12h30",
-        "Fermeture exceptionnelle : vendredi 01/01/2027"
+        "Fermeture exceptionnelle : vendredi 01/01/2027, lundi 29/03/2027"
       ],
       "gestionnaire": "La Poste",
       "collecteur": "laposte",
@@ -3475,7 +2825,7 @@
       "source": {
         "type": "datatourisme",
         "id": "https://data.datatourisme.fr/28/b214647a-b8c3-3b92-9c7b-4f96ce7636b5",
-        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+        "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
         "dateConsultation": "2026-12-30",
         "dateMiseAJour": "2025-03-12"
       },
@@ -3483,7 +2833,7 @@
         {
           "type": "datatourisme",
           "id": "https://data.datatourisme.fr/28/b214647a-b8c3-3b92-9c7b-4f96ce7636b5",
-          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261229-035011/datatourisme-place.csv",
+          "url": "https://static.data.gouv.fr/resources/datatourisme-la-plateforme-nationale-des-donnees-touristiques/cf247ad9-5bcd-4c8a-8f4d-f49f0803bca1/20261230-035004/datatourisme-place.csv",
           "dateConsultation": "2026-12-30",
           "dateMiseAJour": "2025-03-12"
         },
