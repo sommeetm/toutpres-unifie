@@ -1003,7 +1003,7 @@ function areDistinctGeoAndNameCompatible(cfg, a, b) {
   const streetA = normalizeAddressStreetKey(a.adresse);
   const streetB = normalizeAddressStreetKey(b.adresse);
   const tokensA = new Set(significantNameTokens(cfg, a.nom));
-  const tokensB = new Set(significantNameTokens(cfg, b.nom));
+  const tokensB = significantNameTokens(cfg, b.nom);
   const sharedTokens = tokensB.filter((t) => tokensA.has(t));
 
   if (streetA && streetB && streetA === streetB) {
