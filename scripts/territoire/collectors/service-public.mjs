@@ -64,6 +64,12 @@ const SERVICE_TYPES = [
 
 const deptRunCache = new Map();
 
+function getCommuneCode(c) {
+  return cleanText(
+    c?.code || c?.codeInsee || c?.code_commune || c?.insee || ""
+  ).toUpperCase();
+}
+
 function shortHash(value) {
   return createHash("sha1").update(String(value)).digest("hex").slice(0, 6);
 }
@@ -229,8 +235,12 @@ async function fetchAllRecords(deptCode) {
 }
 
 async function buildServicePublicMap(deptCode, communesBase) {
-  const cleanDept = cleanText(deptCode);
-  const communesByCode = new Map(communesBase.map((c) => [c.code, c]));
+  const cleanDept = cleanText(deptCode).toUpperCase();
+  const communesByCode = new Map(
+    communesBase
+      .map((c) => [getCommuneCode(c), c])
+      .filter(([k]) => Boolean(k))
+  );
   const byInsee = new Map();
   const seenKeys = new Set();
   const usedIds = new Set();
@@ -270,6 +280,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
 
       if (!primaryCommune) return null;
 
+      const primaryCode = getCommuneCode(primaryCommune);
       const telephone = extractPrimaryPhone(r.telephone);
       const email =
         extractEmail(r.adresse_courriel ?? r.courriel ?? r.email ?? r.mail) ||
@@ -295,7 +306,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
           : null;
 
       if (adresse) {
-        const banKey = `${primaryCommune.code}|${adresse}|${codePostal || ""}`;
+        const banKey = `${primaryCode}|${adresse}|${codePostal || ""}`;
         if (!banCache.has(banKey)) {
           banCache.set(
             banKey,
@@ -303,7 +314,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
               try {
                 return await geocodeAndVerifyCommune({
                   adresse,
-                  codeInsee: primaryCommune.code,
+                  codeInsee: primaryCode,
                   codePostalFallback: codePostal,
                 });
               } catch {
@@ -332,6 +343,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
         nom,
         codesInsee,
         primaryCommune,
+        primaryCode,
         telephone,
         email,
         siteWeb,
@@ -352,6 +364,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
       nom,
       codesInsee,
       primaryCommune,
+      primaryCode,
       telephone,
       email,
       siteWeb,
@@ -368,7 +381,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
           new Map(
             [primaryCommune, ...codesInsee.map((code) => communesByCode.get(code))]
               .filter(Boolean)
-              .map((c) => [c.code, c])
+              .map((c) => [getCommuneCode(c), c])
           ).values()
         )
       : [primaryCommune];
@@ -380,21 +393,24 @@ async function buildServicePublicMap(deptCode, communesBase) {
         : "Administration publique");
 
     for (const targetCommune of targetCommunes) {
-      const dedupeKey = `${targetCommune.code}|${normalizeKeyPart(nom)}`;
+      const targetCode = getCommuneCode(targetCommune);
+      if (!targetCode) continue;
+
+      const dedupeKey = `${targetCode}|${normalizeKeyPart(nom)}`;
       if (seenKeys.has(dedupeKey)) continue;
       seenKeys.add(dedupeKey);
 
       const communeStrict =
-        !isItinerant && targetCommune.code === primaryCommune.code;
+        !isItinerant && targetCode === primaryCode;
 
       const itemLat =
-        targetCommune.code === primaryCommune.code
+        targetCode === primaryCode
           ? latitude
           : typeof targetCommune.lat === "number"
             ? targetCommune.lat
             : null;
       const itemLon =
-        targetCommune.code === primaryCommune.code
+        targetCode === primaryCode
           ? longitude
           : typeof targetCommune.lon === "number"
             ? targetCommune.lon
@@ -411,8 +427,8 @@ async function buildServicePublicMap(deptCode, communesBase) {
             )
           );
 
-      let id = `sp-fs-${targetCommune.code}-${slugify(
-        `${nom}-${primaryCommune.code}`
+      let id = `sp-fs-${targetCode}-${slugify(
+        `${nom}-${primaryCode}`
       )}`;
       if (usedIds.has(id)) {
         id = `${id}-${shortHash(dedupeKey)}`;
@@ -427,17 +443,17 @@ async function buildServicePublicMap(deptCode, communesBase) {
         type: subType,
         nom,
         commune: targetCommune.nom,
-        codeInsee: targetCommune.code,
+        codeInsee: targetCode,
         codePostal:
-          targetCommune.code === primaryCommune.code
+          targetCode === primaryCode
             ? codePostal
             : targetCommune.codePostal || null,
         adresse:
-          targetCommune.code === primaryCommune.code
+          targetCode === primaryCode
             ? adresse
             : `${targetCommune.codePostal || ""} ${targetCommune.nom}`.trim() ||
               adresse,
-        implantationCommuneInsee: primaryCommune.code,
+        implantationCommuneInsee: primaryCode,
         implantationCommuneNom: primaryCommune.nom,
         epciCode: primaryCommune.epciCode || null,
         communeStrict,
@@ -472,10 +488,10 @@ async function buildServicePublicMap(deptCode, communesBase) {
         dateCollecte: COLLECT_DATE,
         preuves: [
           "Source : Annuaire Service-Public",
-          `Code INSEE : ${targetCommune.code}`,
+          `Code INSEE : ${targetCode}`,
           ...(isItinerant
             ? [
-                `Commune d'implantation : ${primaryCommune.nom} (${primaryCommune.code})`,
+                `Commune d'implantation : ${primaryCommune.nom} (${primaryCode})`,
               ]
             : []),
           ...(horaires.length > 0
@@ -484,9 +500,9 @@ async function buildServicePublicMap(deptCode, communesBase) {
         ],
       };
 
-      const list = byInsee.get(targetCommune.code) || [];
+      const list = byInsee.get(targetCode) || [];
       list.push(item);
-      byInsee.set(targetCommune.code, list);
+      byInsee.set(targetCode, list);
 
       if (communeStrict) {
         if (subType === "france_services") {
@@ -502,7 +518,10 @@ async function buildServicePublicMap(deptCode, communesBase) {
   const allFixedServices = [...fixedFranceServices, ...fixedOtherServices];
 
   for (const commune of communesBase) {
-    const existingList = byInsee.get(commune.code) || [];
+    const communeCode = getCommuneCode(commune);
+    if (!communeCode) continue;
+
+    const existingList = byInsee.get(communeCode) || [];
     const existingImplantationKeys = new Set(
       existingList.map(
         (x) => `${x.implantationCommuneInsee}|${normalizeKeyPart(x.nom)}`
@@ -511,7 +530,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
 
     const proximityCandidates = [];
     const nearbyRanked = allFixedServices
-      .filter((srv) => srv.implantationCommuneInsee !== commune.code)
+      .filter((srv) => srv.implantationCommuneInsee !== communeCode)
       .map((srv) => ({
         srv,
         sameEpci:
@@ -540,7 +559,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
       existingImplantationKeys.add(key);
 
       const distanceKm = roundDistanceKm(dist);
-      let proxId = `sp-fs-prox-${commune.code}-${slugify(
+      let proxId = `sp-fs-prox-${communeCode}-${slugify(
         `${srv.nom}-${srv.implantationCommuneInsee}`
       )}`;
       if (usedIds.has(proxId)) {
@@ -559,7 +578,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
         id: proxId,
         idService: proxId,
         commune: commune.nom,
-        codeInsee: commune.code,
+        codeInsee: communeCode,
         communeStrict: false,
         distanceKm,
         rattachement: sameEpci ? "epci" : "proximite",
@@ -569,7 +588,7 @@ async function buildServicePublicMap(deptCode, communesBase) {
     }
 
     if (proximityCandidates.length > 0) {
-      byInsee.set(commune.code, [...existingList, ...proximityCandidates]);
+      byInsee.set(communeCode, [...existingList, ...proximityCandidates]);
       proximityAttachedCommunes += 1;
     }
   }
@@ -604,9 +623,9 @@ async function buildServicePublicMap(deptCode, communesBase) {
 }
 
 export async function collectServicePublic(deptCode, communesBase) {
-  const cleanDept = cleanText(deptCode);
-  const firstCode = communesBase[0]?.code || "";
-  const lastCode = communesBase[communesBase.length - 1]?.code || "";
+  const cleanDept = cleanText(deptCode).toUpperCase();
+  const firstCode = getCommuneCode(communesBase[0]);
+  const lastCode = getCommuneCode(communesBase[communesBase.length - 1]);
   const cacheKey = `${cleanDept}:${communesBase.length}:${firstCode}:${lastCode}`;
 
   if (!deptRunCache.has(cacheKey)) {
