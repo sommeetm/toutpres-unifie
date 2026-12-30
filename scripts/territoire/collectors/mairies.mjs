@@ -613,12 +613,14 @@ export async function collectMairies(deptCode, communesBase) {
     seenKeys.add(dedupeKey);
 
     const siblings = byInsee.get(commune.code) || [];
+    const sousType = detectMairieSousType(nom);
 
     if (sourceType === "openstreetmap") {
       const nomKey = normalizeKeyPart(nom);
       const near = siblings.find(
         (s) =>
           normalizeKeyPart(s.nom) === nomKey ||
+          (sousType === "Mairie" && s.sousType === "Mairie") ||
           (entry.ownCoords &&
             typeof s.latitude === "number" &&
             typeof s.longitude === "number" &&
@@ -632,11 +634,19 @@ export async function collectMairies(deptCode, communesBase) {
       if (near) {
         near.sources.push(sourceFor("openstreetmap", osmId));
         near.osmId = near.osmId || osmId;
+        if (!near.telephone && entry.telephone) near.telephone = entry.telephone;
+        if (!near.email && entry.email) near.email = entry.email;
+        if (!near.siteWeb && entry.siteWeb) near.siteWeb = entry.siteWeb;
+        if (
+          (!near.horaires || near.horaires.length === 0) &&
+          entry.horaires?.length
+        ) {
+          near.horaires = entry.horaires;
+        }
         continue;
       }
     }
 
-    const sousType = detectMairieSousType(nom);
     let id = `mairie-${commune.code}-${slugify(nom)}`;
     if (usedIds.has(id)) {
       id = `${id}-${shortHash(dedupeKey)}`;
