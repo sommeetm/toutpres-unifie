@@ -20,7 +20,8 @@ const COLLECT_DATE = new Date().toISOString().slice(0, 10);
 const MAX_NEARBY_RADIUS_KM = Number(process.env.TERRITOIRE_TOURISME_MAX_RADIUS_KM || 20);
 const MAJOR_SITE_RADIUS_KM = Number(process.env.TERRITOIRE_TOURISME_MAJOR_RADIUS_KM || 30);
 const PUBLISH_LOW_CONFIDENCE = String(process.env.TERRITOIRE_TOURISME_PUBLISH_LOW ?? "0") === "1";
-const GEO_DEDUPE_RADIUS_KM = 0.15;
+const GEO_DEDUPE_STRICT_KM = 0.03; // 30 m : même emplacement exact (même si l'enseigne diffère)
+const GEO_DEDUPE_NAME_KM = 0.08;   // 80 m : même nom cœur
 
 const NEARBY_QUOTAS_BY_FAMILY = {
   information: 3,
@@ -95,7 +96,9 @@ async function paceSireneRequest() {
 }
 
 function getCommuneCode(c) {
-  return cleanText(c?.code || c?.codeInsee || c?.code_commune || c?.insee || "");
+  return cleanText(
+    c?.code || c?.codeInsee || c?.code_commune || c?.insee || ""
+  ).toUpperCase();
 }
 
 function normalizePhoneSafe(raw) {
@@ -180,9 +183,9 @@ function extractSireneNames(ent, etab) {
   const enseignes = Array.isArray(etab?.liste_enseignes)
     ? etab.liste_enseignes.map((e) => cleanText(e)).filter(Boolean)
     : [];
-  const enseigne = cleanText(
-    enseignes[0] || etab?.enseigne_1 || etab?.nom_commercial || ""
-  ) || null;
+  const enseigne =
+    cleanText(enseignes[0] || etab?.enseigne_1 || etab?.nom_commercial || "") ||
+    null;
   const raisonSociale =
     cleanText(ent?.nom_raison_sociale || ent?.nom_complet || "") || null;
 
@@ -351,17 +354,18 @@ function resolveCommune(
   communesBase,
   communesByCode
 ) {
-  const cleanInsee = cleanText(codeInsee || "");
+  const cleanInsee = cleanText(codeInsee || "").toUpperCase();
   if (cleanInsee && communesByCode.has(cleanInsee)) {
     return communesByCode.get(cleanInsee);
   }
-  const cleanCp = cleanText(postcode || "");
+  const cleanCp = cleanText(postcode || "").toUpperCase();
   const normCity = normalizeKeyPart(city || "");
   if (cleanCp) {
     const matches = communesBase.filter(
       (c) =>
-        c.codePostal === cleanCp ||
-        (Array.isArray(c.codesPostaux) && c.codesPostaux.includes(cleanCp))
+        String(c.codePostal || "").toUpperCase() === cleanCp ||
+        (Array.isArray(c.codesPostaux) &&
+          c.codesPostaux.some((cp) => String(cp || "").toUpperCase() === cleanCp))
     );
     if (matches.length === 1) return matches[0];
     if (matches.length > 1 && normCity) {
@@ -805,6 +809,13 @@ async function fetchOsmTourismeOptional(deptCode, communesBase, communesByCode) 
   return [];
 }
 
+function coreTourismeName(nom) {
+  return normalizeKeyPart(nom || "")
+    .replace(/\b(le|la|les|l|de|du|des|d|sarl|sas|eurl)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function mergeTourisme(base, incoming) {
   const mergedSources = [...(base.sources || [])];
   for (const s of incoming.sources || []) {
@@ -862,7 +873,7 @@ function mergeTourisme(base, incoming) {
 }
 
 export async function collectTourisme(deptCode, communesBase) {
-  const cleanDept = cleanText(deptCode);
+  const cleanDept = cleanText(deptCode).toUpperCase();
   const communesByCode = new Map(
     communesBase.map((c) => [getCommuneCode(c), c]).filter(([k]) => Boolean(k))
   );
@@ -877,10 +888,7 @@ export async function collectTourisme(deptCode, communesBase) {
   const dedupeMap = new Map();
 
   for (const item of orderedItems) {
-    const coreNom = normalizeKeyPart(item.nom)
-      .replace(/\b(le|la|les|l|de|du|des|d|sarl|sas|eurl)\b/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
+    const coreNom = coreTourismeName(item.nom);
     const key = item.siret
       ? `siret:${item.siret}|${item.type}`
       : `tourisme|${item.codeInsee}|${item.type}|${coreNom || normalizeKeyPart(item.nom)}`;
@@ -892,11 +900,22 @@ export async function collectTourisme(deptCode, communesBase) {
       for (const [existingKey, existing] of dedupeMap.entries()) {
         if (existing.codeInsee !== item.codeInsee || existing.family !== item.family) continue;
         if (typeof existing.latitude !== "number" || typeof existing.longitude !== "number") continue;
+
         const sameSiret = Boolean(item.siret && existing.siret && item.siret === existing.siret);
-        const closeEnough =
-          haversineKm(existing.latitude, existing.longitude, item.latitude, item.longitude) <=
-          GEO_DEDUPE_RADIUS_KM;
-        if (sameSiret || closeEnough) {
+        const distKm = haversineKm(
+          existing.latitude,
+          existing.longitude,
+          item.latitude,
+          item.longitude
+        );
+        const sameCoreName =
+          Boolean(coreNom) && coreNom === coreTourismeName(existing.nom);
+
+        if (
+          sameSiret ||
+          distKm <= GEO_DEDUPE_STRICT_KM ||
+          (sameCoreName && distKm <= GEO_DEDUPE_NAME_KM)
+        ) {
           matchedKey = existingKey;
           break;
         }
