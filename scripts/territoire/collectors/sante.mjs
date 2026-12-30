@@ -340,7 +340,7 @@ function normalizeStreetKey(rawStreet) {
   return normalizeKeyPart(rawStreet || "")
     .replace(/\broute\s+departementale\b/g, "route")
     .replace(
-      /\b(rue|av|avenue|bd|boulevard|pl|place|all|allee|che|chemin|imp|impasse|rte|route)\b/g,
+      /\b(r|rue|av|avenue|bd|boulevard|pl|place|all|allee|che|chemin|imp|impasse|rte|route)\b/g,
       " "
     )
     .replace(/\b(de|du|des|la|le|les|l)\b/g, " ")
@@ -1733,6 +1733,12 @@ function buildDedupeKey(item) {
     .trim();
   const nomKey = normalizeKeyPart(item.nom || "");
 
+  // Pour les pharmacies, on retire le préfixe titulaire éventuel (ex: "Arnaud Grossemy - Pharmacie de la Vallee")
+  if (item.type === "pharmacie") {
+    const pharmaNom = nomKey.replace(/^.*\b(pharmacie)\b/, "pharmacie").trim();
+    return ["sante", insee, item.type, pharmaNom].join("|");
+  }
+
   // Pour TOUS les praticiens / professionnels individuels (tout ce qui n'est pas une structure collective) :
   // on fusionne par commune + type + nom normalisé, même si une source (SIRENE) a un SIRET et l'autre (Ameli/OSM) n'en a pas.
   if (!STRUCTURE_HEALTH_TYPES.has(item.type)) {
@@ -1742,7 +1748,7 @@ function buildDedupeKey(item) {
     }
   }
 
-  // Pour les structures (hôpitaux, maisons de santé, pharmacies), on fusionne par commune + type + rue/nom
+  // Pour les structures (hôpitaux, maisons de santé), on fusionne par commune + type + rue/nom
   return ["sante", insee, item.type, streetKey || nomKey, nomKey].join("|");
 }
 
