@@ -29,6 +29,12 @@ const POLICE_RE =
 const GENDARMERIE_RE =
   /\b(gendarmerie|brigade\s+(de\s+proximite|territoriale|motorisee|fluviale|aerienne|de\s+recherches)|peloton\s+de\s+surveillance|escadron\s+de\s+gendarmerie|groupement\s+de\s+gendarmerie|maison\s+de\s+protection\s+des\s+familles)\b/i;
 
+function getCommuneCode(c) {
+  return cleanText(
+    c?.code || c?.codeInsee || c?.code_commune || c?.insee || ""
+  ).toUpperCase();
+}
+
 function formatErrorMessage(err) {
   if (err instanceof Error && err.message) return err.message;
   if (err && typeof err === "object" && "message" in err && err.message) {
@@ -160,7 +166,9 @@ async function fetchSecuriteRecords(deptCode) {
 export async function collectGendarmerie(deptCode, communesBase) {
   const cleanDept = cleanText(deptCode).toUpperCase();
   const communesByCode = new Map(
-    communesBase.map((c) => [cleanText(c.code).toUpperCase(), c])
+    communesBase
+      .map((c) => [getCommuneCode(c), c])
+      .filter(([k]) => Boolean(k))
   );
   const byInsee = new Map();
   const directItems = [];
@@ -201,6 +209,9 @@ export async function collectGendarmerie(deptCode, communesBase) {
     }
     if (!commune) return null;
 
+    const communeCode = getCommuneCode(commune);
+    if (!communeCode) return null;
+
     const nom = cleanText(r.nom || "");
     const classified = classifySecurityUnit(nom);
     if (!nom || !classified) return null;
@@ -223,7 +234,7 @@ export async function collectGendarmerie(deptCode, communesBase) {
         : null;
 
     if (adresse) {
-      const banKey = `${commune.code}|${adresse}|${codePostal || ""}`;
+      const banKey = `${communeCode}|${adresse}|${codePostal || ""}`;
       if (!banCache.has(banKey)) {
         banCache.set(
           banKey,
@@ -231,7 +242,7 @@ export async function collectGendarmerie(deptCode, communesBase) {
             try {
               return await geocodeAndVerifyCommune({
                 adresse,
-                codeInsee: commune.code,
+                codeInsee: communeCode,
                 codePostalFallback: codePostal,
               });
             } catch {
@@ -252,6 +263,7 @@ export async function collectGendarmerie(deptCode, communesBase) {
 
     return {
       commune,
+      communeCode,
       nom,
       type,
       sousType,
@@ -272,6 +284,7 @@ export async function collectGendarmerie(deptCode, communesBase) {
     if (!entry) continue;
     const {
       commune,
+      communeCode,
       nom,
       type,
       sousType,
@@ -285,11 +298,11 @@ export async function collectGendarmerie(deptCode, communesBase) {
       horaires,
     } = entry;
 
-    const dedupeKey = `${commune.code}|${normalizeKeyPart(nom)}|${normalizeKeyPart(adresse)}`;
+    const dedupeKey = `${communeCode}|${normalizeKeyPart(nom)}|${normalizeKeyPart(adresse)}`;
     if (seenKeys.has(dedupeKey)) continue;
     seenKeys.add(dedupeKey);
 
-    let id = `secu-${commune.code}-${slugify(nom)}`;
+    let id = `secu-${communeCode}-${slugify(nom)}`;
     if (usedIds.has(id)) {
       id = `${id}-${shortHash(dedupeKey)}`;
     }
@@ -305,10 +318,10 @@ export async function collectGendarmerie(deptCode, communesBase) {
       sousType,
       nom,
       commune: commune.nom,
-      codeInsee: commune.code,
+      codeInsee: communeCode,
       codePostal,
       adresse,
-      implantationCommuneInsee: commune.code,
+      implantationCommuneInsee: communeCode,
       implantationCommuneNom: commune.nom,
       epciCode: commune.epciCode || null,
       communeStrict: true,
@@ -337,21 +350,24 @@ export async function collectGendarmerie(deptCode, communesBase) {
         },
       ],
       dateCollecte: COLLECT_DATE,
-      preuves: [`Code INSEE : ${commune.code}`],
+      preuves: [`Code INSEE : ${communeCode}`],
     };
 
     directItems.push(item);
-    const list = byInsee.get(commune.code) || [];
+    const list = byInsee.get(communeCode) || [];
     list.push(item);
-    byInsee.set(commune.code, list);
+    byInsee.set(communeCode, list);
   }
 
   for (const commune of communesBase) {
-    const current = byInsee.get(commune.code) || [];
+    const communeCode = getCommuneCode(commune);
+    if (!communeCode) continue;
+
+    const current = byInsee.get(communeCode) || [];
     const seen = new Set(current.map((x) => x.idService));
 
     const nearby = directItems
-      .filter((d) => d.implantationCommuneInsee !== commune.code)
+      .filter((d) => d.implantationCommuneInsee !== communeCode)
       .map((d) => ({
         d,
         dist: haversineKm(commune.lat, commune.lon, d.latitude, d.longitude),
@@ -369,18 +385,23 @@ export async function collectGendarmerie(deptCode, communesBase) {
 
     for (const { d, dist, sameEpci } of nearby) {
       const distanceKm = roundDistanceKm(dist);
-      const proxId = `secu-prox-${commune.code}-${slugify(
+      let proxId = `secu-prox-${communeCode}-${slugify(
         `${d.nom}-${d.implantationCommuneInsee}`
       )}`;
+      if (usedIds.has(proxId)) {
+        proxId = `${proxId}-${shortHash(`${communeCode}|${d.idService}`)}`;
+      }
       if (seen.has(proxId)) continue;
       seen.add(proxId);
+      usedIds.add(proxId);
+
       const motif = `${sameEpci ? "Même intercommunalité" : "À proximité"} : ${d.implantationCommuneNom} (${distanceKm} km)`;
       current.push({
         ...d,
         id: proxId,
         idService: proxId,
         commune: commune.nom,
-        codeInsee: commune.code,
+        codeInsee: communeCode,
         communeStrict: false,
         distanceKm,
         rattachement: sameEpci ? "epci" : "proximite",
@@ -390,7 +411,7 @@ export async function collectGendarmerie(deptCode, communesBase) {
     }
 
     if (current.length > 0) {
-      byInsee.set(commune.code, current);
+      byInsee.set(communeCode, current);
     }
   }
 
