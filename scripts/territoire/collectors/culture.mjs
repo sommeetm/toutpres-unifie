@@ -891,6 +891,55 @@ async function loadLocalCultureFallback(deptCode, communesBase, communesByCode) 
   return [];
 }
 
+function coreCultureName(nom) {
+  return normalizeKeyPart(nom || "")
+    .replace(/\b(le|la|les|l|de|du|des|d|cinema|cine|theatre|musee)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function distMetersBetween(a, b) {
+  if (
+    typeof a.latitude !== "number" ||
+    typeof a.longitude !== "number" ||
+    typeof b.latitude !== "number" ||
+    typeof b.longitude !== "number"
+  ) {
+    return null;
+  }
+  return haversineKm(a.latitude, a.longitude, b.latitude, b.longitude) * 1000;
+}
+
+function areCultureCompatible(a, b) {
+  if (a.refMuseofile && b.refMuseofile && a.refMuseofile === b.refMuseofile) {
+    return true;
+  }
+  if (
+    a.idService?.startsWith("cnc:") &&
+    b.idService?.startsWith("cnc:") &&
+    a.idService === b.idService
+  ) {
+    return true;
+  }
+  if (a.codeInsee !== b.codeInsee || a.type !== b.type) return false;
+
+  const distM = distMetersBetween(a, b);
+  const coreA = coreCultureName(a.nom);
+  const coreB = coreCultureName(b.nom);
+
+  // 1. Même nom cœur + proximité GPS (<= 80 m) ou absence de GPS
+  if (coreA && coreA === coreB && (distM === null || distM <= 80)) {
+    return true;
+  }
+
+  // 2. Même emplacement exact (<= 30 m) même si l'intitulé diffère entre sources
+  if (distM !== null && distM <= 30) {
+    return true;
+  }
+
+  return false;
+}
+
 function mergeCultureRecords(base, incoming) {
   const mergedSources = [...(base.sources || [])];
   for (const s of incoming.sources || []) {
@@ -948,7 +997,9 @@ export async function collectCulture(deptCode, communesBase) {
       ? await loadLocalCultureFallback(cleanDept, communesBase, communesByCode)
       : [];
 
-  const dedupeMap = new Map();
+  const directItems = [];
+  const indexByExactKey = new Map();
+
   for (const item of [
     ...basilicItems,
     ...museofileItems,
@@ -957,28 +1008,36 @@ export async function collectCulture(deptCode, communesBase) {
     ...osmItems,
     ...fallbackItems,
   ]) {
-    const coreNom = normalizeKeyPart(item.nom)
-      .replace(/\b(le|la|les|l|de|du|des|d|cinema|cine|theatre)\b/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    const officialKey = item.refMuseofile
+    const exactKey = item.refMuseofile
       ? `museofile:${item.refMuseofile}`
-      : item.idService.startsWith("cnc:")
+      : item.idService?.startsWith("cnc:")
         ? item.idService
-        : `culture|${item.codeInsee}|${item.type}|${coreNom || normalizeKeyPart(item.nom)}`;
+        : item.siret
+          ? `siret:${item.siret}`
+          : item.osmId
+            ? `osm:${item.osmId}`
+            : `exact:${item.codeInsee}|${item.type}|${coreCultureName(item.nom) || normalizeKeyPart(item.nom)}`;
 
-    if (dedupeMap.has(officialKey)) {
-      dedupeMap.set(
-        officialKey,
-        mergeCultureRecords(dedupeMap.get(officialKey), item)
-      );
-    } else {
-      dedupeMap.set(officialKey, item);
+    if (indexByExactKey.has(exactKey)) {
+      const idx = indexByExactKey.get(exactKey);
+      directItems[idx] = mergeCultureRecords(directItems[idx], item);
+      continue;
     }
+
+    const matchIdx = directItems.findIndex((existing) =>
+      areCultureCompatible(existing, item)
+    );
+    if (matchIdx >= 0) {
+      directItems[matchIdx] = mergeCultureRecords(directItems[matchIdx], item);
+      indexByExactKey.set(exactKey, matchIdx);
+      continue;
+    }
+
+    const idx = directItems.length;
+    directItems.push(item);
+    indexByExactKey.set(exactKey, idx);
   }
 
-  const directItems = Array.from(dedupeMap.values());
   const byInsee = new Map();
 
   for (const commune of communesBase) {
