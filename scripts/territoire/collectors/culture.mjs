@@ -1104,11 +1104,8 @@ export async function collectCulture(deptCode, communesBase) {
     }
   }
 
-  const hangest = byInsee.get("80415") || [];
   console.log(
-    `[CULTURE-DEBUG] basilic=${basilicItems.length} museofile=${museofileItems.length} cnc=${cncItems.length} sirene=${sireneItems.length} osm=${osmItems.length} fallback=${fallbackItems.length} directs=${directItems.length} communes=${byInsee.size} hangest=${hangest.length} (${hangest
-      .map((x) => `${x.type}:${x.nom}`)
-      .join(" | ")})`
+    `[Culture] basilic=${basilicItems.length} museofile=${museofileItems.length} cnc=${cncItems.length} sirene=${sireneItems.length} osm=${osmItems.length} fallback=${fallbackItems.length} directs=${directItems.length} communes=${byInsee.size}`
   );
 
   return byInsee;
