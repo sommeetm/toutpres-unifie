@@ -1,5 +1,11 @@
 import { fetchWithRetry } from "./io.mjs";
 
+function getCommuneCode(c) {
+  return String(c?.code || c?.codeInsee || c?.insee || "")
+    .trim()
+    .toUpperCase();
+}
+
 export function haversineKm(lat1, lon1, lat2, lon2) {
   if (
     typeof lat1 !== "number" ||
@@ -54,7 +60,11 @@ export async function resolveCommuneByCoords(
     return null;
   }
 
-  const byCode = new Map((communesBase || []).map((c) => [c.code, c]));
+  const byCode = new Map(
+    (communesBase || [])
+      .map((c) => [getCommuneCode(c), c])
+      .filter(([k]) => Boolean(k))
+  );
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
   if (!cache.has(key)) {
@@ -73,7 +83,9 @@ export async function resolveCommuneByCoords(
           }
         );
         const list = await res.json();
-        return Array.isArray(list) && list[0]?.code ? String(list[0].code) : null;
+        return Array.isArray(list) && list[0]?.code
+          ? String(list[0].code).trim().toUpperCase()
+          : null;
       } catch {
         return null;
       }
