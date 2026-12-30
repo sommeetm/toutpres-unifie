@@ -28,10 +28,12 @@ export function formatPhoneFr(raw) {
   if (!raw) return "";
   const digits = String(raw).replace(/\D/g, "");
   let national = digits;
-  if (digits.startsWith("33") && digits.length === 11) {
+  if (digits.startsWith("0033") && digits.length === 13) {
+    national = "0" + digits.slice(4);
+  } else if (digits.startsWith("33") && digits.length === 11) {
     national = "0" + digits.slice(2);
   }
-  if (national.length === 10) {
+  if (national.length === 10 && national.startsWith("0")) {
     return national.match(/.{1,2}/g).join(" ");
   }
   return cleanText(raw);
@@ -243,6 +245,20 @@ export function isClosedOsmTags(tags = {}) {
       tags["was:shop"] ||
       tags["disused:amenity"] ||
       tags["abandoned:amenity"] ||
+      tags["demolished:amenity"] ||
+      tags["was:amenity"] ||
+      tags["disused:railway"] ||
+      tags["abandoned:railway"] ||
+      tags["demolished:railway"] ||
+      tags["was:railway"] ||
+      tags["disused:tourism"] ||
+      tags["abandoned:tourism"] ||
+      tags["demolished:tourism"] ||
+      tags["was:tourism"] ||
+      tags["disused:leisure"] ||
+      tags["abandoned:leisure"] ||
+      tags["demolished:leisure"] ||
+      tags["was:leisure"] ||
       tags.disused === "yes" ||
       tags.abandoned === "yes" ||
       tags.closed === "yes" ||
