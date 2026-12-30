@@ -175,7 +175,9 @@ function formatErrorMessage(err) {
 }
 
 function getCommuneCode(c) {
-  return cleanText(c?.code || c?.codeInsee || c?.code_commune || c?.insee || "");
+  return cleanText(
+    c?.code || c?.codeInsee || c?.code_commune || c?.insee || ""
+  ).toUpperCase();
 }
 
 function isUniteLegaleActive(ent) {
@@ -284,17 +286,18 @@ function resolveCommune(
   communesBase,
   communesByCode
 ) {
-  const cleanInsee = cleanText(codeInsee || "");
+  const cleanInsee = cleanText(codeInsee || "").toUpperCase();
   if (cleanInsee && communesByCode.has(cleanInsee)) {
     return communesByCode.get(cleanInsee);
   }
-  const cleanCp = cleanText(postcode || "");
+  const cleanCp = cleanText(postcode || "").toUpperCase();
   const normCity = normalizeKeyPart(city || "");
   if (cleanCp) {
     const matches = communesBase.filter(
       (c) =>
-        c.codePostal === cleanCp ||
-        (Array.isArray(c.codesPostaux) && c.codesPostaux.includes(cleanCp))
+        String(c.codePostal || "").toUpperCase() === cleanCp ||
+        (Array.isArray(c.codesPostaux) &&
+          c.codesPostaux.some((cp) => String(cp || "").toUpperCase() === cleanCp))
     );
     if (matches.length === 1) return matches[0];
     if (matches.length > 1) {
@@ -724,6 +727,45 @@ function normalizeNameToken(cfg, nom) {
   return tokens.slice(0, 2).join("-") || normalizeKeyPart(nom || "");
 }
 
+function distMetersBetween(a, b) {
+  if (
+    typeof a.latitude !== "number" ||
+    typeof a.longitude !== "number" ||
+    typeof b.latitude !== "number" ||
+    typeof b.longitude !== "number"
+  ) {
+    return null;
+  }
+  return haversineKm(a.latitude, a.longitude, b.latitude, b.longitude) * 1000;
+}
+
+function areMobiliteCompatible(cfg, a, b) {
+  if (a.codeInsee !== b.codeInsee || a.type !== b.type) return false;
+
+  const distM = distMetersBetween(a, b);
+  const normA = normalizeKeyPart(a.nom || "");
+  const normB = normalizeKeyPart(b.nom || "");
+
+  // 1. Même nom exact + proximité GPS (<= 80 m)
+  if (normA && normA === normB && (distM === null || distM <= 80)) {
+    return true;
+  }
+
+  // 2. Même emplacement exact (<= 30 m) même si l'enseigne OSM diffère de la raison sociale SIRENE
+  if (distM !== null && distM <= 30) {
+    return true;
+  }
+
+  // 3. Nom proche (2 premiers tokens significatifs) + proximité GPS (<= 80 m)
+  const tokA = normalizeNameToken(cfg, a.nom);
+  const tokB = normalizeNameToken(cfg, b.nom);
+  if (tokA && tokB && tokA === tokB && distM !== null && distM <= 80) {
+    return true;
+  }
+
+  return false;
+}
+
 function mergeMobilite(base, incoming) {
   const mergedSources = [...(base.sources || [])];
   for (const s of incoming.sources || []) {
@@ -776,33 +818,38 @@ export async function collectMobilite(deptCode, communesBase) {
   const sireneItems = await withLastGood(cfg, "sirene", cleanDept, sireneFresh);
   const osmItems = await withLastGood(cfg, "osm", cleanDept, osmFresh);
 
-  const dedupeMap = new Map();
-  const fuzzyIndex = new Map();
+  const directItems = [];
+  const indexByExactKey = new Map();
 
   for (const item of [...sireneItems, ...osmItems]) {
     const siret = cleanText(item.siret || "");
-    const strictKey = siret
-      ? `mobilite|${item.codeInsee}|siret:${siret}`
-      : `mobilite|${item.codeInsee}|${item.type}|${normalizeKeyPart(item.nom)}`;
-    const fuzzyKey = `fuzzy|${item.codeInsee}|${item.type}|${normalizeNameToken(cfg, item.nom)}`;
+    const osmId = cleanText(item.osmId || "");
+    const exactKey = siret
+      ? `siret:${siret}`
+      : osmId
+        ? `osm:${osmId}`
+        : `exact:${item.codeInsee}|${item.type}|${normalizeKeyPart(item.nom)}`;
 
-    const existingFuzzyKey = fuzzyIndex.get(fuzzyKey);
-    const targetKey =
-      existingFuzzyKey && dedupeMap.has(existingFuzzyKey)
-        ? existingFuzzyKey
-        : strictKey;
-
-    if (dedupeMap.has(targetKey)) {
-      dedupeMap.set(targetKey, mergeMobilite(dedupeMap.get(targetKey), item));
-    } else {
-      dedupeMap.set(targetKey, item);
-      if (!fuzzyIndex.has(fuzzyKey)) {
-        fuzzyIndex.set(fuzzyKey, targetKey);
-      }
+    if (indexByExactKey.has(exactKey)) {
+      const idx = indexByExactKey.get(exactKey);
+      directItems[idx] = mergeMobilite(directItems[idx], item);
+      continue;
     }
+
+    const matchIdx = directItems.findIndex((existing) =>
+      areMobiliteCompatible(cfg, existing, item)
+    );
+    if (matchIdx >= 0) {
+      directItems[matchIdx] = mergeMobilite(directItems[matchIdx], item);
+      indexByExactKey.set(exactKey, matchIdx);
+      continue;
+    }
+
+    const idx = directItems.length;
+    directItems.push(item);
+    indexByExactKey.set(exactKey, idx);
   }
 
-  const directItems = Array.from(dedupeMap.values());
   const byInsee = new Map();
 
   for (const commune of communesBase) {
