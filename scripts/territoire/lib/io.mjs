@@ -213,25 +213,26 @@ export async function fetchTextWithRetry(
 }
 
 export async function fetchTerritoireBase(deptCode) {
+  const cleanDept = cleanText(deptCode).toUpperCase();
   const [deptInfo, rawCommunes] = await Promise.all([
     fetchWithRetry(
       `https://geo.api.gouv.fr/departements/${encodeURIComponent(
-        deptCode
+        cleanDept
       )}?fields=nom,code`,
       {
-        label: `API Géo (dept ${deptCode})`,
+        label: `API Géo (dept ${cleanDept})`,
         cacheNamespace: "geo-dept",
         cacheMaxAgeMs: 7 * 24 * 3600 * 1000,
       }
     )
       .then((r) => r.json())
-      .catch(() => ({ code: deptCode, nom: `Département ${deptCode}` })),
+      .catch(() => ({ code: cleanDept, nom: `Département ${cleanDept}` })),
     fetchWithRetry(
       `https://geo.api.gouv.fr/departements/${encodeURIComponent(
-        deptCode
+        cleanDept
       )}/communes?fields=nom,code,codesPostaux,population,centre,epci&format=json`,
       {
-        label: `API Géo (communes ${deptCode})`,
+        label: `API Géo (communes ${cleanDept})`,
         cacheNamespace: "geo-communes",
         cacheMaxAgeMs: 7 * 24 * 3600 * 1000,
       }
@@ -240,7 +241,7 @@ export async function fetchTerritoireBase(deptCode) {
 
   if (!Array.isArray(rawCommunes) || rawCommunes.length === 0) {
     throw new Error(
-      `API Géo : aucune commune reçue pour le département ${deptCode}`
+      `API Géo : aucune commune reçue pour le département ${cleanDept}`
     );
   }
 
@@ -248,18 +249,19 @@ export async function fetchTerritoireBase(deptCode) {
   const groupementsByInsee = new Map();
 
   const communesBase = rawCommunes.map((c) => {
+    const code = cleanText(c.code).toUpperCase();
     const lon = c.centre?.coordinates?.[0] ?? null;
     const lat = c.centre?.coordinates?.[1] ?? null;
     const codesPostaux =
       Array.isArray(c.codesPostaux) && c.codesPostaux.length > 0
         ? c.codesPostaux
-        : [`${deptCode}000`];
+        : [`${cleanDept}000`];
 
     const epciCode = cleanText(c.epci?.code || "");
     const epciNom = cleanText(c.epci?.nom || "");
 
     if (epciCode) {
-      const existingGroupements = groupementsByInsee.get(c.code) || [];
+      const existingGroupements = groupementsByInsee.get(code) || [];
       if (
         !existingGroupements.some(
           (g) =>
@@ -273,7 +275,7 @@ export async function fetchTerritoireBase(deptCode) {
           nature: "EPCI",
           competences: [],
         });
-        groupementsByInsee.set(c.code, existingGroupements);
+        groupementsByInsee.set(code, existingGroupements);
       }
 
       if (!epcisCatalog.has(epciCode)) {
@@ -281,34 +283,40 @@ export async function fetchTerritoireBase(deptCode) {
           code: epciCode,
           nom: epciNom,
           nature: "EPCI",
-          communesMembresInsee: [c.code],
+          communesMembresInsee: [code],
           competences: [],
           servicesIntercommunaux: [],
         });
       } else {
         const entry = epcisCatalog.get(epciCode);
         if (!entry.nom && epciNom) entry.nom = epciNom;
-        if (!entry.communesMembresInsee.includes(c.code)) {
-          entry.communesMembresInsee.push(c.code);
+        if (!entry.communesMembresInsee.includes(code)) {
+          entry.communesMembresInsee.push(code);
         }
       }
     }
 
     return {
-      code: c.code,
+      code,
       nom: cleanText(c.nom),
       codePostal: codesPostaux[0],
       codesPostaux,
       epciCode,
       epciNom,
-      groupements: groupementsByInsee.get(c.code) || [],
+      groupements: groupementsByInsee.get(code) || [],
       population: c.population || 0,
       lat: typeof lat === "number" ? Number(lat.toFixed(5)) : null,
       lon: typeof lon === "number" ? Number(lon.toFixed(5)) : null,
     };
   });
 
-  return { deptInfo, communesBase, epcisCatalog };
+  return {
+    deptInfo: deptInfo
+      ? { ...deptInfo, code: cleanText(deptInfo.code || cleanDept).toUpperCase() }
+      : { code: cleanDept, nom: `Département ${cleanDept}` },
+    communesBase,
+    epcisCatalog,
+  };
 }
 
 export async function writeJsonAtomic(targetPath, payload) {
