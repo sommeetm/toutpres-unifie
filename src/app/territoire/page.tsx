@@ -578,7 +578,15 @@ function isPersonLikeTitle(raw?: string | null): boolean {
 function formatCleanAddress(raw?: string | null): string {
   if (!raw) return "";
   const trimmed = String(raw).trim();
-  if (!trimmed) return "";
+  if (
+    !trimmed ||
+    trimmed === '""' ||
+    trimmed === "''" ||
+    trimmed === "[]" ||
+    trimmed === "{}"
+  ) {
+    return "";
+  }
 
   if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
     try {
@@ -606,12 +614,13 @@ function formatCleanAddress(raw?: string | null): string {
       if (formatted) {
         return formatted.replace(/\s+/g, " ").trim();
       }
+      return "";
     } catch {
-      // ignore
+      return "";
     }
   }
 
-  return trimmed.replace(/\s+/g, " ").trim();
+  return trimmed.replace(/^"+|"+$/g, "").replace(/\s+/g, " ").trim();
 }
 
 function buildServiceHaystack(srv: ServiceItem, cleanAddress: string): string {
@@ -669,7 +678,27 @@ function formatPhoneEntry(
   raw?: string | null
 ): { display: string; href: string } | null {
   if (!raw) return null;
-  const cleaned = String(raw).replace(/^tel:/i, "").trim();
+  let cleaned = String(raw).replace(/^tel:/i, "").trim();
+  if (!cleaned) return null;
+
+  if (cleaned.startsWith("[") || cleaned.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(cleaned);
+      const first = Array.isArray(parsed) ? parsed[0] : parsed;
+      if (typeof first === "string") {
+        cleaned = first.trim();
+      } else if (first && typeof first.valeur === "string") {
+        cleaned = first.valeur.trim();
+      } else {
+        cleaned = "";
+      }
+    } catch {
+      const match = cleaned.match(/"valeur"\s*:\s*"([^"]+)"/);
+      cleaned = match?.[1]?.trim() || "";
+    }
+  }
+
+  cleaned = cleaned.replace(/^"+|"+$/g, "").trim();
   const href = cleaned.replace(/[^+\d]/g, "");
   if (href.length < 4) return null;
   return { display: cleaned, href };
