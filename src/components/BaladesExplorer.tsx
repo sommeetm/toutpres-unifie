@@ -791,7 +791,7 @@ export default function BaladesExplorer({
         <div className="flex items-center gap-2">
           <label className="relative flex-1 min-w-0">
             <span className="sr-only">
-              Rechercher une balade, un lieu ou une commune
+              Rechercher un lieu, un parc, un zoo, une balade ou une commune
             </span>
             <Search
               size={18}
@@ -802,7 +802,7 @@ export default function BaladesExplorer({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher un sentier, un site, une commune..."
+              placeholder="Lieu, parc, zoo, balade, ville..."
               className="min-h-11 w-full rounded-full border border-line bg-sable pl-10 pr-4 text-small text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
             />
           </label>
@@ -813,14 +813,14 @@ export default function BaladesExplorer({
             aria-expanded={filtersOpen}
             className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-small font-display font-bold transition cursor-pointer ${
               filtersOpen || activeFiltersCount > 0
-                ? "border-primary bg-primary-tint text-primary"
-                : "border-line bg-surface text-ink hover:bg-sable"
+                ? "border-primary bg-primary text-white"
+                : "border-primary/40 bg-primary-tint text-primary hover:bg-primary/15"
             }`}
           >
             <SlidersHorizontal size={16} aria-hidden />
             <span>Filtres</span>
             {activeFiltersCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-extrabold text-white">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-extrabold text-primary">
                 {activeFiltersCount}
               </span>
             )}
@@ -922,6 +922,54 @@ export default function BaladesExplorer({
           </div>
         )}
 
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              setTypeFiltre("tous");
+              setCategorieFiltre("toutes");
+            }}
+            className={`min-h-9 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
+              typeFiltre === "tous"
+                ? "bg-primary text-white"
+                : "bg-sable text-ink hover:bg-line/50"
+            }`}
+          >
+            Tout ({counts.total})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTypeFiltre("balade");
+              setCategorieFiltre("toutes");
+            }}
+            className={`flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
+              typeFiltre === "balade"
+                ? "bg-territoire text-white"
+                : "bg-territoire-tint text-territoire"
+            }`}
+          >
+            <Compass size={14} aria-hidden />
+            Balades ({counts.balades})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTypeFiltre("patrimoine");
+              setCategorieFiltre("toutes");
+              if (modeFiltre === "eau") setModeFiltre("tous");
+            }}
+            className={`flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
+              typeFiltre === "patrimoine"
+                ? "bg-balades text-white"
+                : "bg-balades-tint text-balades"
+            }`}
+          >
+            <Landmark size={14} aria-hidden />
+            Patrimoine ({counts.patrimoine})
+          </button>
+        </div>
+
         {filtersOpen && (
           <div className="mt-3 space-y-2.5 border-t border-line pt-3">
             {availableDepts.length > 1 && (
@@ -961,54 +1009,6 @@ export default function BaladesExplorer({
             )}
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setTypeFiltre("tous");
-                  setCategorieFiltre("toutes");
-                }}
-                className={`min-h-9 rounded-control px-3 text-xs font-bold cursor-pointer ${
-                  typeFiltre === "tous"
-                    ? "bg-primary text-white"
-                    : "bg-sable text-ink hover:bg-line/50"
-                }`}
-              >
-                Tout ({counts.total})
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTypeFiltre("balade");
-                  setCategorieFiltre("toutes");
-                }}
-                className={`flex min-h-9 items-center gap-1 rounded-control px-3 text-xs font-bold cursor-pointer ${
-                  typeFiltre === "balade"
-                    ? "bg-territoire text-white"
-                    : "bg-territoire-tint text-territoire"
-                }`}
-              >
-                <Compass size={14} aria-hidden />
-                Balades ({counts.balades})
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTypeFiltre("patrimoine");
-                  setCategorieFiltre("toutes");
-                  if (modeFiltre === "eau") setModeFiltre("tous");
-                }}
-                className={`flex min-h-9 items-center gap-1 rounded-control px-3 text-xs font-bold cursor-pointer ${
-                  typeFiltre === "patrimoine"
-                    ? "bg-balades text-white"
-                    : "bg-balades-tint text-balades"
-                }`}
-              >
-                <Landmark size={14} aria-hidden />
-                Patrimoine ({counts.patrimoine})
-              </button>
-
-              <span className="mx-1 hidden h-4 w-px bg-line sm:inline-block" />
-
               <button
                 type="button"
                 onClick={() =>
