@@ -81,6 +81,7 @@ export default function BottomNav({
 
   return (
     <nav
+      id="bottom-nav-bar"
       aria-label="Navigation Tout près"
       className={`fixed inset-x-0 bottom-0 z-50 flex justify-around rounded-t-card border-t px-1.5 pt-2 shadow-card pb-[max(0.5rem,env(safe-area-inset-bottom))] ${
         nuit ? "bg-nuit-surface border-white/15" : "bg-surface border-line"
