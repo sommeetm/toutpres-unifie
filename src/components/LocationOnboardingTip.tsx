@@ -212,56 +212,58 @@ export function LocationOnboardingTip({
             style={{
               bottom: window.innerHeight - bottomRect.top + 16,
             }}
-            className="absolute left-1/2 -translate-x-1/2 w-[min(340px,calc(100vw-32px))] pointer-events-auto animate-bounce-once"
+            className="absolute inset-x-4 flex justify-center pointer-events-none"
           >
-            <div className="relative rounded-card bg-white border border-line shadow-xl p-4 space-y-3">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-9 h-9 rounded-full bg-primary-tint text-primary flex items-center justify-center shrink-0">
-                    <Compass className="w-5 h-5" aria-hidden />
-                  </span>
-                  <div>
-                    <span className="block text-[11px] font-display font-bold text-ink-soft">
-                      Étape 2 sur 2
+            <div className="relative w-full max-w-[340px] pointer-events-auto animate-bounce-once">
+              <div className="relative rounded-card bg-white border border-line shadow-xl p-4 space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-full bg-primary-tint text-primary flex items-center justify-center shrink-0">
+                      <Compass className="w-5 h-5" aria-hidden />
                     </span>
-                    <h3 className="font-display text-[15px] font-extrabold text-ink leading-tight">
-                      Tout à portée de main
-                    </h3>
+                    <div>
+                      <span className="block text-[11px] font-display font-bold text-ink-soft">
+                        Étape 2 sur 2
+                      </span>
+                      <h3 className="font-display text-[15px] font-extrabold text-ink leading-tight">
+                        Tout à portée de main
+                      </h3>
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={finish}
+                    aria-label="Fermer le guide"
+                    className="min-h-8 min-w-8 rounded-full flex items-center justify-center text-ink-soft hover:bg-sable cursor-pointer"
+                  >
+                    <X className="w-4 h-4" aria-hidden />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={finish}
-                  aria-label="Fermer le guide"
-                  className="min-h-8 min-w-8 rounded-full flex items-center justify-center text-ink-soft hover:bg-sable cursor-pointer"
-                >
-                  <X className="w-4 h-4" aria-hidden />
-                </button>
+
+                <p className="text-small text-ink-soft leading-relaxed">
+                  Utilisez la barre en bas de l&apos;écran pour passer en un geste
+                  de l&apos;<strong className="text-ink">Accueil</strong> aux{" "}
+                  <strong className="text-ink">Services</strong>,{" "}
+                  <strong className="text-ink">Balades</strong>,{" "}
+                  <strong className="text-ink">Agenda</strong> et{" "}
+                  <strong className="text-ink">Météo</strong>.
+                </p>
+
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={finish}
+                    className="min-h-10 px-4 rounded-full bg-primary text-white text-small font-display font-bold hover:brightness-110 transition cursor-pointer"
+                  >
+                    C&apos;est compris !
+                  </button>
+                </div>
+
+                <div
+                  className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-b border-r border-line rotate-45"
+                  aria-hidden
+                />
               </div>
-
-              <p className="text-small text-ink-soft leading-relaxed">
-                Utilisez la barre en bas de l&apos;écran pour passer en un geste
-                de l&apos;<strong className="text-ink">Accueil</strong> aux{" "}
-                <strong className="text-ink">Services</strong>,{" "}
-                <strong className="text-ink">Balades</strong>,{" "}
-                <strong className="text-ink">Agenda</strong> et{" "}
-                <strong className="text-ink">Météo</strong>.
-              </p>
-
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={finish}
-                  className="min-h-10 px-4 rounded-full bg-primary text-white text-small font-display font-bold hover:brightness-110 transition cursor-pointer"
-                >
-                  C&apos;est compris !
-                </button>
-              </div>
-
-              <div
-                className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-b border-r border-line rotate-45"
-                aria-hidden
-              />
             </div>
           </div>
         </>
