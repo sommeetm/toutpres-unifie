@@ -549,9 +549,30 @@ export default function BaladesExplorer({
     };
   }, [localisation, allItems]);
 
+  // 1. On filtre d'abord par le rayon actif (si position + rayon > 0)
+  const radiusScopedItems = useMemo(() => {
+    const hasCoords =
+      activeLocation.fromCoords &&
+      typeof activeLocation.lat === "number" &&
+      typeof activeLocation.lon === "number";
+
+    if (!hasCoords || rayonKm === 0) return allItems;
+
+    return allItems.filter((it) => {
+      const dist = distanceHaversineKm(
+        activeLocation.lat as number,
+        activeLocation.lon as number,
+        it.lat,
+        it.lon
+      );
+      return dist <= rayonKm;
+    });
+  }, [allItems, activeLocation, rayonKm]);
+
+  // 2. Les départements proposés et leurs compteurs reflètent UNIQUEMENT le rayon actif
   const availableDepts = useMemo(() => {
     const countsByDept = new Map<string, number>();
-    for (const it of allItems) {
+    for (const it of radiusScopedItems) {
       const dept = it.departement || inferDeptFromCommune(it.commune);
       if (!dept || !isHdfDept(dept)) continue;
       countsByDept.set(dept, (countsByDept.get(dept) || 0) + 1);
@@ -562,14 +583,25 @@ export default function BaladesExplorer({
       label: DEPT_LABELS[code],
       count: countsByDept.get(code) || 0,
     })).filter((d) => d.count > 0);
-  }, [allItems]);
+  }, [radiusScopedItems]);
 
+  // 3. Si le département sélectionné n'existe plus dans le nouveau rayon, on repasse sur "tous"
+  useEffect(() => {
+    if (
+      deptFiltre !== "tous" &&
+      !availableDepts.some((d) => d.code === deptFiltre)
+    ) {
+      setDeptFiltre("tous");
+    }
+  }, [availableDepts, deptFiltre]);
+
+  // 4. deptScopedItems part désormais de radiusScopedItems (et non plus de allItems)
   const deptScopedItems = useMemo(() => {
-    if (deptFiltre === "tous") return allItems;
-    return allItems.filter(
+    if (deptFiltre === "tous") return radiusScopedItems;
+    return radiusScopedItems.filter(
       (it) => (it.departement || inferDeptFromCommune(it.commune)) === deptFiltre
     );
-  }, [allItems, deptFiltre]);
+  }, [radiusScopedItems, deptFiltre]);
 
   const counts = useMemo(() => {
     let balades = 0;
@@ -659,14 +691,6 @@ export default function BaladesExplorer({
         }
         if (categorieFiltre !== "toutes" && item.categorie !== categorieFiltre)
           return false;
-        if (
-          hasCoords &&
-          rayonKm > 0 &&
-          "distanceFromUserKm" in item &&
-          typeof item.distanceFromUserKm === "number"
-        ) {
-          if (item.distanceFromUserKm > rayonKm) return false;
-        }
         if (!q) return true;
         return (
           item.titre.toLowerCase().includes(q) ||
@@ -702,7 +726,6 @@ export default function BaladesExplorer({
     pmrOnly,
     categorieFiltre,
     activeLocation,
-    rayonKm,
   ]);
 
   useEffect(() => {
@@ -915,7 +938,7 @@ export default function BaladesExplorer({
                       : "bg-sable text-ink border border-line hover:bg-line/40"
                   }`}
                 >
-                  Tous dépts ({allItems.length})
+                  Tous dépts ({radiusScopedItems.length})
                 </button>
                 {availableDepts.map((d) => (
                   <button
