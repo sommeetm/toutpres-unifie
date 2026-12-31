@@ -51,11 +51,22 @@ interface GeoCommuneApiItem {
   centre?: { coordinates?: [number, number] };
 }
 
+interface OpenMeteoCurrentResponse {
+  current?: {
+    wind_gusts_10m?: number;
+    wind_speed_10m?: number;
+    weather_code?: number;
+    time?: string;
+  };
+}
+
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const DISMISSED_STORAGE_KEY = "toutpres_dismissed_notifs_v1";
 const GEO_API_BASE = "https://geo.api.gouv.fr";
 const MIN_MOVE_DISTANCE_KM = 0.35; // Rafraîchit au-delà de ~350 m
 const GEO_WATCH_DEBOUNCE_MS = 2500;
+const WIND_VIGILANCE_KMH = 60;
+const WIND_ALERT_KMH = 80;
 
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
@@ -106,6 +117,37 @@ function formatTitreBandeau(titre: string, isDefaultLoc: boolean): string {
   );
 }
 
+function describeBadWeatherCode(code?: number): {
+  label: string;
+  severity: "vigilance" | "alerte";
+} | null {
+  if (typeof code !== "number") return null;
+  // Orages (95, 96, 99)
+  if ([95, 96, 99].includes(code)) {
+    return {
+      label: code === 95 ? "Orage signalé" : "Orage avec grêle signalé",
+      severity: "alerte",
+    };
+  }
+  // Fortes pluies / averses soutenues (65, 82)
+  if ([65, 82].includes(code)) {
+    return { label: "Fortes précipitations", severity: "vigilance" };
+  }
+  // Pluie verglaçante (66, 67)
+  if ([66, 67].includes(code)) {
+    return { label: "Pluie verglaçante", severity: "alerte" };
+  }
+  // Fortes chutes de neige (75, 86)
+  if ([75, 86].includes(code)) {
+    return { label: "Fortes chutes de neige", severity: "vigilance" };
+  }
+  // Brouillard givrant (48)
+  if (code === 48) {
+    return { label: "Brouillard givrant", severity: "vigilance" };
+  }
+  return null;
+}
+
 function getBriqueIcon(brique: PortalNotification["source_brique"]) {
   switch (brique) {
     case "agenda":
@@ -146,6 +188,9 @@ export default function AppHeader({
   const [searchValue, setSearchValue] = useState("");
   const [bellOpen, setBellOpen] = useState(false);
   const [notifications, setNotifications] = useState<PortalNotification[]>([]);
+  const [localWeatherAlerts, setLocalWeatherAlerts] = useState<
+    PortalNotification[]
+  >([]);
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
   const [loadingNotifs, setLoadingNotifs] = useState(false);
 
@@ -278,7 +323,13 @@ export default function AppHeader({
       }
       reverseAbortRef.current?.abort();
     };
-  }, [isGpsLoc, gpsWatchActive, localisation.lat, localisation.lon, syncCommuneFromCoords]);
+  }, [
+    isGpsLoc,
+    gpsWatchActive,
+    localisation.lat,
+    localisation.lon,
+    syncCommuneFromCoords,
+  ]);
 
   useEffect(() => {
     try {
@@ -341,6 +392,117 @@ export default function AppHeader({
       window.clearInterval(interval);
     };
   }, []);
+
+  // Surveillance météo locale (rafales et conditions dégradées)
+  useEffect(() => {
+    const { lat, lon, commune, departement } = localisation;
+    if (
+      typeof lat !== "number" ||
+      typeof lon !== "number" ||
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lon)
+    ) {
+      setLocalWeatherAlerts([]);
+      return;
+    }
+
+    let active = true;
+    const controller = new AbortController();
+
+    async function checkLocalWeather() {
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(
+          lat
+        )}&longitude=${encodeURIComponent(
+          lon
+        )}&current=wind_speed_10m,wind_gusts_10m,weather_code&wind_speed_unit=kmh&timezone=Europe%2FParis`;
+
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok || !active) return;
+
+        const data = (await res.json()) as OpenMeteoCurrentResponse;
+        const current = data.current;
+        if (!current) {
+          if (active) setLocalWeatherAlerts([]);
+          return;
+        }
+
+        const gusts = Math.round(current.wind_gusts_10m ?? 0);
+        const wind = Math.round(current.wind_speed_10m ?? 0);
+        const badWeather = describeBadWeatherCode(current.weather_code);
+        const nowIso = new Date().toISOString();
+        const hourBucket = nowIso.slice(0, 13);
+        const safeCommuneKey = commune
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-");
+
+        const nextAlerts: PortalNotification[] = [];
+
+        if (gusts >= WIND_VIGILANCE_KMH) {
+          const isSevere = gusts >= WIND_ALERT_KMH;
+          nextAlerts.push({
+            id: `local-weather-wind-${safeCommuneKey}-${hourBucket}`,
+            kind: "weather_alert",
+            severity: isSevere ? "alerte" : "vigilance",
+            title: isSevere
+              ? `Fortes rafales à ${commune}`
+              : `Vigilance rafales près de ${commune}`,
+            body: `Rafales mesurées jusqu'à ${gusts} km/h (vent moyen ${wind} km/h)${
+              departement ? ` sur le secteur (${departement})` : ""
+            }. Prudence lors de vos déplacements et sorties.`,
+            source_brique: "meteo",
+            items_count: null,
+            action_label: "Voir la météo",
+            action_href: "/meteo/",
+            trigger_intro: false,
+            is_active: true,
+            starts_at: nowIso,
+            expires_at: null,
+            created_at: nowIso,
+          });
+        }
+
+        if (badWeather) {
+          nextAlerts.push({
+            id: `local-weather-cond-${safeCommuneKey}-${hourBucket}`,
+            kind: "weather_alert",
+            severity: badWeather.severity,
+            title: `${badWeather.label} — ${commune}`,
+            body: `Conditions météo dégradées détectées sur votre secteur actif (${commune}). Adaptez vos sorties et consultez le point météo.`,
+            source_brique: "meteo",
+            items_count: null,
+            action_label: "Voir la météo",
+            action_href: "/meteo/",
+            trigger_intro: false,
+            is_active: true,
+            starts_at: nowIso,
+            expires_at: null,
+            created_at: nowIso,
+          });
+        }
+
+        if (active) setLocalWeatherAlerts(nextAlerts);
+      } catch {
+        // Ignorer annulations ou erreurs réseau
+      }
+    }
+
+    void checkLocalWeather();
+    const timer = window.setInterval(checkLocalWeather, 10 * 60_000);
+
+    return () => {
+      active = false;
+      controller.abort();
+      window.clearInterval(timer);
+    };
+  }, [
+    localisation.lat,
+    localisation.lon,
+    localisation.commune,
+    localisation.departement,
+  ]);
 
   useEffect(() => {
     const trimmed = communeQuery.trim();
@@ -425,8 +587,10 @@ export default function AppHeader({
     persistDismissed([...dismissedIds, id]);
   }
 
+  const allNotifications = [...localWeatherAlerts, ...notifications];
+
   function handleMarkAllRead() {
-    const allIds = notifications.map((n) => n.id);
+    const allIds = allNotifications.map((n) => n.id);
     const merged = Array.from(new Set([...dismissedIds, ...allIds]));
     persistDismissed(merged);
   }
@@ -449,7 +613,7 @@ export default function AppHeader({
     );
   }
 
-  const unreadCount = notifications.filter(
+  const unreadCount = allNotifications.filter(
     (n) => n.is_active && !dismissedIds.includes(n.id)
   ).length;
 
@@ -530,7 +694,9 @@ export default function AppHeader({
                         {isDefaultLoc
                           ? "Aucune commune sélectionnée (02 · 59 · 60 · 62 · 80)"
                           : `${localisation.commune}${
-                              attacheTerritoriale ? ` — ${attacheTerritoriale}` : ""
+                              attacheTerritoriale
+                                ? ` — ${attacheTerritoriale}`
+                                : ""
                             }${isGpsLoc ? " · GPS actif" : ""}`}
                       </p>
                     </div>
@@ -704,16 +870,16 @@ export default function AppHeader({
                   </div>
 
                   <div className="overflow-y-auto divide-y divide-line p-2 space-y-1.5">
-                    {loadingNotifs && notifications.length === 0 ? (
+                    {loadingNotifs && allNotifications.length === 0 ? (
                       <p className="p-4 text-xs text-ink-soft">
                         Chargement des notifications...
                       </p>
-                    ) : notifications.length === 0 ? (
+                    ) : allNotifications.length === 0 ? (
                       <p className="p-4 text-xs text-ink-soft">
                         Aucune notification active pour l&apos;instant.
                       </p>
                     ) : (
-                      notifications.map((item) => {
+                      allNotifications.map((item) => {
                         const isUnread = !dismissedIds.includes(item.id);
                         const isAlert =
                           item.kind === "weather_alert" ||
@@ -782,7 +948,9 @@ export default function AppHeader({
                               <div className="mt-2 flex items-center justify-end">
                                 <button
                                   type="button"
-                                  onClick={() => handleTriggerNotification(item)}
+                                  onClick={() =>
+                                    handleTriggerNotification(item)
+                                  }
                                   className={`min-h-8 inline-flex items-center gap-1 px-3 py-1 rounded-control bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
                                 >
                                   <span>{item.action_label || "Ouvrir"}</span>
