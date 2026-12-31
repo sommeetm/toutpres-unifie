@@ -2993,8 +2993,6 @@ out center tags;
     searchInputRef.current?.blur();
     requestAnimationFrame(() => {
       scrollToResults();
-      const matched = filterServicesByQuery(baseRankedServices.items, label);
-      readTopTwoServices(matched, label);
     });
   }
 
@@ -3315,20 +3313,13 @@ out center tags;
                   searchInputRef.current?.blur();
                   requestAnimationFrame(() => {
                     scrollToResults();
-                    if (serviceQuery.trim()) {
-                      const matched = filterServicesByQuery(
-                        baseRankedServices.items,
-                        serviceQuery
-                      );
-                      readTopTwoServices(matched, serviceQuery);
-                    }
                   });
                 }
               }}
               autoComplete="off"
               aria-autocomplete="list"
               aria-expanded={showSuggestions}
-              placeholder="Rechercher un métier (kiné, dentiste, mairie...)"
+              placeholder="Rechercher un service (mairie, poste, kiné...)"
               className={`h-12 w-full pl-11 ${
                 serviceQuery ? "pr-20" : "pr-12"
               } rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
@@ -3365,7 +3356,7 @@ out center tags;
             {showSuggestions && (
               <ul
                 role="listbox"
-                aria-label="Suggestions de métiers"
+                aria-label="Suggestions de services"
                 className="absolute z-30 left-0 right-0 mt-1.5 rounded-card bg-surface border border-line shadow-card overflow-hidden divide-y divide-line"
               >
                 {searchSuggestions.map((s) => (
