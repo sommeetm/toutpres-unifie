@@ -491,6 +491,7 @@ export default function AppHeader({
           >
             <div className="relative">
               <button
+                id="header-location-btn"
                 type="button"
                 onClick={() => {
                   setLocOpen((prev) => !prev);
