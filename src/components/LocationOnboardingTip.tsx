@@ -168,9 +168,10 @@ export function LocationOnboardingTip({
 
               <p className="text-small text-ink-soft leading-relaxed">
                 Appuyez sur cette icône en haut pour{" "}
-                <strong className="text-ink">choisir votre commune</strong> et
-                afficher instantanément les services, l&apos;agenda, les balades
-                et la météo près de chez vous.
+                <strong className="text-ink">vous géolocaliser</strong> ou{" "}
+                <strong className="text-ink">renseigner votre commune</strong>,
+                et afficher instantanément les services, l&apos;agenda, les
+                balades et la météo près de chez vous.
               </p>
 
               <div className="flex items-center justify-between gap-2">
