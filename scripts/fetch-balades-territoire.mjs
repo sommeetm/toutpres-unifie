@@ -516,21 +516,41 @@ async function wikipediaImages(items) {
   }
 }
 
-const STOP = new Set('de du des la le les en sur sous aux saint sainte eglise chateau chapelle monument musee maison ancien ancienne'.split(' '));
+const STOP = new Set(
+  'de du des la le les en sur sous aux saint sainte eglise chateau chapelle monument musee maison ancien ancienne parc jardin ferme site espace'.split(' ')
+);
 
 async function commonsImage(item) {
   const commune = item.commune.replace(/ \(.*/, '');
-  const words = norm(item.titre).split(' ').filter((w) => w.length > 2 && !STOP.has(w));
-  if (!words.length) return null;
-  const q = `"${item.titre.replace(/"/g, '')}" ${commune}`;
+  const communeNorm = norm(commune);
+  const allWords = norm(item.titre).split(' ').filter((w) => w.length > 2);
+  const keywords = allWords.filter((w) => !STOP.has(w));
+  const targetWords = keywords.length ? keywords : allWords;
+  if (!targetWords.length) return null;
+
+  // Requête souple sans guillemets stricts pour matcher "Zoo d'Amiens", "Parc de la Hotoie", etc.
+  const q = `${targetWords.slice(0, 4).join(' ')} ${commune}`;
   const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search'
-    + `&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=${WIDTH}&gsrsearch=${encodeURIComponent(q)}`;
+    + `&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=${WIDTH}&gsrsearch=${encodeURIComponent(q)}`;
   const res = await attempt('Commons', () => cached(url, { gap: 350, retries: 0, timeout: 15000 }), null);
-  const hit = arr(res?.query?.pages).sort((a, b) => a.index - b.index).find((p) => {
-    const n = norm(p.title);
-    return PHOTO_RE.test(p.title) && words.every((w) => n.includes(w)) && n.includes(norm(commune));
-  });
-  return hit?.imageinfo?.[0]?.thumburl || null;
+
+  const candidates = arr(res?.query?.pages)
+    .filter((p) => PHOTO_RE.test(p.title))
+    .map((p) => {
+      const n = norm(p.title);
+      const info = p.imageinfo?.[0];
+      const matchesCommune = n.includes(communeNorm) ? 1 : 0;
+      const matchedWords = targetWords.filter((w) => n.includes(w)).length;
+      const isLandscape = info?.width && info?.height && info.width >= info.height ? 1 : 0;
+      const isPlanOrDoc = /plan|carte|map|logo|blason|armoiries|affiche|ticket|pdf|panneau/.test(n) ? -2 : 0;
+      const score = matchedWords * 3 + matchesCommune * 4 + isLandscape + isPlanOrDoc;
+      return { p, info, matchedWords, matchesCommune, score };
+    })
+    // On accepte si la commune + au moins 1 mot-clé fort matchent, OU au moins 2 mots-clés forts
+    .filter((c) => c.info?.thumburl && ((c.matchesCommune && c.matchedWords >= 1) || c.matchedWords >= 2))
+    .sort((a, b) => b.score - a.score || (a.p.index ?? 99) - (b.p.index ?? 99));
+
+  return candidates[0]?.info?.thumburl || null;
 }
 
 /* ───────────────────────── Sources multi-départements ───────────────────────── */
