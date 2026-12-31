@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
 import { useLocalisation } from "@/lib/useLocalisation";
+import { LocationOnboardingTip } from "@/components/LocationOnboardingTip";
 
 const UNIVERS_STYLES: Record<
   BriqueItem["accentColor"],
@@ -180,6 +181,8 @@ export default function PortailHomePage() {
           </div>
         </section>
       </div>
+
+      <LocationOnboardingTip targetId="header-location-btn" />
     </div>
   );
 }
