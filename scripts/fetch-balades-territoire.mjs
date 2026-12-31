@@ -55,10 +55,20 @@ const CAT = {
   velo: 'Itinéraire vélo, VTT & voie verte',
   eau: "Balade nautique & sur l'eau",
   nature: 'Site naturel & réserve',
-  loisirs: 'Parc, zoo & lieu de loisirs',
+  parc: 'Parc & jardin',
+  zoo: 'Zoo, aquarium & ferme pédagogique',
+  loisirs: 'Parc de loisirs & attractions',
 };
 const CAT_ORDER = Object.values(CAT);
-const BALADE = new Set([CAT.rando, CAT.velo, CAT.eau, CAT.nature, CAT.loisirs]);
+const BALADE = new Set([
+  CAT.rando,
+  CAT.velo,
+  CAT.eau,
+  CAT.nature,
+  CAT.parc,
+  CAT.zoo,
+  CAT.loisirs,
+]);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const arr = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
@@ -444,8 +454,10 @@ function placeCategory(title, hint = '') {
   if (/memorial|memoire|remembrance|necropole|monument aux morts|cimetiere (militaire|britannique|allemand|francais|australien|chinois)|military/.test(h)) return CAT.memoire;
   if (/viewpoint|pointofview|belvedere|point de vue/.test(h)) return CAT.vue;
   if (/museum|musee|historial|centre d interpretation|culturalsite theater|maison de jules verne/.test(h)) return CAT.musee;
-  if (/zoo|zooparc|aquarium|ferme pedagogique|ferme animaliere|parc animalier|parc de loisirs|parc d attractions|amusementpark|themepark|waterpark|labyrinthe|accrobranche|animalpark/.test(h)) return CAT.loisirs;
-  if (/naturalheritage|nature reserve|reserve naturelle|marais|parkandgarden|botanicalgarden|jardin botanique|arboretum|parc ornithologique|jardin|parc|baie de|foret/.test(h)) return CAT.nature;
+  if (/zoo|zooparc|aquarium|ferme pedagogique|ferme animaliere|parc animalier|animalpark/.test(h)) return CAT.zoo;
+  if (/parc de loisirs|parc d attractions|amusementpark|themepark|waterpark|labyrinthe|accrobranche/.test(h)) return CAT.loisirs;
+  if (/parkandgarden|botanicalgarden|jardin botanique|arboretum|parc ornithologique|jardin|parc\b/.test(h)) return CAT.parc;
+  if (/naturalheritage|nature reserve|reserve naturelle|marais|baie de|foret/.test(h)) return CAT.nature;
   return CAT.chateau;
 }
 
@@ -698,8 +710,10 @@ async function fromOverpass() {
     ['route_rando', `relation["route"~"^(hiking|foot|walking)$"]["name"]${b};out center tags 300;`],
     ['route', `relation["route"~"^(bicycle|mtb|canoe)$"]["name"]${b};out center tags 200;`],
     ['rando_way', `way["highway"~"^(path|footway|track)$"]["name"]["foot"~"^(yes|designated)$"]${b};out center tags 300;`],
-    ['nature', `nwr["leisure"~"^(nature_reserve|park|garden)$"]["name"]${b};out center tags 300;`],
-    ['loisirs', `nwr["tourism"~"^(zoo|aquarium|theme_park)$"]["name"]${b};out center tags 200;`],
+    ['nature', `nwr["leisure"="nature_reserve"]["name"]${b};out center tags 200;`],
+    ['parc', `nwr["leisure"~"^(park|garden)$"]["name"]${b};out center tags 300;`],
+    ['zoo', `nwr["tourism"~"^(zoo|aquarium)$"]["name"]${b};out center tags 150;`],
+    ['loisirs', `nwr["tourism"="theme_park"]["name"]${b};out center tags 150;`],
     ['vue', `node["tourism"="viewpoint"]["name"]${b};out tags center 200;`],
   ];
 
@@ -745,15 +759,19 @@ async function fromOverpass() {
             ? routeCategory(`${t.route} ${titre}`)
             : kind === 'vue'
               ? CAT.vue
-              : kind === 'loisirs'
-                ? CAT.loisirs
-                : CAT.nature,
+              : kind === 'zoo'
+                ? CAT.zoo
+                : kind === 'loisirs'
+                  ? CAT.loisirs
+                  : kind === 'parc'
+                    ? CAT.parc
+                    : CAT.nature,
         short: clean(t['description:fr'] || t.description),
         longueurKm: parseFloat(t.distance) || null,
         pmr,
         pmrNote,
         sources: ['OpenStreetMap'],
-        rank: isRandoRel ? 65 : kind === 'loisirs' ? 70 : 55,
+        rank: isRandoRel ? 65 : (kind === 'zoo' || kind === 'loisirs') ? 70 : 55,
       });
     }
   }
