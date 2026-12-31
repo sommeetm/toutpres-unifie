@@ -897,28 +897,30 @@ export default function BaladesExplorer({
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <button
             type="button"
+            aria-pressed={typeFiltre === "tous"}
             onClick={() => {
               setTypeFiltre("tous");
               setCategorieFiltre("toutes");
             }}
             className={`min-h-9 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
               typeFiltre === "tous"
-                ? "bg-primary text-white"
-                : "bg-sable text-ink hover:bg-line/50"
+                ? "bg-primary text-white shadow-xs ring-2 ring-primary/20"
+                : "border border-line bg-sable text-ink-soft hover:bg-line/50 hover:text-ink"
             }`}
           >
             Tout ({counts.total})
           </button>
           <button
             type="button"
+            aria-pressed={typeFiltre === "balade"}
             onClick={() => {
               setTypeFiltre("balade");
               setCategorieFiltre("toutes");
             }}
             className={`flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
               typeFiltre === "balade"
-                ? "bg-territoire text-white"
-                : "bg-territoire-tint text-territoire"
+                ? "bg-territoire text-white shadow-xs ring-2 ring-territoire/25"
+                : "border border-line bg-sable text-ink-soft hover:bg-line/50 hover:text-ink"
             }`}
           >
             <Compass size={14} aria-hidden />
@@ -926,6 +928,7 @@ export default function BaladesExplorer({
           </button>
           <button
             type="button"
+            aria-pressed={typeFiltre === "patrimoine"}
             onClick={() => {
               setTypeFiltre("patrimoine");
               setCategorieFiltre("toutes");
@@ -933,8 +936,8 @@ export default function BaladesExplorer({
             }}
             className={`flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-bold transition cursor-pointer ${
               typeFiltre === "patrimoine"
-                ? "bg-balades text-white"
-                : "bg-balades-tint text-balades"
+                ? "bg-balades text-white shadow-xs ring-2 ring-balades/25"
+                : "border border-line bg-sable text-ink-soft hover:bg-line/50 hover:text-ink"
             }`}
           >
             <Landmark size={14} aria-hidden />
