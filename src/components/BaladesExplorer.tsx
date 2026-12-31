@@ -788,51 +788,23 @@ export default function BaladesExplorer({
   return (
     <div className="space-y-4">
       <section className="rounded-card border border-line bg-surface p-3.5 shadow-card sm:p-4">
-        <div className="flex items-center gap-2">
-          <label className="relative flex-1 min-w-0">
-            <span className="sr-only">
-              Rechercher un lieu, un parc, un zoo, une balade ou une commune
-            </span>
-            <Search
-              size={18}
-              aria-hidden
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-soft"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Lieu, parc, zoo, balade, ville..."
-              className="min-h-11 w-full rounded-full border border-line bg-sable pl-10 pr-4 text-small text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
-            />
-          </label>
-
-          <button
-            type="button"
-            onClick={() => setFiltersOpen((prev) => !prev)}
-            aria-expanded={filtersOpen}
-            className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-small font-display font-bold transition cursor-pointer ${
-              filtersOpen || activeFiltersCount > 0
-                ? "border-primary bg-primary text-white"
-                : "border-primary/40 bg-primary-tint text-primary hover:bg-primary/15"
-            }`}
-          >
-            <SlidersHorizontal size={16} aria-hidden />
-            <span>Filtres</span>
-            {activeFiltersCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-extrabold text-primary">
-                {activeFiltersCount}
-              </span>
-            )}
-            <ChevronDown
-              size={16}
-              aria-hidden
-              className={`transition-transform duration-200 ${
-                filtersOpen ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-        </div>
+        <label className="relative block w-full">
+          <span className="sr-only">
+            Rechercher un lieu, un parc, un zoo, une balade ou une commune
+          </span>
+          <Search
+            size={18}
+            aria-hidden
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-soft"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Rechercher un lieu, parc, zoo, balade, ville..."
+            className="min-h-11 w-full rounded-full border border-line bg-sable pl-10 pr-4 text-small text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
+          />
+        </label>
 
         {activeLocation.hasLocation ? (
           <div className="mt-2.5 space-y-2.5 rounded-control bg-primary-tint px-3.5 py-3 text-xs sm:text-small text-primary">
@@ -967,6 +939,32 @@ export default function BaladesExplorer({
           >
             <Landmark size={14} aria-hidden />
             Patrimoine ({counts.patrimoine})
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((prev) => !prev)}
+            aria-expanded={filtersOpen}
+            className={`ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-display font-bold transition cursor-pointer ${
+              filtersOpen || activeFiltersCount > 0
+                ? "border-primary bg-primary text-white"
+                : "border-primary/40 bg-primary-tint text-primary hover:bg-primary/15"
+            }`}
+          >
+            <SlidersHorizontal size={14} aria-hidden />
+            <span>{filtersOpen ? "Moins de filtres" : "Plus de filtres"}</span>
+            {activeFiltersCount > 0 && (
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-extrabold text-primary">
+                {activeFiltersCount}
+              </span>
+            )}
+            <ChevronDown
+              size={14}
+              aria-hidden
+              className={`transition-transform duration-200 ${
+                filtersOpen ? "rotate-180" : ""
+              }`}
+            />
           </button>
         </div>
 
