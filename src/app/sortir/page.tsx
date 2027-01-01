@@ -63,7 +63,7 @@ interface CategoryFamily {
 }
 
 type DateFilterType = "all" | "today" | "tomorrow" | "weekend" | "week" | "month";
-type SortModeType = "proximity" | "date";
+type SortModeType = "date" | "proximity";
 type RadiusFilterType = "all" | "15" | "30" | "60";
 type TariffDisplayKind = "price" | "info" | "none";
 
@@ -75,8 +75,6 @@ interface TariffBadgeData {
 const LONG_EVENT_THRESHOLD_DAYS = 30;
 const INITIAL_VISIBLE_COUNT = 24;
 const LOAD_MORE_STEP = 24;
-const NEARBY_SPOTLIGHT_RADIUS_KM = 25;
-const NEARBY_SPOTLIGHT_MAX_ITEMS = 6;
 const MISSING_COORD_PENALTY_KM = 80;
 const TIME_WEIGHT_KM_PER_DAY = 1.5;
 const LONG_EVENT_PENALTY_KM = 20;
@@ -563,11 +561,9 @@ export default function SortirAgendaPage() {
     (localisation?.source === "manuel" || localisation?.source === "gps");
 
   useEffect(() => {
-    if (hasAnchorCoords) {
-      setSortMode("proximity");
-    } else {
-      setSortMode("date");
+    if (!hasAnchorCoords) {
       setRadiusFilter("all");
+      setSortMode("date");
     }
   }, [hasAnchorCoords, localisation?.source, localisation?.commune]);
 
@@ -884,41 +880,6 @@ export default function SortirAgendaPage() {
     distanceByEventId,
   ]);
 
-  const showNearbySpotlight =
-    hasAnchorCoords &&
-    selectedDept === "all" &&
-    !selectedCommune &&
-    !searchQuery.trim() &&
-    radiusFilter === "all" &&
-    selectedCategory === "all" &&
-    dateFilter === "all";
-
-  const nearbySpotlightEvents = useMemo(() => {
-    if (!showNearbySpotlight) return [];
-    const todayStr = getLocalIsoDate();
-
-    return events
-      .filter((ev) => {
-        const dist = distanceByEventId.get(ev.id);
-        return typeof dist === "number" && dist <= NEARBY_SPOTLIGHT_RADIUS_KM;
-      })
-      .sort((a, b) => {
-        const scoreA = getProximityAndTimeScore(
-          a,
-          distanceByEventId.get(a.id),
-          todayStr
-        );
-        const scoreB = getProximityAndTimeScore(
-          b,
-          distanceByEventId.get(b.id),
-          todayStr
-        );
-        if (Math.abs(scoreA - scoreB) > 0.5) return scoreA - scoreB;
-        return compareByDateFallback(a, b);
-      })
-      .slice(0, NEARBY_SPOTLIGHT_MAX_ITEMS);
-  }, [showNearbySpotlight, events, distanceByEventId]);
-
   const visibleEvents = useMemo(
     () => filteredEvents.slice(0, visibleCount),
     [filteredEvents, visibleCount]
@@ -963,7 +924,7 @@ export default function SortirAgendaPage() {
     setSelectedCategory("all");
     setDateFilter("all");
     setRadiusFilter("all");
-    setSortMode(hasAnchorCoords ? "proximity" : "date");
+    setSortMode("date");
     setVisibleCount(INITIAL_VISIBLE_COUNT);
   };
 
@@ -991,11 +952,11 @@ export default function SortirAgendaPage() {
       parts.push(`à ${selectedCommune}`);
     } else if (selectedDept !== "all" && DEPT_NAMES[selectedDept]) {
       parts.push(`dans le ${selectedDept} (${DEPT_NAMES[selectedDept]})`);
-    } else if (hasAnchorCoords && sortMode === "proximity") {
+    } else if (hasAnchorCoords) {
       parts.push(
         radiusFilter !== "all"
           ? `≤ ${radiusFilter} km autour de ${locationLabel}`
-          : `proches & imminents autour de ${locationLabel}`
+          : `autour de ${locationLabel}`
       );
     }
     if (dateFilter !== "all") parts.push(dateFilterLabels[dateFilter]);
@@ -1007,7 +968,6 @@ export default function SortirAgendaPage() {
     selectedDept,
     hasAnchorCoords,
     locationLabel,
-    sortMode,
     radiusFilter,
     dateFilter,
     searchQuery,
@@ -1247,49 +1207,6 @@ export default function SortirAgendaPage() {
       </section>
 
       <div className="max-w-6xl mx-auto px-4 mt-4 space-y-9">
-        {!loading && !errorMsg && nearbySpotlightEvents.length > 0 && (
-          <section aria-labelledby="nearby-spotlight-heading">
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-3.5">
-              <div className="flex items-center gap-2 flex-wrap">
-                <Navigation className="w-5 h-5 text-primary" aria-hidden />
-                <h2
-                  id="nearby-spotlight-heading"
-                  className="font-display text-h2 font-extrabold text-ink"
-                >
-                  Près de {locationLabel} et bientôt
-                </h2>
-                <span className="text-xs font-semibold text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
-                  ≤ {NEARBY_SPOTLIGHT_RADIUS_KM} km
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setRadiusFilter("30");
-                  eventsSectionRef.current?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  });
-                }}
-                className="text-small font-display font-bold text-primary hover:text-ink transition cursor-pointer"
-              >
-                Filtrer ≤ 30 km →
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {nearbySpotlightEvents.map((ev) => (
-                <EventCard
-                  key={`nearby-${ev.id}`}
-                  event={ev}
-                  distanceKm={distanceByEventId.get(ev.id)}
-                />
-              ))}
-            </div>
-          </section>
-        )}
-
         <section ref={eventsSectionRef} className="scroll-mt-20">
           <div className="flex items-center justify-between flex-wrap gap-2 mb-3.5">
             <div className="flex items-center flex-wrap gap-2">
@@ -1336,12 +1253,12 @@ export default function SortirAgendaPage() {
                 onChange={(e) => setSortMode(e.target.value as SortModeType)}
                 className="min-h-10 px-3 py-1.5 rounded-control bg-surface border border-line text-small text-ink focus:outline-none focus:border-primary"
               >
+                <option value="date">Plus proches dates</option>
                 {hasAnchorCoords && (
                   <option value="proximity">
                     Plus proches &amp; dates ({locationLabel})
                   </option>
                 )}
-                <option value="date">Plus proches dates</option>
               </select>
             </div>
           </div>
