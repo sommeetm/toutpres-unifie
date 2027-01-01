@@ -169,16 +169,19 @@ function buildLocalWeatherAlert(
 
   if (!severity || reasons.length === 0) return null;
 
-  const todayKey = new Date().toISOString().slice(0, 10);
+  // Créneau de 3 heures : la notification réapparaît toutes les 3h si les conditions persistent
+  const now = new Date();
+  const todayKey = now.toISOString().slice(0, 10);
+  const slot3h = Math.floor(now.getHours() / 3);
   const communeSlug = commune
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-");
-  const nowIso = new Date().toISOString();
+  const nowIso = now.toISOString();
 
   return {
-    id: `local-weather-${severity}-${todayKey}-${communeSlug}`,
+    id: `local-weather-${severity}-${todayKey}-s${slot3h}-${communeSlug}`,
     kind: "weather_alert",
     severity,
     title:
@@ -785,11 +788,22 @@ export default function AppHeader({
                     : "Notifications"
                 }
                 aria-expanded={bellOpen}
-                className={`relative min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 inline-flex items-center justify-center rounded-control bg-white/12 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer ${focusClass}`}
+                className={`relative min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 inline-flex items-center justify-center rounded-control text-white border transition cursor-pointer ${
+                  unreadCount > 0
+                    ? "bg-white/20 border-amber ring-2 ring-amber/70 shadow-[0_0_12px_rgba(245,158,11,0.85),0_0_24px_rgba(245,158,11,0.45)] animate-pulse"
+                    : "bg-white/12 hover:bg-white/20 border-white/20"
+                } ${focusClass}`}
               >
-                <Bell className="w-4 h-4 lg:w-5 lg:h-5" aria-hidden />
+                <Bell
+                  className={`w-4 h-4 lg:w-5 lg:h-5 ${
+                    unreadCount > 0
+                      ? "text-amber-tint drop-shadow-[0_0_6px_rgba(251,191,36,0.9)]"
+                      : ""
+                  }`}
+                  aria-hidden
+                />
                 {unreadCount > 0 && (
-                  <span className="-top-1 -right-1 absolute min-w-5 h-5 px-1 rounded-full bg-amber text-white text-[11px] font-display font-extrabold inline-flex items-center justify-center shadow-xs">
+                  <span className="-top-1.5 -right-1.5 absolute min-w-5 h-5 px-1 rounded-full bg-amber text-white text-[11px] font-display font-extrabold inline-flex items-center justify-center ring-2 ring-white/80 shadow-xs">
                     {unreadCount > 9 ? "9+" : unreadCount}
                   </span>
                 )}
