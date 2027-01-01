@@ -144,10 +144,10 @@ function buildLocalWeatherAlert(
   let severity: "vigilance" | "alerte" | null = null;
   const reasons: string[] = [];
 
-  if (gusts >= 70) {
+  if (gusts >= 60) {
     severity = "alerte";
-    reasons.push(`très fortes rafales (${gusts} km/h)`);
-  } else if (gusts >= 50 || wind >= 35) {
+    reasons.push(`fortes rafales (${gusts} km/h)`);
+  } else if (gusts >= 45 || wind >= 35) {
     severity = "vigilance";
     reasons.push(`rafales soutenues (${gusts} km/h, vent moyen ${wind} km/h)`);
   }
@@ -254,7 +254,8 @@ export default function AppHeader({
   const activeWeatherModal =
     modalsStorageLoaded &&
     weatherAlert &&
-    weatherAlert.severity === "alerte" &&
+    (weatherAlert.severity === "alerte" ||
+      weatherAlert.severity === "vigilance") &&
     !dismissedModalIds.includes(weatherAlert.id)
       ? weatherAlert
       : null;
@@ -1041,7 +1042,7 @@ export default function AppHeader({
         </div>
       </header>
 
-      {/* Modale d'alerte météo critique */}
+      {/* Modale d'alerte ou de vigilance météo */}
       {activeWeatherModal && (
         <div
           role="alertdialog"
@@ -1058,7 +1059,9 @@ export default function AppHeader({
                 </span>
                 <div className="min-w-0">
                   <p className="text-[11px] font-display font-bold uppercase tracking-wider text-white/90">
-                    Conditions météo critiques
+                    {activeWeatherModal.severity === "alerte"
+                      ? "Conditions météo critiques"
+                      : "Vigilance météo"}
                   </p>
                   <h2
                     id="weather-alert-modal-title"
