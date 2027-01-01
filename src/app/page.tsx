@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -18,28 +19,33 @@ const UNIVERS_STYLES: Record<
   {
     card: string;
     iconBox: string;
-    ctaButton: string;
+    badge: string;
+    subtext: string;
   }
 > = {
   sea: {
-    card: "bg-agenda-tint/70 border-amber/50 hover:border-amber",
-    iconBox: "bg-amber text-white border-amber-ink/15",
-    ctaButton: "bg-amber text-white hover:brightness-95",
+    card: "bg-gradient-to-br from-amber via-[#F97316] to-[#EA580C] text-white shadow-[0_10px_24px_-6px_rgba(234,88,12,0.45)]",
+    iconBox: "bg-white/20 backdrop-blur-sm text-white border-white/25",
+    badge: "bg-white/20 text-white",
+    subtext: "text-white/90",
   },
   lagoon: {
-    card: "bg-meteo-tint/75 border-meteo/40 hover:border-meteo",
-    iconBox: "bg-meteo text-white border-meteo/20",
-    ctaButton: "bg-meteo text-white hover:brightness-95",
+    card: "bg-gradient-to-br from-[#0EA5E9] via-meteo to-[#0369A1] text-white shadow-[0_10px_24px_-6px_rgba(2,132,199,0.45)]",
+    iconBox: "bg-white/20 backdrop-blur-sm text-white border-white/25",
+    badge: "bg-white/20 text-white",
+    subtext: "text-white/90",
   },
   marsh: {
-    card: "bg-territoire-tint/75 border-territoire/40 hover:border-territoire",
-    iconBox: "bg-territoire text-white border-territoire/20",
-    ctaButton: "bg-territoire text-white hover:brightness-95",
+    card: "bg-gradient-to-br from-[#10B981] via-territoire to-[#047857] text-white shadow-[0_10px_24px_-6px_rgba(5,150,105,0.45)]",
+    iconBox: "bg-white/20 backdrop-blur-sm text-white border-white/25",
+    badge: "bg-white/20 text-white",
+    subtext: "text-white/90",
   },
   amber: {
-    card: "bg-balades-tint/75 border-balades/40 hover:border-balades",
-    iconBox: "bg-balades text-white border-balades/20",
-    ctaButton: "bg-balades text-white hover:brightness-95",
+    card: "bg-gradient-to-br from-[#8B5CF6] via-balades to-[#6D28D9] text-white shadow-[0_10px_24px_-6px_rgba(124,58,237,0.45)]",
+    iconBox: "bg-white/20 backdrop-blur-sm text-white border-white/25",
+    badge: "bg-white/20 text-white",
+    subtext: "text-white/90",
   },
 };
 
@@ -65,8 +71,69 @@ function BriqueIcon({
   }
 }
 
+function getWeatherLabel(code?: number): string {
+  if (typeof code !== "number") return "";
+  if (code === 0) return "Ciel dégagé";
+  if ([1, 2].includes(code)) return "Éclaircies";
+  if (code === 3) return "Couvert";
+  if ([45, 48].includes(code)) return "Brouillard";
+  if ([51, 53, 55, 56, 57].includes(code)) return "Bruine";
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return "Pluie";
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return "Neige";
+  if ([95, 96, 99].includes(code)) return "Orage";
+  return "";
+}
+
 export default function PortailHomePage() {
   const { localisation, attacheTerritoriale } = useLocalisation();
+  const [liveWeather, setLiveWeather] = useState<{
+    temp: number;
+    label: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (
+      typeof localisation?.lat !== "number" ||
+      typeof localisation?.lon !== "number" ||
+      !Number.isFinite(localisation.lat) ||
+      !Number.isFinite(localisation.lon)
+    ) {
+      setLiveWeather(null);
+      return;
+    }
+
+    let active = true;
+    const lat = localisation.lat;
+    const lon = localisation.lon;
+
+    async function fetchMiniWeather() {
+      try {
+        const res = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(
+            lat
+          )}&longitude=${encodeURIComponent(
+            lon
+          )}&current=temperature_2m,weather_code&timezone=Europe%2FParis`
+        );
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!active || !json?.current) return;
+
+        const temp = Math.round(json.current.temperature_2m);
+        const label = getWeatherLabel(json.current.weather_code);
+        if (Number.isFinite(temp)) {
+          setLiveWeather({ temp, label });
+        }
+      } catch {
+        // Ignorer en cas d'erreur réseau
+      }
+    }
+
+    void fetchMiniWeather();
+    return () => {
+      active = false;
+    };
+  }, [localisation?.lat, localisation?.lon]);
 
   const briqueHrefs = new Set(
     BRIQUES.map((b) => b.href.replace(/\/+$/, "").toLowerCase())
@@ -83,37 +150,52 @@ export default function PortailHomePage() {
 
   return (
     <div className="bg-sable text-ink">
-      <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 pt-3.5 pb-4 lg:py-6 space-y-3.5 lg:space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-line bg-surface px-4 py-2.5 shadow-card">
-          <div className="flex items-center gap-2 text-xs sm:text-small">
-            <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
-            <span className="font-display font-extrabold text-ink">
-              Autour de {localisation.commune}
-            </span>
-            {attacheTerritoriale && (
-              <span className="text-ink-soft">• {attacheTerritoriale}</span>
-            )}
+      <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 pt-4 pb-6 lg:py-8 space-y-4 lg:space-y-6">
+        {/* Carte de bienvenue dynamique avec météo en un coup d'œil */}
+        <section className="rounded-card bg-surface px-4 py-4 sm:px-6 sm:py-5 shadow-card flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-ink leading-tight">
+              Bonjour à {localisation.commune} !
+            </h1>
+            <p className="mt-1 flex items-center gap-1.5 text-small text-ink-soft">
+              <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
+              <span className="truncate">
+                {attacheTerritoriale || "Hauts-de-France"}
+              </span>
+            </p>
           </div>
-          <span className="text-[11px] font-display font-bold text-ink-soft">
-            Données chargées selon votre position
-          </span>
-        </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+          {liveWeather && (
+            <Link
+              href="/meteo/"
+              className={`inline-flex items-center gap-2.5 rounded-2xl bg-meteo-tint px-3.5 py-2 text-meteo hover:brightness-95 transition shrink-0 ${focusClass}`}
+            >
+              <CloudSun className="w-6 h-6 shrink-0" aria-hidden />
+              <div className="leading-tight">
+                <span className="block font-display text-base font-extrabold tabular-nums">
+                  {liveWeather.temp}°C
+                </span>
+                {liveWeather.label && (
+                  <span className="block text-[11px] font-semibold">
+                    {liveWeather.label}
+                  </span>
+                )}
+              </div>
+            </Link>
+          )}
+        </section>
+
+        {/* Grille Bento des 4 briques (toute la carte est cliquable) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-6">
           {BRIQUES.map((brique) => {
             const style = UNIVERS_STYLES[brique.accentColor];
             const isActive = brique.status === "active";
 
-            return (
-              <article
-                key={brique.id}
-                className={`rounded-card border p-3.5 sm:p-5 lg:p-6 shadow-card flex flex-col justify-between transition ${
-                  style.card
-                } ${!isActive ? "opacity-75" : ""}`}
-              >
-                <div>
+            const cardContent = (
+              <>
+                <div className="flex items-start justify-between gap-2">
                   <div
-                    className={`w-10 h-10 lg:w-12 lg:h-12 rounded-control border flex items-center justify-center shrink-0 shadow-xs ${style.iconBox}`}
+                    className={`w-11 h-11 lg:w-12 lg:h-12 rounded-2xl border flex items-center justify-center shrink-0 ${style.iconBox}`}
                   >
                     <BriqueIcon
                       name={brique.iconName}
@@ -121,48 +203,79 @@ export default function PortailHomePage() {
                     />
                   </div>
 
-                  <h2 className="font-display text-[15px] sm:text-[17px] lg:text-[19px] leading-snug font-extrabold text-ink mt-2.5 lg:mt-4">
-                    {brique.title}
-                  </h2>
-                </div>
-
-                <div className="mt-3 lg:mt-5">
                   {isActive ? (
-                    <Link
-                      href={brique.href}
-                      className={`w-full min-h-9 lg:min-h-11 inline-flex items-center justify-center gap-1.5 px-3 lg:px-4 py-1.5 lg:py-2.5 rounded-control text-xs lg:text-sm font-display font-extrabold shadow-xs transition ${style.ctaButton} ${focusClass}`}
-                    >
-                      <span>Ouvrir</span>
-                      <ArrowUpRight
-                        className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0"
-                        aria-hidden
-                      />
-                    </Link>
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="w-4 h-4" aria-hidden />
+                    </span>
                   ) : (
-                    <span className="block text-center text-xs lg:text-sm font-display font-bold text-ink-soft py-1.5 lg:py-2.5">
-                      Bientôt disponible
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-display font-bold uppercase ${style.badge}`}
+                    >
+                      Bientôt
                     </span>
                   )}
                 </div>
-              </article>
+
+                <div className="mt-5 lg:mt-7">
+                  <h2 className="font-display text-[16px] sm:text-[18px] lg:text-[20px] leading-tight font-extrabold tracking-tight text-white">
+                    {brique.title}
+                  </h2>
+                  {brique.accentColor === "lagoon" && liveWeather ? (
+                    <p
+                      className={`mt-1 text-xs sm:text-small font-semibold tabular-nums ${style.subtext}`}
+                    >
+                      {liveWeather.temp}°C
+                      {liveWeather.label ? ` • ${liveWeather.label}` : ""}
+                    </p>
+                  ) : (
+                    <p
+                      className={`mt-1 text-xs sm:text-small font-medium line-clamp-1 ${style.subtext}`}
+                    >
+                      Découvrir →
+                    </p>
+                  )}
+                </div>
+              </>
+            );
+
+            if (isActive) {
+              return (
+                <Link
+                  key={brique.id}
+                  href={brique.href}
+                  className={`group rounded-card p-4 sm:p-5 lg:p-6 flex flex-col justify-between min-h-[148px] sm:min-h-[164px] transition-all duration-200 hover:-translate-y-1 active:scale-[0.98] ${style.card} ${focusClass}`}
+                >
+                  {cardContent}
+                </Link>
+              );
+            }
+
+            return (
+              <div
+                key={brique.id}
+                className={`rounded-card p-4 sm:p-5 lg:p-6 flex flex-col justify-between min-h-[148px] sm:min-h-[164px] opacity-70 ${style.card}`}
+              >
+                {cardContent}
+              </div>
             );
           })}
         </div>
 
-        <section className="rounded-card border border-line bg-surface p-3.5 sm:p-4 lg:p-5 shadow-card">
-          <p className="text-[11px] lg:text-xs font-display font-extrabold uppercase tracking-wider text-ink-soft mb-2.5 lg:mb-3.5">
+        {/* Accès rapides en pills lumineuses */}
+        <section className="rounded-card bg-surface p-4 sm:p-5 shadow-card">
+          <p className="text-[11px] lg:text-xs font-display font-extrabold uppercase tracking-wider text-ink-soft mb-3">
             Accès rapides
           </p>
-          <div className="flex flex-wrap gap-2 lg:gap-3">
+          <div className="flex flex-wrap gap-2 lg:gap-2.5">
             {quickTiles.map((tile, idx) => (
               <Link
                 key={`${tile.href}-${idx}`}
                 href={tile.href}
-                className={`min-h-8 lg:min-h-10 inline-flex items-center gap-1.5 px-3 lg:px-4 py-1 lg:py-2 rounded-full border border-line bg-sable text-xs lg:text-sm font-display font-bold text-ink hover:border-primary hover:bg-primary-tint/50 transition ${focusClass}`}
+                className={`min-h-9 lg:min-h-10 inline-flex items-center gap-1.5 px-3.5 lg:px-4 py-1.5 rounded-full bg-sable text-xs lg:text-sm font-display font-bold text-ink hover:bg-primary-tint hover:text-primary transition ${focusClass}`}
               >
                 <span>{tile.label}</span>
                 <ArrowUpRight
-                  className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 text-primary"
+                  className="w-3.5 h-3.5 shrink-0 text-primary"
                   aria-hidden
                 />
               </Link>
@@ -170,12 +283,9 @@ export default function PortailHomePage() {
 
             <Link
               href="/balades/?generer-idee=1"
-              className={`min-h-8 lg:min-h-10 inline-flex items-center gap-1.5 px-3 lg:px-4 py-1 lg:py-2 rounded-full border border-balades/40 bg-balades-tint/60 text-xs lg:text-sm font-display font-bold text-ink hover:border-balades hover:bg-balades-tint transition ${focusClass}`}
+              className={`min-h-9 lg:min-h-10 inline-flex items-center gap-1.5 px-3.5 lg:px-4 py-1.5 rounded-full bg-balades-tint text-xs lg:text-sm font-display font-bold text-balades hover:brightness-95 transition ${focusClass}`}
             >
-              <Sparkles
-                className="w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 text-balades"
-                aria-hidden
-              />
+              <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden />
               <span>Générer une idée de balade</span>
             </Link>
           </div>
