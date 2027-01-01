@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Calendar,
+  CalendarDays,
   CloudSun,
   Compass,
   MapPin,
@@ -12,6 +13,11 @@ import {
 } from "lucide-react";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
 import { useLocalisation } from "@/lib/useLocalisation";
+import {
+  fetchEphemerideDuJour,
+  getTodayDateLabel,
+  type EphemerideData,
+} from "@/lib/ephemeride";
 import { LocationOnboardingTip } from "@/components/LocationOnboardingTip";
 
 const UNIVERS_STYLES: Record<
@@ -90,6 +96,20 @@ export default function PortailHomePage() {
     temp: number;
     label: string;
   } | null>(null);
+  const [ephemeride, setEphemeride] = useState<EphemerideData>(() => ({
+    dateLabel: getTodayDateLabel(),
+    fete: null,
+  }));
+
+  useEffect(() => {
+    let active = true;
+    void fetchEphemerideDuJour().then((data) => {
+      if (active) setEphemeride(data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (
@@ -151,7 +171,7 @@ export default function PortailHomePage() {
   return (
     <div className="bg-sable text-ink">
       <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 pt-4 pb-6 lg:py-8 space-y-4 lg:space-y-6">
-        {/* Carte de bienvenue dynamique avec météo en un coup d'œil */}
+        {/* Carte de bienvenue dynamique avec météo & éphéméride en un coup d'œil */}
         <section className="rounded-card bg-surface px-4 py-4 sm:px-6 sm:py-5 shadow-card flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-ink leading-tight">
@@ -165,24 +185,42 @@ export default function PortailHomePage() {
             </p>
           </div>
 
-          {liveWeather && (
-            <Link
-              href="/meteo/"
-              className={`inline-flex items-center gap-2.5 rounded-2xl bg-meteo-tint px-3.5 py-2 text-meteo hover:brightness-95 transition shrink-0 ${focusClass}`}
-            >
-              <CloudSun className="w-6 h-6 shrink-0" aria-hidden />
-              <div className="leading-tight">
-                <span className="block font-display text-base font-extrabold tabular-nums">
-                  {liveWeather.temp}°C
+          <div className="flex flex-wrap items-stretch gap-2.5 w-full sm:w-auto">
+            {liveWeather && (
+              <Link
+                href="/meteo/"
+                className={`inline-flex items-center gap-2.5 rounded-2xl bg-meteo-tint px-3.5 py-2 text-meteo hover:brightness-95 transition shrink-0 ${focusClass}`}
+              >
+                <CloudSun className="w-6 h-6 shrink-0" aria-hidden />
+                <div className="leading-tight">
+                  <span className="block font-display text-base font-extrabold tabular-nums">
+                    {liveWeather.temp}°C
+                  </span>
+                  {liveWeather.label && (
+                    <span className="block text-[11px] font-semibold">
+                      {liveWeather.label}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            )}
+
+            <div className="inline-flex min-w-0 flex-1 sm:flex-initial items-center gap-2.5 rounded-2xl bg-sable px-3.5 py-2 text-ink">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-tint text-amber-ink">
+                <CalendarDays className="h-4 w-4" aria-hidden />
+              </span>
+              <div className="min-w-0 leading-tight">
+                <span className="block truncate font-display text-xs font-extrabold text-ink">
+                  {ephemeride.dateLabel}
                 </span>
-                {liveWeather.label && (
-                  <span className="block text-[11px] font-semibold">
-                    {liveWeather.label}
+                {ephemeride.fete && (
+                  <span className="block truncate text-[11px] font-semibold text-ink-soft">
+                    {ephemeride.fete}
                   </span>
                 )}
               </div>
-            </Link>
-          )}
+            </div>
+          </div>
         </section>
 
         {/* Grille Bento des 4 briques (toute la carte est cliquable) */}
