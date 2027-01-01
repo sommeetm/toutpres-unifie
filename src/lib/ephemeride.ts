@@ -3,7 +3,7 @@ export interface EphemerideData {
   fete: string | null;
 }
 
-const CACHE_KEY = "toutpres_ephemeride_v3";
+const CACHE_KEY = "toutpres_ephemeride_v4";
 
 interface CachedEphemeride {
   dateKey: string;
@@ -48,19 +48,16 @@ function extractFrenchName(payload: unknown): string | null {
   if (!payload || typeof payload !== "object") return null;
   const obj = payload as Record<string, unknown>;
 
-  // Format V1: { data: { namedays: { fr: "..." } } }
   const data = obj.data as Record<string, unknown> | undefined;
   const namedays = data?.namedays as Record<string, unknown> | undefined;
   if (typeof namedays?.fr === "string" && namedays.fr.trim()) {
     return namedays.fr.trim();
   }
 
-  // Format V2: { data: { fr: "..." } }
   if (typeof data?.fr === "string" && data.fr.trim()) {
     return data.fr.trim();
   }
 
-  // Format direct: { nameday: { fr: "..." } }
   const nameday = obj.nameday as Record<string, unknown> | undefined;
   if (typeof nameday?.fr === "string" && nameday.fr.trim()) {
     return nameday.fr.trim();
@@ -73,8 +70,9 @@ export async function fetchEphemerideDuJour(): Promise<EphemerideData> {
   const now = new Date();
   const dateLabel = getTodayDateLabel(now);
   const dateKey = getDateKey(now);
+  const day = now.getDate();
+  const month = now.getMonth() + 1;
 
-  // Lecture du cache uniquement si une fête valide a déjà été trouvée aujourd'hui
   if (typeof window !== "undefined") {
     try {
       const raw = window.localStorage.getItem(CACHE_KEY);
@@ -89,9 +87,11 @@ export async function fetchEphemerideDuJour(): Promise<EphemerideData> {
     }
   }
 
+  // On force le fuseau horaire Europe/Paris (ou la date locale exacte) pour éviter le décalage UTC après minuit
   const endpoints = [
-    "https://nameday.abalin.net/api/V2/today?country=fr",
-    "https://nameday.abalin.net/api/V1/today?country=fr",
+    `https://nameday.abalin.net/api/V2/today?country=fr&timezone=Europe/Paris`,
+    `https://nameday.abalin.net/api/V1/today?country=fr&timezone=Europe/Paris`,
+    `https://nameday.abalin.net/api/V2/getdate?day=${day}&month=${month}&country=fr`,
   ];
 
   for (const url of endpoints) {
