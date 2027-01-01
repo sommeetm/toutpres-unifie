@@ -1972,7 +1972,7 @@ export default function WalkGenerator({
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-control bg-primary text-white font-display font-bold text-small shadow-card hover:brightness-110 transition cursor-pointer"
+        className="min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-control bg-gradient-to-r from-balades to-[#6D28D9] text-white font-display font-bold text-small shadow-[0_8px_20px_-6px_rgba(124,58,237,0.45)] hover:brightness-110 transition cursor-pointer"
       >
         <Lightbulb className="w-4 h-4 shrink-0" aria-hidden />
         <span>Générer une idée de balade</span>
@@ -1981,7 +1981,7 @@ export default function WalkGenerator({
       {open && (
         <section
           aria-label="Générateur d'idée de balade"
-          className="rounded-card bg-surface border border-balades/40 p-4 sm:p-6 shadow-card space-y-5"
+          className="rounded-card bg-surface p-5 sm:p-6 shadow-card space-y-5"
         >
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
@@ -1998,7 +1998,7 @@ export default function WalkGenerator({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="min-h-11 px-3.5 py-2 rounded-control bg-sable border border-line text-small font-display font-bold text-ink hover:bg-balades-tint/60 transition cursor-pointer"
+              className="min-h-10 px-4 py-2 rounded-control bg-sable text-small font-display font-bold text-ink hover:bg-balades-tint/70 transition cursor-pointer"
             >
               Fermer
             </button>
@@ -2020,7 +2020,7 @@ export default function WalkGenerator({
               <span className="text-small font-display font-bold text-ink">
                 Mode de déplacement
               </span>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -2028,10 +2028,10 @@ export default function WalkGenerator({
                     setRadiusId("any");
                   }}
                   aria-pressed={mode === "pedestre"}
-                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                  className={`min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
                     mode === "pedestre"
-                      ? "bg-primary text-white shadow-card"
-                      : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
+                      ? "bg-balades text-white shadow-sm"
+                      : "bg-sable text-ink hover:bg-balades-tint/60"
                   }`}
                 >
                   <Footprints className="w-4 h-4 shrink-0" aria-hidden />
@@ -2045,10 +2045,10 @@ export default function WalkGenerator({
                     setRadiusId("any");
                   }}
                   aria-pressed={mode === "velo"}
-                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                  className={`min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
                     mode === "velo"
-                      ? "bg-amber text-ink shadow-card"
-                      : "bg-sable text-ink border border-line hover:bg-amber-tint"
+                      ? "bg-amber text-ink shadow-sm"
+                      : "bg-sable text-ink hover:bg-amber-tint"
                   }`}
                 >
                   <Bike className="w-4 h-4 shrink-0" aria-hidden />
@@ -2062,10 +2062,10 @@ export default function WalkGenerator({
                     setRadiusId("any");
                   }}
                   aria-pressed={mode === "eau"}
-                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                  className={`min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
                     mode === "eau"
-                      ? "bg-[#0E7490] text-white shadow-card"
-                      : "bg-sable text-ink border border-line hover:bg-[#E6F4F8]"
+                      ? "bg-meteo text-white shadow-sm"
+                      : "bg-sable text-ink hover:bg-meteo-tint"
                   }`}
                 >
                   <Waves className="w-4 h-4 shrink-0" aria-hidden />
@@ -2079,7 +2079,7 @@ export default function WalkGenerator({
                 htmlFor="walk-origin-input"
                 className="text-small font-display font-bold text-ink flex items-center gap-1.5"
               >
-                <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                <MapPin className="w-4 h-4 text-balades shrink-0" aria-hidden />
                 <span>Point de départ</span>
               </label>
               <div className="flex items-center gap-2">
@@ -2093,7 +2093,7 @@ export default function WalkGenerator({
                     setOrigin(e.target.value);
                   }}
                   placeholder="Choisir ou saisir une commune..."
-                  className="min-h-12 flex-1 min-w-0 px-3.5 py-2.5 rounded-control bg-sable border border-line text-body text-ink focus:outline-none focus:border-primary"
+                  className="min-h-11 flex-1 min-w-0 px-3.5 py-2 rounded-control bg-sable border border-line/80 text-small font-semibold text-ink focus:bg-surface focus:outline-none focus:border-balades transition"
                 />
                 <button
                   type="button"
@@ -2101,7 +2101,7 @@ export default function WalkGenerator({
                   disabled={geoLoading}
                   title="Autour de ma position"
                   aria-label="Autour de ma position"
-                  className="min-h-12 min-w-12 shrink-0 rounded-control bg-balades-tint text-balades border border-balades/35 flex items-center justify-center hover:brightness-95 transition cursor-pointer"
+                  className="min-h-11 min-w-11 shrink-0 rounded-control bg-balades-tint text-balades flex items-center justify-center hover:brightness-95 transition cursor-pointer"
                 >
                   <LocateFixed className="w-5 h-5" aria-hidden />
                 </button>
@@ -2120,7 +2120,7 @@ export default function WalkGenerator({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
+            <div className="rounded-2xl bg-sable p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="walk-duration-range"
@@ -2129,7 +2129,7 @@ export default function WalkGenerator({
                   <Clock className="w-4 h-4 text-primary shrink-0" aria-hidden />
                   <span>Temps souhaité</span>
                 </label>
-                <span className="px-3 py-1 rounded-full bg-primary text-white text-small font-display font-extrabold shadow-xs">
+                <span className="px-3 py-0.5 rounded-full bg-primary text-white text-xs font-display font-extrabold tabular-nums">
                   {activeDurationPreset.label}
                 </span>
               </div>
@@ -2148,11 +2148,11 @@ export default function WalkGenerator({
                   }}
                   aria-valuetext={activeDurationPreset.label}
                   style={{
-                    background: `linear-gradient(to right, var(--color-primary, #0f5c73) 0%, var(--color-primary, #0f5c73) ${durationPct}%, var(--color-line, #e2ddd2) ${durationPct}%, var(--color-line, #e2ddd2) 100%)`,
+                    background: `linear-gradient(to right, var(--color-primary, #1D4ED8) 0%, var(--color-primary, #1D4ED8) ${durationPct}%, var(--color-line, #E2E8F0) ${durationPct}%, var(--color-line, #E2E8F0) 100%)`,
                   }}
-                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-primary"
+                  className="w-full h-2 rounded-full appearance-none cursor-pointer accent-primary"
                 />
-                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5 tabular-nums">
                   {durationPresets.map((p, i) => (
                     <button
                       key={p.id}
@@ -2171,7 +2171,7 @@ export default function WalkGenerator({
               </div>
             </div>
 
-            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
+            <div className="rounded-2xl bg-sable p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="walk-distance-range"
@@ -2183,7 +2183,7 @@ export default function WalkGenerator({
                   />
                   <span>Rayon autour du départ</span>
                 </label>
-                <span className="px-3 py-1 rounded-full bg-amber text-ink text-small font-display font-extrabold shadow-xs">
+                <span className="px-3 py-0.5 rounded-full bg-amber text-ink text-xs font-display font-extrabold tabular-nums">
                   {activeRadiusPreset.label}
                 </span>
               </div>
@@ -2202,11 +2202,11 @@ export default function WalkGenerator({
                   }}
                   aria-valuetext={activeRadiusPreset.label}
                   style={{
-                    background: `linear-gradient(to right, var(--color-amber, #f59e0b) 0%, var(--color-amber, #f59e0b) ${radiusPct}%, var(--color-line, #e2ddd2) ${radiusPct}%, var(--color-line, #e2ddd2) 100%)`,
+                    background: `linear-gradient(to right, var(--color-amber, #F59E0B) 0%, var(--color-amber, #F59E0B) ${radiusPct}%, var(--color-line, #E2E8F0) ${radiusPct}%, var(--color-line, #E2E8F0) 100%)`,
                   }}
-                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-amber"
+                  className="w-full h-2 rounded-full appearance-none cursor-pointer accent-amber"
                 />
-                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5 tabular-nums">
                   {radiusPresets.map((p, i) => (
                     <button
                       key={p.id}
@@ -2226,7 +2226,7 @@ export default function WalkGenerator({
               </p>
             </div>
 
-            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
+            <div className="rounded-2xl bg-sable p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="walk-difficulty-range"
@@ -2235,7 +2235,7 @@ export default function WalkGenerator({
                   <Gauge className="w-4 h-4 text-balades shrink-0" aria-hidden />
                   <span>Niveau de difficulté</span>
                 </label>
-                <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-extrabold shadow-xs">
+                <span className="px-3 py-0.5 rounded-full bg-balades-tint text-balades text-xs font-display font-extrabold">
                   {activeDifficultyPreset.label}
                 </span>
               </div>
@@ -2254,9 +2254,9 @@ export default function WalkGenerator({
                   }}
                   aria-valuetext={activeDifficultyPreset.label}
                   style={{
-                    background: `linear-gradient(to right, var(--color-balades, #6b4e9b) 0%, var(--color-balades, #6b4e9b) ${difficultyPct}%, var(--color-line, #e2ddd2) ${difficultyPct}%, var(--color-line, #e2ddd2) 100%)`,
+                    background: `linear-gradient(to right, var(--color-balades, #7C3AED) 0%, var(--color-balades, #7C3AED) ${difficultyPct}%, var(--color-line, #E2E8F0) ${difficultyPct}%, var(--color-line, #E2E8F0) 100%)`,
                   }}
-                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-balades"
+                  className="w-full h-2 rounded-full appearance-none cursor-pointer accent-balades"
                 />
                 <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
                   {DIFFICULTY_PRESETS.map((d, i) => (
@@ -2295,10 +2295,10 @@ export default function WalkGenerator({
                       type="button"
                       onClick={() => setAmbianceId(amb.id)}
                       aria-pressed={active}
-                      className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
+                      className={`min-h-10 px-3.5 py-1.5 rounded-full text-xs sm:text-small font-display font-bold transition cursor-pointer ${
                         active
-                          ? "bg-primary text-white shadow-card"
-                          : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
+                          ? "bg-balades text-white shadow-sm"
+                          : "bg-sable text-ink hover:bg-balades-tint/60"
                       }`}
                     >
                       {amb.label}
@@ -2311,10 +2311,10 @@ export default function WalkGenerator({
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label
                 htmlFor="walk-include-loops"
-                className={`flex items-start gap-3 rounded-control border p-3.5 transition cursor-pointer ${
+                className={`flex items-start gap-3 rounded-2xl p-3.5 transition cursor-pointer ${
                   includeExistingLoops
-                    ? "bg-emerald-50/90 border-emerald-400/70 text-ink"
-                    : "bg-sable border-line text-ink-soft hover:text-ink"
+                    ? "bg-territoire-tint text-ink"
+                    : "bg-sable text-ink-soft hover:text-ink"
                 }`}
               >
                 <input
@@ -2322,17 +2322,14 @@ export default function WalkGenerator({
                   type="checkbox"
                   checked={includeExistingLoops}
                   onChange={(e) => setIncludeExistingLoops(e.target.checked)}
-                  className="mt-0.5 h-5 w-5 shrink-0 rounded border-line accent-emerald-700 cursor-pointer"
+                  className="mt-0.5 h-5 w-5 shrink-0 rounded accent-territoire cursor-pointer"
                 />
                 <span className="space-y-0.5">
-                  <span className="flex items-center gap-1.5 text-small font-display font-bold text-emerald-950">
-                    <Route
-                      className="w-4 h-4 text-emerald-700 shrink-0"
-                      aria-hidden
-                    />
+                  <span className="flex items-center gap-1.5 text-small font-display font-bold text-territoire">
+                    <Route className="w-4 h-4 shrink-0" aria-hidden />
                     <span>Inclure les boucles &amp; sentiers</span>
                   </span>
-                  <span className="block text-[12px] text-emerald-900/80 leading-snug">
+                  <span className="block text-[12px] text-ink-soft leading-snug">
                     Circuits balisés et GPX du secteur.
                   </span>
                 </span>
@@ -2341,10 +2338,10 @@ export default function WalkGenerator({
               {pmrCount > 0 && (
                 <label
                   htmlFor="walk-pmr-only"
-                  className={`flex items-start gap-3 rounded-control border p-3.5 transition cursor-pointer ${
+                  className={`flex items-start gap-3 rounded-2xl p-3.5 transition cursor-pointer ${
                     pmrOnly
-                      ? "bg-meteo-tint border-meteo/40 text-ink"
-                      : "bg-sable border-line text-ink-soft hover:text-ink"
+                      ? "bg-meteo-tint text-ink"
+                      : "bg-sable text-ink-soft hover:text-ink"
                   }`}
                 >
                   <input
@@ -2352,7 +2349,7 @@ export default function WalkGenerator({
                     type="checkbox"
                     checked={pmrOnly}
                     onChange={(e) => setPmrOnly(e.target.checked)}
-                    className="mt-0.5 h-5 w-5 shrink-0 rounded border-line accent-meteo cursor-pointer"
+                    className="mt-0.5 h-5 w-5 shrink-0 rounded accent-meteo cursor-pointer"
                   />
                   <span className="space-y-0.5">
                     <span className="flex items-center gap-1.5 text-small font-display font-bold text-meteo">
@@ -2371,11 +2368,11 @@ export default function WalkGenerator({
             </div>
           </div>
 
-          <div className="rounded-card bg-sable border border-line p-4 sm:p-5 space-y-4">
+          <div className="rounded-2xl bg-sable p-4 sm:p-5 space-y-4">
             {currentIdea.notes && currentIdea.notes.length > 0 && (
               <ul
                 role="status"
-                className="space-y-1 rounded-control bg-amber-tint border border-amber/50 p-3 text-[13px] text-amber-ink"
+                className="space-y-1 rounded-control bg-amber-tint/70 border border-amber/40 p-3 text-[13px] text-amber-ink"
               >
                 {currentIdea.notes.map((n) => (
                   <li key={n}>{n}</li>
@@ -2391,9 +2388,9 @@ export default function WalkGenerator({
                 <button
                   type="button"
                   onClick={() => setSeed((s) => s + 1)}
-                  className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+                  className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface shadow-xs hover:bg-balades-tint/50 text-small font-display font-bold text-ink transition cursor-pointer"
                 >
-                  <RefreshCw className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                  <RefreshCw className="w-4 h-4 text-balades shrink-0" aria-hidden />
                   <span>Réessayer</span>
                 </button>
               </div>
@@ -2408,25 +2405,25 @@ export default function WalkGenerator({
                       />
                     ) : currentIdea.mode === "eau" ? (
                       <Waves
-                        className="w-5 h-5 text-[#0E7490] shrink-0"
+                        className="w-5 h-5 text-meteo shrink-0"
                         aria-hidden
                       />
                     ) : (
                       <Footprints
-                        className="w-5 h-5 text-primary shrink-0"
+                        className="w-5 h-5 text-balades shrink-0"
                         aria-hidden
                       />
                     )}
                     <span>{currentIdea.title}</span>
                   </h3>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-bold">
+                  <div className="flex items-center gap-2 flex-wrap tabular-nums">
+                    <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-xs font-display font-extrabold">
                       {currentIdea.difficultyLabel}
                       {currentIdea.elevationGainM !== null
                         ? ` • +${currentIdea.elevationGainM} m D+`
                         : ""}
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-surface border border-line text-ink text-small font-display font-bold">
+                    <span className="px-3 py-1 rounded-full bg-surface shadow-xs text-ink text-xs font-display font-extrabold">
                       {currentIdea.loopType} •{" "}
                       {formatDurationLabel(currentIdea.durationMinutes)} •{" "}
                       {fmtKm(currentIdea.distanceKm)} km
@@ -2438,7 +2435,7 @@ export default function WalkGenerator({
                   {currentIdea.summary}
                 </p>
 
-                <p className="text-[12px] text-ink-soft">
+                <p className="text-[12px] text-ink-soft tabular-nums">
                   {currentIdea.difficultyReason}
                 </p>
 
@@ -2446,9 +2443,9 @@ export default function WalkGenerator({
                   <p className="text-small font-display font-bold text-ink">
                     Détail du parcours (du départ jusqu&apos;au retour) :
                   </p>
-                  <div className="rounded-control bg-surface border border-line divide-y divide-line">
-                    <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-small">
-                      <span className="font-display font-bold text-primary break-words">
+                  <div className="rounded-control bg-surface shadow-xs divide-y divide-line/70 overflow-hidden">
+                    <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-small tabular-nums">
+                      <span className="font-display font-bold text-balades break-words">
                         Départ : {currentIdea.startLabel}
                       </span>
                       <span className="text-[12px] font-semibold text-ink-soft shrink-0">
@@ -2461,9 +2458,9 @@ export default function WalkGenerator({
                       return (
                         <div
                           key={leg.id}
-                          className={`px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-small ${
+                          className={`px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-small tabular-nums ${
                             highlighted
-                              ? "bg-emerald-50/90 border-l-4 border-l-emerald-600"
+                              ? "bg-territoire-tint/60 border-l-4 border-l-territoire"
                               : ""
                           }`}
                         >
@@ -2476,7 +2473,7 @@ export default function WalkGenerator({
                                   : `${leg.fromLabel} → ${leg.toLabel}`}
                               </p>
                               {highlighted && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-900 text-[11px] font-display font-extrabold">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-territoire/15 text-territoire text-[11px] font-display font-extrabold">
                                   <Route className="w-3 h-3" aria-hidden />
                                   <span>Boucle &amp; sentier</span>
                                 </span>
@@ -2485,7 +2482,7 @@ export default function WalkGenerator({
                             <p
                               className={`text-[12px] break-words ${
                                 highlighted
-                                  ? "text-emerald-900/85 font-medium"
+                                  ? "text-territoire font-medium"
                                   : "text-ink-soft"
                               }`}
                             >
@@ -2495,7 +2492,7 @@ export default function WalkGenerator({
                           <span
                             className={`self-start sm:self-center shrink-0 px-2.5 py-1 rounded-full text-[12px] font-display font-bold ${
                               highlighted
-                                ? "bg-emerald-100 text-emerald-950 border border-emerald-300"
+                                ? "bg-surface text-territoire"
                                 : "bg-sable text-ink"
                             }`}
                           >
@@ -2506,11 +2503,11 @@ export default function WalkGenerator({
                       );
                     })}
 
-                    <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-small">
+                    <div className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-small tabular-nums">
                       <span className="font-display font-bold text-ink">
                         Total (déplacement uniquement)
                       </span>
-                      <span className="text-[12px] font-display font-bold text-ink shrink-0">
+                      <span className="text-[12px] font-display font-extrabold text-ink shrink-0">
                         {fmtKm(currentIdea.distanceKm)} km • ~
                         {fmtMin(currentIdea.durationMinutes)}
                       </span>
@@ -2522,10 +2519,10 @@ export default function WalkGenerator({
                   <button
                     type="button"
                     onClick={() => setSeed((s) => s + 1)}
-                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface shadow-xs hover:bg-balades-tint/50 text-small font-display font-bold text-ink transition cursor-pointer"
                   >
                     <RefreshCw
-                      className="w-4 h-4 text-primary shrink-0"
+                      className="w-4 h-4 text-balades shrink-0"
                       aria-hidden
                     />
                     <span>Autre idée</span>
@@ -2535,7 +2532,7 @@ export default function WalkGenerator({
                     href={currentIdea.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition"
+                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-balades text-white text-small font-display font-bold hover:brightness-110 transition shadow-sm"
                   >
                     <Navigation className="w-4 h-4 shrink-0" aria-hidden />
                     <span>
@@ -2551,10 +2548,10 @@ export default function WalkGenerator({
                     type="button"
                     onClick={handleDownloadGpx}
                     disabled={gpxDownloading}
-                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface shadow-xs hover:bg-balades-tint/50 text-small font-display font-bold text-ink transition cursor-pointer"
                   >
                     <Download
-                      className="w-4 h-4 text-primary shrink-0"
+                      className="w-4 h-4 text-balades shrink-0"
                       aria-hidden
                     />
                     <span>
@@ -2567,7 +2564,7 @@ export default function WalkGenerator({
                   <button
                     type="button"
                     onClick={handleShareIdea}
-                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+                    className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface shadow-xs hover:bg-balades-tint/50 text-small font-display font-bold text-ink transition cursor-pointer"
                   >
                     {shareStatus === "copied" || shareStatus === "shared" ? (
                       <>
