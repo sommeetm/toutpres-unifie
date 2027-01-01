@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import {
+  AlertTriangle,
   Bell,
   Calendar,
   CheckCheck,
@@ -62,6 +63,7 @@ interface OpenMeteoCurrentResponse {
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const DISMISSED_STORAGE_KEY = "toutpres_dismissed_notifs_v1";
+const DISMISSED_MODALS_STORAGE_KEY = "toutpres_dismissed_weather_modals_v1";
 const GEO_API_BASE = "https://geo.api.gouv.fr";
 const MIN_MOVE_DISTANCE_KM = 0.35;
 const GEO_WATCH_DEBOUNCE_MS = 2500;
@@ -169,7 +171,7 @@ function buildLocalWeatherAlert(
 
   if (!severity || reasons.length === 0) return null;
 
-  // Créneau de 3 heures : la notification réapparaît toutes les 3h si les conditions persistent
+  // Créneau de 3 heures : la notification et la modale réapparaissent toutes les 3h si les conditions persistent
   const now = new Date();
   const todayKey = now.toISOString().slice(0, 10);
   const slot3h = Math.floor(now.getHours() / 3);
@@ -232,6 +234,8 @@ export default function AppHeader({
     null
   );
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
+  const [dismissedModalIds, setDismissedModalIds] = useState<string[]>([]);
+  const [modalsStorageLoaded, setModalsStorageLoaded] = useState(false);
   const [loadingNotifs, setLoadingNotifs] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -246,6 +250,14 @@ export default function AppHeader({
     ? "Choisir ma commune"
     : localisation.commune;
   const titreBandeauAffiche = formatTitreBandeau(titreBandeau, isDefaultLoc);
+
+  const activeWeatherModal =
+    modalsStorageLoaded &&
+    weatherAlert &&
+    weatherAlert.severity === "alerte" &&
+    !dismissedModalIds.includes(weatherAlert.id)
+      ? weatherAlert
+      : null;
 
   const syncCommuneFromCoords = useCallback(
     async (lat: number, lon: number, force = false) => {
@@ -379,8 +391,19 @@ export default function AppHeader({
           setDismissedIds(parsed.map(String));
         }
       }
+      const rawModals = window.localStorage.getItem(
+        DISMISSED_MODALS_STORAGE_KEY
+      );
+      if (rawModals) {
+        const parsedModals = JSON.parse(rawModals);
+        if (Array.isArray(parsedModals)) {
+          setDismissedModalIds(parsedModals.map(String));
+        }
+      }
     } catch {
       // Ignorer
+    } finally {
+      setModalsStorageLoaded(true);
     }
   }, []);
 
@@ -514,11 +537,40 @@ export default function AppHeader({
     }
   }, [searchOpen]);
 
+  const persistDismissed = useCallback((next: string[]) => {
+    setDismissedIds(next);
+    try {
+      window.localStorage.setItem(DISMISSED_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignorer
+    }
+  }, []);
+
+  const handleDismissWeatherModal = useCallback(
+    (id: string) => {
+      if (dismissedModalIds.includes(id)) return;
+      const next = [...dismissedModalIds, id];
+      setDismissedModalIds(next);
+      try {
+        window.localStorage.setItem(
+          DISMISSED_MODALS_STORAGE_KEY,
+          JSON.stringify(next)
+        );
+      } catch {
+        // Ignorer
+      }
+    },
+    [dismissedModalIds]
+  );
+
   useEffect(() => {
-    if (!bellOpen && !searchOpen && !locOpen) return;
+    if (!bellOpen && !searchOpen && !locOpen && !activeWeatherModal) return;
 
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
+        if (activeWeatherModal) {
+          handleDismissWeatherModal(activeWeatherModal.id);
+        }
         setBellOpen(false);
         setSearchOpen(false);
         setLocOpen(false);
@@ -542,16 +594,13 @@ export default function AppHeader({
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [bellOpen, searchOpen, locOpen]);
-
-  function persistDismissed(next: string[]) {
-    setDismissedIds(next);
-    try {
-      window.localStorage.setItem(DISMISSED_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignorer
-    }
-  }
+  }, [
+    bellOpen,
+    searchOpen,
+    locOpen,
+    activeWeatherModal,
+    handleDismissWeatherModal,
+  ]);
 
   function handleDismissNotification(id: string) {
     if (dismissedIds.includes(id)) return;
@@ -589,404 +638,482 @@ export default function AppHeader({
   const unreadCount = allNotifications.filter((n) => n.is_active).length;
 
   return (
-    <header className="sticky top-0 z-40 bg-gradient-to-r from-primary via-meteo to-territoire text-white shadow-sm border-b border-primary/30">
-      <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 py-2.5 lg:py-3">
-        <div className="flex items-center justify-between gap-2 sm:gap-3">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <Link
-              href="/"
-              aria-label={titreBandeauAffiche}
-              className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center bg-white/10 ${focusClass}`}
-            >
-              <img
-                src={withBasePath("/logo-toutpres.svg")}
-                alt={titreBandeauAffiche}
-                className="w-9 h-9 lg:w-10 lg:h-10 rounded-full object-cover"
-              />
-            </Link>
-
-            <div className="min-w-0">
+    <>
+      <header className="sticky top-0 z-40 bg-gradient-to-r from-primary via-meteo to-territoire text-white shadow-sm border-b border-primary/30">
+        <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 py-2.5 lg:py-3">
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <Link
                 href="/"
-                className={`block font-display text-base sm:text-xl lg:text-2xl font-extrabold leading-tight tracking-tight text-white hover:text-amber-tint transition truncate ${focusClass}`}
+                aria-label={titreBandeauAffiche}
+                className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center bg-white/10 ${focusClass}`}
               >
-                {titreBandeauAffiche}
+                <img
+                  src={withBasePath("/logo-toutpres.svg")}
+                  alt={titreBandeauAffiche}
+                  className="w-9 h-9 lg:w-10 lg:h-10 rounded-full object-cover"
+                />
               </Link>
-              {attacheTerritoriale && (
-                <p className="text-[11px] sm:text-xs font-medium text-white/85 truncate leading-snug">
-                  {attacheTerritoriale}
-                </p>
-              )}
-            </div>
-          </div>
 
-          <div
-            className="flex items-center gap-1.5 sm:gap-2 shrink-0"
-            ref={popoverRef}
-          >
-            <div className="relative">
-              <button
-                id="header-location-btn"
-                type="button"
-                onClick={() => {
-                  setLocOpen((prev) => !prev);
-                  setBellOpen(false);
-                  setSearchOpen(false);
-                }}
-                aria-label={
-                  isDefaultLoc
-                    ? "Choisir ma commune"
-                    : `Changer de commune (${localisation.commune})`
-                }
-                aria-expanded={locOpen}
-                className={`min-h-10 lg:min-h-11 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-control bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs font-display font-bold transition cursor-pointer ${focusClass}`}
-              >
-                <MapPin
-                  className="w-4 h-4 shrink-0 text-amber-tint"
-                  aria-hidden
-                />
-                <span className="hidden md:inline max-w-[150px] truncate">
-                  {communeBoutonLabel}
-                </span>
-              </button>
-
-              {locOpen && (
-                <div
-                  role="dialog"
-                  aria-label="Choisir une commune ou se géolocaliser"
-                  className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-13 z-50 sm:w-80 rounded-card border border-line bg-surface text-ink shadow-card p-3.5 space-y-3"
+              <div className="min-w-0">
+                <Link
+                  href="/"
+                  className={`block font-display text-base sm:text-xl lg:text-2xl font-extrabold leading-tight tracking-tight text-white hover:text-amber-tint transition truncate ${focusClass}`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <p className="font-display text-sm font-extrabold text-ink">
-                        Point de départ
-                      </p>
-                      <p className="text-[11px] text-ink-soft">
-                        {isDefaultLoc
-                          ? "Aucune commune sélectionnée (02 · 59 · 60 · 62 · 80)"
-                          : `${localisation.commune}${
-                              attacheTerritoriale
-                                ? ` — ${attacheTerritoriale}`
-                                : ""
-                            }${isGpsLoc ? " · GPS actif" : ""}`}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setLocOpen(false)}
-                      aria-label="Fermer le choix de commune"
-                      className={`min-h-8 min-w-8 inline-flex items-center justify-center rounded-control text-ink-soft hover:text-ink hover:bg-line/40 cursor-pointer ${focusClass}`}
-                    >
-                      <X className="w-4 h-4" aria-hidden />
-                    </button>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      lastCoordsRef.current = null;
-                      setGpsWatchActive(true);
-                      demanderGeolocalisation();
-                      setCommuneQuery("");
-                      setCommuneResults([]);
-                      setLocOpen(false);
-                    }}
-                    disabled={chargementGps}
-                    className={`w-full min-h-10 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-control bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer disabled:opacity-60 ${focusClass}`}
-                  >
-                    <LocateFixed className="w-4 h-4" aria-hidden />
-                    <span>
-                      {chargementGps
-                        ? "Localisation en cours..."
-                        : "Utiliser ma position actuelle"}
-                    </span>
-                  </button>
-
-                  <div>
-                    <label
-                      htmlFor="header-commune-input"
-                      className="block text-[11px] font-display font-bold text-ink-soft mb-1"
-                    >
-                      Ou saisir une commune
-                    </label>
-                    <input
-                      id="header-commune-input"
-                      type="search"
-                      value={communeQuery}
-                      onChange={(e) => setCommuneQuery(e.target.value)}
-                      placeholder="Ex. Beauvais, Amiens, Lille, Arras..."
-                      className={`w-full min-h-10 px-3 py-1.5 rounded-control bg-sable text-ink placeholder:text-ink-soft text-xs border border-line ${focusClass}`}
-                    />
-                  </div>
-
-                  {searchingCommune && (
-                    <p className="text-xs text-ink-soft">Recherche...</p>
-                  )}
-
-                  {communeResults.length > 0 && (
-                    <ul className="divide-y divide-line rounded-control border border-line bg-sable/50 max-h-48 overflow-y-auto">
-                      {communeResults.map((item, idx) => (
-                        <li key={`${item.commune}-${item.codePostal}-${idx}`}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setGpsWatchActive(false);
-                              lastCoordsRef.current = null;
-                              definirLocalisationManuelle({
-                                ...item,
-                                source: "manuel",
-                              });
-                              setCommuneQuery("");
-                              setCommuneResults([]);
-                              setLocOpen(false);
-                            }}
-                            className={`w-full text-left px-3 py-2 hover:bg-primary-tint/50 transition cursor-pointer ${focusClass}`}
-                          >
-                            <p className="text-xs font-display font-bold text-ink">
-                              {item.commune}{" "}
-                              {item.codePostal ? `(${item.codePostal})` : ""}
-                            </p>
-                            <p className="text-[11px] text-ink-soft">
-                              {[item.departement, item.region]
-                                .filter(Boolean)
-                                .join(" / ")}
-                            </p>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setSearchOpen((prev) => !prev);
-                setBellOpen(false);
-                setLocOpen(false);
-              }}
-              aria-label="Rechercher"
-              aria-expanded={searchOpen}
-              className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 inline-flex items-center justify-center rounded-control bg-white/12 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer ${focusClass}`}
-            >
-              <Search className="w-4 h-4 lg:w-5 lg:h-5" aria-hidden />
-            </button>
-
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setBellOpen((prev) => !prev);
-                  setSearchOpen(false);
-                  setLocOpen(false);
-                }}
-                aria-label={
-                  unreadCount > 0
-                    ? `Notifications (${unreadCount} non lues)`
-                    : "Notifications"
-                }
-                aria-expanded={bellOpen}
-                className={`relative min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 inline-flex items-center justify-center rounded-control text-white border transition cursor-pointer ${
-                  unreadCount > 0
-                    ? "bg-white/20 border-amber ring-2 ring-amber/70 shadow-[0_0_12px_rgba(245,158,11,0.85),0_0_24px_rgba(245,158,11,0.45)] animate-pulse"
-                    : "bg-white/12 hover:bg-white/20 border-white/20"
-                } ${focusClass}`}
-              >
-                <Bell
-                  className={`w-4 h-4 lg:w-5 lg:h-5 ${
-                    unreadCount > 0
-                      ? "text-amber-tint drop-shadow-[0_0_6px_rgba(251,191,36,0.9)]"
-                      : ""
-                  }`}
-                  aria-hidden
-                />
-                {unreadCount > 0 && (
-                  <span className="-top-1.5 -right-1.5 absolute min-w-5 h-5 px-1 rounded-full bg-amber text-white text-[11px] font-display font-extrabold inline-flex items-center justify-center ring-2 ring-white/80 shadow-xs">
-                    {unreadCount > 9 ? "9+" : unreadCount}
-                  </span>
+                  {titreBandeauAffiche}
+                </Link>
+                {attacheTerritoriale && (
+                  <p className="text-[11px] sm:text-xs font-medium text-white/85 truncate leading-snug">
+                    {attacheTerritoriale}
+                  </p>
                 )}
-              </button>
+              </div>
+            </div>
 
-              {bellOpen && (
-                <div
-                  role="dialog"
-                  aria-label="Notifications Tout près"
-                  className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-13 z-50 sm:w-96 max-h-[75dvh] flex flex-col rounded-card border border-line bg-surface text-ink shadow-card overflow-hidden"
+            <div
+              className="flex items-center gap-1.5 sm:gap-2 shrink-0"
+              ref={popoverRef}
+            >
+              <div className="relative">
+                <button
+                  id="header-location-btn"
+                  type="button"
+                  onClick={() => {
+                    setLocOpen((prev) => !prev);
+                    setBellOpen(false);
+                    setSearchOpen(false);
+                  }}
+                  aria-label={
+                    isDefaultLoc
+                      ? "Choisir ma commune"
+                      : `Changer de commune (${localisation.commune})`
+                  }
+                  aria-expanded={locOpen}
+                  className={`min-h-10 lg:min-h-11 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-control bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs font-display font-bold transition cursor-pointer ${focusClass}`}
                 >
-                  <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-line bg-sable">
-                    <div className="flex items-center gap-2">
-                      <Bell className="w-4 h-4 text-primary" aria-hidden />
-                      <span className="font-display text-sm font-extrabold text-ink">
-                        Notifications
-                      </span>
-                      {unreadCount > 0 && (
-                        <span className="rounded-full bg-primary-tint text-primary px-2 py-0.5 text-[11px] font-display font-bold">
-                          {unreadCount} nouvelle{unreadCount > 1 ? "s" : ""}
-                        </span>
-                      )}
-                    </div>
+                  <MapPin
+                    className="w-4 h-4 shrink-0 text-amber-tint"
+                    aria-hidden
+                  />
+                  <span className="hidden md:inline max-w-[150px] truncate">
+                    {communeBoutonLabel}
+                  </span>
+                </button>
 
-                    <div className="flex items-center gap-1">
-                      {unreadCount > 0 && (
-                        <button
-                          type="button"
-                          onClick={handleMarkAllRead}
-                          title="Tout marquer comme lu"
-                          className={`min-h-8 px-2 py-1 rounded-control text-[11px] font-display font-bold text-primary hover:bg-primary-tint/50 inline-flex items-center gap-1 cursor-pointer ${focusClass}`}
-                        >
-                          <CheckCheck className="w-3.5 h-3.5" aria-hidden />
-                          <span>Tout lu</span>
-                        </button>
-                      )}
+                {locOpen && (
+                  <div
+                    role="dialog"
+                    aria-label="Choisir une commune ou se géolocaliser"
+                    className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-13 z-50 sm:w-80 rounded-card border border-line bg-surface text-ink shadow-card p-3.5 space-y-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <p className="font-display text-sm font-extrabold text-ink">
+                          Point de départ
+                        </p>
+                        <p className="text-[11px] text-ink-soft">
+                          {isDefaultLoc
+                            ? "Aucune commune sélectionnée (02 · 59 · 60 · 62 · 80)"
+                            : `${localisation.commune}${
+                                attacheTerritoriale
+                                  ? ` — ${attacheTerritoriale}`
+                                  : ""
+                              }${isGpsLoc ? " · GPS actif" : ""}`}
+                        </p>
+                      </div>
                       <button
                         type="button"
-                        onClick={() => setBellOpen(false)}
-                        aria-label="Fermer les notifications"
+                        onClick={() => setLocOpen(false)}
+                        aria-label="Fermer le choix de commune"
                         className={`min-h-8 min-w-8 inline-flex items-center justify-center rounded-control text-ink-soft hover:text-ink hover:bg-line/40 cursor-pointer ${focusClass}`}
                       >
                         <X className="w-4 h-4" aria-hidden />
                       </button>
                     </div>
-                  </div>
 
-                  <div className="overflow-y-auto divide-y divide-line p-2 space-y-1.5">
-                    {loadingNotifs && allNotifications.length === 0 ? (
-                      <p className="p-4 text-xs text-ink-soft">
-                        Chargement des notifications...
-                      </p>
-                    ) : allNotifications.length === 0 ? (
-                      <p className="p-4 text-xs text-ink-soft">
-                        Aucune notification active pour l&apos;instant.
-                      </p>
-                    ) : (
-                      allNotifications.map((item) => {
-                        const isAlert =
-                          item.kind === "weather_alert" ||
-                          item.severity === "vigilance" ||
-                          item.severity === "alerte";
+                    <button
+                      type="button"
+                      onClick={() => {
+                        lastCoordsRef.current = null;
+                        setGpsWatchActive(true);
+                        demanderGeolocalisation();
+                        setCommuneQuery("");
+                        setCommuneResults([]);
+                        setLocOpen(false);
+                      }}
+                      disabled={chargementGps}
+                      className={`w-full min-h-10 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-control bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer disabled:opacity-60 ${focusClass}`}
+                    >
+                      <LocateFixed className="w-4 h-4" aria-hidden />
+                      <span>
+                        {chargementGps
+                          ? "Localisation en cours..."
+                          : "Utiliser ma position actuelle"}
+                      </span>
+                    </button>
 
-                        return (
-                          <div
-                            key={item.id}
-                            className={`rounded-control border p-3 transition ${
-                              isAlert
-                                ? "bg-amber-tint/70 border-amber/40"
-                                : "bg-primary-tint/35 border-primary/25"
-                            }`}
-                          >
-                            <div className="flex items-start justify-between gap-2">
-                              <div className="flex items-center gap-2 min-w-0">
-                                <span
-                                  className={`w-7 h-7 rounded-control flex items-center justify-center shrink-0 ${
-                                    isAlert
-                                      ? "bg-amber text-white"
-                                      : "bg-primary text-white"
-                                  }`}
-                                >
-                                  {getBriqueIcon(item.source_brique)}
-                                </span>
-                                <div className="min-w-0">
-                                  <p className="text-xs sm:text-small font-display font-extrabold text-ink truncate">
-                                    {item.title}
-                                  </p>
-                                  <div className="flex items-center gap-1.5 mt-0.5">
-                                    <span className="text-[10px] font-display font-bold uppercase text-ink-soft">
-                                      {item.source_brique}
-                                    </span>
-                                    {typeof item.items_count === "number" && (
-                                      <span className="rounded-full bg-surface border border-line px-2 py-0.2 text-[10px] font-display font-bold text-primary">
-                                        {item.items_count} occurrence
-                                        {item.items_count > 1 ? "s" : ""}
-                                      </span>
-                                    )}
-                                  </div>
-                                </div>
-                              </div>
+                    <div>
+                      <label
+                        htmlFor="header-commune-input"
+                        className="block text-[11px] font-display font-bold text-ink-soft mb-1"
+                      >
+                        Ou saisir une commune
+                      </label>
+                      <input
+                        id="header-commune-input"
+                        type="search"
+                        value={communeQuery}
+                        onChange={(e) => setCommuneQuery(e.target.value)}
+                        placeholder="Ex. Beauvais, Amiens, Lille, Arras..."
+                        className={`w-full min-h-10 px-3 py-1.5 rounded-control bg-sable text-ink placeholder:text-ink-soft text-xs border border-line ${focusClass}`}
+                      />
+                    </div>
 
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleDismissNotification(item.id)
-                                }
-                                aria-label={`Masquer ${item.title}`}
-                                className={`p-1 rounded text-ink-soft hover:text-ink cursor-pointer shrink-0 ${focusClass}`}
-                              >
-                                <X className="w-3.5 h-3.5" aria-hidden />
-                              </button>
-                            </div>
+                    {searchingCommune && (
+                      <p className="text-xs text-ink-soft">Recherche...</p>
+                    )}
 
-                            <p className="text-xs text-ink-soft mt-1.5 leading-snug">
-                              {item.body}
-                            </p>
-
-                            {item.action_href && (
-                              <div className="mt-2 flex items-center justify-end">
-                                <button
-                                  type="button"
-                                  onClick={() => handleTriggerNotification(item)}
-                                  className={`min-h-8 inline-flex items-center gap-1 px-3 py-1 rounded-control bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
-                                >
-                                  <span>{item.action_label || "Ouvrir"}</span>
-                                  <ExternalLink
-                                    className="w-3 h-3"
-                                    aria-hidden
-                                  />
-                                </button>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })
+                    {communeResults.length > 0 && (
+                      <ul className="divide-y divide-line rounded-control border border-line bg-sable/50 max-h-48 overflow-y-auto">
+                        {communeResults.map((item, idx) => (
+                          <li key={`${item.commune}-${item.codePostal}-${idx}`}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setGpsWatchActive(false);
+                                lastCoordsRef.current = null;
+                                definirLocalisationManuelle({
+                                  ...item,
+                                  source: "manuel",
+                                });
+                                setCommuneQuery("");
+                                setCommuneResults([]);
+                                setLocOpen(false);
+                              }}
+                              className={`w-full text-left px-3 py-2 hover:bg-primary-tint/50 transition cursor-pointer ${focusClass}`}
+                            >
+                              <p className="text-xs font-display font-bold text-ink">
+                                {item.commune}{" "}
+                                {item.codePostal ? `(${item.codePostal})` : ""}
+                              </p>
+                              <p className="text-[11px] text-ink-soft">
+                                {[item.departement, item.region]
+                                  .filter(Boolean)
+                                  .join(" / ")}
+                              </p>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen((prev) => !prev);
+                  setBellOpen(false);
+                  setLocOpen(false);
+                }}
+                aria-label="Rechercher"
+                aria-expanded={searchOpen}
+                className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 inline-flex items-center justify-center rounded-control bg-white/12 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer ${focusClass}`}
+              >
+                <Search className="w-4 h-4 lg:w-5 lg:h-5" aria-hidden />
+              </button>
+
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBellOpen((prev) => !prev);
+                    setSearchOpen(false);
+                    setLocOpen(false);
+                  }}
+                  aria-label={
+                    unreadCount > 0
+                      ? `Notifications (${unreadCount} non lues)`
+                      : "Notifications"
+                  }
+                  aria-expanded={bellOpen}
+                  className={`relative min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 inline-flex items-center justify-center rounded-control text-white border transition cursor-pointer ${
+                    unreadCount > 0
+                      ? "bg-white/20 border-amber ring-2 ring-amber/70 shadow-[0_0_12px_rgba(245,158,11,0.85),0_0_24px_rgba(245,158,11,0.45)] animate-pulse"
+                      : "bg-white/12 hover:bg-white/20 border-white/20"
+                  } ${focusClass}`}
+                >
+                  <Bell
+                    className={`w-4 h-4 lg:w-5 lg:h-5 ${
+                      unreadCount > 0
+                        ? "text-amber-tint drop-shadow-[0_0_6px_rgba(251,191,36,0.9)]"
+                        : ""
+                    }`}
+                    aria-hidden
+                  />
+                  {unreadCount > 0 && (
+                    <span className="-top-1.5 -right-1.5 absolute min-w-5 h-5 px-1 rounded-full bg-amber text-white text-[11px] font-display font-extrabold inline-flex items-center justify-center ring-2 ring-white/80 shadow-xs">
+                      {unreadCount > 9 ? "9+" : unreadCount}
+                    </span>
+                  )}
+                </button>
+
+                {bellOpen && (
+                  <div
+                    role="dialog"
+                    aria-label="Notifications Tout près"
+                    className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-13 z-50 sm:w-96 max-h-[75dvh] flex flex-col rounded-card border border-line bg-surface text-ink shadow-card overflow-hidden"
+                  >
+                    <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-line bg-sable">
+                      <div className="flex items-center gap-2">
+                        <Bell className="w-4 h-4 text-primary" aria-hidden />
+                        <span className="font-display text-sm font-extrabold text-ink">
+                          Notifications
+                        </span>
+                        {unreadCount > 0 && (
+                          <span className="rounded-full bg-primary-tint text-primary px-2 py-0.5 text-[11px] font-display font-bold">
+                            {unreadCount} nouvelle{unreadCount > 1 ? "s" : ""}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-1">
+                        {unreadCount > 0 && (
+                          <button
+                            type="button"
+                            onClick={handleMarkAllRead}
+                            title="Tout marquer comme lu"
+                            className={`min-h-8 px-2 py-1 rounded-control text-[11px] font-display font-bold text-primary hover:bg-primary-tint/50 inline-flex items-center gap-1 cursor-pointer ${focusClass}`}
+                          >
+                            <CheckCheck className="w-3.5 h-3.5" aria-hidden />
+                            <span>Tout lu</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setBellOpen(false)}
+                          aria-label="Fermer les notifications"
+                          className={`min-h-8 min-w-8 inline-flex items-center justify-center rounded-control text-ink-soft hover:text-ink hover:bg-line/40 cursor-pointer ${focusClass}`}
+                        >
+                          <X className="w-4 h-4" aria-hidden />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="overflow-y-auto divide-y divide-line p-2 space-y-1.5">
+                      {loadingNotifs && allNotifications.length === 0 ? (
+                        <p className="p-4 text-xs text-ink-soft">
+                          Chargement des notifications...
+                        </p>
+                      ) : allNotifications.length === 0 ? (
+                        <p className="p-4 text-xs text-ink-soft">
+                          Aucune notification active pour l&apos;instant.
+                        </p>
+                      ) : (
+                        allNotifications.map((item) => {
+                          const isAlert =
+                            item.kind === "weather_alert" ||
+                            item.severity === "vigilance" ||
+                            item.severity === "alerte";
+
+                          return (
+                            <div
+                              key={item.id}
+                              className={`rounded-control border p-3 transition ${
+                                isAlert
+                                  ? "bg-amber-tint/70 border-amber/40"
+                                  : "bg-primary-tint/35 border-primary/25"
+                              }`}
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span
+                                    className={`w-7 h-7 rounded-control flex items-center justify-center shrink-0 ${
+                                      isAlert
+                                        ? "bg-amber text-white"
+                                        : "bg-primary text-white"
+                                    }`}
+                                  >
+                                    {getBriqueIcon(item.source_brique)}
+                                  </span>
+                                  <div className="min-w-0">
+                                    <p className="text-xs sm:text-small font-display font-extrabold text-ink truncate">
+                                      {item.title}
+                                    </p>
+                                    <div className="flex items-center gap-1.5 mt-0.5">
+                                      <span className="text-[10px] font-display font-bold uppercase text-ink-soft">
+                                        {item.source_brique}
+                                      </span>
+                                      {typeof item.items_count === "number" && (
+                                        <span className="rounded-full bg-surface border border-line px-2 py-0.2 text-[10px] font-display font-bold text-primary">
+                                          {item.items_count} occurrence
+                                          {item.items_count > 1 ? "s" : ""}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleDismissNotification(item.id)
+                                  }
+                                  aria-label={`Masquer ${item.title}`}
+                                  className={`p-1 rounded text-ink-soft hover:text-ink cursor-pointer shrink-0 ${focusClass}`}
+                                >
+                                  <X className="w-3.5 h-3.5" aria-hidden />
+                                </button>
+                              </div>
+
+                              <p className="text-xs text-ink-soft mt-1.5 leading-snug">
+                                {item.body}
+                              </p>
+
+                              {item.action_href && (
+                                <div className="mt-2 flex items-center justify-end">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      handleTriggerNotification(item)
+                                    }
+                                    className={`min-h-8 inline-flex items-center gap-1 px-3 py-1 rounded-control bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
+                                  >
+                                    <span>{item.action_label || "Ouvrir"}</span>
+                                    <ExternalLink
+                                      className="w-3 h-3"
+                                      aria-hidden
+                                    />
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {searchOpen && (
+            <form
+              onSubmit={handleSearchSubmit}
+              className="mt-2.5 flex items-center gap-2"
+            >
+              <div className="relative flex-1 flex items-center">
+                <Compass
+                  className="w-4 h-4 text-ink-soft absolute left-3.5 pointer-events-none"
+                  aria-hidden
+                />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
+                  placeholder={searchPlaceholder}
+                  aria-label={searchPlaceholder}
+                  className={`w-full min-h-10 pl-10 pr-9 py-1.5 rounded-control bg-surface text-ink placeholder:text-ink-soft text-xs sm:text-small font-medium border border-line shadow-xs ${focusClass}`}
+                />
+                {searchValue && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchValue("")}
+                    aria-label="Effacer la recherche"
+                    className={`p-1 rounded text-ink-soft hover:text-ink absolute right-2 cursor-pointer ${focusClass}`}
+                  >
+                    <X className="w-4 h-4" aria-hidden />
+                  </button>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                className={`min-h-10 px-4 py-1.5 rounded-control bg-amber text-white text-xs sm:text-small font-display font-bold hover:brightness-105 transition cursor-pointer shrink-0 ${focusClass}`}
+              >
+                Rechercher
+              </button>
+            </form>
+          )}
+        </div>
+      </header>
+
+      {/* Modale d'alerte météo critique */}
+      {activeWeatherModal && (
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="weather-alert-modal-title"
+          aria-describedby="weather-alert-modal-desc"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+        >
+          <div className="w-full max-w-md rounded-card border-2 border-amber bg-surface text-ink shadow-card overflow-hidden">
+            <div className="flex items-start justify-between gap-3 bg-amber px-4 py-3 text-white">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20">
+                  <AlertTriangle className="h-5 w-5" aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-display font-bold uppercase tracking-wider text-white/90">
+                    Conditions météo critiques
+                  </p>
+                  <h2
+                    id="weather-alert-modal-title"
+                    className="font-display text-base font-extrabold leading-tight"
+                  >
+                    {activeWeatherModal.title}
+                  </h2>
                 </div>
-              )}
+              </div>
+              <button
+                type="button"
+                onClick={() => handleDismissWeatherModal(activeWeatherModal.id)}
+                aria-label="Fermer l'alerte météo"
+                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control text-white/90 hover:bg-white/20 hover:text-white cursor-pointer ${focusClass}`}
+              >
+                <X className="h-4 w-4" aria-hidden />
+              </button>
+            </div>
+
+            <div className="p-4 space-y-4">
+              <p
+                id="weather-alert-modal-desc"
+                className="text-small leading-relaxed text-ink"
+              >
+                {activeWeatherModal.body}
+              </p>
+
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleDismissWeatherModal(activeWeatherModal.id)
+                  }
+                  className={`min-h-10 rounded-control border border-line bg-sable px-4 text-small font-display font-bold text-ink hover:bg-line/40 transition cursor-pointer ${focusClass}`}
+                >
+                  Compris
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleDismissWeatherModal(activeWeatherModal.id);
+                    window.location.href = withBasePath(
+                      activeWeatherModal.action_href || "/meteo/"
+                    );
+                  }}
+                  className={`min-h-10 inline-flex items-center gap-1.5 rounded-control bg-primary px-4 text-small font-display font-bold text-white hover:brightness-110 transition cursor-pointer ${focusClass}`}
+                >
+                  <span>{activeWeatherModal.action_label || "Voir la météo"}</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              </div>
             </div>
           </div>
         </div>
-
-        {searchOpen && (
-          <form
-            onSubmit={handleSearchSubmit}
-            className="mt-2.5 flex items-center gap-2"
-          >
-            <div className="relative flex-1 flex items-center">
-              <Compass
-                className="w-4 h-4 text-ink-soft absolute left-3.5 pointer-events-none"
-                aria-hidden
-              />
-              <input
-                ref={searchInputRef}
-                type="search"
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-                placeholder={searchPlaceholder}
-                aria-label={searchPlaceholder}
-                className={`w-full min-h-10 pl-10 pr-9 py-1.5 rounded-control bg-surface text-ink placeholder:text-ink-soft text-xs sm:text-small font-medium border border-line shadow-xs ${focusClass}`}
-              />
-              {searchValue && (
-                <button
-                  type="button"
-                  onClick={() => setSearchValue("")}
-                  aria-label="Effacer la recherche"
-                  className={`p-1 rounded text-ink-soft hover:text-ink absolute right-2 cursor-pointer ${focusClass}`}
-                >
-                  <X className="w-4 h-4" aria-hidden />
-                </button>
-              )}
-            </div>
-
-            <button
-              type="submit"
-              className={`min-h-10 px-4 py-1.5 rounded-control bg-amber text-white text-xs sm:text-small font-display font-bold hover:brightness-105 transition cursor-pointer shrink-0 ${focusClass}`}
-            >
-              Rechercher
-            </button>
-          </form>
-        )}
-      </div>
-    </header>
+      )}
+    </>
   );
 }
