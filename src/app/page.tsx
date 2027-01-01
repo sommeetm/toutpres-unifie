@@ -6,10 +6,18 @@ import {
   ArrowUpRight,
   Calendar,
   CalendarDays,
+  Cloud,
+  CloudFog,
+  CloudLightning,
+  CloudMoon,
+  CloudRain,
+  CloudSnow,
   CloudSun,
   Compass,
   MapPin,
+  Moon,
   Sparkles,
+  Sun,
 } from "lucide-react";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
 import { useLocalisation } from "@/lib/useLocalisation";
@@ -58,18 +66,70 @@ const UNIVERS_STYLES: Record<
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
+function WeatherIcon({
+  code,
+  isDay,
+  className,
+}: {
+  code?: number;
+  isDay: boolean;
+  className?: string;
+}) {
+  if (typeof code === "number") {
+    if (code === 0) {
+      return isDay ? (
+        <Sun className={className} aria-hidden />
+      ) : (
+        <Moon className={className} aria-hidden />
+      );
+    }
+    if ([1, 2].includes(code)) {
+      return isDay ? (
+        <CloudSun className={className} aria-hidden />
+      ) : (
+        <CloudMoon className={className} aria-hidden />
+      );
+    }
+    if (code === 3) return <Cloud className={className} aria-hidden />;
+    if ([45, 48].includes(code))
+      return <CloudFog className={className} aria-hidden />;
+    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code))
+      return <CloudRain className={className} aria-hidden />;
+    if ([71, 73, 75, 77, 85, 86].includes(code))
+      return <CloudSnow className={className} aria-hidden />;
+    if ([95, 96, 99].includes(code))
+      return <CloudLightning className={className} aria-hidden />;
+  }
+
+  return isDay ? (
+    <CloudSun className={className} aria-hidden />
+  ) : (
+    <CloudMoon className={className} aria-hidden />
+  );
+}
+
 function BriqueIcon({
   name,
+  weatherCode,
+  isDay,
   className,
 }: {
   name: BriqueItem["iconName"];
+  weatherCode?: number;
+  isDay: boolean;
   className?: string;
 }) {
   switch (name) {
     case "calendar":
       return <Calendar className={className} aria-hidden />;
     case "cloud":
-      return <CloudSun className={className} aria-hidden />;
+      return (
+        <WeatherIcon
+          code={weatherCode}
+          isDay={isDay}
+          className={className}
+        />
+      );
     case "map":
       return <MapPin className={className} aria-hidden />;
     case "compass":
@@ -95,6 +155,8 @@ export default function PortailHomePage() {
   const [liveWeather, setLiveWeather] = useState<{
     temp: number;
     label: string;
+    code?: number;
+    isDay: boolean;
   } | null>(null);
   const [ephemeride, setEphemeride] = useState<EphemerideData>(() => ({
     dateLabel: getTodayDateLabel(),
@@ -133,16 +195,21 @@ export default function PortailHomePage() {
             lat
           )}&longitude=${encodeURIComponent(
             lon
-          )}&current=temperature_2m,weather_code&timezone=Europe%2FParis`
+          )}&current=temperature_2m,weather_code,is_day&timezone=Europe%2FParis`
         );
         if (!res.ok) return;
         const json = await res.json();
         if (!active || !json?.current) return;
 
         const temp = Math.round(json.current.temperature_2m);
-        const label = getWeatherLabel(json.current.weather_code);
+        const code =
+          typeof json.current.weather_code === "number"
+            ? json.current.weather_code
+            : undefined;
+        const isDay = json.current.is_day === 1;
+        const label = getWeatherLabel(code);
         if (Number.isFinite(temp)) {
-          setLiveWeather({ temp, label });
+          setLiveWeather({ temp, label, code, isDay });
         }
       } catch {
         // Ignorer en cas d'erreur réseau
@@ -168,6 +235,13 @@ export default function PortailHomePage() {
       : []
   );
 
+  const fallbackIsDay = (() => {
+    const h = new Date().getHours();
+    return h >= 7 && h < 20;
+  })();
+
+  const isDay = liveWeather ? liveWeather.isDay : fallbackIsDay;
+
   return (
     <div className="bg-sable text-ink">
       <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 pt-4 pb-6 lg:py-8 space-y-4 lg:space-y-6">
@@ -191,7 +265,11 @@ export default function PortailHomePage() {
                 href="/meteo/"
                 className={`inline-flex items-center gap-2.5 rounded-2xl bg-meteo-tint px-3.5 py-2 text-meteo hover:brightness-95 transition shrink-0 ${focusClass}`}
               >
-                <CloudSun className="w-6 h-6 shrink-0" aria-hidden />
+                <WeatherIcon
+                  code={liveWeather.code}
+                  isDay={isDay}
+                  className="w-6 h-6 shrink-0"
+                />
                 <div className="leading-tight">
                   <span className="block font-display text-base font-extrabold tabular-nums">
                     {liveWeather.temp}°C
@@ -237,6 +315,8 @@ export default function PortailHomePage() {
                   >
                     <BriqueIcon
                       name={brique.iconName}
+                      weatherCode={liveWeather?.code}
+                      isDay={isDay}
                       className="w-5 h-5 lg:w-6 lg:h-6"
                     />
                   </div>
