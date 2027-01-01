@@ -640,14 +640,14 @@ export default function AppHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-gradient-to-r from-primary via-meteo to-territoire text-white shadow-sm border-b border-primary/30">
+      <header className="sticky top-0 z-40 bg-gradient-to-r from-primary via-meteo to-territoire text-white shadow-sm border-b border-white/15">
         <div className="max-w-7xl lg:max-w-[1440px] mx-auto px-4 lg:px-8 py-2.5 lg:py-3">
           <div className="flex items-center justify-between gap-2 sm:gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <Link
                 href="/"
                 aria-label={titreBandeauAffiche}
-                className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center bg-white/10 ${focusClass}`}
+                className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center bg-white/15 shadow-xs ${focusClass}`}
               >
                 <img
                   src={withBasePath("/logo-toutpres.svg")}
@@ -690,7 +690,7 @@ export default function AppHeader({
                       : `Changer de commune (${localisation.commune})`
                   }
                   aria-expanded={locOpen}
-                  className={`min-h-10 lg:min-h-11 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-control bg-white/12 hover:bg-white/20 text-white border border-white/20 text-xs font-display font-bold transition cursor-pointer ${focusClass}`}
+                  className={`min-h-10 lg:min-h-11 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-control bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs font-display font-bold transition cursor-pointer ${focusClass}`}
                 >
                   <MapPin
                     className="w-4 h-4 shrink-0 text-amber-tint"
@@ -705,7 +705,7 @@ export default function AppHeader({
                   <div
                     role="dialog"
                     aria-label="Choisir une commune ou se géolocaliser"
-                    className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-13 z-50 sm:w-80 rounded-card border border-line bg-surface text-ink shadow-card p-3.5 space-y-3"
+                    className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-13 z-50 sm:w-80 rounded-card bg-surface text-ink shadow-card p-3.5 space-y-3 border border-line/60"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div>
@@ -726,7 +726,7 @@ export default function AppHeader({
                         type="button"
                         onClick={() => setLocOpen(false)}
                         aria-label="Fermer le choix de commune"
-                        className={`min-h-8 min-w-8 inline-flex items-center justify-center rounded-control text-ink-soft hover:text-ink hover:bg-line/40 cursor-pointer ${focusClass}`}
+                        className={`min-h-8 min-w-8 inline-flex items-center justify-center rounded-control text-ink-soft hover:text-ink hover:bg-sable cursor-pointer ${focusClass}`}
                       >
                         <X className="w-4 h-4" aria-hidden />
                       </button>
@@ -743,7 +743,7 @@ export default function AppHeader({
                         setLocOpen(false);
                       }}
                       disabled={chargementGps}
-                      className={`w-full min-h-10 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-control bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer disabled:opacity-60 ${focusClass}`}
+                      className={`w-full min-h-10 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-control bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer disabled:opacity-60 shadow-xs ${focusClass}`}
                     >
                       <LocateFixed className="w-4 h-4" aria-hidden />
                       <span>
@@ -766,7 +766,7 @@ export default function AppHeader({
                         value={communeQuery}
                         onChange={(e) => setCommuneQuery(e.target.value)}
                         placeholder="Ex. Beauvais, Amiens, Lille, Arras..."
-                        className={`w-full min-h-10 px-3 py-1.5 rounded-control bg-sable text-ink placeholder:text-ink-soft text-xs border border-line ${focusClass}`}
+                        className={`w-full min-h-10 px-3 py-1.5 rounded-control bg-sable text-ink placeholder:text-ink-soft text-xs border border-line/80 ${focusClass}`}
                       />
                     </div>
 
@@ -775,7 +775,7 @@ export default function AppHeader({
                     )}
 
                     {communeResults.length > 0 && (
-                      <ul className="divide-y divide-line rounded-control border border-line bg-sable/50 max-h-48 overflow-y-auto">
+                      <ul className="divide-y divide-line/70 rounded-control bg-sable/60 max-h-48 overflow-y-auto">
                         {communeResults.map((item, idx) => (
                           <li key={`${item.commune}-${item.codePostal}-${idx}`}>
                             <button
@@ -820,7 +820,7 @@ export default function AppHeader({
                 }}
                 aria-label="Rechercher"
                 aria-expanded={searchOpen}
-                className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 inline-flex items-center justify-center rounded-control bg-white/12 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer ${focusClass}`}
+                className={`min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 inline-flex items-center justify-center rounded-control bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer ${focusClass}`}
               >
                 <Search className="w-4 h-4 lg:w-5 lg:h-5" aria-hidden />
               </button>
@@ -842,7 +842,7 @@ export default function AppHeader({
                   className={`relative min-h-10 min-w-10 lg:min-h-11 lg:min-w-11 inline-flex items-center justify-center rounded-control text-white border transition cursor-pointer ${
                     unreadCount > 0
                       ? "bg-white/20 border-amber ring-2 ring-amber/70 shadow-[0_0_12px_rgba(245,158,11,0.85),0_0_24px_rgba(245,158,11,0.45)] animate-pulse"
-                      : "bg-white/12 hover:bg-white/20 border-white/20"
+                      : "bg-white/15 hover:bg-white/25 border-white/20"
                   } ${focusClass}`}
                 >
                   <Bell
@@ -854,7 +854,7 @@ export default function AppHeader({
                     aria-hidden
                   />
                   {unreadCount > 0 && (
-                    <span className="-top-1.5 -right-1.5 absolute min-w-5 h-5 px-1 rounded-full bg-amber text-white text-[11px] font-display font-extrabold inline-flex items-center justify-center ring-2 ring-white/80 shadow-xs">
+                    <span className="-top-1.5 -right-1.5 absolute min-w-5 h-5 px-1 rounded-full bg-amber text-white text-[11px] font-display font-extrabold inline-flex items-center justify-center ring-2 ring-white/80 shadow-xs tabular-nums">
                       {unreadCount > 9 ? "9+" : unreadCount}
                     </span>
                   )}
@@ -864,16 +864,16 @@ export default function AppHeader({
                   <div
                     role="dialog"
                     aria-label="Notifications Tout près"
-                    className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-13 z-50 sm:w-96 max-h-[75dvh] flex flex-col rounded-card border border-line bg-surface text-ink shadow-card overflow-hidden"
+                    className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-13 z-50 sm:w-96 max-h-[75dvh] flex flex-col rounded-card bg-surface text-ink shadow-card overflow-hidden border border-line/60"
                   >
-                    <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-line bg-sable">
+                    <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-line/70 bg-sable">
                       <div className="flex items-center gap-2">
                         <Bell className="w-4 h-4 text-primary" aria-hidden />
                         <span className="font-display text-sm font-extrabold text-ink">
                           Notifications
                         </span>
                         {unreadCount > 0 && (
-                          <span className="rounded-full bg-primary-tint text-primary px-2 py-0.5 text-[11px] font-display font-bold">
+                          <span className="rounded-full bg-primary-tint text-primary px-2 py-0.5 text-[11px] font-display font-bold tabular-nums">
                             {unreadCount} nouvelle{unreadCount > 1 ? "s" : ""}
                           </span>
                         )}
@@ -902,7 +902,7 @@ export default function AppHeader({
                       </div>
                     </div>
 
-                    <div className="overflow-y-auto divide-y divide-line p-2 space-y-1.5">
+                    <div className="overflow-y-auto p-2.5 space-y-2">
                       {loadingNotifs && allNotifications.length === 0 ? (
                         <p className="p-4 text-xs text-ink-soft">
                           Chargement des notifications...
@@ -921,10 +921,10 @@ export default function AppHeader({
                           return (
                             <div
                               key={item.id}
-                              className={`rounded-control border p-3 transition ${
+                              className={`rounded-control p-3 transition shadow-xs ${
                                 isAlert
-                                  ? "bg-amber-tint/70 border-amber/40"
-                                  : "bg-primary-tint/35 border-primary/25"
+                                  ? "bg-amber-tint/70 border border-amber/35"
+                                  : "bg-primary-tint/35 border border-primary/20"
                               }`}
                             >
                               <div className="flex items-start justify-between gap-2">
@@ -947,7 +947,7 @@ export default function AppHeader({
                                         {item.source_brique}
                                       </span>
                                       {typeof item.items_count === "number" && (
-                                        <span className="rounded-full bg-surface border border-line px-2 py-0.2 text-[10px] font-display font-bold text-primary">
+                                        <span className="rounded-full bg-surface px-2 py-0.5 text-[10px] font-display font-bold text-primary shadow-xs tabular-nums">
                                           {item.items_count} occurrence
                                           {item.items_count > 1 ? "s" : ""}
                                         </span>
@@ -1017,14 +1017,14 @@ export default function AppHeader({
                   onChange={(e) => setSearchValue(e.target.value)}
                   placeholder={searchPlaceholder}
                   aria-label={searchPlaceholder}
-                  className={`w-full min-h-10 pl-10 pr-9 py-1.5 rounded-control bg-surface text-ink placeholder:text-ink-soft text-xs sm:text-small font-medium border border-line shadow-xs ${focusClass}`}
+                  className={`w-full min-h-10 pl-10 pr-9 py-1.5 rounded-full bg-surface text-ink placeholder:text-ink-soft text-xs sm:text-small font-medium shadow-card ${focusClass}`}
                 />
                 {searchValue && (
                   <button
                     type="button"
                     onClick={() => setSearchValue("")}
                     aria-label="Effacer la recherche"
-                    className={`p-1 rounded text-ink-soft hover:text-ink absolute right-2 cursor-pointer ${focusClass}`}
+                    className={`p-1 rounded text-ink-soft hover:text-ink absolute right-2.5 cursor-pointer ${focusClass}`}
                   >
                     <X className="w-4 h-4" aria-hidden />
                   </button>
@@ -1033,7 +1033,7 @@ export default function AppHeader({
 
               <button
                 type="submit"
-                className={`min-h-10 px-4 py-1.5 rounded-control bg-amber text-white text-xs sm:text-small font-display font-bold hover:brightness-105 transition cursor-pointer shrink-0 ${focusClass}`}
+                className={`min-h-10 px-4 py-1.5 rounded-full bg-amber text-white text-xs sm:text-small font-display font-bold hover:brightness-105 transition cursor-pointer shrink-0 shadow-card ${focusClass}`}
               >
                 Rechercher
               </button>
@@ -1051,8 +1051,8 @@ export default function AppHeader({
           aria-describedby="weather-alert-modal-desc"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
         >
-          <div className="w-full max-w-md rounded-card border-2 border-amber bg-surface text-ink shadow-card overflow-hidden">
-            <div className="flex items-start justify-between gap-3 bg-amber px-4 py-3 text-white">
+          <div className="w-full max-w-md rounded-card bg-surface text-ink shadow-card overflow-hidden">
+            <div className="flex items-start justify-between gap-3 bg-gradient-to-r from-amber to-[#EA580C] px-4 py-3.5 text-white">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20">
                   <AlertTriangle className="h-5 w-5" aria-hidden />
@@ -1081,7 +1081,7 @@ export default function AppHeader({
               </button>
             </div>
 
-            <div className="p-4 space-y-4">
+            <div className="p-5 space-y-4">
               <p
                 id="weather-alert-modal-desc"
                 className="text-small leading-relaxed text-ink"
@@ -1095,7 +1095,7 @@ export default function AppHeader({
                   onClick={() =>
                     handleDismissWeatherModal(activeWeatherModal.id)
                   }
-                  className={`min-h-10 rounded-control border border-line bg-sable px-4 text-small font-display font-bold text-ink hover:bg-line/40 transition cursor-pointer ${focusClass}`}
+                  className={`min-h-10 rounded-control bg-sable px-4 text-small font-display font-bold text-ink hover:bg-line/40 transition cursor-pointer ${focusClass}`}
                 >
                   Compris
                 </button>
@@ -1107,7 +1107,7 @@ export default function AppHeader({
                       activeWeatherModal.action_href || "/meteo/"
                     );
                   }}
-                  className={`min-h-10 inline-flex items-center gap-1.5 rounded-control bg-primary px-4 text-small font-display font-bold text-white hover:brightness-110 transition cursor-pointer ${focusClass}`}
+                  className={`min-h-10 inline-flex items-center gap-1.5 rounded-control bg-primary px-4 text-small font-display font-bold text-white hover:brightness-110 transition cursor-pointer shadow-xs ${focusClass}`}
                 >
                   <span>{activeWeatherModal.action_label || "Voir la météo"}</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden />
