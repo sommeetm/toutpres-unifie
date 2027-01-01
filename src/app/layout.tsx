@@ -5,7 +5,6 @@ import "./globals.css";
 import AppHeader from "@/components/layout/AppHeader";
 import BottomNav from "@/components/layout/BottomNav";
 import { InstallTopBanner } from "@/components/InstallTopBanner";
-//import WelcomeSlides from "@/components/WelcomeSlides";
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
@@ -75,8 +74,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="fr"
       style={
         {
-          "--font-nunito": "'Nunito', sans-serif",
-          "--font-inter": "'Inter', sans-serif",
+          "--font-display": "'Plus Jakarta Sans', system-ui, sans-serif",
+          "--font-sans": "'Inter', system-ui, sans-serif",
         } as CSSProperties
       }
     >
@@ -89,20 +88,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="flex min-h-dvh flex-col bg-sable pb-24 font-sans text-body text-ink antialiased">
+      <body className="flex min-h-dvh flex-col bg-sable pb-28 font-sans text-body text-ink antialiased">
         <InstallTopBanner />
         <AppHeader />
 
         <main className="flex-1">{children}</main>
 
-        <footer className="border-t border-line/60 bg-sable px-4 py-2.5 text-center text-xs text-ink-soft">
+        <footer className="border-t border-line/60 bg-sable px-4 py-3 text-center text-xs text-ink-soft">
           <nav
             aria-label="Informations légales"
             className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1"
