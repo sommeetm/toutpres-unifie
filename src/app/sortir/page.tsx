@@ -600,9 +600,17 @@ export default function SortirAgendaPage() {
       const todayStr = getLocalIsoDate();
 
       try {
-        const [catRes, evRes] = await Promise.all([
-          supabase.from("categories").select("id, slug, name").order("display_order"),
-          supabase
+        const PAGE_SIZE = 1000;
+        const allEvents: EventItem[] = [];
+        let from = 0;
+
+        const catPromise = supabase
+          .from("categories")
+          .select("id, slug, name")
+          .order("display_order");
+
+        while (true) {
+          const { data, error } = await supabase
             .from("events")
             .select(`
               *,
@@ -612,15 +620,25 @@ export default function SortirAgendaPage() {
             `)
             .eq("status", "published")
             .or(`end_date.gte.${todayStr},and(end_date.is.null,start_date.gte.${todayStr})`)
-            .order("start_date", { ascending: true }),
-        ]);
+            .order("start_date", { ascending: true })
+            .range(from, from + PAGE_SIZE - 1);
 
-        if (evRes.error) {
-          setErrorMsg("Impossible de charger les événements pour le moment.");
-        } else {
-          if (catRes.data) setDbCategories(catRes.data);
-          if (evRes.data) setEvents(evRes.data as EventItem[]);
+          if (error) {
+            setErrorMsg("Impossible de charger les événements pour le moment.");
+            return;
+          }
+
+          if (!data || data.length === 0) break;
+
+          allEvents.push(...(data as EventItem[]));
+
+          if (data.length < PAGE_SIZE) break;
+          from += PAGE_SIZE;
         }
+
+        const catRes = await catPromise;
+        if (catRes.data) setDbCategories(catRes.data);
+        setEvents(allEvents);
       } catch {
         setErrorMsg("Erreur réseau lors du chargement des événements.");
       } finally {
