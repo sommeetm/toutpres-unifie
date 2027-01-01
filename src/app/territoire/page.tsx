@@ -311,7 +311,7 @@ const BLOCKED_ONTOLOGY_URL_RE =
   /^https?:\/\/(?:www\.)?(?:schema\.org|purl\.org|w3\.org)(?:\/|#|$)/i;
 
 const focusClass =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-territoire";
 
 function getBasePath(): string {
   return (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
@@ -1122,8 +1122,8 @@ function getCategoryVisual(categorie: string) {
   }
   if (key === "commerce") {
     return {
-      bg: "bg-amber/15",
-      text: "text-amber",
+      bg: "bg-amber-tint",
+      text: "text-amber-ink",
       Icon: Store,
     };
   }
@@ -1191,7 +1191,7 @@ function HorairesAccordion({
   return (
     <details className="pt-1 group">
       <summary
-        className={`min-h-11 inline-flex items-center gap-1.5 px-3 py-2 rounded-control bg-sable hover:bg-primary-tint border border-line text-small font-display font-bold text-ink transition cursor-pointer list-none ${focusClass}`}
+        className={`min-h-10 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-control bg-sable hover:bg-territoire-tint text-small font-display font-bold text-ink transition cursor-pointer list-none ${focusClass}`}
       >
         <span className="w-2 h-2 rounded-full bg-ok shrink-0" aria-hidden />
         <Clock className="w-4 h-4 text-territoire shrink-0" aria-hidden />
@@ -1203,15 +1203,15 @@ function HorairesAccordion({
       </summary>
 
       {hasStructured ? (
-        <ul className="mt-2 rounded-control bg-sable border border-line px-3.5 py-2.5 space-y-1 text-small text-ink-soft">
+        <ul className="mt-2 rounded-control bg-sable px-4 py-3 space-y-1 text-small text-ink-soft">
           {splitLines.map((ligne, i) => (
-            <li key={i} className="leading-snug">
+            <li key={i} className="leading-snug tabular-nums">
               {renderHoraireLigne(ligne)}
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mt-2 rounded-control bg-sable border border-line px-3.5 py-2.5 text-small text-ink-soft leading-snug">
+        <p className="mt-2 rounded-control bg-sable px-4 py-3 text-small text-ink-soft leading-snug tabular-nums">
           {formatHoraireLineFr(rawText)}
         </p>
       )}
@@ -1307,19 +1307,19 @@ function ProposerModificationModal({
       role="dialog"
       aria-modal="true"
       aria-label="Proposer une modification"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
     >
-      <div className="w-full max-w-md rounded-card bg-surface border border-line p-5 shadow-card space-y-3">
+      <div className="w-full max-w-md rounded-card bg-surface p-5 shadow-card space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h2 className="font-display text-h2 text-ink">
+            <h2 className="font-display text-h2 font-extrabold text-ink">
               Proposer une modification
             </h2>
             <p className="text-small text-ink-soft truncate">
               {formatDisplayTitle(srv.nom)} · {srv.categorie}
             </p>
             {lastUpdateDate && (
-              <p className="text-xs text-ink-soft mt-0.5">
+              <p className="text-xs text-ink-soft mt-0.5 tabular-nums">
                 Dernière mise à jour de la fiche : {lastUpdateDate}
               </p>
             )}
@@ -1343,7 +1343,7 @@ function ProposerModificationModal({
             <button
               type="button"
               onClick={onClose}
-              className={`min-h-11 w-full rounded-control bg-primary text-white text-small font-display font-bold cursor-pointer ${focusClass}`}
+              className={`min-h-11 w-full rounded-control bg-territoire text-white text-small font-display font-bold cursor-pointer ${focusClass}`}
             >
               Fermer
             </button>
@@ -1363,7 +1363,7 @@ function ProposerModificationModal({
                 onChange={(e) =>
                   setStatutActivite(e.target.value as StatutActiviteProposition)
                 }
-                className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                className={`min-h-10 w-full rounded-control bg-sable border border-line/80 px-3 text-small text-ink ${focusClass}`}
               >
                 <option value="actif">
                   Toujours en activité (mise à jour d&apos;infos)
@@ -1389,7 +1389,7 @@ function ProposerModificationModal({
                     value={sousType}
                     onChange={(e) => setSousType(e.target.value)}
                     placeholder="Chambre d'hôtes, Gîte, Mairie..."
-                    className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                    className={`min-h-10 w-full rounded-control bg-sable border border-line/80 px-3 text-small text-ink ${focusClass}`}
                   />
                 </div>
 
@@ -1402,7 +1402,7 @@ function ProposerModificationModal({
                     value={telephone}
                     onChange={(e) => setTelephone(e.target.value)}
                     placeholder="06 73 93 75 93"
-                    className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                    className={`min-h-10 w-full rounded-control bg-sable border border-line/80 px-3 text-small text-ink ${focusClass}`}
                   />
                 </div>
 
@@ -1415,7 +1415,7 @@ function ProposerModificationModal({
                     value={telephonesSecondaires}
                     onChange={(e) => setTelephonesSecondaires(e.target.value)}
                     placeholder="06 79 97 86 71, 03 22 72 76 47"
-                    className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                    className={`min-h-10 w-full rounded-control bg-sable border border-line/80 px-3 text-small text-ink ${focusClass}`}
                   />
                 </div>
 
@@ -1428,7 +1428,7 @@ function ProposerModificationModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="contact@exemple.fr"
-                    className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                    className={`min-h-10 w-full rounded-control bg-sable border border-line/80 px-3 text-small text-ink ${focusClass}`}
                   />
                 </div>
 
@@ -1441,7 +1441,7 @@ function ProposerModificationModal({
                     value={siteWeb}
                     onChange={(e) => setSiteWeb(e.target.value)}
                     placeholder="https://exemple.fr"
-                    className={`min-h-10 w-full rounded-control bg-sable border border-line px-3 text-small text-ink ${focusClass}`}
+                    className={`min-h-10 w-full rounded-control bg-sable border border-line/80 px-3 text-small text-ink ${focusClass}`}
                   />
                 </div>
               </>
@@ -1460,7 +1460,7 @@ function ProposerModificationModal({
                     ? "Fermeture définitive, reprise sous un autre nom..."
                     : "Numéro mis à jour, horaires, accueil..."
                 }
-                className={`w-full rounded-control bg-sable border border-line p-3 text-small text-ink ${focusClass}`}
+                className={`w-full rounded-control bg-sable border border-line/80 p-3 text-small text-ink ${focusClass}`}
               />
             </div>
 
@@ -1472,14 +1472,14 @@ function ProposerModificationModal({
               <button
                 type="button"
                 onClick={onClose}
-                className={`min-h-11 w-1/3 rounded-control bg-sable border border-line text-small font-display font-bold text-ink cursor-pointer ${focusClass}`}
+                className={`min-h-11 w-1/3 rounded-control bg-sable text-small font-display font-bold text-ink cursor-pointer ${focusClass}`}
               >
                 Annuler
               </button>
               <button
                 type="submit"
                 disabled={sending}
-                className={`min-h-11 w-2/3 rounded-control bg-primary text-white text-small font-display font-bold disabled:opacity-60 cursor-pointer ${focusClass}`}
+                className={`min-h-11 w-2/3 rounded-control bg-territoire text-white text-small font-display font-bold disabled:opacity-60 cursor-pointer ${focusClass}`}
               >
                 {sending ? "Envoi..." : "Envoyer"}
               </button>
@@ -1533,7 +1533,7 @@ function ServiceCard({
     .join(". ");
 
   return (
-    <article className="rounded-card bg-surface border border-line p-5 shadow-card space-y-3.5">
+    <article className="rounded-card bg-surface p-5 shadow-card hover:shadow-[0_12px_28px_-8px_rgba(15,23,42,0.12)] transition space-y-3.5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
           {thumbUrl ? (
@@ -1543,17 +1543,17 @@ function ServiceCard({
               loading="lazy"
               decoding="async"
               onError={() => setImgFailed(true)}
-              className="w-14 h-14 rounded-[14px] object-cover border border-line shrink-0 bg-sable"
+              className="w-14 h-14 rounded-2xl object-cover shrink-0 bg-sable shadow-xs"
             />
           ) : (
             <span
-              className={`w-11 h-11 rounded-[14px] ${bg} ${text} flex items-center justify-center shrink-0`}
+              className={`w-12 h-12 rounded-2xl ${bg} ${text} flex items-center justify-center shrink-0`}
             >
               <Icon className="w-5 h-5" aria-hidden />
             </span>
           )}
           <div className="min-w-0">
-            <h3 className="font-display text-card font-bold text-ink leading-snug">
+            <h3 className="font-display text-card font-extrabold text-ink leading-snug">
               {displayTitle}
             </h3>
             {displaySousType && (
@@ -1568,7 +1568,7 @@ function ServiceCard({
         </div>
 
         <div className="flex flex-col items-end gap-1.5 shrink-0">
-          <span className="px-3 py-1 rounded-full bg-primary-tint text-primary text-[13px] font-display font-bold">
+          <span className="px-3 py-1 rounded-full bg-territoire-tint text-territoire text-xs font-display font-extrabold tabular-nums">
             {distLabel ?? "Sur place"}
           </span>
           {isNearbyService && (
@@ -1591,7 +1591,7 @@ function ServiceCard({
           {phone.href ? (
             <a
               href={`tel:${phone.href}`}
-              className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition ${focusClass}`}
+              className={`min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-control bg-territoire text-white text-small font-display font-bold hover:brightness-110 transition shadow-sm tabular-nums ${focusClass}`}
             >
               <Phone className="w-4 h-4 shrink-0" aria-hidden />
               <span>Appeler · {phone.display}</span>
@@ -1599,7 +1599,7 @@ function ServiceCard({
           ) : (
             <span
               aria-disabled="true"
-              className="min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-sable border border-line text-ink-soft text-small font-display font-bold"
+              className="min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-control bg-sable text-ink-soft text-small font-display font-bold"
             >
               <Phone className="w-4 h-4 shrink-0 opacity-60" aria-hidden />
               <span>N° indisponible</span>
@@ -1610,7 +1610,7 @@ function ServiceCard({
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`min-h-12 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-control bg-primary-tint text-primary text-small font-display font-bold hover:opacity-95 transition ${focusClass}`}
+              className={`min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-control bg-territoire-tint text-territoire text-small font-display font-bold hover:opacity-90 transition ${focusClass}`}
             >
               <Navigation className="w-4 h-4 shrink-0" aria-hidden />
               <span>Itinéraire</span>
@@ -1620,13 +1620,13 @@ function ServiceCard({
       )}
 
       {secondaryPhones.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums">
           <span className="text-ink-soft font-semibold">Autres numéros :</span>
           {secondaryPhones.map((sp) => (
             <a
               key={sp.href}
               href={`tel:${sp.href}`}
-              className={`px-2.5 py-1 rounded-full bg-sable border border-line text-ink font-display font-bold hover:bg-primary-tint ${focusClass}`}
+              className={`px-2.5 py-1 rounded-full bg-sable text-ink font-display font-bold hover:bg-territoire-tint ${focusClass}`}
             >
               {sp.display}
             </a>
@@ -1638,7 +1638,7 @@ function ServiceCard({
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <a
             href={`mailto:${cleanEmail}`}
-            className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line font-display font-bold text-ink transition break-all ${focusClass}`}
+            className={`min-h-9 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sable hover:bg-territoire-tint font-display font-bold text-ink transition break-all ${focusClass}`}
           >
             <Mail className="w-3.5 h-3.5 text-territoire shrink-0" aria-hidden />
             <span>{cleanEmail}</span>
@@ -1646,14 +1646,14 @@ function ServiceCard({
         </div>
       )}
 
-      <div className="pt-2 border-t border-line flex flex-wrap items-center justify-between gap-2">
+      <div className="pt-2.5 border-t border-line/70 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {cleanUrl && (
             <a
               href={cleanUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`min-h-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition ${focusClass}`}
+              className={`min-h-9 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sable hover:bg-territoire-tint text-xs font-display font-bold text-ink transition ${focusClass}`}
             >
               <Globe className="w-3.5 h-3.5 text-territoire shrink-0" aria-hidden />
               <span>Site internet</span>
@@ -1665,7 +1665,7 @@ function ServiceCard({
         <button
           type="button"
           onClick={() => onSuggestEdit(srv)}
-          className={`min-h-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
+          className={`min-h-9 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sable hover:bg-territoire-tint text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
         >
           <PencilLine className="w-3.5 h-3.5 text-territoire" aria-hidden />
           <span>Proposer une modification</span>
@@ -2655,8 +2655,6 @@ out center tags;
         const implInsee = srv.implantationCommuneInsee || originInsee;
         const implNom = srv.implantationCommuneNom || originNom;
 
-        // Ne jamais ré-importer une fiche "de proximité" depuis le JSON d'une commune voisine
-        // (on garde uniquement les vrais services implantés dans la commune voisine)
         if (originInsee !== communeDetail.insee && implInsee !== originInsee) {
           continue;
         }
@@ -3126,34 +3124,34 @@ out center tags;
   }, [communeServices, isWaitingForDetail, readTopTwoServices]);
 
   return (
-    <div className="bg-sable text-ink font-sans">
-      <section className="bg-surface border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 py-3.5 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="bg-sable text-ink font-sans min-h-screen">
+      {/* Bandeau compact en dégradé vert émeraude (cohérent avec Agenda, Météo & Balades) */}
+      <section className="bg-gradient-to-br from-[#10B981] via-territoire to-[#047857] text-white shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-ink leading-tight">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
               Les services près de chez vous
             </h1>
-            <p className="text-body text-ink-soft mt-1 max-w-2xl leading-relaxed">
-              Mairies, santé, services, démarches… retrouvez tous les services du
+            <p className="text-small sm:text-body text-white/90 mt-1 max-w-2xl leading-snug">
+              Mairies, santé, commerces, démarches… tous les services du
               quotidien.
             </p>
           </div>
 
-          <div className="flex flex-col items-start sm:items-end gap-1 shrink-0 w-fit self-start sm:self-end">
-            <Link
-              href={UI_PATHS.proposeRoute}
-              className={`min-h-10 w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber hover:brightness-95 text-white text-small font-display font-bold transition shrink-0 shadow-xs ${focusClass}`}
-            >
-              <Plus className="w-4 h-4 shrink-0" aria-hidden />
-              <span>Proposer votre service</span>
-            </Link>
-          </div>
+          <Link
+            href={UI_PATHS.proposeRoute}
+            className={`min-h-10 w-fit inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-white text-territoire hover:bg-territoire-tint text-small font-display font-extrabold transition shrink-0 shadow-card ${focusClass}`}
+          >
+            <Plus className="w-4 h-4 shrink-0" aria-hidden />
+            <span>Proposer votre service</span>
+          </Link>
         </div>
+        <div className="h-1 w-full bg-gradient-to-r from-[#6EE7B7] via-white/70 to-[#059669]" />
       </section>
 
-      <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6 space-y-5">
+      <div className="max-w-6xl mx-auto px-4 py-5 sm:py-7 space-y-5">
         <section className="space-y-4">
-          <div className="flex items-center justify-between gap-2 rounded-control bg-surface border border-line px-3.5 py-2 shadow-card">
+          <div className="flex items-center justify-between gap-2 rounded-control bg-surface px-4 py-2.5 shadow-card">
             <div className="flex items-center gap-2 min-w-0">
               <MapPin className="w-4 h-4 text-territoire shrink-0" aria-hidden />
               <span className="text-small font-display font-bold text-ink truncate">
@@ -3171,7 +3169,7 @@ out center tags;
               type="button"
               onClick={() => setPickerOpen((prev) => !prev)}
               aria-expanded={pickerOpen}
-              className={`min-h-9 px-3 rounded-full text-xs font-display font-bold text-primary hover:bg-primary-tint inline-flex items-center gap-1 shrink-0 cursor-pointer ${focusClass}`}
+              className={`min-h-9 px-3 rounded-full text-xs font-display font-bold text-territoire hover:bg-territoire-tint inline-flex items-center gap-1 shrink-0 cursor-pointer ${focusClass}`}
             >
               <span>{selectedCommune ? "Autre commune" : "Choisir"}</span>
               <ChevronDown
@@ -3184,11 +3182,11 @@ out center tags;
           </div>
 
           {pickerOpen && (
-            <div className="rounded-card bg-surface border border-line p-3.5 shadow-card space-y-2.5">
+            <div className="rounded-card bg-surface p-4 shadow-card space-y-3">
               <div className="flex items-center gap-2">
                 <div className="relative flex-1">
                   <Search
-                    className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2"
+                    className="w-4 h-4 text-territoire absolute left-3.5 top-1/2 -translate-y-1/2"
                     aria-hidden
                   />
                   <input
@@ -3196,7 +3194,7 @@ out center tags;
                     value={communeQuery}
                     onChange={(e) => setCommuneQuery(e.target.value)}
                     placeholder="Commune ou code postal..."
-                    className={`min-h-11 w-full pl-10 pr-9 rounded-control bg-sable border border-line text-small text-ink placeholder:text-ink-soft focus:outline-none focus:border-primary ${focusClass}`}
+                    className={`min-h-11 w-full pl-10 pr-9 rounded-control bg-sable border border-line/80 text-small font-semibold text-ink placeholder:text-ink-soft/75 focus:bg-surface focus:outline-none focus:border-territoire ${focusClass}`}
                   />
                   {communeQuery && (
                     <button
@@ -3215,7 +3213,7 @@ out center tags;
                   onClick={handleLocateMe}
                   disabled={geoLoading}
                   aria-label="Me géolocaliser"
-                  className={`min-h-11 min-w-11 shrink-0 rounded-control bg-territoire text-white flex items-center justify-center hover:brightness-105 transition cursor-pointer ${focusClass}`}
+                  className={`min-h-11 min-w-11 shrink-0 rounded-control bg-territoire text-white flex items-center justify-center hover:brightness-105 transition cursor-pointer shadow-xs ${focusClass}`}
                 >
                   <LocateFixed className="w-4 h-4" aria-hidden />
                 </button>
@@ -3240,7 +3238,7 @@ out center tags;
                         key={c.id}
                         type="button"
                         onClick={() => handleSelectCommune(c)}
-                        className={`min-h-10 px-3 py-1.5 rounded-control bg-sable hover:bg-primary-tint border border-line text-xs font-display font-bold text-ink transition cursor-pointer ${focusClass}`}
+                        className={`min-h-9 px-3 py-1.5 rounded-full bg-sable hover:bg-territoire-tint text-xs font-display font-bold text-ink transition cursor-pointer tabular-nums ${focusClass}`}
                       >
                         {formatDisplayTitle(c.nom)}{" "}
                         {c.codePostal ? `(${c.codePostal})` : ""}
@@ -3257,7 +3255,7 @@ out center tags;
                   selectedCommune.epciNom ||
                   (selectedCommune.groupements &&
                     selectedCommune.groupements.length > 0)) && (
-                  <div className="pt-2 border-t border-line text-xs text-ink-soft space-y-1">
+                  <div className="pt-2 border-t border-line/70 text-xs text-ink-soft space-y-1">
                     {activeDeptLabel && (
                       <p>
                         Département :{" "}
@@ -3289,7 +3287,7 @@ out center tags;
 
           <div className="relative">
             <Search
-              className="w-5 h-5 text-ink-soft absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-5 h-5 text-territoire absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden
             />
             <input
@@ -3322,7 +3320,7 @@ out center tags;
               placeholder="Rechercher un service (mairie, poste, kiné...)"
               className={`h-12 w-full pl-11 ${
                 serviceQuery ? "pr-20" : "pr-12"
-              } rounded-full bg-surface border border-line text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:border-primary ${focusClass}`}
+              } rounded-full bg-surface text-body text-ink placeholder:text-ink-soft shadow-card focus:outline-none focus:ring-2 focus:ring-territoire/30 ${focusClass}`}
             />
             <div className="flex items-center gap-0.5 absolute right-1.5 top-1/2 -translate-y-1/2">
               <VoiceMicButton
@@ -3357,7 +3355,7 @@ out center tags;
               <ul
                 role="listbox"
                 aria-label="Suggestions de services"
-                className="absolute z-30 left-0 right-0 mt-1.5 rounded-card bg-surface border border-line shadow-card overflow-hidden divide-y divide-line"
+                className="absolute z-30 left-0 right-0 mt-1.5 rounded-card bg-surface shadow-card overflow-hidden divide-y divide-line/70 border border-line/70"
               >
                 {searchSuggestions.map((s) => (
                   <li key={s.key} role="option" aria-selected={false}>
@@ -3367,7 +3365,7 @@ out center tags;
                         e.preventDefault();
                         handlePickSuggestion(s.label);
                       }}
-                      className={`w-full px-4 py-2.5 text-left hover:bg-primary-tint transition flex items-center justify-between gap-3 cursor-pointer ${focusClass}`}
+                      className={`w-full px-4 py-2.5 text-left hover:bg-territoire-tint transition flex items-center justify-between gap-3 cursor-pointer ${focusClass}`}
                     >
                       <div className="min-w-0">
                         <p className="text-small font-display font-bold text-ink truncate">
@@ -3379,7 +3377,7 @@ out center tags;
                           </p>
                         )}
                       </div>
-                      <span className="shrink-0 text-xs font-display font-bold text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                      <span className="shrink-0 text-xs font-display font-bold text-territoire bg-territoire-tint px-2.5 py-0.5 rounded-full tabular-nums">
                         {s.distanceLabel ?? "Sur place"}
                       </span>
                     </button>
@@ -3391,8 +3389,8 @@ out center tags;
 
           {selectedCommune &&
             (serviceQuery.trim().length > 0 || selectedCategory !== "ALL") && (
-              <div className="flex items-center justify-between gap-2 rounded-control bg-surface border border-line px-3.5 py-2 shadow-card">
-                <p className="text-small font-display font-bold text-ink truncate">
+              <div className="flex items-center justify-between gap-2 rounded-control bg-surface px-4 py-2.5 shadow-card">
+                <p className="text-small font-display font-bold text-ink truncate tabular-nums">
                   {isWaitingForDetail
                     ? "Recherche en cours…"
                     : `${communeServices.length} ${
@@ -3408,7 +3406,7 @@ out center tags;
                     <button
                       type="button"
                       onClick={scrollToResults}
-                      className={`min-h-9 px-3 rounded-full bg-primary text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
+                      className={`min-h-9 px-3 rounded-full bg-territoire text-white text-xs font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
                     >
                       Voir
                     </button>
@@ -3422,7 +3420,7 @@ out center tags;
                       setServiceQuery("");
                       setDebouncedQuery("");
                     }}
-                    className={`min-h-9 px-2.5 rounded-full text-xs font-display font-bold text-primary hover:bg-primary-tint transition cursor-pointer ${focusClass}`}
+                    className={`min-h-9 px-2.5 rounded-full text-xs font-display font-bold text-territoire hover:bg-territoire-tint transition cursor-pointer ${focusClass}`}
                   >
                     Effacer
                   </button>
@@ -3430,9 +3428,11 @@ out center tags;
               </div>
             )}
 
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-h2 text-ink">Catégories</h2>
+              <h2 className="font-display text-h2 font-extrabold text-ink">
+                Catégories
+              </h2>
               {hasActiveServiceFilter && (
                 <button
                   type="button"
@@ -3444,7 +3444,7 @@ out center tags;
                     setDebouncedQuery("");
                     setMaxDistanceKm(null);
                   }}
-                  className={`min-h-9 px-3 text-small font-display font-bold text-primary hover:underline rounded-control cursor-pointer ${focusClass}`}
+                  className={`min-h-9 px-3 text-small font-display font-bold text-territoire hover:underline rounded-control cursor-pointer ${focusClass}`}
                 >
                   Tout afficher
                 </button>
@@ -3461,11 +3461,11 @@ out center tags;
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
                     aria-pressed={active}
-                    className={`flex flex-col items-center text-center gap-1 p-1 rounded-control transition cursor-pointer ${focusClass}`}
+                    className={`flex flex-col items-center text-center gap-1.5 p-1.5 rounded-2xl transition cursor-pointer ${focusClass}`}
                   >
                     <span
-                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-[18px] ${bg} ${text} flex items-center justify-center transition ${
-                        active ? "ring-2 ring-primary" : ""
+                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${bg} ${text} flex items-center justify-center transition shadow-xs ${
+                        active ? "ring-2 ring-territoire scale-105" : ""
                       }`}
                     >
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden />
@@ -3481,7 +3481,7 @@ out center tags;
         </section>
 
         {!selectedCommune && (
-          <section className="rounded-card bg-surface border border-line p-5 text-center space-y-2">
+          <section className="rounded-card bg-surface p-6 text-center space-y-2 shadow-card">
             <p className="text-[16px] font-display font-bold text-ink">
               Chargement de votre position…
             </p>
@@ -3494,7 +3494,7 @@ out center tags;
 
         {selectedCommune && (
           <section className="space-y-4">
-            <div className="rounded-card bg-surface border border-line p-4 sm:p-5 shadow-card space-y-2.5">
+            <div className="rounded-card bg-surface p-4 sm:p-5 shadow-card space-y-2.5">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <label
                   htmlFor="territoire-radius-range"
@@ -3502,7 +3502,7 @@ out center tags;
                 >
                   Rayon autour de {formatDisplayTitle(selectedCommune.nom)}
                 </label>
-                <span className="px-3 py-1 rounded-full bg-territoire text-white text-small font-display font-extrabold shadow-xs">
+                <span className="px-3 py-0.5 rounded-full bg-territoire text-white text-xs font-display font-extrabold tabular-nums">
                   {activeDistanceOption.label}
                 </span>
               </div>
@@ -3522,11 +3522,11 @@ out center tags;
                   }}
                   aria-valuetext={activeDistanceOption.label}
                   style={{
-                    background: `linear-gradient(to right, var(--color-territoire, #0f766e) 0%, var(--color-territoire, #0f766e) ${distancePct}%, var(--color-line, #e2ddd2) ${distancePct}%, var(--color-line, #e2ddd2) 100%)`,
+                    background: `linear-gradient(to right, var(--color-territoire, #059669) 0%, var(--color-territoire, #059669) ${distancePct}%, var(--color-line, #E2E8F0) ${distancePct}%, var(--color-line, #E2E8F0) 100%)`,
                   }}
-                  className={`w-full h-2.5 rounded-full appearance-none cursor-pointer accent-territoire ${focusClass}`}
+                  className={`w-full h-2 rounded-full appearance-none cursor-pointer accent-territoire ${focusClass}`}
                 />
-                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5 tabular-nums">
                   {DISTANCE_OPTIONS.map((opt, idx) => (
                     <button
                       key={String(opt.value ?? "all")}
@@ -3549,7 +3549,7 @@ out center tags;
               <h2
                 id="resultats-territoire"
                 ref={resultsHeadingRef}
-                className="font-display text-h2 text-ink scroll-mt-24"
+                className="font-display text-h2 font-extrabold text-ink scroll-mt-24"
               >
                 Services rattachés à {formatDisplayTitle(selectedCommune.nom)}
               </h2>
@@ -3563,10 +3563,10 @@ out center tags;
                         : readTopTwoServices(communeServices, debouncedQuery)
                     }
                     aria-pressed={speaking}
-                    className={`min-h-9 px-3 rounded-full border text-xs font-display font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${focusClass} ${
+                    className={`min-h-9 px-3 rounded-full text-xs font-display font-bold inline-flex items-center gap-1.5 transition cursor-pointer shadow-xs ${focusClass} ${
                       speaking
-                        ? "bg-primary text-white border-primary"
-                        : "bg-surface border-line text-ink hover:border-primary/50 hover:text-primary"
+                        ? "bg-territoire text-white"
+                        : "bg-surface text-ink hover:bg-territoire-tint hover:text-territoire"
                     }`}
                   >
                     {speaking ? (
@@ -3582,7 +3582,7 @@ out center tags;
                     )}
                   </button>
                 )}
-                <span className="text-small font-display font-bold text-ink-soft">
+                <span className="text-small font-display font-bold text-ink-soft tabular-nums">
                   {isWaitingForDetail
                     ? "Chargement…"
                     : `${communeServices.length} ${
@@ -3593,22 +3593,25 @@ out center tags;
             </div>
 
             {wasAutoExpanded && (
-              <p className="text-small text-ink-soft bg-sable border border-line rounded-control px-4 py-2">
+              <p className="text-small text-ink-soft bg-surface rounded-control px-4 py-2.5 shadow-xs tabular-nums">
                 Aucun résultat dans un rayon de {maxDistanceKm} km : recherche
                 élargie automatiquement à{" "}
-                <strong>≤ {effectiveMaxDistanceKm} km</strong>.
+                <strong className="text-ink">
+                  ≤ {effectiveMaxDistanceKm} km
+                </strong>
+                .
               </p>
             )}
 
             {isWaitingForDetail && (
-              <div className="rounded-card bg-surface border border-line p-6 text-body font-semibold text-ink shadow-card">
+              <div className="rounded-card bg-surface p-6 text-body font-semibold text-ink shadow-card">
                 Chargement des services de{" "}
                 {formatDisplayTitle(selectedCommune.nom)}...
               </div>
             )}
 
             {!isWaitingForDetail && communeError && (
-              <div className="rounded-card bg-surface border-2 border-danger p-6 text-body text-danger font-semibold shadow-card">
+              <div className="rounded-card bg-surface border border-danger p-6 text-body text-danger font-semibold shadow-card">
                 {communeError}
               </div>
             )}
@@ -3634,7 +3637,7 @@ out center tags;
                         onClick={() =>
                           setVisibleCount((prev) => prev + SERVICES_PAGE_SIZE)
                         }
-                        className={`min-h-12 px-6 py-3 rounded-full bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink shadow-card transition cursor-pointer ${focusClass}`}
+                        className={`min-h-12 px-6 py-3 rounded-full bg-surface hover:bg-territoire-tint text-small font-display font-bold text-ink shadow-card transition cursor-pointer tabular-nums ${focusClass}`}
                       >
                         Afficher plus de résultats ({remainingCount}{" "}
                         {remainingCount > 1 ? "restants" : "restant"})
@@ -3647,7 +3650,7 @@ out center tags;
             {!isWaitingForDetail &&
               !communeError &&
               communeServices.length === 0 && (
-                <div className="rounded-card bg-sable border border-line p-6 text-center space-y-3">
+                <div className="rounded-card bg-surface p-6 text-center space-y-3 shadow-card">
                   <p className="text-[16px] font-semibold text-ink">
                     Aucun service correspondant dans ce périmètre autour de{" "}
                     {formatDisplayTitle(selectedCommune.nom)}.
@@ -3662,7 +3665,7 @@ out center tags;
                       setDebouncedQuery("");
                       setMaxDistanceKm(null);
                     }}
-                    className={`min-h-12 px-5 py-2.5 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
+                    className={`min-h-12 px-5 py-2.5 rounded-control bg-territoire text-white text-small font-display font-bold hover:brightness-110 transition cursor-pointer ${focusClass}`}
                   >
                     Voir tous les services
                   </button>
