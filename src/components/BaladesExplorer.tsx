@@ -335,13 +335,16 @@ function FallbackCover({ item }: { item: LieuOuBalade }) {
 }
 
 const DISTANCE_OPTIONS = [
-  { value: 10, label: "≤ 10 km", shortLabel: "10 km" },
-  { value: 25, label: "≤ 25 km", shortLabel: "25 km" },
-  { value: 50, label: "≤ 50 km", shortLabel: "50 km" },
-  { value: 0, label: "Tout le territoire", shortLabel: "Tout" },
+  { value: 5, label: "≤ 5 km", shortLabel: "5" },
+  { value: 10, label: "≤ 10 km", shortLabel: "10" },
+  { value: 15, label: "≤ 15 km", shortLabel: "15" },
+  { value: 20, label: "≤ 20 km", shortLabel: "20" },
+  { value: 25, label: "≤ 25 km", shortLabel: "25" },
+  { value: 30, label: "≤ 30 km", shortLabel: "30" },
 ] as const;
 
-const DEFAULT_RAYON_KM = 25;
+const DEFAULT_RAYON_KM = 20;
+const MAX_RAYON_KM = 30;
 const PAGE_SIZE = 24;
 
 export default function BaladesExplorer({
@@ -549,14 +552,14 @@ export default function BaladesExplorer({
     };
   }, [localisation, allItems]);
 
-  // 1. On filtre d'abord par le rayon actif (si position + rayon > 0)
+  // 1. On filtre d'abord par le rayon actif (si position active)
   const radiusScopedItems = useMemo(() => {
     const hasCoords =
       activeLocation.fromCoords &&
       typeof activeLocation.lat === "number" &&
       typeof activeLocation.lon === "number";
 
-    if (!hasCoords || rayonKm === 0) return allItems;
+    if (!hasCoords) return allItems;
 
     return allItems.filter((it) => {
       const dist = distanceHaversineKm(
@@ -855,7 +858,7 @@ export default function BaladesExplorer({
                       key={opt.value}
                       type="button"
                       onClick={() => setRayonKm(opt.value)}
-                      className={`cursor-pointer transition hover:text-primary ${
+                      className={`min-w-6 cursor-pointer text-center transition hover:text-primary ${
                         idx === activeDistanceIdx
                           ? "font-extrabold text-primary"
                           : ""
@@ -1114,7 +1117,7 @@ export default function BaladesExplorer({
             {enrichedItems.length} lieu{enrichedItems.length > 1 ? "x" : ""}{" "}
             &amp; itinéraire{enrichedItems.length > 1 ? "s" : ""}
           </span>
-          {hasCoords && rayonKm > 0 ? ` (≤ ${rayonKm} km)` : ""} •{" "}
+          {hasCoords ? ` (≤ ${rayonKm} km)` : ""} •{" "}
           {new Date(misAJourLe).toLocaleDateString("fr-FR")}
         </div>
 
@@ -1156,13 +1159,13 @@ export default function BaladesExplorer({
             filtres.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {hasCoords && rayonKm > 0 && (
+            {hasCoords && rayonKm < MAX_RAYON_KM && (
               <button
                 type="button"
-                onClick={() => setRayonKm(0)}
+                onClick={() => setRayonKm(MAX_RAYON_KM)}
                 className="min-h-10 rounded-control bg-primary px-4 text-small font-bold text-white cursor-pointer"
               >
-                Afficher sur tout le territoire
+                Élargir à {MAX_RAYON_KM} km
               </button>
             )}
             <button
