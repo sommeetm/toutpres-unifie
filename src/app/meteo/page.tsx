@@ -453,8 +453,6 @@ async function fetchWeatherAtCoords(
 
   const airQuery = `latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5&timezone=Europe%2FParis`;
 
-  // /v1/forecast couvre réellement 7 jours et fournit precipitation_probability_max
-  // (contrairement à /v1/meteofrance qui renvoie souvent null sur J+5..J+7)
   const weatherRes = await fetch(
     `https://api.open-meteo.com/v1/forecast?${query}`,
     { cache: "no-store", signal }
@@ -1048,13 +1046,14 @@ export default function MeteoPage() {
 
   return (
     <div className="bg-sable text-ink font-sans min-h-screen">
-      <main className="max-w-6xl mx-auto px-4 py-7 sm:py-9 space-y-6">
-        <div className="rounded-card bg-surface border border-line p-5 sm:p-6 shadow-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      {/* Bandeau compact en dégradé bleu azur (cohérent avec Agenda) */}
+      <section className="bg-gradient-to-br from-[#0EA5E9] via-meteo to-[#0369A1] text-white shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 py-4 sm:py-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-primary leading-tight">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
               Votre météo locale
             </h1>
-            <p className="text-body text-ink-soft mt-1.5 max-w-2xl leading-relaxed">
+            <p className="text-white/90 mt-1 text-small sm:text-body max-w-2xl leading-snug">
               Prévisions, créneaux secs, vigilances et conditions au fil de la
               journée.
             </p>
@@ -1064,38 +1063,41 @@ export default function MeteoPage() {
             type="button"
             onClick={() => loadSpotsAndWeather(true)}
             disabled={refreshing || loadingInitial}
-            className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-sable hover:bg-primary-tint disabled:opacity-50 border border-line text-small font-display font-bold text-ink transition cursor-pointer shrink-0 self-start sm:self-center"
+            className="min-h-10 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-white text-meteo hover:bg-meteo-tint disabled:opacity-60 text-small font-display font-extrabold shadow-card transition cursor-pointer shrink-0"
           >
             <RefreshCw
-              className={`w-4 h-4 text-primary ${refreshing ? "animate-spin" : ""}`}
+              className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`}
               aria-hidden
             />
-            {refreshing ? "Actualisation..." : "Actualiser"}
+            <span>{refreshing ? "Actualisation..." : "Actualiser"}</span>
           </button>
         </div>
+        <div className="h-1 w-full bg-gradient-to-r from-[#38BDF8] via-white/70 to-[#0284C7]" />
+      </section>
 
+      <main className="max-w-6xl mx-auto px-4 py-5 sm:py-7 space-y-5">
         {error && (
-          <div className="rounded-card bg-surface border-2 border-amber p-6 text-body text-ink font-semibold shadow-card">
+          <div className="rounded-card bg-surface border border-amber/60 p-6 text-body text-ink font-semibold shadow-card">
             {error}
           </div>
         )}
 
         {loadingInitial && !secteur && !error && (
-          <div className="rounded-card bg-surface border border-line p-8 text-body font-semibold text-ink shadow-card">
+          <div className="rounded-card bg-surface p-8 text-body font-semibold text-ink shadow-card">
             Chargement du bulletin météorologique...
           </div>
         )}
 
         {secteur && (
           <>
-            <section className="rounded-card bg-surface border border-line p-4 sm:p-5 shadow-card space-y-4">
+            {/* Sélecteur de commune moderne */}
+            <section className="rounded-card bg-surface p-4 sm:p-5 shadow-card space-y-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-small font-display font-bold text-ink flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-primary" aria-hidden />{" "}
-                  Choisir une commune repère, rechercher un lieu ou utiliser
-                  votre position
+                  <MapPin className="w-4 h-4 text-meteo" aria-hidden />
+                  <span>Commune repère ou recherche</span>
                 </span>
-                <span className="text-small font-semibold text-ink-soft">
+                <span className="text-xs font-semibold text-ink-soft tabular-nums">
                   {secteur.zone}
                   {obsLabel ? ` • ${obsLabel}` : ""}
                 </span>
@@ -1108,7 +1110,7 @@ export default function MeteoPage() {
                 >
                   <div className="relative flex-1 flex items-center">
                     <Search
-                      className="w-4 h-4 text-primary absolute left-3.5 pointer-events-none"
+                      className="w-4 h-4 text-meteo absolute left-3.5 pointer-events-none"
                       aria-hidden
                     />
                     <input
@@ -1120,7 +1122,7 @@ export default function MeteoPage() {
                       onChange={(e) => setCityQuery(e.target.value)}
                       placeholder="Rechercher une commune..."
                       aria-label="Rechercher une commune"
-                      className="w-full min-h-11 pl-10 pr-9 py-2 rounded-control bg-sable border border-line text-small font-semibold text-ink placeholder:text-ink-soft/75 focus:bg-surface focus:border-primary"
+                      className="w-full min-h-11 pl-10 pr-9 py-2 rounded-control bg-sable border border-line/80 text-small font-semibold text-ink placeholder:text-ink-soft/75 focus:bg-surface focus:border-meteo focus:outline-none transition"
                     />
                     {cityQuery && (
                       <button
@@ -1137,9 +1139,9 @@ export default function MeteoPage() {
                   <button
                     type="submit"
                     disabled={cityLoading || cityQuery.trim().length < 2}
-                    className="min-h-11 px-4 py-2 rounded-control bg-sable hover:bg-primary-tint disabled:opacity-50 border border-line text-small font-display font-bold text-ink transition cursor-pointer shrink-0"
+                    className="min-h-11 px-4 py-2 rounded-control bg-meteo text-white hover:brightness-110 disabled:opacity-50 text-small font-display font-bold transition cursor-pointer shrink-0 shadow-xs"
                   >
-                    {cityLoading ? "Chargement..." : "Voir"}
+                    {cityLoading ? "..." : "Voir"}
                   </button>
                 </form>
 
@@ -1159,7 +1161,7 @@ export default function MeteoPage() {
                           key={item.id}
                           type="button"
                           onClick={() => handleSelectSuggestion(item)}
-                          className="w-full px-4 py-2.5 text-left flex items-center justify-between gap-2 text-small hover:bg-sable transition cursor-pointer border-b last:border-b-0 border-line"
+                          className="w-full px-4 py-2.5 text-left flex items-center justify-between gap-2 text-small hover:bg-sable transition cursor-pointer border-b last:border-b-0 border-line/70"
                         >
                           <span className="font-display font-bold text-ink">
                             {item.name}
@@ -1179,10 +1181,10 @@ export default function MeteoPage() {
                   type="button"
                   onClick={handleLocateMe}
                   disabled={geoLoading}
-                  className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                  className={`min-h-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-small font-display font-bold transition cursor-pointer tabular-nums ${
                     selectedId === GEO_ID
-                      ? "bg-primary text-white shadow-card"
-                      : "bg-sable hover:bg-primary-tint text-ink border border-line"
+                      ? "bg-meteo text-white shadow-sm"
+                      : "bg-sable hover:bg-meteo-tint text-ink"
                   }`}
                 >
                   <LocateFixed className="w-4 h-4" aria-hidden />
@@ -1200,13 +1202,13 @@ export default function MeteoPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedId(SEARCH_ID)}
-                    className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                    className={`min-h-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-small font-display font-bold transition cursor-pointer tabular-nums ${
                       selectedId === SEARCH_ID
-                        ? "bg-primary text-white shadow-card"
-                        : "bg-sable hover:bg-primary-tint text-ink border border-line"
+                        ? "bg-meteo text-white shadow-sm"
+                        : "bg-sable hover:bg-meteo-tint text-ink"
                     }`}
                   >
-                    <Search className="w-4 h-4" aria-hidden />
+                    <Search className="w-3.5 h-3.5" aria-hidden />
                     {formatCommuneWithDept(
                       searchedSecteur.nom,
                       searchedSecteur.dept
@@ -1225,10 +1227,10 @@ export default function MeteoPage() {
                       key={s.id}
                       type="button"
                       onClick={() => setSelectedId(s.id)}
-                      className={`min-h-11 px-4 py-2 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                      className={`min-h-10 px-3.5 py-1.5 rounded-full text-xs sm:text-small font-display font-bold transition cursor-pointer tabular-nums ${
                         active
-                          ? "bg-primary text-white shadow-card"
-                          : "bg-sable hover:bg-primary-tint text-ink border border-line"
+                          ? "bg-meteo text-white shadow-sm"
+                          : "bg-sable hover:bg-meteo-tint text-ink"
                       }`}
                     >
                       {formatCommuneWithDept(s.nom, s.dept)} • {s.actuel.temp}°
@@ -1238,31 +1240,32 @@ export default function MeteoPage() {
               </div>
 
               {cityError && (
-                <p className="text-small font-semibold text-ink bg-sable border border-amber rounded-control px-3.5 py-2.5">
+                <p className="text-small font-semibold text-ink bg-amber-tint/60 border border-amber/40 rounded-control px-3.5 py-2.5">
                   {cityError}
                 </p>
               )}
 
               {geoError && (
-                <p className="text-small font-semibold text-ink bg-sable border border-amber rounded-control px-3.5 py-2.5">
+                <p className="text-small font-semibold text-ink bg-amber-tint/60 border border-amber/40 rounded-control px-3.5 py-2.5">
                   {geoError}
                 </p>
               )}
             </section>
 
-            <article className="rounded-card bg-surface border border-line p-6 sm:p-7 shadow-card">
+            {/* Carte météo actuelle */}
+            <article className="rounded-card bg-gradient-to-br from-surface to-meteo-tint/50 p-6 sm:p-7 shadow-card">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <span className="text-small font-display font-extrabold uppercase tracking-wider text-primary">
+                  <span className="text-xs font-display font-extrabold uppercase tracking-wider text-meteo">
                     En ce moment •{" "}
                     {formatCommuneWithDept(secteur.nom, secteur.dept)}
                     {obsLabel ? ` • ${obsLabel}` : ""}
                   </span>
                   <div className="mt-2 flex flex-wrap items-baseline gap-4">
-                    <span className="font-display text-[56px] leading-none font-extrabold text-ink">
+                    <span className="font-display text-[56px] leading-none font-extrabold tracking-tight text-ink tabular-nums">
                       {secteur.actuel.temp}°C
                     </span>
-                    <span className="text-body font-semibold text-ink-soft">
+                    <span className="text-body font-semibold text-ink-soft tabular-nums">
                       Ressenti {secteur.actuel.ressenti}°C
                     </span>
                   </div>
@@ -1271,7 +1274,7 @@ export default function MeteoPage() {
                   </p>
                 </div>
 
-                <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-sable to-primary-tint/60 self-start sm:self-center shadow-sm">
+                <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white shadow-card self-start sm:self-center">
                   <WeatherIcon
                     icon={secteur.actuel.weather.icon}
                     label={secteur.actuel.weather.label}
@@ -1281,37 +1284,38 @@ export default function MeteoPage() {
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-small text-ink-soft font-semibold">
+              <div className="mt-5 pt-4 border-t border-line/70 flex flex-wrap items-center justify-between gap-3 text-small text-ink-soft font-semibold tabular-nums">
                 <span className="inline-flex items-center gap-1.5 text-ink">
                   <Sunrise className="w-4 h-4 text-amber" aria-hidden />
                   Lever {secteur.daily[0]?.leverSoleil}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-ink">
-                  <Sunset className="w-4 h-4 text-primary" aria-hidden />
+                  <Sunset className="w-4 h-4 text-meteo" aria-hidden />
                   Coucher {secteur.daily[0]?.coucherSoleil}
                 </span>
-                <span className="text-primary font-display font-bold">
+                <span className="rounded-full bg-amber-tint px-3 py-0.5 text-xs font-display font-extrabold text-amber-ink">
                   UV max {secteur.daily[0]?.uvMax}
                 </span>
               </div>
             </article>
 
+            {/* Vent & Créneaux secs */}
             <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <article className="rounded-card bg-surface border border-line p-6 shadow-card flex flex-col justify-between">
+              <article className="rounded-card bg-surface p-6 shadow-card flex flex-col justify-between">
                 <div>
-                  <h2 className="font-display text-h2 font-bold text-ink flex items-center gap-2">
-                    <Wind className="w-5 h-5 text-primary shrink-0" aria-hidden />
+                  <h2 className="font-display text-h2 font-extrabold text-ink flex items-center gap-2">
+                    <Wind className="w-5 h-5 text-meteo shrink-0" aria-hidden />
                     <span>Vent &amp; rafales</span>
                   </h2>
                   <div className="mt-3 flex items-baseline gap-2.5">
-                    <span className="font-display text-3xl font-extrabold text-ink">
+                    <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
                       {secteur.actuel.rafalesKmh} km/h
                     </span>
                     <span className="text-small font-semibold text-ink-soft">
                       en rafales
                     </span>
                   </div>
-                  <p className="text-body text-ink-soft mt-1.5">
+                  <p className="text-body text-ink-soft mt-1.5 tabular-nums">
                     Vent moyen{" "}
                     <strong className="text-ink">
                       {secteur.actuel.ventKmh} km/h
@@ -1324,7 +1328,7 @@ export default function MeteoPage() {
                 </div>
 
                 {maxRafaleZone.maxRafale > 0 && (
-                  <div className="mt-5 pt-4 border-t border-line text-small text-ink-soft">
+                  <div className="mt-5 pt-4 border-t border-line/70 text-small text-ink-soft tabular-nums">
                     Pointe observée :{" "}
                     <strong className="text-ink">
                       {maxRafaleZone.maxRafale} km/h
@@ -1334,9 +1338,9 @@ export default function MeteoPage() {
                 )}
               </article>
 
-              <article className="rounded-card bg-territoire border border-line p-6 shadow-card flex flex-col justify-between text-white">
+              <article className="rounded-card bg-gradient-to-br from-[#10B981] via-territoire to-[#047857] p-6 shadow-[0_10px_24px_-6px_rgba(5,150,105,0.4)] flex flex-col justify-between text-white">
                 <div>
-                  <h2 className="font-display text-h2 font-bold text-white flex items-center gap-2">
+                  <h2 className="font-display text-h2 font-extrabold text-white flex items-center gap-2">
                     <Sparkles className="w-5 h-5 text-white shrink-0" aria-hidden />
                     <span>Créneaux secs (7h – 22h)</span>
                   </h2>
@@ -1345,7 +1349,7 @@ export default function MeteoPage() {
                       {secteur.creneauxSecs.map((slot) => (
                         <span
                           key={slot}
-                          className="px-3 py-1.5 rounded-full bg-primary/80 border border-white/20 text-white text-small font-display font-bold"
+                          className="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/25 text-white text-small font-display font-bold tabular-nums"
                         >
                           {slot}
                         </span>
@@ -1361,7 +1365,7 @@ export default function MeteoPage() {
                 <div className="mt-5 pt-4 border-t border-white/20">
                   <Link
                     href="/sortir/plan-b-meteo/"
-                    className="min-h-11 inline-flex items-center gap-1.5 text-small font-display font-bold text-white hover:underline"
+                    className="min-h-10 inline-flex items-center gap-1.5 text-small font-display font-bold text-white hover:underline"
                   >
                     Idées de sorties adaptées{" "}
                     <ArrowUpRight className="w-4 h-4" aria-hidden />
@@ -1370,30 +1374,28 @@ export default function MeteoPage() {
               </article>
             </section>
 
-            <section className="rounded-card bg-surface border-2 border-amber p-6 shadow-card space-y-4">
+            {/* Vigilances & Qualité de l'air */}
+            <section className="rounded-card bg-surface border border-amber/40 p-6 shadow-card space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <h2 className="font-display text-h2 font-bold text-ink flex items-center gap-2">
+                <h2 className="font-display text-h2 font-extrabold text-ink flex items-center gap-2">
                   <ShieldAlert
                     className="w-5 h-5 text-amber shrink-0"
                     aria-hidden
                   />
                   <span>
-                    Vigilance, gel, qualité de l&apos;air &amp; points
-                    d&apos;attention
+                    Vigilance, gel &amp; qualité de l&apos;air
                   </span>
                 </h2>
 
-                <div className="inline-flex items-center gap-2 text-small text-ink-soft">
+                <div className="inline-flex items-center gap-2 rounded-full bg-sable px-3.5 py-1.5 text-xs sm:text-small text-ink-soft tabular-nums">
                   <Compass
-                    className="w-4 h-4 text-primary shrink-0"
+                    className="w-4 h-4 text-meteo shrink-0"
                     aria-hidden
                   />
                   <span>
                     Air <strong className="text-ink">{secteur.air.niveau}</strong>{" "}
                     (IQA{" "}
-                    <strong className="text-primary">{secteur.air.aqi}</strong> •
-                    PM2.5 {secteur.air.pm25} µg/m³ • PM10 {secteur.air.pm10}{" "}
-                    µg/m³)
+                    <strong className="text-meteo">{secteur.air.aqi}</strong>)
                   </span>
                 </div>
               </div>
@@ -1402,7 +1404,7 @@ export default function MeteoPage() {
                 {vigilances.map((v, idx) => (
                   <div
                     key={idx}
-                    className="rounded-control bg-sable border border-line p-4"
+                    className="rounded-control bg-sable p-4"
                   >
                     <p className="text-body font-display font-bold text-ink">
                       {v.titre}
@@ -1415,16 +1417,17 @@ export default function MeteoPage() {
               </div>
             </section>
 
-            <section className="rounded-card bg-surface border border-line p-6 shadow-card">
+            {/* Évolution heure par heure */}
+            <section className="rounded-card bg-surface p-6 shadow-card">
               <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
-                <h2 className="font-display text-h2 font-bold text-ink flex items-center gap-2">
+                <h2 className="font-display text-h2 font-extrabold text-ink flex items-center gap-2">
                   <Sun className="w-5 h-5 text-amber shrink-0" aria-hidden />
                   <span>
                     Évolution heure par heure —{" "}
                     {formatCommuneWithDept(secteur.nom, secteur.dept)}
                   </span>
                 </h2>
-                <span className="text-small font-semibold text-ink-soft">
+                <span className="text-xs font-semibold text-ink-soft">
                   Prochaines 24h
                 </span>
               </div>
@@ -1433,12 +1436,12 @@ export default function MeteoPage() {
                 {upcomingHourly.map((h, idx) => (
                   <div
                     key={`${h.heure}-${idx}`}
-                    className="min-w-[116px] shrink-0 rounded-control bg-sable p-3.5 text-center border border-line flex flex-col items-center"
+                    className="min-w-[112px] shrink-0 rounded-2xl bg-sable p-3.5 text-center flex flex-col items-center tabular-nums"
                   >
                     <span className="text-small font-display font-bold text-ink">
                       {h.heure}
                     </span>
-                    <div className="my-1.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-white to-primary-tint/50 shadow-sm">
+                    <div className="my-1.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-xs">
                       <WeatherIcon
                         icon={h.weather.icon}
                         label={h.weather.label}
@@ -1453,10 +1456,10 @@ export default function MeteoPage() {
                     <span className="font-display text-h2 font-extrabold text-ink leading-tight">
                       {h.temp}°
                     </span>
-                    <span className="text-small text-ink-soft truncate w-full mt-0.5">
+                    <span className="text-xs text-ink-soft truncate w-full mt-0.5">
                       {h.weather.label}
                     </span>
-                    <span className="text-small font-display font-bold text-meteo inline-flex items-center gap-1 mt-1">
+                    <span className="text-xs font-display font-bold text-meteo inline-flex items-center gap-1 mt-1">
                       <Droplets className="w-3.5 h-3.5" aria-hidden />{" "}
                       {h.pluieProb}%
                     </span>
@@ -1465,8 +1468,9 @@ export default function MeteoPage() {
               </div>
             </section>
 
-            <section className="rounded-card bg-surface border border-line p-6 shadow-card">
-              <h2 className="font-display text-h2 font-bold text-ink mb-4 flex items-center gap-2">
+            {/* Tendance sur 7 jours */}
+            <section className="rounded-card bg-surface p-6 shadow-card">
+              <h2 className="font-display text-h2 font-extrabold text-ink mb-4 flex items-center gap-2">
                 <CloudRain
                   className="w-5 h-5 text-meteo shrink-0"
                   aria-hidden
@@ -1477,17 +1481,17 @@ export default function MeteoPage() {
                 </span>
               </h2>
 
-              <div className="divide-y divide-line">
+              <div className="divide-y divide-line/70">
                 {secteur.daily.map((d, idx) => (
                   <div
                     key={d.date}
-                    className="py-3.5 flex flex-wrap items-center justify-between gap-3 text-body"
+                    className="py-3.5 flex flex-wrap items-center justify-between gap-3 text-body tabular-nums"
                   >
                     <div className="w-32 font-display font-bold text-ink capitalize">
                       {formatDayFr(d.date, idx)}
                     </div>
                     <div className="flex-1 min-w-[150px] text-ink font-semibold flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sable/80">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sable">
                         <WeatherIcon
                           icon={d.weather.icon}
                           label={d.weather.label}
@@ -1503,7 +1507,7 @@ export default function MeteoPage() {
                       </span>
                       <span className="inline-flex items-center gap-1 text-ink">
                         <Wind
-                          className="w-4 h-4 text-primary"
+                          className="w-4 h-4 text-meteo"
                           aria-hidden
                         />{" "}
                         {d.rafalesMax} km/h
