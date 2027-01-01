@@ -3,11 +3,28 @@ export interface EphemerideData {
   fete: string | null;
 }
 
-const CACHE_KEY = "toutpres_ephemeride_v2";
+const CACHE_KEY = "toutpres_ephemeride_v3";
 
 interface CachedEphemeride {
   dateKey: string;
   fete: string;
+}
+
+const NON_NAME_DAY_PATTERN =
+  /^(jour de l['’]an|no[eë]l|p[aâ]ques|lundi de p[aâ]ques|ascension|pentec[oô]te|lundi de pentec[oô]te|assomption|toussaint|armistice|victoire|f[eê]te|chandeleur|[eé]piphanie|rameaux|mardi gras|saint-sylvestre|saint sylvestre|beaujolais|saint-valentin|halloween)/i;
+
+function formatFeteLabel(rawFete: string): string {
+  const clean = rawFete.trim();
+  if (!clean) return "";
+
+  if (
+    NON_NAME_DAY_PATTERN.test(clean) ||
+    /\b(de|du|des|la|le|l['’]|d['’])\b/i.test(clean)
+  ) {
+    return clean;
+  }
+
+  return `Bonne fête : ${clean}`;
 }
 
 export function getTodayDateLabel(date = new Date()): string {
@@ -88,7 +105,8 @@ export async function fetchEphemerideDuJour(): Promise<EphemerideData> {
       const rawFete = extractFrenchName(json);
       if (!rawFete) continue;
 
-      const fete = `Bonne fête : ${rawFete}`;
+      const fete = formatFeteLabel(rawFete);
+      if (!fete) continue;
 
       if (typeof window !== "undefined") {
         try {
