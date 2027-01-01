@@ -79,6 +79,8 @@ const MISSING_COORD_PENALTY_KM = 80;
 const TIME_WEIGHT_KM_PER_DAY = 1.5;
 const LONG_EVENT_PENALTY_KM = 20;
 const DEFAULT_RADIUS_KM: RadiusFilterType = "20";
+const MIN_EVENTS_AUTO_EXPAND = 10;
+const RADIUS_STEPS: RadiusFilterType[] = ["10", "20", "30", "50"];
 
 const DEPT_ORDER = ["80", "60", "02", "59", "62"] as const;
 const DEPT_NAMES: Record<string, string> = {
@@ -550,6 +552,8 @@ export default function SortirAgendaPage() {
   const [sortMode, setSortMode] = useState<SortModeType>("date");
   const [radiusFilter, setRadiusFilter] =
     useState<RadiusFilterType>(DEFAULT_RADIUS_KM);
+  const [radiusManuallySet, setRadiusManuallySet] = useState(false);
+  const [autoExpandedFrom, setAutoExpandedFrom] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -566,10 +570,13 @@ export default function SortirAgendaPage() {
     if (!hasAnchorCoords) {
       setRadiusFilter("all");
       setSortMode("date");
-    } else if (radiusFilter === "all") {
+      setAutoExpandedFrom(null);
+    } else {
+      setRadiusManuallySet(false);
+      setAutoExpandedFrom(null);
       setRadiusFilter(DEFAULT_RADIUS_KM);
     }
-  }, [hasAnchorCoords, localisation?.source, localisation?.commune, radiusFilter]);
+  }, [hasAnchorCoords, localisation?.source, localisation?.commune]);
 
   const handleSelectCategory = (nextCategory: string) => {
     setSelectedCategory(nextCategory);
@@ -902,6 +909,42 @@ export default function SortirAgendaPage() {
     distanceByEventId,
   ]);
 
+  useEffect(() => {
+    if (
+      loading ||
+      !hasAnchorCoords ||
+      radiusManuallySet ||
+      radiusFilter === "all" ||
+      selectedCommune ||
+      selectedDept !== "all" ||
+      searchQuery.trim()
+    ) {
+      return;
+    }
+
+    if (filteredEvents.length < MIN_EVENTS_AUTO_EXPAND) {
+      const currentIdx = RADIUS_STEPS.indexOf(radiusFilter);
+      const nextRadius =
+        currentIdx !== -1 && currentIdx < RADIUS_STEPS.length - 1
+          ? RADIUS_STEPS[currentIdx + 1]
+          : null;
+
+      if (nextRadius) {
+        setAutoExpandedFrom((prev) => prev ?? radiusFilter);
+        setRadiusFilter(nextRadius);
+      }
+    }
+  }, [
+    loading,
+    hasAnchorCoords,
+    radiusManuallySet,
+    radiusFilter,
+    filteredEvents.length,
+    selectedCommune,
+    selectedDept,
+    searchQuery,
+  ]);
+
   const visibleEvents = useMemo(
     () => filteredEvents.slice(0, visibleCount),
     [filteredEvents, visibleCount]
@@ -935,7 +978,9 @@ export default function SortirAgendaPage() {
     (selectedDept !== "all" ? 1 : 0) +
     (selectedCommune ? 1 : 0) +
     (dateFilter !== "all" ? 1 : 0) +
-    (hasAnchorCoords && radiusFilter !== DEFAULT_RADIUS_KM ? 1 : 0);
+    (hasAnchorCoords && radiusManuallySet && radiusFilter !== DEFAULT_RADIUS_KM
+      ? 1
+      : 0);
 
   const hasActiveFilters = activeFilterCount > 0 || Boolean(searchQuery.trim());
 
@@ -945,6 +990,8 @@ export default function SortirAgendaPage() {
     setSelectedCommune("");
     setSelectedCategory("all");
     setDateFilter("all");
+    setRadiusManuallySet(false);
+    setAutoExpandedFrom(null);
     setRadiusFilter(hasAnchorCoords ? DEFAULT_RADIUS_KM : "all");
     setSortMode("date");
     setVisibleCount(INITIAL_VISIBLE_COUNT);
@@ -1241,6 +1288,11 @@ export default function SortirAgendaPage() {
                   </span>
                 )}
               </h2>
+              {autoExpandedFrom && radiusFilter !== "all" && (
+                <span className="text-xs font-semibold text-primary bg-primary-tint px-2.5 py-0.5 rounded-full">
+                  Rayon élargi de {autoExpandedFrom} à {radiusFilter} km
+                </span>
+              )}
               {hasActiveFilters && (
                 <button
                   type="button"
@@ -1257,9 +1309,11 @@ export default function SortirAgendaPage() {
                 <select
                   aria-label="Filtrer par rayon kilométrique"
                   value={radiusFilter}
-                  onChange={(e) =>
-                    setRadiusFilter(e.target.value as RadiusFilterType)
-                  }
+                  onChange={(e) => {
+                    setRadiusManuallySet(true);
+                    setAutoExpandedFrom(null);
+                    setRadiusFilter(e.target.value as RadiusFilterType);
+                  }}
                   className="min-h-10 px-3 py-1.5 rounded-control bg-surface border border-line text-small text-ink focus:outline-none focus:border-primary"
                 >
                   <option value="10">≤ 10 km</option>
