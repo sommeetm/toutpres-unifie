@@ -3,11 +3,11 @@ export interface EphemerideData {
   fete: string | null;
 }
 
-const CACHE_KEY = "toutpres_ephemeride_v1";
+const CACHE_KEY = "toutpres_ephemeride_v2";
 
 interface CachedEphemeride {
   dateKey: string;
-  fete: string | null;
+  fete: string;
 }
 
 export function getTodayDateLabel(date = new Date()): string {
@@ -27,18 +27,43 @@ function getDateKey(date = new Date()): string {
   return `${y}-${m}-${d}`;
 }
 
+function extractFrenchName(payload: unknown): string | null {
+  if (!payload || typeof payload !== "object") return null;
+  const obj = payload as Record<string, unknown>;
+
+  // Format V1: { data: { namedays: { fr: "..." } } }
+  const data = obj.data as Record<string, unknown> | undefined;
+  const namedays = data?.namedays as Record<string, unknown> | undefined;
+  if (typeof namedays?.fr === "string" && namedays.fr.trim()) {
+    return namedays.fr.trim();
+  }
+
+  // Format V2: { data: { fr: "..." } }
+  if (typeof data?.fr === "string" && data.fr.trim()) {
+    return data.fr.trim();
+  }
+
+  // Format direct: { nameday: { fr: "..." } }
+  const nameday = obj.nameday as Record<string, unknown> | undefined;
+  if (typeof nameday?.fr === "string" && nameday.fr.trim()) {
+    return nameday.fr.trim();
+  }
+
+  return null;
+}
+
 export async function fetchEphemerideDuJour(): Promise<EphemerideData> {
   const now = new Date();
   const dateLabel = getTodayDateLabel(now);
   const dateKey = getDateKey(now);
 
-  // Cache journalier côté client
+  // Lecture du cache uniquement si une fête valide a déjà été trouvée aujourd'hui
   if (typeof window !== "undefined") {
     try {
       const raw = window.localStorage.getItem(CACHE_KEY);
       if (raw) {
         const cached = JSON.parse(raw) as CachedEphemeride;
-        if (cached?.dateKey === dateKey) {
+        if (cached?.dateKey === dateKey && cached.fete) {
           return { dateLabel, fete: cached.fete };
         }
       }
@@ -47,42 +72,40 @@ export async function fetchEphemerideDuJour(): Promise<EphemerideData> {
     }
   }
 
-  try {
-    const res = await fetch(
-      "https://nameday.abalin.net/api/V1/today?country=fr",
-      {
+  const endpoints = [
+    "https://nameday.abalin.net/api/V2/today?country=fr",
+    "https://nameday.abalin.net/api/V1/today?country=fr",
+  ];
+
+  for (const url of endpoints) {
+    try {
+      const res = await fetch(url, {
         headers: { Accept: "application/json" },
+      });
+      if (!res.ok) continue;
+
+      const json = await res.json();
+      const rawFete = extractFrenchName(json);
+      if (!rawFete) continue;
+
+      const fete = `Bonne fête : ${rawFete}`;
+
+      if (typeof window !== "undefined") {
+        try {
+          window.localStorage.setItem(
+            CACHE_KEY,
+            JSON.stringify({ dateKey, fete } satisfies CachedEphemeride)
+          );
+        } catch {
+          // Ignorer
+        }
       }
-    );
-    if (!res.ok) {
-      return { dateLabel, fete: null };
+
+      return { dateLabel, fete };
+    } catch {
+      // Essayer le endpoint suivant
     }
-
-    const json = (await res.json()) as {
-      nameday?: { fr?: string };
-      data?: { namedays?: { fr?: string } };
-    };
-
-    const rawFete =
-      json?.nameday?.fr || json?.data?.namedays?.fr || null;
-    const fete =
-      typeof rawFete === "string" && rawFete.trim()
-        ? `Bonne fête : ${rawFete.trim()}`
-        : null;
-
-    if (typeof window !== "undefined") {
-      try {
-        window.localStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({ dateKey, fete } satisfies CachedEphemeride)
-        );
-      } catch {
-        // Ignorer
-      }
-    }
-
-    return { dateLabel, fete };
-  } catch {
-    return { dateLabel, fete: null };
   }
+
+  return { dateLabel, fete: null };
 }
