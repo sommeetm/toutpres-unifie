@@ -78,28 +78,33 @@ export default async function BaladesPage() {
   ).sort((a, b) => a.localeCompare(b, "fr"));
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
-      <header className="space-y-2">
-        <h1 className="font-display text-h1 font-extrabold text-ink">
-          Balades &amp; Patrimoine
-        </h1>
-        <p className="max-w-3xl text-body text-ink-soft">
-          Sentiers de randonnée, itinéraires vélo, sites naturels, lieux de
-          mémoire et monuments référencés en Hauts-de-France (80, 60, 02, 59,
-          62), avec tracés GPX et accès direct à la navigation.
-        </p>
-      </header>
+    <div className="bg-sable text-ink font-sans min-h-screen">
+      {/* Bandeau compact en dégradé violet / indigo (cohérent avec Agenda & Météo) */}
+      <section className="bg-gradient-to-br from-[#8B5CF6] via-balades to-[#6D28D9] text-white shadow-sm">
+        <div className="mx-auto max-w-6xl px-4 py-4 sm:py-6">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            Balades &amp; Patrimoine
+          </h1>
+          <p className="mt-1 max-w-2xl text-small sm:text-body text-white/90 leading-snug">
+            Sentiers de randonnée, boucles vélo, sites naturels et lieux de
+            mémoire en Hauts-de-France (80, 60, 02, 59, 62), avec tracés GPX.
+          </p>
+        </div>
+        <div className="h-1 w-full bg-gradient-to-r from-[#C4B5FD] via-white/70 to-[#7C3AED]" />
+      </section>
 
-      <WalkGenerator
-        items={data.items}
-        communes={communes}
-        dataUrl="/data/balades-patrimoine-somme.json"
-      />
+      <main className="mx-auto max-w-6xl space-y-5 px-4 py-5 sm:py-7">
+        <WalkGenerator
+          items={data.items}
+          communes={communes}
+          dataUrl="/data/balades-patrimoine-somme.json"
+        />
 
-      <BaladesExplorer
-        initialItems={data.items}
-        misAJourLe={data.misAJourLe}
-      />
-    </main>
+        <BaladesExplorer
+          initialItems={data.items}
+          misAJourLe={data.misAJourLe}
+        />
+      </main>
+    </div>
   );
 }
