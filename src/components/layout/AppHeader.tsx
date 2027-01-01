@@ -555,9 +555,9 @@ export default function AppHeader({
     persistDismissed([...dismissedIds, id]);
   }
 
-  const allNotifications: PortalNotification[] = weatherAlert
-    ? [weatherAlert, ...notifications]
-    : notifications;
+  const allNotifications: PortalNotification[] = (
+    weatherAlert ? [weatherAlert, ...notifications] : notifications
+  ).filter((n) => !dismissedIds.includes(n.id));
 
   function handleMarkAllRead() {
     const allIds = allNotifications.map((n) => n.id);
@@ -583,9 +583,7 @@ export default function AppHeader({
     );
   }
 
-  const unreadCount = allNotifications.filter(
-    (n) => n.is_active && !dismissedIds.includes(n.id)
-  ).length;
+  const unreadCount = allNotifications.filter((n) => n.is_active).length;
 
   return (
     <header className="sticky top-0 z-40 bg-gradient-to-r from-primary via-meteo to-territoire text-white shadow-sm border-b border-primary/30">
@@ -850,7 +848,6 @@ export default function AppHeader({
                       </p>
                     ) : (
                       allNotifications.map((item) => {
-                        const isUnread = !dismissedIds.includes(item.id);
                         const isAlert =
                           item.kind === "weather_alert" ||
                           item.severity === "vigilance" ||
@@ -862,9 +859,7 @@ export default function AppHeader({
                             className={`rounded-control border p-3 transition ${
                               isAlert
                                 ? "bg-amber-tint/70 border-amber/40"
-                                : isUnread
-                                ? "bg-primary-tint/35 border-primary/25"
-                                : "bg-sable/60 border-line opacity-80"
+                                : "bg-primary-tint/35 border-primary/25"
                             }`}
                           >
                             <div className="flex items-start justify-between gap-2">
@@ -896,18 +891,16 @@ export default function AppHeader({
                                 </div>
                               </div>
 
-                              {isUnread && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    handleDismissNotification(item.id)
-                                  }
-                                  aria-label={`Masquer ${item.title}`}
-                                  className={`p-1 rounded text-ink-soft hover:text-ink cursor-pointer shrink-0 ${focusClass}`}
-                                >
-                                  <X className="w-3.5 h-3.5" aria-hidden />
-                                </button>
-                              )}
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleDismissNotification(item.id)
+                                }
+                                aria-label={`Masquer ${item.title}`}
+                                className={`p-1 rounded text-ink-soft hover:text-ink cursor-pointer shrink-0 ${focusClass}`}
+                              >
+                                <X className="w-3.5 h-3.5" aria-hidden />
+                              </button>
                             </div>
 
                             <p className="text-xs text-ink-soft mt-1.5 leading-snug">
