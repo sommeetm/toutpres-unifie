@@ -64,7 +64,7 @@ interface CategoryFamily {
 
 type DateFilterType = "all" | "today" | "tomorrow" | "weekend" | "week" | "month";
 type SortModeType = "date" | "proximity";
-type RadiusFilterType = "all" | "15" | "30" | "60";
+type RadiusFilterType = "all" | "10" | "20" | "30" | "50";
 type TariffDisplayKind = "price" | "info" | "none";
 
 interface TariffBadgeData {
@@ -78,6 +78,7 @@ const LOAD_MORE_STEP = 24;
 const MISSING_COORD_PENALTY_KM = 80;
 const TIME_WEIGHT_KM_PER_DAY = 1.5;
 const LONG_EVENT_PENALTY_KM = 20;
+const DEFAULT_RADIUS_KM: RadiusFilterType = "20";
 
 const DEPT_ORDER = ["80", "60", "02", "59", "62"] as const;
 const DEPT_NAMES: Record<string, string> = {
@@ -547,7 +548,8 @@ export default function SortirAgendaPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [dateFilter, setDateFilter] = useState<DateFilterType>("all");
   const [sortMode, setSortMode] = useState<SortModeType>("date");
-  const [radiusFilter, setRadiusFilter] = useState<RadiusFilterType>("all");
+  const [radiusFilter, setRadiusFilter] =
+    useState<RadiusFilterType>(DEFAULT_RADIUS_KM);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -564,8 +566,10 @@ export default function SortirAgendaPage() {
     if (!hasAnchorCoords) {
       setRadiusFilter("all");
       setSortMode("date");
+    } else if (radiusFilter === "all") {
+      setRadiusFilter(DEFAULT_RADIUS_KM);
     }
-  }, [hasAnchorCoords, localisation?.source, localisation?.commune]);
+  }, [hasAnchorCoords, localisation?.source, localisation?.commune, radiusFilter]);
 
   const handleSelectCategory = (nextCategory: string) => {
     setSelectedCategory(nextCategory);
@@ -931,7 +935,7 @@ export default function SortirAgendaPage() {
     (selectedDept !== "all" ? 1 : 0) +
     (selectedCommune ? 1 : 0) +
     (dateFilter !== "all" ? 1 : 0) +
-    (radiusFilter !== "all" ? 1 : 0);
+    (hasAnchorCoords && radiusFilter !== DEFAULT_RADIUS_KM ? 1 : 0);
 
   const hasActiveFilters = activeFilterCount > 0 || Boolean(searchQuery.trim());
 
@@ -941,7 +945,7 @@ export default function SortirAgendaPage() {
     setSelectedCommune("");
     setSelectedCategory("all");
     setDateFilter("all");
-    setRadiusFilter("all");
+    setRadiusFilter(hasAnchorCoords ? DEFAULT_RADIUS_KM : "all");
     setSortMode("date");
     setVisibleCount(INITIAL_VISIBLE_COUNT);
   };
@@ -1258,10 +1262,10 @@ export default function SortirAgendaPage() {
                   }
                   className="min-h-10 px-3 py-1.5 rounded-control bg-surface border border-line text-small text-ink focus:outline-none focus:border-primary"
                 >
-                  <option value="all">Tous rayons</option>
-                  <option value="15">≤ 15 km</option>
+                  <option value="10">≤ 10 km</option>
+                  <option value="20">≤ 20 km</option>
                   <option value="30">≤ 30 km</option>
-                  <option value="60">≤ 60 km</option>
+                  <option value="50">≤ 50 km</option>
                 </select>
               )}
 
