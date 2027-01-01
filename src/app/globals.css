@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  /* Chiffres alignés pour températures, distances et compteurs */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 @keyframes tip-pop-in {
   0% {
     opacity: 0;
