@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Accessibility,
   Bike,
@@ -18,6 +18,7 @@ import {
   Route,
   Share2,
   Waves,
+  X,
 } from "lucide-react";
 import { useLocalisation } from "@/lib/useLocalisation";
 import type {
@@ -70,6 +71,50 @@ interface WalkGeneratorProps {
   communes?: string[];
   defaultCommune?: string;
   dataUrl?: string;
+}
+
+interface DepartSuggestion {
+  label: string;
+  lat: number;
+  lon: number;
+  source: "commune" | "adresse" | "gps";
+}
+
+interface AdresseFeature {
+  geometry: {
+    coordinates: [number, number]; // [lon, lat]
+  };
+  properties: {
+    label: string;
+    name?: string;
+    city?: string;
+    postcode?: string;
+    type?: string;
+  };
+}
+
+function parseGpsInput(raw: string): { lat: number; lon: number } | null {
+  const cleaned = raw.trim().replace(/\s+/g, " ");
+  const match = cleaned.match(
+    /^(-?\d{1,2}(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:[.,]\d+)?)$/
+  );
+  if (!match) return null;
+
+  const lat = Number(match[1].replace(",", "."));
+  const lon = Number(match[2].replace(",", "."));
+
+  if (
+    !Number.isFinite(lat) ||
+    !Number.isFinite(lon) ||
+    lat < -90 ||
+    lat > 90 ||
+    lon < -180 ||
+    lon > 180
+  ) {
+    return null;
+  }
+
+  return { lat, lon };
 }
 
 type BaladeJsonExtension = LieuOuBalade & {
@@ -1217,7 +1262,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
       start: null,
       ambianceLabel: amb.label,
       notes: [
-        "Départ introuvable : choisis une commune dans la liste ou utilise ta position.",
+        "Départ introuvable : choisis une commune, une adresse, des coordonnées GPS ou utilise ta position.",
       ],
     });
   }
@@ -1653,7 +1698,6 @@ function triggerGpxDownload(xmlContent: string, filename: string) {
 
 export default function WalkGenerator({
   items: propItems,
-  communes = [],
   defaultCommune = "",
   dataUrl = DEFAULT_DATA_URL,
 }: WalkGeneratorProps) {
@@ -1708,22 +1752,11 @@ export default function WalkGenerator({
     [candidates]
   );
 
-  const availableCommunes = useMemo(() => {
-    if (communes.length > 0) return communes;
-    return Array.from(
-      new Set(
-        items
-          .map((it) => it.commune)
-          .filter((c): c is string => Boolean(c && c !== "Territoire"))
-      )
-    ).sort((a, b) => a.localeCompare(b, "fr"));
-  }, [items, communes]);
-
   const initialCommune = useMemo(() => {
     if (localisation?.commune) return localisation.commune.trim();
     if (defaultCommune) return defaultCommune;
-    return availableCommunes[0] || "";
-  }, [localisation, defaultCommune, availableCommunes]);
+    return "";
+  }, [localisation, defaultCommune]);
 
   const portalCoords = useMemo(() => {
     if (
@@ -1750,6 +1783,12 @@ export default function WalkGenerator({
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
 
+  // Saisie semi-automatique (commune, adresse, GPS)
+  const [originSuggestions, setOriginSuggestions] = useState<DepartSuggestion[]>([]);
+  const [originOpen, setOriginOpen] = useState(false);
+  const [originSearching, setOriginSearching] = useState(false);
+  const originContainerRef = useRef<HTMLDivElement | null>(null);
+
   const [durationId, setDurationId] = useState<DurationPresetId>("60");
   const [radiusId, setRadiusId] = useState<RadiusPresetId>("any");
   const [difficultyId, setDifficultyId] = useState<DifficultyLevelId>("all");
@@ -1769,6 +1808,94 @@ export default function WalkGenerator({
       setOrigin((prev) => (!prev ? initialCommune : prev));
     }
   }, [gpsCoords, initialCommune]);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        originContainerRef.current &&
+        !originContainerRef.current.contains(e.target as Node)
+      ) {
+        setOriginOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    const trimmed = origin.trim();
+    if (trimmed.length < 2) {
+      setOriginSuggestions([]);
+      setOriginSearching(false);
+      return;
+    }
+
+    const gps = parseGpsInput(trimmed);
+    const controller = new AbortController();
+
+    const timer = setTimeout(async () => {
+      setOriginSearching(true);
+      setGeoError(null);
+
+      try {
+        if (gps) {
+          let label = `${gps.lat.toFixed(5)}, ${gps.lon.toFixed(5)}`;
+          const res = await fetch(
+            `https://api-adresse.data.gouv.fr/reverse/?lon=${encodeURIComponent(
+              gps.lon
+            )}&lat=${encodeURIComponent(gps.lat)}`,
+            { signal: controller.signal }
+          );
+          if (res.ok) {
+            const json = await res.json();
+            const first = json?.features?.[0] as AdresseFeature | undefined;
+            if (first?.properties?.label) {
+              label = `${first.properties.label} (${gps.lat.toFixed(4)}, ${gps.lon.toFixed(4)})`;
+            }
+          }
+          setOriginSuggestions([
+            { label, lat: gps.lat, lon: gps.lon, source: "gps" },
+          ]);
+          return;
+        }
+
+        const res = await fetch(
+          `https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(
+            trimmed
+          )}&limit=6&autocomplete=1`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) return;
+
+        const json = await res.json();
+        const features: AdresseFeature[] = Array.isArray(json?.features)
+          ? json.features
+          : [];
+
+        const mapped: DepartSuggestion[] = features.map((f) => {
+          const [lon, lat] = f.geometry.coordinates;
+          const isCommune = f.properties.type === "municipality";
+          return {
+            label: f.properties.label,
+            lat,
+            lon,
+            source: isCommune ? "commune" : "adresse",
+          };
+        });
+
+        setOriginSuggestions(mapped);
+      } catch {
+        // Annulation ou erreur réseau ponctuelle
+      } finally {
+        if (!controller.signal.aborted) setOriginSearching(false);
+      }
+    }, 220);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [origin]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -1792,6 +1919,14 @@ export default function WalkGenerator({
     return () => clearTimeout(timer);
   }, [shareStatus]);
 
+  function handleSelectOriginSuggestion(s: DepartSuggestion) {
+    setOrigin(s.label);
+    setGpsCoords({ lat: s.lat, lon: s.lon });
+    setOriginSuggestions([]);
+    setOriginOpen(false);
+    setGeoError(null);
+  }
+
   function handleLocateMe() {
     setGeoError(null);
     if (typeof window === "undefined" || !("geolocation" in navigator)) {
@@ -1800,30 +1935,47 @@ export default function WalkGenerator({
     }
     setGeoLoading(true);
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setGeoLoading(false);
+      async (pos) => {
         const { latitude, longitude } = pos.coords;
         setGpsCoords({ lat: latitude, lon: longitude });
+        setOriginOpen(false);
 
-        let nearestCommune = "";
-        let minDist = Infinity;
-        for (const c of candidates) {
-          const d = haversineKm(latitude, longitude, c.lat, c.lon);
-          if (d < minDist && c.item.commune) {
-            minDist = d;
-            nearestCommune = c.item.commune;
+        let nearestLabel = "";
+        try {
+          const res = await fetch(
+            `https://api-adresse.data.gouv.fr/reverse/?lon=${encodeURIComponent(
+              longitude
+            )}&lat=${encodeURIComponent(latitude)}`
+          );
+          if (res.ok) {
+            const json = await res.json();
+            const first = json?.features?.[0] as AdresseFeature | undefined;
+            if (first?.properties?.label) {
+              nearestLabel = first.properties.label;
+            }
+          }
+        } catch {
+          // fallback sur les communes locales
+        }
+
+        if (!nearestLabel) {
+          let minDist = Infinity;
+          for (const c of candidates) {
+            const d = haversineKm(latitude, longitude, c.lat, c.lon);
+            if (d < minDist && c.item.commune) {
+              minDist = d;
+              nearestLabel = `Ma position (${c.item.commune})`;
+            }
           }
         }
-        setOrigin(
-          nearestCommune
-            ? `Ma position (${nearestCommune})`
-            : "Ma position actuelle"
-        );
+
+        setOrigin(nearestLabel || "Ma position actuelle");
+        setGeoLoading(false);
       },
       () => {
         setGeoLoading(false);
         setGeoError(
-          "Impossible de récupérer ta position. Choisis une commune ci-contre."
+          "Impossible de récupérer ta position. Saisis une commune, une adresse ou des coordonnées GPS."
         );
       },
       { enableHighAccuracy: false, timeout: 12000 }
@@ -2074,7 +2226,7 @@ export default function WalkGenerator({
               </div>
             </div>
 
-            <div className="space-y-1.5">
+            <div ref={originContainerRef} className="relative space-y-1.5">
               <label
                 htmlFor="walk-origin-input"
                 className="text-small font-display font-bold text-ink flex items-center gap-1.5"
@@ -2083,34 +2235,105 @@ export default function WalkGenerator({
                 <span>Point de départ</span>
               </label>
               <div className="flex items-center gap-2">
-                <input
-                  id="walk-origin-input"
-                  type="text"
-                  list="walk-communes-list"
-                  value={origin}
-                  onChange={(e) => {
-                    setGpsCoords(null);
-                    setOrigin(e.target.value);
-                  }}
-                  placeholder="Choisir ou saisir une commune..."
-                  className="min-h-11 flex-1 min-w-0 px-3.5 py-2 rounded-control bg-sable border border-line/80 text-small font-semibold text-ink focus:bg-surface focus:outline-none focus:border-balades transition"
-                />
+                <div className="relative flex-1 min-w-0">
+                  <input
+                    id="walk-origin-input"
+                    type="text"
+                    value={origin}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setOrigin(val);
+                      setOriginOpen(true);
+                      const directGps = parseGpsInput(val);
+                      setGpsCoords(directGps);
+                    }}
+                    onFocus={() => setOriginOpen(true)}
+                    autoComplete="off"
+                    aria-autocomplete="list"
+                    aria-expanded={originOpen && originSuggestions.length > 0}
+                    placeholder="Commune, adresse ou coordonnées GPS..."
+                    className="min-h-11 w-full pl-3.5 pr-9 py-2 rounded-control bg-sable border border-line/80 text-small font-semibold text-ink focus:bg-surface focus:outline-none focus:border-balades transition"
+                  />
+                  {origin && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOrigin("");
+                        setGpsCoords(null);
+                        setOriginSuggestions([]);
+                        setOriginOpen(false);
+                        setGeoError(null);
+                      }}
+                      aria-label="Effacer le point de départ"
+                      className="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-8 min-w-8 flex items-center justify-center rounded-full text-ink-soft hover:text-ink cursor-pointer"
+                    >
+                      <X className="w-4 h-4" aria-hidden />
+                    </button>
+                  )}
+                </div>
                 <button
                   type="button"
                   onClick={handleLocateMe}
                   disabled={geoLoading}
                   title="Autour de ma position"
                   aria-label="Autour de ma position"
-                  className="min-h-11 min-w-11 shrink-0 rounded-control bg-balades-tint text-balades flex items-center justify-center hover:brightness-95 transition cursor-pointer"
+                  className="min-h-11 min-w-11 shrink-0 rounded-control bg-balades-tint text-balades flex items-center justify-center hover:brightness-95 transition cursor-pointer disabled:opacity-60"
                 >
-                  <LocateFixed className="w-5 h-5" aria-hidden />
+                  <LocateFixed
+                    className={`w-5 h-5 ${geoLoading ? "animate-pulse" : ""}`}
+                    aria-hidden
+                  />
                 </button>
               </div>
-              <datalist id="walk-communes-list">
-                {availableCommunes.map((c) => (
-                  <option key={c} value={c} />
-                ))}
-              </datalist>
+
+              {originOpen && originSuggestions.length > 0 && (
+                <ul
+                  role="listbox"
+                  aria-label="Suggestions de point de départ"
+                  className="absolute z-30 left-0 right-13 mt-1 rounded-control bg-surface shadow-card border border-line/70 overflow-hidden divide-y divide-line/60"
+                >
+                  {originSuggestions.map((s, idx) => (
+                    <li key={`${s.source}-${s.lat}-${s.lon}-${idx}`}>
+                      <button
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          handleSelectOriginSuggestion(s);
+                        }}
+                        className="w-full px-3.5 py-2.5 text-left hover:bg-balades-tint transition flex items-center justify-between gap-2 cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          {s.source === "gps" ? (
+                            <Navigation
+                              className="w-4 h-4 text-balades shrink-0"
+                              aria-hidden
+                            />
+                          ) : (
+                            <MapPin
+                              className="w-4 h-4 text-balades shrink-0"
+                              aria-hidden
+                            />
+                          )}
+                          <span className="text-small font-semibold text-ink truncate">
+                            {s.label}
+                          </span>
+                        </span>
+                        <span className="shrink-0 text-[10px] font-display font-bold uppercase text-balades bg-balades-tint px-2 py-0.5 rounded-full">
+                          {s.source === "gps"
+                            ? "GPS"
+                            : s.source === "adresse"
+                              ? "Adresse"
+                              : "Commune"}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {originSearching && (
+                <p className="text-[12px] text-ink-soft">Recherche en cours…</p>
+              )}
               {geoError && (
                 <p className="text-[13px] font-semibold text-danger">
                   {geoError}
