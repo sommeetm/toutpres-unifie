@@ -18,6 +18,8 @@ import {
   Moon,
   Sparkles,
   Sun,
+  Sunrise,
+  Sunset,
 } from "lucide-react";
 import { BRIQUES, type BriqueItem } from "@/data/briques";
 import { useLocalisation } from "@/lib/useLocalisation";
@@ -161,17 +163,22 @@ export default function PortailHomePage() {
   const [ephemeride, setEphemeride] = useState<EphemerideData>(() => ({
     dateLabel: getTodayDateLabel(),
     fete: null,
+    sunrise: null,
+    sunset: null,
   }));
 
   useEffect(() => {
     let active = true;
-    void fetchEphemerideDuJour().then((data) => {
+    void fetchEphemerideDuJour(new Date(), {
+      lat: localisation?.lat,
+      lon: localisation?.lon,
+    }).then((data) => {
       if (active) setEphemeride(data);
     });
     return () => {
       active = false;
     };
-  }, []);
+  }, [localisation?.lat, localisation?.lon]);
 
   useEffect(() => {
     if (
@@ -295,6 +302,34 @@ export default function PortailHomePage() {
                   <span className="block truncate text-[11px] font-semibold text-ink-soft">
                     {ephemeride.fete}
                   </span>
+                )}
+                {(ephemeride.sunrise || ephemeride.sunset) && (
+                  <div className="flex items-center gap-3 mt-1 text-[11px] font-display font-bold text-ink-soft tabular-nums">
+                    {ephemeride.sunrise && (
+                      <span
+                        className="inline-flex items-center gap-1"
+                        aria-label={`Lever du soleil à ${ephemeride.sunrise}`}
+                      >
+                        <Sunrise
+                          className="w-3.5 h-3.5 text-amber-500 shrink-0"
+                          aria-hidden
+                        />
+                        <span>{ephemeride.sunrise}</span>
+                      </span>
+                    )}
+                    {ephemeride.sunset && (
+                      <span
+                        className="inline-flex items-center gap-1"
+                        aria-label={`Coucher du soleil à ${ephemeride.sunset}`}
+                      >
+                        <Sunset
+                          className="w-3.5 h-3.5 text-orange-500 shrink-0"
+                          aria-hidden
+                        />
+                        <span>{ephemeride.sunset}</span>
+                      </span>
+                    )}
+                  </div>
                 )}
               </div>
             </div>
