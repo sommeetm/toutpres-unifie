@@ -3,28 +3,49 @@ export interface EphemerideData {
   fete: string | null;
 }
 
-const CACHE_KEY = "toutpres_ephemeride_v4";
+type SaintEntry = [string, string];
+type SaintsCalendar = Record<string, SaintEntry[]>;
 
-interface CachedEphemeride {
-  dateKey: string;
-  fete: string;
+const MONTH_KEYS = [
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
+] as const;
+
+let cachedCalendar: SaintsCalendar | null = null;
+
+function getBasePath(): string {
+  return (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 }
 
-const NON_NAME_DAY_PATTERN =
-  /^(jour de l['’]an|no[eë]l|p[aâ]ques|lundi de p[aâ]ques|ascension|pentec[oô]te|lundi de pentec[oô]te|assomption|toussaint|armistice|victoire|f[eê]te|chandeleur|[eé]piphanie|rameaux|mardi gras|saint-sylvestre|saint sylvestre|beaujolais|saint-valentin|halloween)/i;
+function fixTypos(text: string): string {
+  return text
+    .replace(/\bSao,te\b/gi, "Sainte")
+    .replace(/\bPrésention\b/gi, "Présentation")
+    .trim();
+}
 
-function formatFeteLabel(rawFete: string): string {
-  const clean = rawFete.trim();
-  if (!clean) return "";
+function formatSaintEntry([rawName, rawPrefix]: SaintEntry): string {
+  const name = fixTypos(rawName);
+  const prefix = fixTypos(rawPrefix);
 
-  if (
-    NON_NAME_DAY_PATTERN.test(clean) ||
-    /\b(de|du|des|la|le|l['’]|d['’])\b/i.test(clean)
-  ) {
-    return clean;
+  if (!name) return "";
+
+  // Pas de préfixe => fête civile ou religieuse (ex: "Jour de l'An", "Noël")
+  if (!prefix) {
+    return name;
   }
 
-  return `Bonne fête : ${clean}`;
+  return `Bonne fête : ${name}`;
 }
 
 export function getTodayDateLabel(date = new Date()): string {
@@ -37,93 +58,32 @@ export function getTodayDateLabel(date = new Date()): string {
   return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
-function getDateKey(date = new Date()): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
+export async function fetchEphemerideDuJour(
+  date = new Date()
+): Promise<EphemerideData> {
+  const dateLabel = getTodayDateLabel(date);
 
-function extractFrenchName(payload: unknown): string | null {
-  if (!payload || typeof payload !== "object") return null;
-  const obj = payload as Record<string, unknown>;
-
-  const data = obj.data as Record<string, unknown> | undefined;
-  const namedays = data?.namedays as Record<string, unknown> | undefined;
-  if (typeof namedays?.fr === "string" && namedays.fr.trim()) {
-    return namedays.fr.trim();
-  }
-
-  if (typeof data?.fr === "string" && data.fr.trim()) {
-    return data.fr.trim();
-  }
-
-  const nameday = obj.nameday as Record<string, unknown> | undefined;
-  if (typeof nameday?.fr === "string" && nameday.fr.trim()) {
-    return nameday.fr.trim();
-  }
-
-  return null;
-}
-
-export async function fetchEphemerideDuJour(): Promise<EphemerideData> {
-  const now = new Date();
-  const dateLabel = getTodayDateLabel(now);
-  const dateKey = getDateKey(now);
-  const day = now.getDate();
-  const month = now.getMonth() + 1;
-
-  if (typeof window !== "undefined") {
-    try {
-      const raw = window.localStorage.getItem(CACHE_KEY);
-      if (raw) {
-        const cached = JSON.parse(raw) as CachedEphemeride;
-        if (cached?.dateKey === dateKey && cached.fete) {
-          return { dateLabel, fete: cached.fete };
-        }
-      }
-    } catch {
-      // Ignorer
+  try {
+    if (!cachedCalendar) {
+      const url = `${getBasePath()}/data/saints.json`;
+      const res = await fetch(url, { cache: "force-cache" });
+      if (!res.ok) return { dateLabel, fete: null };
+      cachedCalendar = (await res.json()) as SaintsCalendar;
     }
-  }
 
-  // On force le fuseau horaire Europe/Paris (ou la date locale exacte) pour éviter le décalage UTC après minuit
-  const endpoints = [
-    `https://nameday.abalin.net/api/V2/today?country=fr&timezone=Europe/Paris`,
-    `https://nameday.abalin.net/api/V1/today?country=fr&timezone=Europe/Paris`,
-    `https://nameday.abalin.net/api/V2/getdate?day=${day}&month=${month}&country=fr`,
-  ];
+    const monthKey = MONTH_KEYS[date.getMonth()];
+    const dayIndex = date.getDate() - 1;
+    const entry = cachedCalendar[monthKey]?.[dayIndex];
 
-  for (const url of endpoints) {
-    try {
-      const res = await fetch(url, {
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) continue;
-
-      const json = await res.json();
-      const rawFete = extractFrenchName(json);
-      if (!rawFete) continue;
-
-      const fete = formatFeteLabel(rawFete);
-      if (!fete) continue;
-
-      if (typeof window !== "undefined") {
-        try {
-          window.localStorage.setItem(
-            CACHE_KEY,
-            JSON.stringify({ dateKey, fete } satisfies CachedEphemeride)
-          );
-        } catch {
-          // Ignorer
-        }
-      }
-
-      return { dateLabel, fete };
-    } catch {
-      // Essayer le endpoint suivant
+    if (!entry || !Array.isArray(entry)) {
+      return { dateLabel, fete: null };
     }
-  }
 
-  return { dateLabel, fete: null };
+    return {
+      dateLabel,
+      fete: formatSaintEntry(entry) || null,
+    };
+  } catch {
+    return { dateLabel, fete: null };
+  }
 }
