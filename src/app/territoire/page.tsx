@@ -1860,6 +1860,7 @@ export default function TerritoirePage() {
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const resultsHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const pendingVoiceReadQueryRef = useRef<string | null>(null);
+  const pendingAutoScrollRef = useRef<boolean>(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -2029,16 +2030,29 @@ export default function TerritoirePage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const catParam = new URLSearchParams(window.location.search).get("cat");
-    if (!catParam) return;
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get("cat");
+    const qParam = params.get("q");
+    const scrollParam = params.get("scroll");
 
-    const matched = QUICK_CATEGORIES.find(
-      (cat) =>
-        cat.id !== "ALL" &&
-        normalizeCategoryKey(cat.id) === normalizeCategoryKey(catParam)
-    );
-    if (matched) {
-      setSelectedCategory(matched.id);
+    if (scrollParam === "1" || Boolean(catParam) || Boolean(qParam)) {
+      pendingAutoScrollRef.current = true;
+    }
+
+    if (catParam) {
+      const matched = QUICK_CATEGORIES.find(
+        (cat) =>
+          cat.id !== "ALL" &&
+          normalizeCategoryKey(cat.id) === normalizeCategoryKey(catParam)
+      );
+      if (matched) {
+        setSelectedCategory(matched.id);
+      }
+    }
+
+    if (qParam) {
+      setServiceQuery(qParam);
+      setDebouncedQuery(qParam);
     }
   }, []);
 
@@ -3250,6 +3264,29 @@ out center tags;
     pendingVoiceReadQueryRef.current = null;
     readTopTwoServices(communeServices, pendingQuery);
   }, [communeServices, isWaitingForDetail, readTopTwoServices]);
+
+  useEffect(() => {
+    if (
+      !pendingAutoScrollRef.current ||
+      !selectedCommune ||
+      isWaitingForDetail ||
+      communeServices.length === 0
+    ) {
+      return;
+    }
+
+    pendingAutoScrollRef.current = false;
+    const timer = setTimeout(() => {
+      scrollToResults();
+    }, 150);
+
+    return () => clearTimeout(timer);
+  }, [
+    selectedCommune,
+    isWaitingForDetail,
+    communeServices.length,
+    scrollToResults,
+  ]);
 
   return (
     <div className="bg-sable text-ink font-sans min-h-screen">
