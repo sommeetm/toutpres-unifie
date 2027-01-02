@@ -249,7 +249,7 @@ export default function PortailHomePage() {
         <section className="rounded-card bg-surface px-4 py-4 sm:px-6 sm:py-5 shadow-card flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-ink leading-tight">
-              {localisation.commune} !
+              {localisation.commune}
             </h1>
             <p className="mt-1 flex items-center gap-1.5 text-small text-ink-soft">
               <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
