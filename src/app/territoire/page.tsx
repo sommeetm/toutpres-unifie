@@ -924,23 +924,151 @@ function matchesPrefixTokens(text: string, rawQuery: string): boolean {
   });
 }
 
+function normalizePhoneForMatch(raw?: string | null): string {
+  const digits = String(raw || "").replace(/\D/g, "");
+  if (!digits) return "";
+  // Convertit +33 3 22 94 30 03 (33322943003) en 0322943003
+  if (digits.startsWith("33") && digits.length === 11) {
+    return `0${digits.slice(2)}`;
+  }
+  return digits;
+}
+
+function getServiceCompletenessScore(item: DisplayServiceItem): number {
+  let score = 0;
+  const addr = (item._cleanAddress || formatCleanAddress(item.adresse)).trim();
+
+  // Adresse complète (contient numéro ou type de voie, pas juste CP + ville)
+  if (addr) {
+    score += 1;
+    if (
+      /^\d+[\s,]|\b(rue|avenue|place|route|boulevard|impasse|chemin|all[eé]e)\b/i.test(
+        addr
+      )
+    ) {
+      score += 3;
+    }
+  }
+
+  if (resolveServicePhone(item).href) score += 2;
+  if (item.telephonesSecondaires && item.telephonesSecondaires.length > 0) {
+    score += 1;
+  }
+  if (item.email && item.email.trim()) score += 1;
+  if (normalizeExternalUrl(item.siteWeb)) score += 2;
+  if (item.imageUrl && normalizeExternalUrl(item.imageUrl)) score += 1;
+
+  const hasHoraires =
+    (Array.isArray(item.horaires) && item.horaires.length > 0) ||
+    Boolean(item.horairesTexte && item.horairesTexte.trim()) ||
+    Boolean(
+      item.horairesOuverture &&
+        (Array.isArray(item.horairesOuverture)
+          ? item.horairesOuverture.length > 0
+          : item.horairesOuverture.trim())
+    );
+  if (hasHoraires) score += 2;
+
+  if (resolveSousType(item)) score += 1;
+  if (typeof item.latitude === "number" && typeof item.longitude === "number") {
+    score += 1;
+  }
+
+  return score;
+}
+
+function getDedupeGroupKey(
+  item: DisplayServiceItem,
+  fallbackIndex = 0
+): string {
+  const inseeKey = (
+    item.implantationCommuneInsee ||
+    item.communeOrigineInsee ||
+    "sans-insee"
+  ).trim();
+
+  // Une seule mairie principale par commune (hors mairies annexes/antennes)
+  if (
+    isStrictMairieService(item) &&
+    getMairieRank(item) === UI_MAIRIES.primaryMairieRank
+  ) {
+    return `mairie-principale:${inseeKey}`;
+  }
+
+  const rpps = (item.rpps || "").trim();
+  if (/^\d{11}$/.test(rpps)) {
+    return `rpps:${rpps}`;
+  }
+
+  const siret = normalizeSiretDigits(item.siret);
+  if (siret) {
+    return `siret:${siret}`;
+  }
+
+  const phoneKey = normalizePhoneForMatch(resolveServicePhone(item).href);
+  const nomLight = normalizeSearch(item.nom)
+    .replace(/\b(de|du|des|la|le|l|d|et)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Même téléphone + même catégorie + même commune => doublon
+  if (phoneKey && phoneKey.length >= 10 && inseeKey !== "sans-insee") {
+    const catKey = normalizeCategoryKey(item.categorie);
+    return `tel:${catKey}|${phoneKey}|${inseeKey}`;
+  }
+
+  if (nomLight && inseeKey !== "sans-insee") {
+    return `nom:${nomLight}|${inseeKey}`;
+  }
+
+  return (
+    item._canonicalKey ||
+    getServiceCanonicalKey(item, item._cleanAddress || "", fallbackIndex)
+  );
+}
+
 function dedupeDisplayServices(
   items: DisplayServiceItem[]
 ): DisplayServiceItem[] {
-  const seen = new Set<string>();
-  const out: DisplayServiceItem[] = [];
+  const byGroup = new Map<string, DisplayServiceItem>();
 
   for (let i = 0; i < items.length; i++) {
-    const item = items[i];
-    const key =
-      item._canonicalKey ||
-      getServiceCanonicalKey(item, item._cleanAddress || "", i);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(item);
+    const current = items[i];
+    const key = getDedupeGroupKey(current, i);
+    const existing = byGroup.get(key);
+
+    if (!existing) {
+      byGroup.set(key, current);
+      continue;
+    }
+
+    const scoreCurrent = getServiceCompletenessScore(current);
+    const scoreExisting = getServiceCompletenessScore(existing);
+
+    const winner = scoreCurrent > scoreExisting ? current : existing;
+    const loser = scoreCurrent > scoreExisting ? existing : current;
+
+    // On conserve la fiche la plus complète et on récupère les champs manquants de l'autre
+    byGroup.set(key, {
+      ...winner,
+      sousType: winner.sousType || loser.sousType || null,
+      telephone: winner.telephone || loser.telephone || null,
+      email: winner.email || loser.email || null,
+      siteWeb: winner.siteWeb || loser.siteWeb || null,
+      horaires:
+        (winner.horaires && winner.horaires.length > 0
+          ? winner.horaires
+          : loser.horaires) || undefined,
+      horairesTexte: winner.horairesTexte || loser.horairesTexte || null,
+      imageUrl: winner.imageUrl || loser.imageUrl || null,
+      _cleanAddress:
+        (winner._cleanAddress || "").length >= (loser._cleanAddress || "").length
+          ? winner._cleanAddress
+          : loser._cleanAddress,
+    });
   }
 
-  return out;
+  return Array.from(byGroup.values());
 }
 
 function normalizeExternalUrl(raw?: string | null): string | null {
