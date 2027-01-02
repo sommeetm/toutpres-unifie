@@ -558,6 +558,7 @@ export default function SortirAgendaPage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const eventsSectionRef = useRef<HTMLElement | null>(null);
+  const pendingAutoScrollRef = useRef<boolean>(false);
 
   const hasAnchorCoords =
     isValidCoord(localisation?.lat) && isValidCoord(localisation?.lon);
@@ -595,6 +596,21 @@ export default function SortirAgendaPage() {
       params.get("q") || params.get("search") || params.get("recherche") || "";
     if (initialQ.trim()) {
       setSearchQuery(initialQ.trim());
+    }
+
+    const periode = params.get("periode");
+    if (
+      periode === "today" ||
+      periode === "tomorrow" ||
+      periode === "weekend" ||
+      periode === "week" ||
+      periode === "month"
+    ) {
+      setDateFilter(periode);
+      pendingAutoScrollRef.current = true;
+    } else if (periode === "avenir" || periode === "all") {
+      setDateFilter("all");
+      pendingAutoScrollRef.current = true;
     }
   }, []);
 
@@ -908,6 +924,18 @@ export default function SortirAgendaPage() {
     hasAnchorCoords,
     distanceByEventId,
   ]);
+
+  useEffect(() => {
+    if (!pendingAutoScrollRef.current || loading) return;
+    pendingAutoScrollRef.current = false;
+    const timer = setTimeout(() => {
+      eventsSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [loading, filteredEvents.length]);
 
   useEffect(() => {
     if (
