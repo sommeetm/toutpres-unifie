@@ -40,12 +40,7 @@ function formatSaintEntry([rawName, rawPrefix]: SaintEntry): string {
 
   if (!name) return "";
 
-  // Pas de préfixe => fête civile ou religieuse (ex: "Jour de l'An", "Noël")
-  if (!prefix) {
-    return name;
-  }
-
-  return `Bonne fête : ${name}`;
+  return prefix ? `${prefix} ${name}` : name;
 }
 
 export function getTodayDateLabel(date = new Date()): string {
