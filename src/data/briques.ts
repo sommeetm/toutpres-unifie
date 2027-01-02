@@ -45,8 +45,8 @@ export const BRIQUES: BriqueItem[] = [
     accentColor: "marsh",
     status: "active",
     tiles: [
-      { label: "Mairies & démarches", href: "/territoire/?cat=mairie" },
-      { label: "Santé & urgences", href: "/territoire/?cat=sante" },
+      { label: "Mairies & démarches", href: "/territoire/?cat=mairie&scroll=1" },
+      { label: "Santé & urgences", href: "/territoire/?cat=sante&scroll=1" },
     ],
   },
   {
